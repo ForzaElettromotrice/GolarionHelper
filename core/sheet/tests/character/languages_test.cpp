@@ -1,6 +1,6 @@
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/character/languages.hpp"
-#include "golarion/character/reminder.hpp"
+#include "golarion/view/reminders_view.hpp"
 #include "golarion/effect/effect_compiler.hpp"
 #include "golarion/effect/effect_json.hpp"
 #include "golarion/persistence/json.hpp"
@@ -28,7 +28,11 @@ int main()
 {
     using namespace golarion;
     ResourceManager resources;
-    ReminderManager reminders(resources);
+    const auto remindersFor = [](const Languages &languages) {
+        RemindersView result;
+        languages.appendReminders(result);
+        return result;
+    };
     int ranks = 1;
     int permanentIntelligenceModifier = 1;
     resources.registerTarget(PermanentIntelligenceModifierTarget, [&] { return permanentIntelligenceModifier; });
@@ -37,7 +41,6 @@ int main()
         {
             return id != "druidic" && (origin != LanguageOrigin::Intelligence || id == "draconic");
         });
-        languages.refreshReminders();
         rejects([&] { languages.add("draconic", LanguageOrigin::Intelligence); });
         auto optionsDefinition = effectDefinitionFromJson(nlohmann::json{
             {"id", "options"}, {"type", "languageOptions"}, {"origin", "intelligence"}, {"languageIds", {"draconic", "orc"}}
@@ -46,9 +49,7 @@ int main()
         resources.addToCollection(LanguageOptionsResource, LanguageOptionsGrant{"skill.options", "Linguistica", LanguageOrigin::Linguistics, {"orc", "elf", "druidic"}});
         assert(languages.toView().options.size() == 2);
         assert(languages.toView().options[0].languageIds == std::vector<std::string>{"draconic"});
-        assert(reminders.toView().messages.size() == 2);
-        languages.refreshReminders();
-        assert(reminders.toView().messages.size() == 2);
+        assert(remindersFor(languages).messages.size() == 2);
         resources.addToCollection(SpokenLanguagesResource, LanguageGrant{"race.common", "Razza", "common"});
         resources.addToCollection(SpokenLanguagesResource, LanguageGrant{"class.common", "Classe", "common"});
         assert(languages.toView().spoken.size() == 1);
@@ -67,16 +68,15 @@ int main()
         assert(languages.toView().options[0].languageIds == std::vector<std::string>{"draconic"});
         resources.removeFromCollection(LanguageOptionsResource, "other.options");
         assert(languages.toData().learned.size() == 1);
-        assert(reminders.toView().messages.size() == 2); // Unspent Linguistics and invalid retained choice.
+        assert(remindersFor(languages).messages.size() == 2); // Unspent Linguistics and invalid retained choice.
         optionsCleanup = compileEffect(optionsDefinition, {"race.options", "Razza"})(resources);
         rejects([&] { languages.add("draconic", LanguageOrigin::Linguistics); });
         rejects([&] { languages.add("druidic", LanguageOrigin::Linguistics); });
         languages.add("orc", LanguageOrigin::Linguistics);
-        assert(reminders.toView().messages.empty());
+        assert(remindersFor(languages).messages.empty());
         rejects([&] { languages.add("elf", LanguageOrigin::Linguistics); });
         ranks = 2;
-        languages.refreshReminders();
-        assert(reminders.toView().messages.size() == 1);
+        assert(remindersFor(languages).messages.size() == 1);
         assert(languages.toView().remainingLinguistics == 1);
 
         const auto definition = effectDefinitionFromJson(nlohmann::json{
@@ -95,10 +95,9 @@ int main()
         assert(saved.learned.size() == 2);
         permanentIntelligenceModifier = 0;
         ranks = 0;
-        languages.refreshReminders();
         assert(languages.toView().spoken.size() == 2);
         assert(languages.toView().remainingLinguistics == 0);
-        assert(reminders.toView().messages.size() == 2);
+        assert(remindersFor(languages).messages.size() == 2);
         languages.load(saved);
         assert(languages.toView().spoken.size() == 2);
         assert(languages.toView().remainingIntelligence == 0);
@@ -123,11 +122,9 @@ int main()
             rejects([&] { effectDefinitionFromJson(input); });
         }
     }
-    assert(reminders.toView().messages.empty());
     {
         Languages languages(resources, [] { return 2; });
         permanentIntelligenceModifier = 2;
-        languages.refreshReminders();
         const auto apply = compileEffect(LanguageOptionsEffectDefinition{"options", LanguageOrigin::Intelligence, {"draconic"}}, {"first", "Prima fonte"});
         auto firstCleanup = apply(resources);
         auto secondCleanup = compileEffect(LanguageOptionsEffectDefinition{"options", LanguageOrigin::Intelligence, {"orc"}}, {"second", "Seconda fonte"})(resources);
@@ -144,18 +141,20 @@ int main()
         secondCleanup();
         languages.load(saved);
         assert(languages.toView().spoken.size() == 2 && languages.toView().options.empty());
-        assert(reminders.toView().messages.size() == 3);
+        assert(remindersFor(languages).messages.size() == 3);
         firstCleanup = apply(resources);
-        assert(reminders.toView().messages.size() == 2);
+        assert(remindersFor(languages).messages.size() == 2);
         firstCleanup();
     }
-    assert(reminders.toView().messages.empty());
-    // Endpoint and reminders are released with the component.
+    // Endpoints are released with the component.
     Languages replacement(resources, [] { return 0; });
 
     CharacterSheet sheet;
     sheet.setAbilityBaseValue(AbilityType::Intelligence, 14);
     sheet.setSkillRanks(SkillType::Linguistics, 1);
+    const auto messages = sheet.toView().reminders.messages;
+    assert(std::ranges::count(messages, "Lingue ancora da scegliere tramite Linguistica: 1.") == 1);
+    assert(sheet.toView().reminders.messages == messages);
     rejects([&] { sheet.addLanguage("draconic", LanguageOrigin::Intelligence); });
     // Persist historical selections even while their catalog sources are unavailable.
     auto savedSheet = sheet.toSaveData();

@@ -208,17 +208,12 @@ namespace golarion
         reconcileConditionEntries();
     }
 
-    void HitPoints::initializeConditionEntries()
+    bool HitPoints::reconcileConditionEntries(bool initialize)
     {
-        initialized_ = true;
-        reconcileConditionEntries();
-    }
-
-    void HitPoints::reconcileConditionEntries()
-    {
+        if (initialize) initialized_ = true;
         if (!conditionEntriesConnected_ || !initialized_)
         {
-            return;
+            return false;
         }
 
         const int current = maxValue() - damageTaken_;
@@ -232,10 +227,12 @@ namespace golarion
         const bool staggered = !dead_ && nonLethal_ > 0 && nonLethal_ == current;
         const bool unconscious = !dead_ && nonLethal_ > 0 && nonLethal_ > current;
 
+        const bool changed = disabled != disabledEntryActive_ || staggered != staggeredEntryActive_ || unconscious != unconsciousEntryActive_ || dead_ != deadEntryActive_;
         setConditionEntryActive(disabled, "hitPoints.disabled", "disabled", "Punti Ferita", disabledEntryActive_);
         setConditionEntryActive(staggered, "hitPoints.nonLethal.staggered", "staggered", "Danni non letali", staggeredEntryActive_);
         setConditionEntryActive(unconscious, "hitPoints.nonLethal.unconscious", "unconscious", "Danni non letali", unconsciousEntryActive_);
         setConditionEntryActive(dead_, "hitPoints.dead", "dead", "Punti Ferita", deadEntryActive_);
+        return changed;
     }
 
     void HitPoints::setConditionEntryActive(bool shouldBeActive, std::string_view entryId, std::string_view conditionId, std::string_view source, bool &isActive)

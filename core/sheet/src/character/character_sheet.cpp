@@ -12,17 +12,17 @@
 
 namespace
 {
-    template<class Cast> golarion::SpellCastResult castAndRecheck(golarion::Feats &feats, Cast cast)
+    template<class Update, class Cast> golarion::SpellCastResult castAndUpdate(Update update, Cast cast)
     {
         golarion::SpellCastResult result;
         try { result = cast(); }
         catch (...)
         {
             // Export can fail after the slot or source uses have been spent.
-            feats.recheckPrerequisites();
+            update();
             throw;
         }
-        feats.recheckPrerequisites();
+        update();
         return result;
     }
 
@@ -59,25 +59,25 @@ namespace golarion
     void CharacterSheet::addEnhancementGroup(EnhancementGroupDefinition data)
     {
         enhancements_.addGroup(std::move(data));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeEnhancementGroup(std::string_view groupId)
     {
         enhancements_.removeGroup(groupId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addEnhancement(std::string_view groupId, EffectDefinition data)
     {
         enhancements_.add(groupId, std::move(data));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeEnhancement(std::string_view groupId, std::string_view id)
     {
         enhancements_.remove(groupId, id);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     std::vector<std::string> CharacterSheet::modifierResourceNames() const
@@ -98,13 +98,13 @@ namespace golarion
     void CharacterSheet::setEnhancementGroupActive(std::string_view groupId, bool active)
     {
         enhancements_.setGroupActive(groupId, active);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addContainer(ContainerDefinition definition)
     {
         inventory_->addContainer(std::move(definition));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addCustomSpellDefinition(SpellDefinition definition)
@@ -120,25 +120,25 @@ namespace golarion
     void CharacterSheet::addItem(ItemInstanceDefinition definition, std::optional<std::string> containerId)
     {
         inventory_->addItem(std::move(definition), std::move(containerId));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::equipItem(std::string_view itemId)
     {
         inventory_->equip(itemId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::unequipItem(std::string_view itemId, std::optional<std::string> containerId)
     {
         inventory_->unequip(itemId, std::move(containerId));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::moveItem(std::string_view itemId, std::optional<std::string> containerId)
     {
         inventory_->moveItem(itemId, std::move(containerId));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::reorderItem(std::string_view itemId, std::optional<std::string_view> beforeItemId)
@@ -149,64 +149,64 @@ namespace golarion
     void CharacterSheet::setItemQuantity(std::string_view itemId, int quantity)
     {
         inventory_->setItemQuantity(itemId, quantity);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeItem(std::string_view itemId)
     {
         inventory_->removeItem(itemId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addSpellToRepertoire(std::string_view castingId, std::string_view spellId)
     {
         spellcastings_.get(castingId).addToRepertoire(spellId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeSpellFromRepertoire(std::string_view castingId, std::string_view spellId)
     {
         spellcastings_.get(castingId).removeFromRepertoire(spellId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::selectRepertoireSpell(std::string_view castingId, RepertoireSelectionDefinition selection)
     {
         spellcastings_.get(castingId).selectRepertoireSpell(std::move(selection));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeRepertoireSelection(std::string_view castingId, RepertoireSelectionDefinition selection)
     {
         spellcastings_.get(castingId).removeRepertoireSelection(std::move(selection));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::prepareSpell(std::string_view castingId, const std::vector<SpellSlotId> &slots, const SpellPreparationDefinition &definition)
     {
         castingAs<PreparedSpellcasting>(spellcastings_, castingId).prepare(slots, definition);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::prepareFlexibleSpell(std::string_view castingId, const SpellSlotId &preparation, const SpellPreparationDefinition &definition)
     {
         castingAs<FlexibleSpellcasting>(spellcastings_, castingId).prepare(preparation, definition);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     SpellCastResult CharacterSheet::consumePreparedSpell(std::string_view castingId, const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition)
     {
-        return castAndRecheck(feats_, [&] { return castingAs<PreparedSpellcasting>(spellcastings_, castingId).consume(slot, definition); });
+        return castAndUpdate([this] { update(); }, [&] { return castingAs<PreparedSpellcasting>(spellcastings_, castingId).consume(slot, definition); });
     }
 
     SpellCastResult CharacterSheet::consumeSpontaneousSpell(std::string_view castingId, const SpellSlotId &slot, const SpontaneousSpellConsumptionDefinition &definition)
     {
-        return castAndRecheck(feats_, [&] { return castingAs<SpontaneousSpellcasting>(spellcastings_, castingId).consume(slot, definition); });
+        return castAndUpdate([this] { update(); }, [&] { return castingAs<SpontaneousSpellcasting>(spellcastings_, castingId).consume(slot, definition); });
     }
 
     SpellCastResult CharacterSheet::consumeFlexibleSpell(std::string_view castingId, const SpellSlotId &slot, const FlexibleSpellConsumptionDefinition &definition)
     {
-        return castAndRecheck(feats_, [&] { return castingAs<FlexibleSpellcasting>(spellcastings_, castingId).consume(slot, definition); });
+        return castAndUpdate([this] { update(); }, [&] { return castingAs<FlexibleSpellcasting>(spellcastings_, castingId).consume(slot, definition); });
     }
 
     void CharacterSheet::clearSpellSlot(std::string_view castingId, const SpellSlotId &slot)
@@ -216,13 +216,13 @@ namespace golarion
         else if (auto *spontaneous = dynamic_cast<SpontaneousSpellcasting *>(&casting)) spontaneous->clear(slot);
         else if (auto *flexible = dynamic_cast<FlexibleSpellcasting *>(&casting)) flexible->clearSlot(slot);
         else throw std::invalid_argument("unknown spellcasting mode");
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::clearFlexiblePreparation(std::string_view castingId, const SpellSlotId &preparation)
     {
         castingAs<FlexibleSpellcasting>(spellcastings_, castingId).clearPreparation(preparation);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::resetSpellSlots(std::string_view castingId)
@@ -232,7 +232,7 @@ namespace golarion
         else if (auto *spontaneous = dynamic_cast<SpontaneousSpellcasting *>(&casting)) spontaneous->load({});
         else if (auto *flexible = dynamic_cast<FlexibleSpellcasting *>(&casting)) flexible->load({});
         else throw std::invalid_argument("unknown spellcasting mode");
-        feats_.recheckPrerequisites();
+        update();
     }
 
     int CharacterSheet::spellPreparationSlotCount(std::string_view castingId, const SpellSlotId &slot, const SpellPreparationDefinition &definition)
@@ -314,6 +314,7 @@ namespace golarion
         feats_.setLevel(level());
         hitPoints_.connectConditionEntries();
         inventory_.emplace(resourceManager_, itemCatalog_);
+        update();
     }
 
     CharacterSheet::CharacterSheet(const CharacterSheetSaveData &data, const ClassDefinitionManager &classDefinitions) : CharacterSheet(classDefinitions)
@@ -367,10 +368,9 @@ namespace golarion
         feats_.load(data.feats);
         hitPoints_.load(data.hitPoints);
         languages_.load(data.languages);
-        hitPoints_.reconcileConditionEntries();
-        feats_.recheckPrerequisites();
         if (data.formatVersion >= 27) spellcastings_.load(data.spellcastings);
         if (data.formatVersion >= 29) grantedSpells_.load(data.grantedSpells);
+        update();
     }
 
     CharacterSheet CharacterSheet::load(const std::filesystem::path &path, const ClassDefinitionManager &classDefinitions)
@@ -388,7 +388,7 @@ namespace golarion
         identity_.setName(name);
     }
 
-    SpellCastResult CharacterSheet::consumeGrantedSpell(std::string_view id) { return castAndRecheck(feats_, [&] { return grantedSpells_.consume(id); }); }
+    SpellCastResult CharacterSheet::consumeGrantedSpell(std::string_view id) { return castAndUpdate([this] { update(); }, [&] { return grantedSpells_.consume(id); }); }
     void CharacterSheet::refillGrantedSpell(std::string_view id) { grantedSpells_.refill(id); }
     void CharacterSheet::restoreGrantedSpell(std::string_view id, int amount) { grantedSpells_.restore(id, amount); }
     void CharacterSheet::refillItemUsagePool(std::string_view itemId, std::string_view poolId) { inventory_->refillUsagePool(itemId, poolId); }
@@ -402,13 +402,13 @@ namespace golarion
     void CharacterSheet::setAlignment(std::optional<Alignment> alignment)
     {
         identity_.setAlignment(alignment);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::setDeity(std::optional<std::string> deity)
     {
         identity_.setDeity(std::move(deity));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::setHomeland(std::optional<std::string> homeland)
@@ -424,7 +424,7 @@ namespace golarion
     void CharacterSheet::setAge(std::optional<int> age)
     {
         identity_.setAge(age);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::setHeightCentimeters(std::optional<int> heightCentimeters)
@@ -435,7 +435,7 @@ namespace golarion
     void CharacterSheet::setWeightGrams(std::optional<std::int64_t> weightGrams)
     {
         identity_.setWeightGrams(weightGrams);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::setHair(std::optional<std::string> hair)
@@ -456,13 +456,13 @@ namespace golarion
     void CharacterSheet::setRace(std::string_view raceDefinitionId)
     {
         race_.setRace(raceDefinitionId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::clearRace()
     {
         race_.clearRace();
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addCustomFeatDefinition(FeatDefinition definition)
@@ -478,21 +478,39 @@ namespace golarion
     void CharacterSheet::removeExtraFeatSlot(std::string_view slotId)
     {
         feats_.removeExtraSlot(slotId);
+        update();
     }
 
     void CharacterSheet::selectFeat(std::string_view slotId, std::string_view featId, FeatChoices choices)
     {
         feats_.selectFeat(slotId, featId, std::move(choices));
+        update();
     }
 
     void CharacterSheet::removeFeat(std::string_view slotId)
     {
         feats_.removeFeat(slotId);
+        update();
+    }
+
+    void CharacterSheet::update(bool initializeHitPoints)
+    {
+        // A feat can change maximum HP; unconsciousness can in turn change Dexterity.
+        for (int pass = 0; pass < 16; ++pass)
+        {
+            feats_.recheckPrerequisites();
+            if (!hitPoints_.reconcileConditionEntries(initializeHitPoints))
+            {
+                encumbrance_.synchronizeEffects();
+                return;
+            }
+        }
+        throw std::logic_error("feat and hit point conditions do not converge");
     }
 
     void CharacterSheet::recheckFeatPrerequisites()
     {
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addLanguage(std::string_view languageId, LanguageOrigin origin)
@@ -508,30 +526,25 @@ namespace golarion
     void CharacterSheet::selectAlternateRacialFeature(std::string_view featureId)
     {
         race_.selectAlternateFeature(featureId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeAlternateRacialFeature(std::string_view featureId)
     {
         race_.removeAlternateFeature(featureId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::setRacialChoice(std::string_view elementId, std::string_view choiceId, std::vector<std::string> optionIds)
     {
         race_.setChoice(elementId, choiceId, std::move(optionIds));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::setAbilityBaseValue(AbilityType type, int baseValue)
     {
         ability(type).setBaseValue(baseValue);
-        if (type == AbilityType::Constitution)
-        {
-            hitPoints_.initializeConditionEntries();
-        }
-        feats_.recheckPrerequisites();
-        if (type == AbilityType::Intelligence) languages_.refreshReminders();
+        update(type == AbilityType::Constitution);
     }
 
     void CharacterSheet::addTemporaryHitPoints(std::string source, int amount)
@@ -542,7 +555,7 @@ namespace golarion
     void CharacterSheet::heal(int amount)
     {
         hitPoints_.heal(amount);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeTemporaryHitPoints(std::string_view source)
@@ -553,44 +566,43 @@ namespace golarion
     void CharacterSheet::damage(int amount, DamageLethality lethality)
     {
         hitPoints_.damage(amount, lethality);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::setSkillRanks(SkillType type, int ranks)
     {
         skills_.setRanks(type, ranks);
-        languages_.refreshReminders();
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addSkillSpecialization(SkillType type, const SkillSpecializationDefinition &definition)
     {
         skills_.addSpecialization(type, definition);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeSkillSpecialization(SkillType type, const std::string &specializationId)
     {
         skills_.removeSpecialization(type, specializationId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::setSkillSpecializationRanks(SkillType type, const std::string &specializationId, int ranks)
     {
         skills_.setSpecializationRanks(type, specializationId, ranks);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addCustomClassSkill(SkillType type, std::optional<std::string> specializationId)
     {
         skills_.addCustomClassSkill(type, std::move(specializationId));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeCustomClassSkill(SkillType type, std::optional<std::string> specializationId)
     {
         skills_.removeCustomClassSkill(type, std::move(specializationId));
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::createAttack(const AttackDefinition &definition)
@@ -626,27 +638,25 @@ namespace golarion
     void CharacterSheet::addCondition(ConditionEntry entry)
     {
         conditionManager_.addManualEntry(std::move(entry));
-        hitPoints_.reconcileConditionEntries();
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeCondition(std::string_view entryId)
     {
         conditionManager_.removeManualEntry(entryId);
-        hitPoints_.reconcileConditionEntries();
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addMoney(CoinDenomination denomination, int quantity, std::string_view containerId)
     {
         inventory_->addMoney(denomination, quantity, containerId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeMoney(CoinDenomination denomination, int quantity, std::string_view containerId)
     {
         inventory_->removeMoney(denomination, quantity, containerId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     CharacterSheetView CharacterSheet::toView()
@@ -656,10 +666,8 @@ namespace golarion
 
     CharacterSheetView CharacterSheet::toView(const StrikeCalculationContext &strikeContext)
     {
-        languages_.refreshReminders();
-        hitPoints_.reconcileConditionEntries();
-        feats_.recheckPrerequisites();
-        EncumbranceView encumbranceView = encumbrance_.toView();
+        auto reminders = reminderManager_.toView();
+        languages_.appendReminders(reminders);
         std::vector<AbilityView> abilityViews;
         abilityViews.reserve(abilities_.size());
 
@@ -675,7 +683,7 @@ namespace golarion
             .languages = languages_.toView(),
             .grantedSpells = grantedSpells_.toView(),
             .actions = actionManager_.toView(),
-            .reminders = reminderManager_.toView(),
+            .reminders = std::move(reminders),
             .abilities = std::move(abilityViews),
             .baseAttackBonus = baseAttackBonus_.toView(),
             .strikes = strikes_.toView(strikeContext),
@@ -690,7 +698,7 @@ namespace golarion
             .skills = skills_.toView(),
             .movement = movement_.toView(),
             .carryingCapacity = carryingCapacity_.toView(),
-            .encumbrance = std::move(encumbranceView),
+            .encumbrance = encumbrance_.toView(),
             .inventory = inventory_->toView(),
             .size = sizeManager_.toView(),
             .conditions = conditionManager_.toView(),
@@ -757,13 +765,13 @@ namespace golarion
     void CharacterSheet::addClassArchetype(CharacterClassType type, const std::string &archetypeId)
     {
         classes_.addArchetype(type, archetypeId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::removeClassArchetype(CharacterClassType type, const std::string &archetypeId)
     {
         classes_.removeArchetype(type, archetypeId);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::addClassLevel(CharacterClassType type, std::optional<int> hitDieResult)
@@ -773,15 +781,14 @@ namespace golarion
         classes_.addLevel(type, hitDieResult);
         legacyFirstLevelFeatSlot_ = false;
         feats_.setLevel(level());
-        if (hitDieResult) hitPoints_.initializeConditionEntries();
-        else hitPoints_.reconcileConditionEntries();
+        update(hitDieResult.has_value());
     }
 
     void CharacterSheet::removeClassLevel(CharacterClassType type)
     {
         classes_.removeLevel(type);
         feats_.setLevel(level());
-        hitPoints_.reconcileConditionEntries();
+        update();
     }
 
     void CharacterSheet::setFavoredClass(CharacterClassType type) { setFavoredClasses({type}); }
@@ -789,41 +796,37 @@ namespace golarion
     void CharacterSheet::setFavoredClasses(std::set<CharacterClassType> types)
     {
         classes_.setFavoredClasses(std::move(types));
-        feats_.recheckPrerequisites();
-        hitPoints_.reconcileConditionEntries();
+        update();
     }
 
     void CharacterSheet::selectFavoredClassBonus(CharacterClassType type, int classLevel, std::string optionId)
     {
         classes_.selectFavoredClassBonus(type, classLevel, std::move(optionId));
-        feats_.recheckPrerequisites();
-        hitPoints_.initializeConditionEntries();
+        update(true);
     }
 
     void CharacterSheet::clearFavoredClassBonus(CharacterClassType type, int classLevel)
     {
         classes_.clearFavoredClassBonus(type, classLevel);
-        feats_.recheckPrerequisites();
-        hitPoints_.reconcileConditionEntries();
+        update();
     }
 
     void CharacterSheet::setClassHitDieResult(CharacterClassType type, int classLevel, int result)
     {
         classes_.setHitDieResult(type, classLevel, result);
-        feats_.recheckPrerequisites();
-        hitPoints_.initializeConditionEntries();
+        update(true);
     }
 
     void CharacterSheet::selectClassOption(CharacterClassType type, const ClassOptionDefinition &definition)
     {
         classes_.selectOption(type, definition);
-        feats_.recheckPrerequisites();
+        update();
     }
 
     void CharacterSheet::unselectClassOption(CharacterClassType type, const ClassOptionDefinition &definition)
     {
         classes_.unselectOption(type, definition);
-        feats_.recheckPrerequisites();
+        update();
     }
     std::vector<PendingChoice> CharacterSheet::pendingChoices()
     {

@@ -1413,8 +1413,9 @@ void SheetController::setItemQuantity(const QString &itemId, int quantity)
 
 void SheetController::mergeCoinStacks(const QString &sourceId, const QString &targetId)
 {
+    if (!previousInputs_) return;
     applySheetTransaction([&](auto &candidate) {
-        const auto inventory = sheet_->toView().inventory;
+        const auto &inventory = previousInputs_->view.inventory;
         const auto &source = findInventoryItem(inventory, sourceId);
         const auto &target = findInventoryItem(inventory, targetId);
         if (source.id == target.id || !source.coinDenomination || source.itemDefinitionId != target.itemDefinitionId
@@ -1427,8 +1428,9 @@ void SheetController::mergeCoinStacks(const QString &sourceId, const QString &ta
 
 void SheetController::splitCoinStack(const QString &itemId, int quantity)
 {
+    if (!previousInputs_) return;
     applySheetTransaction([&](auto &candidate) {
-        const auto inventory = sheet_->toView().inventory;
+        const auto &inventory = previousInputs_->view.inventory;
         const auto &item = findInventoryItem(inventory, itemId);
         if (!item.coinDenomination || quantity <= 0 || quantity >= item.quantity)
             throw std::invalid_argument("invalid coin split");
@@ -1488,8 +1490,9 @@ void SheetController::equipItem(const QString &itemId, const QString &replacedId
         applySheetChange([&] { sheet_->equipItem(itemId.toStdString()); }, failure);
         return;
     }
+    if (!previousInputs_) return;
     applySheetTransaction([&](auto &candidate) {
-        const auto inventory = sheet_->toView().inventory;
+        const auto &inventory = previousInputs_->view.inventory;
         const auto &item = findInventoryItem(inventory, itemId);
         const auto &replaced = findInventoryItem(inventory, replacedId);
         if (item.equipped || !replaced.equipped || !item.equipmentSlot || item.equipmentSlot != replaced.equipmentSlot)
@@ -1617,9 +1620,10 @@ void SheetController::removeClassLevel(int type)
 
 void SheetController::setFavoredClass(int type, bool favored)
 {
+    if (!previousInputs_) return;
     applySheetChange([&] {
         const auto classType = classTypeFromInt(type);
-        auto selected = sheet_->toView().classes.favoredClasses.selectedClasses;
+        auto selected = previousInputs_->view.classes.favoredClasses.selectedClasses;
         if (favored) selected.insert(classType);
         else selected.erase(classType);
         sheet_->setFavoredClasses(std::move(selected));

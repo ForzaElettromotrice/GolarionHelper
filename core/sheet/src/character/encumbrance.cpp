@@ -153,7 +153,6 @@ namespace golarion
 
     EncumbranceView Encumbrance::toView()
     {
-        synchronizeEffects();
         const Resolution resolution = resolve();
         const LoadDefinition &loadDefinition = definition(resolution.category);
         std::vector<CarriedWeightView> weightViews;

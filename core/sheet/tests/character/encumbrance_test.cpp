@@ -166,10 +166,11 @@ int main()
     assert(movementGrantView("steadyLand").run.effectiveMultiplier == 3);
 
     resourceManager.addModifier(CarryingCapacityStrengthResource, Modifier({.type = ModifierType::Bonus, .source = "Forza da soma", .description = "Forza effettiva per il trasporto", .bonusType = BonusType::Enhancement, .expression = "8"}));
+    encumbrance.synchronizeEffects();
+    assert(!armorClass.maximumDexterityBonus().has_value());
     view = encumbrance.toView();
     assert(view.category == LoadCategory::Light);
     assert(view.lightLoadMaxGrams == 50000);
-    assert(!armorClass.maximumDexterityBonus().has_value());
     assert(skillView(SkillType::Acrobatics).abilityOptions[0].totalValue == 2);
     assert(movementGrantView("burdenedLand").effectiveUnits == 6);
     assert(movementGrantView("burdenedLand").run.effectiveMultiplier == 4);

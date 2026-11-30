@@ -57,6 +57,7 @@ namespace golarion
         Encumbrance(Encumbrance &&) = delete;
         Encumbrance &operator=(Encumbrance &&) = delete;
 
+        void synchronizeEffects();
         EncumbranceView toView();
 
     private:
@@ -68,7 +69,6 @@ namespace golarion
         };
 
         Resolution resolve();
-        void synchronizeEffects();
         void applyEffects(LoadCategory category);
         void clearEffects();
         void addWeight(CarriedWeight weight);

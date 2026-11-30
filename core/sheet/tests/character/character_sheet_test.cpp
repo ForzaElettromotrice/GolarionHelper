@@ -34,6 +34,35 @@ int main()
     using namespace golarion;
 
     {
+        CharacterSheet sheet;
+        sheet.setAbilityBaseValue(AbilityType::Constitution, 10);
+        sheet.addEnhancementGroup({"vitality", "Vitalità", {ContributionEffectDefinition{"hp", "hp.max", "20"}}});
+        sheet.damage(15, DamageLethality::Lethal);
+        assert(!sheet.toSaveData().hitPoints.dead);
+        sheet.setEnhancementGroupActive("vitality", false);
+        assert(sheet.toSaveData().hitPoints.dead);
+        sheet.setEnhancementGroupActive("vitality", true);
+        assert(sheet.toView().hitPoints.current == 5);
+        assert(sheet.toSaveData().hitPoints.dead);
+    }
+
+    {
+        const ClassDefinitionManager catalog({test::levelOnlyClassDefinition()});
+        CharacterSheet sheet(catalog);
+        test::advanceSheetFixture(sheet, CharacterClassType::Fighter, 8);
+        sheet.addCustomFeatDefinition({.id = "alert", .name = "Vigile", .description = "Prova", .types = {FeatType::General},
+            .requirements = {{"Destrezza positiva", "@dex > 0"}}});
+        sheet.selectFeat("base.feat.level1", "alert");
+        sheet.addEnhancementGroup({"vitality", "Vitalità", {ContributionEffectDefinition{"hp", "hp.max", "20"}}});
+        sheet.damage(10, DamageLethality::NonLethal);
+        assert(sheet.toView().feats.feats.front().active);
+        sheet.setEnhancementGroupActive("vitality", false);
+        assert(!sheet.toView().feats.feats.front().active);
+        sheet.setEnhancementGroupActive("vitality", true);
+        assert(sheet.toView().feats.feats.front().active);
+    }
+
+    {
         const ClassDefinitionManager raceClassCatalog({test::levelOnlyClassDefinition()});
         CharacterSheet raceSheet(raceClassCatalog);
         CharacterSheetView raceView = raceSheet.toView();

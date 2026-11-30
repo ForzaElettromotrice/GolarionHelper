@@ -41,8 +41,7 @@ namespace golarion
         friend class CharacterSheet;
 
         void connectConditionEntries();
-        void initializeConditionEntries();
-        void reconcileConditionEntries();
+        bool reconcileConditionEntries(bool initialize = false);
         void setConditionEntryActive(bool shouldBeActive, std::string_view entryId, std::string_view conditionId, std::string_view source, bool &isActive);
         int maxValue();
         void load(const HitPointsSaveData &data);

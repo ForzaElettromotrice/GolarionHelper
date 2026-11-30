@@ -8,22 +8,11 @@
 #include <cassert>
 #include <stdexcept>
 
-// Test-local catalog implementation: do not add synthetic feats to the shipped catalog.
-namespace golarion
+namespace
 {
-    FeatDefinitionManager &FeatDefinitionManager::instance()
-    {
-        static FeatDefinitionManager manager;
-        return manager;
-    }
+    using namespace golarion;
 
-    bool FeatDefinitionManager::contains(std::string_view id)
-    {
-        try { get(id); return true; }
-        catch (const std::invalid_argument &) { return false; }
-    }
-
-    const FeatDefinition &FeatDefinitionManager::get(std::string_view id)
+    const auto &fixtureDefinitions()
     {
         static const FeatDefinition fixture{
             .id = "test", .name = "Talento di prova", .description = "Descrizione", .types = {FeatType::Combat},
@@ -90,9 +79,7 @@ namespace golarion
             definitions.emplace(sheetFeat.id, sheetFeat);
             return definitions;
         }();
-        const auto found = catalog.find(std::string(id));
-        if (found == catalog.end()) throw std::invalid_argument("unknown test feat");
-        return found->second;
+        return catalog;
     }
 }
 
@@ -106,7 +93,9 @@ int main()
     bool exempt = false;
     resources.registerTarget("strength", [&] { return strength; });
     resources.registerTarget("dexterity", [&] { return dexterity; });
-    Feats feats(resources);
+    FeatCatalog catalog;
+    for (const auto &[id, definition] : fixtureDefinitions()) catalog.add(definition);
+    Feats feats(resources, &catalog);
     resources.addToCollection(FeatSlotsResource, FeatSlot{
         .id = "slot", .source = "Fonte",
         .exempts = [&](const auto &, const auto &) { return exempt; }
@@ -278,7 +267,7 @@ int main()
         ownedResources.registerEnhanceableResource("initiative");
         ownedResources.registerTarget("strength", [] { return 13; });
         {
-            Feats owned(ownedResources);
+            Feats owned(ownedResources, &catalog);
             owned.setLevel(1);
             owned.selectFeat("base.feat.level1", "nested");
             for (const auto &slot : owned.toView().slots)
@@ -297,7 +286,7 @@ int main()
         nestedResources.registerTarget("conMod", [] { return 0; });
         nestedResources.registerTarget("strength", [&] { return strength; });
         FavoredClasses favored(nestedResources);
-        Feats nestedFeats(nestedResources);
+        Feats nestedFeats(nestedResources, &catalog);
         Classes classes(nestedResources, favored, classCatalog);
         classes.addLevel(CharacterClassType::Fighter, 4);
         classes.addLevel(CharacterClassType::Fighter, 4);
@@ -323,6 +312,7 @@ int main()
         // Destruction also removes source-owned slots without recursively reactivating the provider.
     }
     CharacterSheet sheet(classCatalog);
+    sheet.addCustomFeatDefinition(fixtureDefinitions().at("sheet"));
     test::advanceSheetFixture(sheet, CharacterClassType::Fighter);
     sheet.setAbilityBaseValue(AbilityType::Strength, 13);
     sheet.selectFeat("base.feat.level1", "sheet");

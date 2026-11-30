@@ -367,7 +367,9 @@ int main()
             assert(resourceManager.modifierSetView(resource).modifiers.empty());
         }
         assert(movement.toView().grants.empty());
-        languages.refreshReminders();
+        RemindersView languageReminders;
+        languages.appendReminders(languageReminders);
+        assert(languageReminders.messages.empty());
         assert(reminderManager.toView().messages.empty());
         assert(!sizeManager.toView().base.has_value());
         race.load(coreSave);

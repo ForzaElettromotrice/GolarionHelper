@@ -164,6 +164,7 @@ namespace golarion
     private:
         static constexpr std::size_t AbilityCount = 6;
 
+        void update(bool initializeHitPoints = false);
         AbilityScore &ability(AbilityType type);
 
         ResourceManager resourceManager_;

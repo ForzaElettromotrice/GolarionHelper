@@ -13,6 +13,7 @@
 namespace golarion
 {
     class ResourceManager;
+    struct RemindersView;
     inline constexpr std::string_view SpokenLanguagesResource = "languages.spoken";
     inline constexpr std::string_view LanguageOptionsResource = "languages.options";
 
@@ -43,7 +44,7 @@ namespace golarion
 
         void add(std::string_view languageId, LanguageOrigin origin);
         void remove(std::string_view languageId);
-        void refreshReminders();
+        void appendReminders(RemindersView &view) const;
         LanguagesView toView() const;
         LanguagesData toData() const;
         void load(const LanguagesData &data);
@@ -65,6 +66,5 @@ namespace golarion
         std::map<std::string, LanguageGrant> grants_;
         std::map<std::string, LanguageOptionsGrant> options_;
         std::map<std::string, LanguageOrigin> learned_;
-        std::set<std::string> reminderIds_;
     };
 }

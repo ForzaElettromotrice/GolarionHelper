@@ -1,7 +1,7 @@
 #include "golarion/character/languages.hpp"
 #include "golarion/character/ability.hpp"
 
-#include "golarion/character/reminder.hpp"
+#include "golarion/view/reminders_view.hpp"
 #include "golarion/resource/resource_manager.hpp"
 #include "golarion/util/string_utils.hpp"
 
@@ -29,7 +29,6 @@ namespace golarion
 
     Languages::~Languages()
     {
-        for (const auto &id : reminderIds_) resources_.removeFromCollection(ReminderEntriesResource, id);
         resources_.unregisterCollectionResource(SpokenLanguagesResource);
         resources_.unregisterCollectionResource(LanguageOptionsResource);
     }
@@ -72,13 +71,11 @@ namespace golarion
         entry.languageIds = std::move(ids);
         const auto id = entry.id;
         if (!options_.emplace(id, std::move(entry)).second) throw std::invalid_argument("language options are already registered");
-        refreshReminders();
     }
 
     void Languages::revokeOptions(std::string_view id)
     {
         if (!options_.erase(normalize(id))) throw std::invalid_argument("language options are not registered");
-        refreshReminders();
     }
 
     void Languages::add(std::string_view languageId, LanguageOrigin origin)
@@ -94,13 +91,11 @@ namespace golarion
         }
         if (!allowed(id, origin)) throw std::invalid_argument("language is not allowed for this origin: " + id);
         learned_.emplace(id, origin);
-        refreshReminders();
     }
 
     void Languages::remove(std::string_view languageId)
     {
         if (!learned_.erase(normalize(languageId))) throw std::invalid_argument("language is not learned");
-        refreshReminders();
     }
 
     void Languages::grant(LanguageGrant entry)
@@ -141,27 +136,18 @@ namespace golarion
         return view;
     }
 
-    void Languages::refreshReminders()
+    void Languages::appendReminders(RemindersView &view) const
     {
-        std::map<std::string, std::string> messages;
         for (const auto origin : {LanguageOrigin::Intelligence, LanguageOrigin::Linguistics})
         {
             const auto total = static_cast<std::size_t>(capacity(origin));
             const auto spent = used(origin);
-            const std::string key = origin == LanguageOrigin::Intelligence ? "languages.intelligence" : "languages.linguistics";
             const std::string label = origin == LanguageOrigin::Intelligence ? "Intelligenza" : "Linguistica";
-            if (spent < total) messages[key] = "Lingue ancora da scegliere tramite " + label + ": " + std::to_string(total - spent) + ".";
-            else if (spent > total) messages[key] = "Lingue scelte tramite " + label + " oltre la quota disponibile: " + std::to_string(spent - total) + ".";
+            if (spent < total) view.messages.push_back("Lingue ancora da scegliere tramite " + label + ": " + std::to_string(total - spent) + ".");
+            else if (spent > total) view.messages.push_back("Lingue scelte tramite " + label + " oltre la quota disponibile: " + std::to_string(spent - total) + ".");
         }
         for (const auto &[id, origin] : learned_)
-            if (!allowed(id, origin)) messages["languages.invalid." + id] = "La lingua " + id + " non è più consentita per l'origine scelta.";
-        for (const auto &id : reminderIds_) resources_.removeFromCollection(ReminderEntriesResource, id);
-        reminderIds_.clear();
-        for (const auto &[id, message] : messages)
-        {
-            resources_.addToCollection(ReminderEntriesResource, Reminder({id, message}));
-            reminderIds_.insert(id);
-        }
+            if (!allowed(id, origin)) view.messages.push_back("La lingua " + id + " non è più consentita per l'origine scelta.");
     }
 
     LanguagesData Languages::toData() const
@@ -184,7 +170,6 @@ namespace golarion
         }
         // Preserve selections after external quota/policy changes; report them instead of losing data.
         learned_ = std::move(learned);
-        refreshReminders();
     }
     std::vector<PendingChoice> Languages::pendingChoices() const
     {
