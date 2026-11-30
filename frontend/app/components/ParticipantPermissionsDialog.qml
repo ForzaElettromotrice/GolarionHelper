@@ -105,7 +105,7 @@ Dialog {
                         { flag: 1, label: qsTr("Permission1") },
                         { flag: 2, label: qsTr("Permission2") },
                         { flag: 4, label: qsTr("Permission3") },
-                        { flag: 8, label: qsTr("Permission4") },
+                        { flag: 8, label: qsTr("Gestire le schede") },
                         { flag: 16, label: qsTr("Permission5") },
                         { flag: 32, label: qsTr("Gestire i permessi") }
                     ]

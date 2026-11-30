@@ -5,6 +5,7 @@ set(app_qml_files
     pages/SavedSheetsPage.qml
     components/ParticipantPermissionsDialog.qml
     components/ParticipantsPanel.qml
+    components/SessionSheetsPanel.qml
 )
 foreach(file IN LISTS app_qml_files)
     get_filename_component(resource_name "${file}" NAME)

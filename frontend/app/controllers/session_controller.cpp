@@ -137,6 +137,85 @@ SessionController::SessionController(QString campaignDirectory, std::function<bo
     loadCampaigns();
     pollTimer_.setInterval(50);
     connect(&pollTimer_, &QTimer::timeout, this, &SessionController::pollSession);
+    subscription_ = session_.subscribe([this](SessionEvent event) {
+        QMetaObject::invokeMethod(this, [this, event] {
+            switch (event)
+            {
+                case SessionEvent::SheetListUpdated: refreshSheetList(); break;
+            }
+        }, Qt::QueuedConnection);
+    });
+}
+
+SessionController::~SessionController()
+{
+    session_.unsubscribe(subscription_);
+    // Hosting starts asynchronously and may still be connecting the local client.
+    if (hostingReply_.valid()) hostingReply_.wait();
+    session_.disconnectFromHost();
+}
+
+void SessionController::refreshSheetList()
+{
+    // Read the current connection, never a snapshot captured by an old queued notification.
+    auto current = session_.toView<SessionSection::Sheets>();
+    if (sheetList_ == current) return;
+    sheetList_ = std::move(current);
+    emit sheetListChanged();
+}
+
+void SessionController::updateSheetPermission(bool allowed)
+{
+    if (canManageSheets_ == allowed) return;
+    canManageSheets_ = allowed;
+    emit canManageSheetsChanged();
+}
+
+void SessionController::createSessionSheet(const QString &name, const QString &folderId) { requestSheetCreation(name, folderId, false); }
+void SessionController::createSessionFolder(const QString &name, const QString &parentId) { requestSheetCreation(name, parentId, true); }
+
+void SessionController::requestSheetCreation(const QString &name, const QString &parentId, bool folder)
+{
+    if (!session_.toView<SessionSection::Permissions>().value_or(PermissionSet{}).hasAll(Permission::ManageSheets))
+    {
+        setErrorMessage(tr("Non hai il permesso di gestire le schede."));
+        return;
+    }
+    if (name.trimmed().isEmpty()) { setErrorMessage(tr("Inserisci un nome.")); return; }
+    nlohmann::json payload{{"name", name.trimmed().toStdString()}};
+    if (!parentId.isEmpty()) payload[folder ? "parentId" : "folderId"] = parentId.toStdString();
+    try
+    {
+        sheetCreationReplies_.push_back(session_.sendCommand(folder ? "sheets.folders.create" : "sheets.create", std::move(payload)));
+        clearError();
+    }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile inviare la richiesta di creazione.")); }
+}
+
+void SessionController::pollSheetCreation()
+{
+    using namespace std::chrono_literals;
+    bool failed = false;
+    std::erase_if(sheetCreationReplies_, [&failed](auto &reply) {
+        if (reply.wait_for(0ms) != std::future_status::ready) return false;
+        try { reply.get(); }
+        catch (const std::exception &) { failed = true; }
+        return true;
+    });
+    if (failed) setErrorMessage(tr("La creazione non è riuscita. Verifica la cartella e i permessi."));
+}
+
+QVariantMap SessionController::sheetList() const
+{
+    if (!sheetList_) return {};
+    QVariantList folders, sheets;
+    for (const auto &folder : sheetList_->folders)
+        folders.append(QVariantMap{{"id", QString::fromStdString(folder.id)}, {"name", QString::fromStdString(folder.name)},
+            {"parentId", folder.parentId ? QVariant(QString::fromStdString(*folder.parentId)) : QVariant{}}});
+    for (const auto &sheet : sheetList_->sheets)
+        sheets.append(QVariantMap{{"id", QString::fromStdString(sheet.id)}, {"name", QString::fromStdString(sheet.name)},
+            {"folderId", sheet.folderId ? QVariant(QString::fromStdString(*sheet.folderId)) : QVariant{}}});
+    return {{"folders", folders}, {"sheets", sheets}};
 }
 
 QVariantList SessionController::campaigns() const
@@ -485,12 +564,14 @@ void SessionController::pollHosting()
         {
             hosting_.emplace(std::move(result));
             const auto client = session_.toView();
+            updateSheetPermission(client.permissions.value_or(PermissionSet{}).hasAll(Permission::ManageSheets));
             if (client.participants) updateParticipants(*client.participants, client.userId, true);
             pollTimer_.start();
             emit hostingChanged();
         }
         else
         {
+            refreshSheetList();
             setErrorMessage(result.error);
         }
     }
@@ -508,6 +589,9 @@ void SessionController::stopHosting()
     permissionsReply_ = {};
     clearError();
     session_.disconnectFromHost();
+    refreshSheetList();
+    updateSheetPermission(false);
+    sheetCreationReplies_.clear();
     try { hosting_->session->stopHosting(); }
     catch (const std::exception &) { setErrorMessage(tr("Si è verificato un errore durante l’arresto dell’host.")); }
     hosting_.reset();
@@ -586,6 +670,9 @@ void SessionController::disconnectSession()
     pollTimer_.stop();
     permissionsReply_ = {};
     session_.disconnectFromHost();
+    refreshSheetList();
+    updateSheetPermission(false);
+    sheetCreationReplies_.clear();
     setParticipants({});
     activeName_.clear();
     emit activeNameChanged();
@@ -611,6 +698,8 @@ void SessionController::pollSession()
         }
         else
         {
+            updateSheetPermission(client.permissions.value_or(PermissionSet{}).hasAll(Permission::ManageSheets));
+            pollSheetCreation();
             if (client.participants)
                 updateParticipants(*client.participants, client.userId, client.permissions.value_or(PermissionSet{}).hasAll(Permission::ChangePermissions));
             pollParticipantPermissions();
@@ -673,6 +762,7 @@ void SessionController::finishAdmission(const QString &name)
         return;
     }
     activeName_ = QString::fromStdString(campaign.toView().name);
+    updateSheetPermission(client.permissions.value_or(PermissionSet{}).hasAll(Permission::ManageSheets));
     pending_.reset();
     if (client.participants)
         updateParticipants(*client.participants, client.userId, client.permissions.value_or(PermissionSet{}).hasAll(Permission::ChangePermissions));
@@ -687,6 +777,7 @@ void SessionController::failAdmission(const QString &message)
 {
     pollTimer_.stop();
     session_.disconnectFromHost();
+    refreshSheetList();
     pending_.reset();
     setErrorMessage(message);
     emit busyChanged();

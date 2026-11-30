@@ -16,7 +16,9 @@
 #include <QTcpServer>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QThread>
 
+#include <atomic>
 #include <chrono>
 #include <filesystem>
 #include <mutex>
@@ -39,6 +41,7 @@ private slots:
     void forgetsOnlySelectedMembership();
     void requiresExplicitConfirmationInCampaignList();
     void editsParticipantPermissionsOnSave();
+    void sessionSheetTreeMenu();
     void hostsAndRestoresPlayer_data();
     void hostsAndRestoresPlayer();
 };
@@ -75,7 +78,12 @@ void SessionControllerTest::restoresMembershipAfterRestart()
         registerName(host);
         const auto hostAddress = QStringLiteral("127.0.0.1:%1").arg(host.startHosting("127.0.0.1", 0));
         const auto code = QString::fromStdString(host.getSessionCode());
+        std::atomic<bool> wrongThread = false;
         SessionController controller(campaignDirectory);
+        connect(&controller, &SessionController::sheetListChanged, &controller, [&] {
+            if (QThread::currentThread() != controller.thread()) wrongThread = true;
+        }, Qt::DirectConnection);
+        QVERIFY(controller.sheetList().isEmpty());
         QVERIFY(controller.campaigns().isEmpty());
 
         controller.enter(hostAddress, code == QStringLiteral("AAAAA") ? QStringLiteral("BBBBB") : QStringLiteral("AAAAA"), -1, QStringLiteral("Giulia"));
@@ -100,7 +108,22 @@ void SessionControllerTest::restoresMembershipAfterRestart()
         QCOMPARE(controller.campaigns().size(), 1);
         QCOMPARE(QDir(campaignDirectory).entryList(QDir::Files).size(), 1);
 
+        QTRY_VERIFY(controller.sheetList().contains("sheets"));
+        QVERIFY(controller.sheetList().value("sheets").toList().isEmpty());
+        UserId recipient;
+        {
+            const std::lock_guard lock(observedMutex);
+            recipient = observedUsers.at(0);
+        }
+        QVERIFY(host.sendEvent(recipient, "sheets.list", {{"folders", {{{"id", "f"}, {"name", "Alleati"}}}},
+            {"sheets", {{{"id", "s"}, {"name", "Merisiel"}, {"folderId", "f"}}}}}));
+        QTRY_COMPARE(controller.sheetList().value("sheets").toList().size(), 1);
+        QCOMPARE(controller.sheetList().value("sheets").toList().front().toMap().value("folderId").toString(), QStringLiteral("f"));
+        QCOMPARE(controller.sheetList().value("folders").toList().front().toMap().value("name").toString(), QStringLiteral("Alleati"));
+        QVERIFY(!wrongThread);
         controller.disconnectSession();
+        QCoreApplication::processEvents();
+        QVERIFY(controller.sheetList().isEmpty());
         QVERIFY(controller.activeName().isEmpty());
         QVERIFY(controller.participants().isEmpty());
         QCOMPARE(controller.campaigns().size(), 1);
@@ -469,7 +492,7 @@ void SessionControllerTest::editsParticipantPermissionsOnSave()
     const auto backup = archive + QStringLiteral(".backup");
     QVERIFY(QFile::rename(archive, backup));
     QVERIFY(QDir().mkdir(archive));
-    click(findItem(QStringLiteral("Permission4")));
+    click(findItem(QStringLiteral("Gestire le schede")));
     click(findItem(QStringLiteral("Salva")));
     QTRY_VERIFY(!dialog->property("requestError").toString().isEmpty());
     QVERIFY(dialog->property("visible").toBool());
@@ -482,6 +505,63 @@ void SessionControllerTest::editsParticipantPermissionsOnSave()
     open(46);
     host.stopHosting();
     QTRY_VERIFY(!dialog->property("visible").toBool());
+}
+
+void SessionControllerTest::sessionSheetTreeMenu()
+{
+    QTemporaryDir data;
+    SessionController host(data.filePath("host")), player(data.filePath("player"));
+    QVERIFY(host.createHostedCampaign("Campagna"));
+    host.openHostedCampaign(0);
+    host.startHosting(0, "Marta");
+    QTRY_VERIFY(host.hostingPort() && host.canManageSheets() && host.sheetList().contains("folders"));
+    QQuickView view;
+    view.setInitialProperties({{"controller", QVariant::fromValue(&host)}});
+    view.setResizeMode(QQuickView::SizeRootObjectToView);
+    view.resize(400, 240);
+    view.setSource(QUrl("qrc:/qt/qml/Golarion/App/SessionSheetsPanel.qml"));
+    QVERIFY(view.rootObject());
+    view.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&view));
+    auto *menu = view.rootObject()->findChild<QObject *>("sheetCreationMenu");
+    QVERIFY(menu);
+    QTest::mouseClick(&view, Qt::RightButton, {}, {20, 20});
+    QTRY_VERIFY(menu->property("visible").toBool());
+    QVERIFY(view.rootObject()->property("destination").toString().isEmpty());
+    QVERIFY(QMetaObject::invokeMethod(menu, "close"));
+    host.createSessionFolder("Alleati", {});
+    QTRY_COMPARE(host.sheetList().value("folders").toList().size(), 1);
+    const auto id = host.sheetList().value("folders").toList().first().toMap().value("id").toString();
+    const auto folderRow = [&]() -> QQuickItem * {
+        auto items = view.rootObject()->childItems();
+        while (!items.isEmpty())
+        {
+            auto *item = items.takeLast();
+            if (item->objectName() == "sessionTreeRow") return item;
+            items.append(item->childItems());
+        }
+        return nullptr;
+    };
+    QTRY_VERIFY(folderRow());
+    QTest::mouseClick(&view, Qt::RightButton, {}, folderRow()->mapToScene({15, folderRow()->height() / 2}).toPoint());
+    QTRY_VERIFY(menu->property("visible").toBool());
+    QCOMPARE(view.rootObject()->property("destination").toString(), id);
+    auto *create = view.rootObject()->findChild<QObject *>("createSheetAction");
+    auto *dialog = view.rootObject()->findChild<QObject *>("sheetNameDialog");
+    auto *name = view.rootObject()->findChild<QObject *>("sheetNameInput");
+    QVERIFY(create && dialog && name);
+    QVERIFY(QMetaObject::invokeMethod(create, "click"));
+    QTRY_VERIFY(dialog->property("visible").toBool());
+    name->setProperty("text", QStringLiteral("Merisiel"));
+    QTest::keyClick(&view, Qt::Key_Return);
+    QTRY_COMPARE(host.sheetList().value("sheets").toList().size(), 1);
+    QCOMPARE(host.sheetList().value("sheets").toList().first().toMap().value("folderId").toString(), id);
+    player.enter(QStringLiteral("127.0.0.1:%1").arg(host.hostingPort()), host.inviteCode(), -1, "Giulia");
+    QTRY_VERIFY(player.sheetList().contains("folders"));
+    QVERIFY(!player.canManageSheets());
+    view.rootObject()->setProperty("controller", QVariant::fromValue(&player));
+    QTest::mouseClick(&view, Qt::RightButton, {}, {20, 20});
+    QVERIFY(!menu->property("visible").toBool());
 }
 
 void SessionControllerTest::hostsAndRestoresPlayer_data()

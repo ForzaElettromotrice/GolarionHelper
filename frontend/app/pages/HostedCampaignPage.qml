@@ -85,6 +85,12 @@ ScrollView {
                 }
             }
 
+            SessionSheetsPanel {
+                visible: page.hosting
+                Layout.fillWidth: true
+                controller: page.controller
+            }
+
             Label {
                 Layout.fillWidth: true
                 visible: text.length > 0

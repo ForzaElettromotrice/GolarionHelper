@@ -702,14 +702,18 @@ ApplicationWindow {
                 columnSpacing: 24
                 rowSpacing: 16
 
-                Item {
+                ColumnLayout {
                     Layout.fillWidth: true
-                    implicitHeight: clientError.implicitHeight
-                    visible: joinedPage.availableWidth >= 540 || clientError.visible
+                    Layout.alignment: Qt.AlignTop
+
+                    SessionSheetsPanel {
+                        Layout.fillWidth: true
+                        controller: window.sessionController
+                    }
 
                     Label {
                         id: clientError
-                        width: parent.width
+                        Layout.fillWidth: true
                         visible: text.length > 0
                         text: window.sessionController.errorMessage
                         wrapMode: Text.WordWrap
