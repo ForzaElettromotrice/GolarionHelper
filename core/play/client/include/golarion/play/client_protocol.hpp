@@ -19,7 +19,7 @@ namespace golarion::play
         using EventCallback = std::function<void(const CommandContext &, const nlohmann::json &)>;
         using OnEventSignature = void(std::string_view, EventCallback);
 
-        explicit ClientProtocol(ResourceManager &resources);
+        explicit ClientProtocol(ResourceManager &resources, std::function<void(SessionEvent)> notify = {});
         ~ClientProtocol();
         ClientProtocol(const ClientProtocol &) = delete;
         ClientProtocol &operator=(const ClientProtocol &) = delete;
@@ -28,6 +28,10 @@ namespace golarion::play
         std::future<ClientAdmission> resumeSession(std::string ip, std::uint16_t port, SessionCode code, UserToken token, std::optional<std::string> displayName = std::nullopt);
         void disconnectFromHost();
         ClientSnapshot getClientState() const;
+        std::shared_ptr<const SessionSheetList> sheetListView() const;
+        ClientConnectionView connectionView() const;
+        std::optional<PermissionSet> permissionsView() const;
+        std::optional<ParticipantsSnapshot> participantsView() const;
 
         std::future<nlohmann::json> sendCommand(std::string name, nlohmann::json payload);
         void on_event(std::string_view name, EventCallback callback);
@@ -35,10 +39,12 @@ namespace golarion::play
 
     private:
         class ClientConnection;
+        void receiveEvent(std::string_view name, const CommandContext &context, const nlohmann::json &payload) const;
         void registerClientEvents();
         std::future<ClientAdmission> startClient(std::string ip, std::uint16_t port, SessionCode code, std::optional<UserToken> token, std::optional<std::string> displayName);
 
         ResourceManager &resources_;
+        const std::function<void(SessionEvent)> notify_;
         mutable std::recursive_mutex executionMutex_;
         std::unordered_map<std::string, EventCallback> events_;
         std::mutex connectionMutex_;

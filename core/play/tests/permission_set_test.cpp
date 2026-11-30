@@ -11,7 +11,7 @@ namespace
 {
     using namespace golarion::play;
 
-    constexpr std::array<Permission, 6> Flags{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::Permission4, Permission::Permission5, Permission::ChangePermissions};
+    constexpr std::array<Permission, 6> Flags{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5, Permission::ChangePermissions};
 
     void check(bool value, const char *message) { if (!value) throw std::runtime_error(message); }
 
@@ -43,7 +43,7 @@ namespace
         check(copy == PermissionSet{Permission::Permission2, Permission::Permission5}, "add/remove lost unrelated flags");
         check(selected == PermissionSet{Permission::Permission1, Permission::Permission3, Permission::Permission5}, "copy shared mutable state");
         copy.add(Permission::Permission2);
-        copy.remove(Permission::Permission4);
+        copy.remove(Permission::ManageSheets);
         check(copy == PermissionSet{Permission::Permission2, Permission::Permission5}, "add/remove are not idempotent");
         copy.remove(PermissionSet::all());
         check(copy == PermissionSet{}, "removing all flags left permissions behind");
@@ -96,7 +96,7 @@ namespace
         }
         check(permissionsForPreset(PermissionPreset::Spectator) == PermissionSet(Permission::Permission1), "wrong Spectator preset");
         check(permissionsForPreset(PermissionPreset::Player) == PermissionSet{Permission::Permission1, Permission::Permission2, Permission::Permission3}, "wrong Player preset");
-        check(permissionsForPreset(PermissionPreset::Master) == PermissionSet{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::Permission4, Permission::Permission5}, "wrong Master preset");
+        check(permissionsForPreset(PermissionPreset::Master) == PermissionSet{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5}, "wrong Master preset");
         for (const auto preset : {PermissionPreset::Spectator, PermissionPreset::Player, PermissionPreset::Master})
         {
             check(!permissionsForPreset(preset).hasAny(Permission::ChangePermissions), "preset grants ChangePermissions");

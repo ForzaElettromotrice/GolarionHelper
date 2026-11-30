@@ -111,7 +111,7 @@ namespace
             --active;
             return result;
         });
-        host.protocol.add_command("privileged", Permission::Permission4, [](const auto &, const auto &) { return Json::array({true, nullptr, 4}); });
+        host.protocol.add_command("privileged", Permission::ManageSheets, [](const auto &, const auto &) { return Json::array({true, nullptr, 4}); });
         host.protocol.add_command("failure", Permission::Permission2, [](const auto &, const auto &) -> Json { throw std::runtime_error("private detail"); });
         host.protocol.add_command("null", Permission::Permission2, [](const auto &, const auto &) { return Json(nullptr); });
         host.protocol.add_command("no-flags", PermissionSet{}, [](const auto &context, const auto &) { return Json(*context.userId); });

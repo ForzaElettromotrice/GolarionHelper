@@ -8,6 +8,7 @@ find_package(Threads REQUIRED)
 
 add_library(golarion_play STATIC
     client/src/client_connection.cpp
+    client/src/client_sheet_manager.cpp
     client/src/session_client.cpp
     server/src/admission.cpp
     server/src/hosting.cpp
@@ -16,6 +17,7 @@ add_library(golarion_play STATIC
     server/src/permission_commands.cpp
     server/src/permission_manager.cpp
     server/src/session_server.cpp
+    server/src/sheet_events.cpp
     server/src/sheet_manager.cpp
     server/src/user_tokens.cpp
     server/src/server_protocol.cpp

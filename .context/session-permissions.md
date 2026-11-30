@@ -4,7 +4,7 @@ Status: integrated 2026-11-17; targeted live refresh added 2026-11-18. Host Sess
 
 ## Model and Policy
 
-- `Permission` is a closed `enum class` with explicit `std::uint64_t` values: Any (authenticated) and NoAuth (public) are command-only requirements, Permission1 through Permission5 occupy bits 0 through 4, and ChangePermissions occupies bit 5. The desktop editor uses the provisional Permission1 through Permission5 labels and displays ChangePermissions as Gestire i permessi. Placeholder flags have no sheet-operation semantics yet.
+- `Permission` is a closed `enum class` with explicit `std::uint64_t` values: Any (authenticated) and NoAuth (public) are command-only requirements, Permission1–3 occupy bits 0–2, ManageSheets uses bit 3 (formerly Permission4), Permission5 uses bit 4, and ChangePermissions uses bit 5. ManageSheets authorizes tree mutations independently of participant-specific sheet access.
 - `PermissionSet` in `golarion/play/permission_set.hpp` is a value wrapper holding one private 64-bit mask. Its default value is empty. Construction accepts a single assignable typed flag or an initializer list; Any, NoAuth, invalid enum values and combined enum values are rejected. Combine known flags with `|`. fromMask(uint64_t) validates that only known bits are set; toMask() is used by the actual JSON/storage consumers. Numeric zero is a valid empty set, not an assigned Any flag.
 - `hasAll(required)` tests `(owned & required) == required`; `hasAny(candidates)` tests a nonzero intersection. `add` and `remove` accept sets, with a validated implicit conversion from a single Permission. `all()` contains the six known flags. Sets support value equality and are trivially copyable.
 - Empty requirements match every registered user; an unknown UserId still rejects. CommandRequirements(Permission::NoAuth) explicitly selects Public access, used for join/resume. Permission::Any, a default requirement or PermissionSet{} selects Authenticated access with no flags. Both masks are zero but have distinct access modes. Public access cannot combine participant flags, and unknown access enum values reject registration. See `session-commands.md`.
@@ -16,7 +16,7 @@ Status: integrated 2026-11-17; targeted live refresh added 2026-11-18. Host Sess
 | --- | --- |
 | Spectator | Permission1 |
 | Player | Permission1, Permission2, Permission3 |
-| Master | Permission1, Permission2, Permission3, Permission4, Permission5 |
+| Master | Permission1, Permission2, Permission3, ManageSheets, Permission5 |
 
 New registered users receive Player permissions, with no administrative flag. UserId is shared in `golarion/play/user_id.hpp`; IDs remain case sensitive and reject empty values and ASCII whitespace/control characters. PermissionManager has no dependency on RoleManager or the network/frontend.
 
@@ -67,7 +67,7 @@ The 2026-11-18 migration audit found no remaining RoleManager types, includes, b
 `play_permission_set_test` checks constexpr/value semantics, composition/removal, empty requirements, all 4096 pairs of the 64 flag combinations against independent set membership, rejected flag values and exact presets. `play_permission_manager_test` checks registration, detached state, the 4608-case delegate mutation matrix, host-only administrative changes, protected host/self targets, preset replacement with preserved delegation, immediate revocation, valid/invalid snapshots, staged-commit rollback, feature collisions/lifetime cleanup, independent registries and concurrent calls/duplicate registration.
 
 
-Targeted permission synchronization is implemented through permissions.changed and the shared client registry/dispatch. ClientSnapshot refreshes on validated notifications; permissions.get and authorization read current server state. The desktop dialog uses the atomic update command and refreshes row availability when delegation changes. Full game persistence and concrete sheet permission meanings remain deferred.
+Targeted permission synchronization is implemented through permissions.changed and the shared client registry/dispatch. ClientSnapshot refreshes on validated notifications; permissions.get and authorization read current server state. The desktop dialog uses the atomic update command and refreshes row availability when delegation changes. SheetManager persists per-sheet read/write assignments separately; global ManageSheets overrides them without changing them.
 
 The permission commands are explicitly registered. The mutations use staged-commit variants so write failure preserves memory and the original archive. ServerProtocol coordinates identity.updateUserPermissions with execution-then-identity-then-permission locking; the commit callback does not reenter managers. Actor comes from CommandContext. Direct setters remain in-memory domain operations; use command adapters for automatic persistence. Details are in session-permission-commands.md.
 

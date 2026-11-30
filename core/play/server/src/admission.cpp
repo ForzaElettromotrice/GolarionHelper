@@ -91,7 +91,12 @@ namespace golarion::play
         {
             const auto connectionId = requirePendingAdmission(context, payload, false);
             auto name = normalizeDisplayName(payload.at("displayName").get_ref<const std::string &>());
-            try { return makeAdmissionResult(admitNewUser(connectionId, std::move(name))); }
+            try
+            {
+                auto result = makeAdmissionResult(admitNewUser(connectionId, std::move(name)));
+                publishSheetLists();
+                return result;
+            }
             catch (const ProtocolError &) { throw; }
             catch (...) { throw ProtocolError(ProtocolErrorCode::AdmissionFailed, "cannot create and persist the admitted identity"); }
         });
@@ -104,6 +109,7 @@ namespace golarion::play
             {
                 const auto result = resumeUser(connectionId, payload.at("userToken").get_ref<const std::string &>(), std::move(name));
                 if (!result) throw ProtocolError(ProtocolErrorCode::InvalidUserToken, "user token is malformed or unknown");
+                publishSheetLists();
                 return makeAdmissionResult(*result);
             }
             catch (const ProtocolError &) { throw; }

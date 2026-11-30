@@ -7,7 +7,7 @@ namespace golarion::play
     SessionServer::SessionServer(UserId hostId, std::optional<SessionCode> hostCode, const std::filesystem::path &campaignDirectory) : protocolManager_(resourceManager_, std::move(hostCode)), permissionManager_(resourceManager_, std::move(hostId)), sheetManager_(campaignDirectory)
     {
         permissionManager_.registerCommands();
-        sheetManager_.registerCommands(protocolManager_);
+        sheetManager_.registerCommands(protocolManager_, permissionManager_);
     }
 
     SessionServer::~SessionServer()

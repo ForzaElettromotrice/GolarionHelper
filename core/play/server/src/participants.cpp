@@ -48,7 +48,7 @@ namespace golarion::play
             }
             sendEvent(userId, "session.participantsChanged", detail::participantsToJson(getParticipants()));
         }
-        catch (...) { failParticipantsDelivery(userId); }
+        catch (...) { failEventDelivery(userId); }
     }
 
     void ServerProtocol::publishParticipantsChanged() noexcept
@@ -67,10 +67,10 @@ namespace golarion::play
             for (const auto &participant : snapshot.participants)
                 sendEvent(participant.userId, "session.participantsChanged", payload);
         }
-        catch (...) { failParticipantsDelivery(); }
+        catch (...) { failEventDelivery(); }
     }
 
-    void ServerProtocol::failParticipantsDelivery(std::optional<std::string_view> userId) noexcept
+    void ServerProtocol::failEventDelivery(std::optional<std::string_view> userId) noexcept
     {
         try
         {

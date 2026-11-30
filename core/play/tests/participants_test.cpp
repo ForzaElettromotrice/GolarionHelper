@@ -203,7 +203,13 @@ namespace
         check(host.toView().participants == initial, "pending connection changed participant presence");
         SessionClient first;
         SessionClient observer;
+        const auto offline = first.toView<SessionSection::Connection>();
+        check(offline.state == ClientConnectionState::Disconnected && !offline.userId && !first.toView<SessionSection::Permissions>()
+            && !first.toView<SessionSection::Participants>(), "unused client has active section data");
         const auto a = completed(first.joinSession("127.0.0.1", port, code, "  Giulia  "));
+        const auto online = first.toView<SessionSection::Connection>();
+        check(online.state == ClientConnectionState::Connected && online.userId == a.userId
+            && first.toView<SessionSection::Permissions>() == a.permissions, "section views disagree with admission");
         eventually([&] { return first.getClientState().participants && first.getClientState().participants->participants.size() == 2; });
         check(first.getClientState().participants->revision == 2, "first admission did not advance presence");
         const auto b = completed(observer.joinSession("127.0.0.1", port, code, "Giulia"));
@@ -214,9 +220,10 @@ namespace
         const auto hostView = host.toView();
         check(hostView.listeningPort == port && hostView.code.matches(code.value()), "host view omitted the running listener");
         check(query(observer) == both && hostView.participants == both && observer.toView().participants == both, "query, view and event snapshots disagree");
-        auto detached = observer.getClientState();
-        detached.participants->participants.clear();
-        check(observer.getClientState().participants == both, "client participant snapshot aliases mutable state");
+        auto detached = observer.toView<SessionSection::Participants>();
+        check(detached == both, "participant section disagrees with the full snapshot");
+        detached->participants.clear();
+        check(observer.toView<SessionSection::Participants>() == both, "client participant snapshot aliases mutable state");
         rejected(observer.sendCommand("session.getParticipants", {{"userId", "host"}}), ProtocolErrorCode::InvalidRequest);
 
         const auto backup = directory.path / "backup.json";
@@ -251,6 +258,9 @@ namespace
         check(!first.getClientState().participants && host.toView().participants == renamed && resumed.userId == a.userId
             && resumed.permissions == a.permissions && !resumed.userToken, "rename on resume changed identity or duplicated presence");
         replacement.disconnectFromHost();
+        const auto closed = replacement.toView<SessionSection::Connection>();
+        check(closed.state == ClientConnectionState::Disconnected && !closed.userId && !replacement.toView<SessionSection::Permissions>()
+            && !replacement.toView<SessionSection::Participants>(), "disconnected client retained active section data");
         eventually([&] { return observer.getClientState().participants && observer.getClientState().participants->participants.size() == 2; });
         const auto departed = host.toView().participants;
         check(departed.revision == 5 && departed.participants == std::vector<ParticipantInfo>{{"host", true, "Marta"}, {b.userId, false, "Giulia"}}, "disconnect removed the wrong participant");

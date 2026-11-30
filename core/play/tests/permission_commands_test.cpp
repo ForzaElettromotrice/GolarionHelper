@@ -273,7 +273,7 @@ namespace
         std::vector<std::future<Json>> changes;
         changes.push_back(delegate.sendCommand("permissions.update", updatePayload(c.userId, Permission::Permission1, true)));
         changes.push_back(delegate.sendCommand("permissions.update", updatePayload(c.userId, Permission::Permission2, true)));
-        for (const auto permission : {Permission::Permission3, Permission::Permission4, Permission::Permission5}) changes.push_back(local.sendCommand("permissions.update", updatePayload(c.userId, permission, true)));
+        for (const auto permission : {Permission::Permission3, Permission::ManageSheets, Permission::Permission5}) changes.push_back(local.sendCommand("permissions.update", updatePayload(c.userId, permission, true)));
         for (auto &change : changes) completed(std::move(change));
         check(savedMask(archive, c.userId) == 31, "concurrent local/remote transactions lost flags");
         const auto saved = Json::parse(readText(archive));

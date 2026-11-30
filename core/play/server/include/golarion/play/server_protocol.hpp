@@ -45,6 +45,8 @@ namespace golarion::play
 
         void add_command(std::string_view name, CommandRequirements requirements, CommandCallback callback);
         nlohmann::json dispatch(std::string_view name, const CommandContext &context, const nlohmann::json &payload) const;
+        void setSheetListProvider(std::function<nlohmann::json(const UserId &)> provider);
+        void publishSheetLists() noexcept;
         UserToken issueHostConnectionToken();
         bool sendEvent(const UserId &userId, std::string_view name, const nlohmann::json &payload);
 
@@ -92,7 +94,7 @@ namespace golarion::play
         ParticipantsSnapshot getParticipants() const;
         void sendParticipantsSnapshot(const UserId &userId) noexcept;
         void publishParticipantsChanged() noexcept;
-        void failParticipantsDelivery(std::optional<std::string_view> userId = std::nullopt) noexcept;
+        void failEventDelivery(std::optional<std::string_view> userId = std::nullopt) noexcept;
         std::optional<std::vector<std::uint8_t>> takeEvent(ConnectionId connectionId);
         bool eventQueueOverflowed(ConnectionId connectionId) const;
         ConnectionId requirePendingAdmission(const CommandContext &context, const nlohmann::json &payload, bool resume) const;
@@ -122,7 +124,8 @@ namespace golarion::play
         mutable std::recursive_mutex executionMutex_;
         std::unordered_map<std::string, Command> commands_;
         mutable std::mutex connectionsMutex_;
-        struct Peer { std::optional<UserId> userId; bool loopback; };
+        std::function<nlohmann::json(const UserId &)> sheetListProvider_;
+        struct Peer { std::optional<UserId> userId; bool loopback; nlohmann::json lastSheetList = nullptr; };
         std::unordered_map<ConnectionId, Peer> connections_;
         std::unordered_map<UserId, ConnectionId> activeConnections_;
         ConnectionId nextConnectionId_ = 1;

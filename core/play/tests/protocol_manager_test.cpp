@@ -487,7 +487,7 @@ namespace
         ServerProtocol protocol(resources);
         PermissionManager permissions(resources, "host");
         permissions.registerUser("alice");
-        protocol.add_command("master-only", Permission::Permission4, [](const auto &, const auto &) { return Json(nullptr); });
+        protocol.add_command("master-only", Permission::ManageSheets, [](const auto &, const auto &) { return Json(nullptr); });
         assert(rejectsWithCode(ProtocolErrorCode::UnknownCommand, [&] { protocol.dispatch("missing", CommandContext{"host"}, Json::object()); }));
         assert(rejectsWithCode(ProtocolErrorCode::Forbidden, [&] { protocol.dispatch("master-only", CommandContext{"alice"}, Json::object()); }));
         assert(rejectsWithCode(ProtocolErrorCode::InvalidRequest, [&] { protocol.dispatch("master-only", CommandContext{"host"}, Json::array()); }));

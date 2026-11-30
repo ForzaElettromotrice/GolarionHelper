@@ -633,7 +633,7 @@ namespace
             return Json{{"actor", *context.userId}, {"connection", *context.connectionId}, {"payload", payload}};
         });
         std::atomic<int> privilegedCalls{0};
-        fixture.protocol.add_command("test.master", Permission::Permission4, [&](const auto &, const auto &) { ++privilegedCalls; return Json("ok"); });
+        fixture.protocol.add_command("test.master", Permission::ManageSheets, [&](const auto &, const auto &) { ++privilegedCalls; return Json("ok"); });
         fixture.protocol.add_command("test.value", Permission::Permission1, [](const auto &, const Json &payload) { return payload.at("value"); });
         fixture.protocol.add_command("test.nested", Permission::Permission2, [&, registered = false](const CommandContext &context, const Json &payload) mutable
         {

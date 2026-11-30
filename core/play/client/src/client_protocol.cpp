@@ -7,7 +7,9 @@
 
 namespace golarion::play
 {
-    ClientProtocol::ClientProtocol(ResourceManager &resources) : resources_(resources)
+    constexpr std::string_view SheetListMessage = "sheets.list";
+
+    ClientProtocol::ClientProtocol(ResourceManager &resources, std::function<void(SessionEvent)> notify) : resources_(resources), notify_(std::move(notify))
     {
         registerClientEvents();
         resources_.registerFeature<OnEventSignature>("protocol.on_event", [this](std::string_view name, EventCallback callback) { on_event(name, std::move(callback)); });
@@ -52,8 +54,20 @@ namespace golarion::play
         event->second(context, payload);
     }
 
+    void ClientProtocol::receiveEvent(std::string_view name, const CommandContext &context, const nlohmann::json &payload) const
+    {
+        // Keep worker lifecycle calls forbidden even after dispatch releases its locks.
+        const detail::DispatchScope scope(*this);
+        dispatchEvent(name, context, payload);
+        if (notify_ && detail::normalizedName(name) == SheetListMessage) notify_(SessionEvent::SheetListUpdated);
+    }
+
     void ClientProtocol::registerClientEvents()
     {
+        on_event(SheetListMessage, [this](const CommandContext &, const nlohmann::json &payload)
+        {
+            activeConnection_.lock()->updateSheetList(payload);
+        });
         on_event("session.participantsChanged", [this](const CommandContext &, const nlohmann::json &payload)
         {
             try { activeConnection_.lock()->updateParticipants(detail::parseParticipants(payload)); }
@@ -65,7 +79,7 @@ namespace golarion::play
             try
             {
                 const auto connection = activeConnection_.lock(); // dispatch already holds executionMutex_.
-                const auto state = connection->snapshot();
+                const auto state = connection->connectionView();
                 if (payload.size() != 2 || !payload.at("userId").is_string() || payload.at("userId") != *state.userId) throw std::invalid_argument("permission notification targets another user");
                 connection->updatePermissions(detail::parsePermissions(payload.at("permissions")));
             }
@@ -91,7 +105,7 @@ namespace golarion::play
         const std::lock_guard lock(connectionMutex_);
         if (connection_)
         {
-            if (connection_->snapshot().state != ClientConnectionState::Disconnected) throw std::logic_error("client connection is already active");
+            if (connection_->connectionView().state != ClientConnectionState::Disconnected) throw std::logic_error("client connection is already active");
             connection_->stop();
             connection_.reset();
         }
@@ -127,5 +141,33 @@ namespace golarion::play
         const std::lock_guard lock(executionMutex_);
         const auto connection = activeConnection_.lock();
         return connection ? connection->snapshot() : ClientSnapshot{};
+    }
+
+    std::shared_ptr<const SessionSheetList> ClientProtocol::sheetListView() const
+    {
+        const std::lock_guard lock(executionMutex_);
+        const auto connection = activeConnection_.lock();
+        return connection ? connection->sheetListView() : nullptr;
+    }
+
+    ClientConnectionView ClientProtocol::connectionView() const
+    {
+        const std::lock_guard lock(executionMutex_);
+        const auto connection = activeConnection_.lock();
+        return connection ? connection->connectionView() : ClientConnectionView{};
+    }
+
+    std::optional<PermissionSet> ClientProtocol::permissionsView() const
+    {
+        const std::lock_guard lock(executionMutex_);
+        const auto connection = activeConnection_.lock();
+        return connection ? connection->permissionsView() : std::nullopt;
+    }
+
+    std::optional<ParticipantsSnapshot> ClientProtocol::participantsView() const
+    {
+        const std::lock_guard lock(executionMutex_);
+        const auto connection = activeConnection_.lock();
+        return connection ? connection->participantsView() : std::nullopt;
     }
 }

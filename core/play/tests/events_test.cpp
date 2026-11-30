@@ -262,6 +262,7 @@ namespace
         writeBytes(raw, detail::encodeMessage({"session.resume", "raw-1", {{"sessionCode", code.value()}, {"userToken", rawToken}}}));
         check(readMessage(raw, input).type == "request.accepted", "raw client was not admitted");
         check(readMessage(raw, input).type == "session.participantsChanged", "raw client missed the initial participant snapshot");
+        check(readMessage(raw, input).type == "sheets.list", "raw client missed the initial sheet tree");
         const Json batch{{"targetUserId", "raw-user"}, {"grant", 24}, {"revoke", 6}};
         completed(local.sendCommand("permissions.update", batch));
         const auto event = readMessage(raw, input);
@@ -272,14 +273,14 @@ namespace
         const auto backup = directory.path / "backup.json";
         std::filesystem::rename(archive, backup);
         check(std::filesystem::create_directory(archive), "cannot block the archive");
-        auto failed = local.sendCommand("permissions.update", change("raw-user", Permission::Permission4, true));
+        auto failed = local.sendCommand("permissions.update", change("raw-user", Permission::ManageSheets, true));
         check(rejects<ProtocolError>([&] { completed(std::move(failed)); }), "failed persistence succeeded");
         check(input.empty() && !ready(raw, false, Clock::now() + 100ms), "failed save emitted an event");
         std::filesystem::remove(archive);
         std::filesystem::rename(backup, archive);
         completed(local.sendCommand("permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "spectator"}}));
         completed(local.sendCommand("permissions.update", change(b.userId, Permission::Permission1, false)));
-        eventually([&] { return target.getClientState().permissions == PermissionSet{}; });
+        eventually([&] { return target.toView<SessionSection::Permissions>() == PermissionSet{}; });
         check(target.getClientState().state == ClientConnectionState::Connected, "zero permissions disconnected a client");
         target.disconnectFromHost();
         completed(local.sendCommand("permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}));

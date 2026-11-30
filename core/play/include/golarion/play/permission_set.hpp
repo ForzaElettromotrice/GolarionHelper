@@ -13,7 +13,7 @@ namespace golarion::play
         Permission1 = 1ULL << 0,
         Permission2 = 1ULL << 1,
         Permission3 = 1ULL << 2,
-        Permission4 = 1ULL << 3,
+        ManageSheets = 1ULL << 3,
         Permission5 = 1ULL << 4,
         ChangePermissions = 1ULL << 5
     };
@@ -37,7 +37,7 @@ namespace golarion::play
 
         static constexpr PermissionSet all() noexcept
         {
-            return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::Permission4, Permission::Permission5, Permission::ChangePermissions};
+            return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5, Permission::ChangePermissions};
         }
 
         static constexpr PermissionSet fromMask(std::uint64_t mask)
@@ -66,7 +66,7 @@ namespace golarion::play
                 case Permission::Permission1:
                 case Permission::Permission2:
                 case Permission::Permission3:
-                case Permission::Permission4:
+                case Permission::ManageSheets:
                 case Permission::Permission5:
                 case Permission::ChangePermissions:
                     return static_cast<std::uint64_t>(permission);
@@ -92,7 +92,7 @@ namespace golarion::play
     {
         switch (preset)
         {
-            case PermissionPreset::Master: return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::Permission4, Permission::Permission5};
+            case PermissionPreset::Master: return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5};
             case PermissionPreset::Player: return {Permission::Permission1, Permission::Permission2, Permission::Permission3};
             case PermissionPreset::Spectator: return {Permission::Permission1};
         }

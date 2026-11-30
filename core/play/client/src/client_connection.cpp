@@ -120,6 +120,7 @@ namespace golarion::play
         std::vector<std::uint8_t> input;
         std::atomic<bool> stopRequested{false};
         mutable std::mutex stateMutex;
+        ClientSheetManager sheets;
         ClientSnapshot state{ClientConnectionState::Connecting, std::nullopt, std::nullopt};
         std::promise<ClientAdmission> admission;
         std::unordered_map<std::string, Pending> pending;
@@ -148,13 +149,21 @@ namespace golarion::play
         ClientSnapshot snapshot() const
         {
             const std::lock_guard lock(stateMutex);
-            return state;
+            auto result = state;
+            result.sheetList = sheets.toView();
+            return result;
         }
 
         bool acceptsContext(const CommandContext &context) const
         {
             const std::lock_guard lock(stateMutex);
             return !context.userId && context.connectionId == connectionId && state.state == ClientConnectionState::Connected && !stopRequested;
+        }
+
+        void updateSheetList(const Json &payload)
+        {
+            const std::lock_guard lock(stateMutex);
+            sheets.applyList(payload);
         }
 
         void updatePermissions(PermissionSet permissions)
@@ -315,7 +324,7 @@ namespace golarion::play
                 {
                     if (reply->type == "request.accepted" || reply->type == "request.rejected") invalidReply();
                     // Dispatch without state/lifecycle locks; callbacks may read the snapshot.
-                    owner.dispatchEvent(reply->type, CommandContext{std::nullopt, connectionId}, reply->payload);
+                    owner.receiveEvent(reply->type, CommandContext{std::nullopt, connectionId}, reply->payload);
                     continue;
                 }
                 auto parsed = parseCommandReply(*reply);
@@ -436,6 +445,7 @@ namespace golarion::play
             {
                 const std::lock_guard lock(stateMutex);
                 state = ClientSnapshot{};
+                sheets = {};
                 outgoing.clear();
                 for (auto &[id, request] : pending)
                 {
@@ -458,7 +468,28 @@ namespace golarion::play
     std::future<ClientAdmission> ClientProtocol::ClientConnection::takeResult() { return impl_->admission.get_future(); }
     void ClientProtocol::ClientConnection::start() { impl_->worker = std::thread([this] { impl_->run(); }); }
     ClientSnapshot ClientProtocol::ClientConnection::snapshot() const { return impl_->snapshot(); }
+    std::shared_ptr<const SessionSheetList> ClientProtocol::ClientConnection::sheetListView() const
+    {
+        const std::lock_guard lock(impl_->stateMutex);
+        return impl_->sheets.toView();
+    }
+    ClientConnectionView ClientProtocol::ClientConnection::connectionView() const
+    {
+        const std::lock_guard lock(impl_->stateMutex);
+        return {impl_->state.state, impl_->state.userId};
+    }
+    std::optional<PermissionSet> ClientProtocol::ClientConnection::permissionsView() const
+    {
+        const std::lock_guard lock(impl_->stateMutex);
+        return impl_->state.permissions;
+    }
+    std::optional<ParticipantsSnapshot> ClientProtocol::ClientConnection::participantsView() const
+    {
+        const std::lock_guard lock(impl_->stateMutex);
+        return impl_->state.participants;
+    }
     bool ClientProtocol::ClientConnection::acceptsContext(const CommandContext &context) const { return impl_->acceptsContext(context); }
+    void ClientProtocol::ClientConnection::updateSheetList(const nlohmann::json &payload) { impl_->updateSheetList(payload); }
     void ClientProtocol::ClientConnection::updatePermissions(PermissionSet permissions) { impl_->updatePermissions(permissions); }
     void ClientProtocol::ClientConnection::updateParticipants(ParticipantsSnapshot participants) { impl_->updateParticipants(std::move(participants)); }
     std::future<nlohmann::json> ClientProtocol::ClientConnection::sendCommand(std::string name, nlohmann::json payload, std::string requestId) { return impl_->sendCommand(std::move(name), std::move(payload), std::move(requestId)); }

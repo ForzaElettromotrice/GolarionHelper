@@ -6,8 +6,14 @@ Status: connected-participant snapshots/query/events integrated 2026-11-19 along
 
 SessionServer is the host-only API. SessionClient() constructs the client with only ResourceManager and ClientProtocol. Its toView() returns a detached ClientSnapshot directly. Host operations are absent from the client API.
 
+`SessionClient::toView<SessionSection::Sheets>()` reads the sheet manager's immutable local tree directly, without copying the rest of the session or contacting the server. It returns the same shared snapshot as `toView().sheetList`: null until delivery or after disconnect, non-null even when the received tree is empty.
+
 | Session/protocol API | Contract |
 | --- | --- |
+| `subscribe(callback)` / `unsubscribe(id)` | After a valid incoming `sheets.list` updates the local tree, subscribers receive `SessionEvent::SheetListUpdated` on the network worker. Dispatch and state locks are released first. Delivery snapshots the subscribers: removal affects future deliveries, not a callback already captured. Observer exceptions are isolated. Read a view or enqueue GUI work; do not block the worker or manage the connection from a callback. |
+| `toView<SessionSection::Connection>()` | Connection state and optional current user ID, without credentials. |
+| `toView<SessionSection::Permissions>()` | Current optional permission mask. No admission is distinct from an admitted user with no permissions. |
+| `toView<SessionSection::Participants>()` | Detached optional roster (including revision); absent until delivered and after disconnect. |
 | joinSession(ip, port, SessionCode) | Owns arguments, starts a worker, connects to numeric IPv4/nonzero port and submits session.join; returns future<ClientAdmission>. |
 | resumeSession(ip, port, SessionCode, UserToken) | Same transport with existing credential; returns current identity/mask without a new token or new-user fallback. |
 | disconnectFromHost() | Cancels and joins the worker; idempotent while disconnected. |

@@ -253,6 +253,7 @@ namespace golarion::play
         };
         const auto result = mutation(commit);
         if (!committed) throw std::logic_error("permission mutation did not commit");
+        publishSheetLists();
         return result;
     }
 

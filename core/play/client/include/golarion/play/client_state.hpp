@@ -1,5 +1,6 @@
 #pragma once
 
+#include "golarion/play/client_sheet_manager.hpp"
 #include "golarion/play/permission_set.hpp"
 #include "golarion/play/participants.hpp"
 #include "golarion/play/user_id.hpp"
@@ -9,12 +10,20 @@
 
 namespace golarion::play
 {
+    enum class SessionEvent { SheetListUpdated };
+
     enum class ClientConnectionState
     {
         Disconnected,
         Connecting,
         Admitting,
         Connected
+    };
+
+    struct ClientConnectionView
+    {
+        ClientConnectionState state = ClientConnectionState::Disconnected;
+        std::optional<UserId> userId = std::nullopt;
     };
 
     struct ClientAdmission
@@ -30,5 +39,6 @@ namespace golarion::play
         std::optional<UserId> userId = std::nullopt;
         std::optional<PermissionSet> permissions = std::nullopt;
         std::optional<ParticipantsSnapshot> participants = std::nullopt;
+        std::shared_ptr<const SessionSheetList> sheetList = nullptr;
     };
 }

@@ -20,7 +20,12 @@ namespace golarion::play
         std::future<ClientAdmission> takeResult();
         void start();
         ClientSnapshot snapshot() const;
+        std::shared_ptr<const SessionSheetList> sheetListView() const;
+        ClientConnectionView connectionView() const;
+        std::optional<PermissionSet> permissionsView() const;
+        std::optional<ParticipantsSnapshot> participantsView() const;
         bool acceptsContext(const CommandContext &context) const;
+        void updateSheetList(const nlohmann::json &payload);
         void updatePermissions(PermissionSet permissions);
         void updateParticipants(ParticipantsSnapshot participants);
         std::future<nlohmann::json> sendCommand(std::string name, nlohmann::json payload, std::string requestId);

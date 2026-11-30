@@ -1,10 +1,47 @@
 #include "golarion/play/session_client.hpp"
 
+#include <stdexcept>
 #include <utility>
+#include <vector>
 
 namespace golarion::play
 {
-    SessionClient::SessionClient() : protocolManager_(resourceManager_) {}
+    SessionClient::SessionClient() : protocolManager_(resourceManager_, [this](SessionEvent event) { notifySubscribers(event); }) {}
+
+    SessionClient::SubscriptionId SessionClient::subscribe(Subscriber callback)
+    {
+        if (!callback) throw std::invalid_argument("subscription callback is empty");
+        const std::lock_guard lock(subscriptionsMutex_);
+        if (nextSubscriptionId_ == 0) throw std::overflow_error("subscription IDs exhausted");
+        const auto id = nextSubscriptionId_++;
+        subscriptions_.emplace(id, std::make_shared<const Subscriber>(std::move(callback)));
+        return id;
+    }
+
+    bool SessionClient::unsubscribe(SubscriptionId id)
+    {
+        decltype(subscriptions_)::node_type removed;
+        {
+            const std::lock_guard lock(subscriptionsMutex_);
+            removed = subscriptions_.extract(id);
+        }
+        return !removed.empty();
+    }
+
+    void SessionClient::notifySubscribers(SessionEvent event)
+    {
+        std::vector<std::shared_ptr<const Subscriber>> subscribers;
+        {
+            const std::lock_guard lock(subscriptionsMutex_);
+            subscribers.reserve(subscriptions_.size());
+            for (const auto &[id, callback] : subscriptions_) subscribers.push_back(callback);
+        }
+        for (const auto &callback : subscribers)
+        {
+            try { (*callback)(event); }
+            catch (...) { /* An observer must not interrupt delivery or disconnect the client. */ }
+        }
+    }
 
     std::future<ClientAdmission> SessionClient::joinSession(std::string ip, std::uint16_t port, SessionCode code, std::string displayName)
     {

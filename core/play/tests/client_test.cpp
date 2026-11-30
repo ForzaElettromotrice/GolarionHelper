@@ -756,6 +756,17 @@ int main()
 {
     try
     {
+        {
+            using namespace golarion::play;
+            SessionClient client;
+            int calls = 0;
+            auto callback = [&](SessionEvent) { ++calls; };
+            const auto first = client.subscribe(callback);
+            const auto second = client.subscribe(callback);
+            check(first != second && calls == 0, "subscriptions must be independent and silent on registration");
+            check(client.unsubscribe(first) && !client.unsubscribe(first) && client.unsubscribe(second), "incorrect subscription removal");
+            check(rejects<std::invalid_argument>([&] { (void)client.subscribe({}); }), "empty subscriber accepted");
+        }
         modesAndProviderLifetime();
         admissionPrecedesUnexpectedFollowingData();
         realHostJoinResumeAndRestart();
