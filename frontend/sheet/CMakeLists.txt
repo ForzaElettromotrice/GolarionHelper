@@ -32,6 +32,7 @@ set(sheet_qml_files
     panels/InitiativePanel.qml
     panels/InventoryPanel.qml
     panels/LanguagesPanel.qml
+    panels/SensesPanel.qml
     panels/MoneyPanel.qml
     panels/MovementPanel.qml
     panels/NotesPanel.qml

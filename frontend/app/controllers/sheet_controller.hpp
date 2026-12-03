@@ -42,6 +42,7 @@ class SheetController : public QObject
     Q_PROPERTY(QVariantMap classes READ classes NOTIFY classesChanged FINAL)
     Q_PROPERTY(QVariantMap feats READ feats NOTIFY featsChanged FINAL)
     Q_PROPERTY(QVariantMap languages READ languages NOTIFY languagesChanged FINAL)
+    Q_PROPERTY(QVariantMap senses READ senses NOTIFY sensesChanged FINAL)
     Q_PROPERTY(QVariantMap reminders READ reminders NOTIFY remindersChanged FINAL)
     Q_PROPERTY(QVariantMap spellcastings READ spellcastings NOTIFY spellcastingsChanged FINAL)
     Q_PROPERTY(QVariantMap spellCatalogData READ spellCatalogData NOTIFY spellCatalogDataChanged FINAL)
@@ -89,6 +90,7 @@ public:
     QVariantMap talents() const;
     QVariantMap feats() const { return feats_; }
     QVariantMap languages() const { return languages_; }
+    QVariantMap senses() const { return senses_; }
     QVariantMap reminders() const { return reminders_; }
     QVariantMap spells() const;
     QVariantMap spellcastings() const { return spellcastings_; }
@@ -201,6 +203,7 @@ Q_SIGNALS:
     void classesChanged();
     void featsChanged();
     void languagesChanged();
+    void sensesChanged();
     void remindersChanged();
     void spellcastingsChanged();
     void spellCatalogDataChanged();
@@ -278,6 +281,7 @@ private:
     QVariantMap classes_;
     QVariantMap feats_;
     QVariantMap languages_;
+    QVariantMap senses_;
     QVariantMap reminders_;
     QVariantList customFeatCatalog_;
     QVariantMap spellcastings_;

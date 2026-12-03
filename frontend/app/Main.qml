@@ -339,19 +339,29 @@ ApplicationWindow {
                         tabForChoice: type => localSheet.tabForChoice(type)
                         onOpenChoiceRequested: type => localSheet.openChoiceTab(type)
                         languagesPage: Component {
-                            LanguagesPanel {
-                                languages: window.sheetController.languages.languages
-                                languageNames: ({common: qsTr("Comune"), elven: qsTr("Elfico"), draconic: qsTr("Draconico"),
-                                    dwarven: qsTr("Nanico"), orc: qsTr("Orchesco"), sylvan: qsTr("Silvano"),
-                                    halfling: qsTr("Halfling"), gnome: qsTr("Gnomesco"), goblin: qsTr("Goblin"),
-                                    giant: qsTr("Gigante"), celestial: qsTr("Celestiale"), infernal: qsTr("Infernale"),
-                                    abyssal: qsTr("Abissale"), undercommon: qsTr("Sottocomune")})
-                                extraLanguageIds: (languages?.options ?? []).reduce((ids, entry) => ids.concat(entry.languageIds), [])
-                                onAddRequested: (id, origin) => window.sheetController.addLanguage(id, origin)
-                                onGrantRequested: id => window.sheetController.addLanguage(id, LanguagesPanel.Extra)
-                                onCustomGrantRequested: name => window.sheetController.addLanguage(name, LanguagesPanel.Extra)
-                                onCustomLearnRequested: name => window.sheetController.addLanguage(name, LanguagesPanel.CustomLinguistics)
-                                onRemoveRequested: id => window.sheetController.removeLanguage(id)
+                            Column {
+                                property alias prominentHeading: languagesPanel.prominentHeading
+                                spacing: 12
+                                LanguagesPanel {
+                                    id: languagesPanel
+                                    width: parent.width
+                                    languages: window.sheetController.languages.languages
+                                    languageNames: ({common: qsTr("Comune"), elven: qsTr("Elfico"), draconic: qsTr("Draconico"),
+                                        dwarven: qsTr("Nanico"), orc: qsTr("Orchesco"), sylvan: qsTr("Silvano"),
+                                        halfling: qsTr("Halfling"), gnome: qsTr("Gnomesco"), goblin: qsTr("Goblin"),
+                                        giant: qsTr("Gigante"), celestial: qsTr("Celestiale"), infernal: qsTr("Infernale"),
+                                        abyssal: qsTr("Abissale"), undercommon: qsTr("Sottocomune")})
+                                    extraLanguageIds: (languages?.options ?? []).reduce((ids, entry) => ids.concat(entry.languageIds), [])
+                                    onAddRequested: (id, origin) => window.sheetController.addLanguage(id, origin)
+                                    onGrantRequested: id => window.sheetController.addLanguage(id, LanguagesPanel.Extra)
+                                    onCustomGrantRequested: name => window.sheetController.addLanguage(name, LanguagesPanel.Extra)
+                                    onCustomLearnRequested: name => window.sheetController.addLanguage(name, LanguagesPanel.CustomLinguistics)
+                                    onRemoveRequested: id => window.sheetController.removeLanguage(id)
+                                }
+                                SensesPanel {
+                                    width: parent.width
+                                    senses: window.sheetController.senses.senses ?? []
+                                }
                             }
                         }
                         featsPage: Component {

@@ -45,6 +45,8 @@ int main()
     }
 
     Skills skills(resourceManager);
+    resourceManager.registerTarget("level", [] { return 3; });
+    resourceManager.addContribution(MaxSkillRanksResource, Contribution("budget", "6"));
     skills.setRanks(SkillType::Acrobatics, 2);
     resourceManager.addToCollection(SkillClassSkillGrantsResource, SkillClassSkillGrant(SkillClassSkillGrantDefinition{
         .id = "rogueAcrobatics",

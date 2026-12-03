@@ -717,7 +717,8 @@ private Q_SLOTS:
         const auto acrobaticsResource = findSkill(acrobatics).value(QStringLiteral("resourceName")).toString();
         QVERIFY(!acrobaticsResource.isEmpty());
         controller.setSkillRanks(acrobaticsResource, 2);
-        QCOMPARE(findSkill(acrobatics).value(QStringLiteral("ranks")).toInt(), 2);
+        QVERIFY(!controller.errorMessage().isEmpty());
+        QCOMPARE(findSkill(acrobatics).value(QStringLiteral("ranks")).toInt(), 0);
         const auto acrobaticsType = static_cast<int>(golarion::SkillType::Acrobatics);
         controller.setCustomClassSkill(acrobaticsType, true);
         QVERIFY(findSkill(acrobatics).value(QStringLiteral("customClassSkill")).toBool());
@@ -743,7 +744,8 @@ private Q_SLOTS:
         QVERIFY(!craftCategory().value(QStringLiteral("classSkill")).toBool());
         QVERIFY(!findSkill(name).value(QStringLiteral("classSkill")).toBool());
         controller.setSkillRanks(specialization.value(QStringLiteral("resourceName")).toString(), 1);
-        QCOMPARE(findSkill(name).value(QStringLiteral("ranks")).toInt(), 1);
+        QVERIFY(!controller.errorMessage().isEmpty());
+        QCOMPARE(findSkill(name).value(QStringLiteral("ranks")).toInt(), 0);
         controller.removeSkillSpecialization(craftType, specialization.value(QStringLiteral("specializationId")).toString());
         QVERIFY(findSkill(name).isEmpty());
 

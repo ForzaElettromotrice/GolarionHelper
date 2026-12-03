@@ -41,6 +41,9 @@ namespace golarion
     private:
         friend class CharacterSheet;
 
+        void setInvestedRanks(Skill &target, int ranks);
+        long long spentRanks() const;
+        int maxRanks();
         Skill &skill(SkillType type);
         Skill &specialization(SkillType type, const std::string &specializationId);
         std::string removableSpecializationResourceName(SkillType type, const std::string &specializationId) const;

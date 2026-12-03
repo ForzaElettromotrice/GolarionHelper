@@ -1,3 +1,5 @@
+#include "../fixtures/advance_sheet.hpp"
+#include "../fixtures/class_definition.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/persistence/json.hpp"
 #include <algorithm>
@@ -28,7 +30,9 @@ namespace
 int main()
 {
     using namespace golarion;
-    CharacterSheet sheet;
+    const ClassDefinitionManager catalog({test::levelOnlyClassDefinition()});
+    CharacterSheet sheet(catalog);
+    test::advanceSheetFixture(sheet, CharacterClassType::Fighter);
     sheet.addCustomClassSkill(SkillType::Acrobatics);
     assert(view(sheet, SkillType::Acrobatics).customClassSkill);
     assert(view(sheet, SkillType::Acrobatics).classSkillBonus == 0);
@@ -62,7 +66,7 @@ int main()
 
     const auto path = std::filesystem::temp_directory_path() / "golarion-custom-class-skill-test.json";
     sheet.save(path);
-    auto restored = CharacterSheet::load(path);
+    auto restored = CharacterSheet::load(path, catalog);
     std::filesystem::remove(path);
     assert(restored.toSaveData().formatVersion == 43);
     assert(category(restored, SkillType::Craft).customClassSkill);

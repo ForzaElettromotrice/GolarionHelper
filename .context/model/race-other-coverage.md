@@ -18,7 +18,7 @@ The profiles use the race-building/player entries, not the Bestiary monsters' ra
 
 ## Manual boundaries
 
-Every manual remainder is a reminder with the agreed marker. These include senses and communication, creature-type interactions, spell-like abilities missing from the spell catalog, shapeshifting, durations/daily activation, companion/recipient effects, terrain exceptions, physiology and extra appendages. Reptoid attacks depend on a runtime form that the model does not own; Wyvaran's tail has an opportunity-only restriction. They remain marked instead of exposing unrestricted always-active attacks.
+Every manual remainder is a reminder with the agreed marker. Reptoid low-light vision uses a structured senseGrant. Other unconverted senses and communication remain manual. Other reminders cover creature-type interactions, spell-like abilities missing from the spell catalog, shapeshifting, durations/daily activation, companion/recipient effects, terrain exceptions, physiology and extra appendages. Reptoid grants three distinct primary strikes (bite and two claws, each 1d3); as with Kitsune, a reminder restricts their use to natural form because the model does not track the current form. Wyvaran's opportunity-only tail remains a reminder.
 
 Wyrwood is especially incomplete mechanically: absent Constitution is not representable by a numeric score, and setting it to zero would be wrong. Its visible reminder explicitly warns that Constitution-dependent calculations, HP and Fortitude need manual correction. Construct traits are not silently inherited as though they were humanoid traits.
 

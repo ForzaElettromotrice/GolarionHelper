@@ -57,8 +57,21 @@ int main()
     sheet.setSkillRanks(SkillType::Climb, 2);
     sheet.setSkillSpecializationRanks(SkillType::Craft, "alchemy", 1);
     assert(sheet.toView().skills.spentRanks == 3 && sheet.toView().skills.remainingRanks == 15);
-    sheet.setSkillRanks(SkillType::Climb, 20);
-    assert(sheet.toView().skills.remainingRanks == -3); // Report excess without destroying selections.
+    rejects([&] { sheet.setSkillRanks(SkillType::Climb, 4); });
+    rejects([&] { sheet.setSkillSpecializationRanks(SkillType::Craft, "alchemy", 4); });
+    assert(sheet.toView().skills.remainingRanks == 15);
+    sheet.setSkillRanks(SkillType::Climb, 3);
+    for (auto type : {SkillType::Fly, SkillType::Linguistics, SkillType::Swim, SkillType::Spellcraft})
+        sheet.setSkillRanks(type, 3);
+    sheet.setSkillSpecializationRanks(SkillType::Craft, "alchemy", 3);
+    assert(sheet.toView().skills.remainingRanks == 0);
+    rejects([&] { sheet.setSkillRanks(SkillType::Acrobatics, 1); });
+    rejects([&] { sheet.setSkillSpecializationRanks(SkillType::Craft, "weapons", 1); });
+    assert(sheet.toView().skills.spentRanks == 18);
+    sheet.setAbilityBaseValue(AbilityType::Intelligence, 8);
+    sheet.setSkillRanks(SkillType::Climb, 2);
+    assert(sheet.toView().skills.remainingRanks == -8);
+    sheet.setAbilityBaseValue(AbilityType::Intelligence, 14);
 
     const auto path = std::filesystem::temp_directory_path() / "golarion_class_advancement_test.json";
     sheet.save(path);

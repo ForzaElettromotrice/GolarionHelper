@@ -26,6 +26,7 @@ int main()
     int level = 7;
     resources.registerTarget("level", [&] { return level; });
     Skills skills(resources);
+    resources.addContribution(MaxSkillRanksResource, Contribution("budget", "3"));
     auto view = [&](SkillType type, std::optional<std::string> specialization = std::nullopt)
     {
         for (const auto &entry : skills.toView().skills)

@@ -1,4 +1,5 @@
 #pragma once
+#include "golarion/character/senses.hpp"
 #include "golarion/character/feat_definition.hpp"
 #include "golarion/character/spell_definition.hpp"
 #include "golarion/equipment/item.hpp"
@@ -44,6 +45,7 @@ namespace golarion
         RaceView race;
         FeatsView feats;
         LanguagesView languages;
+        SensesView senses;
         std::vector<GrantedSpellView> grantedSpells;
         ActionsView actions;
         RemindersView reminders;

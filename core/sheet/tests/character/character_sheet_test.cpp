@@ -163,8 +163,7 @@ int main()
     assert(sheet.toView().hitPoints.current == 0);
     sheet.setAbilityBaseValue(AbilityType::Constitution, 14);
     assert(sheet.toView().hitPoints.current == 2);
-    sheet.setSkillRanks(SkillType::Acrobatics, 2);
-    sheet.setSkillSpecializationRanks(SkillType::Craft, "alchemy", 3);
+    sheet.setSkillRanks(SkillType::Acrobatics, 1);
     sheet.addSkillSpecialization(SkillType::Craft, {"clockwork", "Meccanismi"});
     sheet.setSkillSpecializationRanks(SkillType::Craft, "clockwork", 1);
     assert(throwsInvalidArgument([&]
@@ -304,7 +303,7 @@ int main()
     }));
 
     sheet.addSkillSpecialization(SkillType::Craft, {"clockwork", "Meccanismi"});
-    sheet.setSkillSpecializationRanks(SkillType::Craft, "clockwork", 4);
+    sheet.setSkillSpecializationRanks(SkillType::Craft, "clockwork", 1);
     sheet.addCondition(ConditionEntry(ConditionEntryDefinition{
         .id = "spell.sickened",
         .conditionId = "sickened",
@@ -403,12 +402,12 @@ int main()
     });
     assert(loadedClockwork != loadedView.skills.skills.end());
     assert(loadedClockwork->custom);
-    assert(loadedClockwork->ranks == 4);
+    assert(loadedClockwork->ranks == 1);
     assert(!loadedClockwork->classSkill);
     assert(loadedClockwork->classSkillGrants.empty());
     assert(loadedClockwork->abilityOptions.size() == 1);
     assert(loadedClockwork->abilityOptions[0].abilityType == AbilityType::Intelligence);
-    assert(loadedClockwork->abilityOptions[0].totalValue == 2);
+    assert(loadedClockwork->abilityOptions[0].totalValue == -1);
     const auto loadedSickened = std::ranges::find_if(loadedView.conditions.conditions, [](const ConditionView &condition)
     {
         return condition.id == "sickened";

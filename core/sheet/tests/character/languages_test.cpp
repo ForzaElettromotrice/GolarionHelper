@@ -1,3 +1,4 @@
+#include "../fixtures/advance_sheet.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/character/languages.hpp"
 #include "golarion/view/reminders_view.hpp"
@@ -150,6 +151,7 @@ int main()
     Languages replacement(resources, [] { return 0; });
 
     CharacterSheet sheet;
+    test::advanceSheetFixture(sheet, CharacterClassType::Fighter);
     sheet.setAbilityBaseValue(AbilityType::Intelligence, 14);
     sheet.setSkillRanks(SkillType::Linguistics, 1);
     const auto messages = sheet.toView().reminders.messages;

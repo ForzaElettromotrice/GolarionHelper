@@ -1,4 +1,5 @@
 #pragma once
+#include "golarion/character/senses.hpp"
 
 #include "golarion/character/armor_class.hpp"
 #include "golarion/character/action.hpp"
@@ -55,6 +56,7 @@ namespace golarion
     // Definitions reuse endpoint schemas. Source and entry IDs are supplied by the owner.
     using CollectionEffectEntry = std::variant<
         EnergyResistanceDefinition, EnergyResistanceAdjustmentDefinition, EnergyVulnerabilityDefinition,
+        SenseGrant,
         DamageReductionDefinition, DamageReductionAdjustmentDefinition, ImmunityDefinition,
         SpellResistanceDefinition, SpellResistanceAdjustmentDefinition, FastHealingDefinition, RegenerationDefinition,
         SizeReplacementDefinition, SizeAdjustmentDefinition, CarryingCapacityMultiplierDefinition,

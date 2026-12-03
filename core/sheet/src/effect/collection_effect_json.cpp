@@ -154,6 +154,16 @@ namespace golarion
             compileCollectionEffect(result, {id, source});
             return result;
         };
+        if (type == "senseGrant")
+        {
+            std::optional<int> range;
+            if (j.contains("rangeUnits"))
+            {
+                range = integer(j, "rangeUnits", 0);
+                if (*range < 1) throw std::invalid_argument("sense range must be positive");
+            }
+            return finish(SenseGrant{id, source, senseFromId(text(j, "sense")), range, optionalText(j, "condition")});
+        }
         if (type == "routineProgressionGrant") return finish(RoutineProgressionEffectEntry{id, source, text(j, "routineId"), text(j, "slotId"), progression(j.at("progression"))});
         if (type == "routineAttackBonusAdjustment")
         {

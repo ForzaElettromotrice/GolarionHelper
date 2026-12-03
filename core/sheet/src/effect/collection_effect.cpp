@@ -41,6 +41,7 @@ namespace
         else
 #define ENTRY(DefinitionType, EntryType, Endpoint) \
         if constexpr (std::is_same_v<Definition, DefinitionType>) return registration(Endpoint, EntryType(definition), context); else
+        ENTRY(SenseGrant, SenseGrant, SenseGrantsResource)
         ENTRY(EnergyResistanceDefinition, EnergyResistance, EnergyResistanceGrantsResource)
         ENTRY(EnergyResistanceAdjustmentDefinition, EnergyResistanceAdjustment, EnergyResistanceAdjustmentsResource)
         ENTRY(EnergyVulnerabilityDefinition, EnergyVulnerability, EnergyVulnerabilityGrantsResource)

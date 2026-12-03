@@ -215,6 +215,7 @@ Item {
             model: 2
             Column {
                 id: originGroup
+                visible: root.remaining(index) !== 0
                 required property int index
                 width: content.width
                 spacing: 6

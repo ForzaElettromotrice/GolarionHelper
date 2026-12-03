@@ -6,6 +6,10 @@ Build a local-first native desktop tabletop role-playing application in C++, exp
 
 ## Current State
 
+- Skill rank allocation enforces character level per skill and the shared investment budget. See [checks and health](model/checks-and-health.md).
+
+- The Rettiloide grants structured low-light vision. Source-owned senses are listed in the sheet; see [character foundation](model/foundation.md#senses).
+
 - The sheet reconciles feat, HP and load effects after rule changes, independently of View reads. See [character foundation](model/foundation.md).
 - Official sheet catalogs are shipped as runtime JSON files. Desktop tabs retain their panels after first visit, Home loads Abilità asynchronously, and the controller compares native View inputs before updating individual panels. See [frontend](frontend.md#desktop-application) and [development](development.md#dependencies-and-local-tools).
 - Classes, archetypes, shared option sets, races, spells, feats and items are authored directly as individual JSON files. The build generates only indexes; shared managers load and cache requested definitions. See [development](development.md#dependencies-and-local-tools).

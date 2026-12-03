@@ -104,14 +104,15 @@ int main(int argc, char **argv)
     check(sheet.pendingChoices(), FeatSlotChoiceReference{"extra"}, 1, false);
     assert(!find(sheet.pendingChoices(), ClassHitDieChoiceReference{CharacterClassType::Fighter, 1}));
     assert(!find(sheet.pendingChoices(), FavoredClassBonusChoiceReference{CharacterClassType::Fighter, 1}));
-    sheet.setSkillRanks(SkillType::Climb, 2);
+    sheet.setSkillRanks(SkillType::Climb, 1);
+    sheet.setSkillRanks(SkillType::Swim, 1);
     assert(!find(sheet.pendingChoices(), SkillRanksChoiceReference{}));
-    sheet.setSkillRanks(SkillType::Climb, 5);
+    rejects([&] { sheet.setSkillRanks(SkillType::Fly, 1); });
     assert(!find(sheet.pendingChoices(), SkillRanksChoiceReference{})); // Overspending is not a missing choice.
     sheet.setAbilityBaseValue(AbilityType::Intelligence, 14);
-    sheet.setSkillRanks(SkillType::Linguistics, 2);
+    sheet.setSkillRanks(SkillType::Linguistics, 1);
     check(sheet.pendingChoices(), LanguageChoiceReference{LanguageOrigin::Intelligence}, 2, false);
-    check(sheet.pendingChoices(), LanguageChoiceReference{LanguageOrigin::Linguistics}, 2, false);
+    check(sheet.pendingChoices(), LanguageChoiceReference{LanguageOrigin::Linguistics}, 1, false);
     const auto snapshot = sheet.pendingChoices();
     const auto before = persistence::toJson(sheet.toSaveData());
     assert(sheet.pendingChoices() == snapshot && persistence::toJson(sheet.toSaveData()) == before);

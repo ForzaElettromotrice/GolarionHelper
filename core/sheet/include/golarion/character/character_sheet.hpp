@@ -1,4 +1,5 @@
 #pragma once
+#include "golarion/character/senses.hpp"
 #include "golarion/character/pending_choice.hpp"
 #include "golarion/character/spell_catalog.hpp"
 #include "golarion/character/feat_catalog.hpp"
@@ -189,6 +190,7 @@ namespace golarion
         Encumbrance encumbrance_;
         SizeManager sizeManager_;
         Languages languages_;
+        Senses senses_;
         SpellCatalog spellCatalog_;
         Spellcastings spellcastings_;
         GrantedSpells grantedSpells_;

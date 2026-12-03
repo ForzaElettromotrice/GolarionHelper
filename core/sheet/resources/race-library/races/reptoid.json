@@ -5,7 +5,7 @@
     {
       "id": "reptoid.type",
       "name": "Tipo",
-      "description": "Umanoide mutaforma.",
+      "description": "Il rettiloide è un umanoide di origine aliena con la capacità di cambiare forma. I suoi sottotipi sono mutaforma e rettile.",
       "effects": [
         {
           "id": "bodyType",
@@ -15,14 +15,14 @@
         {
           "id": "type",
           "type": "reminder",
-          "message": "Umanoide mutaforma. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "message": "Umanoide (mutaforma, rettile). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
         }
       ]
     },
     {
       "id": "reptoid.size",
       "name": "Taglia",
-      "description": "Media.",
+      "description": "Come creature Medie, i rettiloidi non hanno bonus o penalità derivanti dalla loro Taglia.",
       "effects": [
         {
           "id": "size",
@@ -34,7 +34,7 @@
     {
       "id": "reptoid.baseSpeed",
       "name": "Velocità",
-      "description": "9 m sul terreno.",
+      "description": "I rettiloidi hanno una velocità base sul terreno di 9 metri.",
       "effects": [
         {
           "id": "land",
@@ -50,7 +50,7 @@
     {
       "id": "reptoid.abilityScores",
       "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
+      "description": "La forza fisica e la capacità di manipolare gli altri si riflettono in un bonus di +2 alla Forza e al Carisma. I movimenti ponderati comportano una penalità di −2 alla Destrezza.",
       "effects": [
         {
           "id": "str",
@@ -83,7 +83,7 @@
     {
       "id": "reptoid.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
+      "description": "Le lingue iniziali del rettiloide sono il Comune e il rettiloide. Un punteggio elevato di Intelligenza permette di scegliere liberamente i linguaggi bonus, salvo quelli segreti, come il Druidico.",
       "effects": [
         {
           "id": "common",
@@ -279,37 +279,47 @@
   "standardFeatures": [
     {
       "id": "reptoid.senses",
-      "name": "Sensi",
-      "description": "Sensi",
+      "name": "Visione Crepuscolare",
+      "description": "Con luce scarsa vede a una distanza doppia rispetto a un umano.",
       "effects": [
         {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "id": "lowLightVision",
+          "type": "senseGrant",
+          "sense": "lowLightVision"
         }
       ]
     },
     {
       "id": "reptoid.coldBlooded",
       "name": "Sangue Freddo",
-      "description": "Sangue Freddo",
+      "description": "I rettiloidi ricevono bonus razziale +2 ai tiri salvezza contro gli effetti di influenza mentale e il veleno.",
       "effects": [
         {
-          "id": "saves",
+          "id": "mindAffecting",
           "type": "modifier",
           "resource": "savingThrow.all",
           "description": "Tratto razziale",
           "modifierType": "bonus",
           "bonusType": "racial",
           "expression": "2",
-          "condition": "Influenza mentale o veleno"
+          "condition": "Contro effetti di influenza mentale"
+        },
+        {
+          "id": "poison",
+          "type": "modifier",
+          "resource": "savingThrow.all",
+          "description": "Tratto razziale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "2",
+          "condition": "Contro veleni"
         }
       ]
     },
     {
       "id": "reptoid.naturalArmor",
-      "name": "Armatura Naturale",
-      "description": "Armatura Naturale",
+      "name": "Squame",
+      "description": "In forma naturale, le squame conferiscono al rettiloide un bonus di armatura naturale di +1 alla CA.",
       "effects": [
         {
           "id": "armor",
@@ -326,7 +336,7 @@
     {
       "id": "reptoid.changeShape",
       "name": "Cambiare Forma",
-      "description": "Cambiare Forma",
+      "description": "Il Rettiloide può assumere l’aspetto di un solo umanoide Medio specifico. Ottiene un bonus razziale di +10 alle prove di Camuffare per impersonarlo. La capacità funziona come Alterare Se Stesso, ma il Rettiloide conserva i propri punteggi di caratteristica. Con una settimana di preparazione può scegliere una nuova forma, che sostituisce la precedente.",
       "effects": [
         {
           "id": "disguise",
@@ -348,12 +358,115 @@
     {
       "id": "reptoid.naturalWeapons",
       "name": "Armi Naturali",
-      "description": "Armi Naturali",
+      "description": "Nella sua forma naturale, il Rettiloide può attaccare con un morso e due artigli. Ogni attacco infligge 1d3 danni.",
       "effects": [
+        {
+          "id": "leftClaw",
+          "type": "strikeGrant",
+          "name": "Artiglio sinistro",
+          "mode": "melee",
+          "tags": [
+            "natural"
+          ],
+          "naturalAttackClassification": "primary",
+          "usageChannels": [
+            "leftClaw"
+          ],
+          "ability": "str",
+          "damageAbilityRule": "full",
+          "reach": {
+            "maximumUnits": 1
+          },
+          "damageComponents": [
+            {
+              "id": "base",
+              "role": "base",
+              "dice": {
+                "diceCount": 1,
+                "dieSize": 3
+              },
+              "types": [
+                "bludgeoning",
+                "slashing"
+              ],
+              "typeMode": "all",
+              "criticalRule": "multiplied"
+            }
+          ]
+        },
+        {
+          "id": "rightClaw",
+          "type": "strikeGrant",
+          "name": "Artiglio destro",
+          "mode": "melee",
+          "tags": [
+            "natural"
+          ],
+          "naturalAttackClassification": "primary",
+          "usageChannels": [
+            "rightClaw"
+          ],
+          "ability": "str",
+          "damageAbilityRule": "full",
+          "reach": {
+            "maximumUnits": 1
+          },
+          "damageComponents": [
+            {
+              "id": "base",
+              "role": "base",
+              "dice": {
+                "diceCount": 1,
+                "dieSize": 3
+              },
+              "types": [
+                "bludgeoning",
+                "slashing"
+              ],
+              "typeMode": "all",
+              "criticalRule": "multiplied"
+            }
+          ]
+        },
+        {
+          "id": "bite",
+          "type": "strikeGrant",
+          "name": "Morso",
+          "mode": "melee",
+          "tags": [
+            "natural"
+          ],
+          "naturalAttackClassification": "primary",
+          "usageChannels": [
+            "bite"
+          ],
+          "ability": "str",
+          "damageAbilityRule": "full",
+          "reach": {
+            "maximumUnits": 1
+          },
+          "damageComponents": [
+            {
+              "id": "base",
+              "role": "base",
+              "dice": {
+                "diceCount": 1,
+                "dieSize": 3
+              },
+              "types": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ],
+              "typeMode": "all",
+              "criticalRule": "multiplied"
+            }
+          ]
+        },
         {
           "id": "rule",
           "type": "reminder",
-          "message": "Solo nella forma naturale: un morso e due artigli, ciascuno 1d3. Attivazione e disattivazione degli attacchi dipendono dalla forma, attualmente manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "message": "Morso e artigli sono utilizzabili solo nella forma naturale. Verifica la forma attuale prima di usarli. Ehi, appena hai tempo vedi di correggermi se necessario!"
         }
       ]
     },
@@ -365,7 +478,7 @@
         {
           "id": "rule",
           "type": "reminder",
-          "message": "Incantesimi di ammaliamento e illusione: +1 al limite di DV e ai DV totali influenzati; +1 bersaglio se l'incantesimo già ne ammette più di uno. Si cumula con l'omonima capacità del Mesmerista. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "message": "Quando lanci un incantesimo di Ammaliamento o Illusione, aumenta di 1 ciascun limite di DV previsto: quello per singola creatura e quello complessivo. Se l'incantesimo può bersagliare più creature (per esempio, una per livello), puoi bersagliarne una in più. Il bonus si cumula con Potenza Mentale del Mesmerista. Ehi, appena hai tempo vedi di correggermi se necessario!"
         }
       ]
     }

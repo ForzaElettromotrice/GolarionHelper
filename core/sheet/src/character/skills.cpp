@@ -162,9 +162,8 @@ namespace golarion
 {
     std::vector<PendingChoice> Skills::pendingChoices()
     {
-        const int maximum = std::max(0, resourceManager_.contributionTotal(MaxSkillRanksResource));
-        long long spent = 0;
-        for (const auto &skill : toSaveData().skills) spent += skill.ranks;
+        const int maximum = maxRanks();
+        const auto spent = spentRanks();
         if (spent > std::numeric_limits<int>::max()) throw std::overflow_error("spent skill ranks exceed integer range");
         const auto remaining = maximum - static_cast<int>(spent);
         if (remaining > 0)
@@ -242,9 +241,35 @@ namespace golarion
         });
     }
 
+    long long Skills::spentRanks() const
+    {
+        long long spent = 0;
+        for (const auto &[type, entry] : skills_) spent += entry.ranks_;
+        for (const auto &[type, entries] : specializations_)
+            for (const auto &[id, entry] : entries) spent += entry.ranks_;
+        return spent;
+    }
+
+    int Skills::maxRanks()
+    {
+        return std::max(0, resourceManager_.contributionTotal(MaxSkillRanksResource));
+    }
+
+    void Skills::setInvestedRanks(Skill &target, int ranks)
+    {
+        if (ranks > target.ranks_)
+        {
+            if (ranks > resourceManager_.targetValue("level"))
+                throw std::invalid_argument("invested skill ranks cannot exceed character level");
+            if (spentRanks() - target.ranks_ + ranks > maxRanks())
+                throw std::invalid_argument("total invested skill ranks cannot exceed the skill rank budget");
+        }
+        target.setRanks(ranks);
+    }
+
     void Skills::setRanks(SkillType type, int ranks)
     {
-        skill(type).setRanks(ranks);
+        setInvestedRanks(skill(type), ranks);
     }
 
     void Skills::addSpecialization(SkillType type, const SkillSpecializationDefinition &definition)
@@ -273,7 +298,7 @@ namespace golarion
 
     void Skills::setSpecializationRanks(SkillType type, const std::string &specializationId, int ranks)
     {
-        specialization(type, specializationId).setRanks(ranks);
+        setInvestedRanks(specialization(type, specializationId), ranks);
     }
 
     void Skills::addCustomClassSkill(SkillType type, std::optional<std::string> specializationId)
@@ -354,9 +379,8 @@ namespace golarion
             return left.specializationId < right.specializationId;
         });
 
-        const int maxRanks = std::max(0, resourceManager_.contributionTotal(MaxSkillRanksResource));
-        long long spentRanks = 0;
-        for (const auto &skill : skillViews) spentRanks += skill.ranks;
+        const int maxRanks = this->maxRanks();
+        const auto spentRanks = this->spentRanks();
         if (spentRanks > std::numeric_limits<int>::max()) throw std::overflow_error("spent skill ranks exceed integer range");
         std::vector<SkillsView::CategoryClassSkillView> categories;
         for (const SkillType type : SpecializedSkillTypes)
@@ -493,7 +517,7 @@ namespace golarion
         {
             if (requiresSpecialization(skillData.type))
             {
-                setSpecializationRanks(skillData.type, *skillData.specializationId, skillData.ranks);
+                specialization(skillData.type, *skillData.specializationId).setRanks(skillData.ranks);
                 specialization(skillData.type, *skillData.specializationId).customClassSkill_ = skillData.customClassSkill;
                 continue;
             }

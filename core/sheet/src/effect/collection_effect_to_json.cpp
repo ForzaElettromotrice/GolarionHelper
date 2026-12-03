@@ -63,7 +63,13 @@ namespace golarion
         {
             using T = std::decay_t<decltype(e)>;
             Json j{{"id", definition.id}};
-            if constexpr (std::is_same_v<T, EnergyResistanceDefinition>) j["type"] = "energyResistance";
+            if constexpr (std::is_same_v<T, SenseGrant>)
+            {
+                j["type"] = "senseGrant";
+                j["sense"] = senseId(e.sense);
+                if (e.rangeUnits) j["rangeUnits"] = *e.rangeUnits;
+            }
+            else if constexpr (std::is_same_v<T, EnergyResistanceDefinition>) j["type"] = "energyResistance";
             else if constexpr (std::is_same_v<T, EnergyResistanceAdjustmentDefinition>) j["type"] = "energyResistanceAdjustment";
             else if constexpr (std::is_same_v<T, EnergyVulnerabilityDefinition>) j["type"] = "energyVulnerability";
             else if constexpr (std::is_same_v<T, DamageReductionDefinition>) j["type"] = "damageReduction";

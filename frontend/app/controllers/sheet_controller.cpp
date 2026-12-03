@@ -428,6 +428,22 @@ namespace
         return {{"feats", QVariantMap{{"slots", slots}, {"feats", feats}}}};
     }
 
+    QVariantMap sensesSnapshot(const golarion::SensesView &senses)
+    {
+        QVariantList entries;
+        for (const auto &[sense, grants] : senses)
+        {
+            const auto sources = snapshotList(grants, [](const auto &grant) {
+                QVariantMap entry{{"id", QString::fromStdString(grant.id)}, {"source", QString::fromStdString(grant.source)}};
+                if (grant.rangeUnits) entry.insert("rangeUnits", *grant.rangeUnits);
+                if (grant.condition) entry.insert("condition", QString::fromStdString(*grant.condition));
+                return entry;
+            });
+            entries.push_back(QVariantMap{{"sense", QString::fromLatin1(golarion::senseId(sense).data())}, {"grants", sources}});
+        }
+        return {{"senses", entries}};
+    }
+
     QVariantMap languagesSnapshot(const golarion::LanguagesView &languages)
     {
         const auto spoken = snapshotList(languages.spoken, [](const auto &language) {
@@ -800,6 +816,7 @@ QVariantMap SheetController::talents() const
 {
     auto result = feats_;
     result.insert(languages_);
+    result.insert(senses_);
     result.insert(reminders_);
     return result;
 }
@@ -1906,6 +1923,8 @@ void SheetController::publish(bool save, QString error)
         update(encumbrance_, encumbranceSnapshot(view.encumbrance), &SheetController::encumbranceChanged);
     if (changed.feats)
         update(feats_, featsSnapshot(view.feats), &SheetController::featsChanged);
+    if (changed.senses)
+        update(senses_, sensesSnapshot(view.senses), &SheetController::sensesChanged);
     if (changed.languages)
         update(languages_, languagesSnapshot(view.languages), &SheetController::languagesChanged);
     if (changed.reminders || previousInputs_->pending != next->pending)
