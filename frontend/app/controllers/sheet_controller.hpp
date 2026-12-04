@@ -57,7 +57,7 @@ class SheetController : public QObject
 
 public:
     enum SpellCommand { Prepare, PrepareFlexible, ConsumePrepared, ConsumeSpontaneous, ConsumeFlexible,
-        ClearSlot, ClearPreparation, ResetSlots, AddToRepertoire, SelectRepertoire, ConsumeGranted };
+        ClearSlot, ClearPreparation, ResetSlots, AddToRepertoire, SelectRepertoire, ConsumeGranted, CastCantrip, CastFlexibleCantrip, RemoveRepertoireSelection, RemoveFromRepertoire };
     Q_ENUM(SpellCommand)
     explicit SheetController(QObject *parent = nullptr, QString sheetDirectory = {});
     ~SheetController() override;
@@ -159,7 +159,7 @@ public:
     Q_INVOKABLE void setClassArchetype(int type, const QString &archetypeId, bool enabled);
     Q_INVOKABLE void setClassOption(int type, const QString &acquisitionId, const QString &choiceId, const QString &optionId, bool selected);
     Q_INVOKABLE QVariantList featCatalog(const QString &slotId);
-    Q_INVOKABLE QVariantMap featDetail(const QString &featId);
+    Q_INVOKABLE QVariantMap featDetail(const QString &featId, const QString &slotId = {});
     Q_INVOKABLE void selectFeat(const QString &slotId, const QString &featId, const QVariantMap &choices);
     Q_INVOKABLE void removeFeat(const QString &slotId, bool extra);
     Q_INVOKABLE void addLanguage(const QString &name, int origin);
@@ -167,6 +167,7 @@ public:
     Q_INVOKABLE void spellCommand(SpellCommand command, const QString &castingId, const QVariantMap &input);
     Q_INVOKABLE int spellPreparationCount(const QString &castingId, const QVariantMap &slot, const QString &spellId, const QVariantList &metamagic);
     Q_INVOKABLE bool canConsumeSpell(SpellCommand command, const QString &castingId, const QVariantMap &slot, const QVariantMap &input);
+    Q_INVOKABLE QVariantMap spellPreview(SpellCommand command, const QString &castingId, const QVariantMap &slot, const QVariantMap &input);
     Q_INVOKABLE QVariantList spellMetamagicOptions(SpellCommand command, const QVariantMap &casting, const QVariantMap &slot, const QVariantMap &input);
     Q_INVOKABLE QVariantList spellConversionOptions(const QString &castingId, const QVariantMap &slot);
     Q_INVOKABLE void addEnhancementGroup(const QVariantMap &definition);
@@ -288,7 +289,7 @@ private:
     QVariantMap spellCatalogData_;
     QVariantMap grantedSpells_;
     QVariantMap lastCast_;
-    QVariantMap lastSpellCast_;
+    QVariantMap castOutcome_{{"lastCast", QVariantMap{}}};
     QVariantMap enhancements_;
     QVariantMap conditions_;
     QString notes_;

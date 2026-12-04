@@ -248,6 +248,7 @@ ApplicationWindow {
                         wrapMode: Text.Wrap
                     }
                     SpellcastingsPanel {
+                        id: spellsPanel
                         width: parent.width
                         spellcastings: window.sheetController.spellcastings
                         spellNames: window.sheetController.spellCatalogData.names ?? ({})
@@ -274,11 +275,15 @@ ApplicationWindow {
                             window.sheetController.spellPreparationCount(casting.id, slot, spellId, metamagic ?? [])
                         preparationMetamagicOptions: (casting, slot, spellId) =>
                             window.sheetController.spellMetamagicOptions(SheetController.Prepare, casting, slot, {spellId})
+                        castPreview: (casting, slot, input) => window.sheetController.spellPreview(
+                            !slot ? (casting.mode === SpellcastingsPanel.Flexible ? SheetController.CastFlexibleCantrip : SheetController.CastCantrip) : casting.mode === SpellcastingsPanel.Prepared ? SheetController.ConsumePrepared
+                            : casting.mode === SpellcastingsPanel.Flexible ? SheetController.ConsumeFlexible : SheetController.ConsumeSpontaneous,
+                            casting.id, slot ?? {}, input)
                         canCastSpontaneousSpell: (casting, slot, spellId) =>
-                            window.sheetController.canConsumeSpell(SheetController.ConsumeSpontaneous, casting.id, slot, {spellId})
+                            window.sheetController.canConsumeSpell(slot ? SheetController.ConsumeSpontaneous : SheetController.CastCantrip, casting.id, slot ?? {}, {spellId})
                         castingMetamagicOptions: (casting, entry, replacement) =>
-                            window.sheetController.spellMetamagicOptions(casting.mode === SpellcastingsPanel.Prepared
-                                ? SheetController.ConsumePrepared : SheetController.ConsumeSpontaneous, casting, entry.slot,
+                            window.sheetController.spellMetamagicOptions(!entry.slot ? SheetController.CastCantrip : casting.mode === SpellcastingsPanel.Prepared
+                                ? SheetController.ConsumePrepared : SheetController.ConsumeSpontaneous, casting, entry.slot ?? {},
                                 {spellId: entry.spellId, replacement: replacement ?? null})
                         conversionSpellOptions: (casting, entry) => window.sheetController.spellConversionOptions(casting.id, entry.slot)
                         canPrepareFlexibleSpell: (casting, slot, spellId) =>
@@ -286,20 +291,21 @@ ApplicationWindow {
                         flexiblePreparationMetamagicOptions: (casting, slot, spellId) =>
                             window.sheetController.spellMetamagicOptions(SheetController.PrepareFlexible, casting, slot, {spellId})
                         canCastFlexibleSpell: (casting, slot, preparation) =>
-                            window.sheetController.canConsumeSpell(SheetController.ConsumeFlexible, casting.id, slot, {preparation: preparation.preparationId})
+                            window.sheetController.canConsumeSpell(slot ? SheetController.ConsumeFlexible : SheetController.CastFlexibleCantrip, casting.id, slot ?? {}, {preparation: preparation.preparationId})
                         flexibleCastingMetamagicOptions: (casting, slot, preparation) =>
-                            window.sheetController.spellMetamagicOptions(SheetController.ConsumeFlexible, casting, slot,
+                            window.sheetController.spellMetamagicOptions(slot ? SheetController.ConsumeFlexible : SheetController.CastFlexibleCantrip, casting, slot ?? {},
                                 {preparation: preparation.preparationId})
                         onPrepareSpellRequested: (id, slots, spellId, metamagic) =>
                             window.sheetController.spellCommand(SheetController.Prepare, id, {slots, spellId, metamagic})
                         onConsumeSpellRequested: (id, slot, metamagic, replacement) =>
                             window.sheetController.spellCommand(SheetController.ConsumePrepared, id, {slot, metamagic, replacement})
                         onCastSpontaneousSpellRequested: (id, slot, spellId, metamagic) =>
-                            window.sheetController.spellCommand(SheetController.ConsumeSpontaneous, id, {slot, spellId, metamagic})
+                            slot ? window.sheetController.spellCommand(SheetController.ConsumeSpontaneous, id, {slot, spellId, metamagic})
+                                 : window.sheetController.spellCommand(SheetController.CastCantrip, id, {spellId, metamagic})
                         onPrepareFlexibleSpellRequested: (id, slot, spellId, metamagic) =>
                             window.sheetController.spellCommand(SheetController.PrepareFlexible, id, {slot, spellId, metamagic})
                         onCastFlexibleSpellRequested: (id, slot, preparation, metamagic, mixingPermissionId) =>
-                            window.sheetController.spellCommand(SheetController.ConsumeFlexible, id, {slot, preparation, metamagic, mixingPermissionId})
+                            window.sheetController.spellCommand(slot ? SheetController.ConsumeFlexible : SheetController.CastFlexibleCantrip, id, {slot, preparation, metamagic, mixingPermissionId})
                         onClearFlexiblePreparationRequested: (id, slot) =>
                             window.sheetController.spellCommand(SheetController.ClearPreparation, id, {slot})
                         onClearSpellSlotRequested: (id, slot) =>
@@ -307,6 +313,9 @@ ApplicationWindow {
                         onResetSpellSlotsRequested: id => window.sheetController.spellCommand(SheetController.ResetSlots, id, {})
                         onAddSpellToRepertoireRequested: (id, spellId) =>
                             window.sheetController.spellCommand(SheetController.AddToRepertoire, id, {spellId})
+                        onForgetSpellRequested: (id, spellId, selection) =>
+                            window.sheetController.spellCommand(selection ? SheetController.RemoveRepertoireSelection : SheetController.RemoveFromRepertoire,
+                                id, selection ?? {spellId})
                         onSelectRepertoireSpellRequested: (id, selection) =>
                             window.sheetController.spellCommand(SheetController.SelectRepertoire, id, selection)
                     }
@@ -318,8 +327,14 @@ ApplicationWindow {
                     }
                     Label {
                         width: parent.width
-                        visible: Object.keys(window.sheetController.lastCast.lastCast ?? {}).length > 0
-                        text: qsTr("Incantesimo lanciato.")
+                        readonly property bool exportFailed: window.sheetController.lastCast.exportFailed ?? false
+                        visible: exportFailed || Object.keys(window.sheetController.lastCast.lastCast ?? {}).length > 0
+                        wrapMode: Text.Wrap
+                        text: exportFailed
+                            ? qsTr("Incantesimo lanciato. Non è stato possibile calcolare i bersagli o gli effetti; le risorse spese non vengono restituite.")
+                            : [qsTr("Incantesimo lanciato."), spellsPanel.casterLevelText(window.sheetController.lastCast.lastCast), spellsPanel.saveText(window.sheetController.lastCast.lastCast?.savingThrow),
+                                spellsPanel.concentrationText(window.sheetController.lastCast.lastCast?.concentration),
+                                spellsPanel.spellPenetrationText(window.sheetController.lastCast.lastCast?.spellPenetration)].filter(Boolean).join(" ")
                     }
                 }
             }
@@ -379,7 +394,7 @@ ApplicationWindow {
                                     picker.open();
                                 }
                                 function chooseFeat(slotId, featId) {
-                                    const feat = window.sheetController.featDetail(featId);
+                                    const feat = window.sheetController.featDetail(featId, slotId);
                                     if (!feat.id) return;
                                     if (!feat.choices.length) {
                                         window.sheetController.selectFeat(slotId, featId, {});
@@ -452,6 +467,10 @@ ApplicationWindow {
                                                         font.bold: true
                                                         textFormat: Text.PlainText
                                                         wrapMode: Text.Wrap
+                                                    }
+                                                    Label {
+                                                        visible: choiceGroup.modelData.options.length === 0
+                                                        text: qsTr("Nessuna opzione disponibile per questo talento.")
                                                     }
                                                     Repeater {
                                                         model: choiceGroup.modelData.options

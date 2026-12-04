@@ -13,6 +13,39 @@ Column {
     property var spellNames: ({})
     property var spellCatalog: []
     property var spellLevelsByClass: ({})
+    property var castPreview: null
+    function saveText(save) {
+        if (!save) return "";
+        const names = {FORTITUDE: qsTr("Tempra"), REFLEX: qsTr("Riflessi"), WILL: qsTr("Volontà")};
+        const effects = {HALF: qsTr("per dimezzare"), NEGATES: qsTr("nega"), PARTIAL: qsTr("parziale"),
+            SEE_TEXT: qsTr("vedi testo"), HARMLESS: qsTr("innocuo"), OBJECT: qsTr("oggetto"), DISBELIEF: qsTr("dubita")};
+        return save.savingThrows.map(entry => qsTr("%1 CD %2 %3").arg(names[entry.savingThrowType]).arg(save.dc)
+            .arg(effects[entry.effect])).join(" · ");
+    }
+    function casterLevelText(cast) {
+        return cast?.casterLevel === undefined ? "" : qsTr("LI %1").arg(cast.casterLevel);
+    }
+    function spellPenetrationText(check) {
+        if (!check) return "";
+        const roll = qsTr("1d20 %1 %2").arg(check.bonus < 0 ? "−" : "+").arg(Math.abs(check.bonus));
+        const label = check.conditional ? qsTr("Se si applica la RI: %1").arg(roll) : qsTr("Per superare la RI: %1").arg(roll);
+        const note = check.description?.trim() ?? "";
+        return note && !["sì", "si"].includes(note.toLowerCase()) ? label + " · " + note : label;
+    }
+    function concentrationText(check, showBonus = true) {
+        if (!check) return "";
+        const signed = value => value >= 0 ? "+" + value : String(value);
+        const lines = showBonus ? [qsTr("Concentrazione %1").arg(signed(check.bonus))] : [];
+        lines.push(qsTr("Sulla difensiva %1 contro CD %2").arg(signed(check.defensiveBonus)).arg(check.defensiveDC));
+        if (check.grappledBonus !== check.bonus)
+            lines.push(qsTr("In lotta o immobilizzato %1").arg(signed(check.grappledBonus)));
+        return lines.join(" · ");
+    }
+    function previewText(preview) {
+        if (!preview || preview.failurePercent === undefined) return "";
+        const details = [preview.casterLevel === activeCasting?.casterLevel ? "" : casterLevelText(preview), saveText(preview.savingThrow), qsTr("Fallimento arcano: %1%").arg(preview.failurePercent)];
+        return [details.filter(Boolean).join(" · "), concentrationText(preview.concentration, preview.concentration?.bonus !== activeCasting?.concentrationBonus), spellPenetrationText(preview.spellPenetration)].filter(Boolean).join("\n");
+    }
     property var canPrepareSpell: null
     property var preparationMetamagicOptions: null
     property var castingMetamagicOptions: null
@@ -33,14 +66,18 @@ Column {
     signal clearSpellSlotRequested(string castingId, var slotId)
     signal resetSpellSlotsRequested(string castingId)
     signal addSpellToRepertoireRequested(string castingId, string spellId)
+    signal forgetSpellRequested(string castingId, string spellId, var selection)
     signal selectRepertoireSpellRequested(string castingId, var selection)
     property bool removingPreparation: false
+    property var draggedPreparedEntry: null
     property var removalSlotId: null
     property string draggedSpellId: ""
     property string dragCastingId: ""
     property var draggedFlexiblePreparation: null
     readonly property var castings: spellcastings?.castings ?? []
     property string selectedId: ""
+    readonly property string activeCastingId: activeCasting?.id ?? ""
+    onActiveCastingIdChanged: if (repertoireLock) repertoireLock.checked = false
     readonly property var activeCasting: castings.find(entry => entry.id === selectedId) ?? castings[0] ?? null
     readonly property bool preparing: draggedSpellId !== "" && activeCasting?.id === dragCastingId
     readonly property bool canDropInRepertoire: removingPreparation || (preparing && !!draggedFlexiblePreparation)
@@ -50,6 +87,7 @@ Column {
         draggedFlexiblePreparation = null;
         removingPreparation = false;
         removalSlotId = null;
+        draggedPreparedEntry = null;
         if (metamagicPicker?.opened) metamagicPicker.reject();
         if (repertoirePicker?.opened) repertoirePicker.reject();
     }
@@ -130,6 +168,11 @@ Column {
             options.push({quotaId: null, label: qsTr("Aggiunta manuale")});
         return options;
     }
+    function abilityRequirement(level) {
+        const casting = activeCasting;
+        if (!casting?.castingAbilityName || level < 0 || casting.castingAbilityScore >= 10 + level) return "";
+        return qsTr("Richiede %1 %2 (attuale %3)").arg(casting.castingAbilityName).arg(10 + level).arg(casting.castingAbilityScore);
+    }
     function repertoireCandidates(option, query) {
         if (!option || !activeCasting) return [];
         const levels = spellLevelsByClass[activeCasting.state?.spellListClass] ?? {};
@@ -166,7 +209,7 @@ Column {
             }
         }
         for (const id of ids) {
-            const level = spellLevels[id] ?? -1;
+            const level = spellLevels[id] ?? casting?.repertoireDetails?.offListLevels?.[id] ?? -1;
             if (!levels[level]) levels[level] = {level: level, spells: []};
             levels[level].spells.push(id);
         }
@@ -309,9 +352,11 @@ Column {
                     id: candidate
                     required property var modelData
                     objectName: "repertoireCandidate_" + modelData.id
+                    readonly property string requirement: root.abilityRequirement(root.spellLevelsByClass[root.activeCasting?.state?.spellListClass]?.[modelData.id] ?? -1)
+                    enabled: !requirement
                     width: repertoireList.width
                     contentItem: Label {
-                        text: candidate.modelData.name
+                        text: candidate.modelData.name + (candidate.requirement ? "\n" + candidate.requirement : "")
                         textFormat: Text.PlainText
                     }
                     onClicked: {
@@ -393,8 +438,21 @@ Column {
         }
         contentItem: ColumnLayout {
             Label {
-                text: qsTr("%1 · slot di livello %2").arg(root.spellName(metamagicPicker.spellId)).arg(metamagicPicker.slotId?.spellLevel ?? "")
+                text: metamagicPicker.consuming && !metamagicPicker.slotId ? root.spellName(metamagicPicker.spellId) : qsTr("%1 · slot di livello %2").arg(root.spellName(metamagicPicker.spellId)).arg(metamagicPicker.slotId?.spellLevel ?? "")
                 textFormat: Text.PlainText
+            }
+            Label {
+                objectName: "castingFailurePreview"
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                readonly property var preview: metamagicPicker.consuming && root.activeCasting?.somaticFailurePercent >= 0
+                    && metamagicPicker.confirmedChoice ? (root.castPreview?.(root.activeCasting, metamagicPicker.slotId, {
+                        spellId: metamagicPicker.spellId, replacement: metamagicPicker.replacementSpellId,
+                        preparation: metamagicPicker.flexiblePreparationId, metamagic: metamagicPicker.confirmedChoice.applications,
+                        mixingPermissionId: metamagicPicker.confirmedChoice.mixingPermissionId
+                    }) ?? null) : null
+                visible: text.length > 0
+                text: root.previewText(preview)
             }
             ComboBox {
                 id: conversionChoice
@@ -472,7 +530,63 @@ Column {
             x: 16; y: 16
             width: parent.width - 32
             spacing: 4
-            Label { objectName: "activeSpellcastingName"; width: parent.width; text: root.activeCasting?.source ?? ""; textFormat: Text.PlainText; wrapMode: Text.Wrap; font.pixelSize: 28; font.bold: true; color: "#253947" }
+            Flow {
+                width: parent.width
+                spacing: 10
+                FontMetrics { id: titleMetrics; font: castingTitle.font }
+                Label {
+                    id: castingTitle
+                    objectName: "activeSpellcastingName"
+                    width: Math.min(implicitWidth, parent.width)
+                    text: root.activeCasting?.source ?? ""
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    font.pixelSize: 28
+                    font.bold: true
+                    color: "#253947"
+                }
+                component CastingStat: Rectangle {
+                    required property string label
+                    required property var value
+                    property bool signedValue: false
+                    visible: value != null
+                    implicitWidth: statText.implicitWidth + 18
+                    implicitHeight: Math.max(Math.ceil(titleMetrics.height), statText.implicitHeight + 10)
+                    radius: 6
+                    color: "#f7fafb"
+                    border.color: "#bdccd2"
+                    Label {
+                        id: statText
+                        x: 9
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: parent.label + "  " + (parent.signedValue && parent.value >= 0 ? "+" : "") + (parent.value ?? "")
+                        font.weight: Font.DemiBold
+                        color: "#314f60"
+                    }
+                }
+                CastingStat { objectName: "headerCasterLevel"; label: qsTr("LI"); value: root.activeCasting?.casterLevel }
+                CastingStat {
+                    objectName: "headerConcentration"
+                    label: qsTr("Concentrazione")
+                    value: root.activeCasting?.concentrationBonus
+                    signedValue: true
+                    HoverHandler { id: concentrationHover }
+                    Accessible.name: label
+                    Accessible.description: ToolTip.text
+                    ToolTip.visible: visible && concentrationHover.hovered && ToolTip.text.length > 0
+                    ToolTip.text: {
+                        const casting = root.activeCasting;
+                        if (casting?.castingAbilityModifier == null) return "";
+                        const signed = value => value >= 0 ? "+" + value : String(value);
+                        const lines = [qsTr("Livello dell’incantatore: %1").arg(casting.casterLevel),
+                            qsTr("Modificatore di %1: %2").arg(casting.castingAbilityName).arg(signed(casting.castingAbilityModifier))];
+                        const modifiers = casting.concentrationModifiers?.total ?? 0;
+                        if (modifiers) lines.push(qsTr("Altri modificatori alla concentrazione: %1").arg(signed(modifiers)));
+                        lines.push(qsTr("Totale concentrazione: %1").arg(signed(casting.concentrationBonus)));
+                        return lines.join("\n");
+                    }
+                }
+            }
             Label { text: root.modeName(root.activeCasting?.mode); color: "#536976" }
         }
     }
@@ -507,6 +621,13 @@ Column {
                         objectName: "spellRepertoireHeading"
                         text: qsTr("Repertorio"); font.pixelSize: 18; font.bold: true; color: "#253947"
                     }
+                    RemovalLock {
+                        id: repertoireLock
+                        objectName: "repertoireRemovalLock"
+                        visible: (root.activeCasting?.repertoireDetails?.selections?.length ?? 0) > 0
+                            || (root.activeCasting?.repertoireDetails?.manualSpellIds?.length ?? 0) > 0
+                        Accessible.name: checked ? qsTr("Blocca rimozione incantesimi") : qsTr("Sblocca rimozione incantesimi")
+                    }
                     ToolButton {
                         objectName: "addRepertoireSpellButton"
                         text: "+"
@@ -535,19 +656,35 @@ Column {
                             required property string modelData
                             objectName: "repertoireSpell_" + modelData
                             width: repertoireGroup.width
-                            implicitHeight: spellTitle.implicitHeight + 16
+                            readonly property var selection: root.activeCasting?.repertoireDetails?.selections
+                                ?.find(entry => entry.selection.spellId === modelData)?.selection ?? null
+                            readonly property string requirement: root.abilityRequirement(repertoireGroup.modelData.level)
+                            readonly property bool manual: root.activeCasting?.repertoireDetails?.manualSpellIds?.includes(modelData) ?? false
+                            implicitHeight: Math.max(spellTitle.implicitHeight + 16, forgetButton.visible ? forgetButton.implicitHeight : 0)
                             color: "#fafbfc"
                             border.color: "#d2dbe1"
                             radius: 5
-                            Label { id: spellTitle; x: 10; y: 8; width: parent.width - 20; text: root.spellName(spellCard.modelData); textFormat: Text.PlainText; wrapMode: Text.Wrap; color: "#253947" }
+                            Label { id: spellTitle; x: 10; y: 8; width: parent.width - 20 - (forgetButton.visible ? forgetButton.width : 0); text: root.spellName(spellCard.modelData) + (spellCard.requirement ? "\n" + spellCard.requirement : ""); textFormat: Text.PlainText; wrapMode: Text.Wrap; color: "#253947" }
+                            ToolButton {
+                                id: forgetButton
+                                objectName: "forgetSpell_" + spellCard.modelData
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: repertoireLock.checked && (!!spellCard.selection || spellCard.manual)
+                                text: "×"
+                                Accessible.name: qsTr("Dimentica %1").arg(spellTitle.text)
+                                ToolTip.visible: hovered
+                                ToolTip.text: Accessible.name
+                                onClicked: root.forgetSpellRequested(root.activeCasting.id, spellCard.modelData, spellCard.selection)
+                            }
                             DragHandler {
                                 id: spellDrag
-                                enabled: root.activeCasting?.mode === SpellcastingsPanel.Prepared
+                                enabled: !spellCard.requirement && (root.activeCasting?.mode === SpellcastingsPanel.Prepared
                                     ? !!(root.canPrepareSpell || root.preparationMetamagicOptions)
                                     : root.activeCasting?.mode === SpellcastingsPanel.Spontaneous
                                         && !!(root.canCastSpontaneousSpell || root.castingMetamagicOptions)
                                         || root.activeCasting?.mode === SpellcastingsPanel.Flexible
-                                            && !!(root.canPrepareFlexibleSpell || root.flexiblePreparationMetamagicOptions)
+                                            && !!(root.canPrepareFlexibleSpell || root.flexiblePreparationMetamagicOptions))
                                 target: null
                                 onActiveChanged: {
                                     if (active) {
@@ -788,6 +925,64 @@ Column {
                     onClicked: root.resetSpellSlotsRequested(root.activeCasting.id)
                 }
             }
+            Rectangle {
+                id: cantripTarget
+                objectName: "atWillCantripTarget"
+                width: parent.width
+                implicitHeight: cantripLabel.implicitHeight + 16
+                visible: !!root.activeCasting?.state.atWillCantrips
+                readonly property bool prepared: root.activeCasting?.mode === SpellcastingsPanel.Prepared
+                readonly property bool flexible: root.activeCasting?.mode === SpellcastingsPanel.Flexible
+                readonly property var preparation: prepared ? root.draggedPreparedEntry : root.draggedFlexiblePreparation
+                readonly property var castingSlot: prepared ? preparation?.slot : null
+                readonly property var choices: {
+                    if (!visible) return [];
+                    if (prepared) {
+                        if (castingSlot?.spellLevel !== 0 || root.isSecondary(preparation)) return [];
+                        return [{applications: []}].concat(root.castingMetamagicOptions?.(root.activeCasting, preparation) ?? []);
+                    }
+                    if (!root.preparing) return [];
+                    if (flexible) return preparation?.preparationId.spellLevel === 0
+                        ? root.flexibleCastingChoices({slot: null}, preparation) : [];
+                    return root.spontaneousChoices({slot: null}, root.draggedSpellId);
+                }
+                readonly property var preview: choices.length ? (root.castPreview?.(root.activeCasting, castingSlot, {
+                    spellId: preparation?.spellId ?? root.draggedSpellId, preparation: preparation?.preparationId,
+                    metamagic: choices[0].applications, mixingPermissionId: choices[0].mixingPermissionId
+                }) ?? null) : null
+                radius: 5
+                color: choices.length ? (cantripDrop.containsDrag ? "#bcdde9" : "#e0f1f7") : "#fafbfc"
+                border.color: choices.length ? "#52768e" : "#d2dbe1"
+                opacity: !(root.preparing || root.removingPreparation) || choices.length ? 1 : 0.38
+                Label {
+                    id: cantripLabel
+                    x: 10; y: 8; width: parent.width - 20
+                    wrapMode: Text.Wrap
+                    readonly property bool orisons: [ClassesPanel.Cleric, ClassesPanel.Druid, ClassesPanel.Warpriest, ClassesPanel.Shaman]
+                        .includes(root.activeCasting?.state.spellListClass)
+                    text: orisons ? qsTr("Orazioni · a volontà") : qsTr("Trucchetti · a volontà")
+                }
+                DropArea {
+                    id: cantripDrop
+                    ToolTip.visible: containsDrag && ToolTip.text.length > 0
+                    ToolTip.text: root.previewText(cantripTarget.preview)
+                    anchors.fill: parent
+                    keys: [cantripTarget.prepared ? "remove-preparation" : cantripTarget.flexible ? "flexible-cast" : "prepared-spell"]
+                    onEntered: drag => { drag.accepted = cantripTarget.choices.length > 0; }
+                    onDropped: drop => {
+                        if (!cantripTarget.choices.length) return;
+                        drop.acceptProposedAction();
+                        if (cantripTarget.prepared) {
+                            const entry = cantripTarget.preparation;
+                            if (cantripTarget.choices.length > 1)
+                                root.openMetamagicPicker(entry.slot, entry.spellId, cantripTarget.choices, entry, []);
+                            else root.consumeSpellRequested(root.activeCasting.id, entry.slot, [], null);
+                        } else if (cantripTarget.flexible)
+                            root.requestFlexibleCast({slot: null}, cantripTarget.preparation, cantripTarget.choices);
+                        else root.requestSpontaneousCast({slot: null}, root.draggedSpellId, cantripTarget.choices);
+                    }
+                }
+            }
             Label { visible: !root.activeLevels.length; text: qsTr("Nessuno slot disponibile."); color: "#536976" }
             Repeater {
                 model: root.activeLevels
@@ -823,7 +1018,7 @@ Column {
                                     : root.preparationChoices(modelData.slot.slot, root.draggedSpellId)
                             readonly property bool acceptsPreparation: metamagicChoices.length > 0
                             width: levelCard.width
-                            implicitHeight: slotRow.implicitHeight + 16 + (slotRestrictions.visible ? slotRestrictions.implicitHeight + 8 : 0)
+                            implicitHeight: slotRow.implicitHeight + 16 + (slotPreview.visible ? slotPreview.implicitHeight + 4 : 0) + (slotRestrictions.visible ? slotRestrictions.implicitHeight + 8 : 0)
                             opacity: !root.preparing || acceptsPreparation ? 1 : 0.38
                             color: acceptsPreparation ? (spellDrop.containsDrag ? "#bcdde9" : "#e0f1f7")
                                 : root.slotUsed(modelData.slot) ? "#e9eef1" : "#fafbfc"
@@ -832,6 +1027,8 @@ Column {
                             HoverHandler { id: slotHover }
                             DropArea {
                                 id: spellDrop
+                                ToolTip.visible: containsDrag && !slotPreview.visible && slotPreview.text.length > 0
+                                ToolTip.text: slotPreview.text
                                 anchors.fill: parent
                                 keys: slotCard.flexible ? ["flexible-cast"] : ["prepared-spell"]
                                 onEntered: drag => { drag.accepted = slotCard.acceptsPreparation; }
@@ -871,6 +1068,7 @@ Column {
                                             && slotCard.modelData.slot.state === SpellcastingsPanel.Ready && !!slotCard.modelData.slot.spellId
                                         onActiveChanged: {
                                             if (active) {
+                                                root.draggedPreparedEntry = slotCard.modelData.slot;
                                                 root.removalSlotId = slotCard.modelData.slot.slot;
                                                 root.removingPreparation = true;
                                                 removalGhost.Drag.active = true;
@@ -879,6 +1077,7 @@ Column {
                                                 else removalGhost.Drag.cancel();
                                                 root.removingPreparation = false;
                                                 root.removalSlotId = null;
+                                                root.draggedPreparedEntry = null;
                                             }
                                         }
                                         onCanceled: removalGhost.Drag.cancel()
@@ -931,11 +1130,29 @@ Column {
                                     }
                                 }
                             }
+                            Label {
+                                id: slotPreview
+                                x: slotRow.x; y: slotRow.y + slotRow.height + 4
+                                width: slotRow.width
+                                wrapMode: Text.Wrap
+                                readonly property var preview: {
+                                    if (!(root.activeCasting?.somaticFailurePercent >= 0)) return null;
+                                    const entry = slotCard.modelData.slot;
+                                    if (!slotCard.spontaneous && !slotCard.flexible && entry.state === SpellcastingsPanel.Ready
+                                        && !root.isSecondary(entry))
+                                        return root.castPreview?.(root.activeCasting, entry.slot, {}) ?? null;
+                                    if (!slotCard.acceptsPreparation || !(slotCard.flexible || slotCard.spontaneous)) return null;
+                                    return root.castPreview?.(root.activeCasting, entry.slot, slotCard.flexible
+                                        ? {preparation: root.draggedFlexiblePreparation.preparationId} : {spellId: root.draggedSpellId}) ?? null;
+                                }
+                                visible: !slotCard.spontaneous && !slotCard.flexible && text.length > 0
+                                text: root.previewText(preview)
+                            }
                             InfoDetails {
                                 id: slotRestrictions
                                 objectName: "slotRestrictions"
                                 x: 10
-                                y: slotRow.y + slotRow.height + 8
+                                y: (slotPreview.visible ? slotPreview.y + slotPreview.height : slotRow.y + slotRow.height) + 8
                                 width: slotRow.width
                                 visible: restrictionInfo.visible && restrictionInfo.checked
                                 rows: root.slotRestrictionRows(slotCard.modelData.allowedSpellIds)

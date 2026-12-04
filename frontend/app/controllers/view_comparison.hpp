@@ -67,8 +67,9 @@ namespace sheet_view_compare
         GH_VIEW_BIND(30, a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z, a2, b2, c2, d2)
         GH_VIEW_BIND(31, a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z, a2, b2, c2, d2, e2)
         GH_VIEW_BIND(32, a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z, a2, b2, c2, d2, e2, f2)
+        GH_VIEW_BIND(33, a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z, a2, b2, c2, d2, e2, f2, g2)
 #undef GH_VIEW_BIND
-        else static_assert(n <= 32, "Add a decomposition for the new view layout");
+        else static_assert(n <= 33, "Add a decomposition for the new view layout");
     }
 
     template<class T>

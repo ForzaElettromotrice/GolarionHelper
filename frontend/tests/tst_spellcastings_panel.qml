@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtTest
 import Golarion.Sheet
 
@@ -14,16 +15,93 @@ TestCase {
     SignalSpy { id: clearSpy; signalName: "clearSpellSlotRequested" }
     SignalSpy { id: resetSpy; signalName: "resetSpellSlotsRequested" }
     SignalSpy { id: spontaneousSpy; signalName: "castSpontaneousSpellRequested" }
+    SignalSpy { id: forgetSpy; signalName: "forgetSpellRequested" }
+    function test_castingHeaderFollowsSelection() {
+        const caster = {id: "sorcerer", source: "Stregone", mode: SpellcastingsPanel.Spontaneous,
+            casterLevel: 3, castingAbilityName: "Carisma", castingAbilityModifier: 2,
+            concentrationModifiers: {total: 2}, concentrationBonus: 7, repertoire: [], state: {}};
+        const wizard = {id: "wizard", source: "Mago", mode: SpellcastingsPanel.Prepared, repertoire: [], state: {}};
+        const panel = createTemporaryObject(panelComponent, testCase, {width: 700, spellcastings: {castings: [caster, wizard]}});
+        const title = findChild(panel, "activeSpellcastingName");
+        const level = findChild(panel, "headerCasterLevel");
+        const concentration = findChild(panel, "headerConcentration");
+        const centerY = item => item.y + item.height / 2;
+        tryVerify(() => Math.abs(centerY(level) - centerY(title)) <= 1);
+        verify(Math.abs(centerY(concentration) - centerY(title)) <= 1);
+        verify(level.visible && concentration.visible);
+        compare(concentration.value, 7);
+        mouseMove(title, 2, 2);
+        tryVerify(() => !concentration.ToolTip.visible);
+        mouseMove(concentration, 4, concentration.height / 2);
+        tryVerify(() => concentration.ToolTip.visible);
+        compare(concentration.ToolTip.text, "Livello dell’incantatore: 3\nModificatore di Carisma: +2\nAltri modificatori alla concentrazione: +2\nTotale concentrazione: +7");
+        mouseMove(title, 2, 2);
+        tryVerify(() => !concentration.ToolTip.visible);
+        const preview = {casterLevel: 3, concentration: {bonus: 7, defensiveBonus: 7, defensiveDC: 17, grappledBonus: 7}, failurePercent: 0};
+        verify(!panel.previewText(preview).includes("Concentrazione +7"));
+        verify(panel.previewText(preview).includes("Sulla difensiva +7 contro CD 17"));
+        preview.casterLevel = 4;
+        verify(panel.previewText(preview).includes("LI 4"));
+        panel.width = 180;
+        tryVerify(() => concentration.y >= title.y + title.height);
+        panel.selectedId = "wizard";
+        tryCompare(level, "visible", false);
+        compare(concentration.visible, false);
+    }
+    function test_repertoireRemovalLock() {
+        const selection = {spellId: "sleep", spellLevel: 1, quotaId: "known"};
+        const caster = {id: "sorcerer", mode: SpellcastingsPanel.Spontaneous, state: {},
+            repertoire: ["sleep", "mageArmor"], repertoireDetails: {selections: [{selection, active: true}]}};
+        const wizard = {id: "wizard", mode: SpellcastingsPanel.Prepared, state: {},
+            repertoire: ["shield"], repertoireDetails: {manualSpellIds: ["shield"]}};
+        const panel = createTemporaryObject(panelComponent, testCase, {width: 700, spellcastings: {castings: [caster, wizard]}});
+        waitForRendering(panel);
+        forgetSpy.target = panel;
+        forgetSpy.clear();
+        const lock = findChild(panel, "repertoireRemovalLock");
+        const forget = findChild(panel, "forgetSpell_sleep");
+        verify(!forget.visible);
+        mouseClick(lock);
+        verify(forget.visible);
+        verify(!findChild(panel, "forgetSpell_mageArmor").visible);
+        mouseClick(forget);
+        compare(forgetSpy.count, 1);
+        compare(Array.from(forgetSpy.signalArguments[0]), ["sorcerer", "sleep", selection]);
+        panel.selectedId = "wizard";
+        verify(!lock.checked);
+        mouseClick(lock);
+        mouseClick(findChild(panel, "forgetSpell_shield"));
+        compare(forgetSpy.count, 2);
+        compare(Array.from(forgetSpy.signalArguments[1]), ["wizard", "shield", null]);
+    }
+    function test_repertoireShowsCurrentAbilityRequirement() {
+        const caster = {id: "sorcerer", mode: SpellcastingsPanel.Spontaneous, state: {spellListClass: 1},
+            castingAbilityName: "Carisma", castingAbilityScore: 12, repertoire: ["fireball"]};
+        const panel = createTemporaryObject(panelComponent, testCase, {width: 700, spellcastings: {castings: [caster]},
+            spellLevelsByClass: {1: {fireball: 3}}});
+        waitForRendering(panel);
+        compare(findChild(panel, "repertoireSpell_fireball").requirement, "Richiede Carisma 13 (attuale 12)");
+        panel.spellcastings = {castings: [Object.assign({}, caster, {castingAbilityScore: 13})]};
+        tryCompare(findChild(panel, "repertoireSpell_fireball"), "requirement", "");
+    }
+    function test_spellResistanceDependsOnCatalogEntry() {
+        const panel = createTemporaryObject(panelComponent, testCase, {width: 700, spellcastings: {castings: []}});
+        compare(panel.spellPenetrationText(null), "");
+        compare(panel.spellPenetrationText({bonus: 0, conditional: true, description: "vedi testo"}),
+            "Se si applica la RI: 1d20 + 0 · vedi testo");
+    }
     function test_spontaneousDragCastsOrPromptsForMetamagic() {
         const first = {groupId: "base", spellLevel: 1, index: 0};
         const second = {groupId: "base", spellLevel: 2, index: 0};
         const applications = [{type: SpellcastingsPanel.Still, grantId: "still"}];
-        const bard = {id: "bard", mode: SpellcastingsPanel.Spontaneous, repertoire: ["sleep"], state: {groups: [{slots: [
+        const bard = {id: "bard", somaticFailurePercent: 15, mode: SpellcastingsPanel.Spontaneous, repertoire: ["sleep"], state: {groups: [{slots: [
             {slot: first, state: SpellcastingsPanel.CastSlotFree},
             {slot: {groupId: "base", spellLevel: 1, index: 1}, state: SpellcastingsPanel.CastSlotUsed},
             {slot: second, state: SpellcastingsPanel.CastSlotFree}
         ]}]}};
         const panel = createTemporaryObject(panelComponent, testCase, {width: 700, spellcastings: {castings: [bard]},
+            castPreview: (casting, slot, input) => ({casterLevel: 6, spellPenetration: {bonus: 8, conditional: false, description: "sì"}, concentration: {bonus: 10, defensiveBonus: 14, grappledBonus: 14, defensiveDC: 21}, failurePercent: input.metamagic?.length ? 0 : 15,
+                savingThrow: {dc: 17, savingThrows: [{savingThrowType: "REFLEX", effect: "HALF"}]}}),
             canCastSpontaneousSpell: () => true,
             castingMetamagicOptions: (casting, entry) => entry.slot.spellLevel === 2 ? [{applications: applications}] : []});
         spontaneousSpy.target = panel;
@@ -48,11 +126,68 @@ TestCase {
         dropOn("spellSlot_2_0");
         tryCompare(picker, "opened", true);
         compare(spontaneousSpy.count, 1);
+        const failure = findChild(picker.contentItem, "castingFailurePreview");
+        compare(failure.text, "LI 6 · Riflessi CD 17 per dimezzare · Fallimento arcano: 15%\nConcentrazione +10 · Sulla difensiva +14 contro CD 21 · In lotta o immobilizzato +14\nPer superare la RI: 1d20 + 8");
         findChild(picker.contentItem, "preparationMetamagicChoice_0").click();
+        compare(failure.text, "LI 6 · Riflessi CD 17 per dimezzare · Fallimento arcano: 0%\nConcentrazione +10 · Sulla difensiva +14 contro CD 21 · In lotta o immobilizzato +14\nPer superare la RI: 1d20 + 8");
         picker.accept();
         compare(spontaneousSpy.count, 2);
         compare(spontaneousSpy.signalArguments[1][1], second);
         compare(spontaneousSpy.signalArguments[1][3], applications);
+    }
+    function test_cantripTargetCastsWithoutSlot() {
+        const caster = {id: "sorcerer", mode: SpellcastingsPanel.Spontaneous, repertoire: ["rayOfFrost"],
+            state: {atWillCantrips: true, groups: []}};
+        const panel = createTemporaryObject(panelComponent, testCase, {width: 700, spellcastings: {castings: [caster]},
+            canCastSpontaneousSpell: (casting, slot, spellId) => slot === null && spellId === "rayOfFrost"});
+        spontaneousSpy.target = panel;
+        spontaneousSpy.clear();
+        waitForRendering(panel);
+        const spell = findChild(panel, "repertoireSpell_rayOfFrost");
+        const target = findChild(panel, "atWillCantripTarget");
+        verify(target.visible);
+        for (let i = 0; i < 2; ++i) {
+            mousePress(spell, 10, 10);
+            mouseMove(spell, 40, 10);
+            mouseMove(target, 20, 12);
+            mouseRelease(target, 20, 12);
+            compare(spontaneousSpy.count, i + 1);
+            compare(Array.from(spontaneousSpy.signalArguments[i]), ["sorcerer", null, "rayOfFrost", []]);
+        }
+    }
+    SignalSpy { id: flexibleSpy; signalName: "castFlexibleSpellRequested" }
+    function test_atWillFromPreparation_data() {
+        return [{tag: "prepared", flexible: false}, {tag: "flexible", flexible: true}];
+    }
+    function test_atWillFromPreparation(data) {
+        const slot = {groupId: "base", spellLevel: 0, index: 0};
+        const entry = data.flexible ? {preparationId: slot, spellId: "detectMagic"}
+            : {slot: slot, spellId: "detectMagic", state: SpellcastingsPanel.Ready};
+        const state = data.flexible ? {preparationGroups: [{preparations: [entry]}], slotGroups: []}
+            : {groups: [{slots: [entry]}]};
+        state.atWillCantrips = true;
+        const caster = {id: "caster", mode: data.flexible ? SpellcastingsPanel.Flexible : SpellcastingsPanel.Prepared,
+            state: state, repertoire: ["detectMagic"]};
+        const panel = createTemporaryObject(panelComponent, testCase, {width: 700, spellcastings: {castings: [caster]},
+            canCastFlexibleSpell: (casting, castingSlot, preparation) => castingSlot === null && preparation.spellId === "detectMagic"});
+        const spy = data.flexible ? flexibleSpy : consumptionSpy;
+        spy.target = panel;
+        spy.clear();
+        waitForRendering(panel);
+        const source = data.flexible ? findChild(panel, "flexiblePreparation_0_0")
+            : findChild(findChild(panel, "spellSlot_0_0"), "slotSpellLabel");
+        const target = findChild(panel, "atWillCantripTarget");
+        for (let i = 0; i < 2; ++i) {
+            mousePress(source, 10, 8);
+            mouseMove(source, 35, 8);
+            mouseMove(target, 20, 12);
+            mouseRelease(target, 20, 12);
+            tryCompare(spy, "count", i + 1);
+            const args = spy.signalArguments[i];
+            compare(args[0], "caster");
+            compare(args[data.flexible ? 2 : 1], slot);
+            if (data.flexible) compare(args[1], null);
+        }
     }
     function test_preparationAutomaticallyPicksSameLevelRegularSlot() {
         const target = {groupId: "base", spellLevel: 1, index: 0};
@@ -261,7 +396,8 @@ TestCase {
     }
     function test_repertoireUsesSelectedClassLevels() {
         const wizard = {id: "wizard", state: {spellListClass: ClassesPanel.Wizard}, repertoire: ["shared", "unknown", "cantrip"]};
-        const bard = {id: "bard", state: {spellListClass: ClassesPanel.Bard}, repertoire: ["shared"]};
+        const bard = {id: "bard", state: {spellListClass: ClassesPanel.Bard}, repertoire: ["shared", "bonus"],
+            repertoireDetails: {offListLevels: {bonus: 5}}};
         const levels = {};
         levels[ClassesPanel.Wizard] = {shared: 2, cantrip: 0};
         levels[ClassesPanel.Bard] = {shared: 1};
@@ -269,7 +405,9 @@ TestCase {
         const wizardGroups = panel.repertoireLevels(wizard);
         compare(wizardGroups.map(group => group.level), [0, 2, -1]);
         compare(wizardGroups[1].spells, ["shared"]);
-        compare(panel.repertoireLevels(bard)[0].level, 1);
+        const bardGroups = panel.repertoireLevels(bard);
+        compare(bardGroups.map(group => group.level), [1, 5]);
+        compare(bardGroups[1].spells, ["bonus"]);
     }
     function test_selectCastingWithoutMixingSlots() {
         const wizard = {id: "wizard", source: "Mago", mode: SpellcastingsPanel.Prepared, state: {groups: [{slots: [

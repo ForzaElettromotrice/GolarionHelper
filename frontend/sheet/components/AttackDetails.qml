@@ -46,6 +46,7 @@ InfoDetails {
                 else entry(qsTr("BAB non disponibile"));
                 if (option.abilityModifier != null) entry(signed(option.abilityModifier) + " " + (abilities[option.abilityType] ?? qsTr("Caratteristica")));
                 if (strike.usageAttackPenalty) entry(signed(strike.usageAttackPenalty) + qsTr(" Uso dell’attacco"));
+                if (strike.proficiencyPenalty < 0) entry(qsTr("−%1 per mancata competenza").arg(-strike.proficiencyPenalty));
                 modifiers(confirmation ? strike.criticalConfirmationModifiers : strike.attackModifiers);
                 if (attack.routineAttackBonusAdjustment) entry(signed(attack.routineAttackBonusAdjustment) + qsTr(" Routine"));
                 if (attack.progressionAttackBonusAdjustment) entry(signed(attack.progressionAttackBonusAdjustment) + qsTr(" Progressione"));

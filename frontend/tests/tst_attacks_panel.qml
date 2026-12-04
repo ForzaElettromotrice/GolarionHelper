@@ -9,6 +9,34 @@ TestCase {
     when: windowShown
     Component { id: component; AttacksPanel {} }
     Component { id: detailsComponent; AttackDetails {} }
+    Component { id: sheetComponent; SheetView {} }
+    function test_combatTabShowsWeaponProficiencies() {
+        const sheet = createTemporaryObject(sheetComponent, testCase, {width: 480, height: 560, identity: {}, notes: "", combatEnabled: true});
+        findChild(sheet, "sheetTabs").currentIndex = 2;
+        tryVerify(() => findChild(sheet, "weaponProficiencies")?.visible === true);
+        const panel = findChild(sheet, "weaponProficiencies");
+        const routine = findChild(sheet, "sheetCombatAttacks");
+        const empty = findChild(panel, "emptyWeaponProficiencies");
+        verify(empty.visible);
+        sheet.attacksData = {attacks: {attacks: [], proficiencies: ["armi semplici", "Spada lunga"]}};
+        tryVerify(() => findChild(panel, "weaponProficiency_armi semplici")?.visible === true);
+        compare(findChild(panel, "weaponProficiency_Spada lunga").text, "Spada lunga");
+        verify(!empty.visible);
+        for (const width of [480, 900, 1100]) {
+            sheet.width = width;
+            tryCompare(panel, "width", routine.width);
+            verify(panel.mapToItem(routine, 0, 0).y >= routine.height);
+        }
+    }
+    function test_weaponProficiencyPenalty() {
+        const details = createTemporaryObject(detailsComponent, testCase, {attack: {
+            strike: {proficiencyPenalty: -4, attackAbilityOptions: [{attackBonus: -3, criticalConfirmationBonus: -3}]}
+        }});
+        verify(details.summaryText.includes("−4 per mancata competenza"));
+        verify(details.summaryText.includes("Totale: -3"));
+        details.attack = {strike: {proficiencyPenalty: 0, attackAbilityOptions: [{attackBonus: 1}]}};
+        verify(!details.summaryText.includes("mancata competenza"));
+    }
     function test_damageAbilityContributions() {
         const details = createTemporaryObject(detailsComponent, testCase, {attack: {
             strike: {},
@@ -126,6 +154,17 @@ TestCase {
         verify(!first.checked);
         compare(findChild(panel, "routine_second"), second);
         compare(snapshot.attacks.map(attack => attack.id), ["first", "second", "third"]);
+    }
+    function test_routineHeaderBackground() {
+        const panel = createTemporaryObject(component, testCase, {attacks: {attacks: []}, width: 350, prominentHeading: true});
+        mouseMove(testCase, 450, 450);
+        waitForRendering(panel);
+        const image = grabImage(panel);
+        for (const name of ["routineRemovalLock", "addRoutine"]) {
+            const button = findChild(panel, name);
+            const point = button.mapToItem(panel, 2, 2);
+            compare(image.pixel(point.x, point.y), Qt.color("#181818"));
+        }
     }
     function test_removalLock() {
         const snapshot = {attacks: [{id: "first", name: "Routine", actionId: "blocked"}]};

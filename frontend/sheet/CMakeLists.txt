@@ -10,6 +10,7 @@ set(sheet_qml_files
     components/InfoFrame.qml
     components/InventoryCard.qml
     components/SituationalBonusCards.qml
+    components/RemovalLock.qml
     components/SkillDetails.qml
     helpers/ConditionIcons.js
     helpers/DamageText.js
@@ -33,6 +34,7 @@ set(sheet_qml_files
     panels/InventoryPanel.qml
     panels/LanguagesPanel.qml
     panels/SensesPanel.qml
+    panels/WeaponProficienciesPanel.qml
     panels/MoneyPanel.qml
     panels/MovementPanel.qml
     panels/NotesPanel.qml

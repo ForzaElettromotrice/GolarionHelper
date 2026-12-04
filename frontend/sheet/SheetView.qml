@@ -398,24 +398,34 @@ Item {
                                 columnSpacing: 24
                                 rowSpacing: 16
                                 readonly property real equalColumnWidth: (width - 2 * columnSpacing) / 3
-                                AttacksPanel {
-                                    objectName: "sheetCombatAttacks"
-                                    prominentHeading: true
+                                Column {
+                                    spacing: 12
                                     Layout.row: 0
                                     Layout.column: 0
                                     Layout.rowSpan: combatLayout.columns === 2 ? 2 : 1
                                     Layout.fillWidth: true
-                                    Layout.preferredWidth: combatLayout.columns === 3 ? combatLayout.equalColumnWidth : implicitWidth
+                                    Layout.preferredWidth: combatLayout.columns === 3 ? combatLayout.equalColumnWidth : routinePanel.implicitWidth
                                     Layout.alignment: Qt.AlignTop
-                                    attacks: root.attacksData?.attacks ?? null
-                                    attackRoutines: root.attackRoutinesData?.attackRoutines ?? null
-                                    actions: root.actionsData?.actions ?? null
-                                    baseAttackBonus: root.baseAttackBonusData?.baseAttackBonus ?? null
-                                    onAddRequested: routineId => root.attackRoutineAddRequested(routineId)
-                                    onRemoveRequested: attackId => root.attackRoutineRemoveRequested(attackId)
-                                    onRenameRequested: (attackId, name) => root.attackRoutineRenameRequested(attackId, name)
-                                    onReorderRequested: (attackId, beforeAttackId) => root.attackRoutineReorderRequested(attackId, beforeAttackId)
-                                    onAssignRequested: (attackId, slotId, strikeGrantId) => root.attackStrikeAssignRequested(attackId, slotId, strikeGrantId)
+                                    AttacksPanel {
+                                        id: routinePanel
+                                        objectName: "sheetCombatAttacks"
+                                        width: parent.width
+                                        prominentHeading: true
+                                        attacks: root.attacksData?.attacks ?? null
+                                        attackRoutines: root.attackRoutinesData?.attackRoutines ?? null
+                                        actions: root.actionsData?.actions ?? null
+                                        baseAttackBonus: root.baseAttackBonusData?.baseAttackBonus ?? null
+                                        onAddRequested: routineId => root.attackRoutineAddRequested(routineId)
+                                        onRemoveRequested: attackId => root.attackRoutineRemoveRequested(attackId)
+                                        onRenameRequested: (attackId, name) => root.attackRoutineRenameRequested(attackId, name)
+                                        onReorderRequested: (attackId, beforeAttackId) => root.attackRoutineReorderRequested(attackId, beforeAttackId)
+                                        onAssignRequested: (attackId, slotId, strikeGrantId) => root.attackStrikeAssignRequested(attackId, slotId, strikeGrantId)
+                                    }
+                                    WeaponProficienciesPanel {
+                                        objectName: "weaponProficiencies"
+                                        width: parent.width
+                                        names: root.attacksData?.attacks?.proficiencies ?? []
+                                    }
                                 }
                                 CombatManeuversPanel {
                                     objectName: "sheetCombatManeuvers"

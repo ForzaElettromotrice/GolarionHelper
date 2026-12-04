@@ -171,107 +171,88 @@ Item {
         id: content
         width: root.prominentHeading ? root.width : Math.min(root.width, root.implicitWidth)
         spacing: 6
-        Row {
+        Rectangle {
             width: parent.width
-            Label {
-                width: parent.width - 66
-                height: root.prominentHeading ? 42 : 32
-                text: root.prominentHeading ? qsTr("Routine") : qsTr("Routine di attacco")
-                leftPadding: root.prominentHeading ? 12 : 0
-                font.pixelSize: root.prominentHeading ? 20 : 16
-                font.bold: true
-                color: root.prominentHeading ? "white" : "#181818"
-                verticalAlignment: Text.AlignVCenter
-                background: Rectangle { width: content.width; color: "#181818"; visible: root.prominentHeading }
-            }
-            ToolButton {
-                id: removalLock
-                objectName: "routineRemovalLock"
-                width: 32
-                height: root.prominentHeading ? 42 : 32
-                readonly property color ink: root.prominentHeading
-                    ? (checked ? "#ffffff" : "#cccccc")
-                    : (checked ? "#1769aa" : "#555555")
-                padding: 0
-                checkable: true
-                Accessible.name: checked ? qsTr("Blocca rimozione routine") : qsTr("Sblocca rimozione routine")
-                ToolTip.visible: hovered
-                ToolTip.text: Accessible.name
-                background: Item {}
-                contentItem: Item {
-                    Rectangle {
-                        x: removalLock.checked ? 13 : 10
-                        y: (parent.height - 32) / 2 + 5.5
-                        width: 10; height: 13
-                        radius: 5
-                        color: "transparent"
-                        border.width: 2
-                        border.color: removalLock.ink
-                        rotation: removalLock.checked ? 35 : 0
-                    }
-                    Rectangle {
-                        x: 7; y: (parent.height - 32) / 2 + 14.5
-                        width: 16; height: 12
-                        radius: 2
-                        color: removalLock.ink
-                        Rectangle { anchors.centerIn: parent; width: 2; height: 5; radius: 1; color: root.prominentHeading ? "#181818" : "white" }
-                    }
+            height: root.prominentHeading ? 42 : 32
+            color: root.prominentHeading ? "#181818" : "transparent"
+            Row {
+                anchors.fill: parent
+                Label {
+                    width: parent.width - removalLock.width - addButton.width
+                    height: parent.height
+                    text: root.prominentHeading ? qsTr("Routine") : qsTr("Routine di attacco")
+                    leftPadding: root.prominentHeading ? 12 : 0
+                    font.pixelSize: root.prominentHeading ? 20 : 16
+                    font.bold: true
+                    color: root.prominentHeading ? "white" : "#181818"
+                    verticalAlignment: Text.AlignVCenter
                 }
-            }
-            ToolButton {
-                id: addButton
-                readonly property alias routinesPopup: routinesMenu
-                objectName: "addRoutine"
-                width: 32
-                height: root.prominentHeading ? 42 : 32
-                palette.buttonText: root.prominentHeading ? "white" : "#181818"
-                text: "+"
-                font.pixelSize: 24
-                Accessible.name: qsTr("Aggiungi routine di attacco")
-                onClicked: routinesMenu.visible ? routinesMenu.close() : routinesMenu.open()
-                onVisibleChanged: if (!visible) routinesMenu.close()
-                Menu {
-                    id: routinesMenu
-                    width: content.width
-                    x: addButton.width - width
-                    y: addButton.height
-                    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
-                    MenuItem {
-                        visible: !(root.attackRoutines?.routines?.length)
-                        height: visible ? implicitHeight : 0
-                        enabled: false
-                        text: qsTr("Nessuna routine disponibile")
+                RemovalLock {
+                    id: removalLock
+                    objectName: "routineRemovalLock"
+                    height: parent.height
+                    prominentHeading: root.prominentHeading
+                    Accessible.name: checked ? qsTr("Blocca rimozione routine") : qsTr("Sblocca rimozione routine")
+                }
+                ToolButton {
+                    id: addButton
+                    readonly property alias routinesPopup: routinesMenu
+                    objectName: "addRoutine"
+                    width: 32
+                    height: parent.height
+                    palette.buttonText: root.prominentHeading ? "white" : "#181818"
+                    background: Rectangle {
+                        color: addButton.down ? Qt.rgba(0.5, 0.5, 0.5, 0.35)
+                             : addButton.hovered || addButton.visualFocus ? Qt.rgba(0.5, 0.5, 0.5, 0.2) : "transparent"
                     }
-                    Instantiator {
-                        model: root.attackRoutines?.routines ?? []
-                        delegate: MenuItem {
-                            id: routineChoice
-                            required property var modelData
-                            text: modelData.name
-                            enabled: modelData.usable !== false
-                            contentItem: Column {
-                                spacing: 3
-                                Label {
-                                    width: parent.width
-                                    text: routineChoice.text
-                                    textFormat: Text.PlainText
-                                    wrapMode: Text.Wrap
-                                    color: routineChoice.enabled ? "#253947" : "#777777"
-                                }
-                                Label {
-                                    visible: !routineChoice.enabled
-                                    width: parent.width
-                                    text: (routineChoice.modelData.failureReasons ?? []).join("\n") || qsTr("Routine non utilizzabile")
-                                    textFormat: Text.PlainText
-                                    wrapMode: Text.Wrap
-                                    font.pixelSize: 12
-                                    color: "#805039"
-                                }
-                            }
-                            onTriggered: root.addRequested(modelData.id)
+                    text: "+"
+                    font.pixelSize: 24
+                    Accessible.name: qsTr("Aggiungi routine di attacco")
+                    onClicked: routinesMenu.visible ? routinesMenu.close() : routinesMenu.open()
+                    onVisibleChanged: if (!visible) routinesMenu.close()
+                    Menu {
+                        id: routinesMenu
+                        width: content.width
+                        x: addButton.width - width
+                        y: addButton.height
+                        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+                        MenuItem {
+                            visible: !(root.attackRoutines?.routines?.length)
+                            height: visible ? implicitHeight : 0
+                            enabled: false
+                            text: qsTr("Nessuna routine disponibile")
                         }
-                        onObjectAdded: (index, object) => routinesMenu.insertItem(index, object)
-                        onObjectRemoved: (index, object) => routinesMenu.removeItem(object)
+                        Instantiator {
+                            model: root.attackRoutines?.routines ?? []
+                            delegate: MenuItem {
+                                id: routineChoice
+                                required property var modelData
+                                text: modelData.name
+                                enabled: modelData.usable !== false
+                                contentItem: Column {
+                                    spacing: 3
+                                    Label {
+                                        width: parent.width
+                                        text: routineChoice.text
+                                        textFormat: Text.PlainText
+                                        wrapMode: Text.Wrap
+                                        color: routineChoice.enabled ? "#253947" : "#777777"
+                                    }
+                                    Label {
+                                        visible: !routineChoice.enabled
+                                        width: parent.width
+                                        text: (routineChoice.modelData.failureReasons ?? []).join("\n") || qsTr("Routine non utilizzabile")
+                                        textFormat: Text.PlainText
+                                        wrapMode: Text.Wrap
+                                        font.pixelSize: 12
+                                        color: "#805039"
+                                    }
+                                }
+                                onTriggered: root.addRequested(modelData.id)
+                            }
+                            onObjectAdded: (index, object) => routinesMenu.insertItem(index, object)
+                            onObjectRemoved: (index, object) => routinesMenu.removeItem(object)
+                        }
                     }
                 }
             }

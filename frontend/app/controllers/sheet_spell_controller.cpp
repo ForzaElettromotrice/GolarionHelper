@@ -1,8 +1,9 @@
 #include "sheet_controller.hpp"
+#include "sheet_modifier_snapshot.hpp"
 
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/character/spell_definition_manager.hpp"
-#include "golarion/effect/effect_json.hpp"
+#include "golarion/character/spell_cast_result_json.hpp"
 
 #include <QJsonDocument>
 #include <algorithm>
@@ -14,6 +15,11 @@ namespace
 {
     using namespace golarion;
     QString text(const std::string &value) { return QString::fromStdString(value); }
+    QVariantMap castSnapshot(const nlohmann::json &cast)
+    {
+        return QJsonDocument::fromJson(QByteArray::fromStdString(cast.dump())).toVariant().toMap();
+    }
+    QVariantMap failedExportOutcome() { return {{"lastCast", QVariantMap{}}, {"exportFailed", true}}; }
     int number(auto value) { return static_cast<int>(value); }
     QVariant optional(const std::optional<std::string> &value) { return value ? QVariant(text(*value)) : QVariant{}; }
     QVariant optional(const std::optional<int> &value) { return value ? QVariant(*value) : QVariant{}; }
@@ -79,7 +85,11 @@ namespace
     }
     QVariantMap repertoireView(const SpellRepertoireView &repertoire)
     {
-        return {{"manualAdditionAllowed", repertoire.manualAdditionAllowed}, {"manualSpellIds", list(repertoire.manualSpellIds, text)},
+        QVariantMap offListLevels;
+        for (const auto &grant : repertoire.grants)
+            if (grant.offListLevel)
+                for (const auto &id : grant.spellIds) offListLevels.insert(text(id), *grant.offListLevel);
+        return {{"offListLevels", offListLevels}, {"manualAdditionAllowed", repertoire.manualAdditionAllowed}, {"manualSpellIds", list(repertoire.manualSpellIds, text)},
             {"listGrants", list(repertoire.listGrants, [](const auto &grant) { return text(grant.id); })},
             {"quotas", list(repertoire.quotas, [](const auto &quota) {
                 QVariantMap remaining;
@@ -92,7 +102,7 @@ namespace
                     {"spellLevel", selection.spellLevel}}}, {"active", entry.active}};
             })}};
     }
-    QVariantMap castingView(const SpellcastingView &casting)
+    QVariantMap castingView(const SpellcastingView &casting, const std::vector<AbilityView> &abilities)
     {
         const auto state = std::visit([](const auto &value) {
             using T = std::decay_t<decltype(value)>;
@@ -117,6 +127,7 @@ namespace
                     })}};
                 });
             };
+            result.insert("atWillCantrips", value.atWillCantrips);
             if constexpr (std::is_same_v<T, FlexibleSpellcastingView>)
             {
                 result.insert("slotGroups", slots(value.slotGroups));
@@ -133,8 +144,29 @@ namespace
             else result.insert("groups", slots(value.groups));
             return result;
         }, casting.state);
-        return {{"id", text(casting.id)}, {"source", text(casting.source)}, {"mode", number(casting.mode)},
-            {"repertoire", list(casting.repertoire, text)}, {"repertoireDetails", repertoireView(casting.repertoireDetails)}, {"state", state}};
+        QVariant casterLevel;
+        QVariant castingAbilityModifier;
+        QVariant concentrationBonus;
+        if (casting.baseCasterLevel)
+        {
+            const qint64 level = qint64(*casting.baseCasterLevel) + casting.casterLevelModifiers.total;
+            casterLevel = level;
+            if (casting.castingAbility)
+            {
+                const auto ability = std::ranges::find(abilities, *casting.castingAbility, &AbilityView::type);
+                if (ability != abilities.end())
+                {
+                    castingAbilityModifier = ability->modifier;
+                    concentrationBonus = level + ability->modifier + casting.concentrationModifiers.total;
+                }
+            }
+        }
+        return {{"id", text(casting.id)}, {"source", text(casting.source)}, {"mode", number(casting.mode)}, {"somaticFailurePercent", casting.somaticFailurePercent},
+            {"castingAbilityName", casting.castingAbility ? text(std::string(displayName(*casting.castingAbility))) : QString{}},
+            {"castingAbilityScore", casting.castingAbilityScore}, {"saveDcModifiers", modifierSnapshot(casting.saveDcModifiers)},
+            {"casterLevel", casterLevel}, {"castingAbilityModifier", castingAbilityModifier}, {"concentrationBonus", concentrationBonus},
+            {"baseCasterLevel", optional(casting.baseCasterLevel)}, {"casterLevelModifiers", modifierSnapshot(casting.casterLevelModifiers)},
+            {"concentrationModifiers", modifierSnapshot(casting.concentrationModifiers)}, {"spellPenetrationModifiers", modifierSnapshot(casting.spellPenetrationModifiers)}, {"repertoire", list(casting.repertoire, text)}, {"repertoireDetails", repertoireView(casting.repertoireDetails)}, {"state", state}};
     }
     struct SpellCatalogSnapshot
     {
@@ -178,6 +210,7 @@ namespace
             return PreparedSpellConsumptionDefinition{optionalText(input.value("replacement")), std::move(metamagic)};
         case SheetController::ConsumeSpontaneous:
             return SpontaneousSpellConsumptionDefinition{input.value("spellId").toString().toStdString(), std::move(metamagic)};
+        case SheetController::CastFlexibleCantrip:
         case SheetController::ConsumeFlexible:
             return FlexibleSpellConsumptionDefinition{slotId(input.value("preparation").toMap()), std::move(metamagic),
                 optionalText(input.value("mixingPermissionId"))};
@@ -205,7 +238,7 @@ QVariantMap SheetController::spellCatalogSnapshot(const golarion::CharacterSheet
 
 QVariantMap SheetController::spellcastingSnapshot(const golarion::CharacterSheetView &view)
 {
-    return {{"castings", list(view.spellcastings.castings, castingView)}};
+    return {{"castings", list(view.spellcastings.castings, [&](const auto &casting) { return castingView(casting, view.abilities); })}};
 }
 
 QVariantMap SheetController::grantedSpellSnapshot(const golarion::CharacterSheetView &view)
@@ -220,7 +253,7 @@ void SheetController::spellCommand(SpellCommand command, const QString &castingI
 {
     if (!sheet_) return;
     QString error;
-    lastSpellCast_.clear();
+    castOutcome_ = {{"lastCast", QVariantMap{}}};
     try
     {
         const auto id = castingId.toStdString();
@@ -238,7 +271,9 @@ void SheetController::spellCommand(SpellCommand command, const QString &castingI
         }
         case PrepareFlexible: sheet_->prepareFlexibleSpell(id, slot(), {spellId, std::move(metamagic)}); break;
         case ConsumePrepared: cast = sheet_->consumePreparedSpell(id, slot(), std::get<golarion::PreparedSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
+        case CastCantrip: cast = sheet_->castCantrip(id, {spellId, std::move(metamagic)}); break;
         case ConsumeSpontaneous: cast = sheet_->consumeSpontaneousSpell(id, slot(), std::get<golarion::SpontaneousSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
+        case CastFlexibleCantrip: cast = sheet_->castFlexibleCantrip(id, std::get<golarion::FlexibleSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
         case ConsumeFlexible: cast = sheet_->consumeFlexibleSpell(id, slot(), std::get<golarion::FlexibleSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
         case ClearSlot: sheet_->clearSpellSlot(id, slot()); break;
         case ClearPreparation: sheet_->clearFlexiblePreparation(id, slot()); break;
@@ -247,17 +282,16 @@ void SheetController::spellCommand(SpellCommand command, const QString &castingI
         case SelectRepertoire:
             sheet_->selectRepertoireSpell(id, {input.value("quotaId").toString().toStdString(), input.value("spellLevel").toInt(), spellId});
             break;
+        case RemoveRepertoireSelection:
+            sheet_->removeRepertoireSelection(id, {input.value("quotaId").toString().toStdString(), input.value("spellLevel").toInt(), spellId});
+            break;
+        case RemoveFromRepertoire: sheet_->removeSpellFromRepertoire(id, spellId); break;
         case ConsumeGranted: cast = sheet_->consumeGrantedSpell(id); break;
         default: throw std::invalid_argument("unknown spell command");
         }
-        if (cast)
-        {
-            nlohmann::json effects = nlohmann::json::array();
-            for (const auto &effect : cast->effects) effects.push_back(golarion::effectDefinitionToJson(effect));
-            lastSpellCast_ = {{"maxTargets", cast->maxTargets},
-                {"effects", QJsonDocument::fromJson(QByteArray::fromStdString(effects.dump())).toVariant()}};
-        }
+        if (cast) castOutcome_ = {{"lastCast", castSnapshot(golarion::spellCastResultToJson(*cast))}};
     }
+    catch (const golarion::SpellCastExportError &) { castOutcome_ = failedExportOutcome(); }
     catch (const std::exception &)
     {
         error = tr("Impossibile eseguire l’operazione. Controlla gli slot, il repertorio e gli utilizzi disponibili.");
@@ -276,16 +310,33 @@ int SheetController::spellPreparationCount(const QString &castingId, const QVari
     catch (const std::exception &) { return 0; }
 }
 
-bool SheetController::canConsumeSpell(SpellCommand command, const QString &castingId, const QVariantMap &slot, const QVariantMap &input)
+QVariantMap SheetController::spellPreview(SpellCommand command, const QString &castingId, const QVariantMap &slot, const QVariantMap &input)
 {
-    if (!sheet_) return false;
+    if (!sheet_) return {};
     try
     {
-        sheet_->validateSpellConsumption(castingId.toStdString(), slotId(slot),
-            consumption(command, input, applications(input.value("metamagic").toList())));
-        return true;
+        const auto validate = [&](auto &model) {
+            auto metamagic = applications(input.value("metamagic").toList());
+            if (command == CastFlexibleCantrip)
+                return model.previewFlexibleCantrip(castingId.toStdString(), std::get<golarion::FlexibleSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic))));
+            if (command == CastCantrip)
+                return model.previewCantrip(castingId.toStdString(), {input.value("spellId").toString().toStdString(), std::move(metamagic)});
+            return model.previewSpellConsumption(castingId.toStdString(), slotId(slot), consumption(command, input, std::move(metamagic)));
+        };
+        const auto preview = validate(*sheet_);
+        QVariantMap result{{"failurePercent", preview.failurePercent}};
+        if (preview.spellPenetration) result.insert("spellPenetration", castSnapshot(golarion::spellPenetrationCheckToJson(*preview.spellPenetration)));
+        if (preview.concentration) result.insert("concentration", castSnapshot(golarion::concentrationCheckToJson(*preview.concentration)));
+        if (preview.casterLevel) result.insert("casterLevel", *preview.casterLevel);
+        if (preview.savingThrow) result.insert("savingThrow", castSnapshot(golarion::spellSaveDifficultyToJson(*preview.savingThrow)));
+        return result;
     }
-    catch (const std::exception &) { return false; }
+    catch (const std::exception &) { return {}; }
+}
+
+bool SheetController::canConsumeSpell(SpellCommand command, const QString &castingId, const QVariantMap &slot, const QVariantMap &input)
+{
+    return !spellPreview(command, castingId, slot, input).isEmpty();
 }
 
 QVariantList SheetController::spellConversionOptions(const QString &castingId, const QVariantMap &slot)
@@ -293,7 +344,8 @@ QVariantList SheetController::spellConversionOptions(const QString &castingId, c
     QVariantList result;
     try
     {
-        if (!sheet_ || !sheet_->hasSpellConversions(castingId.toStdString())) return result;
+        const auto casting = castingId.toStdString();
+        if (!sheet_ || !sheet_->hasSpellConversions(casting)) return result;
         for (const auto &entry : spellCatalogData_.value("catalog").toList())
         {
             const auto id = entry.toMap().value("id");
@@ -345,7 +397,7 @@ QVariantList SheetController::spellMetamagicOptions(SpellCommand command, const 
         request.insert("metamagic", selected);
         bool valid = canConsumeSpell(command, id, slot, request);
         if (valid) result.push_back(QVariantMap{{"applications", selected}});
-        if (command == ConsumeFlexible)
+        if (command == ConsumeFlexible || command == CastFlexibleCantrip)
             for (const auto &permission : state.value("mixingPermissions").toList())
             {
                 request.insert("mixingPermissionId", permission.toMap().value("id"));

@@ -15,6 +15,9 @@ Item {
     implicitWidth: 360
     implicitHeight: content.height
 
+    readonly property var rows: Array.from(feats?.slots ?? []).concat(Array.from(feats?.feats ?? [])
+        .filter(feat => !!feat.grantedSource)
+        .map(feat => ({id: feat.slotId, source: feat.grantedSource, granted: true})))
     function featFor(slotId) { return (feats?.feats ?? []).find(feat => feat.slotId === slotId) ?? null; }
     function typeName(type) {
         return [qsTr("Generale"), qsTr("Combattimento"), qsTr("Critico"), qsTr("Creazione oggetto"), qsTr("Metamagia"),
@@ -23,6 +26,7 @@ Item {
             qsTr("Punto eroe"), qsTr("Allineamento")][type] ?? "—";
     }
     function restrictions(slot) {
+        if (slot.granted) return qsTr("Talento bonus automatico");
         if (slot.origin === FeatsPanel.Extra) return qsTr("Extra · ignora i prerequisiti");
         if (slot.allowedType != null) return typeName(slot.allowedType);
         if (slot.allowedFeatIds?.length) return qsTr("Scelta da un insieme specifico");
@@ -78,14 +82,14 @@ Item {
             }
         }
         Label {
-            visible: !(root.feats?.slots?.length)
+            visible: !root.rows.length
             width: parent.width
             text: qsTr("Nessuno slot talento disponibile.")
             wrapMode: Text.Wrap
             color: "#777777"
         }
         Repeater {
-            model: root.feats?.slots ?? []
+            model: root.rows
             Column {
                 id: slot
                 required property var modelData
@@ -146,7 +150,7 @@ Item {
                         ToolButton {
                             id: remove
                             objectName: "removeFeat_" + slot.modelData.id
-                            visible: !!slot.feat || slot.modelData.origin === FeatsPanel.Extra
+                            visible: !slot.modelData.granted && (!!slot.feat || slot.modelData.origin === FeatsPanel.Extra)
                             width: 28; height: 32
                             Accessible.name: slot.modelData.origin === FeatsPanel.Extra ? qsTr("Rimuovi slot extra e talento") : qsTr("Rimuovi talento mantenendo lo slot")
                             background: Item {}

@@ -53,6 +53,17 @@ TestCase {
         compare(panel.restrictions({allowedType: FeatsPanel.Combat}), "Combattimento");
         compare(panel.restrictions({allowedFeatIds: ["one"]}), "Scelta da un insieme specifico");
     }
+    function test_automaticFeat() {
+        const panel = createTemporaryObject(component, testCase, {feats: {slots: [], feats: [
+            {slotId: "grant", id: "eschewMaterials", name: "Escludere Materiali", active: true, grantedSource: "Stregone"}
+        ]}});
+        waitForRendering(panel);
+        compare(findChild(panel, "featName_grant").text, "Escludere Materiali");
+        verify(!findChild(panel, "removeFeat_grant").visible);
+        verify(!findChild(panel, "selectFeat_grant").visible);
+        mouseClick(findChild(panel, "featInfo_grant"));
+        verify(findChild(panel, "featDetails_grant").summaryText.includes("Talento bonus automatico"));
+    }
     function test_commandsAndOwnership() {
         const snapshot = fixture();
         const panel = createTemporaryObject(component, testCase, {feats: snapshot});

@@ -1,4 +1,5 @@
 #include "sheet_controller.hpp"
+#include "sheet_modifier_snapshot.hpp"
 #include "sheet_view_changes.hpp"
 
 #include "golarion/catalog/catalog_reader.hpp"
@@ -20,6 +21,7 @@
 #include <algorithm>
 #include <array>
 #include <limits>
+#include <set>
 #include <utility>
 #include <nlohmann/json.hpp>
 #include <utility>
@@ -73,20 +75,6 @@ namespace
             {"weightGrams", identity.weightGrams ? QVariant::fromValue(static_cast<qlonglong>(*identity.weightGrams)) : QVariant{}},
             {"hair", optionalText(identity.hair)}, {"eyes", optionalText(identity.eyes)}, {"appearance", optionalText(identity.appearance)}
         };
-    }
-
-    QVariantMap modifierSnapshot(const golarion::ModifierSetView &set)
-    {
-        QVariantList modifiers;
-        for (const auto &entry : set.modifiers)
-            modifiers.push_back(QVariantMap{{"type", static_cast<int>(entry.type)},
-                {"source", QString::fromStdString(entry.source)}, {"condition", optionalText(entry.condition)},
-                {"bonusType", entry.bonusType ? QVariant{static_cast<int>(*entry.bonusType)} : QVariant{}},
-                {"resolvedValue", entry.resolvedValue}, {"active", entry.active}});
-        QVariantList conditionalTotals;
-        for (const auto &entry : set.conditionalTotals)
-            conditionalTotals.push_back(QVariantMap{{"condition", QString::fromStdString(entry.condition)}, {"value", entry.value}});
-        return {{"total", set.total}, {"modifiers", modifiers}, {"conditionalTotals", conditionalTotals}};
     }
 
     template<typename Options>
@@ -319,14 +307,30 @@ namespace
         return entry;
     }
 
-    QVariantMap featDetails(const golarion::FeatDefinition &feat)
+    QVariantMap featDetails(const golarion::FeatDefinition &feat, const golarion::FeatsView &view, const golarion::FeatSlotView *slot)
     {
         auto entry = describedEntry(feat);
-        entry.insert("choices", snapshotList(feat.choices, [](const auto &choice) {
+        const bool singleOption = feat.repeatability == golarion::FeatRepeatability::DifferentChoices &&
+            feat.choices.size() == 1 && feat.choices.front().selectionCount == 1;
+        std::set<std::string> taken;
+        if (singleOption)
+            for (const auto &owned : view.feats)
+                if (owned.id == feat.id)
+                    for (const auto &choice : owned.choices)
+                        for (const auto &option : choice.selectedOptions) taken.insert(option.id);
+        entry.insert("choices", snapshotList(feat.choices, [&](const auto &choice) {
+            const std::vector<std::string> *allowed = nullptr;
+            if (slot && slot->allowedOptions.contains(feat.id))
+            {
+                const auto &restrictions = slot->allowedOptions.at(feat.id);
+                if (restrictions.contains(choice.id)) allowed = &restrictions.at(choice.id);
+            }
+            QVariantList options;
+            for (const auto &option : choice.options)
+                if (!taken.contains(option.id) && (!allowed || std::ranges::find(*allowed, option.id) != allowed->end()))
+                    options.push_back(namedEntry(option));
             return QVariantMap{{"id", QString::fromStdString(choice.id)}, {"prompt", QString::fromStdString(choice.prompt)},
-                {"selectionCount", static_cast<qulonglong>(choice.selectionCount)}, {"options", snapshotList(choice.options, [](const auto &option) {
-                    return namedEntry(option);
-                })}};
+                {"selectionCount", static_cast<qulonglong>(choice.selectionCount)}, {"options", options}};
         }));
         return entry;
     }
@@ -384,6 +388,11 @@ namespace
                     QVariantMap entry{{"id", QString::fromStdString(value.id)}};
                     if constexpr (requires { QString::fromStdString(value.description); })
                         if (!value.description.empty()) entry.insert("description", QString::fromStdString(value.description));
+                    if constexpr (std::is_same_v<T, golarion::CollectionEffectDefinition>)
+                    {
+                        if (const auto *strike = std::get_if<golarion::StrikeGrantDefinition>(&value.entry))
+                            entry.insert("description", QString::fromStdString(strike->name));
+                    }
                     if constexpr (std::is_same_v<T, golarion::ContributionEffectDefinition> || std::is_same_v<T, golarion::ModifierEffectDefinition>)
                     {
                         entry.insert("resource", QString::fromStdString(value.resource));
@@ -417,6 +426,7 @@ namespace
         const auto feats = snapshotList(view.feats, [](const auto &feat) {
             auto entry = describedEntry(feat);
             entry.insert("slotId", QString::fromStdString(feat.slotId));
+            entry.insert("grantedSource", optionalText(feat.grantedSource));
             entry.insert("active", feat.active);
             entry.insert("types", snapshotList(feat.types, enumValue<golarion::FeatType>));
             entry.insert("choices", snapshotList(feat.choices, [](const auto &choice) {
@@ -617,6 +627,7 @@ namespace
         const auto distance = [](const auto &entry) { return QVariantMap{{"effectiveValue", entry.effectiveValue}}; };
         QVariantMap result{
             {"source", QString::fromStdString(strike.source)}, {"usageAttackPenalty", strike.usageAttackPenalty},
+            {"proficiencyPenalty", strike.proficiencyPenalty},
             {"failureReasons", snapshotList(strike.failureReasons, QString::fromStdString)},
             {"attackModifiers", modifierSnapshot(strike.attackModifiers)},
             {"criticalConfirmationModifiers", modifierSnapshot(strike.criticalConfirmationModifiers)},
@@ -677,6 +688,38 @@ namespace
                     {"strike", strikeSnapshot(entry.strike)}, {"normalDamage", calculatedDamageSnapshot(entry.normalDamage)},
                     {"criticalDamage", calculatedDamageSnapshot(entry.criticalDamage)}};
             })}};
+    }
+
+    QStringList weaponProficiencyNames(const golarion::CharacterSheetView &view)
+    {
+        QStringList names;
+        for (const auto &[id, grant] : view.strikes.proficiencies)
+        {
+            if (const auto *category = std::get_if<golarion::WeaponCategory>(&grant.target))
+            {
+                switch (*category)
+                {
+                case golarion::WeaponCategory::Simple: names << SheetController::tr("armi semplici"); break;
+                case golarion::WeaponCategory::Martial: names << SheetController::tr("armi da guerra"); break;
+                case golarion::WeaponCategory::Exotic: names << SheetController::tr("armi esotiche"); break;
+                }
+            }
+            else
+            {
+                const auto &weapon = std::get<std::string>(grant.target);
+                const auto custom = std::ranges::find(view.customItemDefinitions, weapon, &golarion::ItemDefinition::id);
+                if (custom != view.customItemDefinitions.end()) names << QString::fromStdString(custom->name);
+                else
+                {
+                    static const auto entries = golarion::ItemDefinitionManager::instance().catalogEntries();
+                    const auto found = std::ranges::find(entries, weapon, &std::pair<std::string, std::string>::first);
+                    names << QString::fromStdString(found == entries.end() ? weapon : found->second);
+                }
+            }
+        }
+        names.removeDuplicates();
+        names.sort(Qt::CaseInsensitive);
+        return names;
     }
 
     QVariantMap attackRoutinesSnapshot(const golarion::CharacterSheetView &sheet)
@@ -1067,7 +1110,7 @@ void SheetController::createLocalSheet()
         }
         sheet_ = std::move(candidate);
         currentPath_ = pendingPath_;
-        lastSpellCast_.clear();
+        castOutcome_ = {{"lastCast", QVariantMap{}}};
         publish(false);
         if (!currentPath_.isEmpty())
         {
@@ -1714,16 +1757,18 @@ QVariantList SheetController::featCatalog(const QString &slotId)
     return catalog;
 }
 
-QVariantMap SheetController::featDetail(const QString &featId)
+QVariantMap SheetController::featDetail(const QString &featId, const QString &slotId)
 {
-    if (!sheet_ || !previousInputs_) return {};
+    if (!previousInputs_) return {};
     try
     {
         const auto id = featId.toStdString();
         const auto &custom = previousInputs_->view.customFeatDefinitions;
         const auto it = std::ranges::find(custom, id, &golarion::FeatDefinition::id);
-        if (it != custom.end()) return featDetails(*it);
-        return featDetails(golarion::FeatDefinitionManager::instance().get(id));
+        const auto &view = previousInputs_->view.feats;
+        const auto slot = std::ranges::find(view.slots, slotId.toStdString(), &golarion::FeatSlotView::id);
+        const auto &definition = it != custom.end() ? *it : golarion::FeatDefinitionManager::instance().get(id);
+        return featDetails(definition, view, slot == view.slots.end() ? nullptr : &*slot);
     }
     catch (const golarion::catalog::CatalogReadError &error) { setErrorMessage(catalogReadMessage(error)); }
     catch (const std::exception &) { setErrorMessage(tr("Impossibile leggere il talento.")); }
@@ -1898,7 +1943,8 @@ void SheetController::publish(bool save, QString error)
     if (changed.conditions)
         update(conditions_, conditionsSnapshot(view.conditions), &SheetController::conditionsChanged);
     if (changed.attacks)
-        update(attacks_, QVariantMap{{"attacks", QVariantMap{{"attacks", snapshotList(view.attacks.attacks, attackSnapshot)}}}}, &SheetController::attacksChanged);
+        update(attacks_, QVariantMap{{"attacks", QVariantMap{{"attacks", snapshotList(view.attacks.attacks, attackSnapshot)},
+            {"proficiencies", weaponProficiencyNames(view)}}}}, &SheetController::attacksChanged);
     if (changed.actions)
         update(actions_, actionsSnapshot(view), &SheetController::actionsChanged);
     if (changed.bab)
@@ -1929,14 +1975,13 @@ void SheetController::publish(bool save, QString error)
         update(languages_, languagesSnapshot(view.languages), &SheetController::languagesChanged);
     if (changed.reminders || previousInputs_->pending != next->pending)
         update(reminders_, remindersSnapshot(view.reminders, next->pending), &SheetController::remindersChanged);
-    if (changed.castings)
+    if (changed.castings || changed.abilities)
         update(spellcastings_, spellcastingSnapshot(view), &SheetController::spellcastingsChanged);
     if (changed.granted)
         update(grantedSpells_, grantedSpellSnapshot(view), &SheetController::grantedSpellsChanged);
     if (changed.customSpells || hasSpellCatalog(previousInputs_->view) != hasSpellCatalog(view))
         update(spellCatalogData_, spellCatalogSnapshot(view), &SheetController::spellCatalogDataChanged);
-    if (!previousInputs_ || lastCast_.value("lastCast").toMap() != lastSpellCast_)
-        update(lastCast_, QVariantMap{{"lastCast", lastSpellCast_}}, &SheetController::lastCastChanged);
+    update(lastCast_, castOutcome_, &SheetController::lastCastChanged);
     if (changed.enhancements || previousInputs_->modifiers != next->modifiers ||
         previousInputs_->contributions != next->contributions || previousInputs_->targets != next->targets)
     {

@@ -118,6 +118,8 @@ private Q_SLOTS:
         golarion::CharacterSheet sheet;
         sheet.addCustomFeatDefinition(golarion::featDefinitionFromJson(nlohmann::json::parse(R"({
             "id":"custom.gift","name":"Dono","description":"Talento di prova","types":["combat"],
+            "effects":[{"id":"bonus","type":"featSlotGrant","filter":{"kind":"ids","featIds":["skillFocus"],
+                "allowedOptions":{"skillFocus":{"skill":["fly","knowledge.arcana"]}}}}],
             "choices":[{"id":"gift","prompt":"Scegli","selectionCount":1,"options":[{"id":"health","name":"Vigore"}]}]
         })")));
         golarion::persistence::saveToFile(sheet.toSaveData(), std::filesystem::path(path.toStdU16String()));
@@ -135,6 +137,19 @@ private Q_SLOTS:
         QCOMPARE(choices.front().toMap().value("id").toString(), QStringLiteral("gift"));
         controller.selectFeat({}, "custom.gift", {{"gift", QStringList{"health"}}});
         QVERIFY2(controller.errorMessage().isEmpty(), qPrintable(controller.errorMessage()));
+        QString bonusSlot;
+        for (const auto &value : controller.feats().value("feats").toMap().value("slots").toList())
+            if (value.toMap().value("allowedFeatIds").toList().contains("skillFocus")) bonusSlot = value.toMap().value("id").toString();
+        QVERIFY(!bonusSlot.isEmpty());
+        const auto skillOptions = [&](const QString &slot) {
+            return controller.featDetail("skillFocus", slot).value("choices").toList().front().toMap().value("options").toList();
+        };
+        QCOMPARE(skillOptions(bonusSlot).size(), 2);
+        QVERIFY(skillOptions({}).size() > 2);
+        controller.selectFeat({}, "skillFocus", {{"skill", QStringList{"fly"}}});
+        const auto remaining = skillOptions(bonusSlot);
+        QCOMPARE(remaining.size(), 1);
+        QCOMPARE(remaining.front().toMap().value("id").toString(), QStringLiteral("knowledge.arcana"));
     }
 
     void drainsLatestAutosaveOnSwitchAndShutdown()
@@ -194,6 +209,31 @@ private Q_SLOTS:
             const auto name = golarion::displayName(static_cast<golarion::BonusType>(index));
             QCOMPARE(entry.value("label").toString(), QString::fromStdString(std::string(name)));
         }
+    }
+
+    void togglesReptoidNaturalForm()
+    {
+        SheetController controller;
+        QSignalSpy opened(&controller, &SheetController::sheetOpened);
+        controller.openLocalSheet();
+        QTRY_COMPARE_WITH_TIMEOUT(opened.count(), 1, 10000);
+        controller.setRace("reptoid");
+        const auto form = [&] { return controller.enhancements().value("groups").toList().value(0).toMap(); };
+        QCOMPARE(form().value("name").toString(), QStringLiteral("Forma naturale"));
+        QVERIFY(form().value("active").toBool());
+        QStringList labels;
+        for (const auto &effect : form().value("enhancements").toList())
+            labels.append(effect.toMap().value("definition").toMap().value("description").toString());
+        QVERIFY(labels.contains(QStringLiteral("Morso")));
+        QVERIFY(labels.contains(QStringLiteral("Artiglio sinistro")));
+        QVERIFY(labels.contains(QStringLiteral("Artiglio destro")));
+        const auto naturalArmor = controller.armorClass();
+        const auto id = form().value("id").toString();
+        controller.setEnhancementGroupActive(id, false);
+        QVERIFY(!form().value("active").toBool());
+        QVERIFY(controller.armorClass() != naturalArmor);
+        controller.setEnhancementGroupActive(id, true);
+        QCOMPARE(controller.armorClass(), naturalArmor);
     }
 
     void updatesLiveEnhancementsAndConditions()
@@ -501,6 +541,52 @@ private Q_SLOTS:
         controller.setRace("elf");
         QVERIFY2(controller.errorMessage().isEmpty(), qPrintable(controller.errorMessage()));
         QCOMPARE(controller.race().value("race").toMap().value("id").toString(), QStringLiteral("elf"));
+    }
+
+    void showsSorcererWeaponProficiencies()
+    {
+        using namespace golarion;
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        CharacterSheet sheet;
+        sheet.setAlignment(Alignment::Neutral);
+        sheet.setRace("dwarf");
+        sheet.setFavoredClass(CharacterClassType::Sorcerer);
+        SheetController controller(nullptr, dir.path());
+        QSignalSpy opened(&controller, &SheetController::sheetOpened);
+        const auto refresh = [&] {
+            const auto path = dir.filePath("sorcerer.json");
+            persistence::saveToFile(sheet.toSaveData(), std::filesystem::path(path.toStdU16String()));
+            const auto expected = opened.count() + 1;
+            controller.openSavedSheet(QUrl::fromLocalFile(path));
+            QTRY_COMPARE_WITH_TIMEOUT(opened.count(), expected, 15000);
+        };
+        const auto panel = [&] { return controller.attacks().value("attacks").toMap(); };
+        refresh();
+        QVERIFY(panel().value("proficiencies").toStringList().isEmpty());
+        sheet.addClassLevel(CharacterClassType::Sorcerer);
+        refresh();
+        QCOMPARE(panel().value("proficiencies").toStringList(), QStringList{"armi semplici"});
+
+        sheet.addItem({"blade", "longsword"});
+        sheet.addItem({"knife", "dagger"});
+        const auto view = sheet.toView();
+        sheet.createAttack({"pair", "Due armi", std::string(TwoWeaponFightingRoutineId)});
+        for (const auto &strike : view.strikes.strikes)
+        {
+            if (strike.name == "Spada lunga") sheet.assignStrikeToAttack("pair", TwoWeaponFightingMainHandSlotId, strike.grantId);
+            if (strike.name == "Pugnale") sheet.assignStrikeToAttack("pair", TwoWeaponFightingOffHandSlotId, strike.grantId);
+        }
+        refresh();
+        const auto hits = panel().value("attacks").toList().value(0).toMap().value("calculatedAttacks").toList();
+        QCOMPARE(hits.size(), 2);
+        for (const auto &hit : hits)
+        {
+            const auto row = hit.toMap();
+            const auto penalty = row.value("strike").toMap().value("proficiencyPenalty");
+            QVERIFY(penalty.isValid());
+            QCOMPARE(penalty.toInt(), row.value("strikeName").toString() == "Spada lunga" ? -4 : 0);
+        }
     }
 
     void updatesLiveInventory()
