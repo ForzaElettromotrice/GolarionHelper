@@ -2,6 +2,14 @@
 
 Read before working on the application window, adding panels or wiring controllers. The selected stack is Qt 6 / Qt Quick / QML, initially targeting Windows and Linux. Phone layouts and packaging are deferred.
 
+## Official catalog editor
+
+The home tile **Aggiungi al catalogo** opens a searchable browser for races, feats, spells, items, archetypes, shared class option sets and predefined classes. Authors can add or revise entries in the first six categories and select an existing class to edit its progression, features and bindings. The identifier of an existing definition is read-only. Browsing and reopening read the checkout directly.
+
+The nested form in `frontend/app/catalog/` handles racial replacements and enhancements, class acquisitions and choices, spell components, saving throws and level maps, and item containers, usage pools and effect activation. Archetype selectors include acquisitions supplied by shared class options. Every category uses the same effect controls. The schema inventory and its coverage test should be updated alongside new codec fields or effect types.
+
+The desktop supplies the official source directory and the active runtime catalog automatically. Saving uses the native codecs, checks the source revision under a checkout-wide lock and publishes the definition and indexes in the background. Class edits resolve bindings, nested option sets and archetype owners with the same index calculation as the build. A committed source can finish publication after an interruption. Active sheets retain their previous definitions until the next application start. Authoring requires a writable checkout and runtime catalog.
+
 ## Desktop application
 
 The reusable `Golarion.Sheet` module is organized under `frontend/sheet/`: `SheetView.qml` is the entry point, `panels/` holds subsystem views, `components/` holds smaller UI elements, `helpers/` holds shared JavaScript and `assets/` holds graphics and attribution. CMake resource aliases preserve the module's QML types and relative resource URLs.

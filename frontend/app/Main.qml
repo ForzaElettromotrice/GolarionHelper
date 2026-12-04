@@ -12,6 +12,7 @@ ApplicationWindow {
 
     required property SessionController sessionController
     required property SheetController sheetController
+    property var catalogEditor
     readonly property bool inSession: sessionController.activeName.length > 0
     readonly property bool hosting: sessionController.hostingPort > 0
     readonly property HostedCampaignPage hostedPage: navigation.currentItem as HostedCampaignPage
@@ -22,6 +23,10 @@ ApplicationWindow {
     minimumHeight: 240
     visible: true
     title: qsTr("Golarion Helper")
+    onClosing: event => {
+        if (navigation.currentItem instanceof CatalogPage && navigation.currentItem.confirmWindowClose(() => window.close()))
+            event.accepted = false
+    }
     color: "#f7f8fa"
     font.pixelSize: 14
     palette.windowText: "#222831"
@@ -68,7 +73,7 @@ ApplicationWindow {
                         window.sessionController.clearError()
                         if (window.sessionController.hostedCampaignOpen)
                             window.sessionController.closeHostedCampaign()
-                        else
+                        else if (!(navigation.currentItem instanceof CatalogPage) || !navigation.currentItem.goBack())
                             navigation.pop(navigation.get(navigation.depth - 2), StackView.Immediate)
                     }
                 }
@@ -149,20 +154,36 @@ ApplicationWindow {
         id: navigation
 
         anchors.fill: parent
-        initialItem: RowLayout {
+        initialItem: ColumnLayout {
             spacing: 0
-            uniformCellSizes: true
-
-            HomeTile {
-                text: qsTr("Sessioni")
-                onClicked: navigation.push(sessionsPage, StackView.Immediate)
+            RowLayout {
+                spacing: 0
+                uniformCellSizes: true
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                HomeTile {
+                    text: qsTr("Sessioni")
+                    onClicked: navigation.push(sessionsPage, StackView.Immediate)
+                }
+                HomeTile {
+                    text: qsTr("Schede")
+                    onClicked: navigation.push(savedSheetsPage, StackView.Immediate)
+                }
             }
-
             HomeTile {
-                text: qsTr("Schede")
-                onClicked: navigation.push(savedSheetsPage, StackView.Immediate)
+                objectName: "openCatalogEditor"
+                enabled: !!window.catalogEditor
+                Layout.fillHeight: false
+                Layout.preferredHeight: 72
+                text: qsTr("Aggiungi al catalogo")
+                onClicked: navigation.push(catalogPage, StackView.Immediate)
             }
         }
+    }
+
+    Component {
+        id: catalogPage
+        CatalogPage { editor: window.catalogEditor }
     }
 
     Component {

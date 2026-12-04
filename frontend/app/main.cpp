@@ -1,3 +1,4 @@
+#include "controllers/catalog_editor.hpp"
 #include "controllers/session_controller.hpp"
 #include "controllers/sheet_controller.hpp"
 #include "golarion/catalog/catalog_reader.hpp"
@@ -28,6 +29,7 @@ int main(int argc, char *argv[])
     golarion::catalog::setDirectory(catalogPath.toStdString());
 #endif
 
+    CatalogEditor catalogEditor(QStringLiteral(GOLARION_CATALOG_SOURCES), catalogPath);
     const auto dataDirectory = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     // Capture the existing campaign location before setting the profile's settings scope.
     application.setOrganizationName(QStringLiteral("GolarionHelper"));
@@ -36,7 +38,8 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     engine.setInitialProperties({
         {QStringLiteral("sessionController"), QVariant::fromValue(&sessionController)},
-        {QStringLiteral("sheetController"), QVariant::fromValue(&sheetController)}
+        {QStringLiteral("sheetController"), QVariant::fromValue(&sheetController)},
+        {QStringLiteral("catalogEditor"), QVariant::fromValue(&catalogEditor)}
     });
     engine.loadFromModule("Golarion.App", "Main");
     if (engine.rootObjects().isEmpty())

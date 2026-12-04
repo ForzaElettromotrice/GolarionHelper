@@ -1,5 +1,6 @@
 #include "../controllers/session_controller.hpp"
 #include "../controllers/sheet_controller.hpp"
+#include "../controllers/catalog_editor.hpp"
 
 #include <QClipboard>
 #include <QDir>
@@ -42,6 +43,7 @@ private slots:
     void requiresExplicitConfirmationInCampaignList();
     void editsParticipantPermissionsOnSave();
     void sessionSheetTreeMenu();
+    void opensCatalogFromHome();
     void hostsAndRestoresPlayer_data();
     void hostsAndRestoresPlayer();
 };
@@ -562,6 +564,46 @@ void SessionControllerTest::sessionSheetTreeMenu()
     view.rootObject()->setProperty("controller", QVariant::fromValue(&player));
     QTest::mouseClick(&view, Qt::RightButton, {}, {20, 20});
     QVERIFY(!menu->property("visible").toBool());
+}
+
+void SessionControllerTest::opensCatalogFromHome()
+{
+    QTemporaryDir directory;
+    QVERIFY(QDir().mkpath(directory.filePath("sources/feat-library")));
+    SessionController session(directory.filePath("sessions"));
+    SheetController sheet;
+    CatalogEditor catalog(directory.filePath("sources"), directory.filePath("runtime"));
+    QQmlApplicationEngine engine;
+    engine.setInitialProperties({{"sessionController", QVariant::fromValue(&session)}, {"sheetController", QVariant::fromValue(&sheet)},
+        {"catalogEditor", QVariant::fromValue(&catalog)}});
+    engine.loadFromModule("Golarion.App", "Main");
+    QVERIFY(!engine.rootObjects().isEmpty());
+    auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+    QVERIFY(window && QTest::qWaitForWindowExposed(window));
+    const auto find = [&](const QString &name) -> QQuickItem * {
+        auto items = window->contentItem()->childItems();
+        while (!items.empty())
+        {
+            auto *item = items.takeLast();
+            if (item->objectName() == name && item->isVisible()) return item;
+            items.append(item->childItems());
+        }
+        return nullptr;
+    };
+    const auto click = [&](const char *name) {
+        auto *button = find(name);
+        QVERIFY2(button && button->isVisible() && button->isEnabled(), name);
+        const auto center = button->mapToScene({button->width() / 2, button->height() / 2});
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, center.toPoint());
+    };
+    click("openCatalogEditor");
+    QTRY_VERIFY(find("catalogFeatCategory"));
+    click("catalogFeatCategory");
+    QTRY_VERIFY(find("newCatalogFeat"));
+    click("newCatalogFeat");
+    auto *save = find("saveCatalogFeat");
+    QVERIFY(save);
+    QTRY_VERIFY(save->isVisible());
 }
 
 void SessionControllerTest::hostsAndRestoresPlayer_data()

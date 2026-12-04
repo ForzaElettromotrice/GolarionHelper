@@ -390,6 +390,7 @@ if(BUILD_TESTING)
     add_test(NAME feat_definition_manager_test COMMAND feat_definition_manager_test)
 
     add_executable(feat_catalog_test tests/character/feat_catalog_test.cpp)
+    target_compile_definitions(feat_catalog_test PRIVATE GOLARION_REVIEWED_FEATS="${CMAKE_CURRENT_SOURCE_DIR}/resources/feats/catalog.sources.json")
     target_include_directories(feat_catalog_test PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
     target_link_libraries(feat_catalog_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME feat_catalog_test COMMAND feat_catalog_test)

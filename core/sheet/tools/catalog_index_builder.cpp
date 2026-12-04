@@ -1,9 +1,7 @@
+#include "class_catalog_index.hpp"
 #include "golarion/character/archetype_definition_catalog.hpp"
-#include "golarion/character/archetype_definition_json.hpp"
 #include "golarion/character/class_definition_catalog.hpp"
-#include "golarion/character/class_definition_json.hpp"
 #include "golarion/character/class_option_catalog.hpp"
-#include "golarion/character/class_option_catalog_json.hpp"
 #include "golarion/character/race_definition_catalog.hpp"
 #include "golarion/character/race_definition_json.hpp"
 #include "golarion/character/spell_definition_catalog.hpp"
@@ -34,17 +32,6 @@ namespace
         file.close();
     }
 
-    void collectSets(const Json &node, const std::map<std::string, Json> &sets, std::set<std::string> &needed)
-    {
-        if (!node.is_structured()) return;
-        if (node.contains("optionSet"))
-        {
-            const auto id = normalize(node.at("optionSet").get<std::string>());
-            if (needed.insert(id).second) collectSets(sets.at(id), sets, needed);
-        }
-        for (const auto &child : node) collectSets(child, sets, needed);
-    }
-
     void checkSource(const std::filesystem::path &folder, const std::string &id, const Json &expected)
     {
         if (id.empty() || id.front() == '.' || id.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-") != std::string::npos)
@@ -58,53 +45,16 @@ namespace
         catalog::setDirectory(output);
         const auto classes = catalog::loadClassDefinitionCatalog();
         const auto allSets = catalog::loadClassOptionSets();
-        std::map<std::string, Json> sets;
-        auto allBindings = Json::array();
-        for (const auto &set : allSets)
-        {
-            const auto id = set.at("id").get<std::string>();
-            checkSource(output / "class-library/options", id, set);
-            sets.emplace(id, set);
-        }
-        for (const auto &entry : classes)
-            for (const auto &binding : entry.at("bindings"))
-            {
-                if (binding.at("classType") != entry.at("type")) throw std::invalid_argument("Wrong binding owner");
-                allBindings.push_back(binding);
-            }
-        const auto validated = classDefinitionsWithOptionsFromJson(classes, Json::array({Json{{"bindings", allBindings}, {"optionSets", allSets}}}));
-        std::map<CharacterClassType, const ClassDefinition *> byType;
-        for (const auto &definition : validated) byType.emplace(definition.type, &definition);
-        std::map<CharacterClassType, Json> summaries;
-        std::set<std::string> ids;
-        for (const auto &entry : catalog::loadArchetypeDefinitionCatalog())
-        {
-            const auto archetype = archetypeDefinitionFromJson(entry);
-            const auto &owner = *byType.at(archetype.classType);
-            checkSource(output / "class-library/archetypes", archetype.id, entry);
-            if (!ids.insert(archetype.id).second || !archetype.id.starts_with(std::string(characterClassId(owner.type)) + ".archetype."))
-                throw std::invalid_argument("Invalid or duplicate catalog archetype ID: " + archetype.id);
-            for (const auto &impact : archetype.affectedFeatures)
-                if (std::none_of(owner.features.begin(), owner.features.end(), [&](const auto &feature){ return feature.id == impact.featureId; }))
-                    throw std::invalid_argument("Unknown affected feature: " + impact.featureId);
-            summaries[owner.type].push_back({{"id", archetype.id}, {"name", archetype.name}});
-        }
-        auto index = Json::array();
+        const auto archetypes = catalog::loadArchetypeDefinitionCatalog();
+        for (const auto &entry : classes) checkSource(output / "class-library/classes", entry.at("type"), entry);
+        for (const auto &entry : allSets) checkSource(output / "class-library/options", entry.at("id"), entry);
+        for (const auto &entry : archetypes) checkSource(output / "class-library/archetypes", entry.at("id"), entry);
+        const auto classIndex = catalog::authoring::classCatalogIndex(classes, allSets, archetypes);
         std::filesystem::create_directories(output / "class-library/meta");
-        for (const auto &entry : classes)
-        {
-            const auto id = entry.at("type").get<std::string>();
-            const auto type = characterClassFromId(id);
-            checkSource(output / "class-library/classes", id, entry);
-            std::set<std::string> needed;
-            collectSets(entry.at("bindings"), sets, needed);
-            write(output / "class-library/meta" / (id + ".json"), {{"optionSets", needed},
-                {"archetypes", summaries.contains(type) ? summaries.at(type) : Json::array()}});
-            index.push_back({{"type", id}, {"name", entry.at("name")}});
-        }
-        write(output / "class-library/index.json", index);
+        for (const auto &[id, meta] : classIndex.metadata) write(output / "class-library/meta" / (id + ".json"), meta);
+        write(output / "class-library/index.json", classIndex.classes);
         auto races = Json::array();
-        ids.clear();
+        std::set<std::string> ids;
         for (const auto &entry : catalog::loadRaceDefinitionCatalog())
         {
             const auto race = raceDefinitionFromJson(entry);

@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cassert>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <set>
 #include <string_view>
@@ -158,9 +159,14 @@ namespace
 int main()
 {
     const auto catalog = golarion::catalog::loadFeatDefinitionCatalog();
-    assert(catalog.is_array() && catalog.size() == 1648);
+    assert(catalog.is_array());
     std::set<std::string> ids;
     for (const auto &entry : catalog) assert(ids.insert(entry.at("id").get<std::string>()).second);
+    // New contributions may extend the audited collection; every reviewed ID must still exist.
+    std::ifstream inventory(GOLARION_REVIEWED_FEATS);
+    const auto reviewed = Json::parse(inventory).at("entries");
+    assert(reviewed.is_array() && !reviewed.empty());
+    for (const auto &entry : reviewed) assert(ids.contains(entry.at("id").get<std::string>()));
     const auto path = std::filesystem::temp_directory_path() / "golarion-feat-catalog-test.json";
     for (const auto &entry : catalog)
     {
