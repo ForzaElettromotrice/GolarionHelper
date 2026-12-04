@@ -16,6 +16,7 @@ namespace golarion
     {
         std::string id, source;
         std::set<std::string> spellIds;
+        std::optional<int> offListLevel = std::nullopt;
     };
     struct SpellRepertoireListGrant
     {

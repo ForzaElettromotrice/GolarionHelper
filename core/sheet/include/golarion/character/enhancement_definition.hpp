@@ -12,6 +12,14 @@ namespace golarion
         std::optional<std::string> sourceSheetId;
     };
 
+    struct AbilityEnhancementDefinition
+    {
+        std::string name;
+        std::vector<EffectDefinition> effects;
+    };
+
+    inline constexpr std::string_view ClassEnhancementsResource = "class.enhancements";
+
     struct EnhancementGroupDefinition
     {
         std::string id;

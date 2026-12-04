@@ -17,5 +17,6 @@ namespace golarion
     struct EnhancementsData
     {
         std::vector<EnhancementGroupData> groups;
+        std::vector<std::string> activeClassGroups{};
     };
 }

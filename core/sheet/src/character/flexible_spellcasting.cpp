@@ -2,6 +2,7 @@
 #include "golarion/resource/resource_manager.hpp"
 #include "golarion/util/string_utils.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 #include <utility>
 
@@ -100,7 +101,7 @@ namespace golarion
         const auto &spell = spellDefinition(id);
         std::optional<int> level;
         if (resolveLevel_) level = resolveLevel_(spellListClass(), group, id);
-        else if (const auto entry = spell.spellLevelByClass.find(spellListClass()); entry != spell.spellLevelByClass.end()) level = entry->second;
+        else level = repertoireLevel(id);
         if (!level || *level < 0 || *level > 9) throw std::invalid_argument("spell level is unavailable or invalid");
         return *level;
     }
@@ -145,25 +146,38 @@ namespace golarion
         return consumeImpl(slotId, definition, true);
     }
 
-    void FlexibleSpellcasting::validateConsumption(const SpellSlotId &slotId, const FlexibleSpellConsumptionDefinition &definition)
+    MetamagicEvaluation FlexibleSpellcasting::validateConsumption(const SpellSlotId &slotId, const FlexibleSpellConsumptionDefinition &definition)
     {
-        consumeImpl(slotId, definition, false);
+        return std::move(*consumeImpl(slotId, definition, false).metamagic);
     }
 
-    SpellCastResult FlexibleSpellcasting::consumeImpl(const SpellSlotId &slotId, const FlexibleSpellConsumptionDefinition &definition, bool commit)
+    SpellCastResult FlexibleSpellcasting::castCantrip(const FlexibleSpellConsumptionDefinition &definition)
+    {
+        return consumeImpl(std::nullopt, definition, true);
+    }
+
+    MetamagicEvaluation FlexibleSpellcasting::previewCantrip(const FlexibleSpellConsumptionDefinition &definition)
+    {
+        return consumeImpl(std::nullopt, definition, false).metamagic.value();
+    }
+
+    SpellCastResult FlexibleSpellcasting::consumeImpl(const std::optional<SpellSlotId> &slotId, const FlexibleSpellConsumptionDefinition &definition, bool commit)
     {
         const auto &[preparationId, applications, mixingPermissionId] = definition;
-        const auto slot = checkedSlot(slotId, slotPools());
+        const auto slot = slotId ? std::optional(checkedCastingSlot(*slotId)) : std::nullopt;
         const auto selection = checkedSlot(preparationId, preparationGroups_);
-        if (consumedSlots_.contains(slot)) throw std::invalid_argument("spell slot is already consumed");
+        if (slot && consumedSlots_.contains(*slot)) throw std::invalid_argument("spell slot is already consumed");
         const auto entry = preparations_.find(selection);
         if (entry == preparations_.end()) throw std::invalid_argument("spell is not prepared");
         const auto &prepared = entry->second;
         const auto &spell = spellDefinition(prepared.spellId);
-        if (spellLevel(slotPools().at(slot.groupId), prepared.spellId) != prepared.baseSpellLevel)
+        if (!slot && (!hasAtWillCantrips() || selection.spellLevel != 0 || prepared.baseSpellLevel != 0))
+            throw std::invalid_argument("at-will casting requires a level-zero preparation and the cantrips feature");
+        if (slot && spellLevel(castingPool(slot->groupId), prepared.spellId) != prepared.baseSpellLevel)
             throw std::invalid_argument("casting group has an incompatible spell level");
         auto evaluation = metamagic().evaluate(MetamagicPhase::Casting, spell, prepared.baseSpellLevel, applications, false, &prepared);
-        if (evaluation.requiredSlotLevel > slot.spellLevel || evaluation.effectiveSpellLevel > 9)
+        evaluateCastParameters(evaluation);
+        if (evaluation.requiredSlotLevel > (slot ? slot->spellLevel : 0) || evaluation.effectiveSpellLevel > 9)
             throw std::invalid_argument("spell exceeds available casting slot level");
         if (!prepared.applications.empty() && !applications.empty())
         {
@@ -181,15 +195,16 @@ namespace golarion
             if (permission->usageCost) evaluation.usageCosts.push_back(*permission->usageCost);
         }
         else if (mixingPermissionId) throw std::invalid_argument("mixing permission supplied without mixed metamagic");
-        const std::array<SpellSlotId, 1> payment{slot};
-        const SpellConsumptionContext context{spellListClass(), spell, payment};
-        bool preserve = false;
-        for (const auto &[id, exemption] : exemptions_)
-            if (exemption.applies(context)) { preserve = true; break; }
         auto updated = consumedSlots_;
-        if (!preserve) updated.insert(slot);
+        if (slot)
+        {
+            const std::array<SpellSlotId, 1> payment{*slot};
+            const SpellConsumptionContext context{spellListClass(), spell, payment};
+            const bool preserve = std::ranges::any_of(exemptions_, [&](const auto &entry) { return entry.second.applies(context); });
+            if (!preserve) updated.insert(*slot);
+        }
         MetamagicRegistry::pay(evaluation.usageCosts, commit);
-        if (!commit) return {};
+        if (!commit) return {.effects = {}, .metamagic = std::move(evaluation)};
         evaluation.usageCosts.clear();
         consumedSlots_.swap(updated);
         return exportCast(std::move(evaluation));
@@ -197,7 +212,7 @@ namespace golarion
 
     void FlexibleSpellcasting::clearSlot(const SpellSlotId &slotId)
     {
-        consumedSlots_.erase(checkedSlot(slotId, slotPools()));
+        consumedSlots_.erase(checkedCastingSlot(slotId));
     }
 
     void FlexibleSpellcasting::onSlotGroupRemoved(std::string_view id) noexcept
@@ -238,7 +253,7 @@ namespace golarion
             if (!prepared.emplace(key, std::move(evaluation)).second) throw std::invalid_argument("duplicate preparation slot");
         }
         for (const auto &id : data.consumedSlots)
-            if (!consumed.insert(checkedSlot(id, slotPools())).second) throw std::invalid_argument("duplicate consumed spell slot");
+            if (!consumed.insert(checkedCastingSlot(id, true)).second) throw std::invalid_argument("duplicate consumed spell slot");
         return [this, prepared = std::move(prepared), consumed = std::move(consumed)]() mutable noexcept
         {
             preparations_.swap(prepared);
@@ -249,6 +264,7 @@ namespace golarion
     FlexibleSpellcastingView FlexibleSpellcasting::toView() const
     {
         FlexibleSpellcastingView view{spellListClass(), {}, {}};
+        view.atWillCantrips = hasAtWillCantrips();
         view.metamagic = metamagic().toView();
         for (const auto &[id, permission] : mixingPermissions_)
             view.mixingPermissions.push_back({id, permission.source, permission.usageCost ? std::optional(metamagicUsageCostView(*permission.usageCost)) : std::nullopt});

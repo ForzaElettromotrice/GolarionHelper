@@ -1,23 +1,418 @@
 {
   "id": "skillFocus",
   "name": "Abilità Focalizzata",
-  "description": "Migliora le prove di un'abilità scelta, con un beneficio maggiore raggiungendo il numero di gradi previsto. Riepilogo; regole complete: https://golarion.altervista.org/wiki/Talenti/Abilit%C3%A0_Focalizzata",
+  "description": "Scegli un’abilità. Ottieni un bonus di +3 alle prove di quell’abilità, che sale a +6 quando vi hai investito almeno 10 gradi.",
   "types": [
     "general"
   ],
-  "repeatability": "once",
+  "repeatability": "differentChoices",
   "requirements": [],
   "effects": [
     {
       "id": "manualResolution",
       "type": "reminder",
-      "message": "Applicare manualmente le regole di Abilità Focalizzata: https://golarion.altervista.org/wiki/Talenti/Abilit%C3%A0_Focalizzata. Ehi, appena hai tempo vedi di correggermi se necessario!"
-    },
-    {
-      "id": "catalogReview0",
-      "type": "reminder",
-      "message": "Talento ripetibile: la selezione multipla e le scelte richiedono gestione manuale; il catalogo consente provvisoriamente una sola acquisizione. Ehi, appena hai tempo vedi di correggermi se necessario!"
+      "message": "Abilità Focalizzata: applica +3 alle prove dell’abilità scelta, oppure +6 se possiedi almeno 10 gradi in essa. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "skill",
+      "prompt": "Scegli un’abilità",
+      "selectionCount": 1,
+      "options": [
+        {
+          "id": "acrobatics",
+          "name": "Acrobazia"
+        },
+        {
+          "id": "handleAnimal",
+          "name": "Addestrare Animali"
+        },
+        {
+          "id": "craft.alchemy",
+          "name": "Artigianato (Alchimia)"
+        },
+        {
+          "id": "craft.armor",
+          "name": "Artigianato (Armature)"
+        },
+        {
+          "id": "craft.baskets",
+          "name": "Artigianato (Ceste)"
+        },
+        {
+          "id": "craft.books",
+          "name": "Artigianato (Libri)"
+        },
+        {
+          "id": "craft.bows",
+          "name": "Artigianato (Archi)"
+        },
+        {
+          "id": "craft.calligraphy",
+          "name": "Artigianato (Calligrafia)"
+        },
+        {
+          "id": "craft.carpentry",
+          "name": "Artigianato (Carpenteria)"
+        },
+        {
+          "id": "craft.cloth",
+          "name": "Artigianato (Tessitura)"
+        },
+        {
+          "id": "craft.clothing",
+          "name": "Artigianato (Sartoria)"
+        },
+        {
+          "id": "craft.glass",
+          "name": "Artigianato (Vetreria)"
+        },
+        {
+          "id": "craft.jewelry",
+          "name": "Artigianato (Oreficeria)"
+        },
+        {
+          "id": "craft.leather",
+          "name": "Artigianato (Lavorare Pellami)"
+        },
+        {
+          "id": "craft.locks",
+          "name": "Artigianato (Ferramenta)"
+        },
+        {
+          "id": "craft.paintings",
+          "name": "Artigianato (Pittura)"
+        },
+        {
+          "id": "craft.pottery",
+          "name": "Artigianato (Ceramica)"
+        },
+        {
+          "id": "craft.sculptures",
+          "name": "Artigianato (Scultura)"
+        },
+        {
+          "id": "craft.ships",
+          "name": "Artigianato (Costruire Navi)"
+        },
+        {
+          "id": "craft.shoes",
+          "name": "Artigianato (Riparare Scarpe)"
+        },
+        {
+          "id": "craft.stonemasonry",
+          "name": "Artigianato (Lavori in Muratura)"
+        },
+        {
+          "id": "craft.traps",
+          "name": "Artigianato (Costruire Trappole)"
+        },
+        {
+          "id": "craft.weapons",
+          "name": "Artigianato (Armi)"
+        },
+        {
+          "id": "escapeArtist",
+          "name": "Artista della Fuga"
+        },
+        {
+          "id": "disguise",
+          "name": "Camuffare"
+        },
+        {
+          "id": "ride",
+          "name": "Cavalcare"
+        },
+        {
+          "id": "knowledge.arcana",
+          "name": "Conoscenze (arcane)"
+        },
+        {
+          "id": "knowledge.dungeoneering",
+          "name": "Conoscenze (dungeon)"
+        },
+        {
+          "id": "knowledge.engineering",
+          "name": "Conoscenze (ingegneria)"
+        },
+        {
+          "id": "knowledge.geography",
+          "name": "Conoscenze (geografia)"
+        },
+        {
+          "id": "knowledge.history",
+          "name": "Conoscenze (storia)"
+        },
+        {
+          "id": "knowledge.local",
+          "name": "Conoscenze (locali)"
+        },
+        {
+          "id": "knowledge.nature",
+          "name": "Conoscenze (natura)"
+        },
+        {
+          "id": "knowledge.nobility",
+          "name": "Conoscenze (nobiltà)"
+        },
+        {
+          "id": "knowledge.planes",
+          "name": "Conoscenze (piani)"
+        },
+        {
+          "id": "knowledge.religion",
+          "name": "Conoscenze (religioni)"
+        },
+        {
+          "id": "diplomacy",
+          "name": "Diplomazia"
+        },
+        {
+          "id": "disableDevice",
+          "name": "Disattivare Congegni"
+        },
+        {
+          "id": "stealth",
+          "name": "Furtività"
+        },
+        {
+          "id": "heal",
+          "name": "Guarire"
+        },
+        {
+          "id": "intimidate",
+          "name": "Intimidire"
+        },
+        {
+          "id": "perform.singing",
+          "name": "Intrattenere (Canto)"
+        },
+        {
+          "id": "perform.comedy",
+          "name": "Intrattenere (Commedia)"
+        },
+        {
+          "id": "perform.dance",
+          "name": "Intrattenere (Danza)"
+        },
+        {
+          "id": "perform.oratory",
+          "name": "Intrattenere (Oratoria)"
+        },
+        {
+          "id": "perform.acting",
+          "name": "Intrattenere (Recitazione)"
+        },
+        {
+          "id": "perform.stringInstruments",
+          "name": "Intrattenere (Strumenti a Corda)"
+        },
+        {
+          "id": "perform.windInstruments",
+          "name": "Intrattenere (Strumenti a Fiato)"
+        },
+        {
+          "id": "perform.percussionInstruments",
+          "name": "Intrattenere (Strumenti a Percussione)"
+        },
+        {
+          "id": "perform.keyboardInstruments",
+          "name": "Intrattenere (Strumenti a Tastiera)"
+        },
+        {
+          "id": "senseMotive",
+          "name": "Intuizione"
+        },
+        {
+          "id": "linguistics",
+          "name": "Linguistica"
+        },
+        {
+          "id": "swim",
+          "name": "Nuotare"
+        },
+        {
+          "id": "perception",
+          "name": "Percezione"
+        },
+        {
+          "id": "profession.animalBreeder",
+          "name": "Professione (Allevatore)"
+        },
+        {
+          "id": "profession.architect",
+          "name": "Professione (Architetto)"
+        },
+        {
+          "id": "profession.lawyer",
+          "name": "Professione (Avvocato)"
+        },
+        {
+          "id": "profession.boatman",
+          "name": "Professione (Barcaiolo)"
+        },
+        {
+          "id": "profession.librarian",
+          "name": "Professione (Bibliotecario)"
+        },
+        {
+          "id": "profession.brewer",
+          "name": "Professione (Birraio)"
+        },
+        {
+          "id": "profession.forester",
+          "name": "Professione (Boscaiolo)"
+        },
+        {
+          "id": "profession.hunter",
+          "name": "Professione (Cacciatore)"
+        },
+        {
+          "id": "profession.caravaner",
+          "name": "Professione (Carovaniere)"
+        },
+        {
+          "id": "profession.tanner",
+          "name": "Professione (Conciatore)"
+        },
+        {
+          "id": "profession.constable",
+          "name": "Professione (Conestabile)"
+        },
+        {
+          "id": "profession.accountant",
+          "name": "Professione (Contabile)"
+        },
+        {
+          "id": "profession.farmer",
+          "name": "Professione (Contadino)"
+        },
+        {
+          "id": "profession.courtier",
+          "name": "Professione (Cortigiano)"
+        },
+        {
+          "id": "profession.cook",
+          "name": "Professione (Cuoco)"
+        },
+        {
+          "id": "profession.herbalist",
+          "name": "Professione (Erborista)"
+        },
+        {
+          "id": "profession.pharmacist",
+          "name": "Professione (Farmacista)"
+        },
+        {
+          "id": "profession.baker",
+          "name": "Professione (Fornaio)"
+        },
+        {
+          "id": "profession.gardener",
+          "name": "Professione (Giardiniere)"
+        },
+        {
+          "id": "profession.gambler",
+          "name": "Professione (Giocatore d'Azzardo)"
+        },
+        {
+          "id": "profession.guide",
+          "name": "Professione (Guida)"
+        },
+        {
+          "id": "profession.engineer",
+          "name": "Professione (Ingegnere)"
+        },
+        {
+          "id": "profession.midwife",
+          "name": "Professione (Levatrice)"
+        },
+        {
+          "id": "profession.innkeeper",
+          "name": "Professione (Locandiere)"
+        },
+        {
+          "id": "profession.butcher",
+          "name": "Professione (Macellaio)"
+        },
+        {
+          "id": "profession.sailor",
+          "name": "Professione (Marinaio)"
+        },
+        {
+          "id": "profession.merchant",
+          "name": "Professione (Mercante)"
+        },
+        {
+          "id": "profession.miner",
+          "name": "Professione (Minatore)"
+        },
+        {
+          "id": "profession.miller",
+          "name": "Professione (Mugnaio)"
+        },
+        {
+          "id": "profession.shepherd",
+          "name": "Professione (Pastore)"
+        },
+        {
+          "id": "profession.fisherman",
+          "name": "Professione (Pescatore)"
+        },
+        {
+          "id": "profession.scribe",
+          "name": "Professione (Scrivano)"
+        },
+        {
+          "id": "profession.steward",
+          "name": "Professione (Siniscalco)"
+        },
+        {
+          "id": "profession.soldier",
+          "name": "Professione (Soldato)"
+        },
+        {
+          "id": "profession.stableMaster",
+          "name": "Professione (Stalliere)"
+        },
+        {
+          "id": "profession.woodcutter",
+          "name": "Professione (Taglialegna)"
+        },
+        {
+          "id": "bluff",
+          "name": "Raggirare"
+        },
+        {
+          "id": "sleightOfHand",
+          "name": "Rapidità di Mano"
+        },
+        {
+          "id": "spellcraft",
+          "name": "Sapienza Magica"
+        },
+        {
+          "id": "climb",
+          "name": "Scalare"
+        },
+        {
+          "id": "survival",
+          "name": "Sopravvivenza"
+        },
+        {
+          "id": "useMagicDevice",
+          "name": "Utilizzare Congegni Magici"
+        },
+        {
+          "id": "appraise",
+          "name": "Valutare"
+        },
+        {
+          "id": "fly",
+          "name": "Volare"
+        }
+      ]
+    }
+  ]
 }

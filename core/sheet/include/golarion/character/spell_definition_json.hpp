@@ -6,6 +6,7 @@
 
 namespace golarion
 {
+    nlohmann::json spellSavingThrowToJson(const SpellSavingThrowDefinition &save);
     nlohmann::json spellDefinitionToJson(const SpellDefinition &definition);
     SpellDefinition spellDefinitionFromJson(const nlohmann::json &json);
 }

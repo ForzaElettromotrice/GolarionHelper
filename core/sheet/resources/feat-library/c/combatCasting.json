@@ -9,9 +9,29 @@
   "requirements": [],
   "effects": [
     {
-      "id": "manualResolution",
+      "id": "defensiveCasting",
+      "type": "modifier",
+      "resource": "spellcasting.concentration",
+      "description": "Lancio sulla difensiva",
+      "modifierType": "bonus",
+      "bonusType": "generic",
+      "expression": "4",
+      "condition": "defensiveCasting"
+    },
+    {
+      "id": "grappledCasting",
+      "type": "modifier",
+      "resource": "spellcasting.concentration",
+      "description": "Lancio in lotta o immobilizzato",
+      "modifierType": "bonus",
+      "bonusType": "generic",
+      "expression": "4",
+      "condition": "grappledCasting"
+    },
+    {
+      "id": "manualSpellLikeAbility",
       "type": "reminder",
-      "message": "Applicare +4 alle prove di Concentrazione per lanciare incantesimi o capacità magiche sulla difensiva oppure in lotta; non è disponibile un endpoint numerico globale di Concentrazione. Ehi, appena hai tempo vedi di correggermi se necessario!"
+      "message": "Per le capacità magiche, applicare +4 alla prova di Concentrazione sulla difensiva, in lotta o immobilizzato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
   "choices": []

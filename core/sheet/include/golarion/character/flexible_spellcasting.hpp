@@ -17,7 +17,7 @@ namespace golarion
         CharacterClassType spellListClass;
         const SpellDefinition &spell;
         const SpellSlotId &preparationId;
-        const SpellSlotId &slotId;
+        std::optional<SpellSlotId> slotId;
         const MetamagicEvaluation &prepared;
         std::span<const MetamagicApplication> additions;
     };
@@ -42,8 +42,10 @@ namespace golarion
         void prepare(const SpellSlotId &preparationId, const SpellPreparationDefinition &definition);
         void clearPreparation(const SpellSlotId &preparationId);
         // A paid mixing permission must be selected explicitly. Otherwise only free permissions are considered.
+        SpellCastResult castCantrip(const FlexibleSpellConsumptionDefinition &definition);
+        MetamagicEvaluation previewCantrip(const FlexibleSpellConsumptionDefinition &definition);
         SpellCastResult consume(const SpellSlotId &slotId, const FlexibleSpellConsumptionDefinition &definition);
-        void validateConsumption(const SpellSlotId &slotId, const FlexibleSpellConsumptionDefinition &definition);
+        MetamagicEvaluation validateConsumption(const SpellSlotId &slotId, const FlexibleSpellConsumptionDefinition &definition);
         void clearSlot(const SpellSlotId &slotId);
         FlexibleSpellcastingData toData() const;
         void load(const FlexibleSpellcastingData &data);
@@ -52,7 +54,7 @@ namespace golarion
         MetamagicUsagePools usagePools() const override;
 
     private:
-        SpellCastResult consumeImpl(const SpellSlotId &slotId, const FlexibleSpellConsumptionDefinition &definition, bool commit);
+        SpellCastResult consumeImpl(const std::optional<SpellSlotId> &slotId, const FlexibleSpellConsumptionDefinition &definition, bool commit);
         friend class Spellcastings;
         std::function<void()> stageLoad(const FlexibleSpellcastingData &data);
         SpellSlotId checkedSlot(const SpellSlotId &id, const std::map<std::string, SpellSlotGrant> &groups) const;

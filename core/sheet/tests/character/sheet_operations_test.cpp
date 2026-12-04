@@ -78,4 +78,107 @@ int main()
     restored.unequipItem("cloak");
     restored.removeItem("cloak");
     assert(restored.toView().inventory.items.empty());
+    CharacterSheet sorcerer;
+    test::advanceSheetFixture(sorcerer, CharacterClassType::Sorcerer);
+    const ClassOptionDefinition draconic{"sorcerer.bloodlineSelection.level1", "bloodline", "option.52738a346e80"};
+    const auto perception = [&] {
+        const auto skills = sorcerer.toView().skills.skills;
+        return *std::ranges::find(skills, SkillType::Perception, &SkillView::type);
+    };
+    assert(!perception().classSkill);
+    sorcerer.selectClassOption(CharacterClassType::Sorcerer, draconic);
+    assert(perception().classSkill && perception().ranks == 0 && perception().classSkillBonus == 0);
+    {
+        CharacterSheet reptoid(sorcerer.toSaveData(), ClassDefinitionManager::instance());
+        reptoid.setRace("reptoid");
+        reptoid.createAttack({"full", "Naturali", "base.fullAttack"});
+        const auto groups = reptoid.toView().enhancements.groups;
+        const auto claws = std::ranges::find(groups, "Artigli draconici", &EnhancementGroupView::name);
+        assert(claws == groups.end());
+        const auto checkRoutine = [](CharacterSheet &sheet, bool active) {
+            const auto attacks = sheet.toView().attacks.attacks.at(0).calculatedAttacks;
+            assert(attacks.size() == 3);
+            assert(std::ranges::count(attacks, "Morso", &CalculatedAttackView::strikeName) == 1);
+            assert(std::ranges::count_if(attacks, [](const auto &attack) { return attack.strikeName.starts_with("Artiglio draconico"); })
+                == (active ? 2 : 0));
+        };
+        checkRoutine(reptoid, true);
+        CharacterSheet loaded(persistence::fromJson(persistence::toJson(reptoid.toSaveData())), ClassDefinitionManager::instance());
+        checkRoutine(loaded, true);
+        auto oldSave = nlohmann::json::parse(persistence::toJson(reptoid.toSaveData()));
+        const std::string oldGroup = "class.effect.8:sorcerer84:sorcerer.bloodlineSelection.level1.choice.bloodline.option.option.52738a346e80.claws11:enhancement";
+        oldSave["activeClassEnhancements"] = {oldGroup};
+        oldSave["attacks"]["attacks"].push_back({{"id", "single"}, {"name", "Artiglio"}, {"routineId", "base.standardAttack"},
+            {"assignments", {{{"slotId", "strike"}, {"strikeGrantId", enhancementEffectId(oldGroup, "leftClaw")}}}}});
+        CharacterSheet migrated(persistence::fromJson(oldSave.dump()), ClassDefinitionManager::instance());
+        const auto configured = migrated.toView().attacks.attacks;
+        const auto single = std::ranges::find(configured, "single", &AttackView::id);
+        assert(single != configured.end() && single->complete && single->calculatedAttacks.at(0).strikeName == "Artiglio draconico sinistro");
+        loaded.unselectClassOption(CharacterClassType::Sorcerer, draconic);
+        checkRoutine(loaded, false);
+    }
+    sorcerer.unselectClassOption(CharacterClassType::Sorcerer, draconic);
+    assert(!perception().classSkill);
+    const auto casting = sorcerer.toView().spellcastings.castings.at(0);
+    assert(std::get<SpontaneousSpellcastingView>(casting.state).atWillCantrips);
+    const auto quota = std::ranges::find_if(casting.repertoireDetails.quotas,
+        [](const auto &entry) { return entry.remainingByLevel.contains(0); });
+    assert(quota != casting.repertoireDetails.quotas.end());
+    sorcerer.selectRepertoireSpell(casting.id, {quota->grant.id, 0, "rayOfFrost"});
+    sorcerer.addItem({"armor", "leatherArmor"});
+    sorcerer.equipItem("armor");
+    assert(sorcerer.cantripFailurePercent(casting.id, {"rayOfFrost"}) == 10);
+    const auto beforeCantrip = persistence::toJson(sorcerer.toSaveData());
+    for (int i = 0; i < 2; ++i)
+        assert(!sorcerer.castCantrip(casting.id, {"rayOfFrost"}).effects.empty());
+    assert(persistence::toJson(sorcerer.toSaveData()) == beforeCantrip);
+    CharacterSheet loadedSorcerer(persistence::fromJson(beforeCantrip), ClassDefinitionManager::instance());
+    assert(loadedSorcerer.castCantrip(casting.id, {"rayOfFrost"}).metamagic->requiredSlotLevel == 0);
+
+    for (const auto type : {CharacterClassType::Wizard, CharacterClassType::Cleric, CharacterClassType::Arcanist})
+    {
+        CharacterSheet caster;
+        test::advanceSheetFixture(caster, type);
+        const auto entry = caster.toView().spellcastings.castings.at(0);
+        if (std::ranges::find(entry.repertoire, "detectMagic") == entry.repertoire.end())
+            caster.addSpellToRepertoire(entry.id, "detectMagic");
+
+        const auto findPreparation = [](const auto &groups) {
+            const auto group = std::ranges::find_if(groups, [](const auto &candidate) {
+                return !candidate.grant.allowedSpellIds && candidate.grant.dailyCapacityByLevel.contains(0);
+            });
+            assert(group != groups.end());
+            return SpellSlotId{group->grant.id, 0, 0};
+        };
+        if (type == CharacterClassType::Arcanist)
+        {
+            const auto &state = std::get<FlexibleSpellcastingView>(entry.state);
+            assert(state.atWillCantrips);
+            const auto slot = findPreparation(state.preparationGroups);
+            rejects([&] { caster.castFlexibleCantrip(entry.id, {slot}); });
+            caster.prepareFlexibleSpell(entry.id, slot, {"detectMagic"});
+            const auto prepared = persistence::toJson(caster.toSaveData());
+            assert(caster.flexibleCantripFailurePercent(entry.id, {slot}) == 0);
+            for (int i = 0; i < 2; ++i)
+                assert(caster.castFlexibleCantrip(entry.id, {slot}).metamagic->requiredSlotLevel == 0);
+            assert(persistence::toJson(caster.toSaveData()) == prepared);
+            caster.clearFlexiblePreparation(entry.id, slot);
+            rejects([&] { caster.castFlexibleCantrip(entry.id, {slot}); });
+        }
+        else
+        {
+            const auto &state = std::get<PreparedSpellcastingView>(entry.state);
+            assert(state.atWillCantrips);
+            const auto slot = findPreparation(state.groups);
+            caster.prepareSpell(entry.id, {slot}, {"detectMagic"});
+            const auto prepared = persistence::toJson(caster.toSaveData());
+            assert(caster.validateSpellConsumption(entry.id, slot, PreparedSpellConsumptionDefinition{}) == 0);
+            for (int i = 0; i < 2; ++i)
+                assert(caster.consumePreparedSpell(entry.id, slot).metamagic->requiredSlotLevel == 0);
+            assert(persistence::toJson(caster.toSaveData()) == prepared);
+            caster.clearSpellSlot(entry.id, slot);
+            rejects([&] { caster.consumePreparedSpell(entry.id, slot); });
+        }
+    }
+
 }

@@ -20,6 +20,14 @@ Read when changing user-created or received effects, group lifecycle, sheet APIs
 - Groups preserve insertion order in runtime, Data and View; the container destroys them in reverse insertion order. This avoids alphabetic reordering of declared effects or reconstruction.
 - By user decision, toggling may reset state owned by recreated grants (uses, slots, temporary pools). No special state preservation or resource allowlist is added.
 
+## Class abilities
+
+A class acquisition can declare an `enhancement` with a name and ordered effects. The class owns the group, initially inactive. The sheet stores active class group IDs and restores them after reconstructing the sources. Losing the acquisition removes the group and any active effects.
+
+## Racial traits
+
+A racial element can declare an `enhancement` with a display name and ordered effects. The active trait grants the group, initially enabled. Its entries use the racial element’s direct effect IDs so existing strike assignments survive a move into the group. The race owns removal, and the player controls activation from the existing enhancements panel. Race save data records disabled group IDs. Loading reconstructs the definitions from the catalog, with older saves defaulting to active.
+
 ## Data and View
 
 - Save format 42 stores group `id`, `name`, `active`, `description`, `origin` and ordered `effects`, using the shared effect JSON codec.

@@ -34,6 +34,9 @@ namespace golarion
         void registerEnhanceableResource(std::string_view name);
         void registerEnhanceableResource(std::string_view name, std::vector<std::string> parentResources);
         void unregisterEnhanceableResource(std::string_view name);
+        // Leaf endpoints owned by transient providers retain live source modifiers across withdrawal.
+        void registerScopedModifierResource(std::string_view name);
+        void releaseScopedModifierResource(const std::string &name) noexcept;
         void registerAccumulatedResource(std::string_view name);
         void unregisterAccumulatedResource(std::string_view name);
         void registerTarget(std::string_view name, std::function<int()> valueSupplier);
@@ -64,13 +67,16 @@ namespace golarion
         void addContribution(std::string_view resourceName, Contribution contribution);
         void removeContribution(std::string_view resourceName, std::string_view contributionId);
         template<typename Item> void addToCollection(std::string_view resourceName, Item item);
+        std::function<void()> collectionCleanup(std::string_view resourceName, std::string itemId);
         void removeFromCollection(std::string_view resourceName, std::string_view itemId);
 
     private:
         struct EnhanceableResource
         {
+            enum class Lifetime { Registered, Scoped, Detached };
             ModifierSet modifierSet;
             std::vector<std::string> parentResources;
+            Lifetime lifetime = Lifetime::Registered;
         };
 
         struct CollectionResource
@@ -82,7 +88,7 @@ namespace golarion
 
         EnhanceableResource &enhanceableResource(std::string_view name);
         ContributionSet &contributionSet(std::string_view name);
-        ModifierSet &modifierSet(std::string_view name);
+        bool hasActiveEnhanceableResource(const std::string &name) const;
         CollectionResource &collectionResource(std::string_view name);
         std::vector<const ModifierSet *> inheritedModifierSets(std::string_view name) const;
         std::vector<const ModifierSet *> inheritedModifierSets(const std::vector<std::string> &names) const;

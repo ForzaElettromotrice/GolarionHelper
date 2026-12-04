@@ -15,6 +15,12 @@ namespace golarion
     class FeatCatalog;
     inline constexpr std::string_view FeatSlotsResource = "feat.slots";
 
+    inline constexpr std::string_view FeatGrantsResource = "feat.grants";
+    struct FeatGrant
+    {
+        std::string id, source, featId;
+    };
+
     using FeatChoices = std::map<std::string, std::vector<std::string>>;
 
     struct FeatSlot
@@ -62,6 +68,8 @@ namespace golarion
             FeatChoices choices;
             std::vector<EffectCleanup> cleanups;
         };
+        void addGrant(FeatGrant grant);
+        void removeGrant(std::string_view id);
         void addSlot(FeatSlot slot);
         void removeSlot(std::string_view id);
         void addNormalizedSlot(FeatSlot slot);

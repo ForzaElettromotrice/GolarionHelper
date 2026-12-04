@@ -16,6 +16,8 @@ namespace golarion
         std::string source;
         SpellcastingMode mode;
         CharacterClassType spellListClass;
+        std::optional<AbilityType> castingAbility = std::nullopt;
+        std::optional<std::string> casterLevelExpression = std::nullopt;
     };
 
     class Spellcastings final
@@ -34,6 +36,7 @@ namespace golarion
 
         // The reference remains valid until its grant is removed or this owner is destroyed.
         Spellcasting &get(std::string_view id);
+        int arcaneFailurePercent(std::string_view castingId, const MetamagicEvaluation &evaluation) const;
         SpellcastingsData toData() const;
         SpellcastingsView toView() const;
         void load(const SpellcastingsData &data);
@@ -41,6 +44,7 @@ namespace golarion
         std::vector<PendingChoice> pendingChoices() const;
 
     private:
+        int somaticFailurePercent(CharacterClassType castingClass) const;
         void grant(SpellcastingGrant grant);
         void revoke(std::string_view id);
         MetamagicUsagePools usagePools() const;
@@ -54,5 +58,6 @@ namespace golarion
         ResourceManager &resources_;
         std::map<std::string, Entry> entries_;
         MetamagicUsagePools sourcePools_;
+        std::map<std::string, ArcaneFailureRule> failureRules_;
     };
 }

@@ -1,0 +1,45 @@
+{
+  "id": "longsword",
+  "name": "Spada lunga",
+  "weightGrams": 2000,
+  "volumeMilliliters": 0,
+  "tags": [
+    "weapon"
+  ],
+  "effects": [
+    {
+      "id": "melee",
+      "activation": "possessed",
+      "type": "strikeGrant",
+      "name": "Spada lunga",
+      "weaponId": "longsword",
+      "weaponCategory": "martial",
+      "mode": "melee",
+      "tags": [
+        "weapon"
+      ],
+      "weaponWeight": "oneHanded",
+      "ability": "str",
+      "damageAbilityRule": "full",
+      "criticalThreatMinimum": 19,
+      "reach": {
+        "maximumUnits": 1
+      },
+      "damageComponents": [
+        {
+          "id": "base",
+          "role": "base",
+          "dice": {
+            "diceCount": 1,
+            "dieSize": 8
+          },
+          "types": [
+            "slashing"
+          ],
+          "typeMode": "all",
+          "criticalRule": "multiplied"
+        }
+      ]
+    }
+  ]
+}

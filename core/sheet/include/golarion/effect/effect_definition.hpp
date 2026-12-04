@@ -77,6 +77,11 @@ namespace golarion
         std::string languageId;
     };
 
+    struct FeatGrantEffectDefinition
+    {
+        std::string id, featId;
+    };
+
     struct FeatSlotGrantEffectDefinition
     {
         std::string id;
@@ -126,6 +131,8 @@ namespace golarion
         std::string id;
         SpellcastingMode mode;
         CharacterClassType spellListClass;
+        std::optional<AbilityType> castingAbility = std::nullopt;
+        std::optional<std::string> casterLevelExpression = std::nullopt;
     };
 
     enum class SpellSlotPoolType { Casting, Preparation };
@@ -137,6 +144,8 @@ namespace golarion
         SpellSlotPoolType pool;
         std::map<int, int> dailyCapacityByLevel;
         std::optional<std::set<std::string>> allowedSpellIds = std::nullopt;
+        std::optional<AbilityType> bonusSlotAbility = std::nullopt;
+        bool usesCastingAbility = false;
     };
 
     struct SpellRepertoireQuotaEffectDefinition
@@ -149,6 +158,7 @@ namespace golarion
     {
         std::string id, castingId;
         std::set<std::string> spellIds;
+        std::optional<int> offListLevel = std::nullopt;
     };
     struct SpellRepertoireListEffectDefinition
     {
@@ -169,6 +179,7 @@ namespace golarion
         LanguageOptionsEffectDefinition,
         SkillRankGrantEffectDefinition,
         HandUsagePermissionEffectDefinition,
+        FeatGrantEffectDefinition,
         FeatSlotGrantEffectDefinition,
         SpellGrantEffectDefinition,
         SpellcastingGrantEffectDefinition,
@@ -211,6 +222,7 @@ namespace golarion
         LanguageOptionsEffectDefinition,
         SkillRankGrantEffectDefinition,
         HandUsagePermissionEffectDefinition,
+        FeatGrantEffectDefinition,
         FeatSlotGrantEffectDefinition,
         SpellGrantEffectDefinition,
         SpellcastingGrantEffectDefinition,

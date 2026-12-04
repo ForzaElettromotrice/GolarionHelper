@@ -168,7 +168,13 @@ namespace golarion
             if (const auto *spell = std::get_if<SpellGrantEffectDefinition>(&effect.effect); spell && spell->usage == GrantedSpellUsage::Limited)
                 throw std::invalid_argument("limited item spells must reference an item usage pool");
             const std::string id = effectId(effect.effect);
-            EffectApply apply = compileEffect(effect.effect, EffectContext{
+            auto definition = effect.effect;
+            if (auto *collection = std::get_if<CollectionEffectDefinition>(&definition))
+            {
+                if (auto *strike = std::get_if<StrikeGrantDefinition>(&collection->entry); strike && strike->weapon)
+                    strike->usageChannels.push_back("item.weapon." + id_);
+            }
+            EffectApply apply = compileEffect(std::move(definition), EffectContext{
                 .instanceId = itemEffectInstanceId(id_, effectPath),
                 .source = itemDefinition_.get().name,
                 .usagePool = [pools = usagePools_](std::string_view id)

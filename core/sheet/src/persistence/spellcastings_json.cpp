@@ -1,4 +1,8 @@
 #include "spellcastings_json.hpp"
+#include "golarion/character/spell_definition_json.hpp"
+#include "golarion/character/spell_cast_result.hpp"
+#include "golarion/character/spell_cast_result_json.hpp"
+#include "golarion/effect/effect_json.hpp"
 
 #include <nlohmann/json.hpp>
 #include <array>
@@ -161,6 +165,49 @@ namespace
         const auto snapshot = snapshotFromJson(selection.at("evaluation"));
         if (!snapshot) throw std::invalid_argument("missing prepared evaluation");
         return snapshot;
+    }
+}
+
+namespace golarion
+{
+    Json spellPenetrationCheckToJson(const SpellPenetrationCheck &check)
+    {
+        return {{"bonus", check.bonus}, {"conditional", check.resistance == SpellResistanceType::SeeText},
+            {"description", check.description}};
+    }
+
+    Json concentrationCheckToJson(const ConcentrationCheck &check)
+    {
+        return {{"bonus", check.bonus}, {"defensiveBonus", check.defensiveBonus},
+            {"grappledBonus", check.grappledBonus}, {"defensiveDC", check.defensiveDC}};
+    }
+
+    Json spellSaveDifficultyToJson(const SpellSaveDifficulty &save)
+    {
+        auto throws = Json::array();
+        for (const auto &entry : save.savingThrows) throws.push_back(spellSavingThrowToJson(entry));
+        return {{"dc", save.dc}, {"savingThrows", std::move(throws)}};
+    }
+
+    Json spellCastResultToJson(const SpellCastResult &cast)
+    {
+        Json effects = Json::array();
+        for (const auto &effect : cast.effects) effects.push_back(effectDefinitionToJson(effect));
+        Json metamagic = nullptr;
+        if (cast.metamagic)
+        {
+            const auto &m = *cast.metamagic;
+            metamagic = {{"spellId", m.spellId}, {"baseSpellLevel", m.baseSpellLevel}, {"effectiveSpellLevel", m.effectiveSpellLevel},
+                {"requiredSlotLevel", m.requiredSlotLevel}, {"nominalSlotLevel", m.nominalSlotLevel},
+                {"applications", applicationsToJson(m.applications)}};
+        }
+        Json result{{"maxTargets", cast.maxTargets}, {"effects", std::move(effects)}, {"metamagic", std::move(metamagic)}};
+        if (cast.metamagic && cast.metamagic->spellPenetration) result["spellPenetration"] = spellPenetrationCheckToJson(*cast.metamagic->spellPenetration);
+        if (cast.metamagic && cast.metamagic->concentration) result["concentration"] = concentrationCheckToJson(*cast.metamagic->concentration);
+        if (cast.metamagic && cast.metamagic->casterLevel) result["casterLevel"] = *cast.metamagic->casterLevel;
+        if (cast.metamagic && cast.metamagic->savingThrow)
+            result["savingThrow"] = spellSaveDifficultyToJson(*cast.metamagic->savingThrow);
+        return result;
     }
 }
 

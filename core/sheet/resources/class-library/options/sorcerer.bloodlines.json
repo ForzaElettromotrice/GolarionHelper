@@ -132,16 +132,1283 @@
     {
       "id": "option.52738a346e80",
       "name": "Draconica",
-      "description": "Draconica. Stirpe scelta una volta; poteri, abilità, incantesimi, talenti e varianti interne dipendono dalla stirpe e restano manuali. Benefici, prerequisiti, ripetibilità, scelte interne, impiego e progressione richiedono applicazione manuale; verificare la fonte: https://golarion.altervista.org/wiki/Stregone/Stirpi#Draconica Ehi, appena hai tempo vedi di correggermi se necessario!",
+      "description": "Ad un certo punto nella storia di famiglia, un drago si è incrociato con la stirpe dello Stregone ed ora il suo potere antico scorre nel suo sangue.",
       "progression": [
         {
           "id": "initial",
           "level": 1,
           "effects": [
             {
+              "id": "perception",
+              "type": "classSkillGrant",
+              "resource": "skill.perception"
+            },
+            {
               "id": "manual",
               "type": "reminder",
-              "message": "Draconica. Stirpe scelta una volta; poteri, abilità, incantesimi, talenti e varianti interne dipendono dalla stirpe e restano manuali. Benefici, prerequisiti, ripetibilità, scelte interne, impiego e progressione richiedono applicazione manuale; verificare la fonte: https://golarion.altervista.org/wiki/Stregone/Stirpi#Draconica Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "message": "Gli artigli draconici sono disponibili tra gli attacchi naturali. In gioco puoi usarli per 3 + modificatore di Carisma round al giorno, anche non consecutivi."
+            }
+          ],
+          "choices": [
+            {
+              "id": "dragonAncestor",
+              "prompt": "Scegli il drago antenato",
+              "selectionCount": 1,
+              "blocksAdvancement": true,
+              "options": [
+                {
+                  "id": "white",
+                  "name": "Bianco",
+                  "description": "Energia: freddo. Soffio: cono di 9 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore freddo infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "cold",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Cono di 9 m. Infligge 1d6 danni da freddo per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "cold"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.cold",
+                          "name": "Freddo"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "blue",
+                  "name": "Blu",
+                  "description": "Energia: elettricità. Soffio: linea di 18 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore elettricità infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "electricity",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Linea di 18 m. Infligge 1d6 danni da elettricità per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "electricity"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.electricity",
+                          "name": "Elettricità"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "black",
+                  "name": "Nero",
+                  "description": "Energia: acido. Soffio: linea di 18 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore acido infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "acid",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Linea di 18 m. Infligge 1d6 danni da acido per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "acid"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.acid",
+                          "name": "Acido"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "red",
+                  "name": "Rosso",
+                  "description": "Energia: fuoco. Soffio: cono di 9 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore fuoco infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "fire",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Cono di 9 m. Infligge 1d6 danni da fuoco per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "fire"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.fire",
+                          "name": "Fuoco"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "green",
+                  "name": "Verde",
+                  "description": "Energia: acido. Soffio: cono di 9 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore acido infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "acid",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Cono di 9 m. Infligge 1d6 danni da acido per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "acid"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.acid",
+                          "name": "Acido"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "silver",
+                  "name": "Argento",
+                  "description": "Energia: freddo. Soffio: cono di 9 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore freddo infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "cold",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Cono di 9 m. Infligge 1d6 danni da freddo per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "cold"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.cold",
+                          "name": "Freddo"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "bronze",
+                  "name": "Bronzo",
+                  "description": "Energia: elettricità. Soffio: linea di 18 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore elettricità infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "electricity",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Linea di 18 m. Infligge 1d6 danni da elettricità per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "electricity"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.electricity",
+                          "name": "Elettricità"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "gold",
+                  "name": "Oro",
+                  "description": "Energia: fuoco. Soffio: cono di 9 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore fuoco infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "fire",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Cono di 9 m. Infligge 1d6 danni da fuoco per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "fire"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.fire",
+                          "name": "Fuoco"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "brass",
+                  "name": "Ottone",
+                  "description": "Energia: fuoco. Soffio: linea di 18 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore fuoco infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "fire",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Linea di 18 m. Infligge 1d6 danni da fuoco per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "fire"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.fire",
+                          "name": "Fuoco"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "copper",
+                  "name": "Rame",
+                  "description": "Energia: acido. Soffio: linea di 18 m.",
+                  "progression": [
+                    {
+                      "id": "energy",
+                      "level": 1,
+                      "effects": [
+                        {
+                          "id": "arcana",
+                          "type": "reminder",
+                          "message": "Gli incantesimi con descrittore acido infliggono +1 danno per dado tirato."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonResistance",
+                      "level": 3,
+                      "effects": [
+                        {
+                          "id": "resistance",
+                          "type": "energyResistance",
+                          "energy": "acid",
+                          "expression": "5 + 5 * (@classLevel >= 9)"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "breath",
+                      "level": 9,
+                      "effects": [
+                        {
+                          "id": "breathWeapon",
+                          "type": "actionGrant",
+                          "categoryId": "class.sorcerer",
+                          "categoryName": "Stregone",
+                          "name": "Soffio",
+                          "description": "Linea di 18 m. Infligge 1d6 danni da acido per livello da Stregone. Riflessi dimezza (CD 10 + metà livello da Stregone + modificatore di Carisma). Usi al giorno: 1 dal 9° livello, 2 dal 17°, 3 dal 20°.",
+                          "cost": "standard",
+                          "tags": [
+                            "supernatural"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "energyClaws",
+                      "level": 11,
+                      "effects": [
+                        {
+                          "id": "energy",
+                          "type": "damageComponentGrant",
+                          "resource": "damage.natural",
+                          "requiredBaseComponentId": "draconicClaw",
+                          "component": {
+                            "id": "draconicEnergy",
+                            "role": "additional",
+                            "dice": {
+                              "diceCount": 1,
+                              "dieSize": 6
+                            },
+                            "types": [
+                              "acid"
+                            ],
+                            "typeMode": "all",
+                            "criticalRule": "notMultiplied"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dragonImmunity",
+                      "level": 20,
+                      "effects": [
+                        {
+                          "id": "energyImmunity",
+                          "type": "immunity",
+                          "targetId": "damage.acid",
+                          "name": "Acido"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "claws",
+          "level": 1,
+          "effects": [
+            {
+              "id": "leftClaw",
+              "type": "strikeGrant",
+              "name": "Artiglio draconico sinistro",
+              "mode": "melee",
+              "tags": [
+                "natural"
+              ],
+              "naturalAttackClassification": "primary",
+              "preferredForChannel": true,
+              "usageChannels": [
+                "leftClaw"
+              ],
+              "ability": "str",
+              "damageAbilityRule": "full",
+              "reach": {
+                "maximumUnits": 1
+              },
+              "damageComponents": [
+                {
+                  "id": "draconicClaw",
+                  "role": "base",
+                  "dice": {
+                    "diceCount": 1,
+                    "dieSize": 4
+                  },
+                  "types": [
+                    "bludgeoning",
+                    "slashing"
+                  ],
+                  "typeMode": "all",
+                  "criticalRule": "multiplied"
+                }
+              ]
+            },
+            {
+              "id": "rightClaw",
+              "type": "strikeGrant",
+              "name": "Artiglio draconico destro",
+              "mode": "melee",
+              "tags": [
+                "natural"
+              ],
+              "naturalAttackClassification": "primary",
+              "preferredForChannel": true,
+              "usageChannels": [
+                "rightClaw"
+              ],
+              "ability": "str",
+              "damageAbilityRule": "full",
+              "reach": {
+                "maximumUnits": 1
+              },
+              "damageComponents": [
+                {
+                  "id": "draconicClaw",
+                  "role": "base",
+                  "dice": {
+                    "diceCount": 1,
+                    "dieSize": 4
+                  },
+                  "types": [
+                    "bludgeoning",
+                    "slashing"
+                  ],
+                  "typeMode": "all",
+                  "criticalRule": "multiplied"
+                }
+              ]
+            },
+            {
+              "id": "clawDice",
+              "type": "damageDiceAdjustment",
+              "resource": "damage.natural",
+              "role": "base",
+              "origin": "intrinsic",
+              "componentId": "draconicClaw",
+              "adjustment": "progressionSteps",
+              "expression": "@size.stepsFromMedium + (@classLevel >= 7) + ((@size.stepsFromMedium == -4) * (@classLevel < 7))"
+            }
+          ]
+        },
+        {
+          "id": "dragonResistances",
+          "level": 3,
+          "effects": [
+            {
+              "id": "naturalArmor",
+              "type": "modifier",
+              "resource": "armorClass.solid",
+              "description": "Resistenze del Drago (armatura naturale)",
+              "modifierType": "bonus",
+              "bonusType": "naturalArmor",
+              "expression": "1 + (@classLevel >= 9) + 2 * (@classLevel >= 15)"
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell3",
+          "level": 3,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "mageArmor"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell5",
+          "level": 5,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "resistEnergy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell7",
+          "level": 7,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "fly"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell9",
+          "level": 9,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "fear"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell11",
+          "level": 11,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "spellResistance"
+              ],
+              "offListLevel": 5
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell13",
+          "level": 13,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "formOfTheDragonI"
+              ],
+              "offListLevel": 5
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell15",
+          "level": 15,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "formOfTheDragonII"
+              ],
+              "offListLevel": 5
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell17",
+          "level": 17,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "formOfTheDragonIII"
+              ],
+              "offListLevel": 5
+            }
+          ]
+        },
+        {
+          "id": "bloodlineSpell19",
+          "level": 19,
+          "effects": [
+            {
+              "id": "bonusSpell",
+              "type": "spellRepertoireGrant",
+              "castingId": "class.effect.8:sorcerer12:spellcasting7:casting",
+              "spellIds": [
+                "wish"
+              ],
+              "offListLevel": 5
+            }
+          ]
+        },
+        {
+          "id": "magicClaws",
+          "level": 5,
+          "effects": [
+            {
+              "id": "magic",
+              "type": "reminder",
+              "message": "Gli artigli draconici sono considerati armi magiche per superare la riduzione del danno."
+            }
+          ]
+        },
+        {
+          "id": "bloodlineFeat7",
+          "level": 7,
+          "effects": [
+            {
+              "id": "bonusFeatSlot",
+              "type": "featSlotGrant",
+              "filter": {
+                "kind": "ids",
+                "featIds": [
+                  "skillFocus",
+                  "powerAttack",
+                  "blindFight",
+                  "quickenSpell",
+                  "improvedInitiative",
+                  "toughness",
+                  "greatFortitude"
+                ],
+                "allowedOptions": {
+                  "skillFocus": {
+                    "skill": [
+                      "knowledge.arcana",
+                      "fly"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bloodlineFeat13",
+          "level": 13,
+          "effects": [
+            {
+              "id": "bonusFeatSlot",
+              "type": "featSlotGrant",
+              "filter": {
+                "kind": "ids",
+                "featIds": [
+                  "skillFocus",
+                  "powerAttack",
+                  "blindFight",
+                  "quickenSpell",
+                  "improvedInitiative",
+                  "toughness",
+                  "greatFortitude"
+                ],
+                "allowedOptions": {
+                  "skillFocus": {
+                    "skill": [
+                      "knowledge.arcana",
+                      "fly"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bloodlineFeat19",
+          "level": 19,
+          "effects": [
+            {
+              "id": "bonusFeatSlot",
+              "type": "featSlotGrant",
+              "filter": {
+                "kind": "ids",
+                "featIds": [
+                  "skillFocus",
+                  "powerAttack",
+                  "blindFight",
+                  "quickenSpell",
+                  "improvedInitiative",
+                  "toughness",
+                  "greatFortitude"
+                ],
+                "allowedOptions": {
+                  "skillFocus": {
+                    "skill": [
+                      "knowledge.arcana",
+                      "fly"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "wings",
+          "level": 15,
+          "effects": [
+            {
+              "id": "extendWings",
+              "type": "actionGrant",
+              "categoryId": "class.sorcerer",
+              "categoryName": "Stregone",
+              "name": "Spiegare le ali",
+              "description": "Attiva il potenziamento Ali per ottenere una velocità di volo di 18 m con manovrabilità media.",
+              "cost": "standard",
+              "tags": [
+                "supernatural"
+              ]
+            },
+            {
+              "id": "retractWings",
+              "type": "actionGrant",
+              "categoryId": "class.sorcerer",
+              "categoryName": "Stregone",
+              "name": "Ritrarre le ali",
+              "description": "Disattiva il potenziamento Ali per far sparire le ali draconiche.",
+              "cost": "free",
+              "tags": [
+                "supernatural"
+              ]
+            }
+          ],
+          "enhancement": {
+            "name": "Ali",
+            "effects": [
+              {
+                "id": "flight",
+                "type": "movementGrant",
+                "movementType": "fly",
+                "baseSpeedExpression": "12",
+                "affectedByArmor": true,
+                "affectedByLoad": true,
+                "supportsRunning": false,
+                "maneuverability": "average"
+              }
+            ]
+          }
+        },
+        {
+          "id": "powerOfWyrms",
+          "level": 20,
+          "effects": [
+            {
+              "id": "paralysis",
+              "type": "immunity",
+              "targetId": "paralysis",
+              "name": "Paralisi"
+            },
+            {
+              "id": "sleep",
+              "type": "immunity",
+              "targetId": "sleep",
+              "name": "Sonno"
+            },
+            {
+              "id": "blindsense",
+              "type": "senseGrant",
+              "sense": "blindsense",
+              "rangeUnits": 12
             }
           ]
         }

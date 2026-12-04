@@ -84,6 +84,36 @@ namespace golarion
         std::function<bool(const SpellDefinition &, const MetamagicApplication &)> isApplicable;
     };
 
+    struct SpellSaveDifficulty
+    {
+        int dc;
+        std::vector<SpellSavingThrowDefinition> savingThrows;
+    };
+
+    struct ConcentrationCheck
+    {
+        int bonus;
+        int defensiveBonus;
+        int grappledBonus;
+        int defensiveDC;
+    };
+
+    struct SpellPenetrationCheck
+    {
+        int bonus;
+        SpellResistanceType resistance;
+        std::string description;
+    };
+
+    struct SpellCastPreview
+    {
+        int failurePercent;
+        std::optional<SpellSaveDifficulty> savingThrow;
+        std::optional<int> casterLevel = std::nullopt;
+        std::optional<ConcentrationCheck> concentration = std::nullopt;
+        std::optional<SpellPenetrationCheck> spellPenetration = std::nullopt;
+    };
+
     struct MetamagicEvaluation
     {
         std::string spellId;
@@ -94,6 +124,10 @@ namespace golarion
         std::vector<MetamagicApplication> applications;
         // Only costs incurred by this operation, never costs of an earlier preparation.
         std::vector<MetamagicUsageCost> usageCosts;
+        std::optional<SpellSaveDifficulty> savingThrow = std::nullopt;
+        std::optional<int> casterLevel = std::nullopt;
+        std::optional<ConcentrationCheck> concentration = std::nullopt;
+        std::optional<SpellPenetrationCheck> spellPenetration = std::nullopt;
     };
 
     PreparedMetamagicData preparationSnapshot(const MetamagicEvaluation &evaluation, CharacterClassType spellListClass, int paidSlots = 1);

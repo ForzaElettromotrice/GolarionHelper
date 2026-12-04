@@ -8,17 +8,15 @@
   "repeatability": "once",
   "requirements": [
     {
-      "description": "Competenza nelle Armature Medie",
-      "feat": {
-        "id": "armorProficiencyMedium"
-      }
+      "description": "Competenza nelle armature medie",
+      "expression": "@armor.proficiency.medium >= 1"
     }
   ],
   "effects": [
     {
-      "id": "manualResolution",
-      "type": "reminder",
-      "message": "Applicare manualmente le regole di Competenza nelle Armature Pesanti: https://golarion.altervista.org/wiki/Talenti/Competenza_nelle_Armature_Pesanti. Ehi, appena hai tempo vedi di correggermi se necessario!"
+      "id": "training",
+      "type": "proficiencyGrant",
+      "armorCategory": "heavy"
     }
   ],
   "choices": []

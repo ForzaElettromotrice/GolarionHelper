@@ -241,7 +241,7 @@
             {
               "id": "manualCasting",
               "type": "reminder",
-              "message": "Gli slot bonus per la caratteristica richiedono gestione manuale: le capacità accettano interi, non espressioni dinamiche. Trucchetti e orazioni sono riutilizzabili; il consumo automatico non distingue il livello effettivo delle versioni metamagiche. Gestire manualmente caratteristica minima, CD, livello incantatore, componenti e restrizioni specifiche della classe. La quota iniziale comprende i 3 incantesimi di primo livello. Aggiungere manualmente i trucchetti iniziali consentiti, gli ulteriori incantesimi per il bonus di Intelligenza iniziale e 2 nuovi incantesimi per livello successivo; le quote fra livelli alternativi non sono rappresentabili direttamente. Libro o famiglio e relativi vincoli rimangono manuali. La tabella giornaliera non contiene slot di livello 0: il backend richiede un gruppo tecnico o una futura API per il lancio gratuito; non viene inventato uno slot giornaliero. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "message": "Gli slot bonus per la caratteristica richiedono gestione manuale: le capacità accettano interi, non espressioni dinamiche. Gestire manualmente caratteristica minima, CD, livello incantatore, componenti e restrizioni specifiche della classe. La quota iniziale comprende i 3 incantesimi di primo livello. Aggiungere manualmente i trucchetti iniziali consentiti, gli ulteriori incantesimi per il bonus di Intelligenza iniziale e 2 nuovi incantesimi per livello successivo; le quote fra livelli alternativi non sono rappresentabili direttamente. Libro o famiglio e relativi vincoli rimangono manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
             }
           ]
         },
@@ -1988,9 +1988,10 @@
           "level": 1,
           "effects": [
             {
-              "id": "manual1",
-              "type": "reminder",
-              "message": "Livello 1 di Arcanista: verificare e applicare Trucchetti. https://golarion.altervista.org/wiki/Arcanista#Trucchetti Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "id": "atWillCantrips",
+              "type": "contribution",
+              "resource": "spellcasting.class.effect.8:arcanist12:spellcasting7:casting.atWillCantrips",
+              "expression": "1"
             }
           ],
           "choices": [],

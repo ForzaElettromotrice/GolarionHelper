@@ -67,7 +67,7 @@ namespace golarion
             {
                 throw std::invalid_argument("parent resource is duplicated: " + parentResource);
             }
-            if (!enhanceableResources_.contains(parentResource))
+            if (!enhanceableResources_.contains(parentResource) || enhanceableResources_.at(parentResource).lifetime != EnhanceableResource::Lifetime::Registered)
             {
                 throw std::invalid_argument("parent resource is not registered: " + parentResource);
             }
@@ -81,6 +81,27 @@ namespace golarion
         {
             throw std::invalid_argument("resource is already registered: " + normalizedName);
         }
+    }
+
+    void ResourceManager::registerScopedModifierResource(std::string_view name)
+    {
+        const auto key = normalize(name);
+        const auto existing = enhanceableResources_.find(key);
+        if (existing != enhanceableResources_.end() && existing->second.lifetime == EnhanceableResource::Lifetime::Detached)
+        {
+            existing->second.lifetime = EnhanceableResource::Lifetime::Scoped;
+            return;
+        }
+        registerEnhanceableResource(key);
+        enhanceableResources_.at(key).lifetime = EnhanceableResource::Lifetime::Scoped;
+    }
+
+    void ResourceManager::releaseScopedModifierResource(const std::string &name) noexcept
+    {
+        const auto found = enhanceableResources_.find(name);
+        if (found == enhanceableResources_.end() || found->second.lifetime != EnhanceableResource::Lifetime::Scoped) return;
+        if (found->second.modifierSet.empty()) enhanceableResources_.erase(found);
+        else found->second.lifetime = EnhanceableResource::Lifetime::Detached;
     }
 
     void ResourceManager::registerAccumulatedResource(std::string_view name)
@@ -114,6 +135,9 @@ namespace golarion
         {
             throw std::invalid_argument("resource is not registered: " + normalizedName);
         }
+
+        if (enhanceableResources_.at(normalizedName).lifetime != EnhanceableResource::Lifetime::Registered)
+            throw std::invalid_argument("scoped modifier resource is managed by its provider");
 
         for (const auto &[resourceName, resource] : enhanceableResources_)
         {
@@ -213,11 +237,11 @@ namespace golarion
     {
         const std::string normalizedResourceName = normalize(resourceName);
         const std::string normalizedAncestorName = normalize(ancestorResourceName);
-        if (!enhanceableResources_.contains(normalizedResourceName))
+        if (!hasActiveEnhanceableResource(normalizedResourceName))
         {
             throw std::invalid_argument("resource is not registered: " + normalizedResourceName);
         }
-        if (!enhanceableResources_.contains(normalizedAncestorName))
+        if (!hasActiveEnhanceableResource(normalizedAncestorName))
         {
             throw std::invalid_argument("ancestor resource is not registered: " + normalizedAncestorName);
         }
@@ -297,7 +321,8 @@ namespace golarion
     {
         std::vector<std::string> names;
         names.reserve(enhanceableResources_.size());
-        for (const auto &entry : enhanceableResources_) names.push_back(entry.first);
+        for (const auto &[name, resource] : enhanceableResources_)
+            if (resource.lifetime != EnhanceableResource::Lifetime::Detached) names.push_back(name);
         std::ranges::sort(names);
         return names;
     }
@@ -338,6 +363,7 @@ namespace golarion
         enhanceableResourceViews.reserve(enhanceableResources_.size());
         for (const auto &[name, resource] : enhanceableResources_)
         {
+            if (resource.lifetime == EnhanceableResource::Lifetime::Detached) continue;
             enhanceableResourceViews.push_back(ResourceManagerView::EnhanceableResourceView{
                 .name = name,
                 .parentResources = resource.parentResources,
@@ -363,12 +389,19 @@ namespace golarion
 
     void ResourceManager::addModifier(std::string_view resourceName, Modifier modifier)
     {
-        modifierSet(resourceName).addModifier(std::move(modifier));
+        auto &resource = enhanceableResource(resourceName);
+        if (resource.lifetime == EnhanceableResource::Lifetime::Detached)
+            throw std::invalid_argument("modifier resource is inactive");
+        resource.modifierSet.addModifier(std::move(modifier));
     }
 
     void ResourceManager::removeModifier(std::string_view resourceName, std::string_view modifierId)
     {
-        modifierSet(resourceName).removeModifier(modifierId);
+        const auto key = normalize(resourceName);
+        auto &resource = enhanceableResource(key);
+        resource.modifierSet.removeModifier(modifierId);
+        if (resource.lifetime == EnhanceableResource::Lifetime::Detached && resource.modifierSet.empty())
+            enhanceableResources_.erase(key);
     }
 
     void ResourceManager::addContribution(std::string_view resourceName, Contribution contribution)
@@ -381,14 +414,20 @@ namespace golarion
         contributionSet(resourceName).removeContribution(contributionId);
     }
 
+    std::function<void()> ResourceManager::collectionCleanup(std::string_view resourceName, std::string itemId)
+    {
+        return [remove = collectionResource(resourceName).removeItem, id = std::move(itemId)] { remove(id); };
+    }
+
     void ResourceManager::removeFromCollection(std::string_view resourceName, std::string_view itemId)
     {
         collectionResource(resourceName).removeItem(itemId);
     }
 
-    ModifierSet &ResourceManager::modifierSet(std::string_view name)
+    bool ResourceManager::hasActiveEnhanceableResource(const std::string &name) const
     {
-        return enhanceableResource(name).modifierSet;
+        const auto found = enhanceableResources_.find(name);
+        return found != enhanceableResources_.end() && found->second.lifetime != EnhanceableResource::Lifetime::Detached;
     }
 
     ResourceManager::EnhanceableResource &ResourceManager::enhanceableResource(std::string_view name)
@@ -428,7 +467,7 @@ namespace golarion
     std::vector<const ModifierSet *> ResourceManager::inheritedModifierSets(std::string_view name) const
     {
         const std::string normalizedName = normalize(name);
-        if (!enhanceableResources_.contains(normalizedName))
+        if (!hasActiveEnhanceableResource(normalizedName))
         {
             throw std::invalid_argument("resource is not registered: " + normalizedName);
         }
@@ -451,7 +490,7 @@ namespace golarion
         for (const std::string &name : names)
         {
             const std::string normalizedName = normalize(name);
-            if (!enhanceableResources_.contains(normalizedName))
+            if (!hasActiveEnhanceableResource(normalizedName))
             {
                 throw std::invalid_argument("resource is not registered: " + normalizedName);
             }

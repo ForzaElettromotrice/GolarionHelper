@@ -33,11 +33,18 @@ namespace golarion
                 grant.id = normalize(grant.id);
                 grant.source = normalize(grant.source);
                 if (grant.spellIds.empty()) throw std::invalid_argument("repertoire grant must contain spells");
+                if (grant.offListLevel && (*grant.offListLevel < 0 || *grant.offListLevel > 9))
+                    throw std::invalid_argument("invalid off-list spell level");
                 std::set<std::string> ids;
                 for (const auto &id : grant.spellIds)
                 {
                     const auto key = normalize(id);
                     resolve_(key);
+                    if (grant.offListLevel && listLevel(key) < 0)
+                    {
+                        const auto existing = castingLevel(key);
+                        if (existing && existing != grant.offListLevel) throw std::invalid_argument("conflicting off-list spell levels");
+                    }
                     if (!ids.insert(key).second) throw std::invalid_argument("duplicate normalized repertoire grant spell");
                 }
                 grant.spellIds = std::move(ids);
@@ -77,6 +84,16 @@ namespace golarion
         const auto &spell = resolve_(id);
         const auto found = spell.spellLevelByClass.find(list_);
         return found == spell.spellLevelByClass.end() ? -1 : found->second;
+    }
+
+    std::optional<int> SpellRepertoire::castingLevel(std::string_view id) const
+    {
+        const auto level = listLevel(id);
+        if (level >= 0) return level;
+        const auto key = normalize(id);
+        for (const auto &[source, grant] : grants_)
+            if (grant.offListLevel && grant.spellIds.contains(key)) return grant.offListLevel;
+        return std::nullopt;
     }
 
     void SpellRepertoire::addManual(std::string_view id)

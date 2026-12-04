@@ -9,6 +9,7 @@
 #include "golarion/character/combat_maneuvers.hpp"
 #include "golarion/character/movement.hpp"
 #include "golarion/character/race.hpp"
+#include "golarion/character/enhancements.hpp"
 #include "golarion/character/reminder.hpp"
 #include "golarion/character/saving_throws.hpp"
 #include "golarion/character/size.hpp"
@@ -96,7 +97,8 @@ int main()
     static_cast<void>(armorClass);
     static_cast<void>(skills);
 
-    Race race(resourceManager);
+    Enhancements enhancements(resourceManager);
+    Race race(resourceManager, enhancements);
     RaceView view = race.toView();
     assert(!view.race.has_value());
     assert(view.activeElements.empty());

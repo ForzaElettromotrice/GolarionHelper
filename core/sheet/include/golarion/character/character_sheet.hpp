@@ -56,6 +56,7 @@ namespace golarion
     public:
         explicit CharacterSheet(const ClassDefinitionManager &classDefinitions = ClassDefinitionManager::instance());
         CharacterSheet(const CharacterSheetSaveData &data, const ClassDefinitionManager &classDefinitions);
+        ~CharacterSheet();
         static CharacterSheet load(const std::filesystem::path &path, const ClassDefinitionManager &classDefinitions = ClassDefinitionManager::instance());
         void addClassLevel(CharacterClassType type, std::optional<int> hitDieResult = std::nullopt);
         void removeClassLevel(CharacterClassType type);
@@ -108,6 +109,12 @@ namespace golarion
         void prepareSpell(std::string_view castingId, const std::vector<SpellSlotId> &slots, const SpellPreparationDefinition &definition);
         void prepareFlexibleSpell(std::string_view castingId, const SpellSlotId &preparation, const SpellPreparationDefinition &definition);
         SpellCastResult consumePreparedSpell(std::string_view castingId, const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition = {});
+        SpellCastResult castCantrip(std::string_view castingId, const SpontaneousSpellConsumptionDefinition &definition);
+        SpellCastResult castFlexibleCantrip(std::string_view castingId, const FlexibleSpellConsumptionDefinition &definition);
+        SpellCastPreview previewCantrip(std::string_view castingId, const SpontaneousSpellConsumptionDefinition &definition);
+        int cantripFailurePercent(std::string_view castingId, const SpontaneousSpellConsumptionDefinition &definition) { return previewCantrip(castingId, definition).failurePercent; }
+        SpellCastPreview previewFlexibleCantrip(std::string_view castingId, const FlexibleSpellConsumptionDefinition &definition);
+        int flexibleCantripFailurePercent(std::string_view castingId, const FlexibleSpellConsumptionDefinition &definition) { return previewFlexibleCantrip(castingId, definition).failurePercent; }
         SpellCastResult consumeSpontaneousSpell(std::string_view castingId, const SpellSlotId &slot, const SpontaneousSpellConsumptionDefinition &definition);
         SpellCastResult consumeFlexibleSpell(std::string_view castingId, const SpellSlotId &slot, const FlexibleSpellConsumptionDefinition &definition);
         void clearSpellSlot(std::string_view castingId, const SpellSlotId &slot);
@@ -115,7 +122,8 @@ namespace golarion
         void resetSpellSlots(std::string_view castingId);
         int spellPreparationSlotCount(std::string_view castingId, const SpellSlotId &slot, const SpellPreparationDefinition &definition);
         bool hasSpellConversions(std::string_view castingId);
-        void validateSpellConsumption(std::string_view castingId, const SpellSlotId &slot, const std::variant<PreparedSpellConsumptionDefinition, SpontaneousSpellConsumptionDefinition, FlexibleSpellConsumptionDefinition> &definition);
+        SpellCastPreview previewSpellConsumption(std::string_view castingId, const SpellSlotId &slot, const std::variant<PreparedSpellConsumptionDefinition, SpontaneousSpellConsumptionDefinition, FlexibleSpellConsumptionDefinition> &definition);
+        int validateSpellConsumption(std::string_view castingId, const SpellSlotId &slot, const std::variant<PreparedSpellConsumptionDefinition, SpontaneousSpellConsumptionDefinition, FlexibleSpellConsumptionDefinition> &definition) { return previewSpellConsumption(castingId, slot, definition).failurePercent; }
         SpellCastResult consumeGrantedSpell(std::string_view id);
         void refillGrantedSpell(std::string_view id);
         void restoreGrantedSpell(std::string_view id, int amount);
@@ -200,9 +208,9 @@ namespace golarion
         ConditionManager conditionManager_;
         ItemCatalog itemCatalog_;
         std::optional<Inventory> inventory_;
+        Enhancements enhancements_;
         Race race_;
         Classes classes_;
-        Enhancements enhancements_;
         bool legacyFirstLevelFeatSlot_ = false;
         std::string notes_;
     };

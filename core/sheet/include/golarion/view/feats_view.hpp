@@ -1,7 +1,7 @@
 #pragma once
 #include "golarion/character/feat_slot_origin.hpp"
 
-#include "golarion/character/feat_type.hpp"
+#include "golarion/character/feat_slot_filter.hpp"
 
 #include <optional>
 #include <string>
@@ -31,6 +31,7 @@ namespace golarion
         std::vector<FeatType> types;
         std::vector<FeatChoiceView> choices;
         bool active;
+        std::optional<std::string> grantedSource = std::nullopt;
     };
 
     struct FeatSlotView
@@ -43,6 +44,7 @@ namespace golarion
         std::vector<std::string> allowedFeatIds;
         bool available = true;
         FeatSlotOrigin origin = FeatSlotOrigin::Source;
+        FeatOptionRestrictions allowedOptions{};
     };
 
     struct FeatsView

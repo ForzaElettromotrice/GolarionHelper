@@ -199,7 +199,7 @@ namespace golarion
                         resources.removeFromCollection(Spellcastings::Resource, id);
                     };
                     resources.addToCollection(Spellcastings::Resource, SpellcastingGrant{
-                        context.instanceId, context.source, effect.mode, effect.spellListClass});
+                        context.instanceId, context.source, effect.mode, effect.spellListClass, effect.castingAbility, effect.casterLevelExpression});
                     return cleanup;
                 };
             }
@@ -212,7 +212,8 @@ namespace golarion
                 case SpellSlotPoolType::Preparation: resource = preparationSlotsResource(effect.castingId); break;
                 default: throw std::invalid_argument("invalid spell slot pool type");
                 }
-                auto grant = normalizeSpellSlotGrant({context.instanceId, context.source, effect.dailyCapacityByLevel, effect.allowedSpellIds});
+                const auto source = effect.bonusSlotAbility ? context.source + " · " + std::string(displayName(*effect.bonusSlotAbility)) : context.source;
+                auto grant = normalizeSpellSlotGrant({context.instanceId, source, effect.dailyCapacityByLevel, effect.allowedSpellIds, effect.bonusSlotAbility, effect.usesCastingAbility});
                 return [resource = std::move(resource), grant = std::move(grant)](ResourceManager &resources)
                 {
                     EffectCleanup cleanup = [&resources, resource, id = grant.id]
@@ -237,8 +238,16 @@ namespace golarion
                     if constexpr (std::is_same_v<Effect, SpellRepertoireQuotaEffectDefinition>)
                         resources.addToCollection(resource, SpellRepertoireQuota{context.instanceId, context.source, effect.capacityByLevel, effect.allowedSpellIds});
                     else if constexpr (std::is_same_v<Effect, SpellRepertoireGrantEffectDefinition>)
-                        resources.addToCollection(resource, SpellRepertoireGrant{context.instanceId, context.source, effect.spellIds});
+                        resources.addToCollection(resource, SpellRepertoireGrant{context.instanceId, context.source, effect.spellIds, effect.offListLevel});
                     else resources.addToCollection(resource, SpellRepertoireListGrant{context.instanceId, context.source});
+                    return cleanup;
+                };
+            }
+            else if constexpr (std::is_same_v<Effect, FeatGrantEffectDefinition>)
+            {
+                return [effect, context](ResourceManager &resources) {
+                    EffectCleanup cleanup = [&resources, id = context.instanceId] { resources.removeFromCollection(FeatGrantsResource, id); };
+                    resources.addToCollection(FeatGrantsResource, FeatGrant{context.instanceId, context.source, effect.featId});
                     return cleanup;
                 };
             }

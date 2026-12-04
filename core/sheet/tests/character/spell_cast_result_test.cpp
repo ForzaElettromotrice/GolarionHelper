@@ -3,6 +3,7 @@
 #include "golarion/character/spontaneous_spellcasting.hpp"
 #include "golarion/character/flexible_spellcasting.hpp"
 #include "golarion/character/spell_definition_json.hpp"
+#include "golarion/character/spell_cast_result_json.hpp"
 #include "golarion/effect/effect_json.hpp"
 #include "golarion/resource/resource_manager.hpp"
 #include <nlohmann/json.hpp>
@@ -11,10 +12,10 @@
 namespace
 {
     using namespace golarion;
-    template<class F> void rejects(F action)
+    template<class Error = std::exception, class F> void rejects(F action)
     {
         bool rejected = false;
-        try { action(); } catch (const std::exception &) { rejected = true; }
+        try { action(); } catch (const Error &) { rejected = true; }
         assert(rejected);
     }
     EffectDefinition effect(const char *json) { return effectDefinitionFromJson(nlohmann::json::parse(json)); }
@@ -67,11 +68,20 @@ int main()
         .effects = {ContributionEffectDefinition{"value", "test", "@level + 1"}}}};
     auto nestedResult = exportSpellCast(nested, resources);
     assert(std::get<ContributionEffectDefinition>(std::get<FavoredClassBonusEffectDefinition>(nestedResult.effects[0]).effects[0]).expression == "13");
+    nested.maxTargetsExpression = "@casterLevel";
+    nested.effects = {FavoredClassBonusEffectDefinition{.id = "nested", .name = "Bonus", .description = "Test",
+        .effects = {ContributionEffectDefinition{"value", "test", "@casterLevel + @level"}}}};
+    auto castParameters = MetamagicEvaluation{};
+    castParameters.casterLevel = 7;
+    const auto exported = exportSpellCast(nested, resources, castParameters);
+    assert(exported.maxTargets == 7);
+    assert(std::get<ContributionEffectDefinition>(std::get<FavoredClassBonusEffectDefinition>(exported.effects[0]).effects[0]).expression == "19");
+    rejects<SpellCastExportError>([&] { exportSpellCast(nested, resources); });
     for (const auto *invalid : {"0", "-2", "@missing"})
     {
         auto bad = definition;
         bad.maxTargetsExpression = invalid;
-        rejects([&] { exportSpellCast(bad, resources); });
+        rejects<SpellCastExportError>([&] { exportSpellCast(bad, resources); });
     }
 
     SpellCatalog catalog;
@@ -118,16 +128,24 @@ int main()
     rod.usageCost = MetamagicUsageCost{"rod.uses", 1, metamagicPool};
     rod.isApplicable = [](const auto &, const auto &) { return true; };
     resources.addToCollection(castingMetamagicGrantsResource("prepared"), rod);
-    rejects([&] { prepared.consume(slot, {std::nullopt, {{MetamagicType::Empower, "rod", {}}}}); });
+    rejects<SpellCastExportError>([&] { prepared.consume(slot, {std::nullopt, {{MetamagicType::Empower, "rod", {}}}}); });
     assert(metamagicPool->remaining() == 1);
     assert(prepared.slotState(slot).state == PreparedSpellSlotState::Consumed);
+    prepared.clear(slot);
+    prepared.prepare(slot, {definition.id});
+    const auto wire = spellCastResultToJson(prepared.consume(slot, {std::nullopt, {{MetamagicType::Empower, "rod", {}}}}));
+    const auto &meta = wire.at("metamagic");
+    assert(wire.at("effects").at(0).at("expression") == "12" && wire.at("maxTargets") == 6);
+    assert(meta.at("spellId") == definition.id && meta.at("requiredSlotLevel") == 3);
+    assert(meta.at("applications").at(0).at("type") == "empower" && meta.at("applications").at(0).at("grantId") == "rod");
+    assert(!meta.contains("usageCosts") && metamagicPool->remaining() == 0);
     spontaneous.clear(slot);
-    rejects([&] { spontaneous.consume(slot, {badTargets.id}); });
+    rejects<SpellCastExportError>([&] { spontaneous.consume(slot, {badTargets.id}); });
     assert(spontaneous.slotState(slot) == SpontaneousSpellSlotState::Consumed);
     flexible.clearSlot(slot);
     flexible.clearPreparation(slot);
     flexible.prepare(slot, {broken.id});
-    rejects([&] { flexible.consume(slot, {slot}); });
+    rejects<SpellCastExportError>([&] { flexible.consume(slot, {slot}); });
     assert(flexible.toData().consumedSlots.size() == 1);
 
     // Conversion exports the replacement, not the original preparation.
@@ -143,7 +161,7 @@ int main()
     assert(grants.toView()[0].remaining == 1);
     const auto pool = std::make_shared<UsagePool>(3);
     resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"shared", "Test", broken.id, GrantedSpellUsage::SharedPool, 0, pool, 2});
-    rejects([&] { grants.consume("shared"); });
+    rejects<SpellCastExportError>([&] { grants.consume("shared"); });
     assert(pool->remaining() == 1);
     resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"unlimited", "Test", unlimited.id, GrantedSpellUsage::AtWill});
     assert(!grants.consume("unlimited").metamagic);

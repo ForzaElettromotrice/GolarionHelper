@@ -30,5 +30,6 @@ namespace golarion
         CharacterClassType spellListClass;
         std::vector<PreparedSpellSlotGroupView> groups;
         std::vector<MetamagicGrantView> metamagic{};
+        bool atWillCantrips = false;
     };
 }

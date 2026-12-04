@@ -1,6 +1,7 @@
 #pragma once
 
 #include "golarion/character/ability.hpp"
+#include "golarion/character/proficiencies.hpp"
 
 #include <map>
 #include <optional>
@@ -79,6 +80,7 @@ namespace golarion
         std::string id;
         std::string source;
         std::string expression;
+        std::optional<ArmorProficiency> armorCategory{};
     };
 
     class ArmorCheckPenalty final
@@ -92,6 +94,8 @@ namespace golarion
         std::string id_;
         std::string source_;
         std::string expression_;
+        std::optional<ArmorProficiency> armorCategory_;
+        std::string nonproficiencyModifierId_;
     };
 
     struct SkillAbilityReplacementDefinition
@@ -148,9 +152,9 @@ namespace golarion
         void registerResources(ResourceManager &resourceManager) const;
         void registerResources(ResourceManager &resourceManager, std::vector<std::string> parentResources) const;
 
-        SkillView toView(ResourceManager &resourceManager, const std::map<std::string, SkillAbilityReplacement> &abilityReplacements = {}, const std::map<std::string, SkillClassSkillGrant> &classSkillGrants = {}, int armorCheckPenalty = 0, bool customCategoryClassSkill = false) const;
+        SkillView toView(ResourceManager &resourceManager, const std::map<std::string, SkillAbilityReplacement> &abilityReplacements = {}, const std::map<std::string, SkillClassSkillGrant> &classSkillGrants = {}, int armorCheckPenalty = 0, bool customCategoryClassSkill = false, int nonproficiencyPenalty = 0) const;
         SkillSaveData toSaveData() const;
-        int totalValue(ResourceManager &resourceManager, int armorCheckPenalty = 0) const;
+        int totalValue(ResourceManager &resourceManager, int armorCheckPenalty = 0, int nonproficiencyPenalty = 0) const;
         bool usable(ResourceManager &resourceManager) const;
         int effectiveRanks(ResourceManager &resourceManager) const;
 

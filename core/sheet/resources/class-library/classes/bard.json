@@ -1885,9 +1885,31 @@
           "level": 1,
           "effects": [
             {
+              "id": "lightArmorTraining",
+              "type": "proficiencyGrant",
+              "armorCategory": "light"
+            },
+            {
+              "id": "shieldTraining",
+              "type": "proficiencyGrant",
+              "armorCategory": "shield"
+            },
+            {
+              "id": "shieldArcaneExemption",
+              "type": "arcaneFailureExemption",
+              "castingClass": "bard",
+              "armorCategory": "shield"
+            },
+            {
+              "id": "lightArcaneExemption",
+              "type": "arcaneFailureExemption",
+              "castingClass": "bard",
+              "armorCategory": "light"
+            },
+            {
               "id": "manual",
               "type": "reminder",
-              "message": "Applicare le competenze in armi, armature e scudi previste dalla classe, comprese eccezioni e restrizioni. https://golarion.altervista.org/wiki/Bardo Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "message": "Verifica le competenze nelle armi del Bardo. https://golarion.altervista.org/wiki/Bardo Ehi, appena hai tempo vedi di correggermi se necessario!"
             }
           ],
           "choices": [],

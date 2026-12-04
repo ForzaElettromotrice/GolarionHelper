@@ -1,0 +1,84 @@
+{
+  "id": "dagger",
+  "name": "Pugnale",
+  "weightGrams": 500,
+  "volumeMilliliters": 0,
+  "tags": [
+    "weapon"
+  ],
+  "effects": [
+    {
+      "id": "melee",
+      "activation": "possessed",
+      "type": "strikeGrant",
+      "name": "Pugnale",
+      "weaponId": "dagger",
+      "weaponCategory": "simple",
+      "mode": "melee",
+      "tags": [
+        "weapon"
+      ],
+      "weaponWeight": "light",
+      "ability": "str",
+      "damageAbilityRule": "full",
+      "criticalThreatMinimum": 19,
+      "reach": {
+        "maximumUnits": 1
+      },
+      "damageComponents": [
+        {
+          "id": "base",
+          "role": "base",
+          "dice": {
+            "diceCount": 1,
+            "dieSize": 4
+          },
+          "types": [
+            "piercing",
+            "slashing"
+          ],
+          "typeMode": "choice",
+          "criticalRule": "multiplied"
+        }
+      ]
+    },
+    {
+      "id": "ranged",
+      "activation": "possessed",
+      "type": "strikeGrant",
+      "name": "Pugnale (lancio)",
+      "weaponId": "dagger",
+      "weaponCategory": "simple",
+      "mode": "ranged",
+      "tags": [
+        "weapon",
+        "thrown"
+      ],
+      "weaponWeight": "light",
+      "ability": "str",
+      "damageAbilityRule": "full",
+      "criticalThreatMinimum": 19,
+      "range": {
+        "incrementUnits": 2,
+        "maximumIncrements": 5,
+        "penaltyPerAdditionalIncrement": -2
+      },
+      "damageComponents": [
+        {
+          "id": "base",
+          "role": "base",
+          "dice": {
+            "diceCount": 1,
+            "dieSize": 4
+          },
+          "types": [
+            "piercing",
+            "slashing"
+          ],
+          "typeMode": "choice",
+          "criticalRule": "multiplied"
+        }
+      ]
+    }
+  ]
+}

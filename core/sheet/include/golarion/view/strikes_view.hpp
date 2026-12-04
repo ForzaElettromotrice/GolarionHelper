@@ -6,6 +6,7 @@
 #include "golarion/view/modifier_set_view.hpp"
 #include "golarion/view/requirement_view.hpp"
 
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -116,6 +117,7 @@ namespace golarion
         std::optional<WeaponWeight> twoWeaponFightingWeaponWeight;
         std::vector<StrikeWeaponWeightAdjustmentView> weaponWeightAdjustments;
         int usageAttackPenalty;
+        int proficiencyPenalty;
         std::vector<StrikeUsageAdjustmentView> usageAdjustments;
         std::vector<AttackDefenseOptionView> defenseOptions;
         std::vector<AttackAbilityOptionView> attackAbilityOptions;
@@ -141,5 +143,6 @@ namespace golarion
     {
         std::vector<std::string> activeConditions;
         std::vector<StrikeView> strikes;
+        std::map<std::string, ProficiencyGrant> proficiencies;
     };
 }

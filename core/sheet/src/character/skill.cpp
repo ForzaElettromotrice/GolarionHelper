@@ -142,8 +142,9 @@ namespace golarion
     }
 
     ArmorCheckPenalty::ArmorCheckPenalty(ArmorCheckPenaltyDefinition definition)
-        : id_(normalize(definition.id)), source_(normalize(definition.source)), expression_(normalize(definition.expression))
+        : id_(normalize(definition.id)), source_(normalize(definition.source)), expression_(normalize(definition.expression)), armorCategory_(definition.armorCategory)
     {
+        if (armorCategory_) armorProficiencyId(*armorCategory_);
     }
 
     Skill::Skill(SkillType type)
@@ -221,13 +222,16 @@ namespace golarion
         catch (...) { resourceManager.unregisterEnhanceableResource(resourceName_); throw; }
     }
 
-    SkillView Skill::toView(ResourceManager &resourceManager, const std::map<std::string, SkillAbilityReplacement> &abilityReplacements, const std::map<std::string, SkillClassSkillGrant> &classSkillGrants, int armorCheckPenalty, bool customCategoryClassSkill) const
+    static int skillArmorPenalty(SkillType type, AbilityType ability, int ordinary, int nonproficiency)
     {
-        if (armorCheckPenalty < 0)
-        {
-            throw std::invalid_argument("armor check penalty must not be negative");
-        }
-        const int appliedArmorCheckPenalty = appliesArmorCheckPenalty(type_) ? armorCheckPenalty : 0;
+        if (ordinary < 0 || nonproficiency < 0) throw std::invalid_argument("armor check penalty must not be negative");
+        if (appliesArmorCheckPenalty(type)) return ordinary;
+        return ability == AbilityType::Strength || ability == AbilityType::Dexterity ? nonproficiency : 0;
+    }
+
+    SkillView Skill::toView(ResourceManager &resourceManager, const std::map<std::string, SkillAbilityReplacement> &abilityReplacements, const std::map<std::string, SkillClassSkillGrant> &classSkillGrants, int armorCheckPenalty, bool customCategoryClassSkill, int nonproficiencyPenalty) const
+    {
+        const int appliedArmorCheckPenalty = skillArmorPenalty(type_, defaultAbility(type_), armorCheckPenalty, nonproficiencyPenalty);
         ModifierSetView modifierView = resourceManager.modifierSetView(resourceName_);
         std::vector<SkillClassSkillGrantView> applicableClassSkillGrants;
         for (const auto &[id, grant] : classSkillGrants)
@@ -279,7 +283,8 @@ namespace golarion
                 .source = replacement.source_,
                 .abilityType = replacement.abilityType_,
                 .abilityModifier = abilityModifier,
-                .totalValue = checkedSkillValue(static_cast<long long>(abilityModifier) + effective + classSkillBonus + optionModifiers.total - appliedArmorCheckPenalty),
+                .totalValue = checkedSkillValue(static_cast<long long>(abilityModifier) + effective + classSkillBonus + optionModifiers.total
+                    - skillArmorPenalty(type_, replacement.abilityType_, armorCheckPenalty, nonproficiencyPenalty)),
                 .modifiers = std::move(optionModifiers)
             });
         }
@@ -317,7 +322,7 @@ namespace golarion
         };
     }
 
-    int Skill::totalValue(ResourceManager &resourceManager, int armorCheckPenalty) const
+    int Skill::totalValue(ResourceManager &resourceManager, int armorCheckPenalty, int nonproficiencyPenalty) const
     {
         if (armorCheckPenalty < 0)
         {
@@ -328,7 +333,7 @@ namespace golarion
         const long long total = static_cast<long long>(resourceManager.targetValue(abilityModifierTarget))
                                 + effectiveRanks(resourceManager)
                                 + resourceManager.modifierTotal(modifierResources)
-                                - (appliesArmorCheckPenalty(type_) ? armorCheckPenalty : 0);
+                                - skillArmorPenalty(type_, defaultAbility(type_), armorCheckPenalty, nonproficiencyPenalty);
         return checkedSkillValue(total);
     }
 

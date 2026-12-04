@@ -17,11 +17,12 @@
 namespace golarion
 {
     class ResourceManager;
+    class Enhancements;
 
     class Race final
     {
     public:
-        explicit Race(ResourceManager &resourceManager);
+        Race(ResourceManager &resourceManager, Enhancements &enhancements);
         ~Race();
 
         Race(const Race &) = delete;
@@ -45,6 +46,12 @@ namespace golarion
         {
             std::string id;
             EffectApply apply;
+            std::function<EffectCleanup(bool)> grantGroup{};
+
+            EffectCleanup activate(ResourceManager &resources, bool active) const
+            {
+                return grantGroup ? grantGroup(active) : apply(resources);
+            }
         };
 
         using ChoiceKey = std::pair<std::string, std::string>;
@@ -54,9 +61,10 @@ namespace golarion
         std::vector<const RacialElementDefinition *> activeElements(const RaceDefinition &definition, const std::vector<std::string> &alternateFeatureIds) const;
         CompiledEffects compileEffects(const RaceDefinition &definition) const;
         std::vector<std::string> desiredEffectIds(const RaceDefinition &definition, const std::vector<std::string> &alternateFeatureIds, const ChoiceSelections &choices) const;
-        void transitionEffects(const std::vector<std::string> &desiredIds, const CompiledEffects &desiredCompiledEffects);
+        void transitionEffects(const std::vector<std::string> &desiredIds, const CompiledEffects &desiredCompiledEffects, const std::vector<std::string> *savedInactiveGroups = nullptr);
 
         ResourceManager &resourceManager_;
+        Enhancements &enhancements_;
         std::optional<std::reference_wrapper<const RaceDefinition>> definition_;
         std::vector<std::string> alternateFeatureIds_;
         ChoiceSelections choices_;

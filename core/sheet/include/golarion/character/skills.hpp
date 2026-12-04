@@ -54,7 +54,6 @@ namespace golarion
         void addClassSkillGrant(SkillClassSkillGrant grant);
         void removeClassSkillGrant(std::string_view grantId);
         bool hasClassSkillGrant(std::string_view resource) const;
-        int armorCheckPenalty();
         void addArmorCheckPenalty(ArmorCheckPenalty penalty);
         void removeArmorCheckPenalty(std::string_view penaltyId);
 

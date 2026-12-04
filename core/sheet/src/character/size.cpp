@@ -189,6 +189,9 @@ namespace golarion
             removeAdjustment(adjustmentId);
         });
         refreshCarryingCapacitySize();
+        resourceManager_.registerTarget("size.stepsFromMedium", [this] {
+            return static_cast<int>(resolve().effectiveCategory) - static_cast<int>(SizeCategory::Medium);
+        });
     }
 
     SizeView SizeManager::toView() const

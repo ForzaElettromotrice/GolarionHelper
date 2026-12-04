@@ -7,6 +7,10 @@
 
 #include "golarion/view/spell_repertoire_view.hpp"
 
+#include "golarion/character/ability.hpp"
+
+#include "golarion/view/modifier_set_view.hpp"
+
 #include <string>
 #include <variant>
 #include <vector>
@@ -23,6 +27,14 @@ namespace golarion
         std::vector<std::string> repertoire;
         SpellcastingStateView state;
         SpellRepertoireView repertoireDetails{};
+        std::optional<AbilityType> castingAbility = std::nullopt;
+        int castingAbilityScore = 0;
+        int somaticFailurePercent = 0;
+        ModifierSetView saveDcModifiers{};
+        std::optional<int> baseCasterLevel = std::nullopt;
+        ModifierSetView casterLevelModifiers{};
+        ModifierSetView concentrationModifiers{};
+        ModifierSetView spellPenetrationModifiers{};
     };
 
     struct SpellcastingsView

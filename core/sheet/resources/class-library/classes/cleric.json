@@ -243,7 +243,7 @@
             {
               "id": "manualCasting",
               "type": "reminder",
-              "message": "Gli slot bonus per la caratteristica richiedono gestione manuale: le capacità accettano interi, non espressioni dinamiche. Trucchetti e orazioni sono riutilizzabili; il consumo automatico non distingue il livello effettivo delle versioni metamagiche. Gestire manualmente caratteristica minima, CD, livello incantatore, componenti e restrizioni specifiche della classe. Gli slot +1 di dominio sono esclusi dalla tabella base: devono essere registrati con filtro dei domini scelti. Gestire conversione spontanea, divinità e allineamento. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "message": "Gli slot bonus per la caratteristica richiedono gestione manuale: le capacità accettano interi, non espressioni dinamiche. Gestire manualmente caratteristica minima, CD, livello incantatore, componenti e restrizioni specifiche della classe. Gli slot +1 di dominio sono esclusi dalla tabella base: devono essere registrati con filtro dei domini scelti. Gestire conversione spontanea, divinità e allineamento. Ehi, appena hai tempo vedi di correggermi se necessario!"
             }
           ]
         },
@@ -1323,9 +1323,10 @@
           "level": 1,
           "effects": [
             {
-              "id": "manual1",
-              "type": "reminder",
-              "message": "Livello 1 di Chierico: verificare e applicare Orazioni. https://golarion.altervista.org/wiki/Chierico#Orazioni Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "id": "atWillCantrips",
+              "type": "contribution",
+              "resource": "spellcasting.class.effect.6:cleric12:spellcasting7:casting.atWillCantrips",
+              "expression": "1"
             }
           ],
           "choices": [],

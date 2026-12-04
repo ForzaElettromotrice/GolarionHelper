@@ -8,6 +8,10 @@ InventoryItemView.canStack exposes the same single-unit restrictions used by the
 
 `setItemQuantity(itemId, quantity)` sets an absolute positive quantity on an existing inventory instance and is exposed by CharacterSheet. It preserves identity/location, validates container and ancestor constraints, refreshes carried weight, and rolls back quantity on failure. Container items, equipped items and instances with effects, choices or usage pools remain single-unit. Money operations reuse this path; save format is unchanged.
 
+An equipped item can declare an `armorCheckPenalty` effect with a nonnegative magnitude in `expression` and an `armorCategory` of `light`, `medium`, `heavy`, `shield` or `towerShield`. Armor and shield penalties add together. Skills subject to the ordinary armor check penalty use the worse of this sum and other limits such as encumbrance. Each worn category without a matching `proficiencyGrant` also applies its own penalty to attacks, critical confirmations and Strength/Dexterity checks. The five equipment proficiency feats grant these categories. Grants are source-owned and Equipment owns them and the sheet exposes them in `inventory.armorProficiencies`. Older effects without a category retain their original behavior.
+
+Dagger and longsword instances grant their Medium weapon strikes while possession effects are active. A routine selects the weapon and hand. All classified strike modes of the same physical item share an instance-specific usage channel so a single dagger cannot occupy both weapon slots. See [combat](combat.md) for the proficiency calculation.
+
 ## Custom definitions
 
 - `CharacterSheet::addCustomItemDefinition(ItemDefinition)` registers an immutable definition in a sheet-owned `ItemCatalog`. The usual `addItem(ItemInstanceDefinition, containerId)` creates instances of either custom or embedded definitions, with no separate custom-item runtime.

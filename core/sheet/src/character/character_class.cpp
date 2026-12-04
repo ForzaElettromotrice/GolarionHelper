@@ -52,6 +52,7 @@ namespace
     {
         if constexpr (requires { value.expression; }) bindLevel(value.expression, target);
         if constexpr (requires { value.condition; }) bindLevel(value.condition, target);
+        if constexpr (requires { value.casterLevelExpression; }) bindLevel(value.casterLevelExpression, target);
         if constexpr (requires { value.baseSpeedExpression; }) bindLevel(value.baseSpeedExpression, target);
         if constexpr (requires { value.amountExpression; }) bindLevel(value.amountExpression, target);
         if constexpr (requires { value.attackPenaltyExpression; }) bindLevel(value.attackPenaltyExpression, target);
@@ -229,6 +230,20 @@ namespace golarion
                 }, effect);
                 if (!effects_.emplace(key, compileEffect(std::move(effect), {key, definition_.name})).second)
                     throw std::invalid_argument("duplicate class effect ID");
+                acquisition.effectIds.push_back(key);
+            }
+            if (stage.enhancement)
+            {
+                const auto key = "class.enhancement." + effectKey(id_, stage.id, "group");
+                EnhancementGroupDefinition group{key, stage.enhancement->name, stage.enhancement->effects, false,
+                    std::nullopt, EnhancementOrigin{EnhancementOriginType::Ability, stage.id, std::nullopt}};
+                for (auto &effect : group.enhancements)
+                    std::visit([&](auto &value) { bindEffectLevel(value, "class." + id_ + ".level"); }, effect);
+                effects_.emplace(key, [group = std::move(group)](ResourceManager &resources) {
+                    auto cleanup = resources.collectionCleanup(ClassEnhancementsResource, group.id);
+                    resources.addToCollection(ClassEnhancementsResource, group);
+                    return cleanup;
+                });
                 acquisition.effectIds.push_back(key);
             }
             std::set<std::string> choices;

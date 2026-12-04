@@ -230,7 +230,7 @@
             {
               "id": "manualCasting",
               "type": "reminder",
-              "message": "Gli slot bonus per la caratteristica richiedono gestione manuale: le capacità accettano interi, non espressioni dinamiche. Trucchetti e orazioni sono riutilizzabili; il consumo automatico non distingue il livello effettivo delle versioni metamagiche. Gestire manualmente caratteristica minima, CD, livello incantatore, componenti e restrizioni specifiche della classe. Magia dello Spirito è una riserva spontanea separata: uno slot per livello accessibile escluso 0, limitata agli incantesimi dello spirito e dello spirito errante. Non aggiungere slot liberi alla preparazione ordinaria. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "message": "Gli slot bonus per la caratteristica richiedono gestione manuale: le capacità accettano interi, non espressioni dinamiche. Gestire manualmente caratteristica minima, CD, livello incantatore, componenti e restrizioni specifiche della classe. Magia dello Spirito è una riserva spontanea separata: uno slot per livello accessibile escluso 0, limitata agli incantesimi dello spirito e dello spirito errante. Non aggiungere slot liberi alla preparazione ordinaria. Ehi, appena hai tempo vedi di correggermi se necessario!"
             }
           ]
         },
@@ -1135,9 +1135,10 @@
           "level": 1,
           "effects": [
             {
-              "id": "manual1",
-              "type": "reminder",
-              "message": "Livello 1 di Sciamano: verificare e applicare Orazioni. https://golarion.altervista.org/wiki/Sciamano#Orazioni Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "id": "atWillCantrips",
+              "type": "contribution",
+              "resource": "spellcasting.class.effect.6:shaman12:spellcasting7:casting.atWillCantrips",
+              "expression": "1"
             }
           ],
           "choices": [],

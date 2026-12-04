@@ -1,4 +1,5 @@
 #include "golarion/character/race.hpp"
+#include "golarion/character/enhancements.hpp"
 
 #include "golarion/character/race_definition_manager.hpp"
 #include "golarion/resource/resource_manager.hpp"
@@ -136,7 +137,7 @@ namespace
 
 namespace golarion
 {
-    Race::Race(ResourceManager &resourceManager) : resourceManager_(resourceManager)
+    Race::Race(ResourceManager &resourceManager, Enhancements &enhancements) : resourceManager_(resourceManager), enhancements_(enhancements)
     {
     }
 
@@ -369,10 +370,15 @@ namespace golarion
             });
         }
 
+        std::vector<std::string> inactive;
+        for (const auto &id : appliedEffectIds_)
+            if (compiledEffects_.at(id).grantGroup && !enhancements_.groupActive(id)) inactive.push_back(id);
+
         return RaceSaveData{
             .raceDefinitionId = definition_.has_value() ? std::optional<std::string>(definition_->get().id) : std::nullopt,
             .alternateFeatureIds = alternateFeatureIds_,
-            .choices = std::move(choices)
+            .choices = std::move(choices),
+            .inactiveEnhancementIds = std::move(inactive)
         };
     }
 
@@ -380,9 +386,9 @@ namespace golarion
     {
         if (!data.raceDefinitionId.has_value())
         {
-            if (!data.alternateFeatureIds.empty() || !data.choices.empty())
+            if (!data.alternateFeatureIds.empty() || !data.choices.empty() || !data.inactiveEnhancementIds.empty())
             {
-                throw std::invalid_argument("race save without a race cannot contain alternate features or choices");
+                throw std::invalid_argument("race save without a race cannot contain racial selections or enhancement state");
             }
             clearRace();
             return;
@@ -405,7 +411,10 @@ namespace golarion
 
         CompiledEffects compiledEffects = compileEffects(definition);
         const std::vector<std::string> desiredIds = desiredEffectIds(definition, alternateFeatureIds, choices);
-        transitionEffects(desiredIds, compiledEffects);
+        for (const auto &id : data.inactiveEnhancementIds)
+            if (std::ranges::find(desiredIds, id) == desiredIds.end() || !compiledEffects.at(id).grantGroup)
+                throw std::invalid_argument("unknown racial enhancement in save data: " + id);
+        transitionEffects(desiredIds, compiledEffects, &data.inactiveEnhancementIds);
         definition_ = std::cref(definition);
         alternateFeatureIds_ = alternateFeatureIds;
         choices_ = std::move(choices);
@@ -450,7 +459,7 @@ namespace golarion
     Race::CompiledEffects Race::compileEffects(const RaceDefinition &definition) const
     {
         CompiledEffects compiledEffects;
-        const auto compileElement = [&definition, &compiledEffects](const RacialElementDefinition &element)
+        const auto compileElement = [this, &definition, &compiledEffects](const RacialElementDefinition &element)
         {
             const std::string source = definition.name + " — " + element.name;
             const auto compile = [&compiledEffects, &source](const EffectDefinition &effect, const std::string &id)
@@ -472,6 +481,22 @@ namespace golarion
                 }
             };
 
+            if (element.enhancement)
+            {
+                const auto id = semanticId("race.enhancement.", {definition.id, element.id});
+                const auto effectInstanceId = [raceId = definition.id, elementId = element.id](std::string_view entry)
+                {
+                    return directEffectId(raceId, elementId, entry);
+                };
+                const EnhancementGroupDefinition group{id, element.enhancement->name, element.enhancement->effects, true,
+                    std::nullopt, EnhancementOrigin{EnhancementOriginType::Ability, element.id, std::nullopt}};
+                compiledEffects.emplace(id, CompiledEffect{id, {}, [this, group, effectInstanceId](bool active)
+                {
+                    auto definition = group;
+                    definition.active = active;
+                    return enhancements_.grantGroup(std::move(definition), effectInstanceId);
+                }});
+            }
             for (const EffectDefinition &effect : element.effects)
             {
                 const std::string id = directEffectId(definition.id, element.id, effectId(effect));
@@ -501,6 +526,7 @@ namespace golarion
         std::vector<std::string> desiredIds;
         for (const RacialElementDefinition *element : activeElements(definition, alternateFeatureIds))
         {
+            if (element->enhancement) desiredIds.push_back(semanticId("race.enhancement.", {definition.id, element->id}));
             for (const EffectDefinition &effect : element->effects)
             {
                 desiredIds.push_back(directEffectId(definition.id, element->id, effectId(effect)));
@@ -528,15 +554,22 @@ namespace golarion
         return desiredIds;
     }
 
-    void Race::transitionEffects(const std::vector<std::string> &desiredIds, const CompiledEffects &desiredCompiledEffects)
+    void Race::transitionEffects(const std::vector<std::string> &desiredIds, const CompiledEffects &desiredCompiledEffects, const std::vector<std::string> *savedInactiveGroups)
     {
         const std::set<std::string> desiredIdSet(desiredIds.begin(), desiredIds.end());
+        const auto desiredActive = [savedInactiveGroups](const std::string &id)
+        {
+            return !savedInactiveGroups || std::ranges::find(*savedInactiveGroups, id) == savedInactiveGroups->end();
+        };
         std::set<std::string> removedIds;
+        std::set<std::string> removedInactiveGroups;
         for (const std::string &effectId : appliedEffectIds_)
         {
-            if (!desiredIdSet.contains(effectId))
+            const bool grantedGroup = static_cast<bool>(compiledEffects_.at(effectId).grantGroup);
+            if (!desiredIdSet.contains(effectId) || (savedInactiveGroups && grantedGroup && enhancements_.groupActive(effectId) != desiredActive(effectId)))
             {
                 removedIds.insert(effectId);
+                if (grantedGroup && !enhancements_.groupActive(effectId)) removedInactiveGroups.insert(effectId);
             }
         }
 
@@ -559,7 +592,7 @@ namespace golarion
                     continue;
                 }
                 const CompiledEffect &effect = desiredCompiledEffects.at(effectId);
-                EffectCleanup cleanup = effect.apply(resourceManager_);
+                EffectCleanup cleanup = effect.activate(resourceManager_, desiredActive(effectId));
                 if (!cleanup)
                 {
                     throw std::logic_error("racial effect cleanup must not be empty: " + effect.id);
@@ -583,7 +616,7 @@ namespace golarion
                     {
                         continue;
                     }
-                    EffectCleanup cleanup = compiledEffects_.at(effectId).apply(resourceManager_);
+                    EffectCleanup cleanup = compiledEffects_.at(effectId).activate(resourceManager_, !removedInactiveGroups.contains(effectId));
                     if (!cleanup)
                     {
                         throw std::logic_error("restored racial effect cleanup must not be empty");

@@ -2,5 +2,5 @@
 
 namespace golarion
 {
-    enum class FeatSlotOrigin { Source, Extra };
+    enum class FeatSlotOrigin { Source, Extra, Granted };
 }

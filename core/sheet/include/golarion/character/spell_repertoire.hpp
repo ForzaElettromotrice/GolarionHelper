@@ -24,6 +24,7 @@ namespace golarion
         void removeManual(std::string_view id);
         void select(RepertoireSelectionDefinition selection);
         void unselect(RepertoireSelectionDefinition selection);
+        std::optional<int> castingLevel(std::string_view id) const;
         bool knows(std::string_view id) const;
         std::vector<std::string> knownIds() const;
         SpellRepertoireView toView() const;

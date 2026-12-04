@@ -8,7 +8,12 @@ namespace
     {
         return [resource = std::string(endpoint), entry = std::move(entry), id = context.instanceId](ResourceManager &resources)
         {
-            EffectCleanup cleanup = [&resources, resource, id] { resources.removeFromCollection(resource, id); };
+            EffectCleanup cleanup;
+            if constexpr (std::is_same_v<Entry, ArmorProficiencyGrant>)
+                // Feats can release proficiency grants after Inventory has been destroyed.
+                cleanup = resources.collectionCleanup(resource, id);
+            else
+                cleanup = [&resources, resource, id] { resources.removeFromCollection(resource, id); };
             resources.addToCollection(resource, entry);
             return cleanup;
         };
@@ -41,6 +46,14 @@ namespace
         else
 #define ENTRY(DefinitionType, EntryType, Endpoint) \
         if constexpr (std::is_same_v<Definition, DefinitionType>) return registration(Endpoint, EntryType(definition), context); else
+        if constexpr (std::is_same_v<Definition, ArcaneFailureRule>)
+        {
+            definition.validate();
+            return registration(ArcaneFailureRulesResource, std::move(definition), context);
+        }
+        else
+        ENTRY(ArmorProficiencyGrant, ArmorProficiencyGrant, ArmorProficiencyGrantsResource)
+        ENTRY(ProficiencyGrant, ProficiencyGrant, ProficiencyGrantsResource)
         ENTRY(SenseGrant, SenseGrant, SenseGrantsResource)
         ENTRY(EnergyResistanceDefinition, EnergyResistance, EnergyResistanceGrantsResource)
         ENTRY(EnergyResistanceAdjustmentDefinition, EnergyResistanceAdjustment, EnergyResistanceAdjustmentsResource)

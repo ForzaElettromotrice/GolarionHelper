@@ -1,0 +1,36 @@
+{
+  "id": "lightWoodenShield",
+  "name": "Scudo Leggero di Legno",
+  "weightGrams": 2500,
+  "volumeMilliliters": 0,
+  "tags": [
+    "shield"
+  ],
+  "slot": "shield",
+  "effects": [
+    {
+      "id": "protection",
+      "activation": "equipped",
+      "type": "modifier",
+      "resource": "armorClass.solid",
+      "description": "Scudo Leggero di Legno",
+      "modifierType": "bonus",
+      "bonusType": "shield",
+      "expression": "1"
+    },
+    {
+      "id": "checkPenalty",
+      "activation": "equipped",
+      "type": "armorCheckPenalty",
+      "armorCategory": "shield",
+      "expression": "1"
+    },
+    {
+      "id": "arcaneFailure",
+      "activation": "equipped",
+      "type": "arcaneFailureContribution",
+      "armorCategory": "shield",
+      "points": 5
+    }
+  ]
+}

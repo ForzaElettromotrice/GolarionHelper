@@ -20,6 +20,7 @@ namespace golarion
     {
         int total;
         std::vector<ArmorCheckPenaltySourceView> sources;
+        int nonproficiencyPenalty = 0;
     };
 
     struct SkillsView

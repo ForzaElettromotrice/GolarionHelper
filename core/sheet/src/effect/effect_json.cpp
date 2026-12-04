@@ -26,6 +26,17 @@ namespace
         return golarion::normalize(json.at(field).get<std::string>());
     }
 
+    std::optional<golarion::AbilityType> optionalAbility(const Json &json, std::string_view field)
+    {
+        const auto id = optionalString(json, field);
+        if (!id) return std::nullopt;
+        using golarion::AbilityType;
+        for (auto ability : {AbilityType::Strength, AbilityType::Dexterity, AbilityType::Constitution,
+                AbilityType::Intelligence, AbilityType::Wisdom, AbilityType::Charisma})
+            if (resourceName(ability) == *id) return ability;
+        throw std::invalid_argument("unknown spellcasting ability: " + *id);
+    }
+
     golarion::ModifierType modifierTypeFromJson(const Json &json)
     {
         const std::string type = golarion::normalize(json.at("modifierType").get<std::string>());
@@ -262,6 +273,7 @@ namespace golarion
             return option;
         }
 
+        if (type == "featGrant") return FeatGrantEffectDefinition{id, normalize(json.at("featId").get<std::string>())};
         if (type == "featSlotGrant")
         {
             FeatSlotFilter filter = AnyFeat{};
@@ -281,7 +293,8 @@ namespace golarion
                 }
                 else if (kind == "ids")
                 {
-                    if (value.size() != 2 || !value.contains("featIds")) throw std::invalid_argument("ID feat filter requires only featIds");
+                    if (!value.contains("featIds") || value.size() != (value.contains("allowedOptions") ? 3u : 2u))
+                        throw std::invalid_argument("invalid fields for ID feat filter");
                     const auto &ids = value.at("featIds");
                     if (!ids.is_array() || ids.empty()) throw std::invalid_argument("featIds must be a nonempty array");
                     FeatIdFilter result;
@@ -292,6 +305,8 @@ namespace golarion
                         if (!seen.insert(featId).second) throw std::invalid_argument("duplicate feat ID in slot filter");
                         result.ids.push_back(std::move(featId));
                     }
+                    if (value.contains("allowedOptions")) result.allowedOptions = value.at("allowedOptions").get<FeatOptionRestrictions>();
+                    result.validate();
                     filter = std::move(result);
                 }
                 else throw std::invalid_argument("unknown feat slot filter kind: " + kind);
@@ -312,6 +327,12 @@ namespace golarion
         if (type == "spellRepertoireGrant")
         {
             SpellRepertoireGrantEffectDefinition effect{id, normalize(json.at("castingId").get<std::string>()), {}};
+            if (json.contains("offListLevel"))
+            {
+                const auto &level = json.at("offListLevel");
+                if (!level.is_number_integer() || level < 0 || level > 9) throw std::invalid_argument("invalid off-list spell level");
+                effect.offListLevel = level.get<int>();
+            }
             const auto &ids = json.at("spellIds");
             if (!ids.is_array() || ids.empty()) throw std::invalid_argument("repertoire grant must contain spells");
             for (const auto &entry : ids)
@@ -320,6 +341,15 @@ namespace golarion
             return effect;
         }
 
+        if (type == "abilityBonusSpellSlots")
+        {
+            const auto ability = optionalAbility(json, "ability");
+            const auto &level = json.at("spellLevel");
+            if (!level.is_number_integer() || level < 1 || level > 9)
+                throw std::invalid_argument("bonus spell slot level must be between 1 and 9");
+            return SpellSlotGrantEffectDefinition{id, normalize(json.at("castingId").get<std::string>()),
+                SpellSlotPoolType::Casting, {{level.get<int>(), 0}}, std::nullopt, ability, !ability};
+        }
         if (type == "spellSlotGrant" || type == "spellRepertoireQuota")
         {
             const auto poolName = type == "spellRepertoireQuota" ? std::string("casting") : normalize(json.at("pool").get<std::string>());
@@ -360,7 +390,7 @@ namespace golarion
             else if (name == "spontaneous") mode = SpellcastingMode::Spontaneous;
             else if (name == "flexible") mode = SpellcastingMode::Flexible;
             else throw std::invalid_argument("unknown spellcasting mode: " + name);
-            return SpellcastingGrantEffectDefinition{id, mode, characterClassFromId(json.at("spellListClass").get<std::string>())};
+            return SpellcastingGrantEffectDefinition{id, mode, characterClassFromId(json.at("spellListClass").get<std::string>()), optionalAbility(json, "castingAbility"), optionalString(json, "casterLevelExpression")};
         }
 
         if (type == "spellGrant")

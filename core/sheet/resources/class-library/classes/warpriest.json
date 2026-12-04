@@ -232,7 +232,7 @@
             {
               "id": "manualCasting",
               "type": "reminder",
-              "message": "Gli slot bonus per la caratteristica richiedono gestione manuale: le capacità accettano interi, non espressioni dinamiche. Trucchetti e orazioni sono riutilizzabili; il consumo automatico non distingue il livello effettivo delle versioni metamagiche. Gestire manualmente caratteristica minima, CD, livello incantatore, componenti e restrizioni specifiche della classe. La lista comprende solo livelli 0-6. Gestire conversione spontanea e uso di Fervore separatamente. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "message": "Gli slot bonus per la caratteristica richiedono gestione manuale: le capacità accettano interi, non espressioni dinamiche. Gestire manualmente caratteristica minima, CD, livello incantatore, componenti e restrizioni specifiche della classe. La lista comprende solo livelli 0-6. Gestire conversione spontanea e uso di Fervore separatamente. Ehi, appena hai tempo vedi di correggermi se necessario!"
             }
           ]
         },
@@ -1131,9 +1131,10 @@
           "level": 1,
           "effects": [
             {
-              "id": "manual1",
-              "type": "reminder",
-              "message": "Livello 1 di Sacerdote Guerriero: verificare e applicare Orazioni. https://golarion.altervista.org/wiki/Sacerdote_Guerriero#Orazioni Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "id": "atWillCantrips",
+              "type": "contribution",
+              "resource": "spellcasting.class.effect.9:warpriest12:spellcasting7:casting.atWillCantrips",
+              "expression": "1"
             }
           ],
           "choices": [],

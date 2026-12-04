@@ -61,6 +61,7 @@ namespace golarion
         : id_(normalize(definition.id)),
           source_(normalize(definition.source)),
           categoryId_(normalize(definition.categoryId)),
+          categoryName_(definition.categoryName ? std::optional(normalize(*definition.categoryName)) : std::nullopt),
           name_(normalize(definition.name)),
           description_(normalize(definition.description)),
           cost_(definition.cost),
@@ -286,13 +287,21 @@ namespace golarion
     void ActionManager::addAction(Action action)
     {
         const std::string id = action.id_;
-        if (!categories_.contains(action.categoryId_))
-        {
+        auto category = categories_.find(action.categoryId_);
+        if (category == categories_.end() && !action.categoryName_)
             throw std::invalid_argument("action category is not registered: " + action.categoryId_);
-        }
-        if (!actions_.emplace(id, std::move(action)).second)
+        const auto [entry, inserted] = actions_.emplace(id, std::move(action));
+        if (!inserted) throw std::invalid_argument("action is already registered: " + id);
+        if (category == categories_.end())
         {
-            throw std::invalid_argument("action is already registered: " + id);
+            const auto &added = entry->second;
+            try
+            {
+                ActionCategory group({added.categoryId_, *added.categoryName_, *added.categoryName_});
+                group.automatic_ = true;
+                addCategory(std::move(group));
+            }
+            catch (...) { actions_.erase(entry); throw; }
         }
     }
 
@@ -313,10 +322,13 @@ namespace golarion
         {
             throw std::invalid_argument("action still has cost replacements: " + id);
         }
-        if (actions_.erase(id) == 0)
-        {
-            throw std::invalid_argument("action is not registered: " + id);
-        }
+        const auto action = actions_.find(id);
+        if (action == actions_.end()) throw std::invalid_argument("action is not registered: " + id);
+        const auto category = categories_.find(action->second.categoryId_);
+        actions_.erase(action);
+        if (category->second.automatic_ && std::ranges::none_of(actions_, [&](const auto &entry) {
+            return entry.second.categoryId_ == category->first;
+        })) categories_.erase(category);
     }
 
     void ActionManager::addInhibition(ActionInhibition inhibition)

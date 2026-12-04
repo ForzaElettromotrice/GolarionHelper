@@ -1,24 +1,50 @@
 #include "golarion/character/spell_cast_result.hpp"
 #include "golarion/resource/resource_manager.hpp"
 
+#include "golarion/resource/expression_parser.hpp"
+
 #include <stdexcept>
 #include <utility>
 
 namespace
 {
-    void freeze(std::string &expression, golarion::ResourceManager &caster)
+    struct CastContext
     {
-        expression = std::to_string(caster.evaluateExpression(expression));
+        golarion::ResourceManager &resources;
+        std::optional<int> casterLevel;
+    };
+
+    int evaluate(const CastContext &caster, std::string_view expression)
+    {
+        try
+        {
+            return golarion::ExpressionParser::evaluate(expression, [&](std::string_view target) {
+                if (target == "casterLevel")
+                {
+                    if (!caster.casterLevel) throw std::invalid_argument("this cast has no caster level");
+                    return *caster.casterLevel;
+                }
+                return caster.resources.targetValue(target);
+            });
+        }
+        catch (const std::logic_error &error) { throw golarion::SpellCastExportError(error.what()); }
+        catch (const std::runtime_error &error) { throw golarion::SpellCastExportError(error.what()); }
     }
 
-    void freeze(std::optional<std::string> &expression, golarion::ResourceManager &caster)
+    void freeze(std::string &expression, const CastContext &caster)
+    {
+        expression = std::to_string(evaluate(caster, expression));
+    }
+
+    void freeze(std::optional<std::string> &expression, const CastContext &caster)
     {
         if (expression) freeze(*expression, caster);
     }
 
-    template<class Effect> void freezeEffect(Effect &value, golarion::ResourceManager &caster)
+    template<class Effect> void freezeEffect(Effect &value, const CastContext &caster)
     {
         if constexpr (requires { value.expression; }) freeze(value.expression, caster);
+        if constexpr (requires { value.casterLevelExpression; }) freeze(value.casterLevelExpression, caster);
         if constexpr (requires { value.baseSpeedExpression; }) freeze(value.baseSpeedExpression, caster);
         if constexpr (requires { value.amountExpression; }) freeze(value.amountExpression, caster);
         if constexpr (requires { value.attackPenaltyExpression; }) freeze(value.attackPenaltyExpression, caster);
@@ -49,11 +75,12 @@ namespace golarion
 {
     SpellCastResult exportSpellCast(const SpellDefinition &spell, ResourceManager &caster, std::optional<MetamagicEvaluation> metamagic)
     {
-        SpellCastResult result{caster.evaluateExpression(spell.maxTargetsExpression), spell.effects, std::move(metamagic)};
+        const CastContext context{caster, metamagic ? metamagic->casterLevel : std::nullopt};
+        SpellCastResult result{evaluate(context, spell.maxTargetsExpression), spell.effects, std::move(metamagic)};
         if (result.maxTargets != -1 && result.maxTargets <= 0)
-            throw std::invalid_argument("spell maximum targets must be positive or -1");
+            throw SpellCastExportError("spell maximum targets must be positive or -1");
         for (auto &effect : result.effects)
-            std::visit([&](auto &value) { freezeEffect(value, caster); }, effect);
+            std::visit([&](auto &value) { freezeEffect(value, context); }, effect);
         return result;
     }
 }

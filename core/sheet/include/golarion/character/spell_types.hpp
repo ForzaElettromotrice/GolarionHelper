@@ -1,5 +1,8 @@
 #pragma once
 
+#include <stdexcept>
+#include <string_view>
+
 #include "golarion/character/character_class_type.hpp"
 
 #include <variant>
@@ -21,6 +24,24 @@ namespace golarion
         Universal,
         Variable
     };
+
+    inline std::string_view spellSchoolId(SpellSchool value)
+    {
+        switch (value)
+        {
+            case SpellSchool::Abjuration: return "abjuration";
+            case SpellSchool::Conjuration: return "conjuration";
+            case SpellSchool::Divination: return "divination";
+            case SpellSchool::Enchantment: return "enchantment";
+            case SpellSchool::Evocation: return "evocation";
+            case SpellSchool::Illusion: return "illusion";
+            case SpellSchool::Necromancy: return "necromancy";
+            case SpellSchool::Transmutation: return "transmutation";
+            case SpellSchool::Variable: return "variable";
+            case SpellSchool::Universal: return "universal";
+        }
+        throw std::invalid_argument("unknown SpellSchool value");
+    }
 
     enum class SpellSubschool
     {

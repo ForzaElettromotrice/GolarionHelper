@@ -432,6 +432,11 @@ namespace
 
 namespace golarion
 {
+    nlohmann::json spellSavingThrowToJson(const SpellSavingThrowDefinition &save)
+    {
+        return {{"savingThrowType", enumName(save.type)}, {"effect", enumName(save.effect)}, {"description", save.description}};
+    }
+
     nlohmann::json spellDefinitionToJson(const SpellDefinition &d)
     {
         validateSpellDefinition(d);
@@ -468,7 +473,7 @@ namespace golarion
             }, type);
         result["savingThrows"] = Json::array();
         for (const auto &save : d.savingThrows)
-            result["savingThrows"].push_back({{"savingThrowType", enumName(save.type)}, {"effect", enumName(save.effect)}, {"description", save.description}});
+            result["savingThrows"].push_back(spellSavingThrowToJson(save));
         result["effects"] = Json::array();
         result["maxTargetsExpression"] = d.maxTargetsExpression;
         for (const auto &effect : d.effects) result["effects"].push_back(effectDefinitionToJson(effect));

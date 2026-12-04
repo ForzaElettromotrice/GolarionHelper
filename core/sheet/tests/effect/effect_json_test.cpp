@@ -131,7 +131,11 @@ int main()
     assert(std::get<FeatTypeFilter>(parseSlot({{"kind", "type"}, {"featType", " combat "}}).filter).type == FeatType::Combat);
     const auto filtered = parseSlot({{"kind", "ids"}, {"featIds", {" improvedInitiative ", "other"}}});
     assert(std::get<FeatIdFilter>(filtered.filter).ids == std::vector<std::string>({"improvedInitiative", "other"}));
+    const auto restricted = parseSlot(Json::parse(R"({"kind":"ids","featIds":["skillFocus"],"allowedOptions":{"skillFocus":{"skill":["fly"]}}})"));
+    assert(std::get<FeatIdFilter>(restricted.filter).allowedOptions.at("skillFocus").at("skill") == std::vector<std::string>{"fly"});
     for (const Json &invalid : {
+        Json::parse(R"({"kind":"ids","featIds":["one"],"allowedOptions":{"other":{"skill":["fly"]}}})"),
+        Json::parse(R"({"kind":"ids","featIds":["one"],"allowedOptions":{"one":{"skill":[]}}})"),
         Json{{"kind", "unknown"}}, Json::array(),
         Json{{"kind", "any"}, {"featType", "combat"}},
         Json{{"kind", "type"}, {"featType", " "}},

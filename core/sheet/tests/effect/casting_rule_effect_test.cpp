@@ -49,6 +49,33 @@ int main()
     prepared.prepare(SpellSlotId{"slots", 3, 0}, {"fireball"});
     checkExempt();
     permitted = 1;
+    auto armor = apply(R"({"id":"x","type":"arcaneFailureContribution","armorCategory":"light","points":10})", "mail");
+    auto shield = apply(R"({"id":"x","type":"arcaneFailureContribution","armorCategory":"shield","points":5})", "shield");
+    const auto preview = [&] { return castings.arcaneFailurePercent("caster", prepared.validateConsumption({"slots", 3, 0}, {})); };
+    assert(preview() == 15);
+    auto reduce = apply(R"({"id":"x","type":"arcaneFailureAdjustment","contributionId":"mail","points":-15})", "reduce");
+    assert(preview() == 5);
+    reduce();
+    auto bardOnly = apply(R"({"id":"x","type":"arcaneFailureExemption","castingClass":"bard","armorCategory":"light"})", "bard");
+    auto bardGrant = apply(R"({"id":"x","type":"spellcastingGrant","mode":"spontaneous","spellListClass":"bard"})", "bardCasting");
+    auto clericGrant = apply(R"({"id":"x","type":"spellcastingGrant","mode":"prepared","spellListClass":"cleric"})", "clericCasting");
+    const auto snapshot = castings.toView();
+    for (const auto &casting : snapshot.castings)
+    {
+        if (casting.id == "bardCasting") assert(casting.somaticFailurePercent == 5);
+        if (casting.id == "clericCasting") assert(casting.somaticFailurePercent == 0);
+    }
+    assert(preview() == 15);
+    clericGrant(); bardGrant(); bardOnly();
+    auto immunity = apply(R"({"id":"x","type":"arcaneFailureExemption","armorCategory":"light"})", "ignoreArmor");
+    assert(preview() == 5);
+    immunity();
+    auto total = apply(R"({"id":"x","type":"arcaneFailureAdjustment","points":-20})", "total");
+    assert(preview() == 0);
+    total();
+    auto increase = apply(R"({"id":"x","type":"arcaneFailureAdjustment","points":100})", "increase");
+    assert(preview() == 100);
+    increase();
     auto preserved = apply(R"({"id":"x","type":"consumptionExemption","castingId":"caster","filter":{"spellIds":["fireball"]}})", "preserve");
     prepared.consume({"slots", 3, 0});
     prepared.consume({"slots", 3, 0});
@@ -84,6 +111,11 @@ int main()
     rejects([&] { flex.consume({"slots", 4, 0}, {{"preparations", 4, 0}, {{MetamagicType::Still, "still", {}}}, "mix"}); });
     assert(pool->remaining() == 1 && flex.toData().consumedSlots.empty());
     pool->refill();
+    assert(castings.arcaneFailurePercent("flex", flex.validateConsumption({"slots", 4, 0}, {{"preparations", 4, 0}})) == 15);
+    assert(castings.arcaneFailurePercent("flex", flex.validateConsumption({"slots", 4, 0},
+        {{"preparations", 4, 0}, {{MetamagicType::Still, "still", {}}}, "mix"})) == 0);
+    assert(pool->remaining() == 3 && flex.toData().consumedSlots.empty());
+    armor(); shield();
     flex.consume({"slots", 4, 0}, {{"preparations", 4, 0}, {{MetamagicType::Still, "still", {}}}, "mix"});
     assert(pool->remaining() == 1);
     mixing(); still(); silent(); preparationSlots(); flexibleSlots(); flexibleGrant();

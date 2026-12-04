@@ -6,6 +6,9 @@
 #include "golarion/character/archetype_definition_catalog.hpp"
 #include "golarion/character/archetype_definition_json.hpp"
 #include "golarion/character/spellcasting.hpp"
+#include "golarion/character/spontaneous_spellcasting.hpp"
+
+#include "golarion/persistence/json.hpp"
 
 #include <nlohmann/json.hpp>
 
@@ -46,7 +49,9 @@ namespace
         Skills skills{resources};
         SavingThrows saves{resources};
         SpecialDefenses defenses{resources};
+        Senses senses{resources};
         Movement movement{resources};
+        Enhancements enhancements{resources};
         CarryingCapacity capacity{resources};
         Encumbrance encumbrance{resources, capacity};
         SizeManager size{resources};
@@ -210,6 +215,260 @@ namespace
             for (const auto &[level, count] : pool.dailyCapacityByLevel) result[level] += count;
         }
         return result;
+    }
+
+    void checkSorcererBonusSlots()
+    {
+        Runtime runtime;
+        auto &charisma = runtime.abilities[5];
+        const auto &definition = ClassDefinitionManager::instance().get(CharacterClassType::Sorcerer);
+        CharacterClass character(runtime.resources, "sorcerer", definition, 4);
+        const auto castingId = runtime.castings.toView().castings.front().id;
+        auto &casting = dynamic_cast<SpontaneousSpellcasting &>(runtime.castings.get(castingId));
+        charisma.setBaseValue(11);
+        assert((capacities(casting) == std::map<int, int>{{1, 6}, {2, 3}}));
+        charisma.setBaseValue(18);
+        assert((capacities(casting) == std::map<int, int>{{1, 7}, {2, 4}}));
+        runtime.resources.addToCollection(repertoireGrantsResource(castingId), SpellRepertoireGrant{"gift", "Test", {"mageArmor"}});
+        runtime.resources.addToCollection(spellSlotsResource(castingId), SpellSlotGrant{"test.second", "Test", {{2, 1}}});
+        const SpellSlotId higherSlot{"test.second", 2, 0};
+        const auto metamagic = castingMetamagicGrantsResource(castingId);
+        runtime.resources.addToCollection(metamagic, MetamagicGrant{"heighten", "Test", MetamagicType::Heighten});
+        const SpontaneousSpellConsumptionDefinition heightened{"mageArmor", {{MetamagicType::Heighten, "heighten", HeightenMetamagicOptions{2}}}};
+        charisma.setBaseValue(11);
+        assert(runtime.castings.toView().castings.front().baseCasterLevel == 4);
+        assert(casting.validateConsumption(higherSlot, {"mageArmor"}).casterLevel == 4);
+        assert(casting.validateConsumption(higherSlot, {"mageArmor"}).effectiveSpellLevel == 1);
+        try { casting.consume(higherSlot, heightened); assert(false); }
+        catch (const std::invalid_argument &) {}
+        charisma.setBaseValue(12);
+        assert(casting.consume(higherSlot, heightened).metamagic->effectiveSpellLevel == 2);
+        runtime.resources.removeFromCollection(metamagic, "heighten");
+        runtime.resources.removeFromCollection(spellSlotsResource(castingId), "test.second");
+        charisma.setBaseValue(18);
+        const auto pools = casting.slotPools();
+        const auto bonus = std::ranges::find_if(pools, [](const auto &entry) {
+            return entry.second.bonusSlotAbility == AbilityType::Charisma && entry.second.dailyCapacityByLevel.contains(1);
+        });
+        assert(bonus != pools.end());
+        const SpellSlotId first{bonus->first, 1, 0}, second{bonus->first, 1, 1};
+        casting.consume(first, {"mageArmor"});
+        charisma.setBaseValue(20);
+        assert(casting.slotState(first) == SpontaneousSpellSlotState::Consumed);
+        casting.consume(second, {"mageArmor"});
+        charisma.setBaseValue(18);
+        bool unavailable = false;
+        try { static_cast<void>(casting.slotState(second)); }
+        catch (const std::invalid_argument &) { unavailable = true; }
+        assert(unavailable);
+        const auto saved = casting.toData();
+        casting.load({});
+        casting.load(saved);
+        character.setLevel(6);
+        CharacterClass fighter(runtime.resources, "fighter", ClassDefinitionManager::instance().get(CharacterClassType::Fighter), 2);
+        runtime.level = character.level() + fighter.level();
+        assert(runtime.resources.targetValue("level") == 8);
+        assert(runtime.castings.toView().castings.front().baseCasterLevel == 6);
+        assert((capacities(casting) == std::map<int, int>{{1, 7}, {2, 6}, {3, 4}}));
+        charisma.setBaseValue(20);
+        assert(casting.slotState(second) == SpontaneousSpellSlotState::Consumed);
+        casting.load({});
+        assert(casting.slotState(first) == SpontaneousSpellSlotState::Free);
+        character.setLevel(20);
+        charisma.setBaseValue(30);
+        assert((capacities(casting) == std::map<int, int>{{1, 9}, {2, 9}, {3, 8}, {4, 8}, {5, 8}, {6, 8}, {7, 7}, {8, 7}, {9, 7}}));
+        runtime.resources.removeFromCollection(repertoireGrantsResource(castingId), "gift");
+    }
+
+    void checkDraconicBreath()
+    {
+        Runtime runtime;
+        const auto &definition = ClassDefinitionManager::instance().get(CharacterClassType::Sorcerer);
+        CharacterClass character(runtime.resources, "sorcerer", definition, 8);
+        character.selectOption({"sorcerer.bloodlineSelection.level1", "bloodline", "option.52738a346e80"});
+        const auto checkBloodlineSpell = [&](int level, const std::string &spellId, int spellLevel) {
+            runtime.abilities[5].setBaseValue(9 + spellLevel);
+            character.setLevel(level - 1);
+            const auto before = runtime.castings.toView().castings.at(0);
+            assert(std::ranges::count(before.repertoire, spellId) == 0);
+            character.setLevel(level);
+            const auto granted = runtime.castings.toView().castings.at(0);
+            assert(std::ranges::count(granted.repertoire, spellId) == 1);
+            assert(granted.repertoireDetails.selections.empty());
+            for (const auto &quota : granted.repertoireDetails.quotas)
+                assert(quota.remainingByLevel == quota.grant.capacityByLevel);
+            auto &casting = dynamic_cast<SpontaneousSpellcasting &>(runtime.castings.get(granted.id));
+            const auto &pools = casting.slotPools();
+            const auto pool = std::ranges::find_if(pools, [&](const auto &entry) {
+                const auto found = entry.second.dailyCapacityByLevel.find(spellLevel);
+                return !entry.second.bonusSlotAbility && found != entry.second.dailyCapacityByLevel.end() && found->second > 0;
+            });
+            assert(pool != pools.end());
+            const SpellSlotId slot{pool->first, spellLevel, 0};
+            assert(granted.castingAbility == AbilityType::Charisma && granted.castingAbilityScore == 9 + spellLevel);
+            try { casting.validateConsumption(slot, {spellId}); assert(false); }
+            catch (const std::invalid_argument &) {}
+            try { casting.consume(slot, {spellId}); assert(false); }
+            catch (const std::invalid_argument &) {}
+            assert(casting.slotState(slot) == SpontaneousSpellSlotState::Free);
+            runtime.abilities[5].setBaseValue(10 + spellLevel);
+            assert(!casting.consume(slot, {spellId}).effects.empty());
+            assert(casting.slotState(slot) == SpontaneousSpellSlotState::Consumed);
+        };
+        const std::vector<std::string> bloodlineSpells{"mageArmor", "resistEnergy", "fly", "fear", "spellResistance",
+            "formOfTheDragonI", "formOfTheDragonII", "formOfTheDragonIII", "wish"};
+        int spellLevel = 0;
+        for (const auto &spell : bloodlineSpells)
+        {
+            ++spellLevel;
+            checkBloodlineSpell(2 * spellLevel + 1, spell, spellLevel);
+        }
+        const auto bonusSlots = [&] {
+            std::vector<std::string> ids;
+            for (const auto &slot : runtime.feats.toView().slots)
+                if (slot.available && slot.allowedOptions.contains("skillFocus")) ids.push_back(slot.id);
+            return ids;
+        };
+        for (const auto &[level, count] : {std::pair{6, 0}, {7, 1}, {12, 1}, {13, 2}, {18, 2}, {19, 3}})
+        {
+            character.setLevel(level);
+            assert(bonusSlots().size() == static_cast<std::size_t>(count));
+        }
+        const auto slots = bonusSlots();
+        auto rejectsFocus = [&](const std::string &slot, const std::string &skill) {
+            try { runtime.feats.selectFeat(slot, "skillFocus", {{"skill", {skill}}}); }
+            catch (const std::invalid_argument &) { return true; }
+            return false;
+        };
+        assert(rejectsFocus(slots[0], "perception"));
+        runtime.feats.setLevel(1);
+        runtime.feats.selectFeat("base.feat.level1", "skillFocus", {{"skill", {"perception"}}});
+        runtime.feats.selectFeat(slots[0], "skillFocus", {{"skill", {"fly"}}});
+        assert(rejectsFocus(slots[1], "fly"));
+        runtime.feats.selectFeat(slots[1], "skillFocus", {{"skill", {"knowledge.arcana"}}});
+        const auto view = character.toView();
+        std::string acquisitionId;
+        for (const auto &feature : view.features)
+            for (const auto &stage : feature.acquisitions)
+                for (const auto &choice : stage.choices)
+                    if (choice.id == "dragonAncestor") acquisitionId = stage.id;
+        assert(!acquisitionId.empty());
+        const ClassOptionDefinition ancestor{acquisitionId, "dragonAncestor", "brass"};
+        character.selectOption(ancestor);
+        const auto checkResistances = [&](int level, int armor, int resistance) {
+            character.setLevel(level);
+            assert(runtime.resources.modifierTotal("armorClass.solid") == armor);
+            const auto energies = runtime.defenses.toView().energyResistances;
+            if (resistance == 0) { assert(energies.empty()); return; }
+            assert(energies.size() == 1 && energies.front().energy == DamageType::Fire);
+            assert(energies.front().effectiveValue == resistance);
+        };
+        checkResistances(2, 0, 0);
+        checkResistances(3, 1, 5);
+        checkResistances(9, 2, 10);
+        checkResistances(15, 4, 10);
+        runtime.resources.addModifier("armorClass.solid", Modifier({.type = ModifierType::Bonus, .source = "Scaglie",
+            .description = "Armatura naturale", .bonusType = BonusType::NaturalArmor, .expression = "1"}));
+        checkResistances(15, 4, 10);
+        checkResistances(8, 1, 5);
+        assert(runtime.actions.toView().categories.size() == 5);
+        character.setLevel(9, 6);
+        const auto actions = runtime.actions.toView();
+        const auto group = std::ranges::find(actions.categories, "class.sorcerer", &ActionCategoryView::id);
+        assert(group != actions.categories.end() && group->name == "Stregone" && group->actions.size() == 1);
+        const auto &breath = group->actions.front();
+        assert(breath.name == "Soffio" && breath.effectiveCost == ActionCost::Standard);
+        assert(breath.description.find("Linea di 18 m") != std::string::npos && breath.description.find("fuoco") != std::string::npos);
+        character.setLevel(14);
+        assert(runtime.enhancements.toView().groups.empty());
+        character.setLevel(15);
+        const auto wings = runtime.enhancements.toView().groups;
+        assert(wings.size() == 1 && wings.front().name == "Ali" && !wings.front().active);
+        const auto wingsId = wings.front().id;
+        assert(runtime.movement.toView().grants.empty());
+        runtime.enhancements.setGroupActive(wingsId, true);
+        const auto flight = runtime.movement.toView().grants;
+        assert(flight.size() == 1 && flight.front().type == MovementType::Fly && flight.front().effectiveUnits == 12);
+        assert(flight.front().maneuverability == Maneuverability::Average);
+        runtime.enhancements.setGroupActive(wingsId, false);
+        assert(runtime.movement.toView().grants.empty());
+        runtime.enhancements.setGroupActive(wingsId, true);
+        character.setLevel(19);
+        auto save = CharacterSheet().toSaveData();
+        save.classes.classes.push_back(character.toData());
+        save.enhancements = runtime.enhancements.toData();
+        save.spellcastings = runtime.castings.toData();
+        CharacterSheet reopened(persistence::fromJson(persistence::toJson(save)), ClassDefinitionManager::instance());
+        assert(reopened.toView().enhancements.groups.front().active);
+        assert(reopened.toView().movement.grants.front().effectiveUnits == 12);
+        Runtime restored;
+        CharacterClass loaded(restored.resources, "sorcerer", definition, 0);
+        loaded.load(character.toData());
+        const auto restoredActions = restored.actions.toView();
+        const auto restoredGroup = std::ranges::find(restoredActions.categories, "class.sorcerer", &ActionCategoryView::id);
+        assert(restoredGroup != restoredActions.categories.end() && restoredGroup->actions.size() == 3);
+        for (const auto &[name, cost] : {std::pair{"Spiegare le ali", ActionCost::Standard}, std::pair{"Ritrarre le ali", ActionCost::Free}})
+        {
+            const auto action = std::ranges::find(restoredGroup->actions, name, &ActionView::name);
+            assert(action != restoredGroup->actions.end() && action->effectiveCost == cost);
+        }
+        for (const auto &spell : bloodlineSpells)
+            assert(std::ranges::count(restored.castings.toView().castings.at(0).repertoire, spell) == 1);
+        character.setLevel(8);
+        assert(runtime.enhancements.toView().groups.empty() && runtime.movement.toView().grants.empty());
+        assert(runtime.actions.toView().categories.size() == 5);
+        character.setLevel(9, 6);
+        const auto checkClaws = [&](int die, bool energy) {
+            const auto strikes = runtime.strikes.toView().strikes;
+            assert(strikes.size() == 2);
+            for (const auto &strike : strikes)
+            {
+                assert(strike.naturalAttackClassification == NaturalAttackClassification::Primary);
+                assert(strike.damageAbilityRule == DamageAbilityRule::Full);
+                assert(strike.damageComponents.at(0).effectiveDice.dieSize == die);
+                assert(strike.damageComponents.size() == (energy ? 2u : 1u));
+                if (energy) assert(strike.damageComponents.at(1).types == std::vector<DamageType>{DamageType::Fire});
+            }
+        };
+        checkClaws(6, false);
+        character.setLevel(6);
+        checkClaws(4, false);
+        runtime.resources.addToCollection(SizeBaseResource, SizeBase({"small", "Taglia", SizeCategory::Small}));
+        checkClaws(3, false);
+        character.setLevel(11);
+        checkClaws(4, true);
+        runtime.resources.removeFromCollection(SizeBaseResource, "small");
+        checkClaws(6, true);
+        character.unselectOption(ancestor);
+        assert(runtime.defenses.toView().energyResistances.empty());
+        assert(runtime.resources.modifierTotal("armorClass.solid") == 2);
+        checkClaws(6, false);
+        character.setLevel(19);
+        assert(runtime.defenses.toView().immunities.empty() && runtime.senses.toView().empty());
+        character.setLevel(20);
+        const auto senses = runtime.senses.toView();
+        assert(senses.size() == 1 && senses.at(SenseType::Blindsense).size() == 1);
+        assert(senses.at(SenseType::Blindsense).front().rangeUnits == 12);
+        for (const auto &[dragon, energy] : {std::pair{"white", "cold"}, {"blue", "electricity"}, {"black", "acid"}, {"red", "fire"},
+                 {"green", "acid"}, {"silver", "cold"}, {"bronze", "electricity"}, {"gold", "fire"}, {"brass", "fire"}, {"copper", "acid"}})
+        {
+            const ClassOptionDefinition choice{acquisitionId, "dragonAncestor", dragon};
+            character.selectOption(choice);
+            std::set<std::string> targets;
+            for (const auto &immunity : runtime.defenses.toView().immunities) targets.insert(immunity.targetId);
+            assert((targets == std::set<std::string>{"paralysis", "sleep", std::string("damage.") + energy}));
+            character.unselectOption(choice);
+        }
+        character.selectOption(ancestor);
+        character.setLevel(19);
+        assert(runtime.defenses.toView().immunities.empty() && runtime.senses.toView().empty());
+        character.setLevel(20);
+        character.unselectOption({"sorcerer.bloodlineSelection.level1", "bloodline", "option.52738a346e80"});
+        for (const auto &spell : bloodlineSpells)
+            assert(std::ranges::count(runtime.castings.toView().castings.at(0).repertoire, spell) == 0);
+        assert(runtime.defenses.toView().immunities.empty() && runtime.senses.toView().empty());
+        assert(runtime.strikes.toView().strikes.empty());
+        assert(runtime.actions.toView().categories.size() == 5);
     }
 
     void checkExamples()
@@ -587,6 +846,8 @@ int main()
         checkOptionLifecycle(definition);
     }
     assert(!types.contains(CharacterClassType::Adept));
+    checkSorcererBonusSlots();
+    checkDraconicBreath();
     checkExamples();
     checkMulticlassCasting();
     checkArchetypes();

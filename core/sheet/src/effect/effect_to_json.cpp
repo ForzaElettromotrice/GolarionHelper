@@ -14,7 +14,12 @@ namespace golarion
                 using T = std::decay_t<decltype(entry)>;
                 if constexpr (std::is_same_v<T, AnyFeat>) return {{"kind", "any"}};
                 else if constexpr (std::is_same_v<T, FeatTypeFilter>) return {{"kind", "type"}, {"featType", enumName(entry.type)}};
-                else return {{"kind", "ids"}, {"featIds", entry.ids}};
+                else
+                {
+                    Json result{{"kind", "ids"}, {"featIds", entry.ids}};
+                    if (!entry.allowedOptions.empty()) result["allowedOptions"] = entry.allowedOptions;
+                    return result;
+                }
             }, filter);
         }
     }
@@ -57,6 +62,8 @@ namespace golarion
                 put(j, "handUsage", entry.handUsage); put(j, "routineId", entry.routineId); put(j, "slotId", entry.slotId);
                 j["requirements"] = requirements(entry.requirements);
             }
+            else if constexpr (std::is_same_v<T, FeatGrantEffectDefinition>)
+            { j["type"] = "featGrant"; j["featId"] = entry.featId; }
             else if constexpr (std::is_same_v<T, FeatSlotGrantEffectDefinition>)
             {
                 j["type"] = "featSlotGrant";
@@ -75,9 +82,18 @@ namespace golarion
                 { put(j["usage"], "poolId", entry.poolId); j["usage"]["cost"] = entry.cost; }
             }
             else if constexpr (std::is_same_v<T, SpellcastingGrantEffectDefinition>)
-            { j["type"] = "spellcastingGrant"; put(j, "mode", entry.mode); put(j, "spellListClass", entry.spellListClass); }
+            { j["type"] = "spellcastingGrant"; put(j, "mode", entry.mode); put(j, "spellListClass", entry.spellListClass); put(j, "castingAbility", entry.castingAbility); put(j, "casterLevelExpression", entry.casterLevelExpression); }
             else if constexpr (std::is_same_v<T, SpellSlotGrantEffectDefinition>)
             {
+                if (entry.bonusSlotAbility || entry.usesCastingAbility)
+                {
+                    if (entry.dailyCapacityByLevel.size() != 1 || entry.pool != SpellSlotPoolType::Casting || entry.allowedSpellIds)
+                        throw std::invalid_argument("invalid ability bonus spell slot grant");
+                    j["type"] = "abilityBonusSpellSlots"; j["castingId"] = entry.castingId;
+                    put(j, "ability", entry.bonusSlotAbility);
+                    j["spellLevel"] = entry.dailyCapacityByLevel.begin()->first;
+                    return j;
+                }
                 j["type"] = "spellSlotGrant"; j["castingId"] = entry.castingId; put(j, "pool", entry.pool);
                 put(j, "allowedSpellIds", entry.allowedSpellIds); j["slots"] = Json::array();
                 for (const auto &[level, capacity] : entry.dailyCapacityByLevel) j["slots"].push_back({{"level", level}, {"capacity", capacity}});
@@ -89,7 +105,10 @@ namespace golarion
                 for (const auto &[level, capacity] : entry.capacityByLevel) j["quotas"].push_back({{"level", level}, {"capacity", capacity}});
             }
             else if constexpr (std::is_same_v<T, SpellRepertoireGrantEffectDefinition>)
-            { j["type"] = "spellRepertoireGrant"; j["castingId"] = entry.castingId; j["spellIds"] = entry.spellIds; }
+            {
+                j["type"] = "spellRepertoireGrant"; j["castingId"] = entry.castingId; j["spellIds"] = entry.spellIds;
+                if (entry.offListLevel) j["offListLevel"] = *entry.offListLevel;
+            }
             else if constexpr (std::is_same_v<T, SpellRepertoireListEffectDefinition>)
             { j["type"] = "spellRepertoireList"; j["castingId"] = entry.castingId; }
             else if constexpr (std::is_same_v<T, FavoredClassGrantEffectDefinition>)

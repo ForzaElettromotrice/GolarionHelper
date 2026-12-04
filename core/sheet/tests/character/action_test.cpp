@@ -79,6 +79,23 @@ int main()
     assert(!actionManager.actionView("base.castSpell").has_value());
     assert(!actionManager.actionView("base.activateMagicItem").has_value());
 
+    const auto grantAction = [&](std::string id, std::string group) {
+        resourceManager.addToCollection(ActionGrantsResource, Action({std::move(id), "Stirpe", std::move(group),
+            "Potere", "Capacità di classe", ActionCost::Standard, {}, "Stregone"}));
+    };
+    grantAction("breath", "class.sorcerer");
+    grantAction("power", "class.sorcerer");
+    assert(actionManager.toView().categories.size() == 6);
+    assert(findCategory(actionManager.toView(), "class.sorcerer").actions.size() == 2);
+    assert(throwsInvalidArgument([&] { grantAction("power", "unused"); }));
+    resourceManager.removeFromCollection(ActionGrantsResource, "breath");
+    assert(findCategory(actionManager.toView(), "class.sorcerer").actions.size() == 1);
+    resourceManager.removeFromCollection(ActionGrantsResource, "power");
+    assert(actionManager.toView().categories.size() == 5);
+    grantAction("power", "base");
+    resourceManager.removeFromCollection(ActionGrantsResource, "power");
+    assert(findCategory(actionManager.toView(), "base").name == "Base");
+
     resourceManager.addToCollection(ActionCategoriesResource, ActionCategory(ActionCategoryDefinition{
         .id = "hexes",
         .source = "Fattucchiere",

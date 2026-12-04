@@ -32,9 +32,11 @@ namespace golarion
         return source(groupId) + key(normalize(effectId));
     }
 
-    EnhancementGroup::EnhancementGroup(ResourceManager &resources, EnhancementGroupDefinition definition)
-        : resources_(resources), data_{normalize(definition.id), normalize(definition.name), {}, false, std::move(definition.description), std::move(definition.origin)}
+    EnhancementGroup::EnhancementGroup(ResourceManager &resources, EnhancementGroupDefinition definition, std::function<std::string(std::string_view)> effectInstanceId)
+        : resources_(resources), data_{normalize(definition.id), normalize(definition.name), {}, false, std::move(definition.description), std::move(definition.origin)},
+          effectInstanceId_(std::move(effectInstanceId))
     {
+        if (!effectInstanceId_) effectInstanceId_ = [this](std::string_view id) { return enhancementEffectId(data_.id, id); };
         if (data_.origin)
         {
             switch (data_.origin->type)
@@ -71,7 +73,7 @@ namespace golarion
         {
             for (const auto &effect : data_.enhancements)
             {
-                auto apply = compileEffect(effect, {enhancementEffectId(data_.id, effectId(effect)), source(data_.id)});
+                auto apply = compileEffect(effect, {effectInstanceId_(effectId(effect)), source(data_.id)});
                 cleanups_.push_back(apply(resources_));
                 numericValue(effect, resources_);
             }
@@ -105,7 +107,7 @@ namespace golarion
         const auto id = effectId(definition);
         if (std::ranges::any_of(data_.enhancements, [&](const auto &entry) { return effectId(entry) == id; }))
             throw std::invalid_argument("duplicate enhancement ID: " + id);
-        compileEffect(definition, {enhancementEffectId(data_.id, id), source(data_.id)});
+        compileEffect(definition, {effectInstanceId_(id), source(data_.id)});
         data_.enhancements.push_back(std::move(definition));
     }
 
@@ -128,8 +130,31 @@ namespace golarion
         return view;
     }
 
-    Enhancements::Enhancements(ResourceManager &resources) : resources_(resources) {}
-    Enhancements::~Enhancements() { while (!groups_.empty()) groups_.pop_back(); }
+    Enhancements::Enhancements(ResourceManager &resources) : resources_(resources)
+    {
+        resources_.registerCollectionResource<EnhancementGroupDefinition>(ClassEnhancementsResource,
+            [this](EnhancementGroupDefinition group) { insertGroup(std::move(group), {}, GroupOwner::Class); },
+            [this](std::string_view id) {
+                const auto found = std::ranges::find(groups_, id, &Group::id);
+                if (found == groups_.end() || found->owner != GroupOwner::Class) throw std::invalid_argument("unknown class enhancement group");
+                groups_.erase(found);
+            });
+    }
+    Enhancements::~Enhancements()
+    {
+        while (!groups_.empty()) groups_.pop_back();
+        resources_.unregisterCollectionResource(ClassEnhancementsResource);
+    }
+
+    void Enhancements::restoreActiveClassGroups(const std::vector<std::string> &ids)
+    {
+        for (const auto &id : ids)
+        {
+            const auto found = std::ranges::find(groups_, id, &Group::id);
+            if (found == groups_.end() || found->owner != GroupOwner::Class) throw std::invalid_argument("unknown saved class enhancement group");
+            found->instance->setActive(true);
+        }
+    }
 
     EnhancementGroup &Enhancements::group(std::string_view id)
     {
@@ -141,18 +166,44 @@ namespace golarion
 
     void Enhancements::addGroup(EnhancementGroupDefinition definition)
     {
+        insertGroup(std::move(definition), {}, GroupOwner::Independent);
+    }
+
+    EffectCleanup Enhancements::grantGroup(EnhancementGroupDefinition definition, std::function<std::string(std::string_view)> effectInstanceId)
+    {
+        EffectCleanup cleanup = [this, id = normalize(definition.id)] { groups_.erase(std::ranges::find(groups_, id, &Group::id)); };
+        insertGroup(std::move(definition), std::move(effectInstanceId), GroupOwner::Race);
+        return cleanup;
+    }
+
+    bool Enhancements::groupActive(std::string_view id) const
+    {
+        const auto found = std::ranges::find(groups_, id, &Group::id);
+        if (found == groups_.end()) throw std::invalid_argument("unknown enhancement group ID");
+        return found->instance->active();
+    }
+
+    void Enhancements::clearIndependentGroups()
+    {
+        for (auto index = groups_.size(); index > 0; --index)
+            if (groups_[index - 1].owner == GroupOwner::Independent) groups_.erase(groups_.begin() + (index - 1));
+    }
+
+    void Enhancements::insertGroup(EnhancementGroupDefinition definition, std::function<std::string(std::string_view)> effectInstanceId, GroupOwner owner)
+    {
         const auto id = normalize(definition.id);
         if (std::ranges::find(groups_, id, &Group::id) != groups_.end()) throw std::invalid_argument("duplicate enhancement group ID");
         groups_.reserve(groups_.size() + 1);
-        auto instance = std::make_unique<EnhancementGroup>(resources_, std::move(definition));
-        groups_.push_back({id, std::move(instance)});
+        auto instance = std::make_unique<EnhancementGroup>(resources_, std::move(definition), std::move(effectInstanceId));
+        groups_.push_back({id, std::move(instance), owner});
     }
 
     void Enhancements::removeGroup(std::string_view id)
     {
-        group(id).setActive(false);
-        const auto normalized = normalize(id);
-        groups_.erase(std::ranges::find(groups_, normalized, &Group::id));
+        const auto found = std::ranges::find(groups_, normalize(id), &Group::id);
+        if (found == groups_.end()) throw std::invalid_argument("unknown enhancement group ID");
+        if (found->owner != GroupOwner::Independent) throw std::invalid_argument("cannot remove a granted enhancement group");
+        groups_.erase(found);
     }
     void Enhancements::add(std::string_view groupId, EffectDefinition definition) { group(groupId).add(std::move(definition)); }
     void Enhancements::remove(std::string_view groupId, std::string_view id) { group(groupId).remove(id); }
@@ -161,7 +212,11 @@ namespace golarion
     EnhancementsData Enhancements::toData() const
     {
         EnhancementsData data;
-        for (const auto &group : groups_) data.groups.push_back(group.instance->toData());
+        for (const auto &group : groups_)
+        {
+            if (group.owner == GroupOwner::Independent) data.groups.push_back(group.instance->toData());
+            else if (group.owner == GroupOwner::Class && group.instance->active()) data.activeClassGroups.push_back(group.id);
+        }
         return data;
     }
 

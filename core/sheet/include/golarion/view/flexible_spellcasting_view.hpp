@@ -26,5 +26,6 @@ namespace golarion
         std::vector<SpontaneousSpellSlotGroupView> slotGroups;
         std::vector<MetamagicGrantView> metamagic{};
         std::vector<MetamagicMixingPermissionView> mixingPermissions{};
+        bool atWillCantrips = false;
     };
 }

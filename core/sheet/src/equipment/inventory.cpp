@@ -693,7 +693,8 @@ namespace golarion
             .items = std::move(itemViews),
             .containers = std::move(containerViews),
             .equipmentSlots = std::move(equipmentSlotViews),
-            .money = money_.toView()
+            .money = money_.toView(),
+            .armorProficiencies = *equipment_.armorProficiencies_
         };
     }
 

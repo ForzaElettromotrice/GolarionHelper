@@ -128,7 +128,7 @@ namespace golarion
                     {
                         originalAcquisitions[definition.type][id(feature.at("id"))].insert(id(stage.at("id")));
                         const auto effects = stage.value("effects", Json::array());
-                        if (stage.value("choices", Json::array()).empty() && std::all_of(effects.begin(), effects.end(), [](const auto &effect) { return effect.at("type") == "reminder"; }))
+                        if (!stage.contains("enhancement") && stage.value("choices", Json::array()).empty() && std::all_of(effects.begin(), effects.end(), [](const auto &effect) { return effect.at("type") == "reminder"; }))
                             manualAcquisitions[definition.type].insert(id(stage.at("id")));
                     });
             }

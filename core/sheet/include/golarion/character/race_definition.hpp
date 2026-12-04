@@ -1,6 +1,6 @@
 #pragma once
 
-#include "golarion/effect/effect_definition.hpp"
+#include "golarion/character/enhancement_definition.hpp"
 
 #include <cstddef>
 #include <string>
@@ -32,6 +32,7 @@ namespace golarion
         std::vector<EffectDefinition> effects{};
         std::vector<RacialChoiceDefinition> choices{};
         std::vector<std::string> replaces{};
+        std::optional<AbilityEnhancementDefinition> enhancement{};
     };
 
     struct RaceDefinition

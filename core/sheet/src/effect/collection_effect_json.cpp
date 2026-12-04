@@ -154,6 +154,30 @@ namespace golarion
             compileCollectionEffect(result, {id, source});
             return result;
         };
+        if (type == "arcaneFailureContribution" || type == "arcaneFailureAdjustment" || type == "arcaneFailureExemption")
+        {
+            using Op = ArcaneFailureOperation;
+            const auto operation = type == "arcaneFailureContribution" ? Op::Contribution
+                : type == "arcaneFailureAdjustment" ? Op::Adjustment : Op::Exemption;
+            if (j.contains("points") != (operation != Op::Exemption))
+                throw std::invalid_argument("invalid points field for arcane failure rule");
+            ArcaneFailureRule rule{id, source, operation, integer(j, "points", 0), {}, {}, optionalText(j, "contributionId")};
+            if (j.contains("armorCategory")) rule.armorCategory = armorProficiencyFromId(text(j, "armorCategory"));
+            if (j.contains("castingClass")) rule.castingClass = characterClassFromId(text(j, "castingClass"));
+            return finish(std::move(rule));
+        }
+        if (type == "proficiencyGrant")
+        {
+            if (j.contains("armorCategory"))
+            {
+                if (j.contains("weaponCategory") || j.contains("weaponId")) throw std::invalid_argument("proficiency grant requires exactly one target");
+                return finish(ArmorProficiencyGrant{id, source, armorProficiencyFromId(text(j, "armorCategory"))});
+            }
+            if (j.contains("weaponCategory") == j.contains("weaponId"))
+                throw std::invalid_argument("proficiency grant requires either a weapon category or a weapon ID");
+            if (j.contains("weaponId")) return finish(ProficiencyGrant{id, source, text(j, "weaponId")});
+            return finish(ProficiencyGrant{id, source, weaponCategoryFromId(text(j, "weaponCategory"))});
+        }
         if (type == "senseGrant")
         {
             std::optional<int> range;
@@ -216,7 +240,7 @@ namespace golarion
         if (type == "combatManeuverAbilityReplacement") return finish(CombatManeuverAbilityReplacementDefinition{id, source, text(j, "resource"), ability(j)});
         if (type == "combatManeuverDexteritySuppression") return finish(CombatManeuverDefenseDexteritySuppressionDefinition{id, source});
         if (type == "actionCategory") return finish(ActionCategoryDefinition{id, source, text(j, "name")});
-        if (type == "actionGrant") return finish(ActionDefinition{id, source, text(j, "categoryId"), text(j, "name"), text(j, "description"), actionCost(j), strings(j, "tags")});
+        if (type == "actionGrant") return finish(ActionDefinition{id, source, text(j, "categoryId"), text(j, "name"), text(j, "description"), actionCost(j), strings(j, "tags"), optionalText(j, "categoryName")});
         if (type == "actionNote") return finish(ActionNoteDefinition{id, source, text(j, "actionId"), text(j, "text")});
         if (type == "actionCostReplacement") return finish(ActionCostReplacementDefinition{id, source, text(j, "actionId"), actionCost(j)});
         if (type == "actionInhibition")
@@ -231,7 +255,7 @@ namespace golarion
         if (type == "damageAbilityReplacement") return finish(DamageAbilityReplacementDefinition{id, source, text(j, "resource"), ability(j)});
         if (type == "attackRequirement") return finish(AttackRequirementDefinition{id, source, text(j, "resource"), Requirement(text(j, "expression"), text(j, "failureReason")), optionalText(j, "condition")});
         if (type == "attackDefenseReplacement") return finish(AttackDefenseReplacementDefinition{id, source, text(j, "resource"), defense(j), optionalText(j, "condition")});
-        if (type == "damageComponentGrant") return finish(DamageComponentGrantDefinition{id, source, text(j, "resource"), damageComponent(j.at("component"))});
+        if (type == "damageComponentGrant") return finish(DamageComponentGrantDefinition{id, source, text(j, "resource"), damageComponent(j.at("component")), optionalText(j, "requiredBaseComponentId")});
         if (type == "criticalAdjustment")
         {
             using E = CriticalAdjustmentType;
@@ -273,9 +297,12 @@ namespace golarion
                 .usageChannels = strings(j, "usageChannels"), .damageAbility = ability(j), .damageAbilityRule = damageAbilityRule(j),
                 .criticalThreatMinimum = integer(j, "criticalThreatMinimum", 20), .criticalMultiplier = integer(j, "criticalMultiplier", 2),
                 .requirements = requirements(j)};
+            strike.preferredForChannel = j.value("preferredForChannel", false);
             for (const auto &tag : strings(j, "tags")) strike.tags.push_back(enumeration<AttackTag>(Json{{"tag", tag}}, "tag", {
                 {"weapon", AttackTag::Weapon}, {"thrown", AttackTag::Thrown}, {"projectile", AttackTag::Projectile}, {"natural", AttackTag::Natural}, {"unarmed", AttackTag::Unarmed}}));
             if (j.contains("naturalAttackClassification")) strike.naturalAttackClassification = enumeration<NaturalAttackClassification>(j, "naturalAttackClassification", {{"primary", NaturalAttackClassification::Primary}, {"secondary", NaturalAttackClassification::Secondary}});
+            if (j.contains("weaponId") || j.contains("weaponCategory"))
+                strike.weapon = WeaponProfile{text(j, "weaponId"), weaponCategoryFromId(text(j, "weaponCategory"))};
             if (j.contains("weaponWeight")) strike.weaponWeight = weight(j);
             if (j.contains("defense")) strike.defenseType = defense(j);
             if (j.contains("reach"))
@@ -378,7 +405,12 @@ namespace golarion
             using E = MaximumDexterityLimitType;
             return finish(MaximumDexterityLimitDefinition{id, source, enumeration<E>(j, "limitType", {{"armor", E::Armor}, {"shield", E::Shield}, {"load", E::Load}, {"other", E::Other}}), text(j, "expression")});
         }
-        if (type == "armorCheckPenalty") return finish(ArmorCheckPenaltyDefinition{id, source, text(j, "expression")});
+        if (type == "armorCheckPenalty")
+        {
+            ArmorCheckPenaltyDefinition penalty{id, source, text(j, "expression")};
+            if (j.contains("armorCategory")) penalty.armorCategory = armorProficiencyFromId(text(j, "armorCategory"));
+            return finish(std::move(penalty));
+        }
         if (type == "skillAbilityReplacement") return finish(SkillAbilityReplacementDefinition{id, source, text(j, "resource"), ability(j)});
         if (type == "classSkillGrant") return finish(SkillClassSkillGrantDefinition{id, source, text(j, "resource")});
         if (type == "initiativeAbilityReplacement") return finish(InitiativeAbilityReplacementDefinition{id, source, ability(j)});

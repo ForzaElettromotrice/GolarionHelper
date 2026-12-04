@@ -1,6 +1,6 @@
 #pragma once
 
-#include "golarion/effect/effect_definition.hpp"
+#include "golarion/character/enhancement_definition.hpp"
 
 #include <cstddef>
 #include <string>
@@ -38,6 +38,7 @@ namespace golarion
         // Earlier acquisitions remain active unless explicitly replaced.
         // References acquisition IDs, not effect or feature IDs.
         std::vector<std::string> replaces{};
+        std::optional<AbilityEnhancementDefinition> enhancement{};
     };
 
     struct ClassFeatureDefinition

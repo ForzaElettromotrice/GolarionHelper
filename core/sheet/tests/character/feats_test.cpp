@@ -33,6 +33,51 @@ int main()
     const auto &initiative = FeatDefinitionManager::instance().get("improvedInitiative");
     {
         Feats feats(resources);
+        feats.setLevel(1);
+        const FeatGrant grant{"class.grant", "Classe", "improvedInitiative"};
+        resources.addToCollection(FeatGrantsResource, grant);
+        const auto granted = feats.toView();
+        assert(granted.slots.size() == 1 && !granted.slots.front().featId);
+        assert(granted.feats.size() == 1 && granted.feats.front().active && granted.feats.front().grantedSource == "Classe");
+        assert(feats.toData().selections.empty() && feats.pendingChoices().size() == 1);
+        assert(resources.modifierTotal("initiative") == 4);
+        expectInvalid([&] { feats.removeFeat(grant.id); });
+        expectInvalid([&] { feats.selectFeat("base.feat.level1", grant.featId); });
+        const FeatGrant second{"second.grant", "Seconda fonte", grant.featId};
+        resources.addToCollection(FeatGrantsResource, second);
+        assert(feats.toView().feats.size() == 1 && resources.modifierTotal("initiative") == 4);
+        resources.removeFromCollection(FeatGrantsResource, grant.id);
+        assert(feats.toView().feats.front().grantedSource == second.source && resources.modifierTotal("initiative") == 4);
+
+        FeatsData legacy;
+        legacy.selections.push_back({"base.feat.level1", grant.featId, {}});
+        feats.load(legacy);
+        assert(feats.toData().selections.size() == 1 && resources.modifierTotal("initiative") == 4);
+        resources.removeFromCollection(FeatGrantsResource, second.id);
+        assert(feats.toView().feats.size() == 1 && feats.toView().feats.front().active);
+        assert(resources.modifierTotal("initiative") == 4);
+    }
+    {
+        CharacterSheet sorcerer;
+        test::advanceSheetFixture(sorcerer, CharacterClassType::Sorcerer);
+        const auto checkSorcerer = [](CharacterSheet &sheet) {
+            const auto view = sheet.toView().feats;
+            assert(view.feats.size() == 1 && view.feats.front().id == "eschewMaterials" && view.feats.front().active);
+            assert(view.slots.size() == 1 && view.slots.front().id == "base.feat.level1" && !view.slots.front().featId);
+        };
+        checkSorcerer(sorcerer);
+        CharacterSheet restored(sorcerer.toSaveData(), ClassDefinitionManager::instance());
+        checkSorcerer(restored);
+        restored.addClassArchetype(CharacterClassType::Sorcerer, "sorcerer.archetype.c833657d890c");
+        assert(restored.toView().feats.feats.empty());
+        restored.removeClassArchetype(CharacterClassType::Sorcerer, "sorcerer.archetype.c833657d890c");
+        checkSorcerer(restored);
+        restored.selectFeat("base.feat.level1", "improvedInitiative");
+        restored.removeClassLevel(CharacterClassType::Sorcerer);
+        assert(restored.toView().feats.feats.size() == 1 && restored.toView().feats.feats.front().id == "improvedInitiative");
+    }
+    {
+        Feats feats(resources);
         feats.setLevel(5);
         assert(feats.toView().slots.size() == 3);
         feats.setLevel(5);

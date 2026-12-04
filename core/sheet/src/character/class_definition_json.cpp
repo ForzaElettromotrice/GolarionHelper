@@ -85,6 +85,20 @@ namespace
                 registerId(effectIds, normalize(effectId(effect)));
                 acquisition.effects.push_back(std::move(effect));
             }
+            if (entry.contains("enhancement"))
+            {
+                const auto &group = entry.at("enhancement");
+                acquisition.enhancement.emplace(AbilityEnhancementDefinition{text(group.at("name")), {}});
+                const auto &entries = group.at("effects");
+                requireArray(entries);
+                std::set<std::string> ids;
+                for (const auto &value : entries)
+                {
+                    auto effect = effectDefinitionFromJson(value);
+                    registerId(ids, effectId(effect));
+                    acquisition.enhancement->effects.push_back(std::move(effect));
+                }
+            }
             const auto choices = entry.value("choices", Json::array());
             requireArray(choices);
             std::set<std::string> choiceIds;
@@ -162,6 +176,12 @@ namespace
             }
             result.push_back({{"id", acquisition.id}, {"level", acquisition.level}, {"effects", std::move(effects)},
                 {"choices", std::move(choices)}, {"replaces", acquisition.replaces}});
+            if (acquisition.enhancement)
+            {
+                Json entries = Json::array();
+                for (const auto &effect : acquisition.enhancement->effects) entries.push_back(effectDefinitionToJson(effect));
+                result.back()["enhancement"] = {{"name", acquisition.enhancement->name}, {"effects", std::move(entries)}};
+            }
         }
         return result;
     }

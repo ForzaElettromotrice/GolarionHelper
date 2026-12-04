@@ -18,5 +18,6 @@ namespace golarion
         std::optional<std::string> raceDefinitionId;
         std::vector<std::string> alternateFeatureIds;
         std::vector<RacialChoiceSelectionSaveData> choices;
+        std::vector<std::string> inactiveEnhancementIds{};
     };
 }

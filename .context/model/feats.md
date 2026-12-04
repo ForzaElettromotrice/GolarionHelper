@@ -23,9 +23,15 @@ Prerequisites are checked against live active feats, by user decision. No numeri
 
 Valid active feats retain their effects and mutable state across checks. Feat-owned slots and favored-class slot rewards are supported, including source loss, reacquisition, save/load and cleanup. Genuine deactivation still removes owned effects; reactivation creates them again. The standard runtime catalog now contains 1648 ordinary Golarion feats, with explicit automation and choice boundaries; see [feat-catalog.md](feat-catalog.md).
 
+## Automatic feats
+
+A `featGrant` effect supplies a fixed `featId` with no choices. The source owns the acquisition and its effects. It creates no selectable slot or pending choice. The sheet rebuilds it from the source on load. The feat panel shows its source and details. With multiple sources of a nonrepeatable feat, one grant supplies the effects. A previously saved ordinary selection remains removable and regains its effects when the last grant disappears.
+
 ## Declarative slot grants
 
 `FeatSlotGrantEffectDefinition` is parsed as `featSlotGrant`. Its optional `filter` is `{ "kind": "any" }` (also the default), `{ "kind": "type", "featType": "combat" }`, or `{ "kind": "ids", "featIds": ["improvedInitiative"] }`. Empty ID lists, duplicate normalized IDs, blank types/IDs, and ambiguous filters are rejected. Compilation registers `FeatSlot` with the owning effect's stable instance ID/source and returns cleanup that withdraws that exact slot, including the selected feat's effects. The filter types live in `feat_slot_filter.hpp` to avoid coupling effect definitions to the runtime.
+
+ID filters can also specify `allowedOptions`, mapping a permitted feat ID to choice IDs and their allowed option IDs. Selection and prerequisite rechecks enforce the restrictions, and the desktop picker reads them from the slot view. Skill Focus has a repeatable, single skill choice covering standard skills and canonical specializations. Its numeric bonus uses a reminder.
 
 An optional nonnegative `minimumCharacterLevel` defaults to zero. Before that level the grant is registered but cannot be selected or block advancement; an empty gated slot is omitted from the View. A previously selected feat stays recorded but inactive below the threshold and is rechecked when the slot becomes available again. The human bonus feat requires actual character level 1, independently of legacy progression slots.
 

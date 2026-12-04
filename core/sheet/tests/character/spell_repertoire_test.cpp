@@ -116,7 +116,7 @@ int main()
     // Every new effect round-trips and removes only its own contribution.
     const std::vector<EffectDefinition> effects{
         SpellRepertoireQuotaEffectDefinition{"quota", "s", {{3, 2}}, std::set<std::string>{"fireball"}},
-        SpellRepertoireGrantEffectDefinition{"grant", "s", {"custom.second"}},
+        SpellRepertoireGrantEffectDefinition{"grant", "s", {"custom.second"}, 3},
         SpellRepertoireListEffectDefinition{"list", "p"}};
     for (const auto &effect : effects)
     {

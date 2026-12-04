@@ -483,7 +483,8 @@ namespace golarion
           reach_(definition.reach),
           range_(definition.range),
           requirements_(std::move(definition.requirements)),
-          weaponWeight_(definition.weaponWeight)
+          weaponWeight_(definition.weaponWeight), weapon_(std::move(definition.weapon)),
+          preferredForChannel_(definition.preferredForChannel)
     {
         std::vector<AttackTag> uniqueTags = tags_;
         std::ranges::sort(uniqueTags);
@@ -506,6 +507,12 @@ namespace golarion
         if (contains(tags_, AttackTag::Weapon) != weaponWeight_.has_value())
         {
             throw std::invalid_argument("weapon strikes require a weapon weight and non-weapon strikes must not define one");
+        }
+        if (weapon_)
+        {
+            if (!weaponWeight_) throw std::invalid_argument("only weapon strikes can declare a weapon profile");
+            weapon_->weaponId = normalize(weapon_->weaponId);
+            weaponCategoryId(weapon_->category);
         }
         for (std::string &usageChannel : usageChannels_)
         {
@@ -589,7 +596,8 @@ namespace golarion
         : id_(normalize(definition.id)),
           source_(normalize(definition.source)),
           targetResourceName_(normalize(definition.targetResourceName)),
-          component_(std::move(definition.component))
+          component_(std::move(definition.component)),
+          requiredBaseComponentId_(std::move(definition.requiredBaseComponentId))
     {
     }
 
@@ -701,7 +709,7 @@ namespace golarion
         }
     }
 
-    Strikes::Strikes(ResourceManager &resourceManager) : resourceManager_(resourceManager)
+    Strikes::Strikes(ResourceManager &resourceManager) : resourceManager_(resourceManager), proficiencies_(resourceManager)
     {
         resourceManager_.registerEnhanceableResource("attack.all");
         resourceManager_.registerEnhanceableResource("damage.all");
@@ -943,6 +951,7 @@ namespace golarion
                     .weaponWeight = adjustment.weaponWeight_
                 });
             }
+            const int proficiencyPenalty = grant.weapon_ && !proficiencies_.covers(*grant.weapon_) ? -4 : 0;
             ModifierSetView attackModifiers = resourceManager_.modifierSetView(attackResource, activeConditions);
             ModifierSetView confirmationModifiers = resourceManager_.modifierSetView(criticalConfirmationResourceName(grant.id_), activeConditions);
             std::vector<AttackDefenseOptionView> defenseOptions;
@@ -973,8 +982,8 @@ namespace golarion
                     .source = source,
                     .abilityType = abilityType,
                     .abilityModifier = abilityModifier,
-                    .attackBonus = checkedAttackValue(static_cast<long long>(baseAttackBonus) + abilityModifier + usageAttackPenalty + attackModifiers.total),
-                    .criticalConfirmationBonus = checkedAttackValue(static_cast<long long>(baseAttackBonus) + abilityModifier + usageAttackPenalty + confirmationModifiers.total)
+                    .attackBonus = checkedAttackValue(static_cast<long long>(baseAttackBonus) + abilityModifier + usageAttackPenalty + proficiencyPenalty + attackModifiers.total),
+                    .criticalConfirmationBonus = checkedAttackValue(static_cast<long long>(baseAttackBonus) + abilityModifier + usageAttackPenalty + proficiencyPenalty + confirmationModifiers.total)
                 };
             };
             std::vector<AttackAbilityOptionView> attackAbilityOptions;
@@ -1136,6 +1145,9 @@ namespace golarion
             }
             for (const auto &[id, componentGrant] : damageComponentGrants_)
             {
+                if (componentGrant.requiredBaseComponentId_ && std::ranges::none_of(grant.damageComponents_, [&](const auto &component) {
+                    return component.role_ == DamageComponentRole::Base && component.id_ == *componentGrant.requiredBaseComponentId_;
+                })) continue;
                 if (resourceManager_.enhanceableResourceIsOrInheritsFrom(damageResource, componentGrant.targetResourceName_))
                 {
                     appendDamageComponent(componentGrant.component_, id, componentGrant.source_);
@@ -1407,6 +1419,7 @@ namespace golarion
                 .twoWeaponFightingWeaponWeight = twoWeaponFightingWeaponWeight,
                 .weaponWeightAdjustments = std::move(weaponWeightAdjustmentViews),
                 .usageAttackPenalty = usageAttackPenalty,
+                .proficiencyPenalty = proficiencyPenalty,
                 .usageAdjustments = std::move(usageAdjustmentViews),
                 .defenseOptions = std::move(defenseOptions),
                 .attackAbilityOptions = std::move(attackAbilityOptions),
@@ -1431,7 +1444,8 @@ namespace golarion
 
         return StrikesView{
             .activeConditions = std::move(activeConditions),
-            .strikes = std::move(strikeViews)
+            .strikes = std::move(strikeViews),
+            .proficiencies = proficiencies_.grants()
         };
     }
 
@@ -1481,7 +1495,8 @@ namespace golarion
             }
             throw;
         }
-        grants_.push_back(std::move(grant));
+        const auto position = grant.preferredForChannel_ ? std::ranges::find(grants_, false, &StrikeGrant::preferredForChannel_) : grants_.end();
+        grants_.insert(position, std::move(grant));
     }
 
     void Strikes::removeGrant(std::string_view grantId)

@@ -319,19 +319,7 @@
     {
       "id": "reptoid.naturalArmor",
       "name": "Squame",
-      "description": "In forma naturale, le squame conferiscono al rettiloide un bonus di armatura naturale di +1 alla CA.",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "1",
-          "condition": "Nella forma naturale"
-        }
-      ]
+      "description": "In forma naturale, le squame conferiscono al rettiloide un bonus di armatura naturale di +1 alla CA."
     },
     {
       "id": "reptoid.changeShape",
@@ -359,116 +347,123 @@
       "id": "reptoid.naturalWeapons",
       "name": "Armi Naturali",
       "description": "Nella sua forma naturale, il Rettiloide può attaccare con un morso e due artigli. Ogni attacco infligge 1d3 danni.",
-      "effects": [
-        {
-          "id": "leftClaw",
-          "type": "strikeGrant",
-          "name": "Artiglio sinistro",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "leftClaw"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
+      "enhancement": {
+        "name": "Forma naturale",
+        "effects": [
+          {
+            "id": "armor",
+            "type": "modifier",
+            "resource": "armorClass.solid",
+            "description": "alla CA (armatura naturale)",
+            "modifierType": "bonus",
+            "bonusType": "naturalArmor",
+            "expression": "1"
           },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 3
-              },
-              "types": [
-                "bludgeoning",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "rightClaw",
-          "type": "strikeGrant",
-          "name": "Artiglio destro",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "rightClaw"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
+          {
+            "id": "leftClaw",
+            "type": "strikeGrant",
+            "name": "Artiglio sinistro",
+            "mode": "melee",
+            "tags": [
+              "natural"
+            ],
+            "naturalAttackClassification": "primary",
+            "usageChannels": [
+              "leftClaw"
+            ],
+            "ability": "str",
+            "damageAbilityRule": "full",
+            "reach": {
+              "maximumUnits": 1
+            },
+            "damageComponents": [
+              {
+                "id": "base",
+                "role": "base",
+                "dice": {
+                  "diceCount": 1,
+                  "dieSize": 3
+                },
+                "types": [
+                  "bludgeoning",
+                  "slashing"
+                ],
+                "typeMode": "all",
+                "criticalRule": "multiplied"
+              }
+            ]
           },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 3
-              },
-              "types": [
-                "bludgeoning",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "bite",
-          "type": "strikeGrant",
-          "name": "Morso",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "bite"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
+          {
+            "id": "rightClaw",
+            "type": "strikeGrant",
+            "name": "Artiglio destro",
+            "mode": "melee",
+            "tags": [
+              "natural"
+            ],
+            "naturalAttackClassification": "primary",
+            "usageChannels": [
+              "rightClaw"
+            ],
+            "ability": "str",
+            "damageAbilityRule": "full",
+            "reach": {
+              "maximumUnits": 1
+            },
+            "damageComponents": [
+              {
+                "id": "base",
+                "role": "base",
+                "dice": {
+                  "diceCount": 1,
+                  "dieSize": 3
+                },
+                "types": [
+                  "bludgeoning",
+                  "slashing"
+                ],
+                "typeMode": "all",
+                "criticalRule": "multiplied"
+              }
+            ]
           },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 3
-              },
-              "types": [
-                "bludgeoning",
-                "piercing",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Morso e artigli sono utilizzabili solo nella forma naturale. Verifica la forma attuale prima di usarli. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+          {
+            "id": "bite",
+            "type": "strikeGrant",
+            "name": "Morso",
+            "mode": "melee",
+            "tags": [
+              "natural"
+            ],
+            "naturalAttackClassification": "primary",
+            "usageChannels": [
+              "bite"
+            ],
+            "ability": "str",
+            "damageAbilityRule": "full",
+            "reach": {
+              "maximumUnits": 1
+            },
+            "damageComponents": [
+              {
+                "id": "base",
+                "role": "base",
+                "dice": {
+                  "diceCount": 1,
+                  "dieSize": 3
+                },
+                "types": [
+                  "bludgeoning",
+                  "piercing",
+                  "slashing"
+                ],
+                "typeMode": "all",
+                "criticalRule": "multiplied"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "reptoid.mentalPotency",

@@ -27,7 +27,7 @@ namespace golarion
         void prepare(const SpellSlotId &slot, const SpellPreparationDefinition &definition);
         void prepare(const std::vector<SpellSlotId> &slots, const SpellPreparationDefinition &definition);
         SpellCastResult consume(const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition = {});
-        void validateConsumption(const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition);
+        MetamagicEvaluation validateConsumption(const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition);
         void clear(const SpellSlotId &slot);
         PreparedSpellSlot slotState(const SpellSlotId &slot) const;
         PreparedSpellcastingData toData() const;
@@ -40,7 +40,6 @@ namespace golarion
         SpellCastResult consumeImpl(const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition, bool commit);
         friend class Spellcastings;
         std::function<void()> stageLoad(const PreparedSpellcastingData &data);
-        SpellSlotId checkedSlot(const SpellSlotId &slot) const;
         enum class PreparationValidation { Preparing, Restoring };
         struct Preparation;
         int preparationLevel(const SpellSlotId &slot, const std::string &spellId) const;

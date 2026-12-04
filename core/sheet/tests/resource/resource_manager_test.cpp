@@ -29,6 +29,19 @@ int main()
     using namespace golarion;
 
     ResourceManager manager;
+    {
+        const std::string endpoint = "temporary";
+        const Modifier modifier({ModifierType::Bonus, "Source", "Test", BonusType::Generic, "2"});
+        manager.registerScopedModifierResource(endpoint);
+        manager.addModifier(endpoint, modifier);
+        manager.releaseScopedModifierResource(endpoint);
+        assert(manager.modifierResourceNames().empty());
+        assert(throwsInvalidArgument([&] { manager.addModifier(endpoint, modifier); }));
+        manager.removeModifier(endpoint, modifier.id());
+        manager.registerEnhanceableResource(endpoint);
+        assert(manager.modifierTotal(endpoint) == 0);
+        manager.unregisterEnhanceableResource(endpoint);
+    }
     manager.registerEnhanceableResource(" str ");
 
     assert(throwsInvalidArgument([&]

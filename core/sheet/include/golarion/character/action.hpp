@@ -50,6 +50,7 @@ namespace golarion
         std::string id_;
         std::string source_;
         std::string name_;
+        bool automatic_ = false;
     };
 
     struct ActionDefinition
@@ -61,6 +62,7 @@ namespace golarion
         std::string description;
         ActionCost cost;
         std::vector<std::string> tags;
+        std::optional<std::string> categoryName = std::nullopt;
     };
 
     class Action final
@@ -75,6 +77,7 @@ namespace golarion
         std::string id_;
         std::string source_;
         std::string categoryId_;
+        std::optional<std::string> categoryName_;
         std::string name_;
         std::string description_;
         ActionCost cost_;

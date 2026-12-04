@@ -18,8 +18,10 @@ namespace golarion
         explicit SpontaneousSpellcasting(ResourceManager &resources, std::string_view castingId, CharacterClassType spellListClass, SpellLevelResolver resolveLevel = {}, const SpellCatalog *catalog = nullptr);
         ~SpontaneousSpellcasting() override;
 
+        SpellCastResult castCantrip(const SpontaneousSpellConsumptionDefinition &definition);
+        MetamagicEvaluation previewCantrip(const SpontaneousSpellConsumptionDefinition &definition);
         SpellCastResult consume(const SpellSlotId &slot, const SpontaneousSpellConsumptionDefinition &definition);
-        void validateConsumption(const SpellSlotId &slot, const SpontaneousSpellConsumptionDefinition &definition);
+        MetamagicEvaluation validateConsumption(const SpellSlotId &slot, const SpontaneousSpellConsumptionDefinition &definition);
         void clear(const SpellSlotId &slot);
         SpontaneousSpellSlotState slotState(const SpellSlotId &slot) const;
         SpontaneousSpellcastingData toData() const;
@@ -27,10 +29,10 @@ namespace golarion
         SpontaneousSpellcastingView toView() const;
 
     private:
+        MetamagicEvaluation evaluateCantrip(const SpontaneousSpellConsumptionDefinition &definition) const;
         SpellCastResult consumeImpl(const SpellSlotId &slot, const SpontaneousSpellConsumptionDefinition &definition, bool commit);
         friend class Spellcastings;
         std::function<void()> stageLoad(const SpontaneousSpellcastingData &data);
-        SpellSlotId checkedSlot(const SpellSlotId &slot) const;
         void onSlotGroupRemoved(std::string_view id) noexcept override;
         ResourceManager &resources_;
         std::string exemptionsResource_;

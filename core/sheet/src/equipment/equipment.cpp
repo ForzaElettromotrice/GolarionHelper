@@ -41,11 +41,41 @@ namespace golarion
             }
             slotItems->second.reserve(capacity(slot));
         }
+        resourceManager_.registerCollectionResource<ArmorProficiencyGrant>(ArmorProficiencyGrantsResource, [grants = armorProficiencies_](ArmorProficiencyGrant grant) {
+            armorProficiencyId(grant.armorCategory);
+            const auto id = normalize(grant.id);
+            grant.id = id;
+            grant.source = normalize(grant.source);
+            if (!grants->emplace(id, std::move(grant)).second) throw std::invalid_argument("duplicate armor proficiency grant: " + id);
+        }, [grants = armorProficiencies_](std::string_view id) {
+            if (!grants->erase(normalize(id))) throw std::invalid_argument("unknown armor proficiency grant");
+        });
+        std::size_t registered = 0;
+        try
+        {
+            for (const auto category : ArmorProficiencies)
+            {
+                resourceManager_.registerTarget(armorProficiencyTarget(category), [this, category] {
+                    return std::ranges::any_of(*armorProficiencies_, [category](const auto &entry) {
+                        return entry.second.armorCategory == category;
+                    }) ? 1 : 0;
+                });
+                ++registered;
+            }
+        }
+        catch (...)
+        {
+            while (registered) resourceManager_.unregisterTarget(armorProficiencyTarget(ArmorProficiencies[--registered]));
+            resourceManager_.unregisterCollectionResource(ArmorProficiencyGrantsResource);
+            throw;
+        }
     }
 
     Equipment::~Equipment()
     {
         clear();
+        for (const auto category : ArmorProficiencies) resourceManager_.unregisterTarget(armorProficiencyTarget(category));
+        resourceManager_.unregisterCollectionResource(ArmorProficiencyGrantsResource);
     }
 
     bool Equipment::isEquipped(std::string_view itemId) const

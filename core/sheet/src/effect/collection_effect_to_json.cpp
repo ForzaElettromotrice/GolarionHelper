@@ -63,7 +63,31 @@ namespace golarion
         {
             using T = std::decay_t<decltype(e)>;
             Json j{{"id", definition.id}};
-            if constexpr (std::is_same_v<T, SenseGrant>)
+            if constexpr (std::is_same_v<T, ProficiencyGrant>)
+            {
+                j["type"] = "proficiencyGrant";
+                if (const auto *category = std::get_if<WeaponCategory>(&e.target)) j["weaponCategory"] = weaponCategoryId(*category);
+                else j["weaponId"] = std::get<std::string>(e.target);
+            }
+            else if constexpr (std::is_same_v<T, ArmorProficiencyGrant>)
+            {
+                j["type"] = "proficiencyGrant";
+                j["armorCategory"] = armorProficiencyId(e.armorCategory);
+            }
+            else if constexpr (std::is_same_v<T, ArcaneFailureRule>)
+            {
+                switch (e.operation)
+                {
+                case ArcaneFailureOperation::Contribution: j["type"] = "arcaneFailureContribution"; break;
+                case ArcaneFailureOperation::Adjustment: j["type"] = "arcaneFailureAdjustment"; break;
+                case ArcaneFailureOperation::Exemption: j["type"] = "arcaneFailureExemption"; break;
+                }
+                if (e.operation != ArcaneFailureOperation::Exemption) j["points"] = e.points;
+                if (e.armorCategory) j["armorCategory"] = armorProficiencyId(*e.armorCategory);
+                if (e.castingClass) j["castingClass"] = characterClassId(*e.castingClass);
+                if (e.contributionId) j["contributionId"] = *e.contributionId;
+            }
+            else if constexpr (std::is_same_v<T, SenseGrant>)
             {
                 j["type"] = "senseGrant";
                 j["sense"] = senseId(e.sense);
@@ -89,7 +113,11 @@ namespace golarion
             else if constexpr (std::is_same_v<T, ArmorClassAbilitySuppressionDefinition>) j["type"] = "armorClassAbilitySuppression";
             else if constexpr (std::is_same_v<T, ArmorClassDexterityRetention>) j["type"] = "armorClassDexterityRetention";
             else if constexpr (std::is_same_v<T, MaximumDexterityLimitDefinition>) j["type"] = "maximumDexterityLimit";
-            else if constexpr (std::is_same_v<T, ArmorCheckPenaltyDefinition>) j["type"] = "armorCheckPenalty";
+            else if constexpr (std::is_same_v<T, ArmorCheckPenaltyDefinition>)
+            {
+                j["type"] = "armorCheckPenalty";
+                if (e.armorCategory) j["armorCategory"] = armorProficiencyId(*e.armorCategory);
+            }
             else if constexpr (std::is_same_v<T, SkillAbilityReplacementDefinition>) j["type"] = "skillAbilityReplacement";
             else if constexpr (std::is_same_v<T, SkillClassSkillGrantDefinition>) j["type"] = "classSkillGrant";
             else if constexpr (std::is_same_v<T, InitiativeAbilityReplacementDefinition>) j["type"] = "initiativeAbilityReplacement";
@@ -103,12 +131,21 @@ namespace golarion
             else if constexpr (std::is_same_v<T, RoutineProgressionEffectEntry>) j["type"] = "routineProgressionGrant";
             else if constexpr (std::is_same_v<T, RoutineAttackBonusAdjustmentDefinition>) j["type"] = "routineAttackBonusAdjustment";
             else if constexpr (std::is_same_v<T, ActionCategoryDefinition>) j["type"] = "actionCategory";
-            else if constexpr (std::is_same_v<T, ActionDefinition>) j["type"] = "actionGrant";
+            else if constexpr (std::is_same_v<T, ActionDefinition>) { j["type"] = "actionGrant"; put(j, "categoryName", e.categoryName); }
             else if constexpr (std::is_same_v<T, ActionInhibitionDefinition>) j["type"] = "actionInhibition";
             else if constexpr (std::is_same_v<T, ActionNoteDefinition>) j["type"] = "actionNote";
             else if constexpr (std::is_same_v<T, ActionCostReplacementDefinition>) j["type"] = "actionCostReplacement";
-            else if constexpr (std::is_same_v<T, StrikeGrantDefinition>) j["type"] = "strikeGrant";
-            else if constexpr (std::is_same_v<T, DamageComponentGrantDefinition>) j["type"] = "damageComponentGrant";
+            else if constexpr (std::is_same_v<T, StrikeGrantDefinition>)
+            {
+                j["type"] = "strikeGrant";
+                if (e.preferredForChannel) j["preferredForChannel"] = true;
+                if (e.weapon)
+                {
+                    j["weaponId"] = e.weapon->weaponId;
+                    j["weaponCategory"] = weaponCategoryId(e.weapon->category);
+                }
+            }
+            else if constexpr (std::is_same_v<T, DamageComponentGrantDefinition>) { j["type"] = "damageComponentGrant"; put(j, "requiredBaseComponentId", e.requiredBaseComponentId); }
             else if constexpr (std::is_same_v<T, CriticalAdjustmentDefinition>) j["type"] = "criticalAdjustment";
             else if constexpr (std::is_same_v<T, AttackAbilityReplacementDefinition>) j["type"] = "attackAbilityReplacement";
             else if constexpr (std::is_same_v<T, DamageAbilityReplacementDefinition>) j["type"] = "damageAbilityReplacement";

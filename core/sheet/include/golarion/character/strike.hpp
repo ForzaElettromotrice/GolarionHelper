@@ -1,4 +1,5 @@
 #pragma once
+#include "golarion/character/proficiencies.hpp"
 
 #include "golarion/character/ability.hpp"
 #include "golarion/character/attack_distance.hpp"
@@ -139,6 +140,8 @@ namespace golarion
         std::optional<AttackRangeDefinition> range;
         std::vector<Requirement> requirements;
         std::optional<WeaponWeight> weaponWeight;
+        std::optional<WeaponProfile> weapon{};
+        bool preferredForChannel = false;
     };
 
     class StrikeGrant final
@@ -166,6 +169,8 @@ namespace golarion
         std::optional<AttackRangeDefinition> range_;
         std::vector<Requirement> requirements_;
         std::optional<WeaponWeight> weaponWeight_;
+        std::optional<WeaponProfile> weapon_;
+        bool preferredForChannel_;
     };
 
     struct StrikeWeaponWeightAdjustmentDefinition
@@ -272,6 +277,7 @@ namespace golarion
         std::string source;
         std::string targetResourceName;
         DamageComponent component;
+        std::optional<std::string> requiredBaseComponentId = std::nullopt;
     };
 
     class DamageComponentGrant final
@@ -286,6 +292,7 @@ namespace golarion
         std::string source_;
         std::string targetResourceName_;
         DamageComponent component_;
+        std::optional<std::string> requiredBaseComponentId_;
     };
 
     struct CriticalAdjustmentDefinition
@@ -433,6 +440,7 @@ namespace golarion
         std::vector<std::string> distanceParentResources(AttackDistanceProperty property, const StrikeGrant &grant) const;
 
         ResourceManager &resourceManager_;
+        Proficiencies proficiencies_;
         std::vector<StrikeGrant> grants_;
         std::map<std::string, DamageComponentGrant> damageComponentGrants_;
         std::map<std::string, CriticalAdjustment> criticalAdjustments_;

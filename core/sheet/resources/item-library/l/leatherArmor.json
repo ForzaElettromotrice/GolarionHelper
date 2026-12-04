@@ -1,0 +1,43 @@
+{
+  "id": "leatherArmor",
+  "name": "Armatura di Cuoio",
+  "weightGrams": 7500,
+  "volumeMilliliters": 0,
+  "tags": [
+    "armor"
+  ],
+  "slot": "armor",
+  "effects": [
+    {
+      "id": "protection",
+      "activation": "equipped",
+      "type": "modifier",
+      "resource": "armorClass.solid",
+      "description": "Armatura di Cuoio",
+      "modifierType": "bonus",
+      "bonusType": "armor",
+      "expression": "2"
+    },
+    {
+      "id": "checkPenalty",
+      "activation": "equipped",
+      "type": "armorCheckPenalty",
+      "armorCategory": "light",
+      "expression": "0"
+    },
+    {
+      "id": "arcaneFailure",
+      "activation": "equipped",
+      "type": "arcaneFailureContribution",
+      "armorCategory": "light",
+      "points": 10
+    },
+    {
+      "id": "maxDex",
+      "activation": "equipped",
+      "type": "maximumDexterityLimit",
+      "limitType": "armor",
+      "expression": "6"
+    }
+  ]
+}

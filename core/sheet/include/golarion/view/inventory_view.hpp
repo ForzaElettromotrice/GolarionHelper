@@ -1,4 +1,5 @@
 #pragma once
+#include "golarion/character/proficiencies.hpp"
 
 #include "golarion/equipment/equipment_slot.hpp"
 #include "golarion/equipment/coin.hpp"
@@ -101,5 +102,6 @@ namespace golarion
         std::vector<InventoryContainerView> containers;
         std::vector<EquipmentSlotView> equipmentSlots;
         MoneyView money;
+        std::map<std::string, ArmorProficiencyGrant> armorProficiencies{};
     };
 }

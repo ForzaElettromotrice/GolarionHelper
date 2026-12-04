@@ -21,7 +21,7 @@ namespace
     };
     constexpr std::string_view BasePrefix = "base.feat.level";
 
-    bool accepts(const golarion::FeatSlotFilter &filter, const golarion::FeatDefinition &feat)
+    bool accepts(const golarion::FeatSlotFilter &filter, const golarion::FeatDefinition &feat, const golarion::FeatChoices &choices)
     {
         return std::visit([&](const auto &value)
         {
@@ -29,19 +29,58 @@ namespace
             if constexpr (std::is_same_v<T, golarion::AnyFeat>) return true;
             else if constexpr (std::is_same_v<T, golarion::FeatTypeFilter>)
                 return std::find(feat.types.begin(), feat.types.end(), value.type) != feat.types.end();
-            else return std::find(value.ids.begin(), value.ids.end(), feat.id) != value.ids.end();
+            else
+            {
+                if (std::ranges::find(value.ids, feat.id) == value.ids.end()) return false;
+                const auto allowed = value.allowedOptions.find(feat.id);
+                if (allowed == value.allowedOptions.end()) return true;
+                for (const auto &[choice, options] : allowed->second)
+                {
+                    const auto selected = choices.find(choice);
+                    if (selected == choices.end()) return false;
+                    for (const auto &id : selected->second)
+                        if (std::ranges::find(options, id) == options.end()) return false;
+                }
+                return true;
+            }
         }, filter);
     }
 }
 
 namespace golarion
 {
+    void FeatIdFilter::validate() const
+    {
+        if (ids.empty()) throw std::invalid_argument("feat slot ID filter must not be empty");
+        std::set<std::string> feats;
+        for (const auto &id : ids)
+            if (normalize(id) != id || !feats.insert(id).second) throw std::invalid_argument("invalid feat ID in slot filter");
+        for (const auto &[feat, choices] : allowedOptions)
+        {
+            if (!feats.contains(feat) || choices.empty()) throw std::invalid_argument("invalid feat in slot choice restriction");
+            for (const auto &[choice, options] : choices)
+            {
+                if (normalize(choice) != choice || options.empty()) throw std::invalid_argument("invalid restricted feat choice");
+                std::set<std::string> unique;
+                for (const auto &option : options)
+                    if (normalize(option) != option || !unique.insert(option).second) throw std::invalid_argument("invalid restricted feat option");
+            }
+        }
+    }
+
     Feats::Feats(ResourceManager &resourceManager, const FeatCatalog *catalog)
         : catalog_(catalog), resourceManager_(resourceManager), prerequisites_(resourceManager)
     {
         resourceManager_.registerCollectionResource<FeatSlot>(FeatSlotsResource,
             [this](FeatSlot slot) { addSlot(std::move(slot)); },
             [this](std::string_view id) { removeSlot(id); });
+        try
+        {
+            resourceManager_.registerCollectionResource<FeatGrant>(FeatGrantsResource,
+                [this](FeatGrant grant) { addGrant(std::move(grant)); },
+                [this](std::string_view id) { removeGrant(id); });
+        }
+        catch (...) { resourceManager_.unregisterCollectionResource(FeatSlotsResource); throw; }
     }
 
     Feats::~Feats()
@@ -51,7 +90,31 @@ namespace golarion
         for (const auto &[id, slot] : slots_) ids.push_back(id);
         for (const auto &id : ids)
             if (const auto found = slots_.find(id); found != slots_.end()) clear(found->second);
+        resourceManager_.unregisterCollectionResource(FeatGrantsResource);
         resourceManager_.unregisterCollectionResource(FeatSlotsResource);
+    }
+
+    void Feats::addGrant(FeatGrant grant)
+    {
+        const auto id = normalize(grant.id);
+        const auto &definition = catalog_ ? catalog_->get(grant.featId) : FeatDefinitionManager::instance().get(grant.featId);
+        if (!definition.choices.empty()) throw std::invalid_argument("automatic feat grant requires a feat without choices");
+        if (id.starts_with(BasePrefix) || !slots_.emplace(id, SlotState{
+            .slot = {.id = id, .source = normalize(grant.source)}, .origin = FeatSlotOrigin::Granted,
+            .selected = &definition, .choices = {}, .cleanups = {}}).second)
+            throw std::invalid_argument("feat acquisition ID already in use: " + id);
+        try { recheckPrerequisites(); }
+        catch (...) { clear(slots_.at(id)); slots_.erase(id); throw; }
+    }
+
+    void Feats::removeGrant(std::string_view id)
+    {
+        auto found = slots_.find(normalize(id));
+        if (found == slots_.end() || found->second.origin != FeatSlotOrigin::Granted)
+            throw std::invalid_argument("feat grant is not registered");
+        clear(found->second);
+        slots_.erase(found);
+        recheckPrerequisites();
     }
 
     void Feats::addExtraSlot(std::string_view id)
@@ -116,13 +179,8 @@ namespace golarion
             using T = std::decay_t<decltype(filter)>;
             if constexpr (std::is_same_v<T, FeatIdFilter>)
             {
-                if (filter.ids.empty()) throw std::invalid_argument("feat slot ID filter must not be empty");
-                std::set<std::string> ids;
-                for (auto &id : filter.ids)
-                {
-                    id = normalize(id);
-                    if (!ids.insert(id).second) throw std::invalid_argument("duplicate feat ID in slot filter");
-                }
+                for (auto &id : filter.ids) id = normalize(id);
+                filter.validate();
             }
         }, slot.filter);
         addNormalizedSlot(std::move(slot));
@@ -136,6 +194,7 @@ namespace golarion
         if (found == slots_.end() || !found->second.available) throw std::invalid_argument("feat slot is not registered: " + key);
         auto &slot = found->second;
         if (slot.origin == FeatSlotOrigin::Extra) throw std::invalid_argument("extra feat slots are user-owned");
+        if (slot.origin == FeatSlotOrigin::Granted) throw std::invalid_argument("feat acquisition is grant-owned");
         slot.available = false;
         // Never retain callbacks that can refer to a destroyed provider.
         slot.slot.exempts = {};
@@ -243,7 +302,14 @@ namespace golarion
         const auto found = slots_.find(normalize(slotId));
         if (found == slots_.end()) throw std::invalid_argument("feat slot is not registered");
         const auto &slot = found->second;
-        if (!isAvailable(slot) || !accepts(slot.slot.filter, definition)) return false;
+        if (!isAvailable(slot) || !accepts(slot.slot.filter, definition, choices)) return false;
+        // A non-repeatable grant takes precedence over a saved manual selection.
+        // Keep the selection so withdrawing the grant restores its original ownership.
+        if (definition.repeatability != FeatRepeatability::Unlimited)
+            for (const auto &[id, other] : slots_)
+                if (other.origin == FeatSlotOrigin::Granted && other.selected && other.selected->id == definition.id &&
+                    (slot.origin != FeatSlotOrigin::Granted || id < slot.slot.id)) return false;
+        if (slot.origin == FeatSlotOrigin::Granted) return slot.selected && slot.selected->id == definition.id;
         const FeatPrerequisiteContext context{definition, slot.slot.id, slot.slot.source, choices};
         for (const auto &requirement : definition.requirements)
             if (!requirementSatisfied(requirement, slot, context)) return false;
@@ -292,12 +358,12 @@ namespace golarion
                 throw std::invalid_argument("duplicate normalized feat choice ID");
         }
         for (const auto &[id, other] : slots_)
-            if (other.selected && other.selected->id == definition.id &&
+            if (!(restoring && other.origin == FeatSlotOrigin::Granted) && other.selected && other.selected->id == definition.id &&
                 (definition.repeatability == FeatRepeatability::Once ||
                  (definition.repeatability == FeatRepeatability::DifferentChoices && other.choices == normalized)))
                 throw std::invalid_argument("feat repeatability does not allow this acquisition");
         // Validate structure independently: an acquired feat may lack prerequisites on load.
-        if ((!restoring && !accepts(slot.slot.filter, definition)) || normalized.size() != definition.choices.size())
+        if (normalized.size() != definition.choices.size())
             throw std::invalid_argument("invalid feat slot or choices");
         for (const auto &choice : definition.choices)
         {
@@ -411,6 +477,7 @@ namespace golarion
     {
         const auto found = slots_.find(normalize(slotId));
         if (found == slots_.end()) throw std::invalid_argument("feat slot is not registered");
+        if (found->second.origin == FeatSlotOrigin::Granted) throw std::invalid_argument("feat must be removed by its granting source");
         clear(found->second);
         if (!found->second.available) slots_.erase(found);
         recheckPrerequisites();
@@ -427,12 +494,18 @@ namespace golarion
             {
                 using T = std::decay_t<decltype(filter)>;
                 if constexpr (std::is_same_v<T, FeatTypeFilter>) slotView.allowedType = filter.type;
-                else if constexpr (std::is_same_v<T, FeatIdFilter>) slotView.allowedFeatIds = filter.ids;
+                else if constexpr (std::is_same_v<T, FeatIdFilter>)
+                {
+                    slotView.allowedFeatIds = filter.ids;
+                    slotView.allowedOptions = filter.allowedOptions;
+                }
             }, slot.slot.filter);
-            view.slots.push_back(std::move(slotView));
+            if (slot.origin != FeatSlotOrigin::Granted) view.slots.push_back(std::move(slotView));
+            else if (!slot.active) continue;
             if (!slot.selected) continue;
             const auto &definition = *slot.selected;
             FeatView feat{id, definition.id, definition.name, definition.description, definition.types, {}, slot.active};
+            if (slot.origin == FeatSlotOrigin::Granted) feat.grantedSource = slot.slot.source;
             for (const auto &choice : definition.choices)
             {
                 FeatChoiceView choiceView{choice.id, choice.prompt, {}};
@@ -454,7 +527,7 @@ namespace golarion
         for (const auto &[id, slot] : slots_)
         {
             if (slot.origin == FeatSlotOrigin::Extra) data.extraSlotIds.push_back(id);
-            if (slot.selected) data.selections.push_back({id, slot.selected->id, slot.choices});
+            if (slot.selected && slot.origin != FeatSlotOrigin::Granted) data.selections.push_back({id, slot.selected->id, slot.choices});
         }
         return data;
     }
@@ -462,7 +535,7 @@ namespace golarion
     void Feats::load(const FeatsData &data)
     {
         for (const auto &[id, slot] : slots_)
-            if (slot.selected) throw std::invalid_argument("feat loading requires empty slots");
+            if (slot.selected && slot.origin != FeatSlotOrigin::Granted) throw std::invalid_argument("feat loading requires empty slots");
         std::vector<std::string> restored;
         restored.reserve(data.selections.size());
         std::vector<std::string> placeholders;

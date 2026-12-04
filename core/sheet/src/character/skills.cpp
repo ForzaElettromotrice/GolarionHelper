@@ -29,6 +29,10 @@ namespace
 
     constexpr std::string_view SkillRootResource = "skill.all";
 
+    constexpr std::array<std::string_view, 3> nonproficiencyResources{
+        "attack.all", "abilityCheck.str", "abilityCheck.dex"
+    };
+
     constexpr std::array SkillCategoryResources{
         std::string_view("skill.craft"),
         std::string_view("skill.perform"),
@@ -330,20 +334,35 @@ namespace golarion
 
     SkillsView Skills::toView()
     {
-        const int resolvedArmorCheckPenalty = armorCheckPenalty();
+        int otherPenalty = 0;
+        long long equipmentPenalty = 0;
+        int nonproficiencyPenalty = 0;
         std::vector<ArmorCheckPenaltySourceView> armorCheckPenaltySourceViews;
         armorCheckPenaltySourceViews.reserve(armorCheckPenalties_.size());
         for (const auto &[id, penalty] : armorCheckPenalties_)
         {
             const int resolvedValue = resourceManager_.evaluateExpression(penalty.expression_);
+            if (resolvedValue < 0) throw std::invalid_argument("armor check penalty must not be negative");
+            if (penalty.armorCategory_)
+            {
+                equipmentPenalty += resolvedValue;
+                if (equipmentPenalty > std::numeric_limits<int>::max()) throw std::overflow_error("combined armor check penalty exceeds integer range");
+                if (!resourceManager_.targetValue(armorProficiencyTarget(*penalty.armorCategory_))) nonproficiencyPenalty += resolvedValue;
+            }
+            else otherPenalty = std::max(otherPenalty, resolvedValue);
             armorCheckPenaltySourceViews.push_back(ArmorCheckPenaltySourceView{
                 .id = id,
                 .source = penalty.source_,
                 .expression = penalty.expression_,
                 .resolvedValue = resolvedValue,
-                .constraining = resolvedValue == resolvedArmorCheckPenalty
+                .constraining = false
             });
         }
+
+        const int resolvedArmorCheckPenalty = std::max(otherPenalty, static_cast<int>(equipmentPenalty));
+        for (auto &source : armorCheckPenaltySourceViews)
+            source.constraining = armorCheckPenalties_.at(source.id).armorCategory_
+                ? equipmentPenalty == resolvedArmorCheckPenalty : source.resolvedValue == resolvedArmorCheckPenalty;
 
         std::size_t skillCount = skills_.size();
         for (const auto &entry : specializations_)
@@ -356,7 +375,7 @@ namespace golarion
 
         for (const auto &entry : skills_)
         {
-            skillViews.push_back(entry.second.toView(resourceManager_, abilityReplacements_, classSkillGrants_, resolvedArmorCheckPenalty));
+            skillViews.push_back(entry.second.toView(resourceManager_, abilityReplacements_, classSkillGrants_, resolvedArmorCheckPenalty, false, nonproficiencyPenalty));
         }
 
         for (const auto &[type, specializedSkills] : specializations_)
@@ -364,7 +383,7 @@ namespace golarion
             for (const auto &[specializationId, specializedSkill] : specializedSkills)
             {
                 SkillView view = specializedSkill.toView(resourceManager_, abilityReplacements_, classSkillGrants_, resolvedArmorCheckPenalty,
-                    customClassSkillCategories_.contains(type));
+                    customClassSkillCategories_.contains(type), nonproficiencyPenalty);
                 view.custom = !isCanonicalSpecialization(type, specializationId);
                 skillViews.push_back(std::move(view));
             }
@@ -391,7 +410,8 @@ namespace golarion
         return SkillsView{
             .armorCheckPenalty = ArmorCheckPenaltyView{
                 .total = resolvedArmorCheckPenalty,
-                .sources = std::move(armorCheckPenaltySourceViews)
+                .sources = std::move(armorCheckPenaltySourceViews),
+                .nonproficiencyPenalty = nonproficiencyPenalty
             },
             .skills = std::move(skillViews),
             .maxRanks = maxRanks,
@@ -660,37 +680,46 @@ namespace golarion
         }
     }
 
-    int Skills::armorCheckPenalty()
-    {
-        int highestPenalty = 0;
-        for (const auto &[id, penalty] : armorCheckPenalties_)
-        {
-            static_cast<void>(id);
-            const int value = resourceManager_.evaluateExpression(penalty.expression_);
-            if (value < 0)
-            {
-                throw std::invalid_argument("armor check penalty expression must not resolve to a negative value: " + penalty.expression_);
-            }
-            highestPenalty = std::max(highestPenalty, value);
-        }
-        return highestPenalty;
-    }
-
     void Skills::addArmorCheckPenalty(ArmorCheckPenalty penalty)
     {
         const std::string id = penalty.id_;
-        if (!armorCheckPenalties_.emplace(id, std::move(penalty)).second)
+        auto [it, inserted] = armorCheckPenalties_.emplace(id, std::move(penalty));
+        if (!inserted)
         {
             throw std::invalid_argument("armor check penalty is already registered: " + id);
+        }
+        auto &entry = it->second;
+        if (!entry.armorCategory_) return;
+        std::size_t registered = 0;
+        try
+        {
+            Modifier modifier({.type = ModifierType::Penalty, .source = entry.source_, .description = "Mancata competenza",
+                .bonusType = std::nullopt, .expression = entry.expression_, .requirements = {Requirement("@" + armorProficiencyTarget(*entry.armorCategory_) + " == 0", "Competenza acquisita")}});
+            entry.nonproficiencyModifierId_ = modifier.id();
+            for (const auto resource : nonproficiencyResources)
+            {
+                resourceManager_.addModifier(resource, modifier);
+                ++registered;
+            }
+        }
+        catch (...)
+        {
+            while (registered) resourceManager_.removeModifier(nonproficiencyResources[--registered], entry.nonproficiencyModifierId_);
+            armorCheckPenalties_.erase(it);
+            throw;
         }
     }
 
     void Skills::removeArmorCheckPenalty(std::string_view penaltyId)
     {
         const std::string id = normalize(penaltyId);
-        if (armorCheckPenalties_.erase(id) == 0)
+        const auto it = armorCheckPenalties_.find(id);
+        if (it == armorCheckPenalties_.end())
         {
             throw std::invalid_argument("armor check penalty is not registered: " + id);
         }
+        if (it->second.armorCategory_)
+            for (const auto resource : nonproficiencyResources) resourceManager_.removeModifier(resource, it->second.nonproficiencyModifierId_);
+        armorCheckPenalties_.erase(it);
     }
 }

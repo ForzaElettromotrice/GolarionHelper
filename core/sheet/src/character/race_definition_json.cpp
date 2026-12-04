@@ -141,13 +141,30 @@ namespace
             {
                 throw std::invalid_argument("racial element is duplicated within " + std::string(category) + ": " + elementId);
             }
+            std::optional<golarion::AbilityEnhancementDefinition> enhancement;
+            if (elementJson.contains("enhancement"))
+            {
+                const auto &group = elementJson.at("enhancement");
+                enhancement.emplace(golarion::AbilityEnhancementDefinition{
+                    golarion::normalize(group.at("name").get<std::string>()), effectsFromJson(group.at("effects"), elementId)});
+            }
+            auto directEffects = effectsFromJson(elementJson.value("effects", Json::array()), elementId);
+            if (enhancement)
+            {
+                std::set<std::string> ids;
+                for (const auto &effect : directEffects) ids.insert(golarion::effectId(effect));
+                for (const auto &effect : enhancement->effects)
+                    if (!ids.insert(golarion::effectId(effect)).second)
+                        throw std::invalid_argument("racial enhancement duplicates a direct effect ID: " + elementId);
+            }
             elements.push_back(golarion::RacialElementDefinition{
                 .id = elementId,
                 .name = golarion::normalize(elementJson.at("name").get<std::string>()),
                 .description = golarion::normalize(elementJson.at("description").get<std::string>()),
-                .effects = effectsFromJson(elementJson.value("effects", Json::array()), elementId),
+                .effects = std::move(directEffects),
                 .choices = choicesFromJson(elementJson.value("choices", Json::array()), elementId),
-                .replaces = replacementsFromJson(elementJson, elementId)
+                .replaces = replacementsFromJson(elementJson, elementId),
+                .enhancement = std::move(enhancement)
             });
         }
         return elements;

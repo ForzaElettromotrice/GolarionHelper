@@ -9,9 +9,13 @@
   "requirements": [],
   "effects": [
     {
-      "id": "manualResolution",
-      "type": "reminder",
-      "message": "Applicare manualmente le regole di Incantesimi Inarrestabili: https://golarion.altervista.org/wiki/Talenti/Incantesimi_Inarrestabili. Ehi, appena hai tempo vedi di correggermi se necessario!"
+      "id": "penetrationBonus",
+      "type": "modifier",
+      "resource": "spellcasting.spellPenetration",
+      "description": "Prove per superare la resistenza agli incantesimi",
+      "modifierType": "bonus",
+      "bonusType": "generic",
+      "expression": "2"
     }
   ],
   "choices": []

@@ -56,6 +56,12 @@ namespace
 
 namespace golarion
 {
+    CharacterSheet::~CharacterSheet()
+    {
+        // Release independent consumers while class and racial providers are still alive.
+        enhancements_.clearIndependentGroups();
+    }
+
     void CharacterSheet::addEnhancementGroup(EnhancementGroupDefinition data)
     {
         enhancements_.addGroup(std::move(data));
@@ -199,6 +205,28 @@ namespace golarion
         return castAndUpdate([this] { update(); }, [&] { return castingAs<PreparedSpellcasting>(spellcastings_, castingId).consume(slot, definition); });
     }
 
+    SpellCastResult CharacterSheet::castCantrip(std::string_view castingId, const SpontaneousSpellConsumptionDefinition &definition)
+    {
+        return castAndUpdate([this] { update(); }, [&] { return castingAs<SpontaneousSpellcasting>(spellcastings_, castingId).castCantrip(definition); });
+    }
+
+    SpellCastPreview CharacterSheet::previewCantrip(std::string_view castingId, const SpontaneousSpellConsumptionDefinition &definition)
+    {
+        const auto evaluation = castingAs<SpontaneousSpellcasting>(spellcastings_, castingId).previewCantrip(definition);
+        return {spellcastings_.arcaneFailurePercent(castingId, evaluation), evaluation.savingThrow, evaluation.casterLevel, evaluation.concentration, evaluation.spellPenetration};
+    }
+
+    SpellCastResult CharacterSheet::castFlexibleCantrip(std::string_view castingId, const FlexibleSpellConsumptionDefinition &definition)
+    {
+        return castAndUpdate([this] { update(); }, [&] { return castingAs<FlexibleSpellcasting>(spellcastings_, castingId).castCantrip(definition); });
+    }
+
+    SpellCastPreview CharacterSheet::previewFlexibleCantrip(std::string_view castingId, const FlexibleSpellConsumptionDefinition &definition)
+    {
+        const auto evaluation = castingAs<FlexibleSpellcasting>(spellcastings_, castingId).previewCantrip(definition);
+        return {spellcastings_.arcaneFailurePercent(castingId, evaluation), evaluation.savingThrow, evaluation.casterLevel, evaluation.concentration, evaluation.spellPenetration};
+    }
+
     SpellCastResult CharacterSheet::consumeSpontaneousSpell(std::string_view castingId, const SpellSlotId &slot, const SpontaneousSpellConsumptionDefinition &definition)
     {
         return castAndUpdate([this] { update(); }, [&] { return castingAs<SpontaneousSpellcasting>(spellcastings_, castingId).consume(slot, definition); });
@@ -252,17 +280,18 @@ namespace golarion
         return castingAs<PreparedSpellcasting>(spellcastings_, castingId).hasConversions();
     }
 
-    void CharacterSheet::validateSpellConsumption(std::string_view castingId, const SpellSlotId &slot, const std::variant<PreparedSpellConsumptionDefinition, SpontaneousSpellConsumptionDefinition, FlexibleSpellConsumptionDefinition> &definition)
+    SpellCastPreview CharacterSheet::previewSpellConsumption(std::string_view castingId, const SpellSlotId &slot, const std::variant<PreparedSpellConsumptionDefinition, SpontaneousSpellConsumptionDefinition, FlexibleSpellConsumptionDefinition> &definition)
     {
-        std::visit([&](const auto &value) {
+        const auto evaluation = std::visit([&](const auto &value) {
             using T = std::decay_t<decltype(value)>;
             if constexpr (std::is_same_v<T, PreparedSpellConsumptionDefinition>)
-                castingAs<PreparedSpellcasting>(spellcastings_, castingId).validateConsumption(slot, value);
+                return castingAs<PreparedSpellcasting>(spellcastings_, castingId).validateConsumption(slot, value);
             else if constexpr (std::is_same_v<T, SpontaneousSpellConsumptionDefinition>)
-                castingAs<SpontaneousSpellcasting>(spellcastings_, castingId).validateConsumption(slot, value);
+                return castingAs<SpontaneousSpellcasting>(spellcastings_, castingId).validateConsumption(slot, value);
             else
-                castingAs<FlexibleSpellcasting>(spellcastings_, castingId).validateConsumption(slot, value);
+                return castingAs<FlexibleSpellcasting>(spellcastings_, castingId).validateConsumption(slot, value);
         }, definition);
+        return {spellcastings_.arcaneFailurePercent(castingId, evaluation), evaluation.savingThrow, evaluation.casterLevel, evaluation.concentration, evaluation.spellPenetration};
     }
 
     CharacterSheet::CharacterSheet(const ClassDefinitionManager &classDefinitions)
@@ -299,9 +328,9 @@ namespace golarion
           favoredClasses_(resourceManager_),
           feats_(resourceManager_, &featCatalog_),
           conditionManager_(resourceManager_),
-          race_(resourceManager_),
-          classes_(resourceManager_, favoredClasses_, classDefinitions),
-          enhancements_(resourceManager_)
+          enhancements_(resourceManager_),
+          race_(resourceManager_, enhancements_),
+          classes_(resourceManager_, favoredClasses_, classDefinitions)
     {
         for (AbilityScore &abilityScore : abilities_)
         {
@@ -366,6 +395,7 @@ namespace golarion
             {
                 enhancements_.addGroup({group.id, group.name, group.enhancements, group.active, group.description, group.origin});
             }
+        enhancements_.restoreActiveClassGroups(data.enhancements.activeClassGroups);
         feats_.load(data.feats);
         hitPoints_.load(data.hitPoints);
         languages_.load(data.languages);

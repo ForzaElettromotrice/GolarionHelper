@@ -87,6 +87,7 @@ int main()
     CharacterSheet sheet(classes);
     sheet.addCustomSpellDefinition(custom);
     auto unused = custom; unused.id = "custom.unused";
+    unused.components.erase(SpellComponentType::Somatic);
     sheet.addCustomSpellDefinition(unused);
     assert(sheet.toView().customSpellDefinitions.size() == 2);
     assert(sheet.toView().spellcastings.castings.empty());
@@ -106,6 +107,16 @@ int main()
     const SpellSlotId p{key("pslots"), 3, 0}, s{key("sslots"), 3, 0}, f{key("fslots"), 3, 0}, preparation{key("preparations"), 3, 0};
     sheet.prepareSpell(key("p"), {p}, {"custom.flame"});
     sheet.prepareFlexibleSpell(key("f"), preparation, {"custom.flame"});
+    sheet.addItem({"leather", "leatherArmor"});
+    sheet.addItem({"shield", "lightWoodenShield"});
+    sheet.equipItem("leather");
+    sheet.equipItem("shield");
+    assert(sheet.validateSpellConsumption(key("p"), p, PreparedSpellConsumptionDefinition{}) == 15);
+    assert(sheet.validateSpellConsumption(key("s"), s, SpontaneousSpellConsumptionDefinition{"custom.flame"}) == 15);
+    assert(sheet.validateSpellConsumption(key("f"), f, FlexibleSpellConsumptionDefinition{preparation}) == 15);
+    assert(sheet.validateSpellConsumption(key("p"), p, PreparedSpellConsumptionDefinition{"custom.unused"}) == 0);
+    sheet.unequipItem("shield");
+    assert(sheet.validateSpellConsumption(key("p"), p, PreparedSpellConsumptionDefinition{}) == 10);
     sheet.consumePreparedSpell(key("p"), p);
     sheet.consumeSpontaneousSpell(key("s"), s, {"custom.flame"});
     sheet.consumeFlexibleSpell(key("f"), f, {preparation});

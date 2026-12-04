@@ -455,6 +455,7 @@ namespace
         return Json{
             {"raceDefinitionId", optionalToJson(data.raceDefinitionId)},
             {"alternateFeatureIds", data.alternateFeatureIds},
+            {"inactiveEnhancementIds", data.inactiveEnhancementIds},
             {"choices", std::move(choices)}
         };
     }
@@ -474,7 +475,8 @@ namespace
         return golarion::RaceSaveData{
             .raceDefinitionId = optionalFromJson<std::string>(json, "raceDefinitionId"),
             .alternateFeatureIds = json.at("alternateFeatureIds").get<std::vector<std::string>>(),
-            .choices = std::move(choices)
+            .choices = std::move(choices),
+            .inactiveEnhancementIds = json.value("inactiveEnhancementIds", std::vector<std::string>{})
         };
     }
 
@@ -658,6 +660,22 @@ namespace
         return Json{{"attacks", std::move(attacks)}};
     }
 
+    // Older sheets assigned the bloodline claws through the former enhancement group.
+    std::string readStrikeGrantId(const Json &value)
+    {
+        auto id = value.get<std::string>();
+        static constexpr std::string_view stage = "class.effect.8:sorcerer84:sorcerer.bloodlineSelection.level1.choice.bloodline.option.option.52738a346e80.claws";
+        if (id.starts_with("enhancement.group."))
+        {
+            static const auto oldGroup = std::string(stage) + "11:enhancement";
+            static const auto left = golarion::enhancementEffectId(oldGroup, "leftClaw");
+            static const auto right = golarion::enhancementEffectId(oldGroup, "rightClaw");
+            if (id == left) return std::string(stage) + "8:leftClaw";
+            if (id == right) return std::string(stage) + "9:rightClaw";
+        }
+        return id;
+    }
+
     golarion::AttacksData attacksFromJson(const Json &json)
     {
         std::vector<golarion::AttackData> attacks;
@@ -670,7 +688,7 @@ namespace
             {
                 assignments.push_back(golarion::AttackAssignmentData{
                     .slotId = assignment.at("slotId").get<std::string>(),
-                    .strikeGrantId = assignment.at("strikeGrantId").get<std::string>()
+                    .strikeGrantId = readStrikeGrantId(assignment.at("strikeGrantId"))
                 });
             }
             attacks.push_back(golarion::AttackData{
@@ -962,7 +980,8 @@ namespace golarion::persistence
             {"classes", classesToJson(data.classes)},
             {"favoredClasses", favoredClassesToJson(data.classes.favoredClasses)},
             {"legacyFirstLevelFeatSlot", data.legacyFirstLevelFeatSlot},
-            {"enhancements", enhancementsToJson(data.enhancements)}
+            {"enhancements", enhancementsToJson(data.enhancements)},
+            {"activeClassEnhancements", data.enhancements.activeClassGroups}
         }.dump(4);
     }
 
@@ -1003,6 +1022,8 @@ namespace golarion::persistence
         if (formatVersion >= 33) classes.favoredClasses = favoredClassesFromJson(json.at("favoredClasses"));
         auto spellcastings = formatVersion >= 27 ? spellcastingsFromJson(json.at("spellcastings"), formatVersion >= 34, formatVersion >= 40) : SpellcastingsData{};
         if (formatVersion >= 34) spellcastings.metamagicUses = metamagicUsesFromJson(json.at("metamagicUses"));
+        auto enhancements = formatVersion >= 36 ? enhancementsFromJson(json.at("enhancements")) : EnhancementsData{};
+        enhancements.activeClassGroups = json.value("activeClassEnhancements", std::vector<std::string>{});
         return CharacterSheetSaveData{
             .formatVersion = formatVersion,
             .identity = formatVersion >= 22 ? characterIdentityFromJson(json.at("identity")) : CharacterIdentitySaveData{},
@@ -1019,7 +1040,7 @@ namespace golarion::persistence
             .grantedSpells = formatVersion >= 29 ? grantedSpellsFromJson(json.at("grantedSpells")) : GrantedSpellsData{},
             .classes = std::move(classes),
             .legacyFirstLevelFeatSlot = formatVersion >= 30 ? json.at("legacyFirstLevelFeatSlot").get<bool>() : false,
-            .enhancements = formatVersion >= 36 ? enhancementsFromJson(json.at("enhancements")) : EnhancementsData{},
+            .enhancements = std::move(enhancements),
             .customItemDefinitions = std::move(customItems),
             .customSpellDefinitions = std::move(customSpells),
             .customFeatDefinitions = std::move(customFeats),

@@ -79,6 +79,7 @@ add_library(golarion_model_objects OBJECT
     src/character/feat_prerequisite_registry.cpp
     src/character/feats.cpp
     src/character/languages.cpp
+    src/character/proficiencies.cpp
     src/character/senses.cpp
     src/character/spell_definition.cpp
     src/character/spell_repertoire.cpp
@@ -359,6 +360,10 @@ if(BUILD_TESTING)
     target_include_directories(spell_catalog_test PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
     target_link_libraries(spell_catalog_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME spell_catalog_test COMMAND spell_catalog_test)
+
+    add_executable(proficiencies_test tests/character/proficiencies_test.cpp)
+    target_link_libraries(proficiencies_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    add_test(NAME proficiencies_test COMMAND proficiencies_test)
 
     add_executable(senses_test tests/character/senses_test.cpp)
     target_link_libraries(senses_test PRIVATE golarion_model nlohmann_json::nlohmann_json)

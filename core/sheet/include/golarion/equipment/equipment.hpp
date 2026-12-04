@@ -3,7 +3,10 @@
 #include "golarion/equipment/equipment_slot.hpp"
 #include "golarion/equipment/item.hpp"
 
+#include "golarion/character/proficiencies.hpp"
+
 #include <map>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -33,6 +36,8 @@ namespace golarion
         void unequip(const ItemInstance &item) noexcept;
         void clear() noexcept;
 
+        using ProficiencyGrants = std::map<std::string, ArmorProficiencyGrant>;
+        std::shared_ptr<ProficiencyGrants> armorProficiencies_ = std::make_shared<ProficiencyGrants>();
         ResourceManager &resourceManager_;
         std::map<EquipmentSlot, std::vector<std::string>> itemIdsBySlot_;
         std::map<std::string, EquipmentSlot> itemSlots_;

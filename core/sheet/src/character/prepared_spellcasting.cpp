@@ -10,20 +10,10 @@ namespace golarion
     PreparedSpellcasting::PreparedSpellcasting(ResourceManager &resources, std::string_view castingId, CharacterClassType spellListClass, SpellLevelResolver resolveLevel, const SpellCatalog *catalog)
         : Spellcasting(resources, castingId, spellListClass, catalog), resolveLevel_(std::move(resolveLevel)), preparationCosts_(resources, castingId), preparationRules_(resources, castingId) {}
 
-    SpellSlotId PreparedSpellcasting::checkedSlot(const SpellSlotId &slot) const
-    {
-        SpellSlotId key{normalize(slot.groupId), slot.spellLevel, slot.index};
-        const auto group = slotPools().find(key.groupId);
-        if (group == slotPools().end()) throw std::invalid_argument("spell slot group is not registered");
-        const auto level = group->second.dailyCapacityByLevel.find(key.spellLevel);
-        if (level == group->second.dailyCapacityByLevel.end() || key.index >= static_cast<std::size_t>(level->second))
-            throw std::invalid_argument("spell slot does not exist");
-        return key;
-    }
 
     PreparedSpellSlot PreparedSpellcasting::slotState(const SpellSlotId &slot) const
     {
-        const auto key = checkedSlot(slot);
+        const auto key = checkedCastingSlot(slot);
         for (const auto &[primary, preparation] : preparations_)
             if (std::ranges::find(preparation.slots, key) != preparation.slots.end()) return preparation.state;
         return {};
@@ -65,7 +55,7 @@ namespace golarion
         std::optional<MetamagicEvaluation> evaluation;
         for (const auto &slot : slots)
         {
-            const auto key = checkedSlot(slot);
+            const auto key = checkedCastingSlot(slot);
             if (key.spellLevel != slots.front().spellLevel) throw std::invalid_argument("preparation slots must have the same level");
             const int level = preparationLevel(key, id);
             const auto &definition = spellDefinition(id);
@@ -74,7 +64,7 @@ namespace golarion
             if (evaluation->requiredSlotLevel > key.spellLevel || evaluation->effectiveSpellLevel > 9)
                 throw std::invalid_argument("metamagic exceeds available slot level");
             if (mode == PreparationValidation::Preparing)
-                preparationRules_.validatePreparation({spellListClass(), definition, slotPools().at(key.groupId), key, evaluation->effectiveSpellLevel});
+                preparationRules_.validatePreparation({spellListClass(), definition, castingPool(key.groupId), key, evaluation->effectiveSpellLevel});
             keys.push_back(key);
         }
         std::ranges::sort(keys);
@@ -88,18 +78,13 @@ namespace golarion
     int PreparedSpellcasting::preparationLevel(const SpellSlotId &key, const std::string &id) const
     {
         if (!knowsSpell(id)) throw std::invalid_argument("spell is not in the repertoire");
-        const auto &group = slotPools().at(key.groupId);
+        const auto &group = castingPool(key.groupId);
         if (group.allowedSpellIds && !group.allowedSpellIds->contains(id))
             throw std::invalid_argument("spell is not allowed by the slot filter");
         auto level = preparationRules_.levelOverride(key.groupId, id);
         if (!level && resolveLevel_)
             level = resolveLevel_(spellListClass(), group, id);
-        else if (!level)
-        {
-            const auto &definition = spellDefinition(id);
-            const auto entry = definition.spellLevelByClass.find(spellListClass());
-            if (entry != definition.spellLevelByClass.end()) level = entry->second;
-        }
+        else if (!level) level = repertoireLevel(id);
         if (!level || *level < 0 || *level > 9 || *level > key.spellLevel)
             throw std::invalid_argument("spell level is unavailable or incompatible with the slot");
         return *level;
@@ -110,19 +95,20 @@ namespace golarion
         return consumeImpl(slot, definition, true);
     }
 
-    void PreparedSpellcasting::validateConsumption(const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition)
+    MetamagicEvaluation PreparedSpellcasting::validateConsumption(const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition)
     {
-        consumeImpl(slot, definition, false);
+        return std::move(*consumeImpl(slot, definition, false).metamagic);
     }
 
     SpellCastResult PreparedSpellcasting::consumeImpl(const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition, bool commit)
     {
         const auto &[replacementSpellId, applications] = definition;
-        const auto key = checkedSlot(slot);
+        const auto key = checkedCastingSlot(slot);
         for (auto &[primary, preparation] : preparations_)
             if (std::ranges::find(preparation.slots, key) != preparation.slots.end())
             {
                 if (preparation.state.state != PreparedSpellSlotState::Prepared) break;
+                for (const auto &paid : preparation.slots) checkedCastingSlot(paid);
                 const auto &prepared = spellDefinition(*preparation.state.spellId);
                 MetamagicEvaluation evaluation;
                 bool preserve = false;
@@ -144,10 +130,12 @@ namespace golarion
                     evaluation = metamagic().evaluate(MetamagicPhase::Casting, prepared, preparation.evaluation.baseSpellLevel, applications, false, &preparation.evaluation);
                     if (evaluation.requiredSlotLevel > key.spellLevel || evaluation.effectiveSpellLevel > 9)
                         throw std::invalid_argument("metamagic exceeds available slot level");
-                    preserve = preparationRules_.preservesPreparation({spellListClass(), prepared, preparation.slots});
+                    preserve = (key.spellLevel == 0 && evaluation.baseSpellLevel == 0 && evaluation.requiredSlotLevel == 0 && hasAtWillCantrips())
+                        || preparationRules_.preservesPreparation({spellListClass(), prepared, preparation.slots});
                 }
+                evaluateCastParameters(evaluation);
                 MetamagicRegistry::pay(evaluation.usageCosts, commit);
-                if (!commit) return {};
+                if (!commit) return {.effects = {}, .metamagic = std::move(evaluation)};
                 evaluation.usageCosts.clear();
                 if (!preserve) preparation.state.state = PreparedSpellSlotState::Consumed;
                 return exportCast(std::move(evaluation));
@@ -157,7 +145,7 @@ namespace golarion
 
     void PreparedSpellcasting::clear(const SpellSlotId &slot)
     {
-        const auto key = checkedSlot(slot);
+        const auto key = checkedCastingSlot(slot);
         std::erase_if(preparations_, [&key](const auto &entry) { return std::ranges::find(entry.second.slots, key) != entry.second.slots.end(); });
     }
 
@@ -202,8 +190,8 @@ namespace golarion
                 // Historical preparation survives loss of its repertoire source.
                 for (auto &slot : slots)
                 {
-                    slot = checkedSlot(slot);
-                    const auto &group = slotPools().at(slot.groupId);
+                    slot = checkedCastingSlot(slot, true);
+                    const auto &group = castingPool(slot.groupId);
                     if (slot.spellLevel != entry.slot.spellLevel || slot.spellLevel < evaluation.requiredSlotLevel ||
                         (group.allowedSpellIds && !group.allowedSpellIds->contains(id)))
                         throw std::invalid_argument("saved preparation is incompatible with its slots");
@@ -225,6 +213,7 @@ namespace golarion
     PreparedSpellcastingView PreparedSpellcasting::toView() const
     {
         PreparedSpellcastingView view{spellListClass(), {}};
+        view.atWillCantrips = hasAtWillCantrips();
         view.metamagic = metamagic().toView();
         for (const auto &[id, grant] : slotPools())
         {

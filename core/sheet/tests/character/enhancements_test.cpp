@@ -1,6 +1,7 @@
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/persistence/json.hpp"
 #include <nlohmann/json.hpp>
+#include <algorithm>
 #include <cassert>
 #include <filesystem>
 
@@ -114,6 +115,45 @@ int main()
         enhancements.addGroup({"castingGroup", "Nuovo", effects});
     }
     assert(castings.toView().castings.empty());
+
+    {
+        CharacterSheet reptoid;
+        reptoid.setRace("reptoid");
+        const auto natural = reptoid.toView();
+        assert(natural.enhancements.groups.size() == 1);
+        const auto &form = natural.enhancements.groups.front();
+        assert(form.name == "Forma naturale" && form.active && !form.effectsEditable);
+        assert(form.enhancements.size() == 4);
+        for (const std::string id : {"leftClaw", "rightClaw", "bite"})
+        {
+            const auto legacyId = "race.effect.direct.7:reptoid22:reptoid.naturalWeapons" + std::to_string(id.size()) + ":" + id;
+            assert(std::ranges::find(natural.strikes.strikes, legacyId, &StrikeView::grantId) != natural.strikes.strikes.end());
+        }
+        const auto normalAC = [](const CharacterSheetView &view)
+        {
+            for (const auto &value : view.armorClass.abilityOptions.front().values)
+                if (value.type == ArmorClassType::Normal) return value.totalValue;
+            throw std::logic_error("missing normal armor class");
+        };
+        rejects([&] { reptoid.removeEnhancementGroup(form.id); });
+        reptoid.setEnhancementGroupActive(form.id, false);
+        const auto changed = reptoid.toView();
+        assert(changed.strikes.strikes.size() + 3 == natural.strikes.strikes.size());
+        assert(normalAC(changed) + 1 == normalAC(natural));
+        auto save = nlohmann::json::parse(persistence::toJson(reptoid.toSaveData()));
+        assert(save.at("enhancements").empty());
+        auto restored = CharacterSheet(persistence::fromJson(save.dump()), ClassDefinitionManager::instance());
+        assert(!restored.toView().enhancements.groups.front().active);
+        assert(restored.toView().strikes.strikes.size() == changed.strikes.strikes.size());
+        restored.setEnhancementGroupActive(form.id, true);
+        assert(normalAC(restored.toView()) == normalAC(natural));
+        assert(restored.toView().strikes.strikes.size() == natural.strikes.strikes.size());
+        restored.clearRace();
+        assert(restored.toView().enhancements.groups.empty());
+        save.at("race").erase("inactiveEnhancementIds");
+        CharacterSheet legacy(persistence::fromJson(save.dump()), ClassDefinitionManager::instance());
+        assert(legacy.toView().enhancements.groups.front().active);
+    }
 
     CharacterSheet sheet;
     const int initial = sheet.toView().abilities[0].totalValue;

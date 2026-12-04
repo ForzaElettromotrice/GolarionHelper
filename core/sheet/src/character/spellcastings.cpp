@@ -6,6 +6,7 @@
 #include "golarion/util/string_utils.hpp"
 
 #include <stdexcept>
+#include <algorithm>
 #include <utility>
 
 namespace golarion
@@ -33,12 +34,113 @@ namespace golarion
                 });
         }
         catch (...) { resources_.unregisterCollectionResource(Resource); throw; }
+        try
+        {
+            resources_.registerCollectionResource<ArcaneFailureRule>(ArcaneFailureRulesResource, [this](ArcaneFailureRule rule) {
+                rule.validate();
+                const auto id = normalize(rule.id);
+                if (!failureRules_.emplace(id, std::move(rule)).second) throw std::invalid_argument("duplicate arcane failure rule");
+            }, [this](std::string_view id) {
+                if (!failureRules_.erase(normalize(id))) throw std::invalid_argument("unknown arcane failure rule");
+            });
+        }
+        catch (...)
+        {
+            resources_.unregisterCollectionResource(UsagePoolsResource);
+            resources_.unregisterCollectionResource(Resource);
+            throw;
+        }
+        try
+        {
+            resources_.registerScopedModifierResource(AllConcentrationResource);
+            try { resources_.registerScopedModifierResource(AllSpellPenetrationResource); }
+            catch (...) { resources_.releaseScopedModifierResource(AllConcentrationResource); throw; }
+        }
+        catch (...)
+        {
+            resources_.unregisterCollectionResource(ArcaneFailureRulesResource);
+            resources_.unregisterCollectionResource(UsagePoolsResource);
+            resources_.unregisterCollectionResource(Resource);
+            throw;
+        }
     }
 
     Spellcastings::~Spellcastings()
     {
+        resources_.releaseScopedModifierResource(AllSpellPenetrationResource);
+        resources_.releaseScopedModifierResource(AllConcentrationResource);
+        resources_.unregisterCollectionResource(ArcaneFailureRulesResource);
         resources_.unregisterCollectionResource(UsagePoolsResource);
         resources_.unregisterCollectionResource(Resource);
+    }
+
+    void ArcaneFailureRule::validate() const
+    {
+        if (armorCategory) armorProficiencyId(*armorCategory);
+        if (castingClass) characterClassId(*castingClass);
+        if (contributionId) normalize(*contributionId);
+        switch (operation)
+        {
+        case ArcaneFailureOperation::Contribution:
+            if (points >= 0 && points <= 100 && !contributionId) return;
+            break;
+        case ArcaneFailureOperation::Adjustment:
+            if (points >= -100 && points <= 100) return;
+            break;
+        case ArcaneFailureOperation::Exemption:
+            if (points == 0) return;
+            break;
+        }
+        throw std::invalid_argument("invalid arcane failure rule");
+    }
+
+    int Spellcastings::arcaneFailurePercent(std::string_view castingId, const MetamagicEvaluation &evaluation) const
+    {
+        const auto &entry = entries_.at(normalize(castingId));
+        const auto &spell = entry.casting->spellDefinition(evaluation.spellId);
+        if (!spell.components.contains(SpellComponentType::Somatic) ||
+            std::ranges::find(evaluation.applications, MetamagicType::Still, &MetamagicApplication::type) != evaluation.applications.end())
+            return 0;
+
+        return somaticFailurePercent(entry.grant.spellListClass);
+    }
+
+    int Spellcastings::somaticFailurePercent(CharacterClassType castingClass) const
+    {
+        switch (castingClass)
+        {
+        case CharacterClassType::Arcanist: case CharacterClassType::Bard: case CharacterClassType::Bloodrager:
+        case CharacterClassType::Magus: case CharacterClassType::Skald: case CharacterClassType::Sorcerer:
+        case CharacterClassType::Summoner: case CharacterClassType::UnchainedSummoner: case CharacterClassType::Witch:
+        case CharacterClassType::Wizard: break;
+        default: return 0;
+        }
+        const auto applies = [&](const ArcaneFailureRule &rule) {
+            return !rule.castingClass || *rule.castingClass == castingClass;
+        };
+        long long total = 0;
+        for (const auto &[id, rule] : failureRules_)
+        {
+            if (!applies(rule)) continue;
+            if (rule.operation != ArcaneFailureOperation::Contribution)
+            {
+                if (rule.armorCategory || rule.contributionId) continue;
+                if (rule.operation == ArcaneFailureOperation::Exemption) return 0;
+                total += rule.points;
+                continue;
+            }
+            long long points = rule.points;
+            for (const auto &[otherId, adjustment] : failureRules_)
+            {
+                if (!applies(adjustment) || (!adjustment.armorCategory && !adjustment.contributionId)
+                    || (adjustment.armorCategory && adjustment.armorCategory != rule.armorCategory)
+                    || (adjustment.contributionId && *adjustment.contributionId != id)) continue;
+                if (adjustment.operation == ArcaneFailureOperation::Exemption) { points = 0; break; }
+                if (adjustment.operation == ArcaneFailureOperation::Adjustment) points += adjustment.points;
+            }
+            total += std::max(0LL, points);
+        }
+        return static_cast<int>(std::clamp(total, 0LL, 100LL));
     }
 
     void Spellcastings::grant(SpellcastingGrant entry)
@@ -62,6 +164,15 @@ namespace golarion
             throw std::invalid_argument("invalid spellcasting mode");
         }
         const auto id = entry.id;
+        casting->castingAbility_ = entry.castingAbility;
+        if (entry.casterLevelExpression)
+        {
+            auto expression = normalize(*entry.casterLevelExpression);
+            resources_.registerScopedModifierResource(casting->casterLevelResource_);
+            try { resources_.registerScopedModifierResource(casting->spellPenetrationResource_); }
+            catch (...) { resources_.releaseScopedModifierResource(casting->casterLevelResource_); throw; }
+            casting->casterLevelExpression_ = std::move(expression);
+        }
         entries_.emplace(id, Entry{std::move(entry), std::move(casting)});
     }
 
@@ -110,6 +221,19 @@ namespace golarion
             case SpellcastingMode::Prepared: casting.state = static_cast<const PreparedSpellcasting &>(*entry.casting).toView(); break;
             case SpellcastingMode::Spontaneous: casting.state = static_cast<const SpontaneousSpellcasting &>(*entry.casting).toView(); break;
             case SpellcastingMode::Flexible: casting.state = static_cast<const FlexibleSpellcasting &>(*entry.casting).toView(); break;
+            }
+            casting.castingAbility = entry.grant.castingAbility;
+            if (casting.castingAbility) casting.castingAbilityScore = resources_.targetValue(resourceName(*casting.castingAbility));
+            casting.somaticFailurePercent = somaticFailurePercent(entry.grant.spellListClass);
+            if (casting.castingAbility) casting.saveDcModifiers = resources_.modifierSetView(entry.casting->saveDcResource_);
+            if (entry.casting->casterLevelExpression_)
+            {
+                if (casting.castingAbility) casting.concentrationModifiers = resources_.modifierSetView(
+                    std::vector<std::string>{AllConcentrationResource, entry.casting->concentrationResource_});
+                casting.spellPenetrationModifiers = resources_.modifierSetView(
+                    std::vector<std::string>{AllSpellPenetrationResource, entry.casting->spellPenetrationResource_});
+                casting.baseCasterLevel = resources_.evaluateExpression(*entry.casting->casterLevelExpression_);
+                casting.casterLevelModifiers = resources_.modifierSetView(entry.casting->casterLevelResource_);
             }
             casting.repertoireDetails = entry.casting->repertoire_.toView();
             view.castings.push_back(std::move(casting));
@@ -195,7 +319,7 @@ namespace golarion
         {
             for (const auto &quota : casting.repertoireDetails.quotas)
                 for (const auto &[level, remaining] : quota.remainingByLevel)
-                    if (remaining > 0)
+                    if (remaining > 0 && (!casting.castingAbility || casting.castingAbilityScore >= 10 + level))
                         result.push_back({RepertoireChoiceReference{casting.id, quota.grant.id, level}, "Scegli un incantesimo per il repertorio", static_cast<std::size_t>(remaining), true});
             if (const auto *prepared = std::get_if<PreparedSpellcastingView>(&casting.state))
                 for (const auto &group : prepared->groups)
