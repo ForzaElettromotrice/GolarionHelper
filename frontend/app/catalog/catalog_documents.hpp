@@ -5,6 +5,7 @@
 #include <QStringList>
 #include <QVariantList>
 #include <nlohmann/json_fwd.hpp>
+#include <span>
 #include <vector>
 
 namespace catalog_editor
@@ -27,6 +28,7 @@ namespace catalog_editor
     };
 
     const Category &category(const QString &key);
+    std::span<const Category> catalogCategories();
     QDir libraryDirectory(const Category &type, const QString &root);
     QString definitionPath(const Category &type, const QString &root, const QString &id);
     QStringList definitionFiles(const Category &type, const QString &root);

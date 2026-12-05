@@ -21,16 +21,14 @@ int main(int argc, char *argv[])
 
     const QDir executableDirectory(QCoreApplication::applicationDirPath());
     auto catalogPath = executableDirectory.filePath(QStringLiteral("catalogs"));
-#ifdef Q_OS_WIN
-    golarion::catalog::setDirectory(catalogPath.toStdWString());
-#else
+#ifndef Q_OS_WIN
     if (!QDir(catalogPath).exists())
         catalogPath = executableDirectory.filePath(QStringLiteral(GOLARION_INSTALLED_CATALOGS));
-    golarion::catalog::setDirectory(catalogPath.toStdString());
 #endif
 
-    CatalogEditor catalogEditor(QStringLiteral(GOLARION_CATALOG_SOURCES), catalogPath);
     const auto dataDirectory = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    CatalogEditor catalogEditor(catalog_editor::desktopCatalogLocation(executableDirectory, catalogPath, dataDirectory));
+    golarion::catalog::setDirectory(QDir(catalogEditor.sheetDirectory()).filesystemPath());
     // Capture the existing campaign location before setting the profile's settings scope.
     application.setOrganizationName(QStringLiteral("GolarionHelper"));
     SessionController sessionController(dataDirectory.isEmpty() ? QString{} : QDir(dataDirectory).filePath(QStringLiteral("campaigns")));

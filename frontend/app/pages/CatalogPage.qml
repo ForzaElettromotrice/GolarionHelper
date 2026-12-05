@@ -2,7 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Dialogs as NativeDialogs
 import QtQuick.Layouts
+import QtCore
 import "CatalogSchema.js" as Schema
 
 Page {
@@ -21,8 +23,11 @@ Page {
     property string revision: ""
     property string errorMessage: ""
     property string savedMessage: ""
+    property string reviewMessage: ""
     property var afterDiscard: null
     property var closeAfterSave: null
+    property bool exporting: false
+    property string exportMessage: ""
     property bool saving: false
     padding: width < 500 ? 12 : 24
 
@@ -38,11 +43,29 @@ Page {
         sourcesAvailable = !result.error
         section = CatalogPage.Browser
         fieldOptions = null
+        reviewMessage = ""
     }
     function edit(id) {
         if (!id && !category.create) return
         const result = id ? editor.openDefinition(category.kind, id) : {}
         if (result.error) { errorMessage = result.error; return }
+        openDraft(id, result, "")
+    }
+    function importFile(file) {
+        const result = editor.importDefinition(file)
+        if (result.error) { errorMessage = result.error; return }
+        category = Schema.categories.find(entry => entry.kind === result.category)
+        query = ""
+        openDraft(result.originalId, result, result.originalId
+            ? qsTr("Nel catalogo esiste già «%1» con questo identificativo. Controlla la bozza e premi Salva per sostituirla.").arg(result.existingName || result.originalId)
+            : qsTr("Controlla la voce importata e premi Salva per aggiungerla al catalogo."))
+    }
+    function exportFile(file) {
+        const result = editor.exportDefinition(category.kind, originalId, file)
+        errorMessage = result.error ?? ""
+        savedMessage = result.error ? "" : qsTr("Voce esportata. Puoi condividere il file JSON.")
+    }
+    function openDraft(id, result, review) {
         originalId = id
         featureCache = null
         revision = result.revision ?? ""
@@ -53,6 +76,7 @@ Page {
         draft = result.document ? JSON.parse(result.document) : Schema.blank(category.kind)
         errorMessage = ""
         savedMessage = ""
+        reviewMessage = review
         section = CatalogPage.Definition
     }
     function save() {
@@ -64,6 +88,11 @@ Page {
     }
     Connections {
         target: page.editor
+        function onCatalogExported(result) {
+            page.exporting = false
+            page.errorMessage = result.error ?? ""
+            page.exportMessage = result.error ? "" : qsTr("Catalogo esportato. Voci salvate: %1.").arg(result.count)
+        }
         function onPublicationFinished(result) { if (page.saving) page.finishSave(result) }
     }
     function finishSave(result) {
@@ -75,6 +104,7 @@ Page {
         originalId = category.kind === "class" ? draft.type : draft.id
         revision = result.revision
         body.item.dirty = false
+        reviewMessage = ""
         savedMessage = result.warning || qsTr("Modifiche salvate. Le schede useranno il catalogo aggiornato al prossimo avvio.")
         if (close) close()
     }
@@ -109,17 +139,68 @@ Page {
         return true
     }
 
+    NativeDialogs.FileDialog {
+        id: importDialog
+        title: qsTr("Importa voce del catalogo")
+        nameFilters: [qsTr("Voci del catalogo (*.json)")]
+        onAccepted: page.importFile(selectedFile)
+    }
+    NativeDialogs.FileDialog {
+        id: exportDialog
+        title: qsTr("Esporta voce del catalogo")
+        fileMode: NativeDialogs.FileDialog.SaveFile
+        defaultSuffix: "json"
+        nameFilters: [qsTr("Voci del catalogo (*.json)")]
+        onAccepted: page.exportFile(selectedFile)
+    }
+
+    NativeDialogs.FileDialog {
+        id: catalogExportDialog
+        title: qsTr("Esporta tutto il catalogo")
+        fileMode: NativeDialogs.FileDialog.SaveFile
+        defaultSuffix: "json"
+        nameFilters: [qsTr("Catalogo JSON (*.json)")]
+        onAccepted: {
+            page.exporting = true
+            page.errorMessage = ""
+            page.exportMessage = ""
+            page.editor.exportCatalog(selectedFile)
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 12
-        Label {
+        RowLayout {
             Layout.fillWidth: true
-            text: page.section === CatalogPage.Categories ? qsTr("Aggiungi al catalogo")
-                : page.section === CatalogPage.Browser ? page.category.plural
-                : page.originalId ? page.category.edit : page.category.create
-            font.pixelSize: 26
-            font.weight: Font.DemiBold
-            color: "#253947"
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: page.section === CatalogPage.Categories
+                    ? (page.editor.personal ? qsTr("Catalogo personale") : qsTr("Catalogo del progetto"))
+                    : page.section === CatalogPage.Browser ? page.category.plural
+                    : page.originalId ? page.category.edit : page.category.create
+                font.pixelSize: 26
+                font.weight: Font.DemiBold
+                color: "#253947"
+            }
+            Button {
+                objectName: "exportWholeCatalog"
+                visible: page.section === CatalogPage.Categories
+                enabled: !page.exporting
+                text: page.exporting ? qsTr("Esportazione…") : qsTr("Esporta tutto…")
+                onClicked: {
+                    const folder = StandardPaths.writableLocation(StandardPaths.DocumentsLocation).toString()
+                    if (folder) catalogExportDialog.selectedFile = folder.replace(/\/$/, "") + "/catalogo.json"
+                    catalogExportDialog.open()
+                }
+            }
+            Button {
+                objectName: "importCatalogEntry"
+                visible: page.section === CatalogPage.Categories
+                text: qsTr("Importa da file…")
+                onClicked: importDialog.open()
+            }
         }
         Loader {
             id: body
@@ -128,24 +209,38 @@ Page {
             Layout.fillHeight: true
             sourceComponent: page.section === CatalogPage.Categories ? categories
                 : page.section === CatalogPage.Browser ? browser : form
+            onLoaded: if (page.section === CatalogPage.Definition && page.reviewMessage) item.dirty = true
         }
         Label {
             objectName: "catalogStatus"
             Layout.fillWidth: true
             visible: text.length > 0
-            text: page.errorMessage || (page.section === CatalogPage.Definition && !body.item?.dirty ? page.savedMessage : "")
+            text: page.errorMessage || (page.section === CatalogPage.Definition
+                ? (page.reviewMessage || (!body.item?.dirty ? page.savedMessage : "")) : (page.section === CatalogPage.Categories ? page.exportMessage : ""))
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
             color: page.errorMessage ? "#a13c2a" : "#315b57"
         }
-        Button {
-            objectName: "saveCatalog" + page.suffix(page.category.kind)
+        RowLayout {
             Layout.alignment: Qt.AlignRight
             visible: page.section === CatalogPage.Definition
-            enabled: !page.saving
-            text: page.saving ? qsTr("Salvataggio…") : qsTr("Salva")
-            highlighted: true
-            onClicked: page.save()
+            Button {
+                objectName: "exportCatalogEntry"
+                enabled: !page.saving && !!page.originalId && !body.item?.dirty
+                text: qsTr("Esporta…")
+                onClicked: {
+                    const folder = StandardPaths.writableLocation(StandardPaths.DocumentsLocation).toString()
+                    if (folder) exportDialog.selectedFile = folder.replace(/\/$/, "") + "/" + encodeURIComponent(page.originalId + ".json")
+                    exportDialog.open()
+                }
+            }
+            Button {
+                objectName: "saveCatalog" + page.suffix(page.category.kind)
+                enabled: !page.saving
+                text: page.saving ? qsTr("Salvataggio…") : qsTr("Salva")
+                highlighted: true
+                onClicked: page.save()
+            }
         }
     }
     Component {
@@ -255,7 +350,7 @@ Page {
         title: qsTr("Scartare le modifiche?")
         footer: DialogButtonBox {
             Button { text: qsTr("Continua a modificare"); DialogButtonBox.buttonRole: DialogButtonBox.RejectRole }
-            Button { text: qsTr("Scarta"); DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole }
+            Button { objectName: "discardCatalogDraft"; text: qsTr("Scarta"); DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole }
         }
         onAccepted: {
             body.item.dirty = false

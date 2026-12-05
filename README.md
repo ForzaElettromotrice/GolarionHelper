@@ -32,6 +32,12 @@ The default is the desktop application (`golarion_helper`) and its dependencies.
 
 See the [frontend instructions](frontend/README.md) for panel contracts and Windows build notes.
 
+## Contributing catalog entries
+
+Open **Aggiungi al catalogo** in the installed app and save an entry. It stays in your user profile and becomes available to character sheets after restart. Open the saved entry and choose **Esporta…** to share it as a JSON file.
+
+Maintainers can open **Aggiungi al catalogo → Importa da file…** in the project build, review the entry and choose **Salva** to write it into the official sources. The next release includes the contribution once it is committed to the project.
+
 ## Windows installer
 
 From a native Windows desktop build with Visual Studio:

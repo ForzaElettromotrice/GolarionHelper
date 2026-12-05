@@ -4,11 +4,15 @@ Read before working on the application window, adding panels or wiring controlle
 
 ## Official catalog editor
 
-The home tile **Aggiungi al catalogo** opens a searchable browser for races, feats, spells, items, archetypes, shared class option sets and predefined classes. Authors can add or revise entries in the first six categories and select an existing class to edit its progression, features and bindings. The identifier of an existing definition is read-only. Browsing and reopening read the checkout directly.
+The home tile **Aggiungi al catalogo** opens a searchable browser for races, feats, spells, items, archetypes, shared class option sets and predefined classes. Authors can add or revise entries in the first six categories and select an existing class to edit its progression, features and bindings. The identifier of an existing definition is read-only.
 
 The nested form in `frontend/app/catalog/` handles racial replacements and enhancements, class acquisitions and choices, spell components, saving throws and level maps, and item containers, usage pools and effect activation. Archetype selectors include acquisitions supplied by shared class options. Every category uses the same effect controls. The schema inventory and its coverage test should be updated alongside new codec fields or effect types.
 
-The desktop supplies the official source directory and the active runtime catalog automatically. Saving uses the native codecs, checks the source revision under a checkout-wide lock and publishes the definition and indexes in the background. Class edits resolve bindings, nested option sets and archetype owners with the same index calculation as the build. A committed source can finish publication after an interruption. Active sheets retain their previous definitions until the next application start. Authoring requires a writable checkout and runtime catalog.
+Project builds display **Catalogo del progetto**. A build-only marker beside the executable points to the official sources. Saving checks the source revision under a checkout-wide lock, validates the definition and publishes it with its runtime indexes. Interrupted publication resumes from the committed source.
+
+Installed apps display **Catalogo personale**. Only added or edited definitions are saved under `AppLocalDataLocation/catalog/definitions`. The app combines these with the installed catalog in a private temporary directory when contributions exist. Personal definitions take precedence for the same category and ID. Startup incorporates the current installed files, including changes delivered by an upgrade. Saving prepares the combined catalog before atomically writing the personal entry. The editor sees the change immediately and sheets pick it up after restart. Class choices, archetypes and indexes use the same validation as the official editor.
+
+**Esporta tutto…** on the category screen exports all seven categories in one JSON file, including personal additions and replacements. **Esporta…** writes one saved entry as a versioned JSON file. **Importa da file…** opens it as an editable draft in its original category. If its ID already exists, the editor identifies the replacement and checks the destination revision when the author presses **Salva**. A contribution becomes part of a shared release after a maintainer saves it in the project, commits it and distributes the updated catalog.
 
 ## Desktop application
 

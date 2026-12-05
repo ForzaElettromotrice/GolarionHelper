@@ -28,11 +28,11 @@ set(sheet_controller_sources
     controllers/sheet_spell_controller.cpp
 )
 
-set(catalog_editor_sources controllers/catalog_editor.cpp controllers/catalog_editor.hpp catalog/catalog_documents.cpp)
+set(catalog_editor_sources controllers/catalog_editor.cpp controllers/catalog_editor.hpp catalog/catalog_documents.cpp catalog/personal_catalog.cpp)
 set_source_files_properties(catalog/catalog_documents.cpp PROPERTIES
     INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/core/sheet/tools" COMPILE_DEFINITIONS QT_NO_KEYWORDS)
 qt_add_executable(golarion_helper WIN32 main.cpp ${catalog_editor_sources})
-target_compile_definitions(golarion_helper PRIVATE GOLARION_CATALOG_SOURCES="${PROJECT_SOURCE_DIR}/core/sheet/resources")
+file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/.golarion-catalog-source" CONTENT "${PROJECT_SOURCE_DIR}/core/sheet/resources\n")
 # A generator expression prevents multi-config generators from appending Debug/Release.
 set_target_properties(golarion_helper PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_CURRENT_BINARY_DIR}>")
 qt_add_qml_module(golarion_helper

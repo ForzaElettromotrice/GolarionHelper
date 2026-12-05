@@ -18,6 +18,7 @@
 #include <QQuickItem>
 #include <QQuickView>
 #include <QTemporaryDir>
+#include <QSignalSpy>
 #include <QTest>
 #include <nlohmann/json.hpp>
 
@@ -194,6 +195,181 @@ private Q_SLOTS:
         QVERIFY(!QFileInfo::exists(pending));
     }
 
+    void installedCatalogAndContributorExchange()
+    {
+        QTemporaryDir directory;
+        const auto bundled = directory.filePath("installation/bin/catalogs");
+        const QDir executable(directory.filePath("installation/bin"));
+        const auto profile = directory.filePath("profile");
+        const auto checkout = directory.filePath("checkout");
+        for (const auto *library : {"feat-library", "race-library", "spell-library", "item-library", "class-library"})
+            write(QDir(bundled).filePath(QString::fromLatin1(library) + "/index.json"), "[]");
+        const auto index = bundled + "/item-library/index.json";
+        const auto relative = "/item-library/t/travelToken.json";
+        const QByteArray original = R"({"id":"travelToken","name":"Gettone","weightGrams":2,"volumeMilliliters":1,"tags":[]})";
+        const QByteArray shippedIndex = R"([{"id":"travelToken","name":"Gettone"}])";
+        write(bundled + relative, original);
+        write(index, shippedIndex);
+        write(checkout + relative, original);
+        const auto local = catalog_editor::desktopCatalogLocation(executable, bundled, profile);
+        QVERIFY(local.personal.has_value());
+        CatalogEditor installed(local);
+        CatalogEditor concurrent(local);
+        QCOMPARE(installed.sheetDirectory(), bundled);
+        QVERIFY(!QDir(*local.personal).exists());
+        const auto opened = installed.openDefinition("item", "travelToken");
+        const auto revision = opened.value("revision").toString();
+        auto draft = Json::parse(opened.value("document").toString().toStdString());
+        draft["name"] = "Gettone personale";
+        draft["weightGrams"] = "9007199254740993";
+        const auto modified = installed.saveDefinition("item", "travelToken", revision, QString::fromStdString(draft.dump()));
+        QVERIFY2(!modified.contains("error"), qPrintable(modified.value("error").toString()));
+        QVERIFY(concurrent.saveDefinition("item", "travelToken", revision, opened.value("document").toString()).contains("error"));
+        QCOMPARE(read(bundled + relative), original);
+        QCOMPARE(read(index), shippedIndex);
+        QCOMPARE(installed.sheetDirectory(), bundled);
+        QCOMPARE(installed.entries("item").value("entries").toList().size(), 1);
+        QCOMPARE(installed.entries("item").value("entries").toList().first().toMap().value("name").toString(), "Gettone personale");
+
+        draft["id"] = "travelCharm";
+        auto result = concurrent.saveDefinition("item", {}, {}, QString::fromStdString(draft.dump()));
+        QVERIFY2(!result.contains("error"), qPrintable(result.value("error").toString()));
+        draft["weightGrams"] = -2;
+        QVERIFY(concurrent.saveDefinition("item", "travelCharm", result.value("revision").toString(), QString::fromStdString(draft.dump())).contains("error"));
+        QVERIFY(!QFileInfo::exists(bundled + "/item-library/t/travelCharm.json"));
+        QVERIFY(!QFileInfo::exists(*local.personal + "/item-library/index.json"));
+
+        const auto archive = QUrl::fromLocalFile(directory.filePath("catalogo.json"));
+        QSignalSpy exported(&installed, &CatalogEditor::catalogExported);
+        installed.exportCatalog(archive);
+        QTRY_COMPARE(exported.count(), 1);
+        const auto report = exported.takeFirst().first().toMap();
+        QCOMPARE(report.value("count").toInt(), 2);
+        const auto complete = Json::parse(read(archive.toLocalFile()).toStdString());
+        QCOMPARE(complete.at("categories").size(), 7u);
+        const auto &items = complete.at("categories").at("item");
+        QCOMPARE(items.size(), 2u);
+        QCOMPARE(items.at(1).at("id").get<std::string>(), "travelToken");
+        QCOMPARE(items.at(1).at("name").get<std::string>(), "Gettone personale");
+        QCOMPARE(items.at(1).at("weightGrams").get<std::int64_t>(), 9007199254740993LL);
+
+        const auto exchange = QUrl::fromLocalFile(directory.filePath("contributo.json"));
+        QVERIFY(!installed.exportDefinition("item", "travelToken", exchange).contains("error"));
+        QVERIFY(installed.exportDefinition("item", "travelToken", QUrl::fromLocalFile(bundled + relative)).contains("error"));
+        const auto envelope = Json::parse(read(exchange.toLocalFile()).toStdString());
+        QCOMPARE(envelope.at("definition").at("weightGrams").get<std::int64_t>(), 9007199254740993LL);
+        write(executable.filePath(".golarion-catalog-source"), checkout.toUtf8());
+        const auto project = catalog_editor::desktopCatalogLocation(executable, bundled, profile);
+        QVERIFY(!project.personal.has_value());
+        CatalogEditor maintainer(project);
+        auto review = maintainer.importDefinition(exchange);
+        QCOMPARE(review.value("category").toString(), "item");
+        QCOMPARE(review.value("originalId").toString(), "travelToken");
+        QCOMPARE(review.value("revision").toString(), revision);
+        QCOMPARE(Json::parse(review.value("document").toString().toStdString()).at("weightGrams").get<std::string>(), "9007199254740993");
+        QCOMPARE(read(checkout + relative), original);
+        QCOMPARE(read(index), shippedIndex);
+        write(checkout + relative, original + '\n');
+        QVERIFY(maintainer.saveDefinition("item", "travelToken", revision, review.value("document").toString()).contains("error"));
+        review = maintainer.importDefinition(exchange);
+        golarion::catalog::setDirectory(QDir(bundled).filesystemPath());
+        result = maintainer.saveDefinition("item", "travelToken", review.value("revision").toString(), review.value("document").toString());
+        QVERIFY2(!result.contains("error"), qPrintable(result.value("error").toString()));
+        QVERIFY(Json::parse(read(checkout + relative).toStdString()) == envelope.at("definition"));
+
+        auto invalid = envelope;
+        invalid["definition"]["id"] = "../outside";
+        write(exchange.toLocalFile(), QByteArray::fromStdString(invalid.dump()));
+        QVERIFY(maintainer.importDefinition(exchange).contains("error"));
+        invalid["category"] = "class";
+        invalid["definition"] = Json{{"type", "invented"}, {"name", "Inventata"}};
+        write(exchange.toLocalFile(), QByteArray::fromStdString(invalid.dump()));
+        QVERIFY(maintainer.importDefinition(exchange).contains("error"));
+        invalid["version"] = 2;
+        write(exchange.toLocalFile(), QByteArray::fromStdString(invalid.dump()));
+        QVERIFY(maintainer.importDefinition(exchange).contains("error"));
+        QVERIFY(maintainer.importDefinition(QUrl("https://example.invalid/entry.json")).contains("error"));
+
+        // Simulate a new installed release alongside the contributor's existing personal definitions.
+        write(bundled + relative, original);
+        write(bundled + "/item-library/c/copperPin.json", R"({"id":"copperPin","name":"Spilla","weightGrams":1,"volumeMilliliters":1,"tags":[]})");
+        write(index, R"([{"id":"travelToken","name":"Gettone"},{"id":"copperPin","name":"Spilla"}])");
+        CatalogEditor restarted(local);
+        QVERIFY(restarted.sheetDirectory() != bundled);
+        QCOMPARE(restarted.entries("item").value("entries").toList().size(), 3);
+        QProcess child;
+        auto env = QProcessEnvironment::systemEnvironment();
+        env.insert("GOLARION_TEST_PERSONAL_CATALOG", restarted.sheetDirectory());
+        child.setProcessEnvironment(env);
+        child.start(QCoreApplication::applicationFilePath(), {"loadPersonalItems"});
+        QVERIFY(child.waitForFinished(15000));
+        QVERIFY2(child.exitStatus() == QProcess::NormalExit && child.exitCode() == 0, child.readAllStandardOutput().constData());
+    }
+
+    void loadPersonalItems()
+    {
+        const auto path = qEnvironmentVariable("GOLARION_TEST_PERSONAL_CATALOG");
+        if (path.isEmpty()) QSKIP("Run in a fresh process with a personal catalog");
+        golarion::catalog::setDirectory(QDir(path).filesystemPath());
+        auto &items = golarion::ItemDefinitionManager::instance();
+        QCOMPARE(items.get("travelToken").name, "Gettone personale");
+        QCOMPARE(items.get("travelCharm").weightGrams, 9007199254740993LL);
+        QCOMPARE(items.get("copperPin").name, "Spilla");
+    }
+
+    void reviewImportInEditor()
+    {
+        QTemporaryDir directory;
+        const auto sources = directory.filePath("sources");
+        const auto runtime = directory.filePath("runtime");
+        QVERIFY(QDir().mkpath(sources + "/item-library"));
+        write(runtime + "/item-library/index.json", "[]");
+        golarion::catalog::setDirectory(QDir(runtime).filesystemPath());
+        CatalogEditor editor(sources, runtime);
+        const auto incoming = QUrl::fromLocalFile(directory.filePath("entry.json"));
+        write(incoming.toLocalFile(), R"({"format":"golarion.catalog-entry","version":1,"category":"item",
+            "definition":{"id":"smallMirror","name":"Specchio","weightGrams":12,"volumeMilliliters":1,"tags":[]}})");
+        QQuickView view;
+        view.setResizeMode(QQuickView::SizeRootObjectToView);
+        view.resize(800, 640);
+        view.setInitialProperties({{"editor", QVariant::fromValue(&editor)}});
+        view.setSource(QUrl("qrc:/catalog-editor-test/CatalogPage.qml"));
+        QVERIFY2(view.status() == QQuickView::Ready, qPrintable(view.errors().isEmpty() ? QString{} : view.errors().first().toString()));
+        view.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&view));
+        auto *page = view.rootObject();
+        QVERIFY(item(page, "importCatalogEntry"));
+        QVERIFY(item(page, "exportWholeCatalog"));
+        QVERIFY(QMetaObject::invokeMethod(page, "importFile", Q_ARG(QVariant, incoming)));
+        QTRY_VERIFY(item(page, "saveCatalogItem"));
+        QCOMPARE(item(page, "catalogField_name")->property("text").toString(), "Specchio");
+        const auto path = sources + "/item-library/s/smallMirror.json";
+        QVERIFY(!QFileInfo::exists(path));
+        QVERIFY(!item(page, "exportCatalogEntry")->isEnabled());
+        QVERIFY(QMetaObject::invokeMethod(item(page, "saveCatalogItem"), "click"));
+        QTRY_VERIFY(!page->property("saving").toBool());
+        QVERIFY2(QFileInfo::exists(path), qPrintable(page->property("errorMessage").toString()));
+        QVERIFY(item(page, "exportCatalogEntry")->isEnabled());
+        const auto outgoing = QUrl::fromLocalFile(directory.filePath("saved.json"));
+        QVERIFY(QMetaObject::invokeMethod(page, "exportFile", Q_ARG(QVariant, outgoing)));
+        QCOMPARE(Json::parse(read(outgoing.toLocalFile()).toStdString()), Json::parse(read(incoming.toLocalFile()).toStdString()));
+
+        QVERIFY(QMetaObject::invokeMethod(page, "goBack"));
+        QVERIFY(QMetaObject::invokeMethod(page, "goBack"));
+        auto replacement = Json::parse(read(incoming.toLocalFile()).toStdString());
+        replacement["definition"]["name"] = "Specchio rivisto";
+        write(incoming.toLocalFile(), QByteArray::fromStdString(replacement.dump()));
+        const auto before = read(path);
+        QVERIFY(QMetaObject::invokeMethod(page, "importFile", Q_ARG(QVariant, incoming)));
+        QTRY_VERIFY(page->property("reviewMessage").toString().contains("già"));
+        QVERIFY(!item(page, "exportCatalogEntry")->isEnabled());
+        QVERIFY(QMetaObject::invokeMethod(page, "goBack"));
+        QTRY_VERIFY(item(view.contentItem(), "discardCatalogDraft"));
+        QVERIFY(QMetaObject::invokeMethod(item(view.contentItem(), "discardCatalogDraft"), "click"));
+        QTRY_VERIFY(item(page, "newCatalogItem"));
+        QCOMPARE(read(path), before);
+    }
+
     void publishCatalogFamilies()
     {
         QTemporaryDir directory;
@@ -292,13 +468,22 @@ private Q_SLOTS:
         QVERIFY(!golarion::ItemDefinitionManager::instance().contains("testItem"));
         QVERIFY(golarion::RaceDefinitionManager::instance().listRaces().empty());
 
-        QProcess child;
-        auto env = QProcessEnvironment::systemEnvironment();
-        env.insert("GOLARION_TEST_AUTHORED_FAMILIES", runtime);
-        child.setProcessEnvironment(env);
-        child.start(QCoreApplication::applicationFilePath(), {"loadSavedFamilies"});
-        QVERIFY(child.waitForFinished(15000));
-        QVERIFY2(child.exitStatus() == QProcess::NormalExit && child.exitCode() == 0, child.readAllStandardOutput().constData());
+        const auto bundled = directory.filePath("installation/catalogs");
+        for (const auto *library : {"feat-library", "race-library", "spell-library", "item-library", "class-library"})
+            write(QDir(bundled).filePath(QString::fromLatin1(library) + "/index.json"), "[]");
+        write(bundled + classPath, initial);
+        CatalogEditor personal(catalog_editor::CatalogLocation{bundled, bundled, sources});
+        QVERIFY2(personal.sheetDirectory() != bundled, qPrintable(personal.entries("class").value("warning").toString()));
+        for (const auto &path : {runtime, personal.sheetDirectory()})
+        {
+            QProcess child;
+            auto env = QProcessEnvironment::systemEnvironment();
+            env.insert("GOLARION_TEST_AUTHORED_FAMILIES", path);
+            child.setProcessEnvironment(env);
+            child.start(QCoreApplication::applicationFilePath(), {"loadSavedFamilies"});
+            QVERIFY(child.waitForFinished(15000));
+            QVERIFY2(child.exitStatus() == QProcess::NormalExit && child.exitCode() == 0, child.readAllStandardOutput().constData());
+        }
     }
 
     void loadSavedFamilies()

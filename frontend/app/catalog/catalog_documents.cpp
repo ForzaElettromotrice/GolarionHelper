@@ -117,8 +117,11 @@ namespace catalog_editor
         {
             const auto official = classDocuments(sources, type, document);
             auto index = official.index();
-            const auto staged = classDocuments(runtime, type, document);
-            if (staged != official) index = staged.index();
+            if (sources != runtime)
+            {
+                const auto staged = classDocuments(runtime, type, document);
+                if (staged != official) index = staged.index();
+            }
             const auto directory = libraryDirectory(characterClass, runtime);
             std::vector<PublicationFile> files;
             for (const auto &[id, meta] : index.metadata)
@@ -133,6 +136,8 @@ namespace catalog_editor
         for (const auto &type : categories) if (key == QLatin1String(type.key)) return type;
         throw std::invalid_argument("Unknown catalog category");
     }
+
+    std::span<const Category> catalogCategories() { return categories; }
 
     QDir libraryDirectory(const Category &type, const QString &root)
     {
