@@ -110,11 +110,11 @@ namespace golarion::play::detail
         };
         template<> struct Reader<SkillType>
         {
-            static SkillType read(const Json &v) { for (int i = 0; i <= static_cast<int>(SkillType::Fly); ++i) if (v == resourceName(static_cast<SkillType>(i))) return static_cast<SkillType>(i); throw std::invalid_argument("Unknown SkillType"); }
+            static SkillType read(const Json &v) { const auto &id = v.get_ref<const std::string &>(); for (int i = 0; i <= static_cast<int>(SkillType::Fly); ++i) if (id == resourceName(static_cast<SkillType>(i))) return static_cast<SkillType>(i); throw std::invalid_argument("Unknown SkillType"); }
         };
         template<> struct Reader<AbilityType>
         {
-            static AbilityType read(const Json &v) { for (int i = 0; i <= static_cast<int>(AbilityType::Charisma); ++i) if (v == resourceName(static_cast<AbilityType>(i))) return static_cast<AbilityType>(i); throw std::invalid_argument("Unknown AbilityType"); }
+            static AbilityType read(const Json &v) { const auto &id = v.get_ref<const std::string &>(); for (int i = 0; i <= static_cast<int>(AbilityType::Charisma); ++i) if (id == resourceName(static_cast<AbilityType>(i))) return static_cast<AbilityType>(i); throw std::invalid_argument("Unknown AbilityType"); }
         };
         template<> struct Reader<DamageLethality>
         {
