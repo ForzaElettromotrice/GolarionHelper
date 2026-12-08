@@ -420,6 +420,7 @@ SheetView {
                 onAddCustomItemRequested: definition => localSheet.controller.addCustomItem(definition)
                 onMoveItemRequested: (id, containerId) => localSheet.controller.moveItem(id, containerId)
                 onItemQuantityChangeRequested: (id, quantity) => localSheet.controller.setItemQuantity(id, quantity)
+                onRemoveItemRequested: id => localSheet.controller.removeItem(id)
                 onMergeCoinStacksRequested: (sourceId, targetId) => localSheet.controller.mergeCoinStacks(sourceId, targetId)
                 onSplitCoinStackRequested: (id, quantity) => localSheet.controller.splitCoinStack(id, quantity)
                 onRestoreItemUsagePoolRequested: (id, poolId, amount) => localSheet.controller.restoreItemUsagePool(id, poolId, amount)

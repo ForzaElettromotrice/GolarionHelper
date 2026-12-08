@@ -12,6 +12,9 @@ Column {
     signal convertMoneyRequested(int fromDenomination, int toDenomination, int fromQuantity, int toQuantity, string sourceContainerId, string destinationContainerId)
     property string selectedSourceId: ""
     property string selectedDestinationId: ""
+    // Balances, weights and membership change during exchange; the pickers only need IDs and labels.
+    readonly property string containerChoicesKey: JSON.stringify(containers.map(entry => [entry.id, entry.name]))
+    readonly property var containerChoices: JSON.parse(containerChoicesKey).map(([id, name]) => ({id, name}))
     readonly property var sourceAmounts: (money?.containers ?? []).find(entry => entry.containerId === source.currentValue)?.amounts
     readonly property var denominations: [
         {type: MoneyPanel.Copper, key: "copper", name: qsTr("Rame"), color: "#80543e", fill: "#f4e7dd"},
@@ -29,14 +32,14 @@ Column {
             id: source
             objectName: "moneySource"
             Layout.fillWidth: true
-            model: root.containers
+            model: root.containerChoices
             textRole: "name"
             valueRole: "id"
             currentIndex: {
-                const selected = root.containers.findIndex(container => container.id === root.selectedSourceId);
+                const selected = root.containerChoices.findIndex(container => container.id === root.selectedSourceId);
                 if (selected >= 0) return selected;
-                const worn = root.containers.findIndex(container => container.id === "worn");
-                return worn >= 0 ? worn : (root.containers.length ? 0 : -1);
+                const worn = root.containerChoices.findIndex(container => container.id === "worn");
+                return worn >= 0 ? worn : (root.containerChoices.length ? 0 : -1);
             }
             onActivated: root.selectedSourceId = currentValue
             Accessible.name: qsTr("Contenitore di origine")
@@ -46,11 +49,11 @@ Column {
             id: destination
             objectName: "moneyDestination"
             Layout.fillWidth: true
-            model: root.containers
+            model: root.containerChoices
             textRole: "name"
             valueRole: "id"
             currentIndex: {
-                const selected = root.containers.findIndex(container => container.id === root.selectedDestinationId);
+                const selected = root.containerChoices.findIndex(container => container.id === root.selectedDestinationId);
                 return selected >= 0 ? selected : source.currentIndex;
             }
             onActivated: root.selectedDestinationId = currentValue

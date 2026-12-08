@@ -1473,6 +1473,11 @@ void SheetController::moveItem(const QString &itemId, const QString &containerId
     applySheetChange([&](auto &target) { target.moveItem(itemId.toStdString(), containerId.toStdString()); }, tr("Impossibile spostare l’oggetto."));
 }
 
+void SheetController::removeItem(const QString &itemId)
+{
+    applySheetChange([&](auto &target) { target.removeItem(itemId.toStdString()); }, tr("Impossibile rimuovere l’oggetto dall’inventario."));
+}
+
 void SheetController::setItemQuantity(const QString &itemId, int quantity)
 {
     applySheetChange([&](auto &target) { target.setItemQuantity(itemId.toStdString(), quantity); }, tr("Impossibile modificare la quantità."));

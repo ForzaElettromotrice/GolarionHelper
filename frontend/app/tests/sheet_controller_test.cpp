@@ -737,8 +737,15 @@ private Q_SLOTS:
         QVERIFY2(controller.errorMessage().isEmpty(), qPrintable(controller.errorMessage()));
         QVERIFY(findItem("id", secondArmor).value("equipped").toBool());
         QCOMPARE(findItem("id", firstArmor).value("containerId").toString(), homeId);
+        controller.removeItem(secondArmor);
+        QVERIFY(!controller.errorMessage().isEmpty());
+        QVERIFY(findItem("id", secondArmor).value("equipped").toBool());
         controller.unequipItem(secondArmor, homeId);
         QVERIFY(!findItem("id", secondArmor).value("equipped").toBool());
+        controller.removeItem(secondArmor);
+        QVERIFY(controller.errorMessage().isEmpty());
+        QVERIFY(findItem("id", secondArmor).isEmpty());
+        QVERIFY(!findItem("id", firstArmor).isEmpty());
         QCOMPARE(controller.inventory().value("totalCarriedWeightGrams").toLongLong(), 0);
     }
 

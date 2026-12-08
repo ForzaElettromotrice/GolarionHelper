@@ -19,6 +19,27 @@ Item {
     signal itemQuantityChangeRequested(string itemId, int quantity)
     signal mergeCoinStacksRequested(string sourceItemId, string targetItemId)
     signal splitCoinStackRequested(string itemId, int quantity)
+    signal removeItemRequested(string itemId)
+    function confirmRemoval(node) {
+        removeDialog.itemId = node.id
+        removeDialog.title = node.quantity > 1
+            ? qsTr("Rimuovere l’intera pila di %1 (×%2)?").arg(node.name).arg(node.quantity)
+            : qsTr("Rimuovere %1 dall’inventario?").arg(node.name)
+        removeDialog.open()
+    }
+    Dialog {
+        id: removeDialog
+        objectName: "inventoryRemoveDialog"
+        property string itemId
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        modal: true
+        onAccepted: root.removeItemRequested(itemId)
+        footer: DialogButtonBox {
+            Button { text: qsTr("Annulla"); onClicked: removeDialog.reject() }
+            Button { text: qsTr("Rimuovi"); onClicked: removeDialog.accept() }
+        }
+    }
     signal restoreItemUsagePoolRequested(string itemId, string poolId, int amount)
     signal refillItemUsagePoolRequested(string itemId, string poolId)
     property var expandedItemDetails: []

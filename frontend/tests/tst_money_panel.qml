@@ -40,6 +40,28 @@ TestCase {
         compare(snapshot.total.gold, 13);
     }
 
+    function test_repeatExchangeAfterInventoryRefresh() {
+        const choices = [{id:"worn", name:"Indossati"}, {id:"home", name:"Casa"}, {id:"bag", name:"Zaino"}];
+        const panel = createTemporaryObject(panelComponent, testCase, {width:570, containers:choices,
+            money:{total:{gold:3}, containers:[{containerId:"home", amounts:{gold:3}}]}});
+        conversionSpy.target = panel; conversionSpy.clear();
+        waitForRendering(panel);
+        const source = findChild(panel, "moneySource");
+        const destination = findChild(panel, "moneyDestination");
+        source.currentIndex = 1; source.activated(1);
+        destination.currentIndex = 2; destination.activated(2);
+        const exchange = findChild(panel, "moneyConvert_gold_silver");
+        mouseClick(exchange);
+        panel.containers = choices.map(entry => Object.assign({}, entry, {currentContentsWeightGrams:20}));
+        panel.money = {total:{gold:2, silver:10}, containers:[{containerId:"home", amounts:{gold:2}}]};
+        wait(0);
+        compare(source.currentValue, "home");
+        compare(destination.currentValue, "bag");
+        mouseClick(exchange);
+        compare(conversionSpy.count, 2);
+        compare(Array.from(conversionSpy.signalArguments[1]), [MoneyPanel.Gold, MoneyPanel.Silver, 1, 10, "home", "bag"]);
+    }
+
     function test_addMoneyRequest() {
         const snapshot = {total: {gold: 13}};
         const panel = createTemporaryObject(panelComponent, testCase, {width: 500, money: snapshot,

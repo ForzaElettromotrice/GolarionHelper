@@ -76,6 +76,30 @@ TestCase {
         compare(JSON.stringify(snapshot), original);
     }
     SignalSpy { id: moveSpy; signalName: "moveItemRequested" }
+    SignalSpy { id: removeSpy; signalName: "removeItemRequested" }
+    function test_removeInventoryItem() {
+        const panel = createTemporaryObject(component, testCase, {inventory:fixture(), width:1000});
+        removeSpy.target = panel; removeSpy.clear();
+        waitForRendering(panel);
+        verify(!findChild(panel, "inventoryRemove_worn").visible);
+        verify(!findChild(panel, "inventoryRemove_armor").enabled);
+        verify(!findChild(panel, "inventoryRemove_bag").enabled);
+        panel.setItemDetailsExpanded("potion", true);
+        const button = findChild(panel, "inventoryRemove_potion");
+        verify(button.visible && button.enabled);
+        const dialog = findChild(panel, "inventoryRemoveDialog");
+        waitForRendering(panel);
+        mouseClick(button);
+        tryCompare(dialog, "visible", true);
+        verify(dialog.title.includes("×2"));
+        dialog.reject();
+        tryCompare(dialog, "visible", false);
+        compare(removeSpy.count, 0);
+        mouseClick(button);
+        dialog.accept();
+        compare(removeSpy.count, 1);
+        compare(removeSpy.signalArguments[0][0], "potion");
+    }
     SignalSpy { id: reorderSpy; signalName: "reorderItemRequested" }
     SignalSpy { id: moveAndReorderSpy; signalName: "moveAndReorderItemRequested" }
     function test_dropBetweenItemsInAnotherContainer() {

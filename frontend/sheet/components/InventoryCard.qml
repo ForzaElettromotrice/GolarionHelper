@@ -483,6 +483,14 @@ Rectangle {
             text: qsTr("Dividi")
             onClicked: splitPicker.open()
         }
+        Button {
+            objectName: "inventoryRemove_" + root.node.id
+            visible: info.checked && !root.node.rootContainer
+            enabled: !root.node.equipped && !(root.node.container?.itemIds?.length)
+            text: root.node.equipped ? qsTr("Disequipaggia per rimuovere")
+                : root.node.container?.itemIds?.length ? qsTr("Svuota per rimuovere") : qsTr("Rimuovi dall’inventario")
+            onClicked: root.panel.confirmRemoval(root.node)
+        }
         Column {
             id: childCards
             width: parent.width

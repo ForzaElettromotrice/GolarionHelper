@@ -142,6 +142,7 @@ public:
     Q_INVOKABLE void addCustomItem(const QVariantMap &definition);
     Q_INVOKABLE void addContainer(const QVariantMap &definition);
     Q_INVOKABLE void moveItem(const QString &itemId, const QString &containerId);
+    Q_INVOKABLE void removeItem(const QString &itemId);
     Q_INVOKABLE void setItemQuantity(const QString &itemId, int quantity);
     Q_INVOKABLE void mergeCoinStacks(const QString &sourceId, const QString &targetId);
     Q_INVOKABLE void splitCoinStack(const QString &itemId, int quantity);
