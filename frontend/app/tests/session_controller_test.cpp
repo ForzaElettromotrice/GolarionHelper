@@ -1,6 +1,7 @@
 #include "../controllers/session_controller.hpp"
 #include "../controllers/sheet_controller.hpp"
 #include "../controllers/catalog_editor.hpp"
+#include "../controllers/profile_controller.hpp"
 
 #include <QClipboard>
 #include <QDir>
@@ -12,6 +13,9 @@
 #include <QQuickItem>
 #include <QQuickStyle>
 #include <QQuickView>
+#include <QScopeGuard>
+#include <QScreen>
+#include <QSignalSpy>
 #include <QtQml/qqml.h>
 #include <QtQml/QQmlExtensionPlugin>
 #include <QTcpServer>
@@ -35,6 +39,8 @@ class SessionControllerTest : public QObject
 
 private slots:
     void initTestCase();
+    void localProfileWindows();
+    void deletesOnlyClosedProfiles();
     void restoresMembershipAfterRestart();
     void listsMultipleCampaigns();
     void reopensSavedCampaignOffline();
@@ -43,6 +49,12 @@ private slots:
     void requiresExplicitConfirmationInCampaignList();
     void editsParticipantPermissionsOnSave();
     void sessionSheetTreeMenu();
+    void editsSessionSheetAccess();
+    void dragsSessionSheetEntries();
+    void opensLiveSheetWindow();
+    void guestSeesAssignedRoom();
+    void hostingWindowSize_data();
+    void hostingWindowSize();
     void opensCatalogFromHome();
     void hostsAndRestoresPlayer_data();
     void hostsAndRestoresPlayer();
@@ -53,6 +65,102 @@ void SessionControllerTest::initTestCase()
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     qmlRegisterUncreatableType<SessionController>("Golarion.App", 1, 0, "SessionController", "Provided by the test");
     qmlRegisterUncreatableType<SheetController>("Golarion.App", 1, 0, "SheetController", "Provided by the test");
+}
+
+void SessionControllerTest::deletesOnlyClosedProfiles()
+{
+    QTemporaryDir directory;
+    bool trashAvailable = false;
+    const auto trash = directory.filePath("trash");
+    ProfileController current(directory.path(), [&](const QString &path) {
+        return trashAvailable && QDir().rename(path, trash);
+    });
+    const auto personal = current.defaultId();
+    QCOMPARE(current.select(personal), ProfileController::OpenResult::Opened);
+    QVERIFY(!current.deleteProfile(personal));
+    const auto id = current.createProfile("Da eliminare");
+    QString folder;
+    {
+        ProfileController other(directory.path());
+        QCOMPARE(other.select(id), ProfileController::OpenResult::Opened);
+        folder = other.directory();
+        other.setDisplayName("Prova");
+        current.setDefault(id);
+        QVERIFY(!other.deleteProfile(id));
+        QVERIFY(!current.deleteProfile(id));
+    }
+    QVERIFY(!current.deleteProfile(id));
+    QCOMPARE(current.defaultId(), id);
+    QCOMPARE(current.profiles().size(), 2);
+    trashAvailable = true;
+    QVERIFY(current.deleteProfile(id));
+    QVERIFY(!QFileInfo::exists(folder));
+    QVERIFY(QFileInfo::exists(trash + "/settings.ini"));
+    QCOMPARE(current.defaultId(), personal);
+    QCOMPARE(current.profiles().size(), 1);
+    QCOMPARE(current.select(id), ProfileController::OpenResult::Failed);
+}
+
+void SessionControllerTest::localProfileWindows()
+{
+    QTemporaryDir directory;
+    ProfileController current(directory.path()), other(directory.path());
+    using Result = ProfileController::OpenResult;
+    const auto personal = current.defaultId();
+    QCOMPARE(current.select(personal), Result::Opened);
+    QCOMPARE(current.directory(), directory.path());
+    QSignalSpy focus(&current, &ProfileController::activationRequested);
+    QCOMPARE(other.select(personal), Result::AlreadyOpen);
+    QTRY_COMPARE(focus.count(), 1);
+    const auto id = current.createProfile("Giocatore");
+    QVERIFY(!id.isEmpty());
+    QVERIFY(current.createProfile(" giocatore ").isEmpty());
+    QCOMPARE(other.select(id), Result::Opened);
+    QCOMPARE(other.displayName(), "Giocatore");
+    other.setDisplayName("Alice");
+    QVERIFY(QFileInfo::exists(other.settingsFile()));
+    QVERIFY(other.directory() != current.directory());
+    other.setDefault(id);
+    QCOMPARE(current.defaultId(), id);
+    QCOMPARE(current.select(id), Result::AlreadyOpen);
+    QCOMPARE(current.name(), "Personale");
+    const auto third = current.createProfile("Terzo");
+    current.canLeave = [] { return false; };
+    QCOMPARE(current.select(third), Result::Failed);
+    QCOMPARE(current.name(), "Personale");
+    current.canLeave = {};
+    QCOMPARE(current.select(third), Result::Opened);
+    QCOMPARE(current.displayName(), "Terzo");
+    QCOMPARE(other.select(personal), Result::Opened);
+    QCOMPARE(current.select(id), Result::Opened);
+    QCOMPARE(current.displayName(), "Alice");
+
+    SessionController session(directory.filePath("campaigns"));
+    SheetController sheet;
+    QQmlApplicationEngine engine;
+    engine.setInitialProperties({{"sessionController", QVariant::fromValue(&session)}, {"sheetController", QVariant::fromValue(&sheet)},
+                                 {"profileController", QVariant::fromValue(&current)}});
+    engine.loadFromModule("Golarion.App", "Main");
+    QVERIFY(!engine.rootObjects().isEmpty());
+    auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+    QVERIFY(window && QTest::qWaitForWindowExposed(window));
+    auto *button = window->findChild<QQuickItem *>("profileButton");
+    auto *picker = window->findChild<QObject *>("profilePicker");
+    QVERIFY(button && picker);
+    const auto at = button->mapToScene(button->boundingRect().center()).toPoint();
+    QTest::mouseClick(window, Qt::RightButton, {}, at);
+    QTRY_VERIFY(picker->property("opened").toBool());
+    QVERIFY(picker->property("separate").toBool());
+    QMetaObject::invokeMethod(picker, "close");
+    QTRY_VERIFY(!picker->property("visible").toBool());
+    QTest::mouseClick(window, Qt::LeftButton, {}, at);
+    QTRY_VERIFY(picker->property("opened").toBool());
+    QVERIFY(!picker->property("separate").toBool());
+    auto *field = picker->findChild<QObject *>("newProfileName");
+    QVERIFY(field);
+    field->setProperty("text", "Nuovo");
+    QMetaObject::invokeMethod(field, "accepted");
+    QTRY_COMPARE(button->property("text").toString(), "Profilo: Nuovo");
 }
 
 void SessionControllerTest::restoresMembershipAfterRestart()
@@ -118,7 +226,7 @@ void SessionControllerTest::restoresMembershipAfterRestart()
             recipient = observedUsers.at(0);
         }
         QVERIFY(host.sendEvent(recipient, "sheets.list", {{"folders", {{{"id", "f"}, {"name", "Alleati"}}}},
-            {"sheets", {{{"id", "s"}, {"name", "Merisiel"}, {"folderId", "f"}}}}}));
+            {"sheets", {{{"id", "s"}, {"name", "Merisiel"}, {"folderId", "f"}, {"access", "read"}}}}}));
         QTRY_COMPARE(controller.sheetList().value("sheets").toList().size(), 1);
         QCOMPARE(controller.sheetList().value("sheets").toList().front().toMap().value("folderId").toString(), QStringLiteral("f"));
         QCOMPARE(controller.sheetList().value("folders").toList().front().toMap().value("name").toString(), QStringLiteral("Alleati"));
@@ -505,6 +613,12 @@ void SessionControllerTest::editsParticipantPermissionsOnSave()
     QTRY_VERIFY(!dialog->property("visible").toBool());
 
     open(46);
+    QTRY_VERIFY(delegate.canManageSheets());
+    click(findItem(QStringLiteral("Gestire le schede")));
+    click(findItem(QStringLiteral("Salva")));
+    QTRY_VERIFY(!dialog->property("visible").toBool());
+    QTRY_VERIFY(!delegate.canManageSheets());
+    open(38);
     host.stopHosting();
     QTRY_VERIFY(!dialog->property("visible").toBool());
 }
@@ -526,12 +640,28 @@ void SessionControllerTest::sessionSheetTreeMenu()
     view.show();
     QVERIFY(QTest::qWaitForWindowExposed(&view));
     auto *menu = view.rootObject()->findChild<QObject *>("sheetCreationMenu");
-    QVERIFY(menu);
-    QTest::mouseClick(&view, Qt::RightButton, {}, {20, 20});
+    auto *sheetMenu = view.rootObject()->findChild<QObject *>("sheetActionsMenu");
+    auto *heading = view.rootObject()->findChild<QQuickItem *>("sheetTreeRoot");
+    auto *createFolder = view.rootObject()->findChild<QObject *>("createFolderAction");
+    auto *dialog = view.rootObject()->findChild<QObject *>("sheetNameDialog");
+    auto *name = view.rootObject()->findChild<QObject *>("sheetNameInput");
+    QVERIFY(menu && sheetMenu && heading && createFolder && dialog && name);
+    QTest::mouseClick(&view, Qt::RightButton, {}, {3, 3});
+    QVERIFY(!menu->property("visible").toBool() && !sheetMenu->property("visible").toBool());
+    const auto headingCenter = heading->mapToScene({heading->width() / 2, heading->height() / 2}).toPoint();
+    QTest::mouseClick(&view, Qt::RightButton, {}, headingCenter);
     QTRY_VERIFY(menu->property("visible").toBool());
+    QCOMPARE(menu->property("count").toInt(), 3); // Delete is hidden on the root.
+    auto *deleteFolder = view.rootObject()->findChild<QObject *>("deleteSessionFolderAction");
+    QVERIFY(deleteFolder && !deleteFolder->property("visible").toBool());
+    QVERIFY(!sheetMenu->property("visible").toBool());
     QVERIFY(view.rootObject()->property("destination").toString().isEmpty());
-    QVERIFY(QMetaObject::invokeMethod(menu, "close"));
-    host.createSessionFolder("Alleati", {});
+    auto *editAccess = view.rootObject()->findChild<QObject *>("editSheetAccessAction");
+    QVERIFY(editAccess && !editAccess->property("visible").toBool());
+    QVERIFY(QMetaObject::invokeMethod(createFolder, "click"));
+    QTRY_VERIFY(dialog->property("visible").toBool());
+    name->setProperty("text", QStringLiteral("Alleati"));
+    QTest::keyClick(&view, Qt::Key_Return);
     QTRY_COMPARE(host.sheetList().value("folders").toList().size(), 1);
     const auto id = host.sheetList().value("folders").toList().first().toMap().value("id").toString();
     const auto folderRow = [&]() -> QQuickItem * {
@@ -539,7 +669,7 @@ void SessionControllerTest::sessionSheetTreeMenu()
         while (!items.isEmpty())
         {
             auto *item = items.takeLast();
-            if (item->objectName() == "sessionTreeRow") return item;
+            if (item->objectName() == "sessionTreeRow" && item->property("text").toString().endsWith("Alleati")) return item;
             items.append(item->childItems());
         }
         return nullptr;
@@ -548,22 +678,193 @@ void SessionControllerTest::sessionSheetTreeMenu()
     QTest::mouseClick(&view, Qt::RightButton, {}, folderRow()->mapToScene({15, folderRow()->height() / 2}).toPoint());
     QTRY_VERIFY(menu->property("visible").toBool());
     QCOMPARE(view.rootObject()->property("destination").toString(), id);
+    QVERIFY(!editAccess->property("visible").toBool());
     auto *create = view.rootObject()->findChild<QObject *>("createSheetAction");
-    auto *dialog = view.rootObject()->findChild<QObject *>("sheetNameDialog");
-    auto *name = view.rootObject()->findChild<QObject *>("sheetNameInput");
-    QVERIFY(create && dialog && name);
+    QVERIFY(create);
     QVERIFY(QMetaObject::invokeMethod(create, "click"));
     QTRY_VERIFY(dialog->property("visible").toBool());
     name->setProperty("text", QStringLiteral("Merisiel"));
     QTest::keyClick(&view, Qt::Key_Return);
     QTRY_COMPARE(host.sheetList().value("sheets").toList().size(), 1);
     QCOMPARE(host.sheetList().value("sheets").toList().first().toMap().value("folderId").toString(), id);
+    auto *removal = view.rootObject()->findChild<QObject *>("deleteEntryDialog");
+    QVERIFY(removal);
+    for (bool confirm : {false, true})
+    {
+        auto *folder = folderRow();
+        QVERIFY(folder);
+        folder->parentItem()->ensurePolished();
+        QTest::mouseClick(&view, Qt::RightButton, {}, folder->mapToScene({15, folder->height() / 2}).toPoint());
+        QTRY_VERIFY(deleteFolder->property("visible").toBool());
+        QVERIFY(QMetaObject::invokeMethod(deleteFolder, "click"));
+        QTRY_VERIFY(removal->property("visible").toBool());
+        QVERIFY(QMetaObject::invokeMethod(removal, confirm ? "accept" : "reject"));
+        if (!confirm) QCOMPARE(host.sheetList().value("sheets").toList().size(), 1);
+    }
+    QTRY_VERIFY(host.sheetList().value("folders").toList().isEmpty() && host.sheetList().value("sheets").toList().isEmpty());
     player.enter(QStringLiteral("127.0.0.1:%1").arg(host.hostingPort()), host.inviteCode(), -1, "Giulia");
     QTRY_VERIFY(player.sheetList().contains("folders"));
     QVERIFY(!player.canManageSheets());
     view.rootObject()->setProperty("controller", QVariant::fromValue(&player));
-    QTest::mouseClick(&view, Qt::RightButton, {}, {20, 20});
-    QVERIFY(!menu->property("visible").toBool());
+    QTest::mouseClick(&view, Qt::RightButton, {}, headingCenter);
+    QVERIFY(!menu->property("visible").toBool() && !sheetMenu->property("visible").toBool());
+    player.moveSessionEntry(id, {});
+    QVERIFY(player.errorMessage().contains("permesso"));
+}
+
+void SessionControllerTest::editsSessionSheetAccess()
+{
+    QTemporaryDir data;
+    SessionController host(data.filePath("host")), player(data.filePath("player"));
+    QVERIFY(host.createHostedCampaign("Campagna"));
+    host.openHostedCampaign(0);
+    host.startHosting(0, "Marta");
+    QTRY_VERIFY(host.hostingPort() && host.canManageSheets());
+    host.createSessionSheet("Merisiel", {});
+    QTRY_COMPARE(host.sheetList().value("sheets").toList().size(), 1);
+    const auto id = host.sheetList().value("sheets").toList().first().toMap().value("id").toString();
+    player.enter(QStringLiteral("127.0.0.1:%1").arg(host.hostingPort()), host.inviteCode(), -1, "Giulia");
+    QTRY_COMPARE(host.participants().size(), 2);
+    QTRY_VERIFY(player.sheetList().contains("sheets"));
+    QVERIFY(player.sheetList().value("sheets").toList().isEmpty());
+
+    QQuickView view;
+    view.setInitialProperties({{"controller", QVariant::fromValue(&host)}});
+    view.setResizeMode(QQuickView::SizeRootObjectToView);
+    view.resize(480, 400);
+    view.setSource(QUrl("qrc:/qt/qml/Golarion/App/SessionSheetsPanel.qml"));
+    QVERIFY(view.rootObject());
+    view.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&view));
+    auto *root = view.rootObject();
+    auto *action = root->findChild<QObject *>("editSheetAccessAction");
+    auto *sheetMenu = root->findChild<QObject *>("sheetActionsMenu");
+    auto *folderMenu = root->findChild<QObject *>("sheetCreationMenu");
+    auto *dialog = root->findChild<QObject *>("sheetAccessDialog");
+    auto *target = root->findChild<QObject *>("sheetAccessPlayer");
+    auto *choice = root->findChild<QObject *>("sheetAccessChoice");
+    auto *apply = root->findChild<QObject *>("applySheetAccess");
+    QVERIFY(action && sheetMenu && folderMenu && dialog && target && choice && apply);
+    const auto rightClickSheet = [&] {
+        auto items = root->childItems();
+        while (!items.isEmpty())
+        {
+            auto *item = items.takeLast();
+            if (item->objectName() == "sessionTreeRow")
+            {
+                QTest::mouseClick(&view, Qt::RightButton, {}, item->mapToScene({20, item->height() / 2}).toPoint());
+                return;
+            }
+            items.append(item->childItems());
+        }
+        QFAIL("Sheet row missing");
+    };
+    const auto assign = [&](int index) {
+        rightClickSheet();
+        QTRY_VERIFY(sheetMenu->property("visible").toBool());
+        QCOMPARE(sheetMenu->property("count").toInt(), 2);
+        QVERIFY(!folderMenu->property("visible").toBool());
+        QTRY_VERIFY(action->property("visible").toBool());
+        QVERIFY(QMetaObject::invokeMethod(action, "click"));
+        QTRY_VERIFY(dialog->property("visible").toBool());
+        QCOMPARE(target->property("count").toInt(), 1);
+        QCOMPARE(choice->property("currentIndex").toInt(), -1);
+        QVERIFY(!apply->property("enabled").toBool());
+        QVERIFY(QMetaObject::invokeMethod(target, "activated", Q_ARG(int, 0)));
+        QCOMPARE(target->property("displayText").toString(), QStringLiteral("Giulia"));
+        QVERIFY(choice->setProperty("currentIndex", index));
+        QVERIFY(apply->property("enabled").toBool());
+        QVERIFY(QMetaObject::invokeMethod(apply, "click"));
+        QTRY_VERIFY(!dialog->property("visible").toBool());
+    };
+    assign(0); // Read only.
+    QTRY_COMPARE(player.sheetList().value("sheets").toList().size(), 1);
+    QSignalSpy opened(&player, &SessionController::sessionSheetReady);
+    player.openSessionSheet(id);
+    QTRY_COMPARE(opened.count(), 1);
+    const QPointer<SheetController> presenter = opened.first().at(1).value<SheetController *>();
+    QVERIFY(presenter && !presenter->sessionWritable());
+    root->setProperty("controller", QVariant::fromValue(&player));
+    rightClickSheet();
+    QVERIFY(!action->property("visible").toBool());
+    player.setSessionSheetAccess(id, player.participants().last().toMap().value("userId").toString(), SessionController::SheetAccessChoice::ReadWrite);
+    QVERIFY(player.errorMessage().contains("permesso"));
+    root->setProperty("controller", QVariant::fromValue(&host));
+    assign(1); // Read and write.
+    QTRY_VERIFY(presenter && presenter->sessionWritable());
+    assign(2); // Revoke.
+    QTRY_VERIFY(player.sheetList().value("sheets").toList().isEmpty());
+    QTRY_VERIFY(!presenter);
+    QVERIFY(host.errorMessage().isEmpty());
+}
+
+void SessionControllerTest::dragsSessionSheetEntries()
+{
+    QTemporaryDir data;
+    SessionController host(data.path());
+    QVERIFY(host.createHostedCampaign("Campagna"));
+    host.openHostedCampaign(0);
+    host.startHosting(0, "Marta");
+    QTRY_VERIFY(host.canManageSheets());
+    host.createSessionFolder("Alleati", {});
+    host.createSessionFolder("Gruppo", {});
+    host.createSessionSheet("Merisiel", {});
+    QTRY_COMPARE(host.sheetList().value("folders").toList().size(), 2);
+    QTRY_COMPARE(host.sheetList().value("sheets").toList().size(), 1);
+    QQuickView view;
+    view.setInitialProperties({{"controller", QVariant::fromValue(&host)}});
+    view.setResizeMode(QQuickView::SizeRootObjectToView);
+    view.resize(440, 340);
+    view.setSource(QUrl("qrc:/qt/qml/Golarion/App/SessionSheetsPanel.qml"));
+    QVERIFY(view.rootObject());
+    view.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&view));
+    const auto row = [&](const QString &name) -> QQuickItem * {
+        auto items = view.rootObject()->childItems();
+        while (!items.isEmpty())
+        {
+            auto *item = items.takeLast();
+            if (item->objectName() == "sessionTreeRow" && item->property("text").toString().endsWith(name)) return item;
+            items.append(item->childItems());
+        }
+        return nullptr;
+    };
+    const auto entry = [&](const char *list, const QString &name) -> QVariantMap {
+        for (const auto &value : host.sheetList().value(list).toList())
+            if (value.toMap().value("name").toString() == name) return value.toMap();
+        return {};
+    };
+    const auto drag = [&](QQuickItem *from, QQuickItem *to, bool valid = true) {
+        QVERIFY(from && to);
+        from->parentItem()->ensurePolished(); // Repeater rows can change before the next layout frame.
+        const auto start = from->mapToScene({70, from->height() / 2}).toPoint();
+        const auto end = to->mapToScene({70, to->height() / 2}).toPoint();
+        QTest::mousePress(&view, Qt::LeftButton, {}, start);
+        QTest::mouseMove(&view, start + QPoint(24, 0));
+        QTest::mouseMove(&view, start + QPoint(32, 0));
+        QTRY_COMPARE(view.rootObject()->property("draggedRow").value<QQuickItem *>(), from);
+        QTest::mouseMove(&view, end);
+        QTRY_COMPARE(view.rootObject()->property("dropTarget").value<QQuickItem *>(), valid ? to : nullptr);
+        QTest::mouseRelease(&view, Qt::LeftButton, {}, end);
+        QTRY_VERIFY(!view.rootObject()->property("draggedRow").value<QQuickItem *>());
+    };
+    const auto allies = entry("folders", "Alleati").value("id").toString();
+    const auto group = entry("folders", "Gruppo").value("id").toString();
+    QSignalSpy opened(&host, &SessionController::sessionSheetReady);
+    drag(row("Merisiel"), row("Gruppo"));
+    QTRY_COMPARE(entry("sheets", "Merisiel").value("folderId").toString(), group);
+    drag(row("Gruppo"), row("Alleati"));
+    QTRY_COMPARE(entry("folders", "Gruppo").value("parentId").toString(), allies);
+    QCOMPARE(entry("sheets", "Merisiel").value("folderId").toString(), group);
+    drag(row("Alleati"), row("Gruppo"), false); // A descendant is not a destination.
+    auto *root = view.rootObject()->findChild<QQuickItem *>("sheetTreeRoot");
+    drag(row("Gruppo"), root);
+    QTRY_VERIFY(entry("folders", "Gruppo").value("parentId").toString().isEmpty());
+    QVERIFY(host.errorMessage().isEmpty());
+    QVERIFY(entry("folders", "Alleati").value("parentId").toString().isEmpty());
+    drag(row("Merisiel"), root);
+    QTRY_VERIFY(entry("sheets", "Merisiel").value("folderId").toString().isEmpty());
+    QCOMPARE(opened.count(), 0);
 }
 
 void SessionControllerTest::opensCatalogFromHome()
@@ -604,6 +905,199 @@ void SessionControllerTest::opensCatalogFromHome()
     auto *save = find("saveCatalogFeat");
     QVERIFY(save);
     QTRY_VERIFY(save->isVisible());
+}
+
+void SessionControllerTest::hostingWindowSize_data()
+{
+    QTest::addColumn<QWindow::Visibility>("mode");
+    QTest::newRow("floating") << QWindow::Windowed;
+    QTest::newRow("maximized") << QWindow::Maximized;
+    QTest::newRow("fullscreen") << QWindow::FullScreen;
+}
+
+void SessionControllerTest::hostingWindowSize()
+{
+    QFETCH(QWindow::Visibility, mode);
+    const auto previousId = QGuiApplication::desktopFileName();
+    const auto restoreId = qScopeGuard([&] { QGuiApplication::setDesktopFileName(previousId); });
+    QGuiApplication::setDesktopFileName(QStringLiteral("org.golarionhelper.GolarionHelper"));
+    QTemporaryDir data;
+    SessionController host(data.path());
+    SheetController offline;
+    QQmlApplicationEngine engine;
+    engine.setInitialProperties({{"sessionController", QVariant::fromValue(&host)}, {"sheetController", QVariant::fromValue(&offline)}});
+    engine.loadFromModule("Golarion.App", "Main");
+    QVERIFY(!engine.rootObjects().isEmpty());
+    auto *window = qobject_cast<QWindow *>(engine.rootObjects().first());
+    QVERIFY(window);
+    const auto available = window->screen()->availableSize();
+    if (available.width() * 0.9 <= window->width() || available.height() * 0.9 <= window->height())
+        window->resize(available / 2); // Small offscreen displays need room to grow.
+    QVERIFY(QTest::qWaitForWindowExposed(window));
+    if (mode != QWindow::Windowed)
+    {
+        window->setVisibility(mode);
+        QTRY_COMPARE(window->visibility(), mode);
+        if (mode == QWindow::FullScreen)
+            QTRY_COMPARE(window->size(), window->screen()->size());
+    }
+    const auto before = window->size();
+    if (mode == QWindow::Maximized && QGuiApplication::platformName().startsWith("wayland")
+        && before.width() < available.width() * 0.9 && before.height() < available.height() * 0.9)
+        QSKIP("Compositor reports maximized without actually maximizing the window");
+    QVERIFY(host.createHostedCampaign("Campagna"));
+    host.openHostedCampaign(0);
+    host.startHosting(0, "Marta");
+    QTRY_VERIFY(host.hostingPort() > 0);
+    if (mode == QWindow::Windowed)
+    {
+        QTRY_VERIFY(window->width() > before.width() && window->height() > before.height());
+        QTRY_COMPARE(window->minimumSize(), QSize(360, 240));
+    }
+    else
+    {
+        QCOMPARE(window->visibility(), mode);
+        QCOMPARE(window->size(), before);
+    }
+}
+
+void SessionControllerTest::guestSeesAssignedRoom()
+{
+    QTemporaryDir data;
+    SessionController host(data.filePath("host")), guest(data.filePath("guest"));
+    SheetController sheet;
+    QQmlApplicationEngine app;
+    app.setInitialProperties({{"sessionController", QVariant::fromValue(&guest)}, {"sheetController", QVariant::fromValue(&sheet)}});
+    app.loadFromModule("Golarion.App", "Main");
+    QVERIFY(!app.rootObjects().isEmpty());
+    auto *window = qobject_cast<QQuickWindow *>(app.rootObjects().front());
+    QVERIFY(window && QTest::qWaitForWindowExposed(window));
+    window->resize(window->screen()->availableSize() / 2);
+    const auto before = window->size();
+    QVERIFY(host.createHostedCampaign("Campagna"));
+    host.openHostedCampaign(0);
+    host.startHosting(0, "Marta");
+    QTRY_VERIFY(host.hostingPort() > 0);
+    guest.enter(QStringLiteral("127.0.0.1:%1").arg(host.hostingPort()), host.inviteCode(), -1, "Alice");
+    QQuickItem *grid = nullptr;
+    QTRY_VERIFY((grid = app.rootObjects().front()->findChild<QQuickItem *>("sessionRoomGrid")) && grid->isVisible());
+    QTRY_COMPARE(grid->property("columns").toInt(), 16);
+    QVERIFY(!grid->property("canExpand").toBool());
+    QTRY_VERIFY(window->width() > before.width() && window->height() > before.height());
+    auto *toggle = window->findChild<QQuickItem *>("roomListToggle");
+    QVERIFY(toggle && !toggle->isVisible());
+    host.createRoom("Cripta", 24, 12);
+    QTRY_COMPARE(host.visibleRooms().size(), 2);
+    host.movePartyToRoom("Cripta");
+    QTRY_COMPARE(grid->property("columns").toInt(), 24);
+    QCOMPARE(grid->property("rows").toInt(), 12);
+    QCOMPARE(host.currentRoom().value("name").toString(), "home");
+    QTRY_COMPARE(host.participants().size(), 2);
+    host.updateParticipantPermissions(host.participants().last().toMap().value("userId").toString(), static_cast<int>(Permission::RoomManager), 0);
+    QTRY_VERIFY(guest.canManageRooms());
+    guest.createRoom("Cortile", 10, 10);
+    QTRY_COMPARE(guest.visibleRooms().size(), 3);
+    guest.movePartyToRoom("Cortile");
+    QTRY_COMPARE(host.currentRoom().value("name").toString(), "Cortile");
+    QCOMPARE(guest.currentRoom().value("name").toString(), "Cripta");
+    const auto hostId = host.participants().first().toMap().value("userId").toString();
+    const auto guestId = host.participants().last().toMap().value("userId").toString();
+    QTRY_VERIFY(toggle->isVisible());
+    QTest::mouseClick(window, Qt::LeftButton, {}, toggle->mapToScene(toggle->boundingRect().center()).toPoint());
+    auto *names = toggle->findChild<QObject *>("connectedPlayerBadges");
+    QVERIFY(names);
+    QTRY_COMPARE(names->property("count").toInt(), 1);
+    QQuickItem *name = nullptr;
+    QTRY_VERIFY(QMetaObject::invokeMethod(names, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, name), Q_ARG(int, 0)) && name);
+    QCOMPARE(name->property("userId").toString(), hostId);
+    guest.movePlayerToRoom(guestId, "home", false);
+    guest.movePlayerToRoom(hostId, "Cripta", false);
+    QTRY_COMPARE(guest.playerPins().value(hostId).toString(), "Cripta");
+    QTRY_COMPARE(host.currentRoom().value("name").toString(), "Cripta");
+    QCOMPARE(guest.currentRoom().value("name").toString(), "Cripta");
+    QVERIFY(!guest.playerPins().contains(guestId));
+    auto *cards = toggle->findChild<QObject *>("roomCards");
+    QQuickItem *crypt = nullptr;
+    QVERIFY(cards);
+    QTRY_VERIFY(QMetaObject::invokeMethod(cards, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, crypt), Q_ARG(int, 1)) && crypt);
+    QTRY_COMPARE(crypt->property("followers").toInt(), 1);
+}
+
+void SessionControllerTest::opensLiveSheetWindow()
+{
+    QTemporaryDir data;
+    SessionController host(data.filePath("host"));
+    SheetController offline;
+    QQmlApplicationEngine engine;
+    engine.setInitialProperties({{"sessionController", QVariant::fromValue(&host)}, {"sheetController", QVariant::fromValue(&offline)}});
+    engine.loadFromModule("Golarion.App", "Main");
+    QVERIFY(!engine.rootObjects().isEmpty());
+    QVERIFY(host.createHostedCampaign("Campagna"));
+    host.openHostedCampaign(0);
+    host.startHosting(0, "Marta");
+    QTRY_VERIFY(host.hostingPort() && host.canManageSheets());
+    host.createSessionSheet("Merisiel", {});
+    QTRY_COMPARE(host.sheetList().value("sheets").toList().size(), 1);
+    const auto id = host.sheetList().value("sheets").toList().first().toMap().value("id").toString();
+    const auto windows = [] {
+        QList<QWindow *> result;
+        for (auto *w : QGuiApplication::allWindows()) if (w->objectName() == "sessionSheetWindow" && w->isVisible()) result.append(w);
+        return result;
+    };
+    host.openSessionSheet(id);
+    QTRY_COMPARE(windows().size(), 1);
+    auto *w = windows().first();
+    QCOMPARE(w->title(), "Merisiel");
+    host.openSessionSheet(id);
+    QCOMPARE(windows().size(), 1);
+    auto *presenter = w->property("presenter").value<SheetController *>();
+    QVERIFY(presenter && presenter->sessionWritable());
+    presenter->setNotes("Nuova nota");
+    QTRY_COMPARE(presenter->notes(), "Nuova nota");
+    QVERIFY(offline.notes().isEmpty());
+    const auto items = [&] { return presenter->inventory().value("items").toList(); };
+    const auto coins = [&](const char *name) { return presenter->inventory().value("money").toMap().value("total").toMap().value(name).toInt(); };
+    presenter->addCatalogItem("goldCoin");
+    QTRY_COMPARE(items().size(), 1);
+    const auto stack = items().first().toMap().value("id").toString();
+    presenter->setItemQuantity(stack, 3);
+    QTRY_COMPARE(coins("gold"), 3);
+    presenter->splitCoinStack(stack, 1);
+    QTRY_COMPARE(items().size(), 2);
+    const auto firstId = items().first().toMap().value("id").toString();
+    presenter->mergeCoinStacks(firstId == stack ? items().last().toMap().value("id").toString() : firstId, stack);
+    QTRY_COMPARE(items().size(), 1);
+    QCOMPARE(coins("gold"), 3);
+    presenter->convertMoney(2, 1, 1, 10, "worn", "missing");
+    QTRY_VERIFY(!presenter->errorMessage().isEmpty());
+    presenter->convertMoney(2, 1, 1, 10, "worn", "worn");
+    QTRY_COMPARE(coins("silver"), 10);
+    QCOMPARE(coins("gold"), 2);
+    presenter->addCustomItem({{"name", "Corazza di prova"}, {"weightGrams", 100}, {"volumeMilliliters", 50}, {"slot", 1}});
+    QTRY_COMPARE(items().size(), 3);
+    presenter->setRace("elf");
+    QTRY_COMPARE(presenter->race().value("race").toMap().value("id").toString(), "elf");
+    QVERIFY(!presenter->classCatalog().isEmpty());
+    const QVariantMap gift{{"id", "gift"}, {"type", "spellGrant"}, {"activation", "possessed"}, {"spellId", "magicMissile"},
+        {"usage", QVariantMap{{"type", "sharedPool"}, {"poolId", "charges"}, {"cost", 1}}}};
+    presenter->addCustomItem({{"name", "Bacchetta di prova"}, {"weightGrams", 10}, {"volumeMilliliters", 1},
+        {"usagePools", QVariantList{QVariantMap{{"id", "charges"}, {"capacity", 1}}}}, {"effects", QVariantList{gift}}});
+    const auto grants = [&] { return presenter->grantedSpells().value("granted").toList(); };
+    QTRY_VERIFY2(grants().size() == 1, qPrintable(presenter->errorMessage()));
+    presenter->spellCommand(SheetController::ConsumeGranted, grants().first().toMap().value("id").toString(), {});
+    const auto lastCast = [&] { return presenter->lastCast().value("lastCast").toMap(); };
+    QTRY_VERIFY(lastCast().contains("maxTargets"));
+    QVERIFY(lastCast().contains("effects"));
+    QVERIFY(lastCast().value("metamagic").isNull());
+    QTRY_COMPARE(grants().first().toMap().value("remaining").toInt(), 0);
+    QVERIFY(offline.lastCast().value("lastCast").toMap().isEmpty());
+    w->close();
+    QTRY_VERIFY(windows().isEmpty());
+    host.openSessionSheet(id);
+    QTRY_COMPARE(windows().size(), 1);
+    QCOMPARE(windows().first()->property("presenter").value<SheetController *>()->notes(), "Nuova nota");
+    host.stopHosting();
+    QTRY_VERIFY(windows().isEmpty());
 }
 
 void SessionControllerTest::hostsAndRestoresPlayer_data()
@@ -660,9 +1154,170 @@ void SessionControllerTest::hostsAndRestoresPlayer()
         QCOMPARE(controller.activeName(), name);
         blocker.close();
 
+        QQuickView page;
+        page.setInitialProperties({{"controller", QVariant::fromValue(&controller)}, {"localName", QStringLiteral("Marta")}});
+        page.setResizeMode(QQuickView::SizeRootObjectToView);
+        page.resize(1100, 760);
+        page.setSource(QUrl("qrc:/qt/qml/Golarion/App/SessionPage.qml"));
+        QVERIFY(page.rootObject());
+        page.show();
+        auto *grid = page.rootObject()->findChild<QQuickItem *>("sessionRoomGrid");
+        QVERIFY(grid && !grid->isVisible());
         controller.startHosting(0, QStringLiteral("Marta"));
         QTRY_VERIFY_WITH_TIMEOUT(!controller.busy(), 5000);
         QVERIFY2(controller.hostingPort() > 0, qPrintable(controller.errorMessage()));
+        QTRY_COMPARE(controller.currentRoom().value("name").toString(), QStringLiteral("home"));
+        QTRY_VERIFY(grid->isVisible() && grid->width() > 0 && grid->height() > 0);
+        QTRY_COMPARE(grid->property("columns").toInt(), 16);
+        QCOMPARE(grid->property("rows").toInt(), 9);
+        QTRY_VERIFY(grid->height() >= page.height() - 42);
+        auto *board = grid->findChild<QQuickItem *>("roomViewport");
+        QVERIFY(board);
+        const auto room = controller.visibleRooms().value(0).toMap();
+        QCOMPARE(room.value("name").toString(), QStringLiteral("home"));
+        QCOMPARE(room.value("columns").toInt(), 16);
+        QCOMPARE(room.value("rows").toInt(), 9);
+        auto *toggle = page.contentItem()->findChild<QQuickItem *>("roomListToggle");
+        auto *popup = toggle ? toggle->findChild<QObject *>("visibleRoomsPopup") : nullptr;
+        QVERIFY(toggle && popup && !popup->property("visible").toBool());
+        // The standalone page has no application header; give it a toolbar offset.
+        page.rootObject()->setY(40);
+        const auto togglePoint = toggle->mapToScene(toggle->boundingRect().center()).toPoint();
+        QCOMPARE(toggle->mapToScene(QPointF()).y(), 40.0);
+        QTest::mouseClick(&page, Qt::LeftButton, {}, togglePoint);
+        QTRY_VERIFY(popup->property("opened").toBool());
+        QCOMPARE(popup->property("width").toInt(), page.width());
+        auto *dialog = toggle->findChild<QObject *>("createRoomDialog");
+        auto *list = popup->findChild<QObject *>("roomCards");
+        QVERIFY(dialog && list);
+        auto *tile = qobject_cast<QQuickItem *>(list->property("footerItem").value<QObject *>());
+        QVERIFY(tile);
+        QTest::mouseClick(&page, Qt::LeftButton, {}, tile->mapToScene(tile->boundingRect().center()).toPoint());
+        QTRY_VERIFY(dialog->property("opened").toBool());
+        auto *nameField = dialog->findChild<QObject *>("newRoomName");
+        auto *columns = dialog->findChild<QObject *>("newRoomColumns");
+        auto *rows = dialog->findChild<QObject *>("newRoomRows");
+        QVERIFY(nameField && columns && rows);
+        QCOMPARE(columns->property("text").toString(), QStringLiteral("16"));
+        QCOMPARE(rows->property("text").toString(), QStringLiteral("9"));
+        nameField->setProperty("text", QStringLiteral("home"));
+        QVERIFY(!dialog->property("valid").toBool());
+        nameField->setProperty("text", QStringLiteral("Cripta"));
+        columns->setProperty("text", QStringLiteral("24"));
+        QVERIFY(dialog->property("valid").toBool());
+        QVERIFY(QMetaObject::invokeMethod(dialog, "accept"));
+        QTRY_COMPARE(controller.visibleRooms().size(), 2);
+        QCOMPARE(controller.visibleRooms().last().toMap().value("columns").toInt(), 24);
+        QCOMPARE(controller.currentRoom().value("name").toString(), QStringLiteral("home"));
+        QQuickItem *card = nullptr;
+        QTRY_VERIFY(QMetaObject::invokeMethod(list, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, card), Q_ARG(int, 1)) && card);
+        const auto roomBadge = [&](int index) -> QQuickItem * {
+            QQuickItem *room = nullptr;
+            QMetaObject::invokeMethod(list, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, room), Q_ARG(int, index));
+            return room ? room->findChild<QQuickItem *>("partyBadge") : nullptr;
+        };
+        QVERIFY(roomBadge(0) && roomBadge(0)->isVisible());
+        QCOMPARE(roomBadge(0)->property("text").toString(), "Party · 0");
+        {
+            SessionController first(data.filePath("first")), second(data.filePath("second"));
+            const auto address = QStringLiteral("127.0.0.1:%1").arg(controller.hostingPort());
+            first.enter(address, firstCode, -1, "Alice");
+            second.enter(address, firstCode, -1, "Bruno");
+            QTRY_COMPARE(controller.participants().size(), 3);
+            QTRY_VERIFY(roomBadge(0) && roomBadge(0)->property("text").toString() == "Party · 2");
+            auto *badge = roomBadge(0);
+            QTRY_VERIFY(QMetaObject::invokeMethod(list, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, card), Q_ARG(int, 1)) && card);
+            const auto start = badge->mapToScene(badge->boundingRect().center()).toPoint();
+            const auto target = card->mapToScene(card->boundingRect().center()).toPoint();
+            QTest::mousePress(&page, Qt::LeftButton, {}, start);
+            QTest::mouseMove(&page, start + QPoint(14, 0));
+            QTest::mouseMove(&page, (start + target) / 2);
+            QTest::mouseMove(&page, target);
+            QTest::mouseRelease(&page, Qt::LeftButton, {}, target);
+            QTRY_COMPARE(first.currentRoom().value("name").toString(), QStringLiteral("Cripta"));
+            QTRY_COMPARE(second.currentRoom().value("name").toString(), QStringLiteral("Cripta"));
+            QTRY_VERIFY(roomBadge(1) && roomBadge(1)->isVisible() && roomBadge(1)->property("text").toString() == "Party · 2");
+            QVERIFY(roomBadge(0) && !roomBadge(0)->isVisible());
+            QCOMPARE(controller.currentRoom().value("name").toString(), QStringLiteral("home"));
+            auto *names = popup->findChild<QObject *>("connectedPlayerBadges");
+            QVERIFY(names);
+            QQuickItem *name = nullptr;
+            QTRY_VERIFY(QMetaObject::invokeMethod(names, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, name), Q_ARG(int, 0)) && name);
+            const auto pinnedId = name->property("userId").toString();
+            const bool alice = name->property("text").toString() == "Alice";
+            auto dragName = [&](QPoint destination) {
+                const auto from = name->mapToScene(name->boundingRect().center()).toPoint();
+                QTest::mousePress(&page, Qt::LeftButton, {}, from);
+                QTest::mouseMove(&page, from + QPoint(14, 0));
+                QTest::mouseMove(&page, (from + destination) / 2);
+                QTest::mouseMove(&page, destination);
+                QTest::mouseRelease(&page, Qt::LeftButton, {}, destination);
+            };
+            dragName(target);
+            QTRY_COMPARE(controller.playerPins().value(pinnedId).toString(), QStringLiteral("Cripta"));
+            controller.movePartyToRoom("home");
+            QTRY_COMPARE((alice ? second : first).currentRoom().value("name").toString(), QStringLiteral("home"));
+            QCOMPARE((alice ? first : second).currentRoom().value("name").toString(), QStringLiteral("Cripta"));
+            QTRY_VERIFY(roomBadge(0) && roomBadge(0)->isVisible());
+            dragName(roomBadge(0)->mapToScene(roomBadge(0)->boundingRect().center()).toPoint());
+            QTRY_VERIFY(controller.playerPins().isEmpty());
+            QTRY_COMPARE((alice ? first : second).currentRoom().value("name").toString(), QStringLiteral("home"));
+            QTest::mouseClick(&page, Qt::LeftButton, {}, target);
+            QTRY_COMPARE(controller.currentRoom().value("name").toString(), QStringLiteral("Cripta"));
+            QCOMPARE(first.currentRoom().value("name").toString(), QStringLiteral("home"));
+            QCOMPARE(second.currentRoom().value("name").toString(), QStringLiteral("home"));
+        }
+        QTRY_VERIFY(roomBadge(0) && roomBadge(0)->isVisible() && roomBadge(0)->property("text").toString() == "Party · 0");
+        QTRY_VERIFY(QMetaObject::invokeMethod(list, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, card), Q_ARG(int, 1)) && card);
+        auto *options = card->findChild<QQuickItem *>("roomOptions");
+        QVERIFY(options);
+        QTest::mouseMove(&page, card->mapToScene(card->boundingRect().center()).toPoint());
+        QTRY_VERIFY(options->isVisible());
+        QTest::mouseClick(&page, Qt::LeftButton, {}, options->mapToScene(options->boundingRect().center()).toPoint());
+        auto *actions = options->findChild<QObject *>("roomActionsMenu");
+        QVERIFY(actions);
+        QTRY_VERIFY(actions->property("opened").toBool());
+        auto *remove = actions->findChild<QQuickItem *>("deleteRoomAction");
+        QVERIFY(remove);
+        QTest::mouseClick(&page, Qt::LeftButton, {}, remove->mapToScene(remove->boundingRect().center()).toPoint());
+        QTRY_COMPARE(controller.visibleRooms().size(), 1);
+        QCOMPARE(controller.visibleRooms().first().toMap().value("name").toString(), QStringLiteral("home"));
+        const auto panelHeight = popup->property("height").toInt();
+        QVERIFY(panelHeight > 0 && panelHeight < page.height());
+        auto *close = popup->findChild<QQuickItem *>("roomGalleryClose");
+        QVERIFY(close);
+        const auto closePoint = close->mapToScene(close->boundingRect().center()).toPoint();
+        QVERIFY(qAbs(closePoint.y() + close->height() / 2 - (40 + panelHeight)) <= 1);
+        QTest::mouseClick(&page, Qt::LeftButton, {}, closePoint);
+        QTRY_VERIFY(!popup->property("visible").toBool());
+        page.rootObject()->setY(0);
+        const QPoint pos = board->mapToScene({100, 100}).toPoint();
+        const QPoint delta(35, 18);
+        QTest::mousePress(&page, Qt::LeftButton, {}, pos);
+        QTest::mouseMove(&page, pos + delta);
+        QTest::mouseRelease(&page, Qt::LeftButton, {}, pos + delta);
+        QCOMPARE(board->property("pan").toPoint(), delta);
+        const auto columnAtPointer = [&] {
+            return (100.0 - board->property("originX").toDouble()) / board->property("cell").toDouble();
+        };
+        const double column = columnAtPointer();
+        QWheelEvent wheel(pos, page.mapToGlobal(pos), {}, QPoint(0, 120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QCoreApplication::sendEvent(&page, &wheel);
+        QTRY_VERIFY(board->property("zoom").toDouble() > 1);
+        QVERIFY(qAbs(columnAtPointer() - column) < 0.0001);
+        QWheelEvent zoomOut(pos, page.mapToGlobal(pos), {}, QPoint(0, -2400), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QCoreApplication::sendEvent(&page, &zoomOut);
+        QVERIFY(board->property("zoom").toDouble() > 0);
+        QVERIFY(board->property("zoom").toDouble() < 0.05);
+        QVERIFY(qAbs(columnAtPointer() - column) < 0.0001);
+        const auto initialWidth = grid->width();
+        QTRY_VERIFY(grid->property("canExpand").toBool());
+        controller.expandRoom(QStringLiteral("home"), QStringLiteral("left"), 4);
+        QTRY_COMPARE(grid->property("columns").toInt(), 20);
+        QCOMPARE(controller.currentRoom().value("left").toInt(), -4);
+        QCOMPARE(grid->property("rows").toInt(), 9);
+        page.resize(1600, 1000);
+        QTRY_VERIFY(grid->width() > initialWidth && grid->height() >= page.height() - 42);
         QTRY_COMPARE(controller.participants().size(), 1);
         const auto localParticipant = controller.participants().front().toMap();
         QVERIFY(localParticipant.value(QStringLiteral("isHost")).toBool());
@@ -690,7 +1345,7 @@ void SessionControllerTest::hostsAndRestoresPlayer()
         QVERIFY(!playerRow.value(QStringLiteral("isHost")).toBool());
         QVERIFY(!playerRow.value(QStringLiteral("isSelf")).toBool());
 
-        auto info = player.sendCommand("session.info", nlohmann::json::object());
+        auto info = player.getSessionInfo();
         QCOMPARE(info.wait_for(5s), std::future_status::ready);
         QCOMPARE(QString::fromStdString(info.get().at("name").get<std::string>()), name);
 

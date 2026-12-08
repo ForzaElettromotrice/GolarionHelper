@@ -1,5 +1,6 @@
 #include "sheet_controller.hpp"
 #include "sheet_modifier_snapshot.hpp"
+#include "session_changes.hpp"
 #include "sheet_view_changes.hpp"
 
 #include "golarion/catalog/catalog_reader.hpp"
@@ -9,6 +10,7 @@
 #include "golarion/equipment/item_definition_json.hpp"
 #include "golarion/equipment/item_definition_manager.hpp"
 #include "golarion/persistence/json.hpp"
+#include "golarion/play/client_sheet_replica.hpp"
 
 #include <QDir>
 #include <QFile>
@@ -29,6 +31,7 @@
 namespace
 {
     constexpr auto sheetLibraryKey = "sheets/localPaths";
+    QSettings librarySettings(const QString &file) { return file.isEmpty() ? QSettings{} : QSettings(file, QSettings::IniFormat); }
 
     QString catalogReadMessage(const golarion::catalog::CatalogReadError &error)
     {
@@ -813,12 +816,12 @@ namespace
 
 struct SheetController::PublishedInputs
 {
-    golarion::CharacterSheetView view;
+    std::shared_ptr<const golarion::CharacterSheetView> view;
     std::vector<golarion::PendingChoice> pending;
     std::vector<std::string> modifiers, contributions, targets;
 };
 
-SheetController::SheetController(QObject *parent, QString sheetDirectory) : QObject(parent), sheetDirectory_(std::move(sheetDirectory))
+SheetController::SheetController(QObject *parent, QString sheetDirectory, QString settingsFile) : QObject(parent), sheetDirectory_(std::move(sheetDirectory)), settingsFile_(std::move(settingsFile))
 {
     connect(&saveWatcher_, &QFutureWatcherBase::finished, this, &SheetController::finishSave);
     connect(&catalogWatcher_, &QFutureWatcherBase::finished, this, &SheetController::finishCatalogLoad);
@@ -925,7 +928,7 @@ void SheetController::openLocalSheet()
 QVariantList SheetController::savedSheets() const
 {
     QVariantList rows;
-    for (const auto &path : QSettings().value(sheetLibraryKey).toStringList())
+    for (const auto &path : librarySettings(settingsFile_).value(sheetLibraryKey).toStringList())
     {
         const QFileInfo file(path);
         rows.push_back(QVariantMap{{"name", file.completeBaseName()}, {"path", path},
@@ -1006,7 +1009,7 @@ void SheetController::exportSavedSheet(const QUrl &file, const QUrl &destination
 void SheetController::deleteSavedSheet(const QUrl &file)
 {
     if (opening_ || !file.isLocalFile()) return;
-    QSettings settings;
+    auto settings = librarySettings(settingsFile_);
     auto paths = settings.value(sheetLibraryKey).toStringList();
     const auto path = file.toLocalFile();
     const QFileInfo target(path);
@@ -1114,7 +1117,7 @@ void SheetController::createLocalSheet()
         publish(false);
         if (!currentPath_.isEmpty())
         {
-            QSettings settings;
+            auto settings = librarySettings(settingsFile_);
             auto paths = settings.value(sheetLibraryKey).toStringList();
             if (!paths.contains(currentPath_))
             {
@@ -1190,19 +1193,22 @@ bool SheetController::flushSaves()
 
 void SheetController::setNotes(const QString &notes)
 {
-    if (!sheet_ || notes == notes_) return;
-    sheet_->setNotes(notes.toStdString());
-    publish();
+    if (notes != notes_) applySheetChange([&](auto &target) { target.setNotes(notes.toStdString()); }, tr("Impossibile aggiornare le note."));
 }
 
 template<typename Change>
 void SheetController::applySheetChange(Change change, const QString &failureMessage)
 {
-    if (!sheet_) return;
+    if (!sheet_ && !sessionWritable_) return;
     try
     {
-        change();
-        publish();
+        if (sheet_) { change(*sheet_); publish(); }
+        else
+        {
+            sheet_ui::SessionChanges changes;
+            change(changes);
+            submitChanges_(std::move(changes.actions), std::move(changes.fallback));
+        }
     }
     catch (const std::exception &)
     {
@@ -1213,39 +1219,39 @@ void SheetController::applySheetChange(Change change, const QString &failureMess
 void SheetController::addTemporaryHitPoints(const QString &source, int amount)
 {
     if (source.trimmed().isEmpty() || amount <= 0) return;
-    applySheetChange([&] { sheet_->addTemporaryHitPoints(source.trimmed().toStdString(), amount); },
+    applySheetChange([&](auto &target) { target.addTemporaryHitPoints(source.trimmed().toStdString(), amount); },
         tr("Impossibile aggiungere i PF temporanei."));
 }
 
 void SheetController::removeTemporaryHitPoints(const QString &source)
 {
-    applySheetChange([&] { sheet_->removeTemporaryHitPoints(source.toStdString()); },
+    applySheetChange([&](auto &target) { target.removeTemporaryHitPoints(source.toStdString()); },
         tr("Impossibile rimuovere la riserva di PF temporanei."));
 }
 
 void SheetController::damage(int amount, bool nonLethal)
 {
     if (amount <= 0) return;
-    applySheetChange([&] { sheet_->damage(amount, nonLethal ? golarion::DamageLethality::NonLethal : golarion::DamageLethality::Lethal); },
+    applySheetChange([&](auto &target) { target.damage(amount, nonLethal ? golarion::DamageLethality::NonLethal : golarion::DamageLethality::Lethal); },
         tr("Impossibile applicare il danno."));
 }
 
 void SheetController::heal(int amount)
 {
     if (amount <= 0) return;
-    applySheetChange([&] { sheet_->heal(amount); }, tr("Impossibile applicare la cura."));
+    applySheetChange([&](auto &target) { target.heal(amount); }, tr("Impossibile applicare la cura."));
 }
 
 void SheetController::setAbilityBaseValue(int abilityType, int value)
 {
     if (abilityType < 0 || abilityType > static_cast<int>(golarion::AbilityType::Charisma)) return;
-    applySheetChange([&] { sheet_->setAbilityBaseValue(static_cast<golarion::AbilityType>(abilityType), value); },
+    applySheetChange([&](auto &target) { target.setAbilityBaseValue(static_cast<golarion::AbilityType>(abilityType), value); },
         tr("Impossibile modificare il punteggio base."));
 }
 
 void SheetController::setSkillRanks(const QString &resourceName, int ranks)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto skills = skillScores_.value(QStringLiteral("skills")).toList();
         for (const auto &entry : skills)
         {
@@ -1253,8 +1259,8 @@ void SheetController::setSkillRanks(const QString &resourceName, int ranks)
             if (skill.value(QStringLiteral("resourceName")).toString() != resourceName) continue;
             const auto type = static_cast<golarion::SkillType>(skill.value(QStringLiteral("type")).toInt());
             const auto specializationId = identityText(skill.value(QStringLiteral("specializationId")));
-            if (specializationId) sheet_->setSkillSpecializationRanks(type, *specializationId, ranks);
-            else sheet_->setSkillRanks(type, ranks);
+            if (specializationId) target.setSkillSpecializationRanks(type, *specializationId, ranks);
+            else target.setSkillRanks(type, ranks);
             return;
         }
         throw std::invalid_argument("unknown skill resource");
@@ -1264,8 +1270,8 @@ void SheetController::setSkillRanks(const QString &resourceName, int ranks)
 void SheetController::addSkillSpecialization(int skillType, const QString &name)
 {
     if (skillType < 0 || skillType > static_cast<int>(golarion::SkillType::Fly) || name.trimmed().isEmpty()) return;
-    applySheetChange([&] {
-        sheet_->addSkillSpecialization(static_cast<golarion::SkillType>(skillType),
+    applySheetChange([&](auto &target) {
+        target.addSkillSpecialization(static_cast<golarion::SkillType>(skillType),
             {"custom_" + QUuid::createUuid().toString(QUuid::Id128).toStdString(), name.trimmed().toStdString()});
     }, tr("Impossibile aggiungere la specializzazione."));
 }
@@ -1273,61 +1279,54 @@ void SheetController::addSkillSpecialization(int skillType, const QString &name)
 void SheetController::removeSkillSpecialization(int skillType, const QString &id)
 {
     if (skillType < 0 || skillType > static_cast<int>(golarion::SkillType::Fly)) return;
-    applySheetChange([&] { sheet_->removeSkillSpecialization(static_cast<golarion::SkillType>(skillType), id.toStdString()); },
+    applySheetChange([&](auto &target) { target.removeSkillSpecialization(static_cast<golarion::SkillType>(skillType), id.toStdString()); },
         tr("Impossibile rimuovere la specializzazione."));
 }
 
 void SheetController::setCustomClassSkill(int skillType, bool enabled)
 {
     if (skillType < 0 || skillType > static_cast<int>(golarion::SkillType::Fly)) return;
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto type = static_cast<golarion::SkillType>(skillType);
-        if (enabled) sheet_->addCustomClassSkill(type);
-        else sheet_->removeCustomClassSkill(type);
+        if (enabled) target.addCustomClassSkill(type);
+        else target.removeCustomClassSkill(type);
     }, tr("Impossibile modificare l’abilità di classe."));
 }
 
 void SheetController::setIdentityField(const QString &field, const QVariant &value)
 {
-    if (!sheet_) return;
-    try
-    {
-        if (field == QStringLiteral("name")) sheet_->setName(value.toString().toStdString());
-        else if (field == QStringLiteral("playerName")) sheet_->setPlayerName(value.toString().toStdString());
-        else if (field == QStringLiteral("homeland")) sheet_->setHomeland(identityText(value));
-        else if (field == QStringLiteral("gender")) sheet_->setGender(identityText(value));
-        else if (field == QStringLiteral("hair")) sheet_->setHair(identityText(value));
-        else if (field == QStringLiteral("eyes")) sheet_->setEyes(identityText(value));
-        else if (field == QStringLiteral("appearance")) sheet_->setAppearance(identityText(value));
-        else if (field == QStringLiteral("age")) sheet_->setAge(identityNumber<int>(value));
-        else if (field == QStringLiteral("heightCentimeters")) sheet_->setHeightCentimeters(identityNumber<int>(value));
-        else if (field == QStringLiteral("weightGrams")) sheet_->setWeightGrams(identityNumber<std::int64_t>(value));
+    applySheetChange([&](auto &target) {
+        if (field == QStringLiteral("name")) target.setName(value.toString().toStdString());
+        else if (field == QStringLiteral("playerName")) target.setPlayerName(value.toString().toStdString());
+        else if (field == QStringLiteral("homeland")) target.setHomeland(identityText(value));
+        else if (field == QStringLiteral("gender")) target.setGender(identityText(value));
+        else if (field == QStringLiteral("hair")) target.setHair(identityText(value));
+        else if (field == QStringLiteral("eyes")) target.setEyes(identityText(value));
+        else if (field == QStringLiteral("appearance")) target.setAppearance(identityText(value));
+        else if (field == QStringLiteral("age")) target.setAge(identityNumber<int>(value));
+        else if (field == QStringLiteral("heightCentimeters")) target.setHeightCentimeters(identityNumber<int>(value));
+        else if (field == QStringLiteral("weightGrams")) target.setWeightGrams(identityNumber<std::int64_t>(value));
         else if (field == QStringLiteral("alignment"))
         {
             const auto alignment = identityNumber<int>(value).value_or(0);
             if (alignment < 0 || alignment > static_cast<int>(golarion::Alignment::ChaoticEvil) + 1)
                 throw std::invalid_argument("invalid identity alignment");
-            sheet_->setAlignment(alignment ? std::optional{static_cast<golarion::Alignment>(alignment - 1)} : std::nullopt);
+            target.setAlignment(alignment ? std::optional{static_cast<golarion::Alignment>(alignment - 1)} : std::nullopt);
         }
         else throw std::invalid_argument("unknown identity field");
-        publish();
-    }
-    catch (const std::exception &)
-    {
-        setErrorMessage(tr("Impossibile aggiornare il campo dell’identità."));
-    }
+    }, tr("Impossibile aggiornare il campo dell’identità."));
 }
 
 void SheetController::addAttackRoutine(const QString &routineId)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto available = attackRoutines_.value(QStringLiteral("attackRoutines")).toMap().value(QStringLiteral("routines")).toList();
         for (const auto &entry : available)
         {
             const auto routine = entry.toMap();
             if (routine.value(QStringLiteral("id")).toString() != routineId) continue;
             if (!routine.value(QStringLiteral("usable")).toBool()) break;
-            sheet_->createAttack({"attack_" + QUuid::createUuid().toString(QUuid::Id128).toStdString(),
+            target.createAttack({"attack_" + QUuid::createUuid().toString(QUuid::Id128).toStdString(),
                 routine.value(QStringLiteral("name")).toString().toStdString(), routineId.toStdString()});
             return;
         }
@@ -1337,27 +1336,27 @@ void SheetController::addAttackRoutine(const QString &routineId)
 
 void SheetController::removeAttackRoutine(const QString &attackId)
 {
-    applySheetChange([&] { sheet_->removeAttack(attackId.toStdString()); }, tr("Impossibile rimuovere la routine."));
+    applySheetChange([&](auto &target) { target.removeAttack(attackId.toStdString()); }, tr("Impossibile rimuovere la routine."));
 }
 
 void SheetController::renameAttackRoutine(const QString &attackId, const QString &name)
 {
-    applySheetChange([&] { sheet_->renameAttack(attackId.toStdString(), name.trimmed().toStdString()); },
+    applySheetChange([&](auto &target) { target.renameAttack(attackId.toStdString(), name.trimmed().toStdString()); },
         tr("Impossibile rinominare la routine."));
 }
 
 void SheetController::reorderAttackRoutine(const QString &attackId, const QVariant &beforeAttackId)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto before = identityText(beforeAttackId);
-        sheet_->reorderAttack(attackId.toStdString(), before ? std::optional<std::string_view>{*before} : std::nullopt);
+        target.reorderAttack(attackId.toStdString(), before ? std::optional<std::string_view>{*before} : std::nullopt);
     }, tr("Impossibile riordinare la routine."));
 }
 
 void SheetController::assignAttackStrike(const QString &attackId, const QString &slotId, const QString &strikeGrantId)
 {
-    applySheetChange([&] {
-        sheet_->assignStrikeToAttack(attackId.toStdString(), slotId.toStdString(), strikeGrantId.toStdString());
+    applySheetChange([&](auto &target) {
+        target.assignStrikeToAttack(attackId.toStdString(), slotId.toStdString(), strikeGrantId.toStdString());
     }, tr("Impossibile assegnare l’attacco allo slot."));
 }
 
@@ -1386,11 +1385,15 @@ namespace
 template<typename Change>
 void SheetController::applySheetTransaction(Change change, const QString &failureMessage)
 {
-    applySheetChange([&] {
+    if (!sheet_) { applySheetChange(change, failureMessage); return; }
+    try
+    {
         auto candidate = std::make_unique<golarion::CharacterSheet>(sheet_->toSaveData(), *classCatalog_);
         change(*candidate);
         sheet_ = std::move(candidate);
-    }, failureMessage);
+        publish();
+    }
+    catch (const std::exception &) { setErrorMessage(failureMessage); }
 }
 
 QVariantList SheetController::itemCatalog()
@@ -1422,9 +1425,9 @@ QVariantList SheetController::itemCatalog()
 
 void SheetController::addCatalogItem(const QString &definitionId)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto &definition = golarion::ItemDefinitionManager::instance().get(definitionId.toStdString());
-        sheet_->addItem({.id = inventoryId("item."), .itemDefinitionId = definition.id});
+        target.addItem({.id = inventoryId("item."), .itemDefinitionId = definition.id});
     }, tr("Impossibile aggiungere l’oggetto dal catalogo."));
 }
 
@@ -1454,8 +1457,8 @@ void SheetController::addCustomItem(const QVariantMap &definition)
 
 void SheetController::addContainer(const QVariantMap &definition)
 {
-    applySheetChange([&] {
-        sheet_->addContainer({.id = inventoryId("container."), .name = definition.value("name").toString().trimmed().toStdString(),
+    applySheetChange([&](auto &target) {
+        target.addContainer({.id = inventoryId("container."), .name = definition.value("name").toString().trimmed().toStdString(),
             .allowsPossessionEffects = definition.value("allowsPossessionEffects", true).toBool(),
             .contributesToCarriedWeight = definition.value("contributesToCarriedWeight").toBool()});
     }, tr("Impossibile aggiungere il contenitore."));
@@ -1463,19 +1466,19 @@ void SheetController::addContainer(const QVariantMap &definition)
 
 void SheetController::moveItem(const QString &itemId, const QString &containerId)
 {
-    applySheetChange([&] { sheet_->moveItem(itemId.toStdString(), containerId.toStdString()); }, tr("Impossibile spostare l’oggetto."));
+    applySheetChange([&](auto &target) { target.moveItem(itemId.toStdString(), containerId.toStdString()); }, tr("Impossibile spostare l’oggetto."));
 }
 
 void SheetController::setItemQuantity(const QString &itemId, int quantity)
 {
-    applySheetChange([&] { sheet_->setItemQuantity(itemId.toStdString(), quantity); }, tr("Impossibile modificare la quantità."));
+    applySheetChange([&](auto &target) { target.setItemQuantity(itemId.toStdString(), quantity); }, tr("Impossibile modificare la quantità."));
 }
 
 void SheetController::mergeCoinStacks(const QString &sourceId, const QString &targetId)
 {
     if (!previousInputs_) return;
     applySheetTransaction([&](auto &candidate) {
-        const auto &inventory = previousInputs_->view.inventory;
+        const auto &inventory = previousInputs_->view->inventory;
         const auto &source = findInventoryItem(inventory, sourceId);
         const auto &target = findInventoryItem(inventory, targetId);
         if (source.id == target.id || !source.coinDenomination || source.itemDefinitionId != target.itemDefinitionId
@@ -1490,7 +1493,7 @@ void SheetController::splitCoinStack(const QString &itemId, int quantity)
 {
     if (!previousInputs_) return;
     applySheetTransaction([&](auto &candidate) {
-        const auto &inventory = previousInputs_->view.inventory;
+        const auto &inventory = previousInputs_->view->inventory;
         const auto &item = findInventoryItem(inventory, itemId);
         if (!item.coinDenomination || quantity <= 0 || quantity >= item.quantity)
             throw std::invalid_argument("invalid coin split");
@@ -1509,21 +1512,21 @@ void SheetController::splitCoinStack(const QString &itemId, int quantity)
 
 void SheetController::restoreItemUsagePool(const QString &itemId, const QString &poolId, int amount)
 {
-    applySheetChange([&] { sheet_->restoreItemUsagePool(itemId.toStdString(), poolId.toStdString(), amount); },
+    applySheetChange([&](auto &target) { target.restoreItemUsagePool(itemId.toStdString(), poolId.toStdString(), amount); },
         tr("Impossibile ripristinare le cariche."));
 }
 
 void SheetController::refillItemUsagePool(const QString &itemId, const QString &poolId)
 {
-    applySheetChange([&] { sheet_->refillItemUsagePool(itemId.toStdString(), poolId.toStdString()); },
+    applySheetChange([&](auto &target) { target.refillItemUsagePool(itemId.toStdString(), poolId.toStdString()); },
         tr("Impossibile ricaricare l’oggetto."));
 }
 
 void SheetController::reorderItem(const QString &itemId, const QVariant &beforeId)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto before = identityText(beforeId);
-        sheet_->reorderItem(itemId.toStdString(), before ? std::optional<std::string_view>{*before} : std::nullopt);
+        target.reorderItem(itemId.toStdString(), before ? std::optional<std::string_view>{*before} : std::nullopt);
     }, tr("Impossibile riordinare l’oggetto."));
 }
 
@@ -1538,7 +1541,7 @@ void SheetController::moveAndReorderItem(const QString &itemId, const QString &c
 
 void SheetController::unequipItem(const QString &itemId, const QString &containerId)
 {
-    applySheetChange([&] { sheet_->unequipItem(itemId.toStdString(), containerId.toStdString()); },
+    applySheetChange([&](auto &target) { target.unequipItem(itemId.toStdString(), containerId.toStdString()); },
         tr("Impossibile togliere l’oggetto dall’equipaggiamento."));
 }
 
@@ -1547,12 +1550,12 @@ void SheetController::equipItem(const QString &itemId, const QString &replacedId
     const auto failure = tr("Impossibile equipaggiare l’oggetto.");
     if (replacedId.isEmpty())
     {
-        applySheetChange([&] { sheet_->equipItem(itemId.toStdString()); }, failure);
+        applySheetChange([&](auto &target) { target.equipItem(itemId.toStdString()); }, failure);
         return;
     }
     if (!previousInputs_) return;
     applySheetTransaction([&](auto &candidate) {
-        const auto &inventory = previousInputs_->view.inventory;
+        const auto &inventory = previousInputs_->view->inventory;
         const auto &item = findInventoryItem(inventory, itemId);
         const auto &replaced = findInventoryItem(inventory, replacedId);
         if (item.equipped || !replaced.equipped || !item.equipmentSlot || item.equipmentSlot != replaced.equipmentSlot)
@@ -1561,6 +1564,7 @@ void SheetController::equipItem(const QString &itemId, const QString &replacedId
         candidate.equipItem(item.id);
         if (item.containerId != replaced.containerId)
         {
+            if constexpr (std::is_same_v<std::decay_t<decltype(candidate)>, sheet_ui::SessionChanges>) candidate.fallback = candidate.actions;
             try { candidate.moveItem(replaced.id, item.containerId); }
             catch (const std::invalid_argument &) {} // Keep the old item in the main container.
         }
@@ -1570,11 +1574,11 @@ void SheetController::equipItem(const QString &itemId, const QString &replacedId
 void SheetController::changeMoney(int denomination, int quantity, const QString &containerId)
 {
     if (quantity == 0) return;
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto coin = denominationFromInt(denomination);
         if (quantity == std::numeric_limits<int>::min()) throw std::invalid_argument("coin quantity out of range");
-        if (quantity > 0) sheet_->addMoney(coin, quantity, containerId.toStdString());
-        else sheet_->removeMoney(coin, -quantity, containerId.toStdString());
+        if (quantity > 0) target.addMoney(coin, quantity, containerId.toStdString());
+        else target.removeMoney(coin, -quantity, containerId.toStdString());
     }, tr("Impossibile modificare la quantità di monete."));
 }
 
@@ -1611,28 +1615,28 @@ QVariantList SheetController::raceCatalog()
 
 void SheetController::setRace(const QString &raceId)
 {
-    applySheetChange([&] { sheet_->setRace(raceId.toStdString()); }, tr("Impossibile cambiare razza."));
+    applySheetChange([&](auto &target) { target.setRace(raceId.toStdString()); }, tr("Impossibile cambiare razza."));
 }
 
 void SheetController::selectAlternateRacialTrait(const QString &traitId)
 {
-    applySheetChange([&] { sheet_->selectAlternateRacialFeature(traitId.toStdString()); },
+    applySheetChange([&](auto &target) { target.selectAlternateRacialFeature(traitId.toStdString()); },
         tr("Impossibile aggiungere il tratto alternativo. Controlla che non sia in conflitto con quelli già selezionati."));
 }
 
 void SheetController::removeAlternateRacialTrait(const QString &traitId)
 {
-    applySheetChange([&] { sheet_->removeAlternateRacialFeature(traitId.toStdString()); },
+    applySheetChange([&](auto &target) { target.removeAlternateRacialFeature(traitId.toStdString()); },
         tr("Impossibile rimuovere il tratto alternativo."));
 }
 
 void SheetController::setRacialChoice(const QString &elementId, const QString &choiceId, const QStringList &optionIds)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         std::vector<std::string> options;
         options.reserve(static_cast<std::size_t>(optionIds.size()));
         for (const auto &option : optionIds) options.push_back(option.toStdString());
-        sheet_->setRacialChoice(elementId.toStdString(), choiceId.toStdString(), std::move(options));
+        target.setRacialChoice(elementId.toStdString(), choiceId.toStdString(), std::move(options));
     }, tr("Impossibile applicare la scelta razziale."));
 }
 
@@ -1660,9 +1664,8 @@ QString SheetController::archetypeDescription(const QString &id)
 
 void SheetController::addClassLevel(int type)
 {
-    if (!sheet_) return;
     QStringList blockers;
-    for (const auto &choice : sheet_->pendingChoices())
+    if (previousInputs_) for (const auto &choice : previousInputs_->pending)
         if (choice.blocksAdvancement) blockers.push_back(QString::fromStdString(choice.description));
     if (!blockers.isEmpty())
     {
@@ -1670,59 +1673,59 @@ void SheetController::addClassLevel(int type)
         setErrorMessage(tr("Prima di avanzare, completa queste scelte: %1.").arg(blockers.join(QStringLiteral("; "))));
         return;
     }
-    applySheetChange([&] { sheet_->addClassLevel(classTypeFromInt(type)); }, tr("Impossibile aggiungere un livello."));
+    applySheetChange([&](auto &target) { target.addClassLevel(classTypeFromInt(type)); }, tr("Impossibile aggiungere un livello."));
 }
 
 void SheetController::removeClassLevel(int type)
 {
-    applySheetChange([&] { sheet_->removeClassLevel(classTypeFromInt(type)); }, tr("Impossibile rimuovere il livello."));
+    applySheetChange([&](auto &target) { target.removeClassLevel(classTypeFromInt(type)); }, tr("Impossibile rimuovere il livello."));
 }
 
 void SheetController::setFavoredClass(int type, bool favored)
 {
     if (!previousInputs_) return;
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto classType = classTypeFromInt(type);
-        auto selected = previousInputs_->view.classes.favoredClasses.selectedClasses;
+        auto selected = previousInputs_->view->classes.favoredClasses.selectedClasses;
         if (favored) selected.insert(classType);
         else selected.erase(classType);
-        sheet_->setFavoredClasses(std::move(selected));
+        target.setFavoredClasses(std::move(selected));
     }, tr("Impossibile modificare la classe preferita."));
 }
 
 void SheetController::setClassHitDieResult(int type, int classLevel, int result)
 {
-    applySheetChange([&] { sheet_->setClassHitDieResult(classTypeFromInt(type), classLevel, result); },
+    applySheetChange([&](auto &target) { target.setClassHitDieResult(classTypeFromInt(type), classLevel, result); },
         tr("Impossibile impostare il risultato del dado vita."));
 }
 
 void SheetController::selectFavoredClassBonus(int type, int classLevel, const QString &optionId)
 {
-    applySheetChange([&] { sheet_->selectFavoredClassBonus(classTypeFromInt(type), classLevel, optionId.toStdString()); },
+    applySheetChange([&](auto &target) { target.selectFavoredClassBonus(classTypeFromInt(type), classLevel, optionId.toStdString()); },
         tr("Impossibile scegliere il bonus di classe preferita."));
 }
 
 void SheetController::setClassArchetype(int type, const QString &archetypeId, bool enabled)
 {
-    applySheetChange([&] {
-        if (enabled) sheet_->addClassArchetype(classTypeFromInt(type), archetypeId.toStdString());
-        else sheet_->removeClassArchetype(classTypeFromInt(type), archetypeId.toStdString());
+    applySheetChange([&](auto &target) {
+        if (enabled) target.addClassArchetype(classTypeFromInt(type), archetypeId.toStdString());
+        else target.removeClassArchetype(classTypeFromInt(type), archetypeId.toStdString());
     }, enabled ? tr("Impossibile aggiungere l’archetipo. Verifica eventuali conflitti.")
                : tr("Impossibile rimuovere l’archetipo."));
 }
 
 void SheetController::setClassOption(int type, const QString &acquisitionId, const QString &choiceId, const QString &optionId, bool selected)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const golarion::ClassOptionDefinition option{acquisitionId.toStdString(), choiceId.toStdString(), optionId.toStdString()};
-        if (selected) sheet_->selectClassOption(classTypeFromInt(type), option);
-        else sheet_->unselectClassOption(classTypeFromInt(type), option);
+        if (selected) target.selectClassOption(classTypeFromInt(type), option);
+        else target.unselectClassOption(classTypeFromInt(type), option);
     }, tr("Impossibile modificare la scelta del privilegio."));
 }
 
 QVariantList SheetController::featCatalog(const QString &slotId)
 {
-    if (!sheet_ || !browsingCatalogReady_) return {};
+    if (!previousInputs_ || (!sessionWritable_ && !browsingCatalogReady_)) return {};
     QVariantMap slot;
     if (!slotId.isEmpty())
     {
@@ -1763,9 +1766,9 @@ QVariantMap SheetController::featDetail(const QString &featId, const QString &sl
     try
     {
         const auto id = featId.toStdString();
-        const auto &custom = previousInputs_->view.customFeatDefinitions;
+        const auto &custom = previousInputs_->view->customFeatDefinitions;
         const auto it = std::ranges::find(custom, id, &golarion::FeatDefinition::id);
-        const auto &view = previousInputs_->view.feats;
+        const auto &view = previousInputs_->view->feats;
         const auto slot = std::ranges::find(view.slots, slotId.toStdString(), &golarion::FeatSlotView::id);
         const auto &definition = it != custom.end() ? *it : golarion::FeatDefinitionManager::instance().get(id);
         return featDetails(definition, view, slot == view.slots.end() ? nullptr : &*slot);
@@ -1777,7 +1780,7 @@ QVariantMap SheetController::featDetail(const QString &featId, const QString &sl
 
 void SheetController::selectFeat(const QString &slotId, const QString &featId, const QVariantMap &choices)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         golarion::FeatChoices selections;
         for (auto choice = choices.cbegin(); choice != choices.cend(); ++choice)
         {
@@ -1786,32 +1789,32 @@ void SheetController::selectFeat(const QString &slotId, const QString &featId, c
         }
         const bool extra = slotId.isEmpty();
         const auto id = extra ? inventoryId("feat.extra.") : slotId.toStdString();
-        if (extra) sheet_->addExtraFeatSlot(id);
-        try { sheet_->selectFeat(id, featId.toStdString(), std::move(selections)); }
-        catch (...) { if (extra) sheet_->removeExtraFeatSlot(id); throw; }
+        if (extra) target.addExtraFeatSlot(id);
+        try { target.selectFeat(id, featId.toStdString(), std::move(selections)); }
+        catch (...) { if (extra) target.removeExtraFeatSlot(id); throw; }
     }, tr("Impossibile assegnare il talento. Verifica prerequisiti, scelte e talenti già acquisiti."));
 }
 
 void SheetController::removeFeat(const QString &slotId, bool extra)
 {
-    applySheetChange([&] {
-        if (extra) sheet_->removeExtraFeatSlot(slotId.toStdString());
-        else sheet_->removeFeat(slotId.toStdString());
+    applySheetChange([&](auto &target) {
+        if (extra) target.removeExtraFeatSlot(slotId.toStdString());
+        else target.removeFeat(slotId.toStdString());
     }, tr("Impossibile rimuovere il talento."));
 }
 
 void SheetController::addLanguage(const QString &name, int origin)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         if (origin < enumValue(golarion::LanguageOrigin::Intelligence) || origin > enumValue(golarion::LanguageOrigin::CustomLinguistics))
             throw std::invalid_argument("unknown language origin");
-        sheet_->addLanguage(name.toStdString(), static_cast<golarion::LanguageOrigin>(origin));
+        target.addLanguage(name.toStdString(), static_cast<golarion::LanguageOrigin>(origin));
     }, tr("Impossibile aggiungere la lingua. Verifica che non sia già nota e che ci siano posti disponibili."));
 }
 
 void SheetController::removeLanguage(const QString &id)
 {
-    applySheetChange([&] { sheet_->removeLanguage(id.toStdString()); }, tr("Impossibile rimuovere la lingua."));
+    applySheetChange([&](auto &target) { target.removeLanguage(id.toStdString()); }, tr("Impossibile rimuovere la lingua."));
 }
 
 QVariantList SheetController::enhancementBonusTypes() const
@@ -1828,15 +1831,15 @@ QVariantList SheetController::enhancementBonusTypes() const
 
 void SheetController::addEnhancementGroup(const QVariantMap &definition)
 {
-    applySheetChange([&] {
-        sheet_->addEnhancementGroup({.id = inventoryId("enhancement."), .name = definition.value("name").toString().trimmed().toStdString(),
+    applySheetChange([&](auto &target) {
+        target.addEnhancementGroup({.id = inventoryId("enhancement."), .name = definition.value("name").toString().trimmed().toStdString(),
             .active = false, .description = identityText(definition.value("description"))});
     }, tr("Impossibile creare il gruppo di potenziamenti."));
 }
 
 void SheetController::addEnhancement(const QString &groupId, const QVariantMap &definition)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto inputKind = identityNumber<int>(definition.value("kind"));
         if (!inputKind || *inputKind < enumValue(EnhancementInputKind::Contribution) || *inputKind > enumValue(EnhancementInputKind::Penalty))
             throw std::invalid_argument("unknown enhancement effect kind");
@@ -1846,7 +1849,7 @@ void SheetController::addEnhancement(const QString &groupId, const QVariantMap &
         const auto expression = definition.value("expression").toString().toStdString();
         if (kind == EnhancementInputKind::Contribution)
         {
-            sheet_->addEnhancement(groupId.toStdString(), golarion::ContributionEffectDefinition{id, resource, expression});
+            target.addEnhancement(groupId.toStdString(), golarion::ContributionEffectDefinition{id, resource, expression});
             return;
         }
         const auto type = kind == EnhancementInputKind::Bonus ? golarion::ModifierType::Bonus : golarion::ModifierType::Penalty;
@@ -1858,37 +1861,39 @@ void SheetController::addEnhancement(const QString &groupId, const QVariantMap &
                 throw std::invalid_argument("unknown enhancement bonus type");
             bonus = static_cast<golarion::BonusType>(*value);
         }
-        sheet_->addEnhancement(groupId.toStdString(), golarion::ModifierEffectDefinition{id, resource,
+        target.addEnhancement(groupId.toStdString(), golarion::ModifierEffectDefinition{id, resource,
             definition.value("description").toString().toStdString(), type, bonus, expression});
     }, tr("Impossibile aggiungere l’effetto. Controlla il gruppo, la risorsa e l’espressione."));
 }
 
 void SheetController::removeEnhancement(const QString &groupId, const QString &effectId)
 {
-    applySheetChange([&] { sheet_->removeEnhancement(groupId.toStdString(), effectId.toStdString()); },
+    applySheetChange([&](auto &target) { target.removeEnhancement(groupId.toStdString(), effectId.toStdString()); },
         tr("Impossibile rimuovere l’effetto."));
 }
 
 void SheetController::removeEnhancementGroup(const QString &groupId)
 {
-    applySheetChange([&] { sheet_->removeEnhancementGroup(groupId.toStdString()); },
+    applySheetChange([&](auto &target) { target.removeEnhancementGroup(groupId.toStdString()); },
         tr("Impossibile rimuovere il gruppo di potenziamenti."));
 }
 
 void SheetController::setEnhancementGroupActive(const QString &groupId, bool active)
 {
-    applySheetChange([&] { sheet_->setEnhancementGroupActive(groupId.toStdString(), active); },
+    applySheetChange([&](auto &target) { target.setEnhancementGroupActive(groupId.toStdString(), active); },
         tr("Impossibile modificare lo stato del gruppo. Controlla le espressioni degli effetti."));
 }
 
 void SheetController::addCondition(const QVariantMap &definition)
 {
-    applySheetChange([&] {
+    applySheetChange([&](auto &target) {
         const auto id = definition.value("conditionId").toString().trimmed().toStdString();
         if (automaticCondition(id)) throw std::invalid_argument("condition is automatic");
-        sheet_->addCondition(golarion::ConditionEntry({.id = inventoryId("condition."), .conditionId = id,
+        golarion::ConditionEntryDefinition entry{.id = inventoryId("condition."), .conditionId = id,
             .source = tr("Aggiunta manuale").toStdString(), .severity = identityNumber<int>(definition.value("severity")).value_or(1),
-            .parameter = identityText(definition.value("parameter"))}));
+            .parameter = identityText(definition.value("parameter"))};
+        if constexpr (std::is_same_v<std::decay_t<decltype(target)>, sheet_ui::SessionChanges>) target.addCondition(std::move(entry));
+        else target.addCondition(golarion::ConditionEntry(std::move(entry)));
     }, tr("Impossibile applicare la condizione."));
 }
 
@@ -1898,7 +1903,7 @@ void SheetController::removeConditions(const QStringList &ids)
     const auto failure = tr("Impossibile rimuovere le condizioni selezionate.");
     if (ids.size() == 1)
     {
-        applySheetChange([&] { sheet_->removeCondition(ids.first().toStdString()); }, failure);
+        applySheetChange([&](auto &target) { target.removeCondition(ids.first().toStdString()); }, failure);
         return;
     }
     applySheetTransaction([&](auto &candidate) {
@@ -1909,10 +1914,26 @@ void SheetController::removeConditions(const QStringList &ids)
 void SheetController::publish(bool save, QString error)
 {
     if (save) queueCurrentSheetSave();
-    auto next = std::make_unique<PublishedInputs>(PublishedInputs{sheet_->toView(), sheet_->pendingChoices(),
+    auto next = std::make_unique<PublishedInputs>(PublishedInputs{std::make_shared<const golarion::CharacterSheetView>(sheet_->toView()), sheet_->pendingChoices(),
         sheet_->modifierResourceNames(), sheet_->contributionResourceNames(), sheet_->expressionTargetNames()});
-    const auto &view = next->view;
-    const auto changed = compareSheetViews(previousInputs_ ? &previousInputs_->view : nullptr, view);
+    publishInputs(std::move(next), std::move(error));
+}
+
+void SheetController::presentSessionSheet(std::shared_ptr<const golarion::play::ClientSheetReplica> replica, bool writable)
+{
+    // The session has already loaded the shared class catalog to construct this view.
+    if (!classCatalog_) classCatalog_ = &golarion::ClassDefinitionManager::instance();
+    if (sessionWritable_ != writable) { sessionWritable_ = writable; Q_EMIT sessionWritableChanged(); }
+    if (sessionReplica_ == replica) return;
+    sessionReplica_ = std::move(replica);
+    publishInputs(std::make_unique<PublishedInputs>(PublishedInputs{sessionReplica_->view, sessionReplica_->pending,
+        sessionReplica_->modifierResources, sessionReplica_->contributionResources, sessionReplica_->expressionTargets}), {});
+}
+
+void SheetController::publishInputs(std::unique_ptr<PublishedInputs> next, QString error)
+{
+    const auto &view = *next->view;
+    const auto changed = compareSheetViews(previousInputs_ ? previousInputs_->view.get() : nullptr, view);
     const auto hasSpellCatalog = [](const auto &snapshot) { return !snapshot.spellcastings.castings.empty() || !snapshot.grantedSpells.empty(); };
 
     // Publish atomically: convert only dirty inputs, then notify only when visible data differs.
@@ -1979,7 +2000,7 @@ void SheetController::publish(bool save, QString error)
         update(spellcastings_, spellcastingSnapshot(view), &SheetController::spellcastingsChanged);
     if (changed.granted)
         update(grantedSpells_, grantedSpellSnapshot(view), &SheetController::grantedSpellsChanged);
-    if (changed.customSpells || hasSpellCatalog(previousInputs_->view) != hasSpellCatalog(view))
+    if (changed.customSpells || hasSpellCatalog(*previousInputs_->view) != hasSpellCatalog(view))
         update(spellCatalogData_, spellCatalogSnapshot(view), &SheetController::spellCatalogDataChanged);
     update(lastCast_, castOutcome_, &SheetController::lastCastChanged);
     if (changed.enhancements || previousInputs_->modifiers != next->modifiers ||

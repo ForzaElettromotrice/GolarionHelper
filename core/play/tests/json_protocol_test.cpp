@@ -216,12 +216,12 @@ namespace
         message.payload["text"] = std::string(MaximumFrameBytes - overhead, 'x');
         auto bytes = encodeMessage(message);
         assert(bytes.size() == MaximumFrameBytes + 4);
-        assert(bytes[0] == 0 && bytes[1] == 1 && bytes[2] == 0 && bytes[3] == 0);
+        assert(bytes[0] == 0 && bytes[1] == 0x20 && bytes[2] == 0 && bytes[3] == 0);
         expectMessage(*decodeMessage(bytes), message);
         assert(bytes.empty());
         message.payload["text"].get_ref<std::string &>().push_back('x');
         assert(rejects([&] { encodeMessage(message); }));
-        expectRejected(Bytes{0, 1, 0, 1});
+        expectRejected(Bytes{0, 0x20, 0, 1});
         expectRejected(Bytes{0, 0, 0, 0});
         expectRejected(Bytes{0xff, 0xff, 0xff, 0xff});
 

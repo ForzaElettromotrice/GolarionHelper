@@ -1,6 +1,7 @@
 #include "golarion/play/client_protocol.hpp"
 #include "golarion/play/display_name.hpp"
 #include "client_connection.hpp"
+#include "client_wire.hpp"
 #include "dispatch_support.hpp"
 #include "participants_json.hpp"
 #include "permission_json.hpp"
@@ -21,15 +22,15 @@ namespace golarion::play
         try { resources_.unregisterFeature("protocol.on_event"); } catch (...) {}
     }
 
-    std::future<nlohmann::json> ClientProtocol::sendCommand(std::string name, nlohmann::json payload)
+    std::future<nlohmann::json> ClientWire::request(ClientProtocol &protocol, std::string name, nlohmann::json payload)
     {
-        if (detail::DispatchScope<ClientProtocol>::contains(*this)) throw std::logic_error("sendCommand is not allowed from a command callback");
+        if (detail::DispatchScope<ClientProtocol>::contains(protocol)) throw std::logic_error("Sending a command is not allowed from a command callback");
         name = detail::normalizedName(name);
         if (!payload.is_object()) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "command payload must be a JSON object");
-        const std::lock_guard lock(connectionMutex_);
-        if (!connection_) throw std::logic_error("client is not connected");
-        if (nextRequestId_ == 0) throw std::overflow_error("client request ID space is exhausted");
-        return connection_->sendCommand(std::move(name), std::move(payload), "client-" + std::to_string(nextRequestId_++));
+        const std::lock_guard lock(protocol.connectionMutex_);
+        if (!protocol.connection_) throw std::logic_error("client is not connected");
+        if (protocol.nextRequestId_ == 0) throw std::overflow_error("client request ID space is exhausted");
+        return protocol.connection_->enqueueCommand(std::move(name), std::move(payload), "client-" + std::to_string(protocol.nextRequestId_++));
     }
 
     void ClientProtocol::on_event(std::string_view name, EventCallback callback)
@@ -49,6 +50,15 @@ namespace golarion::play
         const auto connection = activeConnection_.lock();
         if (!connection || !connection->acceptsContext(context)) throw ProtocolError(ProtocolErrorCode::NotAdmitted, "notification must come from the currently admitted host connection");
         const auto event = events_.find(key);
+        // A caller can open a snapshot without installing a live content observer.
+        if (key == "sheets.updated")
+        {
+            if (payload.size() != 2 || !payload.contains("id") || !payload.at("id").is_string() ||
+                !payload.contains("sheet") || !payload.at("sheet").is_object())
+                throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Invalid sheet update notification");
+            connection->updateOpenSheet(payload);
+            if (event == events_.end()) return;
+        }
         if (event == events_.end()) throw ProtocolError(ProtocolErrorCode::UnknownCommand, "event is not registered: " + key);
         const detail::DispatchScope scope(*this);
         event->second(context, payload);
@@ -58,12 +68,28 @@ namespace golarion::play
     {
         // Keep worker lifecycle calls forbidden even after dispatch releases its locks.
         const detail::DispatchScope scope(*this);
+        const auto key = detail::normalizedName(name);
+        const bool sheetEvent = key == SheetListMessage || key == "sheets.updated";
+        const auto before = sheetEvent ? openSheetsView() : OpenSheetViews{};
         dispatchEvent(name, context, payload);
-        if (notify_ && detail::normalizedName(name) == SheetListMessage) notify_(SessionEvent::SheetListUpdated);
+        if (notify_ && key == "rooms.list") notify_(SessionEvent::RoomsUpdated);
+        if (notify_ && key == SheetListMessage) notify_(SessionEvent::SheetListUpdated);
+        if (notify_ && key == "permissions.changed") notify_(SessionEvent::PermissionsUpdated);
+        if (notify_ && key == "session.participantsChanged") notify_(SessionEvent::ParticipantsUpdated);
+        if (sheetEvent && before != openSheetsView()) notify(SessionEvent::OpenSheetsUpdated);
+    }
+
+    void ClientProtocol::notify(SessionEvent event) const
+    {
+        const detail::DispatchScope scope(*this);
+        if (notify_) notify_(event);
     }
 
     void ClientProtocol::registerClientEvents()
     {
+        on_event("rooms.list", [this](const CommandContext &, const nlohmann::json &payload) {
+            activeConnection_.lock()->updateRoomList(payload);
+        });
         on_event(SheetListMessage, [this](const CommandContext &, const nlohmann::json &payload)
         {
             activeConnection_.lock()->updateSheetList(payload);
@@ -150,11 +176,25 @@ namespace golarion::play
         return connection ? connection->sheetListView() : nullptr;
     }
 
+    std::shared_ptr<const SessionRoomList> ClientProtocol::roomListView() const
+    {
+        const std::lock_guard lock(executionMutex_);
+        const auto connection = activeConnection_.lock();
+        return connection ? connection->roomListView() : nullptr;
+    }
+
     ClientConnectionView ClientProtocol::connectionView() const
     {
         const std::lock_guard lock(executionMutex_);
         const auto connection = activeConnection_.lock();
         return connection ? connection->connectionView() : ClientConnectionView{};
+    }
+
+    OpenSheetViews ClientProtocol::openSheetsView() const
+    {
+        const std::lock_guard lock(executionMutex_);
+        const auto connection = activeConnection_.lock();
+        return connection ? connection->openSheetsView() : OpenSheetViews{};
     }
 
     std::optional<PermissionSet> ClientProtocol::permissionsView() const
@@ -169,5 +209,15 @@ namespace golarion::play
         const std::lock_guard lock(executionMutex_);
         const auto connection = activeConnection_.lock();
         return connection ? connection->participantsView() : std::nullopt;
+    }
+
+    std::future<nlohmann::json> ClientProtocol::getSessionInfo()
+    {
+        return ClientWire::request(*this, "session.info", nlohmann::json::object());
+    }
+
+    std::future<nlohmann::json> ClientProtocol::getParticipants()
+    {
+        return ClientWire::request(*this, "session.getParticipants", nlohmann::json::object());
     }
 }

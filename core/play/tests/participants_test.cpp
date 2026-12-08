@@ -1,4 +1,5 @@
 #include "host_client.hpp"
+#include "client_wire.hpp"
 #include "socket_support.hpp"
 #include "protocol.hpp"
 #include "participants_json.hpp"
@@ -117,7 +118,7 @@ namespace
     }
     ParticipantsSnapshot query(auto &session)
     {
-        const auto result = completed(session.sendCommand("session.getParticipants", Json::object()));
+        const auto result = completed(session.getParticipants());
         check(result.size() == 2 && result.contains("revision") && result.contains("participants"), "unexpected participant result schema");
         return detail::parseParticipants(result);
     }
@@ -190,7 +191,8 @@ namespace
         check(initial == ParticipantsSnapshot{1, {{"host", true, "Marta"}}}, "offline membership was advertised as connected");
         host.saveIdentityState(archive);
         const auto port = host.startHosting("127.0.0.1", 0);
-        SessionClient local;
+        ResourceManager localResources;
+        ClientProtocol local(localResources);
         test::connectHost(local, host, port);
         const SessionCode code(host.getSessionCode());
         {
@@ -224,7 +226,7 @@ namespace
         check(detached == both, "participant section disagrees with the full snapshot");
         detached->participants.clear();
         check(observer.toView<SessionSection::Participants>() == both, "client participant snapshot aliases mutable state");
-        rejected(observer.sendCommand("session.getParticipants", {{"userId", "host"}}), ProtocolErrorCode::InvalidRequest);
+        rejected(ClientWire::request(local, "session.getParticipants", {{"userId", "host"}}), ProtocolErrorCode::InvalidRequest);
 
         const auto backup = directory.path / "backup.json";
         std::filesystem::rename(archive, backup);
@@ -243,7 +245,7 @@ namespace
         std::filesystem::rename(backup, archive);
 
         for (const auto flag : {Permission::Permission1, Permission::Permission2, Permission::Permission3})
-            completed(local.sendCommand("permissions.update", {{"targetUserId", b.userId}, {"grant", 0}, {"revoke", static_cast<std::uint64_t>(flag)}}));
+            completed(ClientWire::request(local, "permissions.update", {{"targetUserId", b.userId}, {"grant", 0}, {"revoke", static_cast<std::uint64_t>(flag)}}));
         eventually([&] { return observer.getClientState().permissions == PermissionSet{}; });
         check(query(observer) == both, "zero-permission user cannot read participant presence");
 
@@ -403,12 +405,14 @@ namespace
 
     void unrepresentableSnapshotDisconnects()
     {
-        Directory directory;
-        SessionServer host(std::string(65500, 'h'));
-        host.saveIdentityState(directory.path / "identities.json");
+        // Make the initial roster one byte too large, while the smaller admission reply still fits.
+        const ParticipantsSnapshot sample{1, {{"h", true, "Host"}}};
+        const auto frame = detail::encodeMessage({"session.participantsChanged", std::nullopt, detail::participantsToJson(sample)});
+        const auto sampleBytes = frame.size() - sizeof(std::uint32_t);
+        SessionServer host(std::string(detail::MaximumFrameBytes - sampleBytes + 2, 'h'));
         const auto port = host.startHosting("127.0.0.1", 0);
         SessionClient client;
-        auto admission = client.joinSession("127.0.0.1", port, SessionCode(host.getSessionCode()));
+        auto admission = client.resumeSession("127.0.0.1", port, SessionCode(host.getSessionCode()), host.issueHostConnectionToken());
         check(admission.wait_for(3s) == std::future_status::ready, "unrepresentable snapshot left admission pending");
         try { admission.get(); }
         catch (const std::system_error &) { } // Admission may be committed before its reply can be sent.

@@ -6,6 +6,7 @@ Column {
     id: root
     required property string notes
     property real editorHeight: 320
+    property bool readOnly: false
     signal notesChangeRequested(string notes)
     property string previousNotes: ""
     spacing: 8
@@ -33,6 +34,7 @@ Column {
         }
         TextArea {
             id: editor
+            readOnly: root.readOnly
             objectName: "sheetNotesEditor"
             placeholderText: qsTr("Scrivi qui le tue note…")
             Accessible.name: qsTr("Note della scheda")
@@ -41,6 +43,7 @@ Column {
             selectByMouse: true
             ContextMenu.menu: null
             function handleEnter(event) {
+                if (readOnly) return;
                 if (event.modifiers & Qt.ShiftModifier) {
                     const start = selectionStart;
                     if (start !== selectionEnd) remove(start, selectionEnd);
@@ -58,6 +61,7 @@ Column {
         }
     }
     Label {
+        visible: !root.readOnly
         text: qsTr("Invio per salvare · Maiusc+Invio per andare a capo")
         color: "#536976"
         width: parent.width

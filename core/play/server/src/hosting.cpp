@@ -51,6 +51,8 @@ namespace golarion::play
         Socket listener;
         std::uint16_t boundPort = 0;
         std::map<NativeSocket, Connection> connections;
+        // At most one decoded command per live connection per drain.
+        std::deque<std::pair<NativeSocket, ProtocolMessage>> pending;
         std::atomic<bool> stopRequested{false};
         std::exception_ptr workerFailure;
         std::thread worker;
@@ -114,9 +116,9 @@ namespace golarion::play
             return logical != owner.connections_.end() && !owner.eventQueueOverflowed(connection.id) && (logical->second.userId || Clock::now() - connection.acceptedAt < std::chrono::seconds(5));
         }
 
-        void processInput(Connection &connection)
+        bool queueInput(Connection &connection)
         {
-            if (stopRequested) return;
+            if (stopRequested) return false;
             std::optional<ProtocolMessage> message;
             try
             {
@@ -126,23 +128,38 @@ namespace golarion::play
             {
                 connection.output = detail::encodeMessage(owner.makeRejection(std::nullopt, ProtocolErrorCode::InvalidRequest));
                 connection.closeAfterReply = true;
-                return;
+                return false;
             }
-            if (!message) return;
-            MessageResult result;
+            if (!message) return false;
+            pending.emplace_back(connection.socket.get(), std::move(*message));
+            return true;
+        }
+
+        void drainCommands()
+        {
+            if (pending.empty()) return;
+            const std::lock_guard executionLock(owner.executionMutex_);
+            while (!pending.empty())
             {
-                const std::lock_guard executionLock(owner.executionMutex_);
-                // Stop may have been requested while another local/remote request held execution.
-                if (stopRequested) return;
-                result = owner.handleMessage(connection.id, *message);
+                auto [handle, message] = std::move(pending.front());
+                pending.pop_front();
+                if (const auto it = connections.find(handle); it != connections.end() && currentAndWithinDeadline(it->second))
+                    execute(it->second, message);
             }
+            if (owner.flushSheetUpdates_) owner.flushSheetUpdates_();
+        }
+
+        void execute(Connection &connection, const ProtocolMessage &message)
+        {
+            if (stopRequested) return;
+            const auto result = owner.handleMessage(connection.id, message);
             connection.closeAfterReply = result.closeAfterReply;
             connection.preferEvent = true;
             try { connection.output = detail::encodeMessage(result.reply); }
             catch (const std::invalid_argument &)
             {
                 // A callback result that cannot be sent is a server failure, not malformed input.
-                connection.output = detail::encodeMessage(owner.makeRejection(message->requestId, ProtocolErrorCode::CommandFailed));
+                connection.output = detail::encodeMessage(owner.makeRejection(message.requestId, ProtocolErrorCode::CommandFailed));
                 connection.closeAfterReply = !owner.getUserId(connection.id).has_value();
             }
         }
@@ -160,7 +177,7 @@ namespace golarion::play
             };
             // Alternate buffered requests and notifications when both are available.
             if (connection.preferEvent || connection.input.empty()) prepareEvent();
-            if (connection.output.empty() && !connection.input.empty()) processInput(connection);
+            if (connection.output.empty() && !connection.input.empty() && queueInput(connection)) return;
             if (connection.output.empty()) prepareEvent();
         }
 
@@ -172,7 +189,7 @@ namespace golarion::play
             if (count < 0) return retryable(socketError());
             if (count == 0) return false;
             connection.input.insert(connection.input.end(), bytes.begin(), bytes.begin() + count);
-            processInput(connection);
+            queueInput(connection);
             return true;
         }
 
@@ -205,6 +222,10 @@ namespace golarion::play
                 if (stopRequested) return;
                 // Keep one bounded frame in flight; notifications use the shared outbox.
                 prepareOutput(connection);
+            }
+            drainCommands();
+            for (auto &[handle, connection] : connections)
+            {
                 FD_SET(handle, connection.output.empty() ? &readable : &writable);
                 maximum = std::max(maximum, handle);
             }
@@ -236,6 +257,7 @@ namespace golarion::play
                     iterator = connections.erase(iterator);
                 }
             }
+            drainCommands();
         }
 
         void run() noexcept

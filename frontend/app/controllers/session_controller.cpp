@@ -10,6 +10,7 @@
 #include <QJsonObject>
 #include <QNetworkInterface>
 #include <QSaveFile>
+#include <QScopeGuard>
 #include <QUuid>
 
 #include <chrono>
@@ -135,13 +136,23 @@ SessionController::SessionController(QString campaignDirectory, std::function<bo
       moveToTrash_(moveToTrash ? std::move(moveToTrash) : [](const QString &path) { return QFile::moveToTrash(path); })
 {
     loadCampaigns();
-    pollTimer_.setInterval(50);
-    connect(&pollTimer_, &QTimer::timeout, this, &SessionController::pollSession);
     subscription_ = session_.subscribe([this](SessionEvent event) {
         QMetaObject::invokeMethod(this, [this, event] {
             switch (event)
             {
                 case SessionEvent::SheetListUpdated: refreshSheetList(); break;
+                case SessionEvent::OpenSheetsUpdated: refreshOpenSheets(); break;
+                case SessionEvent::RoomsUpdated:
+                    if (restoreDeletedRoomPins()) emit playerPinsChanged();
+                    emit currentRoomChanged();
+                    break;
+                case SessionEvent::PermissionsUpdated:
+                    updateManagementPermissions(session_.toView<SessionSection::Permissions>().value_or(PermissionSet{}));
+                    refreshParticipants();
+                    break;
+                case SessionEvent::ParticipantsUpdated: refreshParticipants(); break;
+                case SessionEvent::ConnectionUpdated: handleConnectionUpdate(); break;
+                case SessionEvent::CommandCompleted: handleReplies(); break;
             }
         }, Qt::QueuedConnection);
     });
@@ -164,11 +175,105 @@ void SessionController::refreshSheetList()
     emit sheetListChanged();
 }
 
-void SessionController::updateSheetPermission(bool allowed)
+void SessionController::updateManagementPermissions(PermissionSet permissions)
 {
+    const bool rooms = permissions.hasAll(Permission::RoomManager);
+    if (rooms != canManageRooms_)
+    {
+        canManageRooms_ = rooms;
+        emit canManageRoomsChanged();
+    }
+    const bool allowed = permissions.hasAll(Permission::ManageSheets);
     if (canManageSheets_ == allowed) return;
     canManageSheets_ = allowed;
     emit canManageSheetsChanged();
+}
+
+void SessionController::openSessionSheet(const QString &id)
+{
+    pollSheetRequests();
+    if (std::any_of(sheetRequests_.begin(), sheetRequests_.end(), [&](const auto &r) { return r.id == id && r.operation != SheetOperation::Edit; })) return;
+    if (auto it = sheetPresenters_.find(id); it != sheetPresenters_.end()) { emit sessionSheetReady(id, it->second); return; }
+    try { sheetRequests_.push_back({id, SheetOperation::Open, session_.openSheet(id.toStdString())}); }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile aprire la scheda di partita.")); }
+}
+
+void SessionController::closeSessionSheet(const QString &id)
+{
+    if (std::any_of(sheetRequests_.begin(), sheetRequests_.end(), [&](const auto &r) { return r.id == id && r.operation == SheetOperation::Close; })) return;
+    try { sheetRequests_.push_back({id, SheetOperation::Close, session_.closeSheet(id.toStdString())}); }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile chiudere la scheda di partita.")); }
+}
+
+void SessionController::refreshOpenSheets()
+{
+    const auto views = session_.toView<SessionSection::OpenSheets>();
+    for (auto it = sheetPresenters_.begin(); it != sheetPresenters_.end();)
+    {
+        if (views.contains(it->first.toStdString())) { ++it; continue; }
+        emit sessionSheetRemoved(it->first);
+        it->second->deleteLater();
+        it = sheetPresenters_.erase(it);
+    }
+    for (const auto &[key, entry] : views)
+    {
+        const auto id = QString::fromStdString(key);
+        auto [it, created] = sheetPresenters_.try_emplace(id, nullptr);
+        if (created)
+        {
+            auto *presenter = it->second = new SheetController(this);
+            presenter->setSessionSubmitter([this, presenter, id](nlohmann::json changes, nlohmann::json fallback) {
+                if (!presenter->sessionWritable()) return;
+                try
+                {
+                    sheetRequests_.push_back({id, SheetOperation::Edit, session_.updateSheet(id.toStdString(), std::move(changes)), std::move(fallback), presenter});
+                }
+                catch (const std::exception &) { presenter->reportSessionError(tr("Impossibile inviare la modifica.")); }
+            });
+        }
+        it->second->presentSessionSheet(entry.replica, entry.access == SessionSheetAccess::Write);
+        if (created) emit sessionSheetReady(id, it->second);
+    }
+}
+
+void SessionController::pollSheetRequests()
+{
+    // Notifying a presenter may synchronously enqueue another edit from QML.
+    std::vector<SheetRequest> completed;
+    std::erase_if(sheetRequests_, [&](auto &r) {
+        if (r.reply.wait_for(std::chrono::seconds(0)) != std::future_status::ready) return false;
+        completed.push_back(std::move(r));
+        return true;
+    });
+    for (auto &r : completed)
+    {
+        try {
+            try
+            {
+                const auto reply = r.reply.get();
+                if (r.operation == SheetOperation::Edit && r.sender)
+                {
+                    if (reply.at("id") != r.id.toStdString() || !reply.at("results").is_array())
+                        throw std::invalid_argument("Invalid sheet update reply");
+                    r.sender->presentSessionUpdateResults(reply.at("results"));
+                }
+            }
+            catch (const ProtocolError &error)
+            {
+                // Retry a rejected equipment swap without the optional relocation.
+                // Never replay on timeout, disconnect or an ambiguous failure.
+                if (error.code() != ProtocolErrorCode::InvalidRequest || !r.fallback.is_array()) throw;
+                r.reply = session_.updateSheet(r.id.toStdString(), std::exchange(r.fallback, nullptr));
+                sheetRequests_.push_back(std::move(r));
+            }
+        }
+        catch (const std::exception &)
+        {
+            const auto message = tr("Richiesta sulla scheda non riuscita. Verifica la connessione e i permessi.");
+            if (const auto it = sheetPresenters_.find(r.id); it != sheetPresenters_.end()) it->second->reportSessionError(message);
+            else setErrorMessage(message);
+        }
+    }
 }
 
 void SessionController::createSessionSheet(const QString &name, const QString &folderId) { requestSheetCreation(name, folderId, false); }
@@ -176,33 +281,180 @@ void SessionController::createSessionFolder(const QString &name, const QString &
 
 void SessionController::requestSheetCreation(const QString &name, const QString &parentId, bool folder)
 {
+    if (name.trimmed().isEmpty()) { setErrorMessage(tr("Inserisci un nome.")); return; }
+    const auto parent = parentId.isEmpty() ? std::nullopt : std::optional(parentId.toStdString());
+    submitSheetTreeCommand([&] { return folder ? session_.createFolder(name.trimmed().toStdString(), parent)
+                                             : session_.createSheet(name.trimmed().toStdString(), parent); });
+}
+
+void SessionController::deleteSessionEntry(const QString &id, bool folder)
+{
+    if (!id.isEmpty()) submitSheetTreeCommand([&] { return folder ? session_.deleteFolder(id.toStdString()) : session_.deleteSheet(id.toStdString()); });
+}
+
+void SessionController::moveSessionEntry(const QString &id, const QString &folderId)
+{
+    submitSheetTreeCommand([&] { return session_.moveSheetEntry(id.toStdString(), folderId.isEmpty() ? std::nullopt : std::optional(folderId.toStdString())); });
+}
+
+void SessionController::setSessionSheetAccess(const QString &id, const QString &userId, SheetAccessChoice access)
+{
+    std::optional<SessionSheetAccess> level;
+    switch (access)
+    {
+    case SheetAccessChoice::ReadOnly: level = SessionSheetAccess::Read; break;
+    case SheetAccessChoice::ReadWrite: level = SessionSheetAccess::Write; break;
+    case SheetAccessChoice::Revoke: level = std::nullopt; break;
+    default: setErrorMessage(tr("Seleziona un accesso valido.")); return;
+    }
+    submitSheetTreeCommand([&] { return session_.setSheetAccess(id.toStdString(), userId.toStdString(), level); });
+}
+
+void SessionController::submitSheetTreeCommand(const std::function<std::future<nlohmann::json>()> &request)
+{
     if (!session_.toView<SessionSection::Permissions>().value_or(PermissionSet{}).hasAll(Permission::ManageSheets))
     {
         setErrorMessage(tr("Non hai il permesso di gestire le schede."));
         return;
     }
-    if (name.trimmed().isEmpty()) { setErrorMessage(tr("Inserisci un nome.")); return; }
-    nlohmann::json payload{{"name", name.trimmed().toStdString()}};
-    if (!parentId.isEmpty()) payload[folder ? "parentId" : "folderId"] = parentId.toStdString();
     try
     {
-        sheetCreationReplies_.push_back(session_.sendCommand(folder ? "sheets.folders.create" : "sheets.create", std::move(payload)));
+        sheetTreeReplies_.push_back(request());
         clearError();
     }
-    catch (const std::exception &) { setErrorMessage(tr("Impossibile inviare la richiesta di creazione.")); }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile inviare la modifica all’albero delle schede.")); }
 }
 
-void SessionController::pollSheetCreation()
+void SessionController::pollSheetTreeEdits()
 {
     using namespace std::chrono_literals;
     bool failed = false;
-    std::erase_if(sheetCreationReplies_, [&failed](auto &reply) {
+    std::erase_if(sheetTreeReplies_, [&failed](auto &reply) {
         if (reply.wait_for(0ms) != std::future_status::ready) return false;
         try { reply.get(); }
         catch (const std::exception &) { failed = true; }
         return true;
     });
-    if (failed) setErrorMessage(tr("La creazione non è riuscita. Verifica la cartella e i permessi."));
+    if (failed) setErrorMessage(tr("La modifica alle schede della partita non è riuscita. Verifica la connessione e i permessi."));
+}
+
+void SessionController::createRoom(const QString &name, int columns, int rows)
+{
+    const auto trimmed = name.trimmed();
+    if (!canManageRooms_ || trimmed.isEmpty() || columns < 1 || rows < 1) return;
+    try
+    {
+        roomEditReplies_.push_back(session_.createRoom(trimmed.toStdString(), columns, rows));
+        clearError();
+    }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile inviare la richiesta di creazione.")); }
+}
+
+void SessionController::deleteRoom(const QString &name)
+{
+    if (!canManageRooms_ || name.isEmpty() || name == QStringLiteral("home")) return;
+    try
+    {
+        roomEditReplies_.push_back(session_.deleteRoom(name.toStdString()));
+        clearError();
+    }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile inviare la richiesta di eliminazione.")); }
+}
+
+void SessionController::moveSelfToRoom(const QString &room)
+{
+    if (!canManageRooms_ || room.isEmpty() || room == currentRoom().value("name").toString()) return;
+    const auto user = session_.toView<SessionSection::Connection>().userId;
+    if (!user) return;
+    try {
+        roomEditReplies_.push_back(session_.moveUserToRoom(*user, room.toStdString()));
+        clearError();
+    } catch (const std::exception &) { setErrorMessage(tr("Impossibile entrare nella stanza.")); }
+}
+
+void SessionController::movePartyToRoom(const QString &room)
+{
+    if (!canManageRooms_ || room.isEmpty()) return;
+    const auto actor = session_.toView<SessionSection::Connection>().userId;
+    const auto players = session_.toView<SessionSection::Participants>();
+    if (!actor || !players) return;
+    clearError();
+    const auto destination = room.toStdString();
+    for (const auto &player : players->participants)
+    {
+        const auto id = QString::fromStdString(player.userId);
+        if (player.userId == *actor || playerPins_.contains(id) || std::ranges::any_of(playerMoves_, [&](const auto &move) { return move.id == id; })) continue;
+        try { roomEditReplies_.push_back(session_.moveUserToRoom(player.userId, destination)); }
+        catch (const std::exception &) { setErrorMessage(tr("Non è stato possibile spostare tutti i giocatori.")); }
+    }
+}
+
+bool SessionController::restoreDeletedRoomPins()
+{
+    if (playerPins_.isEmpty() || !session_.toView<SessionSection::Permissions>().value_or(PermissionSet{}).hasAll(Permission::RoomManager)) return false;
+    const auto list = session_.toView<SessionSection::Rooms>();
+    if (!list) return false;
+    bool changed = false;
+    for (auto &pin : playerPins_) {
+        const auto room = pin.toString().toStdString();
+        if (room != "home" && std::ranges::none_of(list->rooms, [&](const auto &entry) { return entry.name == room; })) {
+            pin = QStringLiteral("home");
+            changed = true;
+        }
+    }
+    return changed;
+}
+
+void SessionController::movePlayerToRoom(const QString &userId, const QString &room, bool rejoinParty)
+{
+    if (!canManageRooms_ || room.isEmpty()) return;
+    const auto actor = session_.toView<SessionSection::Connection>().userId;
+    const auto target = userId.toStdString();
+    if (!actor || target == *actor) return;
+    const auto players = session_.toView<SessionSection::Participants>();
+    if (!players || std::ranges::none_of(players->participants, [&](const auto &p) { return p.userId == target; })) return;
+    try {
+        playerMoves_.push_back({userId, room, rejoinParty, session_.moveUserToRoom(target, room.toStdString())});
+        clearError();
+    } catch (const std::exception &) { setErrorMessage(tr("Impossibile spostare il giocatore.")); }
+}
+
+void SessionController::expandRoom(const QString &room, const QString &side, int count)
+{
+    if (!canManageRooms_ || count < 1 || room.isEmpty() || room != currentRoom().value("name").toString()) return;
+    try
+    {
+        RoomSide edge;
+        if (side == "top") edge = RoomSide::Top;
+        else if (side == "right") edge = RoomSide::Right;
+        else if (side == "bottom") edge = RoomSide::Bottom;
+        else if (side == "left") edge = RoomSide::Left;
+        else { setErrorMessage(tr("Seleziona un lato valido.")); return; }
+        roomEditReplies_.push_back(session_.expandRoom(room.toStdString(), edge, count));
+        clearError();
+    }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile inviare la richiesta di espansione.")); }
+}
+
+QVariantList SessionController::visibleRooms() const
+{
+    QVariantList rooms;
+    if (const auto list = session_.toView<SessionSection::Rooms>())
+        for (const auto &room : list->rooms)
+            rooms.append(QVariantMap{{"name", QString::fromStdString(room.name)},
+                                     {"playerCount", room.playerCount},
+                                     {"columns", qint64(room.right) - room.left + 1},
+                                     {"rows", qint64(room.bottom) - room.top + 1}});
+    return rooms;
+}
+
+QVariantMap SessionController::currentRoom() const
+{
+    const auto list = session_.toView<SessionSection::Rooms>();
+    if (!list) return {};
+    const auto &room = list->currentRoom();
+    return {{"name", QString::fromStdString(room.name)}, {"left", room.left}, {"right", room.right},
+            {"top", room.top}, {"bottom", room.bottom}};
 }
 
 QVariantMap SessionController::sheetList() const
@@ -479,15 +731,16 @@ void SessionController::startHosting(int port, const QString &displayName)
     if (!name) return;
     try
     {
-        hostingReply_ = std::async(std::launch::async, &SessionController::launchHosting,
-            std::ref(session_), campaignDirectory_, hostedCampaigns_.at(*openHostedCampaign_).toData(), port, *name);
+        hostingReply_ = std::async(std::launch::async, [this, campaign = hostedCampaigns_.at(*openHostedCampaign_).toData(), port, name = *name] {
+            const auto finished = qScopeGuard([this] { QMetaObject::invokeMethod(this, &SessionController::finishHosting, Qt::QueuedConnection); });
+            return launchHosting(session_, campaignDirectory_, campaign, port, name);
+        });
     }
     catch (const std::exception &)
     {
         setErrorMessage(tr("Impossibile avviare l’host."));
         return;
     }
-    pollTimer_.start();
     emit busyChanged();
 }
 
@@ -552,11 +805,8 @@ SessionController::Hosting SessionController::launchHosting(SessionClient &clien
     return result;
 }
 
-void SessionController::pollHosting()
+void SessionController::finishHosting()
 {
-    using namespace std::chrono_literals;
-    if (hostingReply_.wait_for(0ms) != std::future_status::ready) return;
-    pollTimer_.stop();
     try
     {
         auto result = hostingReply_.get();
@@ -564,10 +814,10 @@ void SessionController::pollHosting()
         {
             hosting_.emplace(std::move(result));
             const auto client = session_.toView();
-            updateSheetPermission(client.permissions.value_or(PermissionSet{}).hasAll(Permission::ManageSheets));
+            updateManagementPermissions(client.permissions.value_or(PermissionSet{}));
             if (client.participants) updateParticipants(*client.participants, client.userId, true);
-            pollTimer_.start();
             emit hostingChanged();
+            handleConnectionUpdate();
         }
         else
         {
@@ -585,13 +835,19 @@ void SessionController::pollHosting()
 void SessionController::stopHosting()
 {
     if (!hosting_) return;
-    pollTimer_.stop();
     permissionsReply_ = {};
     clearError();
     session_.disconnectFromHost();
     refreshSheetList();
-    updateSheetPermission(false);
-    sheetCreationReplies_.clear();
+    emit currentRoomChanged();
+    updateManagementPermissions({});
+    roomEditReplies_.clear();
+    playerMoves_.clear();
+    playerPins_.clear();
+    emit playerPinsChanged();
+    sheetTreeReplies_.clear();
+    sheetRequests_.clear();
+    refreshOpenSheets();
     try { hosting_->session->stopHosting(); }
     catch (const std::exception &) { setErrorMessage(tr("Si è verificato un errore durante l’arresto dell’host.")); }
     hosting_.reset();
@@ -660,50 +916,79 @@ void SessionController::enter(const QString &address, const QString &codeText, i
         return;
     }
     pending_ = Admission{endpoint, *code, campaignIndex, std::nullopt};
-    pollTimer_.start();
     emit busyChanged();
 }
 
 void SessionController::disconnectSession()
 {
     if (activeName_.isEmpty() || openHostedCampaign_) return;
-    pollTimer_.stop();
     permissionsReply_ = {};
     session_.disconnectFromHost();
     refreshSheetList();
-    updateSheetPermission(false);
-    sheetCreationReplies_.clear();
+    emit currentRoomChanged();
+    updateManagementPermissions({});
+    roomEditReplies_.clear();
+    playerMoves_.clear();
+    playerPins_.clear();
+    emit playerPinsChanged();
+    sheetTreeReplies_.clear();
+    sheetRequests_.clear();
+    refreshOpenSheets();
     setParticipants({});
     activeName_.clear();
     emit activeNameChanged();
     emit sessionClosed();
 }
 
-void SessionController::pollSession()
+void SessionController::refreshParticipants()
+{
+    if (!hosting_ && (pending_ || activeName_.isEmpty() || openHostedCampaign_)) return;
+    if (const auto participants = session_.toView<SessionSection::Participants>())
+    {
+        const auto permissions = session_.toView<SessionSection::Permissions>().value_or(PermissionSet{});
+        updateParticipants(*participants, session_.toView<SessionSection::Connection>().userId, permissions.hasAll(Permission::ChangePermissions));
+    }
+}
+
+void SessionController::handleConnectionUpdate()
+{
+    if (pending_) { handleReplies(); return; }
+    if (!hosting_ && (activeName_.isEmpty() || openHostedCampaign_)) return;
+    if (session_.toView<SessionSection::Connection>().state != ClientConnectionState::Disconnected) return;
+    if (hosting_) stopHosting();
+    else disconnectSession();
+    setErrorMessage(tr("La connessione con l’host è stata interrotta."));
+}
+
+void SessionController::handleReplies()
 {
     using namespace std::chrono_literals;
-    if (hostingReply_.valid())
-    {
-        pollHosting();
-        return;
-    }
     if (!pending_)
     {
-        const auto client = session_.toView();
-        if (client.state == ClientConnectionState::Disconnected)
-        {
-            if (hosting_) stopHosting();
-            else disconnectSession();
-            setErrorMessage(tr("La connessione con l’host è stata interrotta."));
+        pollSheetTreeEdits();
+        bool pinsChanged = false;
+        std::erase_if(playerMoves_, [&](auto &move) {
+            if (move.reply.wait_for(0ms) != std::future_status::ready) return false;
+            try {
+                move.reply.get();
+                if (move.rejoin) playerPins_.remove(move.id);
+                else playerPins_.insert(move.id, move.room);
+                pinsChanged = true;
+            } catch (const std::exception &) { setErrorMessage(tr("Il server non ha confermato lo spostamento del giocatore.")); }
+            return true;
+        });
+        if (pinsChanged) {
+            restoreDeletedRoomPins();
+            emit playerPinsChanged();
         }
-        else
-        {
-            updateSheetPermission(client.permissions.value_or(PermissionSet{}).hasAll(Permission::ManageSheets));
-            pollSheetCreation();
-            if (client.participants)
-                updateParticipants(*client.participants, client.userId, client.permissions.value_or(PermissionSet{}).hasAll(Permission::ChangePermissions));
-            pollParticipantPermissions();
-        }
+        std::erase_if(roomEditReplies_, [this](auto &reply) {
+            if (reply.wait_for(0ms) != std::future_status::ready) return false;
+            try { reply.get(); }
+            catch (const std::exception &) { setErrorMessage(tr("Il server non ha confermato la modifica alle stanze.")); }
+            return true;
+        });
+        pollSheetRequests();
+        pollParticipantPermissions();
         return;
     }
 
@@ -715,7 +1000,7 @@ void SessionController::pollSession()
         catch (const std::system_error &error) { failAdmission(connectionError(error)); return; }
         catch (const std::exception &) { failAdmission(tr("Impossibile completare l’ingresso.")); return; }
 
-        try { infoReply_ = session_.sendCommand("session.info", nlohmann::json::object()); }
+        try { infoReply_ = session_.getSessionInfo(); }
         catch (const std::exception &) { finishAdmission({}); }
         return;
     }
@@ -762,7 +1047,7 @@ void SessionController::finishAdmission(const QString &name)
         return;
     }
     activeName_ = QString::fromStdString(campaign.toView().name);
-    updateSheetPermission(client.permissions.value_or(PermissionSet{}).hasAll(Permission::ManageSheets));
+    updateManagementPermissions(client.permissions.value_or(PermissionSet{}));
     pending_.reset();
     if (client.participants)
         updateParticipants(*client.participants, client.userId, client.permissions.value_or(PermissionSet{}).hasAll(Permission::ChangePermissions));
@@ -775,9 +1060,9 @@ void SessionController::finishAdmission(const QString &name)
 
 void SessionController::failAdmission(const QString &message)
 {
-    pollTimer_.stop();
     session_.disconnectFromHost();
     refreshSheetList();
+    emit currentRoomChanged();
     pending_.reset();
     setErrorMessage(message);
     emit busyChanged();
@@ -816,12 +1101,12 @@ void SessionController::setParticipants(QVariantList participants)
 
 void SessionController::readParticipantPermissions(const QString &userId)
 {
-    requestParticipantPermissions({{"targetUserId", userId.toStdString()}}, false);
+    requestParticipantPermissions([&] { return session_.getPermissions(userId.toStdString()); }, false);
 }
 
 void SessionController::updateParticipantPermissions(const QString &userId, int grant, int revoke)
 {
-    requestParticipantPermissions({{"targetUserId", userId.toStdString()}, {"grant", grant}, {"revoke", revoke}}, true);
+    requestParticipantPermissions([&] { return session_.updatePermissions(userId.toStdString(), PermissionSet::fromMask(grant), PermissionSet::fromMask(revoke)); }, true);
 }
 
 void SessionController::cancelParticipantPermissionRead()
@@ -829,7 +1114,7 @@ void SessionController::cancelParticipantPermissionRead()
     if (!savingPermissions_) permissionsReply_ = {};
 }
 
-void SessionController::requestParticipantPermissions(nlohmann::json payload, bool saving)
+void SessionController::requestParticipantPermissions(const std::function<std::future<nlohmann::json>()> &request, bool saving)
 {
     if (permissionsReply_.valid()) return;
     if (!hosting_ && (activeName_.isEmpty() || openHostedCampaign_))
@@ -839,8 +1124,7 @@ void SessionController::requestParticipantPermissions(nlohmann::json payload, bo
     }
     try
     {
-        const auto command = saving ? "permissions.update" : "permissions.get";
-        permissionsReply_ = session_.sendCommand(command, std::move(payload));
+        permissionsReply_ = request();
         savingPermissions_ = saving;
     }
     catch (const std::exception &)

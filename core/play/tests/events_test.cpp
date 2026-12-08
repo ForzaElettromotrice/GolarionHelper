@@ -1,4 +1,5 @@
 #include "host_client.hpp"
+#include "client_wire.hpp"
 #include "socket_support.hpp"
 #include "protocol.hpp"
 #include "golarion/play/session_client.hpp"
@@ -175,7 +176,7 @@ namespace
         for (const auto name : {"", "request.accepted", "request.rejected"})
             check(rejects<std::invalid_argument>([&] { host.sendEvent("alice", name, Json::object()); }), "invalid event name accepted");
         check(rejects<std::invalid_argument>([&] { host.sendEvent("alice", "example.changed", Json::array()); }), "non-object event payload accepted");
-        check(rejects<std::invalid_argument>([&] { host.sendEvent("alice", "example.changed", {{"value", std::string(65536, 'x')}}); }), "oversized event accepted");
+        check(rejects<std::invalid_argument>([&] { host.sendEvent("alice", "example.changed", {{"value", std::string(detail::MaximumFrameBytes, 'x')}}); }), "oversized event accepted");
     }
 
     void targetedNotificationsAndSharedDispatch()
@@ -190,7 +191,8 @@ namespace
         });
         const auto port = host.startHosting("127.0.0.1", 0);
         const SessionCode code(host.getSessionCode());
-        SessionClient first;
+        ResourceManager firstResources;
+        ClientProtocol first(firstResources);
         SessionClient second;
         std::atomic<int> firstCount{0}, secondCount{0};
         CommandContext saved;
@@ -199,7 +201,7 @@ namespace
             check(!context.userId && context.connectionId, "notification fabricated a participant sender");
             check(first.getClientState().state == ClientConnectionState::Connected, "callback cannot read the snapshot");
             check(rejects<std::logic_error>([&] { first.disconnectFromHost(); }), "callback joined its own worker");
-            check(rejects<std::logic_error>([&] { first.sendCommand("echo", {{"value", 0}}); }), "callback could wait on its worker");
+            check(rejects<std::logic_error>([&] { ClientWire::request(first, "echo", {{"value", 0}}); }), "callback could wait on its worker");
             saved = context;
             ++firstCount;
         });
@@ -209,7 +211,7 @@ namespace
         check(host.sendEvent(a.userId, " example.changed ", {{"value", -1}}), "idle notification was rejected");
         eventually([&] { return firstCount == 1; });
         std::vector<std::future<Json>> pending;
-        for (int value = 0; value < 12; ++value) pending.push_back(first.sendCommand("echo", {{"value", value}}));
+        for (int value = 0; value < 12; ++value) pending.push_back(ClientWire::request(first, "echo", {{"value", value}}));
         for (int value = 0; value < 12; ++value) check(completed(std::move(pending[value])) == value, "notification consumed a command reply");
         eventually([&] { return firstCount == 13; });
         check(secondCount == 0, "targeted notifications were broadcast");
@@ -237,9 +239,11 @@ namespace
         const auto rawToken = host.issueUserToken("raw-user");
         const auto port = host.startHosting("127.0.0.1", 0);
         const SessionCode code(host.getSessionCode());
-        SessionClient local;
+        ResourceManager localResources;
+        ClientProtocol local(localResources);
         test::connectHost(local, host, port);
-        SessionClient delegate;
+        ResourceManager delegateResources;
+        ClientProtocol delegate(delegateResources);
         SessionClient target;
         const auto a = completed(delegate.joinSession("127.0.0.1", port, code));
         const auto b = completed(target.joinSession("127.0.0.1", port, code));
@@ -247,9 +251,9 @@ namespace
         {
             return Json{{"targetUserId", userId}, {"grant", enabled ? static_cast<std::uint64_t>(flag) : 0}, {"revoke", enabled ? 0 : static_cast<std::uint64_t>(flag)}};
         };
-        completed(local.sendCommand("permissions.update", change(a.userId, Permission::ChangePermissions, true)));
+        completed(ClientWire::request(local, "permissions.update", change(a.userId, Permission::ChangePermissions, true)));
         eventually([&] { return delegate.getClientState().permissions == PermissionSet::fromMask(39); });
-        completed(delegate.sendCommand("permissions.update", change(b.userId, Permission::Permission5, true)));
+        completed(ClientWire::request(delegate, "permissions.update", change(b.userId, Permission::Permission5, true)));
         eventually([&] { return target.getClientState().permissions == PermissionSet::fromMask(23); });
         check(delegate.getClientState().permissions == PermissionSet::fromMask(39), "target change altered another client's snapshot");
 
@@ -263,27 +267,28 @@ namespace
         check(readMessage(raw, input).type == "request.accepted", "raw client was not admitted");
         check(readMessage(raw, input).type == "session.participantsChanged", "raw client missed the initial participant snapshot");
         check(readMessage(raw, input).type == "sheets.list", "raw client missed the initial sheet tree");
+        check(readMessage(raw, input).type == "rooms.list", "raw client missed the initial room list");
         const Json batch{{"targetUserId", "raw-user"}, {"grant", 24}, {"revoke", 6}};
-        completed(local.sendCommand("permissions.update", batch));
+        completed(ClientWire::request(local, "permissions.update", batch));
         const auto event = readMessage(raw, input);
         check(event.type == "permissions.changed" && !event.requestId && event.payload == Json{{"userId", "raw-user"}, {"permissions", 25}}, "wrong permission event envelope");
-        completed(local.sendCommand("permissions.update", batch));
+        completed(ClientWire::request(local, "permissions.update", batch));
         check(input.empty() && !ready(raw, false, Clock::now() + 100ms), "no-op emitted a permission event");
 
         const auto backup = directory.path / "backup.json";
         std::filesystem::rename(archive, backup);
         check(std::filesystem::create_directory(archive), "cannot block the archive");
-        auto failed = local.sendCommand("permissions.update", change("raw-user", Permission::ManageSheets, true));
+        auto failed = ClientWire::request(local, "permissions.update", change("raw-user", Permission::ManageSheets, true));
         check(rejects<ProtocolError>([&] { completed(std::move(failed)); }), "failed persistence succeeded");
         check(input.empty() && !ready(raw, false, Clock::now() + 100ms), "failed save emitted an event");
         std::filesystem::remove(archive);
         std::filesystem::rename(backup, archive);
-        completed(local.sendCommand("permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "spectator"}}));
-        completed(local.sendCommand("permissions.update", change(b.userId, Permission::Permission1, false)));
+        completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "spectator"}}));
+        completed(ClientWire::request(local, "permissions.update", change(b.userId, Permission::Permission1, false)));
         eventually([&] { return target.toView<SessionSection::Permissions>() == PermissionSet{}; });
         check(target.getClientState().state == ClientConnectionState::Connected, "zero permissions disconnected a client");
         target.disconnectFromHost();
-        completed(local.sendCommand("permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}));
+        completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}));
         const auto resumed = completed(target.resumeSession("127.0.0.1", port, code, *b.userToken));
         check(resumed.permissions == PermissionSet::fromMask(31), "offline mutation was not recovered by resume");
     }
@@ -310,7 +315,12 @@ namespace
             writeBytes(peer, bytes);
             while (!stop) std::this_thread::sleep_for(5ms);
         });
-        SessionClient client;
+        ResourceManager clientResources;
+        std::atomic<int> observedMask{-1};
+        ClientProtocol client(clientResources, [&](SessionEvent event) {
+            if (event == SessionEvent::PermissionsUpdated)
+                observedMask = static_cast<int>(client.permissionsView().value().toMask());
+        });
         std::atomic<int> calls{0};
         client.on_event("example.changed", [&](const auto &, const auto &payload) { check(payload.at("value") == 4, "wrong event payload"); ++calls; });
         const auto admission = completed(client.joinSession("127.0.0.1", server.port(), SessionCode("A7K2Q")));
@@ -318,11 +328,11 @@ namespace
         std::this_thread::sleep_for(75ms);
         check(client.getClientState().state == ClientConnectionState::Connected, "partial idle event was treated as an unsolicited reply");
         release.set_value();
-        eventually([&] { return client.getClientState().permissions == PermissionSet::fromMask(23); });
-        auto first = client.sendCommand("echo", {{"value", 1}});
-        auto second = client.sendCommand("echo", {{"value", 2}});
+        eventually([&] { return observedMask == 23; });
+        auto first = ClientWire::request(client, "echo", {{"value", 1}});
+        auto second = ClientWire::request(client, "echo", {{"value", 2}});
         check(completed(std::move(first)) == 11 && completed(std::move(second)) == 22, "interleaved event broke request correlation");
-        eventually([&] { return calls == 1 && client.getClientState().permissions == PermissionSet{}; });
+        eventually([&] { return calls == 1 && observedMask == 0; });
         check(admission.userToken && admission.userToken->value() == "0123456789abcdef", "event changed the admission credential");
         client.disconnectFromHost();
         server.finish();
@@ -337,7 +347,8 @@ namespace
                 writeBytes(peer, detail::encodeMessage({"permissions.changed", std::nullopt, payload}));
                 while (!stop) std::this_thread::sleep_for(5ms);
             });
-            SessionClient client;
+            ResourceManager clientResources;
+            ClientProtocol client(clientResources);
             completed(client.joinSession("127.0.0.1", server.port(), SessionCode("A7K2Q")));
             eventually([&] { return client.getClientState().state == ClientConnectionState::Disconnected; });
             check(!client.getClientState().permissions, "invalid event left an active permission snapshot");
@@ -389,23 +400,24 @@ namespace
         protocol.add_command("flood-bytes", PermissionSet{}, [&](const CommandContext &context, const auto &)
         {
             for (int value = 0; value < 5; ++value)
-                if (protocol.sendEvent(*context.userId, "example.changed", Json{{"value", std::string(65000, 'x')}})) ++queued;
+                if (protocol.sendEvent(*context.userId, "example.changed", Json{{"value", std::string(detail::MaximumFrameBytes / 4, 'x')}})) ++queued;
             return Json(true);
         });
         const auto port = protocol.startHosting("127.0.0.1", 0);
         const SessionCode code(protocol.getSessionCode());
-        SessionClient client;
+        ResourceManager clientResources;
+        ClientProtocol client(clientResources);
         std::atomic<int> calls{0};
         client.on_event("example.changed", [&](const auto &, const auto &) { ++calls; });
         const auto user = completed(client.joinSession("127.0.0.1", port, code));
         eventually([&] { return client.getClientState().participants.has_value(); });
-        auto flood = client.sendCommand("flood", Json::object());
+        auto flood = ClientWire::request(client, "flood", Json::object());
         check(rejects<std::exception>([&] { completed(std::move(flood)); }), "overflow did not disconnect the slow peer");
         check(queued == 64 && calls == 0, "event queue was unbounded or leaked discarded frames");
         completed(client.resumeSession("127.0.0.1", port, code, *user.userToken));
         eventually([&] { return client.getClientState().participants.has_value(); });
         queued = 0;
-        auto byteFlood = client.sendCommand("flood-bytes", Json::object());
+        auto byteFlood = ClientWire::request(client, "flood-bytes", Json::object());
         check(rejects<std::exception>([&] { completed(std::move(byteFlood)); }), "byte overflow did not disconnect the slow peer");
         check(queued == 4 && calls == 0, "event queue did not bound its total bytes");
         SessionClient replacement;
@@ -433,12 +445,13 @@ namespace
             }
             while (!stop) std::this_thread::sleep_for(5ms);
         });
-        SessionClient client;
+        ResourceManager clientResources;
+        ClientProtocol client(clientResources);
         std::atomic<int> calls{0};
         client.on_event("tick", [&](const auto &, const auto &) { ++calls; });
         completed(client.joinSession("127.0.0.1", server.port(), SessionCode("A7K2Q")));
         const auto before = Clock::now();
-        auto request = client.sendCommand("never-replied", Json::object());
+        auto request = ClientWire::request(client, "never-replied", Json::object());
         check(request.wait_for(6s) == std::future_status::ready, "notifications renewed a command deadline");
         bool timedOut = false;
         try { request.get(); }
@@ -454,7 +467,8 @@ namespace
         SessionServer host("host");
         host.saveIdentityState(directory.path / "identities.json");
         const auto port = host.startHosting("127.0.0.1", 0);
-        SessionClient client;
+        ResourceManager clientResources;
+        ClientProtocol client(clientResources);
         std::promise<void> entered, release;
         auto released = release.get_future().share();
         client.on_event("blocking", [&](const auto &, const auto &)
@@ -485,9 +499,10 @@ namespace
             eventAccepted = host.sendEvent(user.userId, "permissions.changed", {{"userId", user.userId}, {"permissions", 7}});
             return Json(eventAccepted);
         });
-        SessionClient local;
+        ResourceManager localResources;
+        ClientProtocol local(localResources);
         test::connectHost(local, host, port);
-        auto command = local.sendCommand("stop-sender", Json::object());
+        auto command = ClientWire::request(local, "stop-sender", Json::object());
         completed(localEntered.get_future());
         auto hostStopped = std::async(std::launch::async, [&] { host.stopHosting(); });
         std::this_thread::sleep_for(100ms);

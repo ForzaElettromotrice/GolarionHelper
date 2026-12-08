@@ -27,7 +27,7 @@ CommandContext contains optional UserId and ConnectionId, never a permission cac
 
 One recursive execution mutex serializes registration, local/remote dispatch, admission, binding and closing. Host and guest requests both run on Hosting; direct dispatch runs on its caller. No connection/permission lock is held across an arbitrary command callback. Providers called independently retain their own threading contracts.
 
-SessionClient::sendCommand(name, payload) returns future<json> for host and guests over TCP. Same-manager callbacks cannot call sendCommand, preventing actor escalation and worker deadlock; nested dispatch with the original context remains available. See session-commands.md and session-client.md.
+Typed SessionClient commands return future<json> for host and guests over TCP. Same-manager callbacks cannot submit a command, preventing actor escalation and worker deadlock; nested dispatch with the original context remains available. See session-commands.md and session-client.md.
 
 startHosting opens numeric IPv4/port and starts the private TCP worker; port zero returns an OS-assigned port. stopHosting requests stop, joins and closes sockets/bindings while preserving identities, permissions, credentials, code and the logical-ID counter. It does not disable local commands. The final remote checkpoint acquires executionMutex and rechecks stop before handleMessage: buffered requests or requests waiting behind local execution are discarded. An already executing callback finishes; delivery of its final reply is not guaranteed.
 

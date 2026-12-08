@@ -3,6 +3,7 @@
 #endif
 
 #include "golarion/play/session_server.hpp"
+#include "protocol.hpp"
 #include "golarion/play/user_token.hpp"
 
 #if defined(_WIN32)
@@ -139,7 +140,7 @@ namespace
         {
             std::uint32_t size = 0;
             for (const auto byte : receiveExact(socket, 4)) size = (size << 8) | byte;
-            check(size > 0 && size <= 65536, "invalid reply size");
+            check(size > 0 && size <= detail::MaximumFrameBytes, "invalid reply size");
             const auto bytes = receiveExact(socket, size);
             auto reply = Json::parse(bytes.begin(), bytes.end());
             if (reply.at("type") == "session.participantsChanged")
@@ -174,7 +175,7 @@ namespace
             check(count == 1, "connection was not closed");
             std::uint32_t size = byte;
             for (const auto next : receiveExact(socket, 3)) size = (size << 8) | next;
-            check(size > 0 && size <= 65536, "invalid trailing notification size");
+            check(size > 0 && size <= detail::MaximumFrameBytes, "invalid trailing notification size");
             const auto bytes = receiveExact(socket, size);
             const auto message = Json::parse(bytes.begin(), bytes.end());
             check(message.at("type") == "session.participantsChanged" && !message.contains("requestId"), "unexpected data before close");
@@ -478,7 +479,7 @@ namespace
             check(reply.at("requestId") == id, "buffered request lost or reordered");
             check(acceptedResult(reply) == ++expected, "buffered command did not execute in order");
         }
-        check(acceptedResult(exchangeMessage(client, request("test.echo", {{"padding", std::string(64000, 'x')}}, "large-frame"))) == 3, "large command frame failed");
+        check(acceptedResult(exchangeMessage(client, request("test.echo", {{"padding", std::string(128 * 1024, 'x')}}, "large-frame"))) == 3, "large command frame failed");
         std::this_thread::sleep_for(std::chrono::milliseconds(5300));
         checkClosed(pending);
         check(acceptedResult(exchangeMessage(client, request("test.echo", Json::object(), "after-timeout"))) == 4, "admitted command stream expired");
@@ -707,7 +708,7 @@ namespace
         {
             ++invalidResults;
             const auto kind = payload.at("kind").get<std::string>();
-            if (kind == "large") return Json(std::string(65536, 'x'));
+            if (kind == "large") return Json(std::string(detail::MaximumFrameBytes, 'x'));
             if (kind == "infinite") return Json(std::numeric_limits<double>::infinity());
             if (kind == "binary") return Json::binary({0, 1});
             if (kind == "utf8") return Json(std::string(1, static_cast<char>(0xff)));

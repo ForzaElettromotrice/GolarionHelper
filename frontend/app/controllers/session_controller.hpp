@@ -3,12 +3,13 @@
 #include "golarion/play/session_client.hpp"
 #include "golarion/play/session_server.hpp"
 #include "golarion/play/campaign.hpp"
+#include "sheet_controller.hpp"
 
 #include <QLockFile>
 #include <QObject>
+#include <QPointer>
 #include <QString>
 #include <QStringList>
-#include <QTimer>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -35,9 +36,15 @@ class SessionController : public QObject
     Q_PROPERTY(QString inviteCode READ inviteCode NOTIFY activeNameChanged FINAL)
     Q_PROPERTY(QVariantList participants READ participants NOTIFY participantsChanged FINAL)
     Q_PROPERTY(QVariantMap sheetList READ sheetList NOTIFY sheetListChanged FINAL)
+    Q_PROPERTY(QVariantMap currentRoom READ currentRoom NOTIFY currentRoomChanged FINAL)
+    Q_PROPERTY(QVariantList visibleRooms READ visibleRooms NOTIFY currentRoomChanged FINAL)
+    Q_PROPERTY(bool canManageRooms READ canManageRooms NOTIFY canManageRoomsChanged FINAL)
     Q_PROPERTY(bool canManageSheets READ canManageSheets NOTIFY canManageSheetsChanged FINAL)
 
 public:
+    enum class SheetAccessChoice { ReadOnly, ReadWrite, Revoke };
+    Q_ENUM(SheetAccessChoice)
+
     explicit SessionController(QString campaignDirectory, std::function<bool(const QString &)> moveToTrash = {});
     ~SessionController() override;
 
@@ -52,9 +59,25 @@ public:
     QString inviteCode() const;
     QVariantList participants() const;
     QVariantMap sheetList() const;
+    QVariantMap currentRoom() const;
+    QVariantList visibleRooms() const;
+    bool canManageRooms() const { return canManageRooms_; }
+    Q_INVOKABLE void expandRoom(const QString &room, const QString &side, int count);
+    Q_INVOKABLE void createRoom(const QString &name, int columns, int rows);
+    Q_INVOKABLE void deleteRoom(const QString &name);
+    Q_INVOKABLE void movePartyToRoom(const QString &room);
+    Q_INVOKABLE void moveSelfToRoom(const QString &room);
+    Q_INVOKABLE void movePlayerToRoom(const QString &userId, const QString &room, bool rejoinParty);
+    Q_PROPERTY(QVariantMap playerPins READ playerPins NOTIFY playerPinsChanged FINAL)
+    QVariantMap playerPins() const { return playerPins_; }
     bool canManageSheets() const { return canManageSheets_; }
     Q_INVOKABLE void createSessionSheet(const QString &name, const QString &folderId);
+    Q_INVOKABLE void openSessionSheet(const QString &id);
+    Q_INVOKABLE void closeSessionSheet(const QString &id);
     Q_INVOKABLE void createSessionFolder(const QString &name, const QString &parentId);
+    Q_INVOKABLE void moveSessionEntry(const QString &id, const QString &folderId);
+    Q_INVOKABLE void deleteSessionEntry(const QString &id, bool folder);
+    Q_INVOKABLE void setSessionSheetAccess(const QString &id, const QString &userId, SheetAccessChoice access);
 
     Q_INVOKABLE void enter(const QString &address, const QString &code, int campaignIndex, const QString &displayName);
     Q_INVOKABLE void disconnectSession();
@@ -73,13 +96,18 @@ public:
     Q_INVOKABLE void cancelParticipantPermissionRead();
 
 signals:
+    void sessionSheetReady(QString id, SheetController *presenter);
+    void sessionSheetRemoved(QString id);
     void campaignsChanged();
     void hostedCampaignsChanged();
     void busyChanged();
     void activeNameChanged();
     void hostingChanged();
     void participantsChanged();
+    void playerPinsChanged();
     void sheetListChanged();
+    void currentRoomChanged();
+    void canManageRoomsChanged();
     void canManageSheetsChanged();
     void errorMessageChanged();
     void sessionOpened();
@@ -110,20 +138,25 @@ private:
 
     static Hosting launchHosting(golarion::play::SessionClient &client, const QString &campaignDirectory, const golarion::play::HostedCampaignData &campaign, int port, const std::string &displayName);
     std::optional<std::string> validatedDisplayName(const QString &displayName);
-    void pollHosting();
+    void finishHosting();
     void loadCampaigns();
     bool saveCampaign(const golarion::play::JoinedCampaignData &data) const;
-    void pollSession();
+    void handleConnectionUpdate();
+    void handleReplies();
+    void refreshParticipants();
     void refreshSheetList();
-    void updateSheetPermission(bool allowed);
+    void refreshOpenSheets();
+    void pollSheetRequests();
+    void updateManagementPermissions(golarion::play::PermissionSet permissions);
     void requestSheetCreation(const QString &name, const QString &parentId, bool folder);
-    void pollSheetCreation();
+    void submitSheetTreeCommand(const std::function<std::future<nlohmann::json>()> &request);
+    void pollSheetTreeEdits();
     void finishAdmission(const QString &name);
     void failAdmission(const QString &message);
     void setErrorMessage(const QString &message);
     void updateParticipants(const golarion::play::ParticipantsSnapshot &snapshot, const std::optional<golarion::play::UserId> &localUser, bool canManagePermissions);
     void setParticipants(QVariantList participants);
-    void requestParticipantPermissions(nlohmann::json payload, bool saving);
+    void requestParticipantPermissions(const std::function<std::future<nlohmann::json>()> &request, bool saving);
     void pollParticipantPermissions();
 
     const QString campaignDirectory_;
@@ -142,8 +175,17 @@ private:
     golarion::play::SessionClient::SubscriptionId subscription_;
     std::shared_ptr<const golarion::play::SessionSheetList> sheetList_;
     bool canManageSheets_ = false;
-    std::vector<std::future<nlohmann::json>> sheetCreationReplies_;
-    QTimer pollTimer_;
+    bool canManageRooms_ = false;
+    std::vector<std::future<nlohmann::json>> roomEditReplies_;
+    QVariantMap playerPins_;
+    bool restoreDeletedRoomPins();
+    struct PlayerMove { QString id; QString room; bool rejoin; std::future<nlohmann::json> reply; };
+    std::vector<PlayerMove> playerMoves_;
+    std::vector<std::future<nlohmann::json>> sheetTreeReplies_;
+    std::map<QString, SheetController *> sheetPresenters_;
+    enum class SheetOperation { Open, Close, Edit };
+    struct SheetRequest { QString id; SheetOperation operation; std::future<nlohmann::json> reply; nlohmann::json fallback = nullptr; QPointer<SheetController> sender{}; };
+    std::vector<SheetRequest> sheetRequests_;
     std::optional<int> openHostedCampaign_;
     QString openInviteCode_;
     std::optional<Hosting> hosting_;

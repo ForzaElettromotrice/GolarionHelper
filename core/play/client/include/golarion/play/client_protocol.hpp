@@ -29,16 +29,21 @@ namespace golarion::play
         void disconnectFromHost();
         ClientSnapshot getClientState() const;
         std::shared_ptr<const SessionSheetList> sheetListView() const;
+        OpenSheetViews openSheetsView() const;
+        std::shared_ptr<const SessionRoomList> roomListView() const;
         ClientConnectionView connectionView() const;
         std::optional<PermissionSet> permissionsView() const;
         std::optional<ParticipantsSnapshot> participantsView() const;
 
-        std::future<nlohmann::json> sendCommand(std::string name, nlohmann::json payload);
+        std::future<nlohmann::json> getSessionInfo();
+        std::future<nlohmann::json> getParticipants();
         void on_event(std::string_view name, EventCallback callback);
         void dispatchEvent(std::string_view name, const CommandContext &context, const nlohmann::json &payload) const;
 
     private:
+        friend class ClientWire;
         class ClientConnection;
+        void notify(SessionEvent event) const;
         void receiveEvent(std::string_view name, const CommandContext &context, const nlohmann::json &payload) const;
         void registerClientEvents();
         std::future<ClientAdmission> startClient(std::string ip, std::uint16_t port, SessionCode code, std::optional<UserToken> token, std::optional<std::string> displayName);

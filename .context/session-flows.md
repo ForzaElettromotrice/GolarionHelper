@@ -92,7 +92,7 @@ sequenceDiagram
     participant RM as ResourceManager
     participant P as PermissionManager
     participant CB as Callback
-    C->>PM: sendCommand(nome, payload)
+    C->>PM: richiesta del sottosistema (nome, payload)
     Note over C,PM: Richiesta TCP correlata anche per il client locale dell’host
     PM->>PM: mutex esecuzione e contesto corrente
     PM->>RM: permissions.hasPermissions(userId, bit richiesti)
@@ -148,7 +148,7 @@ sequenceDiagram
     Note over App,PM: permessi, credenziali, codice e contatore ID restano in memoria
 ```
 
-Stop non drena le richieste bufferizzate e non garantisce l'invio dell'ultima risposta/notifica. La distruzione del server attende il thread di hosting prima di distruggere PermissionManager. Le operazioni di lifecycle e sendCommand dalla stessa callback sono rifiutate. sendEvent è consentita perché accoda senza prendere il mutex del lifecycle o scrivere sul socket. I callback client possono leggere getClientState senza bloccare il thread che sta eseguendo disconnectFromHost.
+Stop non drena le richieste bufferizzate e non garantisce l'invio dell'ultima risposta/notifica. La distruzione del server attende il thread di hosting prima di distruggere PermissionManager. Le operazioni di lifecycle e invio comandi dalla stessa callback sono rifiutate. sendEvent è consentita perché accoda senza prendere il mutex del lifecycle o scrivere sul socket. I callback client possono leggere getClientState senza bloccare il thread che sta eseguendo disconnectFromHost.
 
 ## Esempi JSON correnti
 
@@ -190,7 +190,7 @@ sequenceDiagram
     participant P as PermissionManager
     participant F as Archivio identità
     participant Target as Client interessato
-    App->>PM: sendCommand permissions.update o applyPreset
+    App->>PM: updatePermissions o applyPermissionPreset tramite SessionClient
     PM->>RM: verifica ChangePermissions dell'attore corrente
     PM->>RM: callback registrata da PermissionManager
     RM->>PM: identity.updateUserPermissions
@@ -249,19 +249,19 @@ sequenceDiagram
 {"version":4,"type":"permissions.changed","payload":{"userId":"user-example","permissions":23}}
 ```
 
-Risposte e notifiche possono arrivare nello stesso blocco TCP o in frammenti. Gli eventi non consumano future e non rinnovano i timeout dei comandi. La coda ha un massimo di 64 notifiche e 256 KiB per connessione, oltre al frame in trasmissione; un overflow chiude il peer per consentire una risincronizzazione esplicita. Il binding sostituito non viene riusato per il nuovo socket. Nessuno storico delle notifiche viene salvato.
+Risposte e notifiche possono arrivare nello stesso blocco TCP o in frammenti. Gli eventi non consumano future e non rinnovano i timeout dei comandi. La coda ha un massimo di 64 notifiche e 2304 KiB per connessione, oltre al frame in trasmissione; un overflow chiude il peer per consentire una risincronizzazione esplicita. Il binding sostituito non viene riusato per il nuovo socket. Nessuno storico delle notifiche viene salvato.
 
 ## Funzioni coinvolte e responsabilità
 
 | Passaggio | Funzioni principali | Implementazione |
 | --- | --- | --- |
-| Facade applicativa | SessionServer/SessionClient, startHosting/stopHosting, joinSession/resumeSession, add_command, sendCommand/sendEvent | core/play/server/src/session_server.cpp e core/play/client/src/session_client.cpp: solo delega e costruzione dei manager. |
+| Facade applicativa | SessionServer/SessionClient, startHosting/stopHosting, joinSession/resumeSession, add_command, metodi client di dominio e sendEvent | core/play/server/src/session_server.cpp e core/play/client/src/session_client.cpp: solo delega e costruzione dei manager. |
 | Registrazione | PermissionManager::registerCommands, ServerProtocol::registerAdmissionCommands, ClientProtocol::registerClientEvents, add_command/on_event | permission_commands.cpp, admission.cpp, server_protocol.cpp: callback e requisiti, un registro per istanza. |
 | Avvio server | ServerProtocol::startHosting, Hosting::Impl constructor/run/poll | server_protocol.cpp, hosting.cpp: listener e thread TCP. |
 | Collegamento client | ClientProtocol::startClient, ClientConnection::start/run/connect/sendRequest/receiveReply | client_protocol.cpp, client_connection.cpp: connessione, ammissione e future. |
 | Ammissione sull'host | Hosting::acceptConnection/processInput, registerConnection, handleMessage/handleCommand, makeContext/dispatch, admitNewUser/resumeUser, bindUser | hosting.cpp, admission.cpp, server_protocol.cpp: contesto, codice/token, persistenza e binding. |
-| Richiesta remota | ClientConnection::sendCommand/monitor, Hosting::receive/processInput, ServerProtocol::handleCommand/dispatch | client_connection.cpp, hosting.cpp, admission.cpp: richiesta correlata e verifica corrente dell'attore. |
-| Richiesta locale dell'host | SessionClient::resumeSession, sendCommand | Identità host tramite token monouso in memoria; stessa connessione TCP su loopback. |
+| Richiesta remota | ClientConnection::enqueueCommand/monitor, Hosting::receive/processInput, ServerProtocol::handleCommand/dispatch | client_connection.cpp, hosting.cpp, admission.cpp: richiesta correlata e verifica corrente dell'attore. |
+| Richiesta locale dell'host | SessionClient::resumeSession, metodi di dominio | Identità host tramite token monouso in memoria; stessa connessione TCP su loopback. |
 | Mutazione persistente | changePermissions, identity.updateUserPermissions, ServerProtocol::updateUserPermissions, updatePermissionsWithCommit/applyPresetWithCommit, writeIdentityState | permission_commands.cpp, server_protocol.cpp, permission_manager.cpp, identity_storage.cpp: commit prima dello stato confermato e della notifica. |
 | Risposta al comando | makeCommandReply/makeRejection, encodeMessage, Hosting::send, ClientConnection::processMessages | admission.cpp, protocol.cpp, hosting.cpp, client_connection.cpp: risultato/errore e completamento del future corretto. |
 | Notifica mirata | ServerProtocol::sendEvent/takeEvent, Hosting::prepareOutput/send, ClientConnection::processMessages, dispatch | server_protocol.cpp, hosting.cpp, client_connection.cpp: stessa rete, percorso di ricezione distinto dalle risposte. |

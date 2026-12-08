@@ -1,0 +1,162 @@
+#include "golarion/play/campaign_library.hpp"
+#include "golarion/play/permission_manager.hpp"
+#include "golarion/play/resource_manager.hpp"
+#include "golarion/play/server_protocol.hpp"
+#include "golarion/play/sheet_manager.hpp"
+#include "image_fixtures.hpp"
+
+#include <algorithm>
+#include <iostream>
+#include <stdexcept>
+
+namespace
+{
+    using namespace golarion::play;
+    using Kind = LibraryEntryKind;
+    using Access = LibraryAccess;
+    static_assert(Permission::ManageLibrary == Permission::ManageSheets);
+
+    void check(bool result, const char *reason)
+    {
+        if (!result) throw std::runtime_error(reason);
+    }
+
+    template<typename F> bool rejects(F run)
+    {
+        try { run(); }
+        catch (const std::invalid_argument &) { return true; }
+        return false;
+    }
+
+    void checkLibrary()
+    {
+        ResourceManager resources;
+        PermissionManager permissions(resources, "host");
+        permissions.registerUser("alice");
+        permissions.registerUser("bob");
+        const auto list = [&](const UserId &user) { return resources.invoke<CampaignLibrary::ListSignature>("library.list", user); };
+        const auto access = [&](const UserId &user, const std::string &id) { return resources.invoke<CampaignLibrary::AccessSignature>("library.access", user, id); };
+
+        CampaignLibrary library(resources);
+        check(list("host").entries.empty(), "A new library is not empty");
+        library.addEntry("parent", Kind::Folder, "Campaign");
+        library.addEntry("nested", Kind::Folder, "Chapter", "parent");
+        library.addEntry("empty", Kind::Folder, "Private", "parent");
+        library.addEntry("sheet", Kind::Sheet, "Scout", "nested");
+        const auto image = library.importImage("host", "Scout", "nested", test::pixelPng);
+        const auto secret = library.importImage("host", "Secret", "nested", test::pixelGif);
+        library.addEntry("root-file", Kind::Sheet, "At root");
+        const auto full = list("host");
+        check(full.entries.size() == 7 && list("alice").entries.empty(), "Unassigned files or empty folders have the wrong visibility");
+        for (const auto &row : full.entries)
+        {
+            const auto expected = row.kind == Kind::Folder ? std::nullopt : std::optional{Access::Write};
+            check(row.access == expected && access("host", row.id) == expected, "Manager list and access disagree");
+        }
+        check(!access("host", "missing") && !access("alice", "missing"), "Access granted to a missing file");
+        check(rejects([&] { list("stranger"); }) && rejects([&] { access("stranger", image); }), "Unknown user accepted");
+
+        library.setAccess(image, "alice", Access::Read);
+        library.setAccess("sheet", "alice", Access::Write);
+        library.setAccess("root-file", "bob", Access::Read);
+        CampaignLibraryView expected{{
+            {image, "nested", "Scout", Kind::Image, Access::Read},
+            {"nested", "parent", "Chapter", Kind::Folder, std::nullopt},
+            {"parent", std::nullopt, "Campaign", Kind::Folder, std::nullopt},
+            {"sheet", "nested", "Scout", Kind::Sheet, Access::Write}
+        }};
+        std::ranges::sort(expected.entries, {}, &LibraryEntryView::id);
+        const auto alice = list("alice");
+        check(alice == expected, "Player did not get exactly the two files and their shared path");
+        check(list("bob") == CampaignLibraryView{{{"root-file", std::nullopt, "At root", Kind::Sheet, Access::Read}}}, "Users share grants");
+        for (const auto &row : alice.entries) check(access("alice", row.id) == row.access, "Player list and access disagree");
+        check(!access("alice", secret), "A visible folder granted access to a sibling");
+
+        permissions.applyPreset("host", "alice", PermissionPreset::Master);
+        check(list("alice") == full && access("alice", image) == Access::Write, "Manager override not reflected");
+        permissions.updatePermissions("host", "alice", {}, Permission::ManageLibrary);
+        check(list("alice") == expected, "Removing global permission destroyed explicit grants");
+        library.setAccess(image, "alice", Access::Write);
+        library.setAccess("sheet", "alice", std::nullopt);
+        check(list("alice").entries.size() == 3 && access("alice", image) == Access::Write, "Remaining file lost its path or its access");
+        library.setAccess(image, "alice", std::nullopt);
+        check(list("alice").entries.empty() && !access("alice", image) && alice == expected, "Revocation left visible paths or changed an old snapshot");
+
+        check(rejects([&] { library.addEntry(image, Kind::Sheet, "Duplicate ID"); })
+            && rejects([&] { library.addEntry("x", Kind::Folder, "Folder", image); })
+            && rejects([&] { library.addEntry("x", Kind::Sheet, "Orphan", "unknown"); })
+            && rejects([&] { library.addEntry("x", Kind::Image, "Missing content"); })
+            && rejects([&] { library.addEntry("x", Kind::Folder, "Cycle", "x"); })
+            && rejects([&] { library.setAccess("parent", "alice", Access::Write); })
+            && rejects([&] { library.setAccess("missing", "alice", Access::Read); })
+            && rejects([&] { library.setAccess("sheet", "stranger", Access::Write); }), "Invalid metadata or grant accepted");
+        check(list("host") == full && list("alice").entries.empty(), "Rejected changes modified the index");
+    }
+
+    void checkSheetCommandsShareTheIndex()
+    {
+        using Json = nlohmann::json;
+        ResourceManager resources;
+        PermissionManager permissions(resources, "host");
+        permissions.registerUser("alice");
+        CampaignLibrary library(resources);
+        SheetManager sheets(library);
+        ServerProtocol protocol(resources);
+        sheets.registerCommands(protocol, permissions);
+        const auto host = [&](const char *name, const Json &p) { return protocol.dispatch(name, CommandContext{"host"}, p); };
+        const auto list = [&] { return resources.invoke<CampaignLibrary::ListSignature>("library.list", "alice"); };
+        const auto access = [&](const std::string &id) { return resources.invoke<CampaignLibrary::AccessSignature>("library.access", "alice", id); };
+        const auto folder = host("sheets.folders.create", {{"name", "Party"}}).at("id").get<std::string>();
+        const auto sheet = host("sheets.create", {{"name", "Scout"}, {"folderId", folder}}).at("id").get<std::string>();
+        library.addEntry("maps", Kind::Folder, "Maps");
+        const auto mapId = library.importImage("host", "Cave", "maps", test::pixelPng);
+        library.setAccess(mapId, "alice", Access::Read);
+        const auto artOnly = list();
+        const Json empty{{"sheets", Json::array()}, {"folders", Json::array()}};
+        check(artOnly.entries.size() == 2 && sheets.visibleTree("alice") == empty, "Image paths leaked into the sheet-only event");
+
+        host("sheets.setAccess", {{"id", sheet}, {"userId", "alice"}, {"access", "read"}});
+        check(list().entries.size() == 4 && access(sheet) == Access::Read, "Sheet commands did not populate the library");
+        library.setAccess(sheet, "alice", Access::Write);
+        check(protocol.dispatch("sheets.open", CommandContext{"alice"}, {{"id", sheet}}).at("access") == "write", "Opening used a stale sheet grant");
+        const Json changes = Json::array({{{"method", "setNotes"}, {"args", {{"notes", "In memory"}}}}});
+        protocol.dispatch("sheets.update", CommandContext{"alice"}, {{"id", sheet}, {"changes", changes}});
+        check(host("sheets.open", {{"id", sheet}}).at("sheet").at("notes") == "In memory"
+            && !std::filesystem::exists("sheet-" + sheet + ".json"), "In-memory campaigns must not write sheet files");
+        check(rejects([&] { host("sheets.open", {{"id", mapId}}); })
+            && rejects([&] { host("sheets.setAccess", {{"id", mapId}, {"userId", "alice"}, {"access", "write"}}); })
+            && rejects([&] { host("sheets.move", {{"id", mapId}, {"folderId", folder}}); })
+            && rejects([&] { host("sheets.delete", {{"id", mapId}}); }), "Sheet commands accepted an image ID");
+
+        host("sheets.move", {{"id", sheet}, {"folderId", nullptr}});
+        check(list().entries.size() == 3 && !sheets.visibleTree("alice").at("sheets").at(0).contains("folderId"), "Moving a sheet kept its old path");
+        library.moveEntry(sheet, folder);
+        check(sheets.visibleTree("alice").at("sheets").at(0).at("folderId") == folder, "Sheet tree did not observe a library move");
+        host("sheets.folders.delete", {{"id", folder}});
+        check(list() == artOnly && !access(sheet) && sheets.visibleTree("alice") == empty, "Subtree deletion did not remove the same metadata and grants");
+        check(!protocol.dispatch("sheets.close", CommandContext{"alice"}, {{"id", sheet}}).at("closed").get<bool>(), "Deletion kept an open viewer");
+    }
+
+    void checkFeatureLifetime()
+    {
+        ResourceManager resources;
+        resources.registerFeature<int()>("library.access", [] { return 7; });
+        check(rejects([&] { CampaignLibrary collision(resources); }), "Registered over an existing feature");
+        check(resources.invoke<int()>("library.access") == 7, "Removed the other provider");
+        resources.unregisterFeature("library.access");
+        resources.registerFeature<int()>("library.importImage", [] { return 11; });
+        check(rejects([&] { CampaignLibrary collision(resources); }), "Overwrote an existing import provider");
+        check(resources.invoke<int()>("library.importImage") == 11, "Removed the other import provider");
+        resources.unregisterFeature("library.importImage");
+        { CampaignLibrary retry(resources); }
+        resources.registerFeature<void()>("library.list", [] {});
+        resources.registerFeature<void()>("library.access", [] {});
+        resources.registerFeature<void()>("library.importImage", [] {});
+    }
+}
+
+int main()
+{
+    try { checkLibrary(); checkSheetCommandsShareTheIndex(); checkFeatureLifetime(); }
+    catch (const std::exception &error) { std::cerr << error.what() << '\n'; return 1; }
+}

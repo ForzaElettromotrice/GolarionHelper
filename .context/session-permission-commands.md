@@ -21,9 +21,7 @@ The target must be a valid, known, case-sensitive UserId. Extra fields including
 For update, grant and revoke are disjoint validated masks. Each may be zero. The server applies both masks to the current state under the same lock, persists once and returns the resulting mask. Untouched flags retain their current values even if another actor changed them since the editor opened.
 
 ```cpp
-auto reply = session.sendCommand("permissions.update", {
-    {"targetUserId", targetId}, {"grant", 16}, {"revoke", 0}
-});
+auto reply = session.updatePermissions(targetId, Permission::RoomManager, {});
 const auto result = reply.get(); // Player mask 7 becomes 23.
 ```
 

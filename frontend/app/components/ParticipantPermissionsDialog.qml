@@ -106,7 +106,7 @@ Dialog {
                         { flag: 2, label: qsTr("Permission2") },
                         { flag: 4, label: qsTr("Permission3") },
                         { flag: 8, label: qsTr("Gestire le schede") },
-                        { flag: 16, label: qsTr("Permission5") },
+                        { flag: 16, label: qsTr("Gestione stanze") },
                         { flag: 32, label: qsTr("Gestire i permessi") }
                     ]
                     delegate: CheckBox {

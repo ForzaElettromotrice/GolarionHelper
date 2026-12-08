@@ -18,7 +18,7 @@ namespace
     constexpr std::string_view AddCommandFeature = "protocol.add_command";
     constexpr std::string_view SendEventFeature = "protocol.sendEvent";
     constexpr std::size_t MaximumQueuedEvents = 64;
-    constexpr std::size_t MaximumQueuedEventBytes = 256 * 1024;
+    constexpr std::size_t MaximumQueuedEventBytes = golarion::play::detail::MaximumFrameBytes + 256 * 1024;
 
     void validateUserId(const golarion::play::UserId &userId)
     {
@@ -254,6 +254,7 @@ namespace golarion::play
         const auto result = mutation(commit);
         if (!committed) throw std::logic_error("permission mutation did not commit");
         publishSheetLists();
+        publishRoomLists();
         return result;
     }
 
@@ -328,17 +329,17 @@ namespace golarion::play
         const auto data = detail::readIdentityState(*source);
         if (data.hostId != resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId")) throw std::invalid_argument("saved host does not match this Session's host");
         auto candidate = std::make_unique<detail::UserTokens>(detail::UserTokens::fromSaveData(data.tokens));
-        bool changed;
+        decltype(activeConnections_) previous;
         {
             const std::lock_guard connectionsLock(connectionsMutex_);
             resources_.invoke<PermissionManager::RestoreSaveDataSignature>("permissions.restoreSaveData", data.users);
             userTokens_.swap(candidate);
             identityArchivePath_.swap(source);
-            changed = !activeConnections_.empty();
             connections_.clear();
-            activeConnections_.clear();
+            previous.swap(activeConnections_);
         }
-        if (changed) publishParticipantsChanged();
+        if (releaseUserSheets_) for (const auto &[user, id] : previous) releaseUserSheets_(user);
+        if (!previous.empty()) publishParticipantsChanged();
     }
 
     ConnectionId ServerProtocol::registerConnection() { return registerConnection(false); }
@@ -413,6 +414,7 @@ namespace golarion::play
         }
         lock.unlock();
         if (identityLock.owns_lock()) identityLock.unlock();
+        if (replaced && releaseUserSheets_) releaseUserSheets_(userId);
         if (nameChanged || (newBinding && !alreadyPresent)) publishParticipantsChanged();
         else sendParticipantsSnapshot(userId);
         return replaced;
@@ -469,13 +471,19 @@ namespace golarion::play
                 wasActive = true;
             }
         }
+        auto disconnectedUser = std::move(connection->second.userId);
         connections_.erase(connection);
         {
             const std::lock_guard eventsLock(eventsMutex_);
             events_.erase(connectionId);
         }
         lock.unlock();
-        if (wasActive) publishParticipantsChanged();
+        if (wasActive && releaseUserSheets_) releaseUserSheets_(*disconnectedUser);
+        if (wasActive)
+        {
+            publishParticipantsChanged();
+            publishRoomLists();
+        }
         return true;
     }
 
@@ -515,14 +523,14 @@ namespace golarion::play
         {
             const std::lock_guard executionLock(executionMutex_);
             hostConnectionToken_.reset();
-            bool changed;
+            decltype(activeConnections_) previous;
             {
                 const std::lock_guard connectionsLock(connectionsMutex_);
-                changed = !activeConnections_.empty();
                 connections_.clear();
-                activeConnections_.clear();
+                previous.swap(activeConnections_);
             }
-            if (changed) publishParticipantsChanged();
+            if (releaseUserSheets_) for (const auto &[user, id] : previous) releaseUserSheets_(user);
+            if (!previous.empty()) publishParticipantsChanged();
         }
         if (failure) std::rethrow_exception(failure);
     }

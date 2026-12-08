@@ -10,14 +10,17 @@
 #include <memory>
 #include <functional>
 #include <utility>
+#include <nlohmann/json_fwd.hpp>
 
 namespace golarion { class CharacterSheet; class ClassDefinitionManager; struct CharacterSheetView; struct CharacterSheetSaveData; }
+namespace golarion::play { class ClientSheetReplica; }
 
 class SheetController : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by the application")
+    Q_PROPERTY(bool sessionWritable READ sessionWritable NOTIFY sessionWritableChanged FINAL)
     Q_PROPERTY(QVariantMap identity READ identity NOTIFY identityChanged FINAL)
     Q_PROPERTY(QVariantMap abilityScores READ abilityScores NOTIFY abilityScoresChanged FINAL)
     Q_PROPERTY(QVariantMap skillScores READ skillScores NOTIFY skillScoresChanged FINAL)
@@ -59,8 +62,15 @@ public:
     enum SpellCommand { Prepare, PrepareFlexible, ConsumePrepared, ConsumeSpontaneous, ConsumeFlexible,
         ClearSlot, ClearPreparation, ResetSlots, AddToRepertoire, SelectRepertoire, ConsumeGranted, CastCantrip, CastFlexibleCantrip, RemoveRepertoireSelection, RemoveFromRepertoire };
     Q_ENUM(SpellCommand)
-    explicit SheetController(QObject *parent = nullptr, QString sheetDirectory = {});
+    explicit SheetController(QObject *parent = nullptr, QString sheetDirectory = {}, QString settingsFile = {});
+    bool flushSaves();
     ~SheetController() override;
+    bool sessionWritable() const { return sessionWritable_; }
+    using SubmitChanges = std::function<void(nlohmann::json, nlohmann::json)>;
+    void setSessionSubmitter(SubmitChanges submit) { submitChanges_ = std::move(submit); }
+    void presentSessionSheet(std::shared_ptr<const golarion::play::ClientSheetReplica> replica, bool writable);
+    void presentSessionUpdateResults(const nlohmann::json &results);
+    void reportSessionError(QString message) { setErrorMessage(std::move(message)); }
 
     QVariantMap identity() const;
     QVariantMap home() const;
@@ -180,6 +190,7 @@ public:
     Q_INVOKABLE void removeConditions(const QStringList &ids);
 
 Q_SIGNALS:
+    void sessionWritableChanged();
     void identityChanged();
     void abilityScoresChanged();
     void skillScoresChanged();
@@ -233,11 +244,14 @@ private:
     void queueCurrentSheetSave();
     void startPendingSave();
     bool finishSave();
-    bool flushSaves();
     QFutureWatcher<bool> saveWatcher_;
     std::shared_ptr<const golarion::CharacterSheetSaveData> activeSave_, pendingSave_;
     void publish(bool save = true, QString error = {});
     struct PublishedInputs;
+    void publishInputs(std::unique_ptr<PublishedInputs> next, QString error);
+    bool sessionWritable_ = false;
+    std::shared_ptr<const golarion::play::ClientSheetReplica> sessionReplica_;
+    SubmitChanges submitChanges_;
     std::unique_ptr<PublishedInputs> previousInputs_;
     static QVariantMap spellcastingSnapshot(const golarion::CharacterSheetView &view);
     static QVariantMap spellCatalogSnapshot(const golarion::CharacterSheetView &view);
@@ -254,6 +268,7 @@ private:
     bool opening_ = false;
     bool createPendingFile_ = false;
     QString sheetDirectory_;
+    QString settingsFile_;
     QString importSource_;
     QString pendingPath_;
     QString currentPath_;

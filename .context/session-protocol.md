@@ -12,7 +12,7 @@ Hosting owns sockets, bounded buffers and its worker; ClientConnection owns clie
 
 ## Framing and Envelope
 
-The private codec in src/protocol.hpp/.cpp uses a four-byte unsigned big-endian JSON byte length, capped at 65536, then strict UTF-8 JSON with nesting capped at 64. Complete frames are consumed in order; incomplete frames leave the buffer unchanged. Invalid frames reject without consumption. Duplicate keys, BOM, trailing data, unknown envelope fields, invalid types/strings/version and unsupported JSON values reject.
+The private codec in src/protocol.hpp/.cpp uses a four-byte unsigned big-endian JSON byte length, capped at 2097152, then strict UTF-8 JSON with nesting capped at 64. Complete frames are consumed in order; incomplete frames leave the buffer unchanged. Invalid frames reject without consumption. Duplicate keys, BOM, trailing data, unknown envelope fields, invalid types/strings/version and unsupported JSON values reject.
 
 ```json
 {"version":4,"type":"example.command","requestId":"client-2","payload":{"value":7}}
@@ -38,6 +38,8 @@ session.getParticipants returns revision/participants through the ordinary comma
 
 ## Client and Verification
 
-Client join/resume and generic sendCommand return futures. IDs increase across admissions and commands; the worker handles partial/coalesced I/O and exact correlation, including out-of-order command replies. At most 64 commands are outstanding with five-second deadlines. Disconnect/timeout completes remaining promises without replay. Complete results survive invalid following data. Session owns no socket logic.
+Client join/resume and domain command methods return futures. IDs increase across admissions and commands; the worker handles partial/coalesced I/O and exact correlation, including out-of-order command replies. At most 64 commands are outstanding with five-second deadlines. Disconnect/timeout completes remaining promises without replay. Complete results survive invalid following data. Session owns no socket logic.
 
 Seventeen native play suites pass through the root Debug/Ninja CMake configuration on Windows, including strict framing/masks, targeted live notifications, mixed replies, queue bounds, permission RPC rollback/restart and prior stop regressions. Historical separate-process checks remain documented. POSIX remains unverified; see development.md.
+
+The `castCantrip` sheet action takes `castingId` and a spontaneous spell consumption `definition` containing the spell ID and optional metamagic. For flexible casters, `castFlexibleCantrip` takes `castingId` and a flexible consumption `definition` identifying the preparation and optional casting metamagic and mixing permission. Prepared casters use their ordinary prepared cast action. All three use the ordinary spell cast reply.

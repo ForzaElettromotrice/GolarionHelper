@@ -2,6 +2,7 @@
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/character/feat_definition_json.hpp"
 #include "golarion/persistence/json.hpp"
+#include "golarion/play/client_sheet_replica.hpp"
 #include "golarion/character/character_class_type.hpp"
 #include "golarion/character/pending_choice.hpp"
 #include "golarion/character/skill.hpp"
@@ -56,6 +57,8 @@ private Q_SLOTS:
 
         SheetController reader(nullptr, library);
         QCOMPARE(reader.savedSheets().size(), 1);
+        SheetController separate(nullptr, directory.filePath("other/sheets"), directory.filePath("other/settings.ini"));
+        QVERIFY(separate.savedSheets().isEmpty());
         QSignalSpy reopened(&reader, &SheetController::sheetOpened);
         reader.openSavedSheet(url);
         QTRY_COMPARE_WITH_TIMEOUT(reopened.count(), 1, 15000);
@@ -543,39 +546,118 @@ private Q_SLOTS:
         QCOMPARE(controller.race().value("race").toMap().value("id").toString(), QStringLiteral("elf"));
     }
 
+    void sessionEditsAreBatchedAndWaitForConfirmation()
+    {
+        golarion::CharacterSheet sheet;
+        auto replica = std::make_shared<const golarion::play::ClientSheetReplica>(sheet.toSaveData());
+        SheetController controller;
+        std::vector<nlohmann::json> batches;
+        controller.setSessionSubmitter([&](auto changes, auto) { batches.push_back(std::move(changes)); });
+        controller.presentSessionSheet(replica, true);
+        QVERIFY(controller.enhancements().value("modifierResources").toList().contains(QStringLiteral("str")));
+        QVERIFY(controller.enhancements().value("contributionResources").toList().contains(QStringLiteral("hp.max")));
+        QVERIFY(controller.enhancements().value("expressionTargets").toList().contains(QStringLiteral("level")));
+        QVERIFY(!controller.reminders().value("reminders").toMap().value("choices").toList().isEmpty());
+        controller.addClassLevel(static_cast<int>(golarion::CharacterClassType::Wizard));
+        QVERIFY(controller.errorMessage().contains(QStringLiteral("allineamento")));
+        QVERIFY(batches.empty());
+        controller.selectFeat({}, "dodge", {});
+        QCOMPARE(batches.size(), 1u);
+        const auto &batch = batches.front();
+        QCOMPARE(batch.size(), 2u);
+        QVERIFY(batch[0].at("method") == "addExtraFeatSlot" && batch[1].at("method") == "selectFeat");
+        QVERIFY(batch[0].at("args").at("slotId") == batch[1].at("args").at("slotId"));
+        controller.spellCommand(SheetController::ConsumeSpontaneous, "bard", {{"spellId", "spell"},
+            {"slot", QVariantMap{{"groupId", "base"}, {"index", 1}, {"spellLevel", 2}}}});
+        QCOMPARE(batches.size(), 2u);
+        QVERIFY(batches.back()[0].at("method") == "consumeSpontaneousSpell");
+        QVERIFY(batches.back()[0].at("args").at("definition").at("spellId") == "spell");
+        controller.spellCommand(SheetController::CastCantrip, "sorcerer", {{"spellId", "rayOfFrost"}});
+        QVERIFY(batches.back()[0].at("method") == "castCantrip");
+        QVERIFY(!batches.back()[0].at("args").contains("slot"));
+        const QVariantMap preparation{{"groupId", "base"}, {"index", 1}, {"spellLevel", 0}};
+        controller.spellCommand(SheetController::CastFlexibleCantrip, "arcanist", {{"preparation", preparation}});
+        const auto &flexible = batches.back().at(0);
+        QVERIFY(flexible.at("method") == "castFlexibleCantrip");
+        QVERIFY(!flexible.at("args").contains("slot"));
+        QCOMPARE(flexible.at("args").at("definition").at("preparation").at("index").get<int>(), 1);
+        controller.presentSessionSheet(replica, false);
+        controller.setNotes("Denied");
+        controller.selectFeat({}, "dodge", {});
+        controller.spellCommand(SheetController::ResetSlots, "bard", {});
+        QCOMPARE(batches.size(), 4u);
+        QVERIFY(controller.notes().isEmpty());
+    }
+
+    void sessionCastExportFailureReplacesThePreviousEffects()
+    {
+        golarion::CharacterSheet sheet;
+        SheetController controller;
+        auto refresh = [&] { controller.presentSessionSheet(std::make_shared<const golarion::play::ClientSheetReplica>(sheet.toSaveData()), true); };
+        refresh();
+        const auto success = nlohmann::json::array({{{"index", 0}, {"spellCast", {{"maxTargets", 2}, {"effects", nlohmann::json::array()}}}}});
+        controller.presentSessionUpdateResults(success);
+        controller.presentSessionUpdateResults(nlohmann::json::array({{{"index", 0}, {"spellCastError", "exportFailed"}}}));
+        refresh();
+        QVERIFY(controller.lastCast().value("lastCast").toMap().isEmpty());
+        QVERIFY(controller.lastCast().value("exportFailed").toBool());
+        controller.presentSessionUpdateResults(success);
+        QVERIFY(!controller.lastCast().value("exportFailed").toBool());
+        QCOMPARE(controller.lastCast().value("lastCast").toMap().value("maxTargets").toInt(), 2);
+    }
+
+    void sessionSpellQueriesFollowConfirmedSheet()
+    {
+        using namespace golarion;
+        CharacterSheet host;
+        host.setAlignment(Alignment::Neutral);
+        host.setRace("dwarf");
+        host.setFavoredClass(CharacterClassType::Wizard);
+        host.setAbilityBaseValue(AbilityType::Intelligence, 14);
+        host.addClassLevel(CharacterClassType::Wizard);
+        const auto casting = host.toView().spellcastings.castings.at(0);
+        const SpellSlotId key{std::get<PreparedSpellcastingView>(casting.state).groups.at(0).grant.id, 1, 0};
+        const QVariantMap slot{{"groupId", QString::fromStdString(key.groupId)}, {"spellLevel", key.spellLevel}, {"index", uint(key.index)}};
+        const auto id = QString::fromStdString(casting.id);
+        host.addSpellToRepertoire(casting.id, "magicMissile");
+        SheetController controller;
+        auto refresh = [&] { controller.presentSessionSheet(std::make_shared<const play::ClientSheetReplica>(host.toSaveData()), true); };
+        refresh();
+        QCOMPARE(controller.spellPreparationCount(id, slot, "magicMissile", {}), 1);
+        QVERIFY(!controller.canConsumeSpell(SheetController::ConsumePrepared, id, slot, {}));
+        host.prepareSpell(casting.id, {key}, {"magicMissile"});
+        refresh();
+        QVERIFY(controller.canConsumeSpell(SheetController::ConsumePrepared, id, slot, {}));
+        QVERIFY(controller.canConsumeSpell(SheetController::ConsumePrepared, id, slot, {})); // Preview does not spend the slot.
+        host.consumePreparedSpell(casting.id, key);
+        refresh();
+        QVERIFY(!controller.canConsumeSpell(SheetController::ConsumePrepared, id, slot, {}));
+    }
+
     void showsSorcererWeaponProficiencies()
     {
         using namespace golarion;
-        QTemporaryDir dir;
-        QVERIFY(dir.isValid());
-        CharacterSheet sheet;
-        sheet.setAlignment(Alignment::Neutral);
-        sheet.setRace("dwarf");
-        sheet.setFavoredClass(CharacterClassType::Sorcerer);
-        SheetController controller(nullptr, dir.path());
-        QSignalSpy opened(&controller, &SheetController::sheetOpened);
-        const auto refresh = [&] {
-            const auto path = dir.filePath("sorcerer.json");
-            persistence::saveToFile(sheet.toSaveData(), std::filesystem::path(path.toStdU16String()));
-            const auto expected = opened.count() + 1;
-            controller.openSavedSheet(QUrl::fromLocalFile(path));
-            QTRY_COMPARE_WITH_TIMEOUT(opened.count(), expected, 15000);
-        };
+        CharacterSheet host;
+        host.setAlignment(Alignment::Neutral);
+        host.setRace("dwarf");
+        host.setFavoredClass(CharacterClassType::Sorcerer);
+        SheetController controller;
+        const auto refresh = [&] { controller.presentSessionSheet(std::make_shared<const play::ClientSheetReplica>(host.toSaveData()), true); };
         const auto panel = [&] { return controller.attacks().value("attacks").toMap(); };
         refresh();
         QVERIFY(panel().value("proficiencies").toStringList().isEmpty());
-        sheet.addClassLevel(CharacterClassType::Sorcerer);
+        host.addClassLevel(CharacterClassType::Sorcerer);
         refresh();
         QCOMPARE(panel().value("proficiencies").toStringList(), QStringList{"armi semplici"});
 
-        sheet.addItem({"blade", "longsword"});
-        sheet.addItem({"knife", "dagger"});
-        const auto view = sheet.toView();
-        sheet.createAttack({"pair", "Due armi", std::string(TwoWeaponFightingRoutineId)});
+        host.addItem({"blade", "longsword"});
+        host.addItem({"knife", "dagger"});
+        const auto view = host.toView();
+        host.createAttack({"pair", "Due armi", std::string(TwoWeaponFightingRoutineId)});
         for (const auto &strike : view.strikes.strikes)
         {
-            if (strike.name == "Spada lunga") sheet.assignStrikeToAttack("pair", TwoWeaponFightingMainHandSlotId, strike.grantId);
-            if (strike.name == "Pugnale") sheet.assignStrikeToAttack("pair", TwoWeaponFightingOffHandSlotId, strike.grantId);
+            if (strike.name == "Spada lunga") host.assignStrikeToAttack("pair", TwoWeaponFightingMainHandSlotId, strike.grantId);
+            if (strike.name == "Pugnale") host.assignStrikeToAttack("pair", TwoWeaponFightingOffHandSlotId, strike.grantId);
         }
         refresh();
         const auto hits = panel().value("attacks").toList().value(0).toMap().value("calculatedAttacks").toList();

@@ -70,6 +70,8 @@ Item {
 
     property bool hitPointEditingEnabled: false
     property bool statisticsEditingEnabled: false
+    property bool identityEditingEnabled: true
+    property bool extendedEditingEnabled: true
     signal temporaryAddRequested(string source, int amount)
     signal temporaryRemoveRequested(string source)
     signal damageRequested(int amount, bool nonLethal)
@@ -86,6 +88,7 @@ Item {
     signal attackStrikeAssignRequested(string attackId, string slotId, string strikeGrantId)
 
     component CachedTab: Loader {
+        enabled: root.extendedEditingEnabled || root.currentTab < 2
         property bool selected: false
         active: false
         visible: selected
@@ -158,6 +161,7 @@ Item {
                     columnSpacing: 16
                     rowSpacing: 16
                     IdentityPanel {
+                        readOnly: !root.identityEditingEnabled
                         objectName: "sheetIdentityPanel"
                         Layout.fillWidth: true
                         Layout.preferredWidth: 680
@@ -179,6 +183,7 @@ Item {
                         }
                     }
                     NotesPanel {
+                        readOnly: !root.identityEditingEnabled
                         objectName: "sheetNotesPanel"
                         Layout.fillWidth: true
                         Layout.preferredWidth: 340

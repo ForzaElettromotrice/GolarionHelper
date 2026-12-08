@@ -8,16 +8,24 @@ find_package(Threads REQUIRED)
 
 add_library(golarion_play STATIC
     client/src/client_connection.cpp
+    client/src/client_permission_manager.cpp
+    client/src/client_room_manager.cpp
     client/src/client_sheet_manager.cpp
+    client/src/client_sheet_replica.cpp
     client/src/session_client.cpp
     server/src/admission.cpp
+    server/src/campaign_library.cpp
+    server/src/campaign_library_images.cpp
+    server/src/campaign_library_storage.cpp
     server/src/hosting.cpp
     server/src/identity_storage.cpp
     server/src/participants.cpp
     server/src/permission_commands.cpp
     server/src/permission_manager.cpp
+    server/src/room_manager.cpp
     server/src/session_server.cpp
     server/src/sheet_events.cpp
+    server/src/sheet_actions.cpp
     server/src/sheet_manager.cpp
     server/src/user_tokens.cpp
     server/src/server_protocol.cpp
@@ -34,8 +42,7 @@ target_include_directories(golarion_play
     PUBLIC include server/include client/include
     PRIVATE src server/src client/src
 )
-target_link_libraries(golarion_play PUBLIC nlohmann_json::nlohmann_json)
-target_link_libraries(golarion_play PRIVATE Threads::Threads golarion_model)
+target_link_libraries(golarion_play PUBLIC nlohmann_json::nlohmann_json golarion_model PRIVATE Threads::Threads)
 
 if(WIN32)
     target_link_libraries(golarion_play PRIVATE ws2_32 bcrypt)
@@ -48,24 +55,38 @@ else()
 endif()
 
 if(BUILD_TESTING)
+    add_executable(play_campaign_library_test tests/campaign_library_test.cpp)
+    target_link_libraries(play_campaign_library_test PRIVATE golarion_play)
+    add_test(NAME play_campaign_library_test COMMAND play_campaign_library_test)
+
+    add_executable(play_campaign_library_images_test tests/campaign_library_images_test.cpp)
+    target_link_libraries(play_campaign_library_images_test PRIVATE golarion_play)
+    add_test(NAME play_campaign_library_images_test COMMAND play_campaign_library_images_test)
+
+    add_executable(play_room_sync_test tests/room_sync_test.cpp)
+    target_include_directories(play_room_sync_test PRIVATE client/src)
+    target_link_libraries(play_room_sync_test PRIVATE golarion_play)
+    add_test(NAME play_room_sync_test COMMAND play_room_sync_test)
+    set_tests_properties(play_room_sync_test PROPERTIES TIMEOUT 20)
+
     add_executable(play_sheet_manager_test tests/sheet_manager_test.cpp)
     target_link_libraries(play_sheet_manager_test PRIVATE golarion_play)
     add_test(NAME play_sheet_manager_test COMMAND play_sheet_manager_test)
 
     add_executable(play_participants_test tests/participants_test.cpp)
-    target_include_directories(play_participants_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_include_directories(play_participants_test PRIVATE client/src ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(play_participants_test PRIVATE golarion_play)
     add_test(NAME play_participants_test COMMAND play_participants_test)
     set_tests_properties(play_participants_test PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR} TIMEOUT 40)
 
     add_executable(play_events_test tests/events_test.cpp)
-    target_include_directories(play_events_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_include_directories(play_events_test PRIVATE client/src ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(play_events_test PRIVATE golarion_play)
     add_test(NAME play_events_test COMMAND play_events_test)
     set_tests_properties(play_events_test PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR} TIMEOUT 40)
 
     add_executable(play_permission_commands_test tests/permission_commands_test.cpp)
-    target_include_directories(play_permission_commands_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_include_directories(play_permission_commands_test PRIVATE client/src ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(play_permission_commands_test PRIVATE golarion_play)
     add_test(NAME play_permission_commands_test COMMAND play_permission_commands_test)
     set_tests_properties(play_permission_commands_test PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR} TIMEOUT 30)
@@ -80,7 +101,7 @@ if(BUILD_TESTING)
     set_tests_properties(play_permission_manager_test PROPERTIES TIMEOUT 15)
 
     add_executable(play_send_command_test tests/send_command_test.cpp)
-    target_include_directories(play_send_command_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_include_directories(play_send_command_test PRIVATE client/src ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(play_send_command_test PRIVATE golarion_play)
     add_test(NAME play_send_command_test COMMAND play_send_command_test)
     set_tests_properties(play_send_command_test PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR} TIMEOUT 30)
@@ -92,6 +113,7 @@ if(BUILD_TESTING)
     set_tests_properties(play_client_test PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR} TIMEOUT 40)
 
     add_executable(play_admission_test tests/admission_test.cpp)
+    target_include_directories(play_admission_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(play_admission_test PRIVATE golarion_play)
     add_test(NAME play_admission_test COMMAND play_admission_test)
     set_tests_properties(play_admission_test PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR} TIMEOUT 40)
@@ -115,6 +137,7 @@ if(BUILD_TESTING)
     add_test(NAME play_session_code_test COMMAND play_session_code_test)
 
     add_executable(play_hosting_test tests/hosting_test.cpp)
+    target_include_directories(play_hosting_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(play_hosting_test PRIVATE golarion_play)
     add_test(NAME play_hosting_test COMMAND play_hosting_test)
     set_tests_properties(play_hosting_test PROPERTIES TIMEOUT 20)

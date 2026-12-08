@@ -1,11 +1,13 @@
 #pragma once
 
+#include "golarion/play/campaign_library.hpp"
 #include "golarion/play/server_protocol.hpp"
 #include "golarion/play/resource_manager.hpp"
 #include "golarion/play/permission_manager.hpp"
 #include "golarion/play/session_data.hpp"
 #include "golarion/play/session_view.hpp"
 #include "golarion/play/sheet_manager.hpp"
+#include "golarion/play/room_manager.hpp"
 
 #include <cstdint>
 #include <filesystem>
@@ -48,6 +50,8 @@ namespace golarion::play
         ResourceManager resourceManager_;
         ServerProtocol protocolManager_;
         PermissionManager permissionManager_;
+        CampaignLibrary campaignLibrary_;
         SheetManager sheetManager_;
+        RoomManager roomManager_;
     };
 }

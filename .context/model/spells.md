@@ -214,7 +214,7 @@ Spellcastings owns source-keyed failure rules shared by prepared, spontaneous an
 
 Catalog effects use `arcaneFailureContribution` (0–100 points), `arcaneFailureAdjustment` (signed percentage points), or `arcaneFailureExemption`. Optional `castingClass` limits a rule to the active spell list. A contribution can specify its `armorCategory`. On an adjustment or exemption, `armorCategory` and/or the source-owned `contributionId` select individual contributions. With neither selector the rule applies to the total. Each adjusted contribution has a floor of zero; the final total is bounded to 0–100. These rules follow the normal lifetime and serialization of their source.
 
-The desktop asks the local sheet for a read-only preview using the selected slot, conversion, preparation and metamagic. Only arcane lists with a required somatic component incur failure. A spell permitting a verbal alternative can use it, and Still Spell removes the somatic requirement. The preview does not spend resources, roll dice or alter cast resolution.
+The desktop asks the local sheet or session replica for a read-only preview using the selected slot, conversion, preparation and metamagic. Only arcane lists with a required somatic component incur failure. A spell permitting a verbal alternative can use it, and Still Spell removes the somatic requirement. The preview does not spend resources, roll dice or alter cast resolution.
 
 ## At-will cantrips and orisons
 

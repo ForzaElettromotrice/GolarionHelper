@@ -45,8 +45,12 @@ namespace golarion::play
 
         void add_command(std::string_view name, CommandRequirements requirements, CommandCallback callback);
         nlohmann::json dispatch(std::string_view name, const CommandContext &context, const nlohmann::json &payload) const;
-        void setSheetListProvider(std::function<nlohmann::json(const UserId &)> provider);
+        void setSheetListProvider(std::function<nlohmann::json(const UserId &)> provider, std::function<void(const UserId &)> releaseUser = {}, std::function<void()> flushUpdates = {});
         void publishSheetLists() noexcept;
+        using RoomListProjection = std::function<nlohmann::json(const UserId &)>;
+        using RoomListProvider = std::function<RoomListProjection(const ParticipantsSnapshot &)>;
+        void setRoomListProvider(RoomListProvider provider);
+        void publishRoomLists() noexcept;
         UserToken issueHostConnectionToken();
         bool sendEvent(const UserId &userId, std::string_view name, const nlohmann::json &payload);
 
@@ -125,7 +129,11 @@ namespace golarion::play
         std::unordered_map<std::string, Command> commands_;
         mutable std::mutex connectionsMutex_;
         std::function<nlohmann::json(const UserId &)> sheetListProvider_;
-        struct Peer { std::optional<UserId> userId; bool loopback; nlohmann::json lastSheetList = nullptr; };
+        std::function<void(const UserId &)> releaseUserSheets_;
+        std::function<void()> flushSheetUpdates_;
+        RoomListProvider roomListProvider_;
+        struct Peer { std::optional<UserId> userId; bool loopback; nlohmann::json lastSheetList = nullptr, lastRoomList = nullptr; };
+        void publishLists(std::string_view event, const std::function<nlohmann::json(const UserId &)> &provider, nlohmann::json Peer::*cache) noexcept;
         std::unordered_map<ConnectionId, Peer> connections_;
         std::unordered_map<UserId, ConnectionId> activeConnections_;
         ConnectionId nextConnectionId_ = 1;

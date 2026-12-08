@@ -1,6 +1,7 @@
 #include "socket_support.hpp"
 #include "golarion/play/session_client.hpp"
 #include "golarion/play/session_server.hpp"
+#include "protocol.hpp"
 
 #include <array>
 #include <atomic>
@@ -288,7 +289,7 @@ namespace
                 detail::configureSocket(peer.get());
                 std::uint32_t size = 0;
                 for (const auto byte : readExact(peer, 4)) size = (size << 8) | byte;
-                check(size > 0 && size <= 65536, "client sent an invalid frame size");
+                check(size > 0 && size <= detail::MaximumFrameBytes, "client sent an invalid frame size");
                 const auto document = readExact(peer, size);
                 const auto request = Json::parse(document.begin(), document.end());
                 check(request.at("version") == 4 && request.at("requestId").is_string(), "client sent an invalid envelope");
@@ -400,7 +401,7 @@ namespace
             check(client.getClientState().state == ClientConnectionState::Disconnected, "invalid reply left client admitted");
             bad.finish();
         }
-        ScriptedHost oversized([](const auto &socket, const Json &) { writeBytes(socket, {0, 1, 0, 1}); });
+        ScriptedHost oversized([](const auto &socket, const Json &) { writeBytes(socket, {0, 0x20, 0, 1}); });
         checkRejected(client.joinSession("127.0.0.1", oversized.port(), SessionCode("A7K2Q")), ProtocolErrorCode::InvalidRequest);
         oversized.finish();
     }
@@ -476,10 +477,10 @@ namespace
         ScriptedHost maximum([&](const auto &socket, const Json &request)
         {
             auto reply = accepted(request);
-            const auto length = 65536 - reply.dump().size() + 5;
+            const auto length = detail::MaximumFrameBytes - reply.dump().size() + 5;
             reply["payload"]["result"]["userId"] = std::string(length, 'u');
             const auto text = reply.dump();
-            check(text.size() == 65536, "maximum frame was not constructed at the protocol boundary");
+            check(text.size() == detail::MaximumFrameBytes, "maximum frame was not constructed at the protocol boundary");
             expectedLength.set_value(length);
             writeBytes(socket, rawFrame(text));
         });

@@ -12,9 +12,38 @@ Frame {
     readonly property bool ready: tree.folders !== undefined
     property var collapsed: []
     property string destination: ""
+    property string contextSheetId: ""
+    property var selectedEntry: null
+    readonly property var contextSheet: contextSheetId ? (tree.sheets ?? []).find(s => s.id === contextSheetId) : null
     property bool creatingFolder: false
+    property Item draggedRow: null
+    readonly property Item dropTarget: draggedRow ? targetAt(draggedRow.pointer) : null
+    readonly property var folderParents: new Map((tree.folders ?? []).map(f => [f.id, f.parentId || ""]))
 
     padding: 12
+
+    function canMoveTo(folderId) {
+        if (!draggedRow || !controller.canManageSheets || draggedRow.modelData.parentId === folderId) return false
+        for (let ancestor = folderId; ancestor; ancestor = folderParents.get(ancestor))
+            if (ancestor === draggedRow.modelData.id) return false
+        return true
+    }
+
+    function targetAt(position) {
+        if (rootHeading.contains(rootHeading.mapFromItem(null, position)))
+            return canMoveTo("") ? rootHeading : null
+        const pos = treeRows.mapFromItem(null, position)
+        const target = treeRows.childAt(pos.x, pos.y)
+        return target?.modelData?.folder && canMoveTo(target.modelData.id) ? target : null
+    }
+
+    component DropHighlight: Rectangle {
+        anchors.fill: parent
+        visible: panel.dropTarget === parent
+        color: "#2052768e"
+        border.color: "#52768e"
+        radius: 3
+    }
 
     function visibleRows() {
         const children = new Map()
@@ -28,20 +57,30 @@ Frame {
         for (const entries of children.values())
             entries.sort((a, b) => Number(b.folder) - Number(a.folder) || a.name.localeCompare(b.name))
         const rows = []
-        function visit(parentId, depth) {
-            for (const entry of children.get(parentId) || []) {
-                entry.depth = depth
+        function visit(parentId, ancestorBranches) {
+            const siblings = children.get(parentId) || []
+            for (let i = 0; i < siblings.length; ++i) {
+                const entry = siblings[i]
+                entry.branches = ancestorBranches.concat(i + 1 < siblings.length)
                 rows.push(entry)
-                if (entry.folder && panel.collapsed.indexOf(entry.id) < 0) visit(entry.id, depth + 1)
+                if (entry.folder && panel.collapsed.indexOf(entry.id) < 0) visit(entry.id, entry.branches)
             }
         }
-        visit("", 0)
+        visit("", [])
         return rows
     }
 
     contentItem: ColumnLayout {
         spacing: 6
-        Label { text: qsTr("Schede della partita"); font.weight: Font.DemiBold }
+        Label {
+            id: rootHeading
+            objectName: "sheetTreeRoot"
+            Layout.fillWidth: true
+            padding: 4
+            text: qsTr("Schede della partita · Cartella principale")
+            font.weight: Font.DemiBold
+            DropHighlight {}
+        }
         Label {
             visible: !panel.ready || rows.count === 0
             text: panel.ready ? qsTr("Nessuna scheda o cartella visibile.") : qsTr("In attesa dell’elenco…")
@@ -56,26 +95,68 @@ Frame {
                     id: row
                     objectName: "sessionTreeRow"
                     required property var modelData
+                    readonly property point pointer: drag.centroid.scenePosition
                     width: treeRows.width
-                    leftPadding: 6 + modelData.depth * 18
+                    leftPadding: 8 + modelData.branches.length * 22
+                    Repeater {
+                        model: row.modelData.branches
+                        Rectangle {
+                            required property int index
+                            required property bool modelData
+                            x: 12 + index * 22
+                            width: 1
+                            visible: modelData || index === row.modelData.branches.length - 1
+                            height: modelData ? row.height : Math.floor(row.height / 2) + 1
+                            color: "#a9afb3"
+                        }
+                    }
+                    Rectangle {
+                        x: row.leftPadding - 18
+                        y: Math.floor(row.height / 2)
+                        width: 12; height: 1; color: "#a9afb3"
+                    }
                     text: (modelData.folder ? (panel.collapsed.includes(modelData.id) ? "▸  " : "▾  ") : "") + modelData.name
                     font.weight: modelData.folder ? Font.DemiBold : Font.Normal
                     onClicked: {
-                        if (!modelData.folder) return
+                        if (!modelData.folder) { panel.controller.openSessionSheet(modelData.id); return }
                         const id = modelData.id
                         panel.collapsed = panel.collapsed.includes(id) ? panel.collapsed.filter(x => x !== id) : panel.collapsed.concat([id])
                     }
                     contentItem: Label { text: row.text; font: row.font; textFormat: Text.PlainText; elide: Text.ElideRight }
+                    DropHighlight {}
+                    DragHandler {
+                        id: drag
+                        enabled: panel.controller.canManageSheets
+                        target: null
+                        acceptedButtons: Qt.LeftButton
+                        onGrabChanged: (transition, point) => {
+                            if (transition === PointerDevice.GrabExclusive) {
+                                panel.draggedRow = row
+                            } else if (panel.draggedRow === row && transition === PointerDevice.UngrabExclusive) {
+                                const target = panel.targetAt(point.scenePosition)
+                                if (target) panel.controller.moveSessionEntry(row.modelData.id, target === rootHeading ? "" : target.modelData.id)
+                                panel.draggedRow = null
+                            } else if (panel.draggedRow === row && transition === PointerDevice.CancelGrabExclusive) {
+                                panel.draggedRow = null
+                            }
+                        }
+                    }
                 }
             }
         }
-        Label {
-            visible: panel.ready && panel.controller.canManageSheets
-            text: qsTr("Clic destro per creare una scheda o una cartella.")
-            font.italic: true
-            wrapMode: Text.WordWrap
-            Layout.fillWidth: true
-        }
+    }
+
+    Label {
+        parent: Overlay.overlay
+        visible: !!panel.draggedRow
+        readonly property point pointer: visible && parent ? parent.mapFromItem(null, panel.draggedRow.pointer) : Qt.point(0, 0)
+        x: pointer.x + 12
+        y: pointer.y + 10
+        z: 1
+        padding: 6
+        text: panel.draggedRow?.modelData.name ?? ""
+        textFormat: Text.PlainText
+        background: Rectangle { radius: 4; color: "#fafbfc"; border.color: "#52768e" }
     }
 
     TapHandler {
@@ -85,16 +166,44 @@ Frame {
         onTapped: (point, button) => {
             const pos = treeRows.mapFromItem(panel, point.position)
             const row = treeRows.childAt(pos.x, pos.y)
-            const entry = row ? row.modelData : null
-            panel.destination = entry ? (entry.folder ? entry.id : entry.parentId) : ""
-            menu.popup()
+            const entry = row?.modelData
+            panel.selectedEntry = entry ?? null
+            if (entry && !entry.folder) {
+                panel.contextSheetId = entry.id
+                sheetMenu.popup()
+            } else if (entry?.folder || rootHeading.contains(rootHeading.mapFromItem(panel, point.position))) {
+                panel.contextSheetId = ""
+                panel.destination = entry?.id ?? ""
+                folderMenu.popup()
+            }
         }
     }
     Menu {
-        id: menu
+        id: folderMenu
         objectName: "sheetCreationMenu"
         MenuItem { objectName: "createSheetAction"; text: qsTr("Nuova scheda"); onTriggered: panel.askName(false) }
-        MenuItem { text: qsTr("Nuova cartella"); onTriggered: panel.askName(true) }
+        MenuItem { objectName: "createFolderAction"; text: qsTr("Nuova cartella"); onTriggered: panel.askName(true) }
+        MenuItem {
+            objectName: "deleteSessionFolderAction"
+            text: qsTr("Elimina")
+            visible: !!panel.selectedEntry
+            enabled: visible
+            height: visible ? implicitHeight : 0
+            onTriggered: removal.open()
+        }
+    }
+    Menu {
+        id: sheetMenu
+        objectName: "sheetActionsMenu"
+        MenuItem {
+            objectName: "editSheetAccessAction"
+            text: qsTr("Modifica accesso")
+            visible: panel.controller.canManageSheets && !!panel.contextSheet
+            enabled: visible
+            height: visible ? implicitHeight : 0
+            onTriggered: if (visible) accessDialog.open()
+        }
+        MenuItem { text: qsTr("Elimina"); onTriggered: removal.open() }
     }
     function askName(folder) {
         if (!controller.canManageSheets) return
@@ -105,7 +214,32 @@ Frame {
     Connections {
         target: panel.controller
         function onCanManageSheetsChanged() {
-            if (!panel.controller.canManageSheets) { menu.close(); prompt.close() }
+            if (!panel.controller.canManageSheets) { folderMenu.close(); sheetMenu.close(); prompt.close(); removal.close() }
+        }
+    }
+    SheetAccessDialog {
+        id: accessDialog
+        controller: panel.controller
+        sheet: panel.contextSheet
+    }
+    Dialog {
+        id: removal
+        objectName: "deleteEntryDialog"
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(380, parent.width - 24)
+        modal: true
+        title: panel.selectedEntry?.folder ? qsTr("Elimina cartella") : qsTr("Elimina scheda")
+        standardButtons: Dialog.Yes | Dialog.Cancel
+        onOpened: standardButton(Dialog.Cancel).forceActiveFocus()
+        onAccepted: if (panel.controller.canManageSheets && panel.selectedEntry)
+                        panel.controller.deleteSessionEntry(panel.selectedEntry.id, panel.selectedEntry.folder)
+        Label {
+            width: parent.width
+            wrapMode: Text.WordWrap
+            textFormat: Text.PlainText
+            text: panel.selectedEntry?.folder ? qsTr("Eliminare «%1» e tutte le schede e sottocartelle che contiene?").arg(panel.selectedEntry.name)
+                                              : qsTr("Eliminare la scheda «%1»?").arg(panel.selectedEntry?.name ?? "")
         }
     }
     Dialog {

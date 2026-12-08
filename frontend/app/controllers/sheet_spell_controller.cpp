@@ -1,9 +1,11 @@
 #include "sheet_controller.hpp"
 #include "sheet_modifier_snapshot.hpp"
+#include "session_changes.hpp"
 
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/character/spell_definition_manager.hpp"
 #include "golarion/character/spell_cast_result_json.hpp"
+#include "golarion/play/client_sheet_replica.hpp"
 
 #include <QJsonDocument>
 #include <algorithm>
@@ -251,9 +253,9 @@ QVariantMap SheetController::grantedSpellSnapshot(const golarion::CharacterSheet
 
 void SheetController::spellCommand(SpellCommand command, const QString &castingId, const QVariantMap &input)
 {
-    if (!sheet_) return;
+    if (!sheet_ && !sessionWritable_) return;
     QString error;
-    castOutcome_ = {{"lastCast", QVariantMap{}}};
+    if (sheet_) castOutcome_ = {{"lastCast", QVariantMap{}}};
     try
     {
         const auto id = castingId.toStdString();
@@ -261,34 +263,44 @@ void SheetController::spellCommand(SpellCommand command, const QString &castingI
         const auto slot = [&] { return slotId(input.value("slot").toMap()); };
         auto metamagic = applications(input.value("metamagic").toList());
         std::optional<golarion::SpellCastResult> cast;
-        switch (command)
+        auto execute = [&](auto &target) {
+            switch (command)
+            {
+            case Prepare: {
+                std::vector<golarion::SpellSlotId> slots;
+                for (const auto &entry : input.value("slots").toList()) slots.push_back(slotId(entry.toMap()));
+                target.prepareSpell(id, slots, {spellId, std::move(metamagic)});
+                break;
+            }
+            case PrepareFlexible: target.prepareFlexibleSpell(id, slot(), {spellId, std::move(metamagic)}); break;
+            case ConsumePrepared: cast = target.consumePreparedSpell(id, slot(), std::get<golarion::PreparedSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
+            case CastCantrip: cast = target.castCantrip(id, {spellId, std::move(metamagic)}); break;
+            case ConsumeSpontaneous: cast = target.consumeSpontaneousSpell(id, slot(), std::get<golarion::SpontaneousSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
+            case CastFlexibleCantrip: cast = target.castFlexibleCantrip(id, std::get<golarion::FlexibleSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
+            case ConsumeFlexible: cast = target.consumeFlexibleSpell(id, slot(), std::get<golarion::FlexibleSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
+            case ClearSlot: target.clearSpellSlot(id, slot()); break;
+            case ClearPreparation: target.clearFlexiblePreparation(id, slot()); break;
+            case ResetSlots: target.resetSpellSlots(id); break;
+            case AddToRepertoire: target.addSpellToRepertoire(id, spellId); break;
+            case SelectRepertoire:
+                target.selectRepertoireSpell(id, {input.value("quotaId").toString().toStdString(), input.value("spellLevel").toInt(), spellId});
+                break;
+            case RemoveRepertoireSelection:
+                target.removeRepertoireSelection(id, {input.value("quotaId").toString().toStdString(), input.value("spellLevel").toInt(), spellId});
+                break;
+            case RemoveFromRepertoire: target.removeSpellFromRepertoire(id, spellId); break;
+            case ConsumeGranted: cast = target.consumeGrantedSpell(id); break;
+            default: throw std::invalid_argument("unknown spell command");
+            }
+        };
+        if (!sheet_)
         {
-        case Prepare: {
-            std::vector<golarion::SpellSlotId> slots;
-            for (const auto &entry : input.value("slots").toList()) slots.push_back(slotId(entry.toMap()));
-            sheet_->prepareSpell(id, slots, {spellId, std::move(metamagic)});
-            break;
+            sheet_ui::SessionChanges changes;
+            execute(changes);
+            submitChanges_(std::move(changes.actions), nullptr);
+            return;
         }
-        case PrepareFlexible: sheet_->prepareFlexibleSpell(id, slot(), {spellId, std::move(metamagic)}); break;
-        case ConsumePrepared: cast = sheet_->consumePreparedSpell(id, slot(), std::get<golarion::PreparedSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
-        case CastCantrip: cast = sheet_->castCantrip(id, {spellId, std::move(metamagic)}); break;
-        case ConsumeSpontaneous: cast = sheet_->consumeSpontaneousSpell(id, slot(), std::get<golarion::SpontaneousSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
-        case CastFlexibleCantrip: cast = sheet_->castFlexibleCantrip(id, std::get<golarion::FlexibleSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
-        case ConsumeFlexible: cast = sheet_->consumeFlexibleSpell(id, slot(), std::get<golarion::FlexibleSpellConsumptionDefinition>(consumption(command, input, std::move(metamagic)))); break;
-        case ClearSlot: sheet_->clearSpellSlot(id, slot()); break;
-        case ClearPreparation: sheet_->clearFlexiblePreparation(id, slot()); break;
-        case ResetSlots: sheet_->resetSpellSlots(id); break;
-        case AddToRepertoire: sheet_->addSpellToRepertoire(id, spellId); break;
-        case SelectRepertoire:
-            sheet_->selectRepertoireSpell(id, {input.value("quotaId").toString().toStdString(), input.value("spellLevel").toInt(), spellId});
-            break;
-        case RemoveRepertoireSelection:
-            sheet_->removeRepertoireSelection(id, {input.value("quotaId").toString().toStdString(), input.value("spellLevel").toInt(), spellId});
-            break;
-        case RemoveFromRepertoire: sheet_->removeSpellFromRepertoire(id, spellId); break;
-        case ConsumeGranted: cast = sheet_->consumeGrantedSpell(id); break;
-        default: throw std::invalid_argument("unknown spell command");
-        }
+        execute(*sheet_);
         if (cast) castOutcome_ = {{"lastCast", castSnapshot(golarion::spellCastResultToJson(*cast))}};
     }
     catch (const golarion::SpellCastExportError &) { castOutcome_ = failedExportOutcome(); }
@@ -297,22 +309,41 @@ void SheetController::spellCommand(SpellCommand command, const QString &castingI
         error = tr("Impossibile eseguire l’operazione. Controlla gli slot, il repertorio e gli utilizzi disponibili.");
     }
     // An export error can occur after spending a slot or charges.
-    publish(true, std::move(error));
+    if (sheet_) publish(true, std::move(error));
+    else setErrorMessage(std::move(error));
+}
+
+void SheetController::presentSessionUpdateResults(const nlohmann::json &results)
+{
+    // The spells panel shows the most recent cast; ordinary confirmations leave it alone.
+    for (auto it = results.rbegin(); it != results.rend(); ++it)
+    {
+        if (it->contains("spellCast")) castOutcome_ = {{"lastCast", castSnapshot(it->at("spellCast"))}};
+        else if (it->value("spellCastError", "") == "exportFailed") castOutcome_ = failedExportOutcome();
+        else continue;
+        if (lastCast_ != castOutcome_)
+        {
+            lastCast_ = castOutcome_;
+            Q_EMIT lastCastChanged();
+        }
+        break;
+    }
 }
 
 int SheetController::spellPreparationCount(const QString &castingId, const QVariantMap &slot, const QString &spellId, const QVariantList &metamagic)
 {
     try
     {
-        return sheet_ ? sheet_->spellPreparationSlotCount(castingId.toStdString(), slotId(slot),
-            {spellId.toStdString(), applications(metamagic)}) : 0;
+        const auto count = [&](auto &model) { return model.spellPreparationSlotCount(castingId.toStdString(), slotId(slot),
+            {spellId.toStdString(), applications(metamagic)}); };
+        return sheet_ ? count(*sheet_) : sessionReplica_ ? count(*sessionReplica_) : 0;
     }
     catch (const std::exception &) { return 0; }
 }
 
 QVariantMap SheetController::spellPreview(SpellCommand command, const QString &castingId, const QVariantMap &slot, const QVariantMap &input)
 {
-    if (!sheet_) return {};
+    if (!sheet_ && !sessionReplica_) return {};
     try
     {
         const auto validate = [&](auto &model) {
@@ -323,7 +354,7 @@ QVariantMap SheetController::spellPreview(SpellCommand command, const QString &c
                 return model.previewCantrip(castingId.toStdString(), {input.value("spellId").toString().toStdString(), std::move(metamagic)});
             return model.previewSpellConsumption(castingId.toStdString(), slotId(slot), consumption(command, input, std::move(metamagic)));
         };
-        const auto preview = validate(*sheet_);
+        const auto preview = sheet_ ? validate(*sheet_) : validate(*sessionReplica_);
         QVariantMap result{{"failurePercent", preview.failurePercent}};
         if (preview.spellPenetration) result.insert("spellPenetration", castSnapshot(golarion::spellPenetrationCheckToJson(*preview.spellPenetration)));
         if (preview.concentration) result.insert("concentration", castSnapshot(golarion::concentrationCheckToJson(*preview.concentration)));
@@ -345,7 +376,7 @@ QVariantList SheetController::spellConversionOptions(const QString &castingId, c
     try
     {
         const auto casting = castingId.toStdString();
-        if (!sheet_ || !sheet_->hasSpellConversions(casting)) return result;
+        if (!(sheet_ ? sheet_->hasSpellConversions(casting) : sessionReplica_ && sessionReplica_->hasSpellConversions(casting))) return result;
         for (const auto &entry : spellCatalogData_.value("catalog").toList())
         {
             const auto id = entry.toMap().value("id");

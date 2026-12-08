@@ -1,4 +1,5 @@
 #include "host_client.hpp"
+#include "client_wire.hpp"
 #include "socket_support.hpp"
 #include "protocol.hpp"
 #include "golarion/play/session_client.hpp"
@@ -80,7 +81,8 @@ namespace
         check(denied && !host.getUserId(remote), "remote peer accepted a host credential");
         host.closeConnection(remote);
         check(!host.resolveUserToken(token.value()), "host credential entered the persistent token registry");
-        SessionClient local;
+        ResourceManager localResources;
+        ClientProtocol local(localResources);
         const auto admitted = completed(local.resumeSession("127.0.0.1", port, code, token));
         check(admitted.userId == "actual-host" && admitted.permissions == PermissionSet::all() && !admitted.userToken, "host admission changed identity");
         SessionClient second;
@@ -117,36 +119,38 @@ namespace
         host.protocol.add_command("no-flags", PermissionSet{}, [](const auto &context, const auto &) { return Json(*context.userId); });
         host.protocol.saveIdentityState(directory.path / "identities.json");
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
-        SessionClient local;
+        ResourceManager localResources;
+        ClientProtocol local(localResources);
         test::connectHost(local, host.protocol, port);
-        SessionClient client;
+        ResourceManager clientResources;
+        ClientProtocol client(clientResources);
         const auto user = completed(client.joinSession("127.0.0.1", port, SessionCode(host.protocol.getSessionCode())));
-        check(completed(client.sendCommand("echo", {{"value", 5}, {"userId", "actual-host"}, {"permissions", 63}})).at("actor") == user.userId, "payload changed the authenticated actor");
-        rejected(client.sendCommand("privileged", Json::object()), ProtocolErrorCode::Forbidden);
+        check(completed(ClientWire::request(client, "echo", {{"value", 5}, {"userId", "actual-host"}, {"permissions", 63}})).at("actor") == user.userId, "payload changed the authenticated actor");
+        rejected(ClientWire::request(client, "privileged", Json::object()), ProtocolErrorCode::Forbidden);
         host.permissions.applyPreset("actual-host", user.userId, PermissionPreset::Master);
-        check(completed(client.sendCommand("privileged", Json::object())) == Json::array({true, nullptr, 4}), "current permissions or array result was lost");
+        check(completed(ClientWire::request(client, "privileged", Json::object())) == Json::array({true, nullptr, 4}), "current permissions or array result was lost");
         host.permissions.applyPreset("actual-host", user.userId, PermissionPreset::Player);
-        rejected(client.sendCommand("privileged", Json::object()), ProtocolErrorCode::Forbidden);
-        rejected(client.sendCommand("unknown", Json::object()), ProtocolErrorCode::UnknownCommand);
-        rejected(client.sendCommand("failure", Json::object()), ProtocolErrorCode::CommandFailed);
-        rejected(client.sendCommand("session.join", {{"sessionCode", host.protocol.getSessionCode()}}), ProtocolErrorCode::AlreadyAdmitted);
-        check(completed(client.sendCommand("null", Json::object())).is_null(), "null command result was lost");
+        rejected(ClientWire::request(client, "privileged", Json::object()), ProtocolErrorCode::Forbidden);
+        rejected(ClientWire::request(client, "unknown", Json::object()), ProtocolErrorCode::UnknownCommand);
+        rejected(ClientWire::request(client, "failure", Json::object()), ProtocolErrorCode::CommandFailed);
+        rejected(ClientWire::request(client, "session.join", {{"sessionCode", host.protocol.getSessionCode()}}), ProtocolErrorCode::AlreadyAdmitted);
+        check(completed(ClientWire::request(client, "null", Json::object())).is_null(), "null command result was lost");
         for (const auto flag : {Permission::Permission1, Permission::Permission2, Permission::Permission3}) host.permissions.updatePermissions("actual-host", user.userId, PermissionSet{}, flag);
-        check(completed(client.sendCommand("no-flags", Json::object())) == user.userId, "authenticated empty-permission user could not execute an empty requirement");
-        rejected(client.sendCommand("echo", {{"value", 9}}), ProtocolErrorCode::Forbidden);
+        check(completed(ClientWire::request(client, "no-flags", Json::object())) == user.userId, "authenticated empty-permission user could not execute an empty requirement");
+        rejected(ClientWire::request(client, "echo", {{"value", 9}}), ProtocolErrorCode::Forbidden);
         host.protocol.saveIdentityState(directory.path / "identities.json");
         client.disconnectFromHost();
         const auto resumedEmpty = completed(client.resumeSession("127.0.0.1", port, SessionCode(host.protocol.getSessionCode()), *user.userToken));
         check(resumedEmpty.permissions == PermissionSet{} && client.getClientState().permissions == PermissionSet{}, "zero mask was mistaken for missing identity or public access");
         host.permissions.applyPreset("actual-host", user.userId, PermissionPreset::Player);
-        check(rejects<ProtocolError>([&] { client.sendCommand("echo", Json::array()); }), "non-object client payload accepted");
-        check(rejects<std::invalid_argument>([&] { client.sendCommand("echo", {{"value", std::string(65536, 'x')}}); }), "oversized command accepted");
+        check(rejects<ProtocolError>([&] { ClientWire::request(client, "echo", Json::array()); }), "non-object client payload accepted");
+        check(rejects<std::invalid_argument>([&] { ClientWire::request(client, "echo", {{"value", std::string(detail::MaximumFrameBytes, 'x')}}); }), "oversized command accepted");
 
         std::vector<std::future<Json>> requests;
         for (int i = 0; i < 20; ++i)
         {
-            requests.push_back(client.sendCommand("echo", {{"value", i}}));
-            requests.push_back(local.sendCommand("echo", {{"value", i}}));
+            requests.push_back(ClientWire::request(client, "echo", {{"value", i}}));
+            requests.push_back(ClientWire::request(local, "echo", {{"value", i}}));
         }
         std::set<int> seen;
         for (std::size_t i = 0; i < requests.size(); ++i)
@@ -164,13 +168,13 @@ namespace
                 for (int item = 0; item < 4; ++item)
                 {
                     const int value = sender * 4 + item;
-                    check(completed(client.sendCommand("echo", {{"value", value}})).at("value") == value, "concurrent submission lost a response");
+                    check(completed(ClientWire::request(client, "echo", {{"value", value}})).at("value") == value, "concurrent submission lost a response");
                 }
             }));
         }
         for (auto &sender : senders) completed(std::move(sender));
         client.disconnectFromHost();
-        check(rejects<std::logic_error>([&] { client.sendCommand("echo", {{"value", 1}}); }), "disconnected client reused the socket");
+        check(rejects<std::logic_error>([&] { ClientWire::request(client, "echo", {{"value", 1}}); }), "disconnected client reused the socket");
         host.protocol.stopHosting();
     }
 
@@ -192,13 +196,15 @@ namespace
         host.protocol.saveIdentityState(directory.path / "identities.json");
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
         const SessionCode code(host.protocol.getSessionCode());
-        SessionClient client;
+        ResourceManager clientResources;
+        ClientProtocol client(clientResources);
         const auto user = completed(client.joinSession("127.0.0.1", port, code));
-        SessionClient hostClient;
+        ResourceManager hostClientResources;
+        ClientProtocol hostClient(hostClientResources);
         test::connectHost(hostClient, host.protocol, port);
-        auto local = hostClient.sendCommand("block", Json::object());
+        auto local = ClientWire::request(hostClient, "block", Json::object());
         check(entered.get_future().wait_for(2s) == std::future_status::ready, "blocking command did not start");
-        auto remote = client.sendCommand("remote", Json::object());
+        auto remote = ClientWire::request(client, "remote", Json::object());
         std::this_thread::sleep_for(100ms);
         std::promise<void> stopping;
         auto stopped = std::async(std::launch::async, [&] { stopping.set_value(); host.protocol.stopHosting(); });
@@ -212,7 +218,7 @@ namespace
         check(rejects<std::system_error>([&] { completed(std::move(remote)); }), "host stop left a pending client request");
         host.protocol.startHosting("127.0.0.1", port);
         check(completed(client.resumeSession("127.0.0.1", port, code, *user.userToken)).userId == user.userId, "resume failed after stop");
-        check(completed(client.sendCommand("remote", Json::object())) == 1, "new connection reused an old pending request");
+        check(completed(ClientWire::request(client, "remote", Json::object())) == 1, "new connection reused an old pending request");
     }
 
     bool ready(const detail::Socket &socket, bool writing, Clock::time_point deadline)
@@ -325,11 +331,12 @@ namespace
             std::this_thread::sleep_for(10ms);
             writeBytes(peer, {bytes.begin() + 2, bytes.end()});
         });
-        SessionClient client;
+        ResourceManager clientResources;
+        ClientProtocol client(clientResources);
         completed(client.joinSession("127.0.0.1", server.port(), SessionCode("A7K2Q")));
         const std::array<Json, 3> values{Json(nullptr), Json::array({1, "x"}), Json("text")};
         std::vector<std::future<Json>> requests;
-        for (const auto &value : values) requests.push_back(client.sendCommand("echo", {{"value", value}}));
+        for (const auto &value : values) requests.push_back(ClientWire::request(client, "echo", {{"value", value}}));
         for (std::size_t i = 0; i < values.size(); ++i) check(completed(std::move(requests[i])) == values[i], "out-of-order reply lost correlation");
         server.finish();
     }
@@ -354,10 +361,11 @@ namespace
                 good.insert(good.end(), bytes.begin(), bytes.end());
                 writeBytes(peer, good);
             });
-            SessionClient client;
+            ResourceManager clientResources;
+            ClientProtocol client(clientResources);
             completed(client.joinSession("127.0.0.1", server.port(), SessionCode("A7K2Q")));
-            auto first = client.sendCommand("echo", Json::object());
-            auto second = client.sendCommand("echo", Json::object());
+            auto first = ClientWire::request(client, "echo", Json::object());
+            auto second = ClientWire::request(client, "echo", Json::object());
             check(completed(std::move(first)) == 12, "later invalid data discarded a completed response");
             rejected(std::move(second), ProtocolErrorCode::InvalidRequest);
             check(client.getClientState().state == ClientConnectionState::Disconnected, "malformed response kept the connection active");
@@ -378,11 +386,12 @@ namespace
                 const auto deadline = Clock::now() + 8s;
                 while (!stop && Clock::now() < deadline) std::this_thread::sleep_for(5ms);
             });
-            auto client = std::make_unique<SessionClient>();
+            ResourceManager resources;
+            auto client = std::make_unique<ClientProtocol>(resources);
             completed(client->joinSession("127.0.0.1", server.port(), SessionCode("A7K2Q")));
             std::vector<std::future<Json>> requests;
-            for (int i = 0; i < (action == 3 ? 1 : 64); ++i) requests.push_back(client->sendCommand("unanswered", Json::object()));
-            if (action != 3) check(rejects<std::length_error>([&] { client->sendCommand("overflow", Json::object()); }), "client outstanding requests are unbounded");
+            for (int i = 0; i < (action == 3 ? 1 : 64); ++i) requests.push_back(ClientWire::request(*client, "unanswered", Json::object()));
+            if (action != 3) check(rejects<std::length_error>([&] { ClientWire::request(*client, "overflow", Json::object()); }), "client outstanding requests are unbounded");
             check(received.get_future().wait_for(2s) == std::future_status::ready, "client did not send the pending request");
             if (action == 0) client->disconnectFromHost();
             if (action == 1) client.reset();

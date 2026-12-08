@@ -1,4 +1,5 @@
 #include "host_client.hpp"
+#include "client_wire.hpp"
 #include "socket_support.hpp"
 #include "protocol.hpp"
 #include "golarion/play/session_client.hpp"
@@ -92,24 +93,26 @@ namespace
         {
             SessionServer host("host");
             host.registerUser("alice");
-            SessionClient local;
+            ResourceManager localResources;
+            ClientProtocol local(localResources);
             test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
-            check(mask(completed(local.sendCommand("permissions.get", Json::object())), "host") == 63, "own read requires persistence");
-            rejected(local.sendCommand("permissions.update", updatePayload("alice", Permission::Permission5, true)), ProtocolErrorCode::CommandFailed);
-            check(mask(completed(local.sendCommand("permissions.get", {{"targetUserId", "alice"}})), "alice") == 7, "missing archive changed memory");
+            check(mask(completed(ClientWire::request(local, "permissions.get", Json::object())), "host") == 63, "own read requires persistence");
+            rejected(ClientWire::request(local, "permissions.update", updatePayload("alice", Permission::Permission5, true)), ProtocolErrorCode::CommandFailed);
+            check(mask(completed(ClientWire::request(local, "permissions.get", {{"targetUserId", "alice"}})), "alice") == 7, "missing archive changed memory");
             host.saveIdentityState(archive);
-            check(mask(completed(local.sendCommand("permissions.update", updatePayload("alice", Permission::Permission5, true))), "alice") == 23, "local mutation returned wrong mask");
+            check(mask(completed(ClientWire::request(local, "permissions.update", updatePayload("alice", Permission::Permission5, true))), "alice") == 23, "local mutation returned wrong mask");
             check(savedMask(archive, "alice") == 23, "local mutation did not autosave");
-            check(mask(completed(local.sendCommand("permissions.applyPreset", {{"targetUserId", "alice"}, {"preset", "master"}})), "alice") == 31, "offline preset failed");
+            check(mask(completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", "alice"}, {"preset", "master"}})), "alice") == 31, "offline preset failed");
             check(savedMask(archive, "alice") == 31, "offline preset did not autosave");
-            rejected(local.sendCommand("permissions.update", updatePayload("host", Permission::Permission1, true)), ProtocolErrorCode::Forbidden);
-            rejected(local.sendCommand("permissions.applyPreset", {{"targetUserId", "host"}, {"preset", "master"}}), ProtocolErrorCode::Forbidden);
+            rejected(ClientWire::request(local, "permissions.update", updatePayload("host", Permission::Permission1, true)), ProtocolErrorCode::Forbidden);
+            rejected(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", "host"}, {"preset", "master"}}), ProtocolErrorCode::Forbidden);
         }
         SessionServer reopened("host");
         reopened.loadIdentityState(archive);
-        SessionClient local;
+        ResourceManager localResources;
+        ClientProtocol local(localResources);
         test::connectHost(local, reopened, reopened.startHosting("127.0.0.1", 0));
-        check(mask(completed(local.sendCommand("permissions.get", {{"targetUserId", "alice"}})), "alice") == 31, "local mutation was lost on restart");
+        check(mask(completed(ClientWire::request(local, "permissions.get", {{"targetUserId", "alice"}})), "alice") == 31, "local mutation was lost on restart");
 
         ResourceManager resources;
         resources.registerFeature<int()>("identity.updateUserPermissions", [] { return 9; });
@@ -135,22 +138,23 @@ namespace
         const auto archive = directory.path / "identities.json";
         SessionServer host("host");
         host.registerUser("alice");
-        SessionClient local;
+        ResourceManager localResources;
+        ClientProtocol local(localResources);
         test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
         host.saveIdentityState(archive);
         const auto original = readText(archive);
-        rejected(local.sendCommand("permissions.setPermission", {{"targetUserId", "alice"}, {"permission", 16}, {"enabled", true}}), ProtocolErrorCode::UnknownCommand);
-        rejected(local.sendCommand("permissions.update", {{"targetUserId", "alice"}, {"permission", 16}, {"enabled", true}}), ProtocolErrorCode::InvalidRequest);
-        rejected(local.sendCommand("permissions.update", updatePayload("bad id", Permission::Permission5, true)), ProtocolErrorCode::InvalidRequest);
-        rejected(local.sendCommand("permissions.update", updatePayload("missing", Permission::Permission5, true)), ProtocolErrorCode::InvalidRequest);
+        rejected(ClientWire::request(local, "permissions.setPermission", {{"targetUserId", "alice"}, {"permission", 16}, {"enabled", true}}), ProtocolErrorCode::UnknownCommand);
+        rejected(ClientWire::request(local, "permissions.update", {{"targetUserId", "alice"}, {"permission", 16}, {"enabled", true}}), ProtocolErrorCode::InvalidRequest);
+        rejected(ClientWire::request(local, "permissions.update", updatePayload("bad id", Permission::Permission5, true)), ProtocolErrorCode::InvalidRequest);
+        rejected(ClientWire::request(local, "permissions.update", updatePayload("missing", Permission::Permission5, true)), ProtocolErrorCode::InvalidRequest);
         for (const auto &preset : std::array<Json, 6>{"Master", "unknown", 1, true, nullptr, Json::array()})
         {
-            rejected(local.sendCommand("permissions.applyPreset", {{"targetUserId", "alice"}, {"preset", preset}}), ProtocolErrorCode::InvalidRequest);
+            rejected(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", "alice"}, {"preset", preset}}), ProtocolErrorCode::InvalidRequest);
         }
-        rejected(local.sendCommand("permissions.get", {{"actorId", "host"}}), ProtocolErrorCode::InvalidRequest);
-        rejected(local.sendCommand("permissions.get", {{"targetUserId", ""}}), ProtocolErrorCode::InvalidRequest);
-        rejected(local.sendCommand("permissions.get", {{"targetUserId", 1}}), ProtocolErrorCode::InvalidRequest);
-        rejected(local.sendCommand("permissions.get", {{"targetUserId", "missing"}}), ProtocolErrorCode::InvalidRequest);
+        rejected(ClientWire::request(local, "permissions.get", {{"actorId", "host"}}), ProtocolErrorCode::InvalidRequest);
+        rejected(ClientWire::request(local, "permissions.get", {{"targetUserId", ""}}), ProtocolErrorCode::InvalidRequest);
+        rejected(ClientWire::request(local, "permissions.get", {{"targetUserId", 1}}), ProtocolErrorCode::InvalidRequest);
+        rejected(ClientWire::request(local, "permissions.get", {{"targetUserId", "missing"}}), ProtocolErrorCode::InvalidRequest);
         for (const auto &payload : std::vector<Json>{
             {{"targetUserId", "alice"}, {"grant", 3}, {"revoke", 2}},
             {{"targetUserId", "alice"}, {"grant", 64}, {"revoke", 0}},
@@ -160,7 +164,7 @@ namespace
             {{"targetUserId", "alice"}, {"grant", 1}, {"revoke", 0}, {"actorId", "host"}}
         })
         {
-            rejected(local.sendCommand("permissions.update", payload), ProtocolErrorCode::InvalidRequest);
+            rejected(ClientWire::request(local, "permissions.update", payload), ProtocolErrorCode::InvalidRequest);
         }
         check(readText(archive) == original && savedMask(archive, "alice") == 7, "invalid command changed persistent state");
     }
@@ -202,41 +206,45 @@ namespace
         host->saveIdentityState(archive);
         auto port = host->startHosting("127.0.0.1", 0);
         auto code = SessionCode(host->getSessionCode());
-        SessionClient local;
+        ResourceManager localResources;
+        ClientProtocol local(localResources);
         test::connectHost(local, *host, port);
         pendingPeerCannotReadPermissions(port);
-        SessionClient delegate;
-        SessionClient target;
-        SessionClient player;
+        ResourceManager delegateResources;
+        ClientProtocol delegate(delegateResources);
+        ResourceManager targetResources;
+        ClientProtocol target(targetResources);
+        ResourceManager playerResources;
+        ClientProtocol player(playerResources);
         const auto a = completed(delegate.joinSession("127.0.0.1", port, code));
         const auto b = completed(target.joinSession("127.0.0.1", port, code));
         const auto c = completed(player.joinSession("127.0.0.1", port, code));
-        const auto read = [&](SessionClient &client, const UserId &id) { return client.sendCommand("permissions.get", {{"targetUserId", id}}); };
-        check(mask(completed(delegate.sendCommand("permissions.get", Json::object())), a.userId) == 7, "own read failed");
+        const auto read = [&](ClientProtocol &client, const UserId &id) { return ClientWire::request(client, "permissions.get", {{"targetUserId", id}}); };
+        check(mask(completed(ClientWire::request(delegate, "permissions.get", Json::object())), a.userId) == 7, "own read failed");
         rejected(read(player, a.userId), ProtocolErrorCode::Forbidden);
-        rejected(player.sendCommand("permissions.update", updatePayload(b.userId, Permission::Permission5, true)), ProtocolErrorCode::Forbidden);
-        completed(local.sendCommand("permissions.update", updatePayload(a.userId, Permission::ChangePermissions, true)));
+        rejected(ClientWire::request(player, "permissions.update", updatePayload(b.userId, Permission::Permission5, true)), ProtocolErrorCode::Forbidden);
+        completed(ClientWire::request(local, "permissions.update", updatePayload(a.userId, Permission::ChangePermissions, true)));
         check(mask(completed(read(delegate, a.userId)), a.userId) == 39 && savedMask(archive, a.userId) == 39, "delegation was not effective and saved");
         check(delegate.getClientState().state == ClientConnectionState::Connected, "permission synchronization disconnected the delegate");
         check(mask(completed(read(delegate, b.userId)), b.userId) == 7, "delegate cannot read another user's permissions");
-        completed(local.sendCommand("permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "spectator"}}));
-        completed(local.sendCommand("permissions.update", updatePayload(b.userId, Permission::Permission1, false)));
-        check(mask(completed(target.sendCommand("permissions.get", Json::object())), b.userId) == 0, "authenticated zero-mask user cannot read its permissions");
-        check(mask(completed(delegate.sendCommand("permissions.update", updatePayload(b.userId, Permission::Permission5, true))), b.userId) == 16, "delegate mutation failed");
-        completed(delegate.sendCommand("permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}));
+        completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "spectator"}}));
+        completed(ClientWire::request(local, "permissions.update", updatePayload(b.userId, Permission::Permission1, false)));
+        check(mask(completed(ClientWire::request(target, "permissions.get", Json::object())), b.userId) == 0, "authenticated zero-mask user cannot read its permissions");
+        check(mask(completed(ClientWire::request(delegate, "permissions.update", updatePayload(b.userId, Permission::Permission5, true))), b.userId) == 16, "delegate mutation failed");
+        completed(ClientWire::request(delegate, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}));
         check(savedMask(archive, b.userId) == 31, "remote preset was not persisted automatically");
-        rejected(delegate.sendCommand("permissions.update", updatePayload(a.userId, Permission::Permission5, true)), ProtocolErrorCode::Forbidden);
-        rejected(delegate.sendCommand("permissions.applyPreset", {{"targetUserId", a.userId}, {"preset", "master"}}), ProtocolErrorCode::Forbidden);
-        rejected(delegate.sendCommand("permissions.update", updatePayload("host", Permission::Permission1, false)), ProtocolErrorCode::Forbidden);
-        rejected(delegate.sendCommand("permissions.update", updatePayload(b.userId, Permission::ChangePermissions, true)), ProtocolErrorCode::Forbidden);
-        rejected(delegate.sendCommand("permissions.update", updatePayload(b.userId, Permission::ChangePermissions, false)), ProtocolErrorCode::Forbidden);
-        completed(local.sendCommand("permissions.update", updatePayload(b.userId, Permission::ChangePermissions, true)));
-        rejected(target.sendCommand("permissions.update", updatePayload(c.userId, Permission::ChangePermissions, true)), ProtocolErrorCode::Forbidden);
-        completed(delegate.sendCommand("permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "spectator"}}));
+        rejected(ClientWire::request(delegate, "permissions.update", updatePayload(a.userId, Permission::Permission5, true)), ProtocolErrorCode::Forbidden);
+        rejected(ClientWire::request(delegate, "permissions.applyPreset", {{"targetUserId", a.userId}, {"preset", "master"}}), ProtocolErrorCode::Forbidden);
+        rejected(ClientWire::request(delegate, "permissions.update", updatePayload("host", Permission::Permission1, false)), ProtocolErrorCode::Forbidden);
+        rejected(ClientWire::request(delegate, "permissions.update", updatePayload(b.userId, Permission::ChangePermissions, true)), ProtocolErrorCode::Forbidden);
+        rejected(ClientWire::request(delegate, "permissions.update", updatePayload(b.userId, Permission::ChangePermissions, false)), ProtocolErrorCode::Forbidden);
+        completed(ClientWire::request(local, "permissions.update", updatePayload(b.userId, Permission::ChangePermissions, true)));
+        rejected(ClientWire::request(target, "permissions.update", updatePayload(c.userId, Permission::ChangePermissions, true)), ProtocolErrorCode::Forbidden);
+        completed(ClientWire::request(delegate, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "spectator"}}));
         check(savedMask(archive, b.userId) == 33, "preset erased the target's delegation");
         const auto update = [](auto &client, const UserId &id, int grant, int revoke)
         {
-            return client.sendCommand("permissions.update", {{"targetUserId", id}, {"grant", grant}, {"revoke", revoke}});
+            return ClientWire::request(client, "permissions.update", {{"targetUserId", id}, {"grant", grant}, {"revoke", revoke}});
         };
         auto delegateUpdate = update(delegate, b.userId, 6, 1);
         auto hostUpdate = update(local, b.userId, 16, 0);
@@ -254,8 +262,8 @@ namespace
         const auto original = readText(archive);
         fs::rename(archive, backup);
         check(fs::create_directory(archive), "cannot block archive replacement");
-        rejected(delegate.sendCommand("permissions.update", updatePayload(b.userId, Permission::Permission5, true)), ProtocolErrorCode::CommandFailed);
-        rejected(local.sendCommand("permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}), ProtocolErrorCode::CommandFailed);
+        rejected(ClientWire::request(delegate, "permissions.update", updatePayload(b.userId, Permission::Permission5, true)), ProtocolErrorCode::CommandFailed);
+        rejected(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}), ProtocolErrorCode::CommandFailed);
         rejected(update(local, b.userId, 18, 33), ProtocolErrorCode::CommandFailed);
         check(mask(completed(read(delegate, b.userId)), b.userId) == 33 && readText(backup) == original, "failed storage changed memory or the original archive");
         check(fs::is_empty(archive), "failed write left an unexpected file in the blocked archive directory");
@@ -263,17 +271,17 @@ namespace
         fs::rename(backup, archive);
         check(readText(archive) == original, "restoring the test archive changed its bytes");
 
-        completed(local.sendCommand("permissions.update", updatePayload(a.userId, Permission::ChangePermissions, false)));
+        completed(ClientWire::request(local, "permissions.update", updatePayload(a.userId, Permission::ChangePermissions, false)));
         const auto afterRevocation = readText(archive);
-        rejected(delegate.sendCommand("permissions.applyPreset", {{"targetUserId", c.userId}, {"preset", "master"}}), ProtocolErrorCode::Forbidden);
+        rejected(ClientWire::request(delegate, "permissions.applyPreset", {{"targetUserId", c.userId}, {"preset", "master"}}), ProtocolErrorCode::Forbidden);
         check(readText(archive) == afterRevocation, "denied command wrote to the archive");
-        completed(local.sendCommand("permissions.update", updatePayload(a.userId, Permission::ChangePermissions, true)));
-        completed(local.sendCommand("permissions.applyPreset", {{"targetUserId", c.userId}, {"preset", "spectator"}}));
-        completed(local.sendCommand("permissions.update", updatePayload(c.userId, Permission::Permission1, false)));
+        completed(ClientWire::request(local, "permissions.update", updatePayload(a.userId, Permission::ChangePermissions, true)));
+        completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", c.userId}, {"preset", "spectator"}}));
+        completed(ClientWire::request(local, "permissions.update", updatePayload(c.userId, Permission::Permission1, false)));
         std::vector<std::future<Json>> changes;
-        changes.push_back(delegate.sendCommand("permissions.update", updatePayload(c.userId, Permission::Permission1, true)));
-        changes.push_back(delegate.sendCommand("permissions.update", updatePayload(c.userId, Permission::Permission2, true)));
-        for (const auto permission : {Permission::Permission3, Permission::ManageSheets, Permission::Permission5}) changes.push_back(local.sendCommand("permissions.update", updatePayload(c.userId, permission, true)));
+        changes.push_back(ClientWire::request(delegate, "permissions.update", updatePayload(c.userId, Permission::Permission1, true)));
+        changes.push_back(ClientWire::request(delegate, "permissions.update", updatePayload(c.userId, Permission::Permission2, true)));
+        for (const auto permission : {Permission::Permission3, Permission::ManageSheets, Permission::Permission5}) changes.push_back(ClientWire::request(local, "permissions.update", updatePayload(c.userId, permission, true)));
         for (auto &change : changes) completed(std::move(change));
         check(savedMask(archive, c.userId) == 31, "concurrent local/remote transactions lost flags");
         const auto saved = Json::parse(readText(archive));

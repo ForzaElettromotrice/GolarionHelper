@@ -30,13 +30,13 @@ Success returns the callback result unchanged inside the wrapper:
 
 Results may be objects, arrays, scalars or null. Error replies use request.rejected with exactly payload.code/message, preserving requestId when valid. The closed codes remain INVALID_REQUEST, INVALID_SESSION_CODE, INVALID_USER_TOKEN, NOT_ADMITTED, ALREADY_ADMITTED, ADMISSION_FAILED, UNKNOWN_COMMAND, FORBIDDEN and COMMAND_FAILED. Wire messages are sanitized Italian; raw callback failures are not exposed. Invalid/oversized output is converted to COMMAND_FAILED without retrying the callback. Ordinary admitted errors keep the connection open; pending errors, framing failures and stale peers close it.
 
-## Asynchronous sendCommand
+## Asynchronous client commands
 
-SessionClient::sendCommand(std::string, json) delegates and returns future<json>. Names are normalized and payloads must be objects. Invalid arguments, inactive client admission and queue limits reject synchronously; execution/transport/rejection errors complete the future exceptionally.
+SessionClient exposes domain methods returning future<json>. Their subsystems construct the wire request; the generic submission primitive is internal to the play client. Names are normalized and payloads must be objects. Invalid arguments, inactive client admission and queue limits reject synchronously; execution/transport/rejection errors complete the future exceptionally.
 
 - ClientConnection queues at most 64 outstanding requests, allocates unique client-N IDs through ClientProtocol, handles partial I/O and correlates accepted/rejected outcomes, including out-of-order replies. Each request has five seconds from submission; timeout or connection loss fails remaining promises without replay. See session-client.md.
 - The host uses the same client API over loopback. The desktop passes a single-use, memory-only token from the running server to the client for `session.resume`. Only a loopback peer with that token can claim the existing host identity. Stop invalidates any unused token.
-- Same-manager callbacks cannot call sendCommand, avoiding host-actor escalation and worker deadlock. Nested direct dispatch with the original context and command registration remain supported.
+- Same-manager callbacks cannot submit a command, avoiding host-actor escalation and worker deadlock. Nested direct dispatch with the original context and command registration remain supported.
 
 ## Synchronization and Stop
 

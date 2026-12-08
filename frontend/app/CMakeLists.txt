@@ -1,7 +1,9 @@
 set(app_qml_files
     Main.qml
+    components/ControlledSheet.qml
+    components/ProfilePicker.qml
     pages/CampaignsPage.qml
-    pages/HostedCampaignPage.qml
+    pages/SessionPage.qml
     pages/SavedSheetsPage.qml
     pages/CatalogPage.qml
     catalog/CatalogForm.qml
@@ -11,17 +13,22 @@ set(app_qml_files
     components/ParticipantPermissionsDialog.qml
     components/ParticipantsPanel.qml
     components/SessionSheetsPanel.qml
+    components/RoomGrid.qml
+    components/RoomGallery.qml
+    components/SheetAccessDialog.qml
 )
 foreach(file IN LISTS app_qml_files)
     get_filename_component(resource_name "${file}" NAME)
     set_source_files_properties("${file}" PROPERTIES QT_RESOURCE_ALIAS "${resource_name}")
 endforeach()
 
+set(profile_controller_sources controllers/profile_controller.cpp controllers/profile_controller.hpp)
 set(session_controller_sources
     controllers/session_controller.hpp
     controllers/session_controller.cpp
 )
 set(sheet_controller_sources
+    controllers/session_changes.cpp
     controllers/sheet_view_changes.cpp
     controllers/sheet_controller.hpp
     controllers/sheet_controller.cpp
@@ -31,7 +38,7 @@ set(sheet_controller_sources
 set(catalog_editor_sources controllers/catalog_editor.cpp controllers/catalog_editor.hpp catalog/catalog_documents.cpp catalog/personal_catalog.cpp)
 set_source_files_properties(catalog/catalog_documents.cpp PROPERTIES
     INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/core/sheet/tools" COMPILE_DEFINITIONS QT_NO_KEYWORDS)
-qt_add_executable(golarion_helper WIN32 main.cpp ${catalog_editor_sources})
+qt_add_executable(golarion_helper WIN32 main.cpp ${profile_controller_sources} ${catalog_editor_sources})
 file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/.golarion-catalog-source" CONTENT "${PROJECT_SOURCE_DIR}/core/sheet/resources\n")
 # A generator expression prevents multi-config generators from appending Debug/Release.
 set_target_properties(golarion_helper PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_CURRENT_BINARY_DIR}>")
@@ -85,10 +92,10 @@ if(BUILD_TESTING)
     add_test(NAME golarion_catalog_editor_test COMMAND golarion_catalog_editor_test)
     set_tests_properties(golarion_catalog_editor_test PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     qt_add_executable(golarion_sheet_controller_test tests/sheet_controller_test.cpp ${sheet_controller_sources})
-    target_link_libraries(golarion_sheet_controller_test PRIVATE Qt6::Qml Qt6::Test Qt6::Concurrent golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(golarion_sheet_controller_test PRIVATE Qt6::Qml Qt6::Test Qt6::Concurrent golarion_play golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME golarion_sheet_controller_test COMMAND golarion_sheet_controller_test)
     qt_add_executable(golarion_session_controller_test
-        tests/session_controller_test.cpp ${session_controller_sources} ${sheet_controller_sources} ${catalog_editor_sources}
+        tests/session_controller_test.cpp ${session_controller_sources} ${sheet_controller_sources} ${catalog_editor_sources} ${profile_controller_sources}
     )
     set(app_qmldir "${QT_QML_OUTPUT_DIRECTORY}/Golarion/App/qmldir")
     set_source_files_properties("${app_qmldir}" PROPERTIES QT_RESOURCE_ALIAS qmldir)

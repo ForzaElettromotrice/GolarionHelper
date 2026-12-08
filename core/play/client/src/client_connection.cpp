@@ -97,9 +97,12 @@ namespace golarion::play
     {
         struct Pending
         {
+            enum class SheetReply { None, Open, Close };
             std::promise<Json> result;
             Clock::time_point deadline;
             bool sent = false;
+            SheetReply sheetReply = SheetReply::None;
+            std::string sheetId{};
         };
         struct Outgoing
         {
@@ -121,6 +124,7 @@ namespace golarion::play
         std::atomic<bool> stopRequested{false};
         mutable std::mutex stateMutex;
         ClientSheetManager sheets;
+        ClientRoomManager rooms;
         ClientSnapshot state{ClientConnectionState::Connecting, std::nullopt, std::nullopt};
         std::promise<ClientAdmission> admission;
         std::unordered_map<std::string, Pending> pending;
@@ -150,7 +154,9 @@ namespace golarion::play
         {
             const std::lock_guard lock(stateMutex);
             auto result = state;
+            result.roomList = rooms.toView();
             result.sheetList = sheets.toView();
+            result.openSheets = sheets.openViews();
             return result;
         }
 
@@ -190,10 +196,15 @@ namespace golarion::play
             state.participants = std::move(participants);
         }
 
-        std::future<Json> sendCommand(std::string name, Json payload, std::string id)
+        std::future<Json> enqueueCommand(std::string name, Json payload, std::string id)
         {
-            auto bytes = detail::encodeMessage({std::move(name), id, std::move(payload)});
             Pending request{{}, Clock::now() + std::chrono::seconds(5)};
+            if ((name == "sheets.open" || name == "sheets.close") && payload.contains("id") && payload.at("id").is_string())
+            {
+                request.sheetReply = name == "sheets.open" ? Pending::SheetReply::Open : Pending::SheetReply::Close;
+                request.sheetId = payload.at("id").get<std::string>();
+            }
+            auto bytes = detail::encodeMessage({std::move(name), id, std::move(payload)});
             auto result = request.result.get_future();
             const std::lock_guard lock(stateMutex);
             if (state.state != ClientConnectionState::Connected || stopRequested) throw std::logic_error("client must be admitted before sending commands");
@@ -328,13 +339,32 @@ namespace golarion::play
                     continue;
                 }
                 auto parsed = parseCommandReply(*reply);
-                const std::lock_guard lock(stateMutex);
+                bool changed = false;
+                std::unique_lock lock(stateMutex);
                 const auto entry = pending.find(*reply->requestId);
                 if (entry == pending.end() || !entry->second.sent) invalidReply();
                 if (Clock::now() >= entry->second.deadline) throw std::system_error(std::make_error_code(std::errc::timed_out), "client command timed out");
                 if (parsed.failure) entry->second.result.set_exception(parsed.failure);
-                else entry->second.result.set_value(std::move(parsed.result));
+                else
+                {
+                    switch (entry->second.sheetReply)
+                    {
+                    case Pending::SheetReply::Open:
+                        sheets.applyOpen(entry->second.sheetId, parsed.result);
+                        changed = true;
+                        break;
+                    case Pending::SheetReply::Close:
+                        changed = sheets.openViews().contains(entry->second.sheetId);
+                        sheets.applyClose(entry->second.sheetId, parsed.result);
+                        break;
+                    case Pending::SheetReply::None: break;
+                    }
+                    entry->second.result.set_value(std::move(parsed.result));
+                }
                 pending.erase(entry);
+                lock.unlock();
+                if (changed) owner.notify(SessionEvent::OpenSheetsUpdated);
+                owner.notify(SessionEvent::CommandCompleted);
             }
         }
 
@@ -438,14 +468,18 @@ namespace golarion::play
                     admission.set_value(std::move(result));
                     completed = true;
                 }
+                owner.notify(SessionEvent::ConnectionUpdated);
                 monitor();
             }
             catch (...) { failure = std::current_exception(); }
             socket = detail::Socket{};
+            bool hadOpenSheets;
             {
                 const std::lock_guard lock(stateMutex);
+                hadOpenSheets = !sheets.openViews().empty();
                 state = ClientSnapshot{};
                 sheets = {};
+                rooms = {};
                 outgoing.clear();
                 for (auto &[id, request] : pending)
                 {
@@ -454,11 +488,13 @@ namespace golarion::play
                 }
                 pending.clear();
             }
+            if (hadOpenSheets) owner.notify(SessionEvent::OpenSheetsUpdated);
             if (!completed)
             {
                 try { admission.set_exception(failure); }
                 catch (...) { } // A worker must not propagate a promise-state failure.
             }
+            owner.notify(SessionEvent::ConnectionUpdated);
         }
     };
 
@@ -473,10 +509,32 @@ namespace golarion::play
         const std::lock_guard lock(impl_->stateMutex);
         return impl_->sheets.toView();
     }
+    std::shared_ptr<const SessionRoomList> ClientProtocol::ClientConnection::roomListView() const
+    {
+        const std::lock_guard lock(impl_->stateMutex);
+        return impl_->rooms.toView();
+    }
+
+    void ClientProtocol::ClientConnection::updateRoomList(const Json &payload)
+    {
+        const std::lock_guard lock(impl_->stateMutex);
+        impl_->rooms.applyList(payload);
+    }
+
     ClientConnectionView ClientProtocol::ClientConnection::connectionView() const
     {
         const std::lock_guard lock(impl_->stateMutex);
         return {impl_->state.state, impl_->state.userId};
+    }
+    OpenSheetViews ClientProtocol::ClientConnection::openSheetsView() const
+    {
+        const std::lock_guard lock(impl_->stateMutex);
+        return impl_->sheets.openViews();
+    }
+    void ClientProtocol::ClientConnection::updateOpenSheet(const Json &payload)
+    {
+        const std::lock_guard lock(impl_->stateMutex);
+        impl_->sheets.applyUpdate(payload);
     }
     std::optional<PermissionSet> ClientProtocol::ClientConnection::permissionsView() const
     {
@@ -492,6 +550,6 @@ namespace golarion::play
     void ClientProtocol::ClientConnection::updateSheetList(const nlohmann::json &payload) { impl_->updateSheetList(payload); }
     void ClientProtocol::ClientConnection::updatePermissions(PermissionSet permissions) { impl_->updatePermissions(permissions); }
     void ClientProtocol::ClientConnection::updateParticipants(ParticipantsSnapshot participants) { impl_->updateParticipants(std::move(participants)); }
-    std::future<nlohmann::json> ClientProtocol::ClientConnection::sendCommand(std::string name, nlohmann::json payload, std::string requestId) { return impl_->sendCommand(std::move(name), std::move(payload), std::move(requestId)); }
+    std::future<nlohmann::json> ClientProtocol::ClientConnection::enqueueCommand(std::string name, nlohmann::json payload, std::string requestId) { return impl_->enqueueCommand(std::move(name), std::move(payload), std::move(requestId)); }
     void ClientProtocol::ClientConnection::stop() { impl_->stop(); }
 }

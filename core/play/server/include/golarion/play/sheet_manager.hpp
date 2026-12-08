@@ -1,11 +1,12 @@
 #pragma once
 
-#include "golarion/play/user_id.hpp"
+#include "golarion/play/campaign_library.hpp"
 #include <nlohmann/json_fwd.hpp>
 
-#include <filesystem>
 #include <map>
 #include <memory>
+#include <optional>
+#include <set>
 #include <string>
 
 namespace golarion { class CharacterSheet; }
@@ -18,30 +19,21 @@ namespace golarion::play
     class SheetManager final
     {
     public:
-        explicit SheetManager(const std::filesystem::path &campaignDirectory);
+        explicit SheetManager(CampaignLibrary &library);
         ~SheetManager();
         void registerCommands(ServerProtocol &protocol, const PermissionManager &permissions);
-        nlohmann::json visibleTree(const UserId &user, const PermissionManager &permissions) const;
-        const std::map<std::string, std::string> &namesById() const noexcept { return index_.sheetNames; }
+        nlohmann::json visibleTree(const UserId &user) const;
 
     private:
-        enum class Kind { Sheet, Folder };
-        enum class SheetAccess { Read, Write };
-        static SheetAccess parseAccess(const nlohmann::json &value);
-        struct Index
-        {
-            std::map<std::string, std::string> sheetNames, folderNames;
-            std::map<std::string, std::string> parents; // Root entries have no mapping.
-            std::map<std::string, std::map<UserId, SheetAccess>> assignments;
-            nlohmann::json tree(const UserId *limitedTo = nullptr) const;
-        };
-        std::string create(Kind kind, const std::string &name, const std::string &parent);
-        void remove(Kind kind, const std::string &id);
-        void move(const std::string &id, const std::string &parent);
-        void writeIndex(const Index &index) const;
+        LibraryAccess requireAccess(const UserId &user, const std::string &id, LibraryAccess required, const PermissionManager &permissions) const;
+        bool close(const std::string &id, const UserId &user);
+        CharacterSheet &loadSheet(const std::string &id);
+        void pruneViewers(const UserId &user, bool disconnected);
+        std::string create(LibraryEntryKind kind, const std::string &name, std::optional<std::string> parent);
 
-        std::filesystem::path folder_;
-        Index index_;
+        CampaignLibrary &library_;
+        std::set<std::string> changedSheets_;
         std::map<std::string, std::unique_ptr<CharacterSheet>> loaded_;
+        std::map<std::string, std::set<UserId>> viewers_;
     };
 }

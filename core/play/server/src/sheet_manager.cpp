@@ -1,15 +1,16 @@
 #include "golarion/play/sheet_manager.hpp"
 #include "atomic_file.hpp"
+#include "library_access_json.hpp"
+#include "sheet_actions.hpp"
+#include "protocol.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/persistence/json.hpp"
 #include "golarion/play/server_protocol.hpp"
 #include "golarion/play/user_token.hpp"
 
-#include <fstream>
+#include <filesystem>
 #include <nlohmann/json.hpp>
-#include <set>
 #include <stdexcept>
-#include <vector>
 
 namespace golarion::play
 {
@@ -18,16 +19,6 @@ namespace golarion::play
 
     namespace
     {
-        bool validId(const std::string &id)
-        {
-            return !id.empty() && id.size() <= 128 && id.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") == id.npos;
-        }
-
-        void checkFolder(const fs::path &folder)
-        {
-            if (fs::is_symlink(folder)) throw std::runtime_error("Invalid campaign sheet directory");
-        }
-
         std::string field(const Json &payload, const char *key)
         {
             if (!payload.contains(key) || !payload.at(key).is_string())
@@ -35,317 +26,216 @@ namespace golarion::play
             return payload.at(key).get<std::string>();
         }
 
-        std::string destination(const Json &payload, const char *key)
+        std::optional<std::string> destination(const Json &payload, const char *key)
         {
-            if (!payload.contains(key) || payload.at(key).is_null()) return {};
-            auto id = field(payload, key);
-            if (!validId(id)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Invalid folder ID");
-            return id;
+            if (!payload.contains(key) || payload.at(key).is_null()) return std::nullopt;
+            return field(payload, key);
         }
     }
 
+    SheetManager::SheetManager(CampaignLibrary &library) : library_(library) {}
     SheetManager::~SheetManager() = default;
 
-    SheetManager::SheetAccess SheetManager::parseAccess(const Json &value)
+    Json SheetManager::visibleTree(const UserId &user) const
     {
-        if (value == "read") return SheetAccess::Read;
-        if (value == "write") return SheetAccess::Write;
-        throw std::invalid_argument("Expected read or write access");
+        Json tree{{"sheets", Json::array()}, {"folders", Json::array()}};
+        for (const auto &entry : library_.list(user, LibraryEntryKind::Sheet).entries)
+        {
+            const bool sheet = entry.kind == LibraryEntryKind::Sheet;
+            Json row{{"id", entry.id}, {"name", entry.name}};
+            if (entry.parentId) row[sheet ? "folderId" : "parentId"] = *entry.parentId;
+            if (sheet) row["access"] = detail::libraryAccessName(entry.access.value());
+            tree[sheet ? "sheets" : "folders"].push_back(std::move(row));
+        }
+        return tree;
     }
 
-    SheetManager::SheetManager(const std::filesystem::path &campaignDirectory)
+    LibraryAccess SheetManager::requireAccess(const UserId &user, const std::string &id, LibraryAccess required, const PermissionManager &permissions) const
     {
-        if (campaignDirectory.empty()) return; // In-memory host, without a campaign archive.
-        folder_ = campaignDirectory / "sheets";
-        checkFolder(folder_);
-        const auto path = folder_ / "index.json";
-        if (fs::is_symlink(path)) throw std::runtime_error("Invalid campaign sheet index");
-        if (!std::filesystem::exists(path)) return;
-        std::ifstream file(path, std::ios::binary);
-        if (!file) throw std::runtime_error("Cannot open campaign sheet index");
-        const auto index = nlohmann::json::parse(file);
-        auto readEntries = [&](const Json &entries, Kind kind)
+        const auto grant = library_.access(user, id);
+        if (!grant || (required == LibraryAccess::Write && grant != LibraryAccess::Write))
         {
-            if (!entries.is_array()) throw std::invalid_argument("Invalid campaign index entries");
-            auto &names = kind == Kind::Sheet ? index_.sheetNames : index_.folderNames;
-            const auto key = kind == Kind::Sheet ? "folderId" : "parentId";
-            for (const auto &entry : entries)
-            {
-                const auto id = entry.at("id").get<std::string>();
-                const auto name = entry.at("name").get<std::string>();
-                if (!validId(id) || name.find_first_not_of(" \t\r\n") == std::string::npos)
-                    throw std::invalid_argument("Invalid campaign entry ID or name");
-                if (index_.folderNames.contains(id) || index_.sheetNames.contains(id))
-                    throw std::invalid_argument("Duplicate campaign entry ID: " + id);
-                names.emplace(id, name);
-                if (entry.contains("access"))
-                {
-                    const auto &access = entry.at("access");
-                    if (kind != Kind::Sheet || !access.is_object()) throw std::invalid_argument("Invalid sheet assignments");
-                    for (const auto &[user, level] : access.items())
-                    {
-                        if (user.empty()) throw std::invalid_argument("Empty assigned user ID");
-                        index_.assignments[id].emplace(user, parseAccess(level));
-                    }
-                }
-                if (entry.contains(key) && !entry.at(key).is_null())
-                    index_.parents.emplace(id, entry.at(key).get<std::string>());
-            }
-        };
-        if (index.is_array()) readEntries(index, Kind::Sheet); // Original flat index.
-        else
-        {
-            readEntries(index.at("folders"), Kind::Folder);
-            readEntries(index.at("sheets"), Kind::Sheet);
+            // Managers may distinguish unknown IDs; other users cannot discover private sheets.
+            if (!grant && permissions.hasPermission(user, Permission::ManageLibrary))
+                throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown campaign sheet ID");
+            throw ProtocolError(ProtocolErrorCode::Forbidden, required == LibraryAccess::Write ? "Sheet write access required" : "Sheet access denied");
         }
-        std::set<std::string> verified;
-        for (const auto &[id, parent] : index_.parents)
+        if (library_.kindOf(id) != LibraryEntryKind::Sheet) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown campaign sheet ID");
+        return *grant;
+    }
+
+    bool SheetManager::close(const std::string &id, const UserId &user)
+    {
+        const auto viewers = viewers_.find(id);
+        if (viewers == viewers_.end() || !viewers->second.erase(user)) return false;
+        if (viewers->second.empty()) viewers_.erase(viewers);
+        return true;
+    }
+
+    void SheetManager::pruneViewers(const UserId &user, bool disconnected)
+    {
+        for (auto it = viewers_.begin(); it != viewers_.end();)
         {
-            if (!index_.folderNames.contains(parent)) throw std::invalid_argument("Unknown parent folder");
-            std::set<std::string> path;
-            auto node = id;
-            while (index_.parents.contains(node) && !verified.contains(node))
-            {
-                if (!path.insert(node).second) throw std::invalid_argument("Cyclic campaign folder index");
-                node = index_.parents.at(node);
-            }
-            verified.insert(path.begin(), path.end());
+            if (it->second.contains(user) && (disconnected || !library_.access(user, it->first))) it->second.erase(user);
+            if (it->second.empty()) it = viewers_.erase(it);
+            else ++it;
         }
     }
 
-    Json SheetManager::visibleTree(const UserId &user, const PermissionManager &permissions) const
+    CharacterSheet &SheetManager::loadSheet(const std::string &id)
     {
-        return index_.tree(permissions.hasPermission(user, Permission::ManageSheets) ? nullptr : &user);
+        if (const auto it = loaded_.find(id); it != loaded_.end()) return *it->second;
+        const auto path = library_.sheetPath(id);
+        if (path.empty() || !fs::is_regular_file(fs::symlink_status(path))) throw std::runtime_error("Missing or invalid campaign sheet file");
+        return *loaded_.emplace(id, std::make_unique<CharacterSheet>(persistence::loadFromFile(path), ClassDefinitionManager::instance())).first->second;
     }
 
     void SheetManager::registerCommands(ServerProtocol &protocol, const PermissionManager &permissions)
     {
-        protocol.setSheetListProvider([this, &permissions](const UserId &user) { return visibleTree(user, permissions); });
-        auto creation = [this, &protocol](Kind kind, const Json &payload) {
-            const auto key = kind == Kind::Sheet ? "folderId" : "parentId";
-            if (payload.size() != 1u + payload.contains(key)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unexpected creation fields");
-            auto name = field(payload, "name");
+        protocol.setSheetListProvider([this](const UserId &user) {
+            pruneViewers(user, false);
+            return visibleTree(user);
+        }, [this](const UserId &user) {
+            pruneViewers(user, true);
+        }, [this, &protocol] {
+            for (const auto &id : changedSheets_)
+            {
+                const auto viewers = viewers_.find(id);
+                if (viewers == viewers_.end() || !loaded_.contains(id)) continue;
+                Json snapshot{{"id", id}, {"sheet", Json::parse(persistence::toJson(loaded_.at(id)->toSaveData()))}};
+                for (const auto &user : viewers->second)
+                    if (library_.access(user, id)) protocol.sendEvent(user, "sheets.updated", snapshot);
+            }
+            changedSheets_.clear();
+        });
+        protocol.add_command("sheets.update", Permission::Any, [this, &permissions](const CommandContext &context, const Json &p) {
+            if (p.size() != 2 || !p.contains("changes")) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected id and changes");
+            const auto id = field(p, "id");
+            requireAccess(context.userId.value(), id, LibraryAccess::Write, permissions);
+            const auto before = loadSheet(id).toSaveData();
+            auto next = std::make_unique<CharacterSheet>(before, ClassDefinitionManager::instance());
+            Json reply{{"id", id}, {"results", detail::applySheetChanges(*next, p.at("changes"))}};
+            // A confirmed batch must fit in the caller's reply, including the frame envelope.
+            detail::encodeMessage({"request.accepted", std::string(128, '\\'), {{"result", reply}}});
+            const auto document = persistence::toJson(next->toSaveData());
+            if (document != persistence::toJson(before))
+            {
+                // Never commit a snapshot that clients cannot receive or reopen.
+                const Json result{{"id", id}, {"access", "write"}, {"sheet", Json::parse(document)}};
+                detail::encodeMessage({"request.accepted", std::string(128, '\\'), {{"result", result}}});
+                const auto path = library_.sheetPath(id);
+                if (!path.empty()) detail::writeAtomicFile(path, document);
+                loaded_.at(id).swap(next);
+                changedSheets_.insert(id);
+            }
+            return reply;
+        });
+        protocol.add_command("sheets.open", Permission::Any, [this, &permissions](const CommandContext &context, const Json &p) {
+            if (p.size() != 1) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected only a sheet ID");
+            const auto id = field(p, "id");
+            const auto &user = context.userId.value();
+            const auto access = requireAccess(user, id, LibraryAccess::Read, permissions);
+            Json result{{"id", id}, {"access", detail::libraryAccessName(access)},
+                        {"sheet", Json::parse(persistence::toJson(loadSheet(id).toSaveData()))}};
+            viewers_[id].insert(user);
+            return result;
+        });
+        protocol.add_command("sheets.close", Permission::Any, [this](const CommandContext &context, const Json &p) {
+            if (p.size() != 1) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected only a sheet ID");
+            const auto id = field(p, "id");
+            return Json{{"id", id}, {"closed", close(id, context.userId.value())}};
+        });
+
+        // Keep the existing wire commands; all metadata mutations commit in CampaignLibrary.
+        const auto treeCommand = [&protocol](const char *name, auto operation) {
+            protocol.add_command(name, Permission::ManageLibrary, [&protocol, operation](const CommandContext &, const Json &p) {
+                try
+                {
+                    auto result = operation(p);
+                    protocol.publishSheetLists();
+                    return result;
+                }
+                catch (const ProtocolError &) { throw; }
+                catch (const std::invalid_argument &e) { throw ProtocolError(ProtocolErrorCode::InvalidRequest, e.what()); }
+            });
+        };
+        const auto creation = [this](LibraryEntryKind kind, const Json &p) {
+            const auto key = kind == LibraryEntryKind::Sheet ? "folderId" : "parentId";
+            if (p.size() != 1u + p.contains(key)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unexpected creation fields");
+            auto name = field(p, "name");
             const auto first = name.find_first_not_of(" \t\r\n");
             if (first == name.npos) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Sheet name must not be blank");
             name = name.substr(first, name.find_last_not_of(" \t\r\n") - first + 1);
-            const auto id = create(kind, name, destination(payload, key));
-            protocol.publishSheetLists();
-            return Json{{"id", id}, {"name", name}};
+            return Json{{"id", create(kind, name, destination(p, key))}, {"name", name}};
         };
-        auto deletion = [this, &protocol](Kind kind, const Json &payload) {
-            if (payload.size() != 1) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected only an ID");
-            const auto id = field(payload, "id");
-            remove(kind, id);
-            protocol.publishSheetLists();
+        const auto deletion = [this](LibraryEntryKind kind, const Json &p) {
+            if (p.size() != 1) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected only an ID");
+            const auto id = field(p, "id");
+            for (const auto &removed : library_.removeEntry(id, kind))
+            {
+                loaded_.erase(removed);
+                viewers_.erase(removed);
+                changedSheets_.erase(removed);
+            }
             return Json{{"id", id}};
         };
-        protocol.add_command("sheets.setAccess", Permission::ManageSheets, [this, &permissions, &protocol](const CommandContext &, const Json &p) {
-            if (p.size() != 3 || !p.contains("access")) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected id, userId and access");
-            const auto id = field(p, "id");
-            const auto user = field(p, "userId");
-            if (!index_.sheetNames.contains(id)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown sheet ID");
-            static_cast<void>(permissions.getPermissions(user)); // Only registered campaign members, including offline users.
-            auto next = index_;
-            auto &users = next.assignments[id];
-            if (p.at("access").is_null()) users.erase(user);
-            else users.insert_or_assign(user, parseAccess(p.at("access")));
-            if (users.empty()) next.assignments.erase(id);
-            writeIndex(next);
-            index_ = std::move(next);
-            protocol.publishSheetLists();
-            return p;
-        });
-        protocol.add_command("sheets.create", Permission::ManageSheets, [creation](const CommandContext &, const Json &p) { return creation(Kind::Sheet, p); });
-        protocol.add_command("sheets.delete", Permission::ManageSheets, [deletion](const CommandContext &, const Json &p) { return deletion(Kind::Sheet, p); });
-        protocol.add_command("sheets.folders.create", Permission::ManageSheets, [creation](const CommandContext &, const Json &p) { return creation(Kind::Folder, p); });
-        protocol.add_command("sheets.folders.delete", Permission::ManageSheets, [deletion](const CommandContext &, const Json &p) { return deletion(Kind::Folder, p); });
-        protocol.add_command("sheets.move", Permission::ManageSheets, [this, &protocol](const CommandContext &, const Json &p) {
+        treeCommand("sheets.create", [creation](const Json &p) { return creation(LibraryEntryKind::Sheet, p); });
+        treeCommand("sheets.delete", [deletion](const Json &p) { return deletion(LibraryEntryKind::Sheet, p); });
+        treeCommand("sheets.folders.create", [creation](const Json &p) { return creation(LibraryEntryKind::Folder, p); });
+        treeCommand("sheets.folders.delete", [deletion](const Json &p) { return deletion(LibraryEntryKind::Folder, p); });
+        treeCommand("sheets.move", [this](const Json &p) {
             if (p.size() != 2 || !p.contains("folderId")) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected id and folderId");
             const auto id = field(p, "id");
-            move(id, destination(p, "folderId"));
-            protocol.publishSheetLists();
+            if (library_.kindOf(id) == LibraryEntryKind::Image) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a sheet or folder ID");
+            library_.moveEntry(id, destination(p, "folderId"));
             return Json{{"id", id}, {"folderId", p.at("folderId")}};
+        });
+        treeCommand("sheets.setAccess", [this](const Json &p) {
+            if (p.size() != 3 || !p.contains("access")) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected id, userId and access");
+            const auto id = field(p, "id");
+            if (library_.kindOf(id) != LibraryEntryKind::Sheet) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown sheet ID");
+            const auto &level = p.at("access");
+            library_.setAccess(id, field(p, "userId"), level.is_null() ? std::nullopt : std::optional{detail::readLibraryAccess(level)});
+            return p;
         });
     }
 
-    Json SheetManager::Index::tree(const UserId *limitedTo) const
+    std::string SheetManager::create(LibraryEntryKind kind, const std::string &name, std::optional<std::string> parent)
     {
-        std::set<std::string> visible;
-        if (limitedTo)
-        {
-            for (const auto &[sheet, users] : assignments)
-            {
-                if (!users.contains(*limitedTo)) continue;
-                for (auto id = sheet; visible.insert(id).second;)
-                {
-                    const auto parent = parents.find(id);
-                    if (parent == parents.end()) break;
-                    id = parent->second;
-                }
-            }
-        }
-        auto entries = [&](const auto &names, const char *key) {
-            auto list = Json::array();
-            for (const auto &[id, name] : names)
-            {
-                if (limitedTo && !visible.contains(id)) continue;
-                Json entry{{"id", id}, {"name", name}};
-                if (auto it = parents.find(id); it != parents.end()) entry[key] = it->second;
-                list.push_back(std::move(entry));
-            }
-            return list;
-        };
-        return Json{{"sheets", entries(sheetNames, "folderId")}, {"folders", entries(folderNames, "parentId")}};
-    }
-
-    void SheetManager::writeIndex(const Index &data) const
-    {
-        if (folder_.empty()) return;
-        checkFolder(folder_);
-        auto archive = data.tree();
-        for (auto &sheet : archive.at("sheets"))
-        {
-            auto it = data.assignments.find(sheet.at("id").get_ref<const std::string &>());
-            if (it == data.assignments.end()) continue;
-            for (const auto &[user, level] : it->second)
-                sheet["access"][user] = level == SheetAccess::Write ? "write" : "read";
-        }
-        detail::writeAtomicFile(folder_ / "index.json", archive.dump(2));
-    }
-
-    std::string SheetManager::create(Kind kind, const std::string &name, const std::string &parent)
-    {
-        if (!parent.empty() && !index_.folderNames.contains(parent)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown folder ID");
-        if (!folder_.empty())
-        {
-            checkFolder(folder_);
-            fs::create_directories(folder_);
-        }
+        if (parent && library_.kindOf(*parent) != LibraryEntryKind::Folder) throw std::invalid_argument("Unknown folder ID");
         std::string id;
-        do { id = UserToken::generate().value(); }
-        while (index_.sheetNames.contains(id) || index_.folderNames.contains(id) || (!folder_.empty() && fs::exists(fs::symlink_status(folder_ / ("sheet-" + id + ".json")))));
-        auto next = index_;
-        if (!parent.empty()) next.parents.emplace(id, parent);
-        if (kind == Kind::Folder)
+        fs::path path;
+        do
         {
-            next.folderNames.emplace(id, name);
-            writeIndex(next);
-            index_ = std::move(next);
+            id = UserToken::generate().value();
+            path = library_.sheetPath(id);
+        } while (library_.kindOf(id) || (!path.empty() && fs::exists(fs::symlink_status(path))));
+
+        if (kind == LibraryEntryKind::Folder)
+        {
+            library_.addEntry(id, kind, name, std::move(parent));
             return id;
         }
         auto sheet = std::make_unique<CharacterSheet>();
         sheet->setName(name);
-        next.sheetNames.emplace(id, name);
-        loaded_.emplace(id, std::move(sheet));
+        const auto cached = loaded_.emplace(id, std::move(sheet)).first;
+        bool wroteFile = false;
         try
         {
-            if (!folder_.empty())
+            if (!path.empty())
             {
-                const auto path = folder_ / ("sheet-" + id + ".json");
-                detail::writeAtomicFile(path, persistence::toJson(loaded_.at(id)->toSaveData()));
-                try { writeIndex(next); }
-                catch (...) { fs::remove(path); throw; }
+                fs::create_directories(path.parent_path());
+                detail::writeAtomicFile(path, persistence::toJson(cached->second->toSaveData()));
+                wroteFile = true;
             }
+            library_.addEntry(id, kind, name, std::move(parent));
         }
-        catch (...) { loaded_.erase(id); throw; }
-        index_ = std::move(next);
+        catch (...)
+        {
+            loaded_.erase(cached);
+            if (wroteFile) fs::remove(path);
+            throw;
+        }
         return id;
-    }
-
-    void SheetManager::move(const std::string &id, const std::string &parent)
-    {
-        if (!index_.sheetNames.contains(id) && !index_.folderNames.contains(id)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown entry ID");
-        if (!parent.empty() && !index_.folderNames.contains(parent)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Destination must be a folder");
-        for (auto node = parent; !node.empty();)
-        {
-            if (node == id) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Cannot move a folder into itself or a descendant");
-            auto it = index_.parents.find(node);
-            if (it == index_.parents.end()) break;
-            node = it->second;
-        }
-        auto next = index_;
-        if (parent.empty()) next.parents.erase(id);
-        else next.parents[id] = parent;
-        writeIndex(next);
-        index_ = std::move(next);
-    }
-
-    void SheetManager::remove(Kind kind, const std::string &id)
-    {
-        auto next = index_;
-        next.parents.erase(id);
-        if (kind == Kind::Folder)
-        {
-            if (!next.folderNames.contains(id)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown folder ID");
-            std::multimap<std::string, std::string> children;
-            for (const auto &[entry, parent] : index_.parents) children.emplace(parent, entry);
-            std::vector<std::string> entries{id};
-            std::vector<fs::path> files;
-            for (std::size_t i = 0; i < entries.size(); ++i)
-            {
-                const auto entry = entries[i];
-                next.parents.erase(entry);
-                if (next.folderNames.erase(entry))
-                {
-                    const auto [first, last] = children.equal_range(entry);
-                    for (auto it = first; it != last; ++it) entries.push_back(it->second);
-                }
-                else
-                {
-                    next.sheetNames.erase(entry);
-                    next.assignments.erase(entry);
-                    if (!folder_.empty()) files.push_back(folder_ / ("sheet-" + entry + ".json"));
-                }
-            }
-            if (files.empty()) writeIndex(next);
-            else
-            {
-                checkFolder(folder_);
-                for (const auto &file : files)
-                    if (!fs::is_regular_file(fs::symlink_status(file))) throw std::runtime_error("Missing or invalid campaign sheet file");
-
-                // Keep the files recoverable until the new index has been written.
-                const auto staging = folder_ / (".delete-" + UserToken::generate().value());
-                if (!fs::create_directory(staging)) throw std::runtime_error("Cannot stage campaign folder deletion");
-                std::size_t moved = 0;
-                try
-                {
-                    for (; moved < files.size(); ++moved) fs::rename(files[moved], staging / files[moved].filename());
-                    writeIndex(next);
-                }
-                catch (...)
-                {
-                    while (moved > 0)
-                    {
-                        const auto &file = files[--moved];
-                        fs::rename(staging / file.filename(), file);
-                    }
-                    fs::remove(staging);
-                    throw;
-                }
-                // The deletion is committed. Cleanup cannot roll it back.
-                std::error_code cleanupError;
-                fs::remove_all(staging, cleanupError);
-            }
-            index_ = std::move(next);
-            for (const auto &entry : entries) loaded_.erase(entry);
-            return;
-        }
-        if (!next.sheetNames.erase(id)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown campaign sheet ID");
-        next.assignments.erase(id);
-        if (!folder_.empty())
-        {
-            checkFolder(folder_);
-            const auto path = folder_ / ("sheet-" + id + ".json");
-            if (!fs::is_regular_file(fs::symlink_status(path))) throw std::runtime_error("Missing or invalid campaign sheet file");
-            writeIndex(next);
-            try
-            {
-                if (!fs::remove(path)) throw std::runtime_error("Cannot remove campaign sheet file");
-            }
-            catch (...) { writeIndex(index_); throw; }
-        }
-        index_ = std::move(next);
-        loaded_.erase(id);
     }
 }

@@ -3,6 +3,7 @@
 #endif
 
 #include "golarion/play/session_server.hpp"
+#include "protocol.hpp"
 
 #if defined(_WIN32)
     #include <winsock2.h>
@@ -139,7 +140,7 @@ namespace
         receiveExact(socket, prefix);
         std::uint32_t length = 0;
         for (const auto byte : prefix) length = (length << 8) | byte;
-        check(length > 0 && length <= 65536, "invalid response length");
+        check(length > 0 && length <= detail::MaximumFrameBytes, "invalid response length");
         std::vector<std::uint8_t> document(length);
         receiveExact(socket, document);
         return Json::parse(document.begin(), document.end());
@@ -234,7 +235,7 @@ namespace
         protocol.add_command("test.permission", Permission::Permission1, [&calls](const CommandContext &, const Json &) { return Json(++calls); });
         const auto port = protocol.startHosting("127.0.0.1", 0);
         for (const auto &bytes : std::array<std::vector<std::uint8_t>, 5>{
-            std::vector<std::uint8_t>{0, 0, 0, 1, '{'}, std::vector<std::uint8_t>{0, 1, 0, 1},
+            std::vector<std::uint8_t>{0, 0, 0, 1, '{'}, std::vector<std::uint8_t>{0, 0x20, 0, 1},
             frame(request(std::string(129, 'x'))), frame(Json{{"version", 4}, {"type", "test"}, {"payload", Json::object()}}),
             frame(Json{{"version", 1}, {"type", "test"}, {"requestId", "old"}, {"payload", Json::object()}})})
         {

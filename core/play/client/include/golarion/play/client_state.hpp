@@ -1,6 +1,7 @@
 #pragma once
 
 #include "golarion/play/client_sheet_manager.hpp"
+#include "golarion/play/client_room_manager.hpp"
 #include "golarion/play/permission_set.hpp"
 #include "golarion/play/participants.hpp"
 #include "golarion/play/user_id.hpp"
@@ -10,7 +11,7 @@
 
 namespace golarion::play
 {
-    enum class SessionEvent { SheetListUpdated };
+    enum class SessionEvent { SheetListUpdated, OpenSheetsUpdated, RoomsUpdated, PermissionsUpdated, ParticipantsUpdated, ConnectionUpdated, CommandCompleted };
 
     enum class ClientConnectionState
     {
@@ -40,5 +41,7 @@ namespace golarion::play
         std::optional<PermissionSet> permissions = std::nullopt;
         std::optional<ParticipantsSnapshot> participants = std::nullopt;
         std::shared_ptr<const SessionSheetList> sheetList = nullptr;
+        OpenSheetViews openSheets{};
+        std::shared_ptr<const SessionRoomList> roomList;
     };
 }

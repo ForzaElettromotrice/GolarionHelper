@@ -4,9 +4,10 @@
 
 namespace golarion::play
 {
-    SessionServer::SessionServer(UserId hostId, std::optional<SessionCode> hostCode, const std::filesystem::path &campaignDirectory) : protocolManager_(resourceManager_, std::move(hostCode)), permissionManager_(resourceManager_, std::move(hostId)), sheetManager_(campaignDirectory)
+    SessionServer::SessionServer(UserId hostId, std::optional<SessionCode> hostCode, const std::filesystem::path &campaignDirectory) : protocolManager_(resourceManager_, std::move(hostCode)), permissionManager_(resourceManager_, std::move(hostId)), campaignLibrary_(resourceManager_, campaignDirectory), sheetManager_(campaignLibrary_)
     {
         permissionManager_.registerCommands();
+        roomManager_.registerCommands(protocolManager_, permissionManager_);
         sheetManager_.registerCommands(protocolManager_, permissionManager_);
     }
 

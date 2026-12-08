@@ -10,6 +10,9 @@ namespace
 {
     using namespace golarion::play;
 
+    template<typename T> concept HasRawCommand = requires(T &client) { client.sendCommand("custom", nlohmann::json::object()); };
+    static_assert(!HasRawCommand<SessionClient> && !HasRawCommand<ClientProtocol>);
+
     template<typename T> concept HasClientState = requires(T &session) { session.getClientState(); };
     template<typename T> concept CanHost = requires(T &session) { session.startHosting("127.0.0.1", 0); };
 
@@ -107,6 +110,28 @@ namespace
 
 int main()
 {
+    using namespace golarion::play;
+    ResourceManager resources;
+    ServerProtocol protocol(resources);
+    PermissionManager permissions(resources, "host");
+    RoomManager rooms;
+    rooms.registerCommands(protocol, permissions);
+    permissions.registerUser("player");
+    if (rooms.rooms().size() != 1 || rooms.rooms().front().name != "home") return 1;
+    const auto &home = rooms.rooms().front();
+    if (home.left != 0 || home.right != 15 || home.top != 0 || home.bottom != 8) return 1;
+    const auto expand = [&](const char *user, const char *side, int count) {
+        return protocol.dispatch("rooms.expand", CommandContext{user}, {{"room", "home"}, {"side", side}, {"count", count}});
+    };
+    try { expand("player", "left", 2); return 1; }
+    catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::Forbidden) return 1; }
+    expand("host", "left", 2);
+    expand("host", "top", 3);
+    expand("host", "right", 4);
+    expand("host", "bottom", 5);
+    try { expand("host", "left", 0); return 1; }
+    catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::InvalidRequest) return 1; }
+    if (home.left != -2 || home.top != -3 || home.right != 19 || home.bottom != 13) return 1;
     connectionLifecycleDelegation();
     independentSessions();
     explicitHostAndClientSessions();
