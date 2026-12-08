@@ -31,7 +31,11 @@
 namespace
 {
     constexpr auto sheetLibraryKey = "sheets/localPaths";
-    QSettings librarySettings(const QString &file) { return file.isEmpty() ? QSettings{} : QSettings(file, QSettings::IniFormat); }
+    QSettings librarySettings(const QString &file)
+    {
+        if (file.isEmpty()) return QSettings{};
+        return QSettings(file, QSettings::IniFormat);
+    }
 
     QString catalogReadMessage(const golarion::catalog::CatalogReadError &error)
     {

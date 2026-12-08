@@ -14,6 +14,11 @@
 
 namespace {
 const QString personal = QStringLiteral("personal");
+QSettings profileSettings(const QString &file)
+{
+    if (file.isEmpty()) return QSettings{};
+    return QSettings(file, QSettings::IniFormat);
+}
 }
 
 struct ProfileController::Instance {
@@ -46,13 +51,13 @@ QString ProfileController::directory() const { return id_ == personal ? root_ : 
 QString ProfileController::settingsFile() const { return id_ == personal ? QString{} : QDir(directory()).filePath("settings.ini"); }
 QString ProfileController::displayName() const
 {
-    auto settings = id_ == personal ? QSettings{} : QSettings(settingsFile(), QSettings::IniFormat);
+    auto settings = profileSettings(settingsFile());
     return settings.value("Profile/displayName", id_ == personal ? QStringLiteral("Franco") : name()).toString();
 }
 void ProfileController::setDisplayName(const QString &value)
 {
     if (value.trimmed().isEmpty() || value == displayName()) return;
-    auto settings = id_ == personal ? QSettings{} : QSettings(settingsFile(), QSettings::IniFormat);
+    auto settings = profileSettings(settingsFile());
     settings.setValue("Profile/displayName", value.trimmed());
     settings.sync();
     Q_EMIT displayNameChanged();
