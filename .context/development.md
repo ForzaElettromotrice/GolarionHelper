@@ -46,6 +46,8 @@ C++20 is required. Both modules use nlohmann_json 3.12+. Play uses Threads, plus
 
 The root build is now verified with GCC 10.3, Ninja, CMake 3.31.10, JSON 3.12.0 and existing OpenSSL 3.0.15. Local CMake/CTest are under ignored build/_tools/cmake/cmake/data/bin; JSON is installed as a real CMake package under build/_deps/json-install. The historical standalone setup is archived separately.
 
+For an installer from another OS, dispatch the Windows installer workflow on GitHub Actions. Its Windows x64 Release setup is attached to the run as GolarionHelper-Windows-x64.
+
 Verified Windows commands from the repository root:
 
     $playCMake = "./build/_tools/cmake/cmake/data/bin/cmake.exe"
