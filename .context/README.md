@@ -112,6 +112,8 @@ Current focus: prepared, spontaneous, and flexible casting support consumption, 
 
 ## Context Structure
 
+- [Italian catalog authoring manual](../docs/catalogo/README.md): editor workflow, seven definition kinds, sheet behavior, effect examples, resource IDs and verification recipes. Update it when changing catalog fields, effects or authoring workflows.
+
 - [`frontend.md`](frontend.md): Qt Quick/QML application window, Sessioni navigation, subsystem panels and controller boundaries. Read before frontend changes.
 - [`session-events.md`](session-events.md): dedicated client event registration and dispatch, sendEvent, targeted permission refresh, queue limits and lifecycle synchronization. Read before extending live messages or notification handlers.
 - [`session-participants.md`](session-participants.md): connected-only participant projection, query/events, revisions, initial synchronization, replacement, detached Views and tests. Read before changing presence or participant lists.

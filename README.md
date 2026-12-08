@@ -34,6 +34,8 @@ See the [frontend instructions](frontend/README.md) for panel contracts and Wind
 
 ## Contributing catalog entries
 
+Guida in italiano: [Ampliare il catalogo di GolarionHelper](docs/catalogo/README.md), con esempi verificati, effetti, risorse, scelte e collaudo sulla scheda.
+
 Open **Aggiungi al catalogo** in the installed app and save an entry. It stays in your user profile and becomes available to character sheets after restart. Open the saved entry and choose **Esporta…** to share it as a JSON file.
 
 Maintainers can open **Aggiungi al catalogo → Importa da file…** in the project build, review the entry and choose **Salva** to write it into the official sources. The next release includes the contribution once it is committed to the project.

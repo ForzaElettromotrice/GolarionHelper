@@ -1,0 +1,38 @@
+{
+  "format": "golarion.catalog-entry",
+  "version": 1,
+  "category": "spell",
+  "definition": {
+    "id": "trainingWard",
+    "name": "Protezione di prova",
+    "description": "Voce didattica, non una regola ufficiale. Esporta un bonus di deviazione alla CA per un solo bersaglio.",
+    "school": "ABJURATION",
+    "spellLevelByClass": {
+      "WIZARD": 1
+    },
+    "castingTimeCategory": "STANDARD_ACTION",
+    "castingTimeDescription": "1 azione standard",
+    "components": [
+      "VERBAL"
+    ],
+    "rangeType": "TOUCH",
+    "rangeDescription": "Contatto",
+    "target": "Una creatura",
+    "durationType": "ROUND",
+    "durationDescription": "1 round",
+    "spellResistanceType": "NO",
+    "spellResistanceDescription": "No",
+    "maxTargetsExpression": "1",
+    "effects": [
+      {
+        "id": "deflection",
+        "type": "modifier",
+        "resource": "armorClass.all",
+        "description": "Protezione di prova",
+        "modifierType": "bonus",
+        "bonusType": "deflection",
+        "expression": "1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format": "golarion.catalog-entry",
+  "version": 1,
+  "category": "item",
+  "definition": {
+    "id": "trainingCloak",
+    "name": "Mantello di prova",
+    "weightGrams": 500,
+    "volumeMilliliters": 0,
+    "tags": [
+      "cloak"
+    ],
+    "slot": "shoulders",
+    "effects": [
+      {
+        "id": "saves",
+        "type": "modifier",
+        "activation": "equipped",
+        "resource": "savingThrow.all",
+        "description": "Mantello di prova",
+        "modifierType": "bonus",
+        "bonusType": "resistance",
+        "expression": "1"
+      }
+    ]
+  }
+}

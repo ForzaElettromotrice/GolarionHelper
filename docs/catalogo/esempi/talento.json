@@ -1,0 +1,31 @@
+{
+  "format": "golarion.catalog-entry",
+  "version": 1,
+  "category": "feat",
+  "definition": {
+    "id": "trainingVigilance",
+    "name": "Vigilanza di prova",
+    "description": "Voce didattica, non una regola ufficiale: con Saggezza 13 concede un bonus cognitivo di +2 alle prove di Percezione.",
+    "types": [
+      "general"
+    ],
+    "repeatability": "once",
+    "requirements": [
+      {
+        "description": "Saggezza 13",
+        "expression": "@wis >= 13"
+      }
+    ],
+    "effects": [
+      {
+        "id": "perception",
+        "type": "modifier",
+        "resource": "skill.perception",
+        "description": "Vigilanza di prova",
+        "modifierType": "bonus",
+        "bonusType": "insight",
+        "expression": "2"
+      }
+    ]
+  }
+}
