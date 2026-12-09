@@ -189,24 +189,9 @@ int main()
     auto oldSave = json;
     oldSave["formatVersion"] = 34;
     oldSave["languages"]["intelligenceBonus"] = 99;
-    persistence::saveToFile(persistence::fromJson(oldSave.dump()), path);
-    auto migrated = CharacterSheet::load(path);
-    assert(migrated.toView().languages.spoken.size() == 2);
-    assert(migrated.toView().languages.remainingIntelligence == 1);
-    migrated.setAbilityBaseValue(AbilityType::Intelligence, 8);
-    assert(migrated.toView().languages.spoken.size() == 2);
-    assert(migrated.toView().languages.remainingIntelligence == 0);
+    rejects([&] { persistence::fromJson(oldSave.dump()); });
     auto invalid = json;
     invalid["languages"]["learned"][0]["origin"] = "unknown";
     rejects([&] { persistence::fromJson(invalid.dump()); });
-    invalid = json;
-    invalid["languages"]["intelligenceBonus"] = 1.5;
-    rejects([&] { persistence::fromJson(invalid.dump()); });
-    json["formatVersion"] = 25;
-    json.erase("languages");
-    persistence::saveToFile(persistence::fromJson(json.dump()), path);
-    auto legacy = CharacterSheet::load(path);
-    assert(legacy.toView().languages.spoken.empty());
-    assert(legacy.toView().languages.remainingLinguistics == 1);
     std::filesystem::remove(path);
 }

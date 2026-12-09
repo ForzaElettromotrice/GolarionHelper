@@ -152,7 +152,6 @@ int main()
     rejects([&] { CharacterSheet::load(path, classes); });
     auto legacy = Json::parse(persistence::toJson(CharacterSheet{}.toSaveData()));
     legacy["formatVersion"] = 37; legacy.erase("customSpellDefinitions");
-    persistence::saveToFile(persistence::fromJson(legacy.dump()), path);
-    assert(CharacterSheet::load(path).toSaveData().customSpellDefinitions.empty());
+    rejects([&] { persistence::fromJson(legacy.dump()); });
     std::filesystem::remove(path);
 }

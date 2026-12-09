@@ -203,10 +203,10 @@ namespace golarion
         recheckPrerequisites();
     }
 
-    void Feats::setLevel(int level, bool retainLegacyFirstLevelSlot)
+    void Feats::setLevel(int level)
     {
         if (level < 0) throw std::invalid_argument("feat progression level must not be negative");
-        const int baseSlotLevel = retainLegacyFirstLevelSlot && level == 0 ? 1 : level;
+        const int baseSlotLevel = level;
         // Build new empty slots before changing any active selection.
         auto additions = std::map<std::string, SlotState>{};
         for (long long n = 1; n <= baseSlotLevel; n += 2)

@@ -105,15 +105,6 @@ int main()
         checkRoutine(reptoid, true);
         CharacterSheet loaded(persistence::fromJson(persistence::toJson(reptoid.toSaveData())), ClassDefinitionManager::instance());
         checkRoutine(loaded, true);
-        auto oldSave = nlohmann::json::parse(persistence::toJson(reptoid.toSaveData()));
-        const std::string oldGroup = "class.effect.8:sorcerer84:sorcerer.bloodlineSelection.level1.choice.bloodline.option.option.52738a346e80.claws11:enhancement";
-        oldSave["activeClassEnhancements"] = {oldGroup};
-        oldSave["attacks"]["attacks"].push_back({{"id", "single"}, {"name", "Artiglio"}, {"routineId", "base.standardAttack"},
-            {"assignments", {{{"slotId", "strike"}, {"strikeGrantId", enhancementEffectId(oldGroup, "leftClaw")}}}}});
-        CharacterSheet migrated(persistence::fromJson(oldSave.dump()), ClassDefinitionManager::instance());
-        const auto configured = migrated.toView().attacks.attacks;
-        const auto single = std::ranges::find(configured, "single", &AttackView::id);
-        assert(single != configured.end() && single->complete && single->calculatedAttacks.at(0).strikeName == "Artiglio draconico sinistro");
         loaded.unselectClassOption(CharacterClassType::Sorcerer, draconic);
         checkRoutine(loaded, false);
     }

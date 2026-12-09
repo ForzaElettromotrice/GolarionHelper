@@ -177,5 +177,5 @@ int main(int argc, char **argv)
     std::filesystem::remove(path);
     json["formatVersion"] = 27;
     json["inventory"]["items"][0].erase("remainingUses");
-    assert(!persistence::fromJson(json.dump()).inventory.items[0].remainingUses);
+    rejects([&] { persistence::fromJson(json.dump()); });
 }

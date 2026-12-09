@@ -151,8 +151,7 @@ int main()
         restored.clearRace();
         assert(restored.toView().enhancements.groups.empty());
         save.at("race").erase("inactiveEnhancementIds");
-        CharacterSheet legacy(persistence::fromJson(save.dump()), ClassDefinitionManager::instance());
-        assert(legacy.toView().enhancements.groups.front().active);
+        rejects([&] { persistence::fromJson(save.dump()); });
     }
 
     CharacterSheet sheet;
@@ -196,7 +195,6 @@ int main()
     }
     auto obsolete = sheet.toSaveData();
     obsolete.formatVersion = 41;
-    persistence::saveToFile(obsolete, path);
-    rejects([&] { CharacterSheet::load(path); });
+    rejects([&] { persistence::saveToFile(obsolete, path); });
     std::filesystem::remove(path);
 }

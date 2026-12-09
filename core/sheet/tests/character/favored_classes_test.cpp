@@ -179,11 +179,7 @@ int main()
     auto legacy = valid;
     legacy["formatVersion"] = 32;
     legacy.erase("favoredClasses");
-    persistence::saveToFile(persistence::fromJson(legacy.dump()), path);
-    auto migrated = CharacterSheet::load(path, catalog);
-    assert(migrated.toView().classes.favoredClasses.selectedClasses.empty());
-    assert(migrated.toView().hitPoints.max == 8 && migrated.toView().skills.maxRanks == 4);
-
+    rejects([&] { persistence::fromJson(legacy.dump()); });
     // A definition-owned provider is reconstructed before the saved bonus selections.
     const auto optionJson = nlohmann::json::parse(R"({
         "type":"favoredClassBonus", "id":"bonus", "name":"Bonus sintetico", "description":"Effetto scalabile.",

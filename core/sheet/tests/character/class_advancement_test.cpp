@@ -122,11 +122,7 @@ int main()
     auto legacy = valid;
     legacy["formatVersion"] = 31;
     for (auto &entry : legacy["classes"]) entry.erase("hitDieResults");
-    persistence::saveToFile(persistence::fromJson(legacy.dump()), path);
-    auto migrated = CharacterSheet::load(path, catalog);
-    assert(migrated.toView().classes.classes[0].hitDieResults.empty());
-    migrated.setClassHitDieResult(CharacterClassType::Fighter, 1, 4);
-    assert(migrated.toView().classes.classes[0].hitDieResults.at(1) == 4);
+    rejects([&] { persistence::fromJson(legacy.dump()); });
     auto intelligenceClass = test::classDefinition(CharacterClassType::Wizard);
     intelligenceClass.skillRanksPerLevel = 2;
     intelligenceClass.features = {{.id = "intelligence", .name = "Intelligenza", .description = "Bonus di prova", .progression = {

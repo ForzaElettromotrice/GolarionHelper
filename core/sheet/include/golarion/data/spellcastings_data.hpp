@@ -17,7 +17,7 @@ namespace golarion
     struct SpellcastingData
     {
         std::string id;
-        // Legacy flat knowledge; repertoireData is authoritative when present.
+        // Derived list of known spells for callers; only repertoireData is serialized.
         std::vector<std::string> repertoire;
         SpellcastingStateData state;
         std::optional<SpellRepertoireData> repertoireData = std::nullopt;
@@ -26,7 +26,7 @@ namespace golarion
     struct SpellcastingsData
     {
         std::vector<SpellcastingData> castings;
-        // Absent only for legacy saves; shared source pools are stored once, by stable ID.
+        // Required in saved sheets; shared source pools are stored once, by stable ID.
         std::optional<std::map<std::string, int>> metamagicUses = std::nullopt;
     };
 }

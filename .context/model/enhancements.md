@@ -26,12 +26,12 @@ A class acquisition can declare an `enhancement` with a name and ordered effects
 
 ## Racial traits
 
-A racial element can declare an `enhancement` with a display name and ordered effects. The active trait grants the group, initially enabled. Its entries use the racial element’s direct effect IDs so existing strike assignments survive a move into the group. The race owns removal, and the player controls activation from the existing enhancements panel. Race save data records disabled group IDs. Loading reconstructs the definitions from the catalog, with older saves defaulting to active.
+A racial element can declare an `enhancement` with a display name and ordered effects. The active trait grants the group, initially enabled. Its entries use the racial element’s direct effect IDs so existing strike assignments survive a move into the group. The race owns removal, and the player controls activation from the existing enhancements panel. Race save data records disabled group IDs. Loading reconstructs the definitions from the catalog.
 
 ## Data and View
 
 - Save format 42 stores group `id`, `name`, `active`, `description`, `origin` and ordered `effects`, using the shared effect JSON codec.
-- The old per-entry enhancement schema is rejected without migration. No existing files are deleted. Pre-existing compatibility code for unrelated save fields remains outside this change; saves containing enhancements require the new version/schema.
+- The old per-entry enhancement schema is rejected without migration. No existing files are deleted.; saves containing enhancements require the new version/schema.
 - `EnhancementGroupData` is distinct from the creation definition. Views expose group state/metadata and the effect definitions; `resolvedValue` is present only for active numeric modifiers/contributions, not for nonnumeric or inactive effects.
 - Sources restore before feats and mutable spell/HP state, allowing enhancements to supply feat slots and casting instances before their saved selections are loaded.
 

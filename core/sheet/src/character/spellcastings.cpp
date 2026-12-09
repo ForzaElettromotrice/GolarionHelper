@@ -244,7 +244,7 @@ namespace golarion
     void Spellcastings::load(const SpellcastingsData &data)
     {
         std::vector<std::pair<std::shared_ptr<MetamagicUsagePool>, int>> poolUpdates;
-        if (data.metamagicUses)
+        if (!data.metamagicUses) throw std::invalid_argument("missing saved metamagic uses");
         {
             auto pools = usagePools();
             // Linked balances belong to the source's save data, never to this container.
@@ -264,13 +264,8 @@ namespace golarion
             const auto id = normalize(saved.id);
             if (!ids.insert(id).second) throw std::invalid_argument("duplicate spellcasting ID");
             auto &casting = get(id);
-            auto repertoire = saved.repertoireData.value_or(SpellRepertoireData{});
-            if (!saved.repertoireData)
-            {
-                if (dynamic_cast<SpontaneousSpellcasting *>(&casting)) repertoire.unassignedSpellIds = saved.repertoire;
-                else repertoire.manualSpellIds = saved.repertoire;
-            }
-            repertoire = casting.repertoire_.validatedData(std::move(repertoire));
+            if (!saved.repertoireData) throw std::invalid_argument("missing saved repertoire");
+            auto repertoire = casting.repertoire_.validatedData(*saved.repertoireData);
             // Validate against the restored repertoire, then restore the live one until commit.
             casting.repertoire_.swapData(repertoire);
             std::function<void()> commit;

@@ -45,7 +45,7 @@ namespace golarion
 
         void addExtraSlot(std::string_view id);
         void removeExtraSlot(std::string_view id);
-        void setLevel(int level, bool retainLegacyFirstLevelSlot = false);
+        void setLevel(int level);
         void selectFeat(std::string_view slotId, std::string_view featId, FeatChoices choices = {});
         void removeFeat(std::string_view slotId);
         void recheckPrerequisites();

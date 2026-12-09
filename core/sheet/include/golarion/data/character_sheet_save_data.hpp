@@ -25,7 +25,8 @@ namespace golarion
 {
     struct CharacterSheetSaveData
     {
-        int formatVersion;
+        static constexpr int CurrentFormatVersion = 43;
+        int formatVersion = CurrentFormatVersion;
         CharacterIdentitySaveData identity;
         RaceSaveData race;
         std::vector<AbilitySaveData> abilities;
@@ -39,8 +40,6 @@ namespace golarion
         SpellcastingsData spellcastings;
         GrantedSpellsData grantedSpells;
         ClassesData classes;
-        // Preserve an old level-one feat until a real class is assigned.
-        bool legacyFirstLevelFeatSlot = false;
         EnhancementsData enhancements;
         std::vector<ItemDefinition> customItemDefinitions;
         std::vector<SpellDefinition> customSpellDefinitions;

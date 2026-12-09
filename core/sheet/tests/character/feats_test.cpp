@@ -219,13 +219,7 @@ int main()
     assert(restored.toView().feats.feats[0].id == initiative.id);
     restored.removeFeat("base.feat.level1");
     assert(restored.toView().initiative.abilityOptions[0].totalValue == initial);
-    auto legacy = nlohmann::json::parse(json);
-    legacy["formatVersion"] = 24;
-    legacy.erase("feats");
-    persistence::saveToFile(persistence::fromJson(legacy.dump()), path);
-    auto legacySheet = CharacterSheet::load(path);
     std::filesystem::remove(path);
-    assert(legacySheet.toView().feats.feats.empty());
     // The wire format preserves choice IDs without serializing catalog text.
     auto data = sheet.toSaveData();
     data.feats.selections[0].choices = {{"weapon", {"dagger", "sword"}}};

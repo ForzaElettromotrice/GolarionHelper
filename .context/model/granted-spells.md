@@ -29,7 +29,7 @@ Other usage objects are `{"type":"atWill"}`, `{"type":"constant"}`, or `{"type":
 ## Persistence
 
 - Sheet format 29 adds `grantedSpells`, storing only ID and remaining count for Limited grants. Shared item counts remain solely in inventory data; unlimited/constant state and grants are reconstructed from sources, not duplicated.
-- Load occurs after source reconstruction and prerequisite reconciliation. It validates all owned counters and exact IDs before swapping any state; unknown/missing/duplicate IDs, wrong ownership and out-of-range values fail atomically. It never spends or replenishes an external pool. Pre-29 saves have no own granted-spell state and use reconstructed initial values.
+- Load occurs after source reconstruction and prerequisite reconciliation. It validates all owned counters and exact IDs before swapping any state; unknown/missing/duplicate IDs, wrong ownership and out-of-range values fail atomically. It never spends or replenishes an external pool.
 - Tests cover all modes, shared spending, source cleanup, empty/invalid permissions, malformed effect JSON, atomic state loading, item activation/re-activation and actual sheet file round trips. Catalog-dependent tests use an isolated item fixture, not production catalog entries. All 70 sheet tests pass; `core/play` was not built or tested.
 
 ## Rules research and decision

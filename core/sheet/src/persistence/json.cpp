@@ -265,26 +265,17 @@ namespace
         std::pair{golarion::LanguageOrigin::CustomLinguistics, std::string_view("customLinguistics")}
     };
 
-    Json languagesToJson(const golarion::LanguagesData &data, int formatVersion)
+    Json languagesToJson(const golarion::LanguagesData &data)
     {
         Json learned = Json::array();
         for (const auto &entry : data.learned)
             learned.push_back({{"languageId", entry.languageId}, {"origin", enumName(entry.origin, LanguageOriginNames)}});
-        Json result{{"learned", std::move(learned)}};
-        if (formatVersion < 35) result["intelligenceBonus"] = 0;
-        return result;
+        return Json{{"learned", std::move(learned)}};
     }
 
     golarion::LanguagesData languagesFromJson(const Json &json)
     {
         if (!json.at("learned").is_array()) throw std::invalid_argument("learned languages must be an array");
-        // Legacy entitlement is validated but no longer overrides permanent Intelligence.
-        if (json.contains("intelligenceBonus"))
-        {
-            const auto &bonus = json.at("intelligenceBonus");
-            if (!bonus.is_number_integer() || bonus < 0 || bonus > std::numeric_limits<int>::max())
-                throw std::invalid_argument("intelligence language bonus must be a nonnegative integer");
-        }
         golarion::LanguagesData data;
         for (const auto &entry : json.at("learned"))
             data.learned.push_back({entry.at("languageId").get<std::string>(), enumValue(entry.at("origin"), LanguageOriginNames)});
@@ -355,7 +346,7 @@ namespace
         return result;
     }
 
-    golarion::ClassesData classesFromJson(const Json &json, bool hasArchetypes, bool hasHitDice)
+    golarion::ClassesData classesFromJson(const Json &json)
     {
         if (!json.is_array()) throw std::invalid_argument("classes must be an array");
         golarion::ClassesData result;
@@ -368,7 +359,7 @@ namespace
             if (!level.is_number_integer() || level < 1 || level > std::numeric_limits<int>::max() || !types.insert(type).second)
                 throw std::invalid_argument("invalid saved class level or duplicate class");
             golarion::CharacterClassData value{type, level.get<int>(), {}};
-            if (hasHitDice)
+
             {
                 if (!entry.at("hitDieResults").is_array()) throw std::invalid_argument("hit die results must be an array");
                 for (const auto &die : entry.at("hitDieResults"))
@@ -381,7 +372,7 @@ namespace
                         throw std::invalid_argument("invalid or duplicate saved hit die result");
                 }
             }
-            if (hasArchetypes)
+
             {
                 if (!entry.at("archetypeIds").is_array()) throw std::invalid_argument("archetype IDs must be an array");
                 std::set<std::string> ids;
@@ -424,12 +415,12 @@ namespace
         return Json{{"selections", std::move(selections)}, {"extraSlotIds", data.extraSlotIds}};
     }
 
-    golarion::FeatsData featsFromJson(const Json &json, bool extraSlots)
+    golarion::FeatsData featsFromJson(const Json &json)
     {
         const auto &selections = json.at("selections");
         if (!selections.is_array()) throw std::invalid_argument("feat selections must be an array");
         golarion::FeatsData data;
-        if (extraSlots)
+
         {
             const auto &ids = json.at("extraSlotIds");
             if (!ids.is_array()) throw std::invalid_argument("extra feat slot IDs must be an array");
@@ -476,7 +467,7 @@ namespace
             .raceDefinitionId = optionalFromJson<std::string>(json, "raceDefinitionId"),
             .alternateFeatureIds = json.at("alternateFeatureIds").get<std::vector<std::string>>(),
             .choices = std::move(choices),
-            .inactiveEnhancementIds = json.value("inactiveEnhancementIds", std::vector<std::string>{})
+            .inactiveEnhancementIds = json.at("inactiveEnhancementIds").get<std::vector<std::string>>()
         };
     }
 
@@ -522,13 +513,9 @@ namespace
         for (const Json &pool : json.at("pools"))
         {
             std::optional<golarion::GameDuration> duration;
-            if (pool.contains("durationRounds") && !pool.at("durationRounds").is_null())
+            if (!pool.at("durationRounds").is_null())
             {
                 duration = golarion::GameDuration::fromRounds(pool.at("durationRounds").get<std::int64_t>());
-            }
-            else if (pool.contains("remainingRounds") && !pool.at("remainingRounds").is_null())
-            {
-                duration = golarion::GameDuration::fromRounds(pool.at("remainingRounds").get<std::int64_t>());
             }
             pools.push_back(golarion::TemporaryHitPointPoolSaveData{
                 .id = pool.at("id").get<std::string>(),
@@ -557,7 +544,7 @@ namespace
             .damageTaken = json.at("damageTaken").get<int>(),
             .temporary = temporaryHitPointsFromJson(json.at("temporary")),
             .nonLethal = json.at("nonLethal").get<int>(),
-            .dead = json.value("dead", false)
+            .dead = json.at("dead").get<bool>()
         };
     }
 
@@ -605,7 +592,7 @@ namespace
             .specialization = std::move(specialization),
             .ranks = json.at("ranks").get<int>(),
             .custom = json.at("custom").get<bool>(),
-            .customClassSkill = json.value("customClassSkill", false)
+            .customClassSkill = json.at("customClassSkill").get<bool>()
         };
     }
 
@@ -630,7 +617,7 @@ namespace
         {
             skills.push_back(skillFromJson(skill));
         }
-        const auto entries = json.value("customClassSkillCategories", Json::array());
+        const auto entries = json.at("customClassSkillCategories");
         if (!entries.is_array()) throw std::invalid_argument("custom class-skill categories must be an array");
         std::vector<golarion::SkillType> categories;
         for (const auto &entry : entries) categories.push_back(enumValue(entry, SkillTypeNames));
@@ -660,22 +647,6 @@ namespace
         return Json{{"attacks", std::move(attacks)}};
     }
 
-    // Older sheets assigned the bloodline claws through the former enhancement group.
-    std::string readStrikeGrantId(const Json &value)
-    {
-        auto id = value.get<std::string>();
-        static constexpr std::string_view stage = "class.effect.8:sorcerer84:sorcerer.bloodlineSelection.level1.choice.bloodline.option.option.52738a346e80.claws";
-        if (id.starts_with("enhancement.group."))
-        {
-            static const auto oldGroup = std::string(stage) + "11:enhancement";
-            static const auto left = golarion::enhancementEffectId(oldGroup, "leftClaw");
-            static const auto right = golarion::enhancementEffectId(oldGroup, "rightClaw");
-            if (id == left) return std::string(stage) + "8:leftClaw";
-            if (id == right) return std::string(stage) + "9:rightClaw";
-        }
-        return id;
-    }
-
     golarion::AttacksData attacksFromJson(const Json &json)
     {
         std::vector<golarion::AttackData> attacks;
@@ -688,7 +659,7 @@ namespace
             {
                 assignments.push_back(golarion::AttackAssignmentData{
                     .slotId = assignment.at("slotId").get<std::string>(),
-                    .strikeGrantId = readStrikeGrantId(assignment.at("strikeGrantId"))
+                    .strikeGrantId = assignment.at("strikeGrantId").get<std::string>()
                 });
             }
             attacks.push_back(golarion::AttackData{
@@ -792,7 +763,7 @@ namespace
         };
     }
 
-    golarion::InventorySaveData inventoryFromJson(const Json &json, bool requireUsageState)
+    golarion::InventorySaveData inventoryFromJson(const Json &json)
     {
         std::vector<golarion::InventoryContainerSaveData> containers;
         containers.reserve(json.at("containers").size());
@@ -837,7 +808,7 @@ namespace
                 .ignoresContentsWeight = container.at("ignoresContentsWeight").get<bool>(),
                 .ignoresContentsVolume = container.at("ignoresContentsVolume").get<bool>(),
                 .allowsPossessionEffects = container.at("allowsPossessionEffects").get<bool>(),
-                .contributesToCarriedWeight = container.value("contributesToCarriedWeight", false)
+                .contributesToCarriedWeight = container.at("contributesToCarriedWeight").get<bool>()
             });
         }
 
@@ -846,7 +817,7 @@ namespace
         for (const Json &item : json.at("items"))
         {
             std::vector<golarion::ItemChoiceSelectionSaveData> choices;
-            for (const Json &choice : item.value("choices", Json::array()))
+            for (const Json &choice : item.at("choices"))
             {
                 choices.push_back(golarion::ItemChoiceSelectionSaveData{
                     .choiceId = choice.at("choiceId").get<std::string>(),
@@ -854,7 +825,6 @@ namespace
                 });
             }
             std::optional<std::map<std::string, int>> remainingUses;
-            if (requireUsageState || (item.contains("remainingUses") && !item.at("remainingUses").is_null()))
             {
                 const auto &states = item.at("remainingUses");
                 if (!states.is_object()) throw std::invalid_argument("item remaining uses must be an object");
@@ -879,7 +849,7 @@ namespace
         return golarion::InventorySaveData{
             .containers = std::move(containers),
             .items = std::move(items),
-            .itemOrder = json.value("itemOrder", std::map<std::string, std::vector<std::string>>{})
+            .itemOrder = json.at("itemOrder").get<std::map<std::string, std::vector<std::string>>>()
         };
     }
 
@@ -946,6 +916,7 @@ namespace golarion::persistence
 {
     std::string toJson(const CharacterSheetSaveData &data)
     {
+        if (data.formatVersion != CharacterSheetSaveData::CurrentFormatVersion) throw std::invalid_argument("unsupported character sheet format version");
         Json abilities = Json::array();
         for (const AbilitySaveData &ability : data.abilities)
         {
@@ -973,13 +944,12 @@ namespace golarion::persistence
             {"conditions", conditionsToJson(data.conditions)},
             {"inventory", inventoryToJson(data.inventory)},
             {"feats", featsToJson(data.feats)},
-            {"languages", languagesToJson(data.languages, data.formatVersion)},
-            {"spellcastings", spellcastingsToJson(data.spellcastings, data.formatVersion >= 34, data.formatVersion >= 40)},
-            {"metamagicUses", data.formatVersion >= 34 ? metamagicUsesToJson(data.spellcastings.metamagicUses) : Json(nullptr)},
+            {"languages", languagesToJson(data.languages)},
+            {"spellcastings", spellcastingsToJson(data.spellcastings)},
+            {"metamagicUses", metamagicUsesToJson(data.spellcastings.metamagicUses)},
             {"grantedSpells", grantedSpellsToJson(data.grantedSpells)},
             {"classes", classesToJson(data.classes)},
             {"favoredClasses", favoredClassesToJson(data.classes.favoredClasses)},
-            {"legacyFirstLevelFeatSlot", data.legacyFirstLevelFeatSlot},
             {"enhancements", enhancementsToJson(data.enhancements)},
             {"activeClassEnhancements", data.enhancements.activeClassGroups}
         }.dump(4);
@@ -988,6 +958,8 @@ namespace golarion::persistence
     CharacterSheetSaveData fromJson(std::string_view value)
     {
         const Json json = Json::parse(value.begin(), value.end());
+        const auto &version = json.at("formatVersion");
+        if (!version.is_number_integer() || version != CharacterSheetSaveData::CurrentFormatVersion) throw std::invalid_argument("unsupported character sheet format version");
 
         std::vector<AbilitySaveData> abilities;
         abilities.reserve(json.at("abilities").size());
@@ -996,67 +968,63 @@ namespace golarion::persistence
             abilities.push_back(abilityFromJson(ability));
         }
 
-        const int formatVersion = json.at("formatVersion").get<int>();
         std::vector<FeatDefinition> customFeats;
-        if (formatVersion >= 39)
         {
             const auto &definitions = json.at("customFeatDefinitions");
             if (!definitions.is_array()) throw std::invalid_argument("custom feat definitions must be an array");
             for (const auto &definition : definitions) customFeats.push_back(featDefinitionFromJson(definition));
         }
         std::vector<SpellDefinition> customSpells;
-        if (formatVersion >= 38)
         {
             const auto &definitions = json.at("customSpellDefinitions");
             if (!definitions.is_array()) throw std::invalid_argument("custom spell definitions must be an array");
             for (const auto &definition : definitions) customSpells.push_back(spellDefinitionFromJson(definition));
         }
         std::vector<ItemDefinition> customItems;
-        if (formatVersion >= 37)
         {
             const auto &definitions = json.at("customItemDefinitions");
             if (!definitions.is_array()) throw std::invalid_argument("custom item definitions must be an array");
             for (const auto &definition : definitions) customItems.push_back(itemDefinitionFromJson(definition));
         }
-        auto classes = formatVersion >= 30 ? classesFromJson(json.at("classes"), formatVersion >= 31, formatVersion >= 32) : ClassesData{};
-        if (formatVersion >= 33) classes.favoredClasses = favoredClassesFromJson(json.at("favoredClasses"));
-        auto spellcastings = formatVersion >= 27 ? spellcastingsFromJson(json.at("spellcastings"), formatVersion >= 34, formatVersion >= 40) : SpellcastingsData{};
-        if (formatVersion >= 34) spellcastings.metamagicUses = metamagicUsesFromJson(json.at("metamagicUses"));
-        auto enhancements = formatVersion >= 36 ? enhancementsFromJson(json.at("enhancements")) : EnhancementsData{};
-        enhancements.activeClassGroups = json.value("activeClassEnhancements", std::vector<std::string>{});
+        auto classes = classesFromJson(json.at("classes"));
+        classes.favoredClasses = favoredClassesFromJson(json.at("favoredClasses"));
+        auto spellcastings = spellcastingsFromJson(json.at("spellcastings"));
+        spellcastings.metamagicUses = metamagicUsesFromJson(json.at("metamagicUses"));
+        auto enhancements = enhancementsFromJson(json.at("enhancements"));
+        enhancements.activeClassGroups = json.at("activeClassEnhancements").get<std::vector<std::string>>();
         return CharacterSheetSaveData{
-            .formatVersion = formatVersion,
-            .identity = formatVersion >= 22 ? characterIdentityFromJson(json.at("identity")) : CharacterIdentitySaveData{},
-            .race = formatVersion >= 24 ? raceFromJson(json.at("race")) : RaceSaveData{},
+            .formatVersion = CharacterSheetSaveData::CurrentFormatVersion,
+            .identity = characterIdentityFromJson(json.at("identity")),
+            .race = raceFromJson(json.at("race")),
             .abilities = std::move(abilities),
             .hitPoints = hitPointsFromJson(json.at("hitPoints")),
             .skills = skillsFromJson(json.at("skills")),
-            .attacks = json.contains("attacks") ? attacksFromJson(json.at("attacks")) : AttacksData{},
-            .conditions = formatVersion >= 17 ? conditionsFromJson(json.at("conditions")) : ConditionManagerSaveData{},
-            .inventory = formatVersion >= 19 ? inventoryFromJson(json.at("inventory"), formatVersion >= 28) : InventorySaveData{},
-            .feats = formatVersion >= 25 ? featsFromJson(json.at("feats"), formatVersion >= 39) : FeatsData{},
-            .languages = formatVersion >= 26 ? languagesFromJson(json.at("languages")) : LanguagesData{},
+            .attacks = attacksFromJson(json.at("attacks")),
+            .conditions = conditionsFromJson(json.at("conditions")),
+            .inventory = inventoryFromJson(json.at("inventory")),
+            .feats = featsFromJson(json.at("feats")),
+            .languages = languagesFromJson(json.at("languages")),
             .spellcastings = std::move(spellcastings),
-            .grantedSpells = formatVersion >= 29 ? grantedSpellsFromJson(json.at("grantedSpells")) : GrantedSpellsData{},
+            .grantedSpells = grantedSpellsFromJson(json.at("grantedSpells")),
             .classes = std::move(classes),
-            .legacyFirstLevelFeatSlot = formatVersion >= 30 ? json.at("legacyFirstLevelFeatSlot").get<bool>() : false,
             .enhancements = std::move(enhancements),
             .customItemDefinitions = std::move(customItems),
             .customSpellDefinitions = std::move(customSpells),
             .customFeatDefinitions = std::move(customFeats),
-            .notes = formatVersion >= 41 ? json.at("notes").get<std::string>() : std::string{}
+            .notes = json.at("notes").get<std::string>()
         };
     }
 
     void saveToFile(const CharacterSheetSaveData &data, const std::filesystem::path &path)
     {
+        const auto document = toJson(data);
         std::ofstream file(path);
         if (!file)
         {
             throw std::runtime_error("could not open save file: " + path.string());
         }
 
-        file << toJson(data);
+        file << document;
         if (!file)
         {
             throw std::runtime_error("could not write save file: " + path.string());

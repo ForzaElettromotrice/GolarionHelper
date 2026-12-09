@@ -107,11 +107,7 @@ int main()
     auto legacy = castings.toData();
     legacy.castings[1].repertoireData.reset();
     legacy.castings[1].repertoire = {"fireball"};
-    castings.load(legacy);
-    assert(castings.toView().castings[1].repertoire.empty());
-    assert(castings.toView().castings[1].repertoireDetails.unassignedSpellIds == std::vector<std::string>{"fireball"});
-    spontaneous.selectRepertoireSpell({"known", 3, "fireball"});
-    assert(castings.toView().castings[1].repertoireDetails.unassignedSpellIds.empty());
+    rejects([&] { castings.load(legacy); });
 
     // Every new effect round-trips and removes only its own contribution.
     const std::vector<EffectDefinition> effects{
@@ -129,15 +125,11 @@ int main()
     auto oldWire = nlohmann::json::parse(wire);
     oldWire["formatVersion"] = 39;
     for (auto &entry : oldWire["spellcastings"]) entry["repertoire"] = {"fireball"};
-    const auto oldData = persistence::fromJson(oldWire.dump());
-    assert(!oldData.spellcastings.castings[0].repertoireData);
-    castings.load(oldData.spellcastings);
-    assert(castings.toView().castings[0].repertoireDetails.manualSpellIds == std::vector<std::string>{"fireball"});
-    assert(castings.toView().castings[1].repertoireDetails.unassignedSpellIds == std::vector<std::string>{"fireball"});
+    rejects([&] { persistence::fromJson(oldWire.dump()); });
     auto invalid = castings.toData();
     invalid.castings[1].repertoireData->manualSpellIds = {"fireball"};
     rejects([&] { castings.load(invalid); });
-    assert(castings.toView().castings[1].repertoire.empty());
+    assert(castings.toData().castings[1].repertoireData->manualSpellIds.empty());
 
     auto malformed = effectDefinitionToJson(effects[0]);
     malformed["quotas"][0]["capacity"] = 0.5;

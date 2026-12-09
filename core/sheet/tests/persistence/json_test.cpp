@@ -1,6 +1,7 @@
 #include "golarion/persistence/json.hpp"
 
 #include <cassert>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -9,7 +10,7 @@ int main()
     using namespace golarion;
 
     CharacterSheetSaveData original{
-        .formatVersion = 24,
+        .formatVersion = CharacterSheetSaveData::CurrentFormatVersion,
         .identity = CharacterIdentitySaveData{
             .name = "Merisiel",
             .playerName = "Giocatrice",
@@ -160,10 +161,12 @@ int main()
         }
     };
 
+    original.spellcastings.metamagicUses.emplace();
+    for (auto &item : original.inventory.items) item.remainingUses.emplace();
     const std::string json = persistence::toJson(original);
     const CharacterSheetSaveData restored = persistence::fromJson(json);
 
-    assert(json.find("\"formatVersion\": 24") != std::string::npos);
+    assert(json.find("\"formatVersion\": 43") != std::string::npos);
     assert(json.find("\"raceDefinitionId\": \"human\"") != std::string::npos);
     assert(json.find("\"human.dualTalent\"") != std::string::npos);
     assert(json.find("\"alignment\": \"chaoticNeutral\"") != std::string::npos);
@@ -180,7 +183,7 @@ int main()
     assert(json.find("\"manualEntries\"") != std::string::npos);
     assert(json.find("\"spell.fear\"") != std::string::npos);
     assert(json.find("\"inventory\"") != std::string::npos);
-    assert(restored.formatVersion == 24);
+    assert(restored.formatVersion == CharacterSheetSaveData::CurrentFormatVersion);
     assert(restored.identity.name == "Merisiel");
     assert(restored.identity.playerName == "Giocatrice");
     assert(restored.identity.alignment == Alignment::ChaoticNeutral);
@@ -248,21 +251,14 @@ int main()
     assert(restored.inventory.items[2].choices[0].choiceId == "abilities");
     assert((restored.inventory.items[2].choices[0].optionIds == std::vector<std::string>{"strength", "constitution"}));
 
-    const std::string legacyJson = R"({
-        "formatVersion": 16,
-        "abilities": [],
-        "hitPoints": {"baseMax": 0, "damageTaken": 0, "temporary": {"pools": []}, "nonLethal": 0},
-        "skills": {"skills": []},
-        "attacks": {"attacks": []}
-    })";
-    const CharacterSheetSaveData legacy = persistence::fromJson(legacyJson);
-    assert(legacy.identity.name.empty());
-    assert(legacy.identity.playerName.empty());
-    assert(!legacy.identity.alignment.has_value());
-    assert(!legacy.race.raceDefinitionId.has_value());
-    assert(!legacy.hitPoints.dead);
-    assert(legacy.conditions.manualEntries.empty());
-    assert(legacy.inventory.containers.empty());
-    assert(legacy.inventory.items.empty());
+    for (const auto version : {0, 8, 24, 42, 44}) {
+        auto obsolete = json;
+        const auto key = obsolete.find("\"formatVersion\": 43");
+        obsolete.replace(key, std::string("\"formatVersion\": 43").size(), "\"formatVersion\": " + std::to_string(version));
+        bool rejected = false;
+        try { persistence::fromJson(obsolete); }
+        catch (const std::invalid_argument &) { rejected = true; }
+        assert(rejected);
+    }
     return 0;
 }

@@ -118,7 +118,6 @@ int main()
     rejects([&] { CharacterSheet::load(path); });
     auto legacy = Json::parse(persistence::toJson(CharacterSheet{}.toSaveData()));
     legacy["formatVersion"] = 36; legacy.erase("customItemDefinitions");
-    persistence::saveToFile(persistence::fromJson(legacy.dump()), path);
-    assert(CharacterSheet::load(path).toSaveData().customItemDefinitions.empty());
+    rejects([&] { persistence::fromJson(legacy.dump()); });
     std::filesystem::remove(path);
 }

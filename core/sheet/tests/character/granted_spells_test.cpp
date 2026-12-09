@@ -68,7 +68,7 @@ int main()
         rejects([&] { persistence::fromJson(badWire.dump()); });
         badWire["formatVersion"] = 28;
         badWire.erase("grantedSpells");
-        assert(persistence::fromJson(badWire.dump()).grantedSpells.spells.empty());
+        rejects([&] { persistence::fromJson(badWire.dump()); });
         rejects([&] { apply(resources); });
         cleanup();
         rejects([&] { spells.consume("race.magic"); });

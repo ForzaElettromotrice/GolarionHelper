@@ -28,7 +28,7 @@ namespace golarion
     {
         const auto &[spellId, applications] = definition;
         const auto id = normalize(spellId);
-        auto preparation = checkedPreparation(slots, id, PreparationValidation::Preparing, applications);
+        auto preparation = checkedPreparation(slots, id, applications);
         for (const auto &key : preparation.slots)
             if (slotState(key).state != PreparedSpellSlotState::Free) throw std::invalid_argument("spell slot is not free");
         const auto primary = preparation.slots.front();
@@ -42,13 +42,13 @@ namespace golarion
     int PreparedSpellcasting::preparationSlotCount(const SpellSlotId &slot, const SpellPreparationDefinition &definition) const
     {
         const auto id = normalize(definition.spellId);
-        const auto preparation = checkedPreparation({slot}, id, PreparationValidation::Preparing, definition.metamagic, false);
+        const auto preparation = checkedPreparation({slot}, id, definition.metamagic, false);
         if (slotState(slot).state != PreparedSpellSlotState::Free) throw std::invalid_argument("spell slot is not free");
         MetamagicRegistry::pay(preparation.evaluation.usageCosts, false);
         return preparationCosts_.calculate(spellDefinition(id).school, slot.spellLevel).requiredSlots;
     }
 
-    PreparedSpellcasting::Preparation PreparedSpellcasting::checkedPreparation(const std::vector<SpellSlotId> &slots, const std::string &id, PreparationValidation mode, const std::vector<MetamagicApplication> &applications, bool requireFullPayment) const
+    PreparedSpellcasting::Preparation PreparedSpellcasting::checkedPreparation(const std::vector<SpellSlotId> &slots, const std::string &id, const std::vector<MetamagicApplication> &applications, bool requireFullPayment) const
     {
         if (slots.empty()) throw std::invalid_argument("preparation requires slots");
         std::vector<SpellSlotId> keys;
@@ -63,8 +63,7 @@ namespace golarion
             if (evaluation->baseSpellLevel != level) throw std::invalid_argument("linked slots have incompatible spell levels");
             if (evaluation->requiredSlotLevel > key.spellLevel || evaluation->effectiveSpellLevel > 9)
                 throw std::invalid_argument("metamagic exceeds available slot level");
-            if (mode == PreparationValidation::Preparing)
-                preparationRules_.validatePreparation({spellListClass(), definition, castingPool(key.groupId), key, evaluation->effectiveSpellLevel});
+            preparationRules_.validatePreparation({spellListClass(), definition, castingPool(key.groupId), key, evaluation->effectiveSpellLevel});
             keys.push_back(key);
         }
         std::ranges::sort(keys);
@@ -181,8 +180,7 @@ namespace golarion
             slots.push_back(entry.slot);
             auto preparation = [&]() -> Preparation
             {
-                // Legacy saves do not contain a historical result and still need current grants.
-                if (!entry.evaluation) return checkedPreparation(slots, id, PreparationValidation::Restoring, entry.metamagic);
+                if (!entry.evaluation) throw std::invalid_argument("missing saved preparation evaluation");
                 auto evaluation = restorePreparationSnapshot(id, entry.metamagic, *entry.evaluation, spellListClass());
                 if (slots.size() != static_cast<std::size_t>(entry.evaluation->paidSlots))
                     throw std::invalid_argument("saved preparation slot payment does not match its snapshot");

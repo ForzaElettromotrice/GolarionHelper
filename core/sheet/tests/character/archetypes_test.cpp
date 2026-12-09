@@ -184,9 +184,7 @@ int main()
     json = nlohmann::json::parse(persistence::toJson(old.toSaveData()));
     json["formatVersion"] = 30;
     json["classes"][0].erase("archetypeIds");
-    persistence::saveToFile(persistence::fromJson(json.dump()), path);
-    auto legacy = CharacterSheet::load(path, catalog);
-    assert(legacy.level() == 1 && legacy.toView().classes.classes[0].archetypes.empty());
+    rejects([&] { persistence::fromJson(json.dump()); });
 
     // Removal forgets archetype choices and resets the affected original feature only.
     sheet.removeClassArchetype(CharacterClassType::Fighter, "partial");

@@ -349,7 +349,7 @@ namespace golarion
 
     CharacterSheet::CharacterSheet(const CharacterSheetSaveData &data, const ClassDefinitionManager &classDefinitions) : CharacterSheet(classDefinitions)
     {
-        if (data.formatVersion != 8 && data.formatVersion != 10 && data.formatVersion != 11 && data.formatVersion != 12 && data.formatVersion != 13 && data.formatVersion != 14 && data.formatVersion != 15 && data.formatVersion != 16 && data.formatVersion != 17 && data.formatVersion != 18 && data.formatVersion != 19 && data.formatVersion != 20 && data.formatVersion != 21 && data.formatVersion != 22 && data.formatVersion != 23 && data.formatVersion != 24 && data.formatVersion != 25 && data.formatVersion != 26 && data.formatVersion != 27 && data.formatVersion != 28 && data.formatVersion != 29 && data.formatVersion != 30 && data.formatVersion != 31 && data.formatVersion != 32 && data.formatVersion != 33 && data.formatVersion != 34 && data.formatVersion != 35 && data.formatVersion != 36 && data.formatVersion != 37 && data.formatVersion != 38 && data.formatVersion != 39 && data.formatVersion != 40 && data.formatVersion != 41 && data.formatVersion != 42 && data.formatVersion != 43)
+        if (data.formatVersion != CharacterSheetSaveData::CurrentFormatVersion)
         {
             throw std::invalid_argument("unsupported character sheet format version: " + std::to_string(data.formatVersion));
         }
@@ -371,36 +371,27 @@ namespace golarion
             loadedAbilities[index] = true;
         }
 
-        if (data.formatVersion < 42 && !data.enhancements.groups.empty()) throw std::invalid_argument("obsolete enhancement save format");
-        if (data.formatVersion >= 39)
-            for (const auto &definition : data.customFeatDefinitions) featCatalog_.add(definition);
-        if (data.formatVersion >= 38)
-            for (const auto &definition : data.customSpellDefinitions) spellCatalog_.add(definition);
-        notes_ = data.formatVersion >= 41 ? data.notes : std::string{};
+        for (const auto &definition : data.customFeatDefinitions) featCatalog_.add(definition);
+        for (const auto &definition : data.customSpellDefinitions) spellCatalog_.add(definition);
+        notes_ = data.notes;
         identity_ = CharacterIdentity(data.identity);
-        if (data.formatVersion >= 30) classes_.load(data.classes);
-        legacyFirstLevelFeatSlot_ = data.formatVersion >= 30 ? data.legacyFirstLevelFeatSlot : std::ranges::any_of(data.feats.selections, [](const auto &selection) { return selection.slotId == "base.feat.level1"; });
-        if (legacyFirstLevelFeatSlot_ && level() != 0) throw std::invalid_argument("legacy feat slot cannot coexist with class levels");
-        feats_.setLevel(level(), legacyFirstLevelFeatSlot_);
+        classes_.load(data.classes);
+        feats_.setLevel(level());
         race_.load(data.race);
         skills_.load(data.skills);
         attacks_.load(data.attacks);
         conditionManager_.load(data.conditions);
-        if (data.formatVersion >= 37)
-            for (const auto &definition : data.customItemDefinitions) itemCatalog_.add(definition);
+        for (const auto &definition : data.customItemDefinitions) itemCatalog_.add(definition);
         inventory_->load(data.inventory);
         classes_.loadFavoredClasses(data.classes.favoredClasses);
-        if (data.formatVersion >= 36)
-            for (const auto &group : data.enhancements.groups)
-            {
-                enhancements_.addGroup({group.id, group.name, group.enhancements, group.active, group.description, group.origin});
-            }
+        for (const auto &group : data.enhancements.groups)
+            enhancements_.addGroup({group.id, group.name, group.enhancements, group.active, group.description, group.origin});
         enhancements_.restoreActiveClassGroups(data.enhancements.activeClassGroups);
         feats_.load(data.feats);
         hitPoints_.load(data.hitPoints);
         languages_.load(data.languages);
-        if (data.formatVersion >= 27) spellcastings_.load(data.spellcastings);
-        if (data.formatVersion >= 29) grantedSpells_.load(data.grantedSpells);
+        spellcastings_.load(data.spellcastings);
+        grantedSpells_.load(data.grantedSpells);
         update();
     }
 
@@ -735,7 +726,6 @@ namespace golarion
             .size = sizeManager_.toView(),
             .conditions = conditionManager_.toView(),
             .classes = classes_.toView(),
-            .legacyFirstLevelFeatSlot = legacyFirstLevelFeatSlot_,
             .spellcastings = spellcastings_.toView(),
             .enhancements = enhancements_.toView(),
             .customItemDefinitions = itemCatalog_.customDefinitions(),
@@ -756,7 +746,7 @@ namespace golarion
         }
 
         return CharacterSheetSaveData{
-            .formatVersion = 43,
+            .formatVersion = CharacterSheetSaveData::CurrentFormatVersion,
             .identity = identity_.toSaveData(),
             .race = race_.toSaveData(),
             .abilities = std::move(abilityData),
@@ -770,7 +760,6 @@ namespace golarion
             .spellcastings = spellcastings_.toData(),
             .grantedSpells = grantedSpells_.toData(),
             .classes = classes_.toData(),
-            .legacyFirstLevelFeatSlot = legacyFirstLevelFeatSlot_,
             .enhancements = enhancements_.toData(),
             .customItemDefinitions = itemCatalog_.customDefinitions(),
             .customSpellDefinitions = spellCatalog_.customDefinitions(),
@@ -811,7 +800,6 @@ namespace golarion
         if (std::ranges::any_of(pendingChoices(), [](const PendingChoice &choice) { return choice.blocksAdvancement; }))
             throw std::invalid_argument("cannot advance while required choices are incomplete");
         classes_.addLevel(type, hitDieResult);
-        legacyFirstLevelFeatSlot_ = false;
         feats_.setLevel(level());
         update(hitDieResult.has_value());
     }

@@ -241,9 +241,9 @@ namespace golarion
         {
             const auto key = checkedSlot(entry.preparationId, preparationGroups_);
             const auto spellId = normalize(entry.spellId);
-            if (entry.evaluation && entry.evaluation->paidSlots != 1) throw std::invalid_argument("flexible preparation requires one preparation slot");
-            auto evaluation = entry.evaluation ? restorePreparationSnapshot(spellId, entry.metamagic, *entry.evaluation, spellListClass())
-                                               : checkedPreparation(key, spellId, entry.metamagic);
+            if (!entry.evaluation) throw std::invalid_argument("missing saved preparation evaluation");
+            if (entry.evaluation->paidSlots != 1) throw std::invalid_argument("flexible preparation requires one preparation slot");
+            auto evaluation = restorePreparationSnapshot(spellId, entry.metamagic, *entry.evaluation, spellListClass());
             spellDefinition(spellId);
             const auto &group = preparationGroups_.at(key.groupId);
             if (evaluation.requiredSlotLevel > key.spellLevel ||

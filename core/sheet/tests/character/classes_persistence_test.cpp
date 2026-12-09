@@ -101,24 +101,9 @@ int main()
     persistence::saveToFile(persistence::fromJson(malformed.dump()), path);
     rejects([&] { CharacterSheet::load(path, catalog); });
 
-    // Legacy saves retain an acquired level-one feat, but do not invent class levels.
-    CharacterSheet empty;
-    auto legacy = empty.toSaveData();
-    legacy.formatVersion = 29;
-    legacy.feats.selections = {{"base.feat.level1", "improvedInitiative", {}}};
-    persistence::saveToFile(legacy, path);
-    auto migrated = CharacterSheet::load(path, catalog);
-    assert(migrated.level() == 0 && migrated.toView().legacyFirstLevelFeatSlot);
-    assert(migrated.toView().feats.feats.size() == 1);
-    migrated.save(path);
-    auto migratedAgain = CharacterSheet::load(path, catalog);
-    assert(migratedAgain.level() == 0 && migratedAgain.toView().legacyFirstLevelFeatSlot);
-    test::advanceSheetFixture(migratedAgain, CharacterClassType::Wizard);
-    assert(!migratedAgain.toView().legacyFirstLevelFeatSlot && migratedAgain.level() == 1);
-    assert(migratedAgain.toView().feats.slots.size() == 1 && migratedAgain.toView().feats.feats.size() == 1);
-    migratedAgain.save(path);
-    auto assigned = CharacterSheet::load(path, catalog);
-    assert(assigned.level() == 1 && !assigned.toView().legacyFirstLevelFeatSlot);
+    auto obsolete = sheet.toSaveData();
+    obsolete.formatVersion = 29;
+    rejects([&] { CharacterSheet invalid(obsolete, catalog); });
     std::filesystem::remove(path);
     return 0;
 }

@@ -68,7 +68,6 @@ namespace golarion
         SizeView size;
         ConditionManagerView conditions;
         ClassesView classes;
-        bool legacyFirstLevelFeatSlot;
         SpellcastingsView spellcastings;
         EnhancementsView enhancements;
         std::vector<ItemDefinition> customItemDefinitions;

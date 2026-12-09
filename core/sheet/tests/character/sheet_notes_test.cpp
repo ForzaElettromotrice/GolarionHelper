@@ -26,11 +26,6 @@ int main()
     assert(CharacterSheet::load(path).toView().notes.empty());
     assert(snapshot.notes == notes); // Views are detached snapshots.
 
-    auto legacy = nlohmann::json::parse(persistence::toJson(sheet.toSaveData()));
-    legacy["formatVersion"] = 40;
-    legacy.erase("notes");
-    persistence::saveToFile(persistence::fromJson(legacy.dump()), path);
-    assert(CharacterSheet::load(path).toSaveData().notes.empty());
     for (int error = 0; error < 3; ++error)
     {
         auto malformed = nlohmann::json::parse(persistence::toJson(sheet.toSaveData()));

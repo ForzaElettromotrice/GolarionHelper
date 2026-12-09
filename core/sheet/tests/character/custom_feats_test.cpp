@@ -162,8 +162,6 @@ int main()
     legacy["formatVersion"] = 38;
     legacy.erase("customFeatDefinitions");
     legacy["feats"].erase("extraSlotIds");
-    persistence::saveToFile(persistence::fromJson(legacy.dump()), path);
-    const auto old = CharacterSheet::load(path).toSaveData();
-    assert(old.customFeatDefinitions.empty() && old.feats.extraSlotIds.empty());
+    rejects([&] { persistence::fromJson(legacy.dump()); });
     std::filesystem::remove(path);
 }

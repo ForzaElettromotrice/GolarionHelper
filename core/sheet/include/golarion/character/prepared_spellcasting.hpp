@@ -40,10 +40,9 @@ namespace golarion
         SpellCastResult consumeImpl(const SpellSlotId &slot, const PreparedSpellConsumptionDefinition &definition, bool commit);
         friend class Spellcastings;
         std::function<void()> stageLoad(const PreparedSpellcastingData &data);
-        enum class PreparationValidation { Preparing, Restoring };
         struct Preparation;
         int preparationLevel(const SpellSlotId &slot, const std::string &spellId) const;
-        Preparation checkedPreparation(const std::vector<SpellSlotId> &slots, const std::string &spellId, PreparationValidation mode, const std::vector<MetamagicApplication> &metamagic, bool requireFullPayment = true) const;
+        Preparation checkedPreparation(const std::vector<SpellSlotId> &slots, const std::string &spellId, const std::vector<MetamagicApplication> &metamagic, bool requireFullPayment = true) const;
         void onSlotGroupRemoved(std::string_view id) noexcept override;
 
         SpellLevelResolver resolveLevel_;

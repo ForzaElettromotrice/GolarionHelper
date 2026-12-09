@@ -145,12 +145,11 @@ namespace
             characterClassFromId(json.at("spellListClass").get<std::string>()), integer<int>(json.at("paidSlots"), 1, std::numeric_limits<int>::max())};
     }
 
-    Json snapshotToJson(const std::optional<PreparedMetamagicData> &snapshot, bool required)
+    Json snapshotToJson(const std::optional<PreparedMetamagicData> &snapshot)
     {
         if (!snapshot)
         {
-            if (required) throw std::invalid_argument("prepared evaluation is required in this save format");
-            return nullptr;
+            throw std::invalid_argument("prepared evaluation is required in this save format");
         }
         Json json{{"baseSpellLevel", snapshot->baseSpellLevel}, {"effectiveSpellLevel", snapshot->effectiveSpellLevel},
             {"requiredSlotLevel", snapshot->requiredSlotLevel}, {"nominalSlotLevel", snapshot->nominalSlotLevel},
@@ -159,9 +158,8 @@ namespace
         return json;
     }
 
-    std::optional<PreparedMetamagicData> readSnapshot(const Json &selection, bool required)
+    std::optional<PreparedMetamagicData> readSnapshot(const Json &selection)
     {
-        if (!required) return std::nullopt; // Pre-34 saves must use legacy validation.
         const auto snapshot = snapshotFromJson(selection.at("evaluation"));
         if (!snapshot) throw std::invalid_argument("missing prepared evaluation");
         return snapshot;
@@ -213,13 +211,12 @@ namespace golarion
 
 namespace golarion::persistence
 {
-    Json spellcastingsToJson(const SpellcastingsData &data, bool requireSnapshots, bool requireRepertoireState)
+    Json spellcastingsToJson(const SpellcastingsData &data)
     {
         auto json = Json::array();
         for (const auto &casting : data.castings)
         {
-            Json entry{{"id", casting.id}, {"repertoire", casting.repertoire}};
-            if (requireRepertoireState || casting.repertoireData)
+            Json entry{{"id", casting.id}};
             {
                 if (!casting.repertoireData) throw std::invalid_argument("missing repertoire state");
                 const auto &repertoire = *casting.repertoireData;
@@ -237,7 +234,7 @@ namespace golarion::persistence
                     entry["preparations"] = Json::array();
                     for (const auto &selection : state.preparations)
                         entry["preparations"].push_back({{"slot", slotToJson(selection.slot)}, {"spellId", selection.spellId},
-                            {"consumed", selection.consumed}, {"additionalSlots", slotsToJson(selection.additionalSlots)}, {"metamagic", applicationsToJson(selection.metamagic)}, {"evaluation", snapshotToJson(selection.evaluation, requireSnapshots)}});
+                            {"consumed", selection.consumed}, {"additionalSlots", slotsToJson(selection.additionalSlots)}, {"metamagic", applicationsToJson(selection.metamagic)}, {"evaluation", snapshotToJson(selection.evaluation)}});
                 }
                 else
                 {
@@ -248,7 +245,7 @@ namespace golarion::persistence
                         entry["mode"] = "flexible";
                         entry["preparations"] = Json::array();
                         for (const auto &selection : state.preparations)
-                            entry["preparations"].push_back({{"preparationId", slotToJson(selection.preparationId)}, {"spellId", selection.spellId}, {"metamagic", applicationsToJson(selection.metamagic)}, {"evaluation", snapshotToJson(selection.evaluation, requireSnapshots)}});
+                            entry["preparations"].push_back({{"preparationId", slotToJson(selection.preparationId)}, {"spellId", selection.spellId}, {"metamagic", applicationsToJson(selection.metamagic)}, {"evaluation", snapshotToJson(selection.evaluation)}});
                     }
                 }
             }, casting.state);
@@ -257,14 +254,13 @@ namespace golarion::persistence
         return json;
     }
 
-    SpellcastingsData spellcastingsFromJson(const Json &json, bool requireSnapshots, bool requireRepertoireState)
+    SpellcastingsData spellcastingsFromJson(const Json &json)
     {
         SpellcastingsData data;
         for (const auto &entry : array(json))
         {
             SpellcastingData casting{entry.at("id").get<std::string>(), {}, {}};
             const auto &repertoire = entry.at("repertoire");
-            if (requireRepertoireState || repertoire.is_object())
             {
                 SpellRepertoireData saved;
                 saved.manualSpellIds = array(repertoire.at("manualSpellIds")).get<std::vector<std::string>>();
@@ -276,14 +272,13 @@ namespace golarion::persistence
                 }
                 casting.repertoireData = std::move(saved);
             }
-            else casting.repertoire = array(repertoire).get<std::vector<std::string>>();
             const auto mode = entry.at("mode").get<std::string>();
             if (mode == "prepared")
             {
                 PreparedSpellcastingData state;
                 for (const auto &selection : array(entry.at("preparations")))
                     state.preparations.push_back({slotFromJson(selection.at("slot")), selection.at("spellId").get<std::string>(),
-                        selection.at("consumed").get<bool>(), slotsFromJson(selection.at("additionalSlots")), applicationsFromJson(selection.at("metamagic")), readSnapshot(selection, requireSnapshots)});
+                        selection.at("consumed").get<bool>(), slotsFromJson(selection.at("additionalSlots")), applicationsFromJson(selection.at("metamagic")), readSnapshot(selection)});
                 casting.state = std::move(state);
             }
             else if (mode == "spontaneous") casting.state = SpontaneousSpellcastingData{slotsFromJson(entry.at("consumedSlots"))};
@@ -292,7 +287,7 @@ namespace golarion::persistence
                 FlexibleSpellcastingData state;
                 state.consumedSlots = slotsFromJson(entry.at("consumedSlots"));
                 for (const auto &selection : array(entry.at("preparations")))
-                    state.preparations.push_back({slotFromJson(selection.at("preparationId")), selection.at("spellId").get<std::string>(), applicationsFromJson(selection.at("metamagic")), readSnapshot(selection, requireSnapshots)});
+                    state.preparations.push_back({slotFromJson(selection.at("preparationId")), selection.at("spellId").get<std::string>(), applicationsFromJson(selection.at("metamagic")), readSnapshot(selection)});
                 casting.state = std::move(state);
             }
             else throw std::invalid_argument("unknown spellcasting mode: " + mode);

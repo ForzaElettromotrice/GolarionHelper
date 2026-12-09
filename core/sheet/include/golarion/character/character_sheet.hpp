@@ -211,7 +211,6 @@ namespace golarion
         Enhancements enhancements_;
         Race race_;
         Classes classes_;
-        bool legacyFirstLevelFeatSlot_ = false;
         std::string notes_;
     };
 }

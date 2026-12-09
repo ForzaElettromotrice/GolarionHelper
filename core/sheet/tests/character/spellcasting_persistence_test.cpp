@@ -175,16 +175,7 @@ int main()
     auto legacy = wire;
     legacy["formatVersion"] = 33;
     legacy.erase("metamagicUses");
-    const auto legacyData = persistence::fromJson(legacy.dump()).spellcastings;
-    assert(!legacyData.metamagicUses);
-    assert(!std::get<PreparedSpellcastingData>(legacyData.castings[0].state).preparations[0].evaluation);
-    // Old files cannot reconstruct historical results after grants disappear.
-    rejects([&] { castings.load(legacyData); });
-    restored.load(legacyData); // Reconstructed sources still support legacy saves.
-
-    wire["formatVersion"] = 26;
-    wire.erase("spellcastings");
-    assert(persistence::fromJson(wire.dump()).spellcastings.castings.empty());
+    rejects([&] { persistence::fromJson(legacy.dump()); });
     auto empty = CharacterSheet().toSaveData();
     assert(empty.formatVersion == 43 && empty.spellcastings.castings.empty());
     assert(persistence::fromJson(persistence::toJson(empty)).spellcastings.castings.empty());

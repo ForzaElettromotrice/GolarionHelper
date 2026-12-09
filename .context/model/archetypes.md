@@ -22,7 +22,7 @@ Read this document when changing archetype definitions, compatibility, class fea
 
 ## Data, View and Verification
 
-- Format 31 saves selected archetype IDs per class, plus existing class levels and choice IDs; definitions/effects are not serialized. Format 30 loads with no archetypes. The sheet still accepts the previous supported formats.
+- Format 31 saves selected archetype IDs per class, plus existing class levels and choice IDs; definitions/effects are not serialized. Older versions are rejected.
 - Classes restores selected archetypes at level zero before loading level/choices, then the sheet restores dependent feat and spell state. Duplicate, missing or incompatible saved archetypes are rejected. Direct CharacterClass::load requires the saved archetype set to match the already installed definitions.
 - CharacterClassView includes selected archetype ID/name/description and the new feature snapshots; original removed acquisitions remain visible with active=false and preserved choices.
 - Tests cover multiple compatible archetypes, whole/partial and nested-branch removal, future-level conflicts, new choices via existing APIs, progression, rollback with selected feats/consumed spells intact, invalid edits/collisions, JSON round trips and format-30 compatibility. Removal tests additionally cover original choice reset, unrelated choice/feat/use preservation, another archetype remaining selected, re-addition without old choices, round trips after removal and failed-restoration rollback/retry. Format 31 already represents the resulting state; no format bump is needed. No play module tests are involved.
