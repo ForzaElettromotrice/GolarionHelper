@@ -55,8 +55,7 @@ namespace
         ~Directory()
         {
             std::error_code ignored;
-            for (fs::directory_iterator it(path, ignored), end; it != end && !ignored; it.increment(ignored)) fs::remove(it->path(), ignored);
-            fs::remove(path, ignored);
+            std::filesystem::remove_all(path, ignored);
         }
     };
 
@@ -81,7 +80,7 @@ namespace
     std::uint64_t savedMask(const fs::path &path, const UserId &userId)
     {
         const auto document = Json::parse(readText(path));
-        check(document.at("version") == 4 && document.at("hostId") == "host", "permission command damaged archive metadata");
+        check(document.at("version") == 1 && document.at("hostId") == "host", "permission command damaged archive metadata");
         for (const auto &user : document.at("users")) if (user.at("userId") == userId) return user.at("permissions").get<std::uint64_t>();
         throw std::runtime_error("permission command lost an archived user");
     }
@@ -89,44 +88,35 @@ namespace
     void registrationAndLocalPersistence()
     {
         Directory directory;
-        const auto archive = directory.path / "identities.json";
+        const auto archive = directory.path / "identity" / "permissions.json";
         {
-            SessionServer host("host");
+            SessionServer host("host", {}, directory.path);
             host.registerUser("alice");
             ResourceManager localResources;
             ClientProtocol local(localResources);
             test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
-            check(mask(completed(ClientWire::request(local, "permissions.get", Json::object())), "host") == 63, "own read requires persistence");
-            rejected(ClientWire::request(local, "permissions.update", updatePayload("alice", Permission::Permission5, true)), ProtocolErrorCode::CommandFailed);
+            check(mask(completed(ClientWire::request(local, "permissions.get", Json::object())), "host") == PermissionSet::all().toMask(), "own read requires persistence");
             check(mask(completed(ClientWire::request(local, "permissions.get", {{"targetUserId", "alice"}})), "alice") == 7, "missing archive changed memory");
-            host.saveIdentityState(archive);
             check(mask(completed(ClientWire::request(local, "permissions.update", updatePayload("alice", Permission::Permission5, true))), "alice") == 23, "local mutation returned wrong mask");
             check(savedMask(archive, "alice") == 23, "local mutation did not autosave");
-            check(mask(completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", "alice"}, {"preset", "master"}})), "alice") == 31, "offline preset failed");
-            check(savedMask(archive, "alice") == 31, "offline preset did not autosave");
+            check(mask(completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", "alice"}, {"preset", "master"}})), "alice") == permissionsForPreset(PermissionPreset::Master).toMask(), "offline preset failed");
+            check(savedMask(archive, "alice") == permissionsForPreset(PermissionPreset::Master).toMask(), "offline preset did not autosave");
             rejected(ClientWire::request(local, "permissions.update", updatePayload("host", Permission::Permission1, true)), ProtocolErrorCode::Forbidden);
             rejected(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", "host"}, {"preset", "master"}}), ProtocolErrorCode::Forbidden);
         }
-        SessionServer reopened("host");
-        reopened.loadIdentityState(archive);
+        SessionServer reopened("host", {}, directory.path);
         ResourceManager localResources;
         ClientProtocol local(localResources);
         test::connectHost(local, reopened, reopened.startHosting("127.0.0.1", 0));
-        check(mask(completed(ClientWire::request(local, "permissions.get", {{"targetUserId", "alice"}})), "alice") == 31, "local mutation was lost on restart");
+        check(mask(completed(ClientWire::request(local, "permissions.get", {{"targetUserId", "alice"}})), "alice") == permissionsForPreset(PermissionPreset::Master).toMask(), "local mutation was lost on restart");
 
         ResourceManager resources;
-        resources.registerFeature<int()>("identity.updateUserPermissions", [] { return 9; });
-        check(rejects([&] { ServerProtocol failed(resources); }), "identity service collision accepted");
-        check(resources.invoke<int()>("identity.updateUserPermissions") == 9, "rollback removed another identity service");
-        resources.registerFeature<void()>("protocol.add_command", [] {});
-        resources.unregisterFeature("protocol.add_command");
-        resources.unregisterFeature("identity.updateUserPermissions");
         {
             ServerProtocol protocol(resources);
             PermissionManager permissions(resources, "host");
             permissions.registerCommands();
             check(rejects([&] { permissions.registerCommands(); }), "duplicate permission command registration accepted");
-            check(mask(protocol.dispatch("permissions.get", CommandContext{"host"}, Json::object()), "host") == 63, "duplicate registration replaced the callback");
+            check(mask(protocol.dispatch("permissions.get", CommandContext{"host"}, Json::object()), "host") == PermissionSet::all().toMask(), "duplicate registration replaced the callback");
         }
         resources.registerFeature<void()>("identity.updateUserPermissions", [] {});
         resources.unregisterFeature("identity.updateUserPermissions");
@@ -135,13 +125,12 @@ namespace
     void strictPayloadValidation()
     {
         Directory directory;
-        const auto archive = directory.path / "identities.json";
-        SessionServer host("host");
+        const auto archive = directory.path / "identity" / "permissions.json";
+        SessionServer host("host", {}, directory.path);
         host.registerUser("alice");
         ResourceManager localResources;
         ClientProtocol local(localResources);
         test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
-        host.saveIdentityState(archive);
         const auto original = readText(archive);
         rejected(ClientWire::request(local, "permissions.setPermission", {{"targetUserId", "alice"}, {"permission", 16}, {"enabled", true}}), ProtocolErrorCode::UnknownCommand);
         rejected(ClientWire::request(local, "permissions.update", {{"targetUserId", "alice"}, {"permission", 16}, {"enabled", true}}), ProtocolErrorCode::InvalidRequest);
@@ -157,7 +146,7 @@ namespace
         rejected(ClientWire::request(local, "permissions.get", {{"targetUserId", "missing"}}), ProtocolErrorCode::InvalidRequest);
         for (const auto &payload : std::vector<Json>{
             {{"targetUserId", "alice"}, {"grant", 3}, {"revoke", 2}},
-            {{"targetUserId", "alice"}, {"grant", 64}, {"revoke", 0}},
+            {{"targetUserId", "alice"}, {"grant", 128}, {"revoke", 0}},
             {{"targetUserId", "alice"}, {"grant", 1}, {"revoke", -1}},
             {{"targetUserId", "alice"}, {"grant", 1}, {"revoke", false}},
             {{"targetUserId", "alice"}, {"grant", 1}},
@@ -201,9 +190,8 @@ namespace
     void networkPolicyAutosaveAndRollback()
     {
         Directory directory;
-        const auto archive = directory.path / "identities.json";
-        std::optional<SessionServer> host(std::in_place, "host");
-        host->saveIdentityState(archive);
+        const auto archive = directory.path / "identity" / "permissions.json";
+        std::optional<SessionServer> host(std::in_place, "host", std::nullopt, directory.path);
         auto port = host->startHosting("127.0.0.1", 0);
         auto code = SessionCode(host->getSessionCode());
         ResourceManager localResources;
@@ -232,7 +220,7 @@ namespace
         check(mask(completed(ClientWire::request(target, "permissions.get", Json::object())), b.userId) == 0, "authenticated zero-mask user cannot read its permissions");
         check(mask(completed(ClientWire::request(delegate, "permissions.update", updatePayload(b.userId, Permission::Permission5, true))), b.userId) == 16, "delegate mutation failed");
         completed(ClientWire::request(delegate, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}));
-        check(savedMask(archive, b.userId) == 31, "remote preset was not persisted automatically");
+        check(savedMask(archive, b.userId) == permissionsForPreset(PermissionPreset::Master).toMask(), "remote preset was not persisted automatically");
         rejected(ClientWire::request(delegate, "permissions.update", updatePayload(a.userId, Permission::Permission5, true)), ProtocolErrorCode::Forbidden);
         rejected(ClientWire::request(delegate, "permissions.applyPreset", {{"targetUserId", a.userId}, {"preset", "master"}}), ProtocolErrorCode::Forbidden);
         rejected(ClientWire::request(delegate, "permissions.update", updatePayload("host", Permission::Permission1, false)), ProtocolErrorCode::Forbidden);
@@ -281,14 +269,13 @@ namespace
         std::vector<std::future<Json>> changes;
         changes.push_back(ClientWire::request(delegate, "permissions.update", updatePayload(c.userId, Permission::Permission1, true)));
         changes.push_back(ClientWire::request(delegate, "permissions.update", updatePayload(c.userId, Permission::Permission2, true)));
-        for (const auto permission : {Permission::Permission3, Permission::ManageSheets, Permission::Permission5}) changes.push_back(ClientWire::request(local, "permissions.update", updatePayload(c.userId, permission, true)));
+        for (const auto permission : {Permission::Permission3, Permission::ManageSheets, Permission::Permission5, Permission::ImportImages}) changes.push_back(ClientWire::request(local, "permissions.update", updatePayload(c.userId, permission, true)));
         for (auto &change : changes) completed(std::move(change));
-        check(savedMask(archive, c.userId) == 31, "concurrent local/remote transactions lost flags");
-        const auto saved = Json::parse(readText(archive));
+        check(savedMask(archive, c.userId) == permissionsForPreset(PermissionPreset::Master).toMask(), "concurrent local/remote transactions lost flags");
+        const auto saved = Json::parse(readText(archive.parent_path() / "tokens.json"));
         check(saved.at("tokens").size() == 3, "permission updates changed token membership");
         host.reset();
-        host.emplace("host");
-        host->loadIdentityState(archive);
+        host.emplace("host", std::nullopt, directory.path);
         port = host->startHosting("127.0.0.1", 0);
         code = SessionCode(host->getSessionCode());
         delegate.disconnectFromHost();
@@ -299,7 +286,7 @@ namespace
         const auto resumedC = completed(player.resumeSession("127.0.0.1", port, code, *c.userToken));
         check(resumedA.userId == a.userId && resumedA.permissions.toMask() == 39 && !resumedA.userToken, "delegate permissions or credential did not survive restart");
         check(resumedB.userId == b.userId && resumedB.permissions.toMask() == 33 && !resumedB.userToken, "target permissions or credential did not survive restart");
-        check(resumedC.userId == c.userId && resumedC.permissions.toMask() == 31 && !resumedC.userToken, "concurrent permissions did not survive restart");
+        check(resumedC.userId == c.userId && resumedC.permissions.toMask() == permissionsForPreset(PermissionPreset::Master).toMask() && !resumedC.userToken, "concurrent permissions did not survive restart");
     }
 }
 

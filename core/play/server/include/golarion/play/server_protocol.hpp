@@ -27,7 +27,6 @@
 namespace golarion::play
 {
     namespace detail { class UserTokens; struct ProtocolMessage; }
-    struct IdentitySaveData;
 
     class ServerProtocol final
     {
@@ -36,7 +35,7 @@ namespace golarion::play
         using AddCommandSignature = void(std::string_view, CommandRequirements, CommandCallback);
         using SendEventSignature = bool(const UserId &, std::string_view, const nlohmann::json &);
 
-        explicit ServerProtocol(ResourceManager &resources, std::optional<SessionCode> hostCode = std::nullopt);
+        explicit ServerProtocol(ResourceManager &resources, std::optional<SessionCode> hostCode = std::nullopt, std::filesystem::path tokenPath = {});
         ~ServerProtocol();
         ServerProtocol(const ServerProtocol &) = delete;
         ServerProtocol &operator=(const ServerProtocol &) = delete;
@@ -62,8 +61,6 @@ namespace golarion::play
 
         std::string issueUserToken(const UserId &userId);
         std::optional<UserId> resolveUserToken(std::string_view token) const;
-        void saveIdentityState(const std::filesystem::path &path);
-        void loadIdentityState(const std::filesystem::path &path);
 
         ConnectionId registerConnection();
         std::optional<ConnectionId> bindUser(ConnectionId connectionId, const UserId &userId);
@@ -81,8 +78,6 @@ namespace golarion::play
 
         const SessionCode &hostCode() const;
         HostingSnapshot getHostingSnapshot() const;
-        IdentitySaveData toIdentityData() const;
-        IdentitySaveData identityDataLocked() const;
         void setHostDisplayName(std::string displayName);
         bool commitDisplayNameLocked(const UserId &userId, std::string displayName);
         std::optional<ConnectionId> bindUser(ConnectionId connectionId, const UserId &userId, std::optional<std::string> displayName, bool alreadyPresent = false);
@@ -108,7 +103,6 @@ namespace golarion::play
         static detail::ProtocolMessage makeCommandReply(const std::optional<std::string> &requestId, nlohmann::json result);
         static detail::ProtocolMessage makeRejection(const std::optional<std::string> &requestId, ProtocolErrorCode code);
         void shutdown() noexcept;
-        PermissionSet updateUserPermissions(const std::function<PermissionSet(const PermissionManager::PermissionsCommit &)> &mutation);
 
         struct Command
         {
@@ -146,6 +140,6 @@ namespace golarion::play
         std::optional<UserToken> hostConnectionToken_; // Protected by executionMutex_; never archived.
         mutable std::mutex identityMutex_;
         std::unique_ptr<detail::UserTokens> userTokens_;
-        std::optional<std::filesystem::path> identityArchivePath_;
+        std::filesystem::path tokenPath_;
     };
 }

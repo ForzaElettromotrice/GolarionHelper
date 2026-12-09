@@ -8,6 +8,8 @@
 #include <QLockFile>
 #include <QObject>
 #include <QPointer>
+#include <QUrl>
+#include <QFutureWatcher>
 #include <QString>
 #include <QStringList>
 #include <QVariantList>
@@ -39,11 +41,12 @@ class SessionController : public QObject
     Q_PROPERTY(QVariantMap currentRoom READ currentRoom NOTIFY currentRoomChanged FINAL)
     Q_PROPERTY(QVariantList visibleRooms READ visibleRooms NOTIFY currentRoomChanged FINAL)
     Q_PROPERTY(bool canManageRooms READ canManageRooms NOTIFY canManageRoomsChanged FINAL)
+    Q_PROPERTY(bool canImportImages READ canImportImages NOTIFY canImportImagesChanged FINAL)
     Q_PROPERTY(bool canManageSheets READ canManageSheets NOTIFY canManageSheetsChanged FINAL)
 
 public:
-    enum class SheetAccessChoice { ReadOnly, ReadWrite, Revoke };
-    Q_ENUM(SheetAccessChoice)
+    enum class LibraryAccessChoice { ReadOnly, ReadWrite, Revoke };
+    Q_ENUM(LibraryAccessChoice)
 
     explicit SessionController(QString campaignDirectory, std::function<bool(const QString &)> moveToTrash = {});
     ~SessionController() override;
@@ -61,6 +64,8 @@ public:
     QVariantMap sheetList() const;
     QVariantMap currentRoom() const;
     QVariantList visibleRooms() const;
+    Q_PROPERTY(QVariantMap userRooms READ userRooms NOTIFY currentRoomChanged FINAL)
+    QVariantMap userRooms() const;
     bool canManageRooms() const { return canManageRooms_; }
     Q_INVOKABLE void expandRoom(const QString &room, const QString &side, int count);
     Q_INVOKABLE void createRoom(const QString &name, int columns, int rows);
@@ -68,16 +73,18 @@ public:
     Q_INVOKABLE void movePartyToRoom(const QString &room);
     Q_INVOKABLE void moveSelfToRoom(const QString &room);
     Q_INVOKABLE void movePlayerToRoom(const QString &userId, const QString &room, bool rejoinParty);
-    Q_PROPERTY(QVariantMap playerPins READ playerPins NOTIFY playerPinsChanged FINAL)
-    QVariantMap playerPins() const { return playerPins_; }
+    Q_PROPERTY(QStringList playerPins READ playerPins NOTIFY playerPinsChanged FINAL)
+    QStringList playerPins() const { return playerPins_; }
+    bool canImportImages() const { return canImportImages_; }
     bool canManageSheets() const { return canManageSheets_; }
+    Q_INVOKABLE void importSessionImage(const QUrl &file, const QString &folderId);
     Q_INVOKABLE void createSessionSheet(const QString &name, const QString &folderId);
     Q_INVOKABLE void openSessionSheet(const QString &id);
     Q_INVOKABLE void closeSessionSheet(const QString &id);
     Q_INVOKABLE void createSessionFolder(const QString &name, const QString &parentId);
     Q_INVOKABLE void moveSessionEntry(const QString &id, const QString &folderId);
-    Q_INVOKABLE void deleteSessionEntry(const QString &id, bool folder);
-    Q_INVOKABLE void setSessionSheetAccess(const QString &id, const QString &userId, SheetAccessChoice access);
+    Q_INVOKABLE void deleteSessionEntry(const QString &id);
+    Q_INVOKABLE void setSessionLibraryAccess(const QString &id, const QString &userId, LibraryAccessChoice access);
 
     Q_INVOKABLE void enter(const QString &address, const QString &code, int campaignIndex, const QString &displayName);
     Q_INVOKABLE void disconnectSession();
@@ -108,6 +115,7 @@ signals:
     void sheetListChanged();
     void currentRoomChanged();
     void canManageRoomsChanged();
+    void canImportImagesChanged();
     void canManageSheetsChanged();
     void errorMessageChanged();
     void sessionOpened();
@@ -129,7 +137,6 @@ private:
     {
         // Shut down the session before releasing the archive lock.
         std::unique_ptr<QLockFile> lock;
-        std::unique_ptr<QLockFile> legacyLock;
         std::unique_ptr<golarion::play::SessionServer> session;
         QStringList endpoints;
         QString error;
@@ -173,14 +180,15 @@ private:
     bool savingPermissions_ = false;
     golarion::play::SessionClient session_;
     golarion::play::SessionClient::SubscriptionId subscription_;
-    std::shared_ptr<const golarion::play::SessionSheetList> sheetList_;
+    std::shared_ptr<const golarion::play::SessionLibraryList> sheetList_;
+    bool canImportImages_ = false;
     bool canManageSheets_ = false;
     bool canManageRooms_ = false;
     std::vector<std::future<nlohmann::json>> roomEditReplies_;
-    QVariantMap playerPins_;
-    bool restoreDeletedRoomPins();
-    struct PlayerMove { QString id; QString room; bool rejoin; std::future<nlohmann::json> reply; };
+    QStringList playerPins_;
+    struct PlayerMove { QString id; bool rejoin; std::future<nlohmann::json> reply; };
     std::vector<PlayerMove> playerMoves_;
+    QFutureWatcher<bool> *imageReply_ = nullptr; // Owned by this controller.
     std::vector<std::future<nlohmann::json>> sheetTreeReplies_;
     std::map<QString, SheetController *> sheetPresenters_;
     enum class SheetOperation { Open, Close, Edit };

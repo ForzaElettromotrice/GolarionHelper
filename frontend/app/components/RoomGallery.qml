@@ -11,8 +11,9 @@ ToolButton {
     required property bool canCreate
     required property var participants
     readonly property var players: participants.filter(p => !p.isSelf)
+    required property var userRooms
     required property var playerPins
-    readonly property bool hasFollowers: participants.some(p => !p.isHost && !playerPins[p.userId])
+    readonly property bool hasFollowers: players.some(p => userRooms[p.userId] !== undefined && !playerPins.includes(p.userId))
     signal playerMoveRequested(string userId, string room, bool rejoinParty)
     signal partyMoveRequested(string name)
     signal roomSelected(string name)
@@ -236,8 +237,9 @@ ToolButton {
                             }
                         }
                         property alias partyMarker: partyBadge
-                        readonly property var pinned: gallery.canCreate ? gallery.players.filter(p => gallery.playerPins[p.userId] === modelData.name) : []
-                        readonly property int followers: Math.max(0, modelData.playerCount - pinned.filter(p => !p.isHost).length)
+                        readonly property var occupants: gallery.players.filter(p => gallery.userRooms[p.userId] === modelData.name)
+                        readonly property var pinned: gallery.canCreate ? occupants.filter(p => gallery.playerPins.includes(p.userId)) : []
+                        readonly property int followers: occupants.length - pinned.length
                         Column {
                             anchors.left: parent.left
                             anchors.top: parent.top

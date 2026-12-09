@@ -140,19 +140,17 @@ namespace golarion::play
     {
         const std::lock_guard executionLock(executionMutex_);
         std::unique_lock identityLock(identityMutex_);
-        if (!identityArchivePath_) throw std::logic_error("save or load an identity archive before admitting users");
+        if (tokenPath_.empty()) throw std::logic_error("save or load an identity archive before admitting users");
         std::unique_lock connectionsLock(connectionsMutex_);
         const auto connection = connections_.find(connectionId);
         if (connection == connections_.end() || connection->second.userId) throw std::invalid_argument("admission requires a pending connection");
 
-        const auto users = resources_.invoke<PermissionManager::ToSaveDataSignature>("permissions.toSaveData");
-        const auto hostId = resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId");
         UserId userId;
         for (int attempt = 0; attempt < 32; ++attempt)
         {
             // Generate the public ID independently; never expose the credential as a UserId.
             auto candidate = "user-" + UserToken::generate().value();
-            if (activeConnections_.contains(candidate) || std::any_of(users.begin(), users.end(), [&candidate](const auto &user) { return user.userId == candidate; })) continue;
+            if (activeConnections_.contains(candidate) || resources_.invoke<bool(const UserId &)>("permissions.containsUser", candidate)) continue;
             userId = std::move(candidate);
             break;
         }
@@ -165,10 +163,13 @@ namespace golarion::play
         connection->second.userId = std::move(boundUser);
         try
         {
-            resources_.invoke<PermissionManager::RegisterUserWithCommitSignature>("permissions.registerUserWithCommit", userId, [this, &tokens, &hostId](const std::vector<UserPermissionsSaveData> &savedUsers)
+            resources_.invoke<PermissionManager::RegisterUserSignature>("permissions.registerUser", userId, std::move(displayName));
+            try { detail::writeTokens(tokenPath_, {tokens}); }
+            catch (...)
             {
-                detail::writeIdentityState(*identityArchivePath_, IdentitySaveData{hostId, savedUsers, tokens});
-            }, std::move(displayName));
+                resources_.invoke<void(const UserId &)>("permissions.undoRegistration", userId);
+                throw;
+            }
         }
         catch (...)
         {

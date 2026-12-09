@@ -116,13 +116,13 @@ namespace golarion::play
         commit(std::move(next));
     }
 
-    std::vector<std::string> CampaignLibrary::removeEntry(const std::string &id, LibraryEntryKind expected)
+    std::vector<std::string> CampaignLibrary::removeEntry(const std::string &id)
     {
         const std::lock_guard lock(mutex_);
         const auto root = entries_.find(id);
-        if (root == entries_.end() || root->second.kind != expected) throw std::invalid_argument("Unknown entry of the requested kind");
+        if (root == entries_.end()) throw std::invalid_argument("Unknown library entry ID");
         std::vector<std::string> removed{id};
-        if (expected == LibraryEntryKind::Folder)
+        if (root->second.kind == LibraryEntryKind::Folder)
         {
             std::multimap<std::string, std::string> children;
             for (const auto &[child, entry] : entries_)
@@ -150,7 +150,7 @@ namespace golarion::play
 
     bool CampaignLibrary::managesLibrary(const UserId &userId) const
     {
-        return resources_.invoke<PermissionManager::HasPermissionSignature>("permissions.hasPermission", userId, Permission::ManageLibrary);
+        return resources_.invoke<PermissionManager::HasPermissionsSignature>("permissions.hasPermissions", userId, Permission::ManageLibrary);
     }
 
     std::optional<LibraryAccess> CampaignLibrary::fileAccess(const Entry &entry, const UserId &userId, bool manages)

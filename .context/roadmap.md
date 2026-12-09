@@ -2,7 +2,7 @@
 
 ## Before a public release
 
-The private friends-only deployment accepts storing resume tokens directly in the host archive. Archive v4 implements this choice; older archives cannot be resumed. Anyone who obtains a plaintext token can resume as its owner with that participant's permissions. Before distributing the app publicly or exposing hosting to untrusted networks, review host and client credential storage (including logs and backups), token entropy, rotation and revocation, transport confidentiality, and admission controls.
+The private friends-only deployment accepts storing resume tokens directly in the host archive. Anyone who obtains a plaintext token can resume as its owner with that participant's permissions. Before distributing the app publicly or exposing hosting to untrusted networks, review host and client credential storage (including logs and backups), token entropy, rotation and revocation, transport confidentiality, and admission controls.
 
 ## Pending Work
 

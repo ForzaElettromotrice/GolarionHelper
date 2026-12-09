@@ -11,7 +11,7 @@ namespace
 {
     using namespace golarion::play;
 
-    constexpr std::array<Permission, 6> Flags{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5, Permission::ChangePermissions};
+    constexpr std::array<Permission, 7> Flags{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5, Permission::ChangePermissions, Permission::ImportImages};
 
     void check(bool value, const char *message) { if (!value) throw std::runtime_error(message); }
 
@@ -34,7 +34,7 @@ namespace
         static_assert(!PermissionSet{}.hasAny({}));
         static_assert(static_cast<std::uint64_t>(Permission::Any) == 0);
         static_assert(PermissionSet::fromMask(0) == PermissionSet{});
-        static_assert(PermissionSet::fromMask(63) == PermissionSet::all());
+        static_assert(PermissionSet::fromMask(127) == PermissionSet::all());
         static_assert(selected.toMask() == 21);
 
         auto copy = selected;
@@ -48,8 +48,8 @@ namespace
         copy.remove(PermissionSet::all());
         check(copy == PermissionSet{}, "removing all flags left permissions behind");
         check(PermissionSet{Permission::Permission1, Permission::Permission1} == PermissionSet(Permission::Permission1), "duplicate entries changed the set");
-        for (std::uint64_t mask = 0; mask < 64; ++mask) check(PermissionSet::fromMask(mask).toMask() == mask, "numeric mask did not round-trip");
-        for (const std::uint64_t mask : {64ULL, 127ULL, 1ULL << 63, ~0ULL}) check(rejects([&] { PermissionSet::fromMask(mask); }), "numeric import accepted unknown bits");
+        for (std::uint64_t mask = 0; mask < 128; ++mask) check(PermissionSet::fromMask(mask).toMask() == mask, "numeric mask did not round-trip");
+        for (const std::uint64_t mask : {128ULL, 255ULL, 1ULL << 63, ~0ULL}) check(rejects([&] { PermissionSet::fromMask(mask); }), "numeric import accepted unknown bits");
         check(rejects([] { PermissionSet{Permission::Any}; }), "command-only Any became assignable");
         check(rejects([] { PermissionSet{Permission::NoAuth}; }), "command-only NoAuth became assignable");
         check(rejects([] { auto mixed = Permission::NoAuth | Permission::Permission1; static_cast<void>(mixed); }), "NoAuth was combined with assignable flags");
@@ -58,8 +58,8 @@ namespace
 
     void membershipForAllCombinations()
     {
-        std::array<PermissionSet, 64> sets;
-        std::array<std::set<Permission>, 64> expected;
+        std::array<PermissionSet, 128> sets;
+        std::array<std::set<Permission>, 128> expected;
         for (std::size_t index = 0; index < sets.size(); ++index)
         {
             for (std::size_t flag = 0; flag < Flags.size(); ++flag)
@@ -83,7 +83,7 @@ namespace
 
     void invalidFlagsAndPresets()
     {
-        for (const std::uint64_t invalid : {0ULL, 3ULL, 33ULL, 64ULL, 1ULL << 63, ~0ULL})
+        for (const std::uint64_t invalid : {0ULL, 3ULL, 33ULL, 128ULL, 1ULL << 63, ~0ULL})
         {
             const auto permission = static_cast<Permission>(invalid);
             check(rejects([&] { PermissionSet set(permission); }), "unknown or combined enum flag accepted");
@@ -96,7 +96,7 @@ namespace
         }
         check(permissionsForPreset(PermissionPreset::Spectator) == PermissionSet(Permission::Permission1), "wrong Spectator preset");
         check(permissionsForPreset(PermissionPreset::Player) == PermissionSet{Permission::Permission1, Permission::Permission2, Permission::Permission3}, "wrong Player preset");
-        check(permissionsForPreset(PermissionPreset::Master) == PermissionSet{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5}, "wrong Master preset");
+        check(permissionsForPreset(PermissionPreset::Master) == PermissionSet{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5, Permission::ImportImages}, "wrong Master preset");
         for (const auto preset : {PermissionPreset::Spectator, PermissionPreset::Player, PermissionPreset::Master})
         {
             check(!permissionsForPreset(preset).hasAny(Permission::ChangePermissions), "preset grants ChangePermissions");

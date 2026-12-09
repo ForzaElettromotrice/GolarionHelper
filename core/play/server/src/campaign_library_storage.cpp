@@ -52,6 +52,7 @@ namespace golarion::play
                     if (kind != LibraryEntryKind::Image) throw std::invalid_argument("Only library images may specify an image format");
                     entry.image = ImageContent{parseImageFormat(row.at("format").get_ref<const std::string &>()), {}};
                 }
+                if (kind == LibraryEntryKind::Image && !entry.image) throw std::invalid_argument("Missing library image format");
                 if (row.contains(parentKey) && !row.at(parentKey).is_null()) entry.parentId = row.at(parentKey).get<std::string>();
                 if (row.contains("access"))
                 {
@@ -66,13 +67,9 @@ namespace golarion::play
                 if (!entries.emplace(std::move(id), std::move(entry)).second) throw std::invalid_argument("Duplicate library entry ID");
             }
         };
-        if (archive.is_array()) readGroup(archive, LibraryEntryKind::Sheet); // Original flat archive.
-        else
-        {
-            readGroup(archive.at("folders"), LibraryEntryKind::Folder);
-            readGroup(archive.at("sheets"), LibraryEntryKind::Sheet);
-            if (archive.contains("images")) readGroup(archive.at("images"), LibraryEntryKind::Image);
-        }
+        readGroup(archive.at("folders"), LibraryEntryKind::Folder);
+        readGroup(archive.at("sheets"), LibraryEntryKind::Sheet);
+        if (archive.contains("images")) readGroup(archive.at("images"), LibraryEntryKind::Image);
         // Parents may appear after their children. Validate the complete graph without recursion.
         for (const auto &[id, entry] : entries) requireFolder(entries, entry.parentId);
         std::set<std::string> verified;
@@ -121,7 +118,7 @@ namespace golarion::play
             fs::path path;
             if (entry.kind == LibraryEntryKind::Sheet) path = sheetPath(id);
             else if (entry.image) path = imagePath(id, entry.image->format);
-            else continue; // Folders and legacy image metadata have no payload.
+            else continue; // Folders have no payload.
             if (!fs::is_regular_file(fs::symlink_status(path))) throw std::runtime_error("Missing or invalid campaign library file");
             files.push_back(std::move(path));
         }

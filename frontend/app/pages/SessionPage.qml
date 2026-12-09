@@ -50,6 +50,7 @@ ScrollView {
                     visible: page.visible && page.live && page.controller.canManageRooms
                     rooms: page.controller.visibleRooms
                     participants: page.controller.participants
+                    userRooms: page.controller.userRooms
                     playerPins: page.controller.playerPins
                     onPlayerMoveRequested: (id, name, rejoin) => page.controller.movePlayerToRoom(id, name, rejoin)
                     onPartyMoveRequested: name => page.controller.movePartyToRoom(name)

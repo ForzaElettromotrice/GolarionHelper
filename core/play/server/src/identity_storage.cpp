@@ -188,12 +188,17 @@ namespace
 #if defined(_WIN32)
         if (!MoveFileExW(cleanup.path.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) fail("MoveFileExW");
 #else
-        if (::rename(cleanup.path.c_str(), path.c_str()) != 0) fail("rename");
-        if (!syncParent) return;
         const auto parent = path.parent_path().empty() ? std::filesystem::path(".") : path.parent_path();
-        File directory(::open(parent.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
-        if (directory.get() == InvalidFile) fail("open directory");
-        directory.flush();
+        File directory(syncParent ? ::open(parent.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC) : InvalidFile);
+        if (syncParent && directory.get() == InvalidFile) fail("open directory");
+        if (::rename(cleanup.path.c_str(), path.c_str()) != 0) fail("rename");
+        // Rename has published the new contents. Never report a pre-publication failure
+        // to callers that would compensate by deleting the corresponding user.
+        if (syncParent)
+        {
+            try { directory.flush(); }
+            catch (const std::system_error &) { /* Directory durability is best effort after publication. */ }
+        }
 #endif
     }
 }
@@ -205,7 +210,7 @@ namespace golarion::play::detail
         replaceFile(path, document, false);
     }
 
-    IdentitySaveData readIdentityState(const std::filesystem::path &path)
+    static Json readDocument(const std::filesystem::path &path)
     {
         std::ifstream file(path, std::ios::binary);
         if (!file) throw std::runtime_error("cannot open identity archive");
@@ -217,50 +222,59 @@ namespace golarion::play::detail
             document.append(bytes.data(), static_cast<std::size_t>(file.gcount()));
         }
         if (file.bad()) throw std::runtime_error("cannot read identity archive");
-        const auto root = parseDocument(document);
-        requireFields(root, {"version", "hostId", "users", "tokens"});
-        const auto &version = root.at("version");
-        if (!version.is_number_integer() || version != 4) throw std::invalid_argument("unsupported identity archive version");
-        if (!root.at("users").is_array() || !root.at("tokens").is_array()) throw std::invalid_argument("identity archive collections must be arrays");
-        IdentitySaveData result;
-        result.hostId = textField(root, "hostId");
-        std::unordered_set<UserId> users;
-        for (const auto &entry : root.at("users"))
+        return parseDocument(document);
+    }
+
+    PermissionManagerData readPermissions(const std::filesystem::path &path)
+    {
+        const auto root = readDocument(path);
+        requireFields(root, {"version", "hostId", "users"});
+        if (!root.at("version").is_number_integer() || root.at("version") != 1 || !root.at("users").is_array())
+            throw std::invalid_argument("invalid permissions archive");
+        PermissionManagerData result{textField(root, "hostId"), {}};
+        for (const auto &row : root.at("users"))
         {
-            requireFields(entry, {"userId", "permissions", "displayName"});
-            auto userId = textField(entry, "userId");
-            if (!users.insert(userId).second) throw std::invalid_argument("duplicate identity archive user");
-            auto name = textField(entry, "displayName");
-            if (!name.empty()) name = normalizeDisplayName(name);
-            result.users.push_back({std::move(userId), parsePermissions(entry.at("permissions")), std::move(name)});
-        }
-        for (const auto &entry : root.at("tokens"))
-        {
-            requireFields(entry, {"userId", "token"});
-            auto userId = textField(entry, "userId");
-            if (!users.contains(userId)) throw std::invalid_argument("token references an unknown user");
-            result.tokens.push_back({std::move(userId), textField(entry, "token")});
+            requireFields(row, {"userId", "permissions", "displayName"});
+            result.users.push_back({textField(row, "userId"), parsePermissions(row.at("permissions")), textField(row, "displayName")});
         }
         return result;
     }
 
-    void writeIdentityState(const std::filesystem::path &path, const IdentitySaveData &data)
+    ServerProtocolData readTokens(const std::filesystem::path &path)
     {
-        Json users = Json::array();
-        Json tokens = Json::array();
-        std::unordered_set<UserId> knownUsers;
-        for (const auto &entry : data.users)
+        const auto root = readDocument(path);
+        requireFields(root, {"version", "tokens"});
+        if (!root.at("version").is_number_integer() || root.at("version") != 1 || !root.at("tokens").is_array())
+            throw std::invalid_argument("invalid token archive");
+        ServerProtocolData result;
+        for (const auto &row : root.at("tokens"))
         {
-            if (!knownUsers.insert(entry.userId).second) throw std::invalid_argument("duplicate identity archive user");
-            users.push_back(Json{{"userId", entry.userId}, {"permissions", entry.permissions.toMask()}, {"displayName", entry.displayName}});
+            requireFields(row, {"userId", "token"});
+            result.tokens.push_back({textField(row, "userId"), textField(row, "token")});
         }
-        for (const auto &entry : data.tokens)
-        {
-            if (!knownUsers.contains(entry.userId)) throw std::invalid_argument("token references an unknown user");
-            tokens.push_back(Json{{"userId", entry.userId}, {"token", entry.token}});
-        }
-        const auto document = Json{{"version", 4}, {"hostId", data.hostId}, {"users", std::move(users)}, {"tokens", std::move(tokens)}}.dump(2);
-        if (document.size() > MaximumArchiveBytes) throw std::invalid_argument("identity archive size exceeded");
+        return result;
+    }
+
+    static void writeDocument(const std::filesystem::path &path, const Json &data)
+    {
+        const auto document = data.dump(2);
+        if (document.size() > MaximumArchiveBytes) throw std::length_error("identity archive size exceeded");
         replaceFile(path, document);
     }
+
+    void writePermissions(const std::filesystem::path &path, const PermissionManagerData &data)
+    {
+        auto users = Json::array();
+        for (const auto &u : data.users)
+            users.push_back({{"userId", u.userId}, {"permissions", u.permissions.toMask()}, {"displayName", u.displayName}});
+        writeDocument(path, Json{{"version", 1}, {"hostId", data.hostId}, {"users", std::move(users)}});
+    }
+
+    void writeTokens(const std::filesystem::path &path, const ServerProtocolData &data)
+    {
+        auto tokens = Json::array();
+        for (const auto &t : data.tokens) tokens.push_back({{"userId", t.userId}, {"token", t.token}});
+        writeDocument(path, Json{{"version", 1}, {"tokens", std::move(tokens)}});
+    }
+
 }

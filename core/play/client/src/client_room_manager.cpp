@@ -14,6 +14,8 @@ namespace golarion::play
             const auto &current = payload.at("currentRoom").get_ref<const std::string &>();
             const auto &rows = payload.at("rooms").get_ref<const nlohmann::json::array_t &>();
             auto next = std::make_shared<SessionRoomList>();
+            const bool managed = payload.contains("userRooms");
+            if (!managed && rows.size() != 1) throw invalid();
             std::unordered_set<std::string> names;
             for (const auto &row : rows)
             {
@@ -24,13 +26,22 @@ namespace golarion::play
                         : v.get<std::int64_t>() < std::numeric_limits<int>::min() || v.get<std::int64_t>() > std::numeric_limits<int>::max())) throw invalid();
                     return v.get<int>();
                 };
-                SessionRoomView room{{row.at("name").get<std::string>(), integer("left"), integer("right"), integer("top"), integer("bottom")}, integer("playerCount")};
-                if (room.playerCount < 0) throw invalid();
+                Room room{row.at("name").get<std::string>(), integer("left"), integer("right"), integer("top"), integer("bottom")};
                 if (room.name.empty() || !names.insert(room.name).second || room.left > room.right || room.top > room.bottom) throw invalid();
                 if (room.name == current) next->currentIndex = next->rooms.size();
                 next->rooms.push_back(std::move(room));
             }
             if (!names.contains(current)) throw invalid();
+            if (managed)
+            {
+                auto &positions = next->userRooms.emplace();
+                for (const auto &[id, value] : payload.at("userRooms").get_ref<const nlohmann::json::object_t &>())
+                {
+                    const auto &room = value.get_ref<const std::string &>();
+                    if (id.empty() || !names.contains(room)) throw invalid();
+                    positions.emplace(id, room);
+                }
+            }
             view_ = std::move(next);
         } catch (const nlohmann::json::exception &) { throw invalid(); }
     }

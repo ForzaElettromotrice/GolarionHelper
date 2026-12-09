@@ -1,3 +1,4 @@
+#include "stored_host.hpp"
 #include "socket_support.hpp"
 #include "golarion/play/session_client.hpp"
 #include "golarion/play/session_server.hpp"
@@ -55,18 +56,11 @@ namespace
         ~TestDirectory()
         {
             std::error_code ignored;
-            for (fs::directory_iterator iterator(path, ignored), end; iterator != end && !ignored; iterator.increment(ignored)) fs::remove(iterator->path(), ignored);
-            fs::remove(path, ignored);
+            std::filesystem::remove_all(path, ignored);
         }
     };
 
-    struct Host
-    {
-        ResourceManager resources;
-        ServerProtocol protocol{resources};
-        PermissionManager permissions{resources, "host"};
-        ~Host() { try { protocol.stopHosting(); } catch (...) { } }
-    };
+    using Host = test::StoredHost;
 
     ClientAdmission admitted(std::future<ClientAdmission> result)
     {
@@ -106,8 +100,7 @@ namespace
     void realHostJoinResumeAndRestart()
     {
         TestDirectory directory;
-        Host host;
-        host.protocol.saveIdentityState(directory.path / "identities.json");
+        Host host(directory.path);
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
         const SessionCode code(host.protocol.getSessionCode());
         SessionClient first;
@@ -138,27 +131,25 @@ namespace
         check(admitted(replacement.resumeSession("127.0.0.1", port, code, *user.userToken)).userId == user.userId, "client could not resume after host restart");
         replacement.disconnectFromHost();
         replacement.disconnectFromHost();
-        check(host.permissions.toSaveData().size() == 3, "disconnect or resume changed registered participants");
+        check(host.savedUsers().size() == 3, "disconnect or resume changed registered participants");
     }
 
     void sessionFacadeAndIdentityArchive()
     {
         TestDirectory directory;
-        const auto archive = directory.path / "identities.json";
+        const auto archive = directory.path / "identity" / "tokens.json";
         SessionClient client;
         std::optional<UserToken> token;
         UserId userId;
         {
-            SessionServer host("host");
-            host.saveIdentityState(archive);
+            SessionServer host("host", {}, directory.path);
             const auto port = host.startHosting("127.0.0.1", 0);
             const auto user = admitted(client.joinSession("127.0.0.1", port, SessionCode(host.getSessionCode())));
             token = user.userToken;
             userId = user.userId;
         }
         eventually([&] { return client.getClientState().state == ClientConnectionState::Disconnected; });
-        SessionServer reopened("host");
-        reopened.loadIdentityState(archive);
+        SessionServer reopened("host", {}, directory.path);
         const auto port = reopened.startHosting("127.0.0.1", 0);
         check(admitted(client.resumeSession("127.0.0.1", port, SessionCode(reopened.getSessionCode()), *token)).userId == userId, "reconstructed Session lost client identity");
         client.disconnectFromHost();
@@ -167,21 +158,20 @@ namespace
     void admissionFailuresAndRetry()
     {
         TestDirectory directory;
-        Host host;
-        host.protocol.saveIdentityState(directory.path / "identities.json");
+        Host host(directory.path);
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
         auto wrong = host.protocol.getSessionCode();
         wrong[0] = wrong[0] == 'A' ? 'B' : 'A';
         const SessionCode code(host.protocol.getSessionCode());
         SessionClient client;
         checkRejected(client.joinSession("127.0.0.1", port, SessionCode(wrong)), ProtocolErrorCode::InvalidSessionCode);
-        check(client.getClientState().state == ClientConnectionState::Disconnected && host.permissions.toSaveData().size() == 1, "failed join changed identities or state");
+        check(client.getClientState().state == ClientConnectionState::Disconnected && host.savedUsers().size() == 1, "failed join changed identities or state");
         const auto user = admitted(client.joinSession("127.0.0.1", port, code));
         auto unknown = UserToken("0000000000000000");
         if (host.protocol.resolveUserToken(unknown.value())) unknown = UserToken("1111111111111111");
         SessionClient returning;
         checkRejected(returning.resumeSession("127.0.0.1", port, code, unknown), ProtocolErrorCode::InvalidUserToken);
-        check(client.getClientState().state == ClientConnectionState::Connected && host.permissions.toSaveData().size() == 2, "invalid resume replaced the original client or created another user");
+        check(client.getClientState().state == ClientConnectionState::Connected && host.savedUsers().size() == 2, "invalid resume replaced the original client or created another user");
         check(admitted(returning.resumeSession("127.0.0.1", port, code, *user.userToken)).userId == user.userId, "failed resume prevented retry");
         check(rejects<std::invalid_argument>([&] { SessionCode invalid("bad"); }), "invalid code accepted");
         returning.disconnectFromHost();
@@ -386,7 +376,7 @@ namespace
             [](auto &reply) { reply["payload"]["result"]["permissions"] = true; },
             [](auto &reply) { reply["payload"]["result"]["permissions"] = nullptr; },
             [](auto &reply) { reply["payload"]["result"]["permissions"] = Json::array(); },
-            [](auto &reply) { reply["payload"]["result"]["permissions"] = 64; },
+            [](auto &reply) { reply["payload"]["result"]["permissions"] = 128; },
             [](auto &reply) { reply["payload"]["result"]["permissions"] = std::numeric_limits<std::uint64_t>::max(); },
             [](auto &reply) { reply["payload"]["result"].erase("permissions"); },
             [](auto &reply) { reply["payload"]["result"]["userId"] = "bad id"; },
@@ -590,7 +580,7 @@ namespace
         constexpr std::size_t count = 8;
         constexpr std::size_t cycles = 3;
         TestDirectory directory;
-        const auto archive = directory.path / "identities.json";
+        const auto archive = directory.path / "identity" / "tokens.json";
         std::array<std::optional<ClientAdmission>, count> initial;
         std::array<std::array<std::optional<ClientAdmission>, count>, cycles> resumed;
         std::array<std::promise<void>, cycles> permit;
@@ -600,8 +590,7 @@ namespace
         std::promise<void> finish;
         auto finished = finish.get_future().share();
         std::atomic<int> joined{0};
-        std::optional<Host> host(std::in_place);
-        host->protocol.saveIdentityState(archive);
+        std::optional<Host> host(std::in_place, directory.path);
         auto port = host->protocol.startHosting("127.0.0.1", 0);
         auto code = SessionCode(host->protocol.getSessionCode());
         std::vector<std::future<void>> clients;
@@ -644,15 +633,13 @@ namespace
         for (std::size_t cycle = 0; cycle < cycles; ++cycle)
         {
             for (std::size_t index = 0; index < count; ++index) host->permissions.applyPreset("host", initial[index]->userId, (index + cycle) % 2 == 0 ? PermissionPreset::Master : PermissionPreset::Spectator);
-            host->protocol.saveIdentityState(archive);
             host.reset();
-            host.emplace();
-            host->protocol.loadIdentityState(archive);
+            host.emplace(directory.path);
             port = host->protocol.startHosting("127.0.0.1", 0);
             code = SessionCode(host->protocol.getSessionCode());
             permit[cycle].set_value();
             eventually([&] { return returned[cycle].load() == static_cast<int>(count); }, 6s);
-            check(host->permissions.toSaveData().size() == count + 1, "parallel resume duplicated participants");
+            check(host->savedUsers().size() == count + 1, "parallel resume duplicated participants");
             for (const auto &entry : initial) check(host->protocol.resolveUserToken(entry->userToken->value()) == entry->userId, "repeated reconstruction lost a credential");
         }
         finish.set_value();
@@ -662,8 +649,7 @@ namespace
     void concurrentLifecycleCallsAndRapidCancellation()
     {
         TestDirectory directory;
-        Host host;
-        host.protocol.saveIdentityState(directory.path / "identities.json");
+        Host host(directory.path);
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
         const SessionCode code(host.protocol.getSessionCode());
         SessionClient client;
@@ -682,7 +668,7 @@ namespace
         const auto firstResult = first.get();
         const auto secondResult = second.get();
         check(firstResult.has_value() != secondResult.has_value() && rejected == 1, "concurrent starts did not preserve one active connection");
-        check(host.permissions.toSaveData().size() == 2, "competing joins created two users");
+        check(host.savedUsers().size() == 2, "competing joins created two users");
         client.disconnectFromHost();
         for (int iteration = 0; iteration < 20; ++iteration)
         {

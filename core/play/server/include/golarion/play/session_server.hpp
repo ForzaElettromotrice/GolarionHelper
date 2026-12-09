@@ -4,7 +4,6 @@
 #include "golarion/play/server_protocol.hpp"
 #include "golarion/play/resource_manager.hpp"
 #include "golarion/play/permission_manager.hpp"
-#include "golarion/play/session_data.hpp"
 #include "golarion/play/session_view.hpp"
 #include "golarion/play/sheet_manager.hpp"
 #include "golarion/play/room_manager.hpp"
@@ -29,7 +28,6 @@ namespace golarion::play
         void setHostDisplayName(std::string displayName);
 
         HostSessionView toView() const;
-        SessionData toData() const;
         UserToken issueHostConnectionToken();
         void add_command(std::string_view name, CommandRequirements requirements, ServerProtocol::CommandCallback callback);
         bool sendEvent(const UserId &userId, std::string_view name, const nlohmann::json &payload);
@@ -38,8 +36,6 @@ namespace golarion::play
 
         void registerUser(UserId userId);
         std::string issueUserToken(const UserId &userId);
-        void saveIdentityState(const std::filesystem::path &path);
-        void loadIdentityState(const std::filesystem::path &path);
 
         ConnectionId registerConnection();
         std::optional<ConnectionId> bindUser(ConnectionId connectionId, const UserId &userId);
@@ -48,8 +44,8 @@ namespace golarion::play
 
     private:
         ResourceManager resourceManager_;
-        ServerProtocol protocolManager_;
         PermissionManager permissionManager_;
+        ServerProtocol protocolManager_;
         CampaignLibrary campaignLibrary_;
         SheetManager sheetManager_;
         RoomManager roomManager_;

@@ -76,10 +76,8 @@ namespace
         const auto hostView = host.toView();
         static_assert(std::is_same_v<decltype(host.toView()), HostSessionView>);
         assert(hostView.code.matches(host.getSessionCode()) && !hostView.listeningPort);
-        const auto hostData = host.toData();
-        assert(hostData.code.matches(host.getSessionCode()) && hostData.identities.hostId == "host");
+        assert(hostView.code.matches(host.getSessionCode()) && hostView.participants.participants.front().userId == "host");
         host.registerUser("alice");
-        assert(host.toData().identities.users.size() == hostData.identities.users.size() + 1);
         const auto clientView = client.toView();
         static_assert(std::is_same_v<decltype(client.toView()), ClientSnapshot>);
         assert(clientView.state == ClientConnectionState::Disconnected);

@@ -38,7 +38,7 @@ namespace
         SessionServer host("host", std::nullopt, root);
         SessionClient client;
         test::connectHost(client, host, host.startHosting("127.0.0.1", 0));
-        const auto id = client.createSheet("Caster").get().at("id").get<std::string>();
+        const auto id = client.createLibraryEntry(LibraryCreateKind::Sheet, "Caster").get().at("id").get<std::string>();
         auto spell = spellDefinitionToJson(SpellDefinitionManager::instance().get("magicMissile"));
         spell["id"] = "custom.pulse";
         spell["maxTargetsExpression"] = "2";
@@ -57,10 +57,9 @@ namespace
         const auto grant = client.toView<SessionSection::OpenSheets>().at(id).replica->view->grantedSpells.at(0).id;
         std::promise<Json> event, failedCastEvent;
         auto notification = event.get_future(), failedNotification = failedCastEvent.get_future();
-        host.saveIdentityState(root / "identities.json");
         SessionClient observer;
         const auto reader = observer.joinSession("127.0.0.1", *host.toView().listeningPort, SessionCode(host.getSessionCode())).get();
-        client.setSheetAccess(id, reader.userId, SessionSheetAccess::Read).get();
+        client.setLibraryAccess(id, reader.userId, LibraryAccess::Read).get();
         observer.on_event("sheets.updated", [&, count = 0](const auto &, const auto &payload) mutable {
             if (count++ == 0) event.set_value(payload);
             else failedCastEvent.set_value(payload);
@@ -112,7 +111,7 @@ namespace
             return entry.slot == SpellSlotId{group, 1, 0} && entry.state == PreparedSpellSlotState::Consumed;
         })) return false;
 
-        const auto sorcerer = client.createSheet("Sorcerer").get().at("id").get<std::string>();
+        const auto sorcerer = client.createLibraryEntry(LibraryCreateKind::Sheet, "Sorcerer").get().at("id").get<std::string>();
         client.updateSheet(sorcerer, Json::array({action("setAbilityBaseValue", {{"type", "cha"}, {"baseValue", 12}}),
             action("setAlignment", {{"alignment", "neutral"}}),
             action("setRace", {{"raceDefinitionId", "dwarf"}}), action("setFavoredClass", {{"type", "sorcerer"}}),
@@ -130,7 +129,7 @@ namespace
             || casts.at(0).at("spellCast").at("effects").empty()
             || casts.at(0).at("spellCast").at("spellPenetration").at("bonus") != 1) return false;
 
-        const auto arcanist = client.createSheet("Arcanist").get().at("id").get<std::string>();
+        const auto arcanist = client.createLibraryEntry(LibraryCreateKind::Sheet, "Arcanist").get().at("id").get<std::string>();
         client.updateSheet(arcanist, Json::array({action("setAlignment", {{"alignment", "neutral"}}),
             action("setRace", {{"raceDefinitionId", "dwarf"}}), action("setFavoredClass", {{"type", "arcanist"}}),
             action("addClassLevel", {{"type", "arcanist"}})})).get();
@@ -149,12 +148,12 @@ namespace
             && !flexibleResults[0].at("spellCast").at("effects").empty();
     }
 
-    golarion::play::SessionSheetList awaitList(const golarion::play::SessionClient &client, std::size_t sheets, std::size_t folders)
+    golarion::play::SessionLibraryList awaitList(const golarion::play::SessionClient &client, std::size_t sheets, std::size_t folders)
     {
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
         do
         {
-            const auto list = client.toView<golarion::play::SessionSection::Sheets>();
+            const auto list = client.toView<golarion::play::SessionSection::Library>();
             if (list && list->sheets.size() == sheets && list->folders.size() == folders) return *list;
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
         } while (std::chrono::steady_clock::now() < deadline);
@@ -173,11 +172,11 @@ int main()
     if (!archivedSheetNames(root).empty() || fs::exists(folder)) return 1;
     fs::create_directory(folder);
     const auto index = folder / "index.json";
-    std::ofstream(index) << R"([{"id":"a","name":"Mago"},{"id":"b","name":"Mago"}])";
+    std::ofstream(index) << R"({"folders":[],"sheets":[{"id":"a","name":"Mago"},{"id":"b","name":"Mago"}]})";
     std::ofstream(folder / "a.json") << "not a valid sheet";
     const auto initialNames = archivedSheetNames(root);
     if (initialNames.size() != 2 || initialNames.at("a") != "Mago" || initialNames.at("b") != "Mago") return 1;
-    for (const char *invalid : {"{", "{}", R"([{"id":"a"}])", R"([{"id":"a","name":" "}])",
+    for (const char *invalid : {"{", "{}", R"([{"id":"a","name":"Mago"}])", R"([{"id":"a"}])", R"([{"id":"a","name":" "}])",
                                R"([{"id":"a","name":"Uno"},{"id":"a","name":"Due"}])",
                                R"({"sheets":[],"folders":[{"id":"a","name":"A","parentId":"b"},{"id":"b","name":"B","parentId":"a"}]})",
                                R"({"sheets":[{"id":"a","name":"A","folderId":"missing"}],"folders":[]})",
@@ -202,25 +201,25 @@ int main()
         SessionClient local;
         const auto throwing = local.subscribe([](SessionEvent) { throw std::runtime_error("observer failure"); });
         once = local.subscribe([&](SessionEvent event) {
-            if (event != SessionEvent::SheetListUpdated) return;
+            if (event != SessionEvent::LibraryListUpdated) return;
             ++firstCalls;
-            const auto list = local.toView<SessionSection::Sheets>();
+            const auto list = local.toView<SessionSection::Library>();
             const bool removed = local.unsubscribe(once);
             entered.set_value();
             // A different thread must be able to read while this observer is still running.
             const bool unlocked = reading.wait_for(std::chrono::seconds(5)) == std::future_status::ready;
-            completed.set_value(unlocked && removed && event == SessionEvent::SheetListUpdated && list && list->sheets.empty());
+            completed.set_value(unlocked && removed && event == SessionEvent::LibraryListUpdated && list && list->sheets.empty());
         });
-        const auto persistent = local.subscribe([&](SessionEvent event) { if (event == SessionEvent::SheetListUpdated) ++deliveries; });
-        if (local.toView<SessionSection::Sheets>()) return 1;
+        const auto persistent = local.subscribe([&](SessionEvent event) { if (event == SessionEvent::LibraryListUpdated) ++deliveries; });
+        if (local.toView<SessionSection::Library>()) return 1;
         test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
         if (entered.get_future().wait_for(std::chrono::seconds(5)) != std::future_status::ready) return 1;
-        const auto initial = local.toView<SessionSection::Sheets>();
+        const auto initial = local.toView<SessionSection::Library>();
         readerDone.set_value();
         if (!completed.get_future().get() || !initial || !initial->folders.empty()) return 1;
 
-        id = local.createSheet(" Mago ").get().at("id").get<std::string>();
-        const auto other = local.createSheet("Mago").get().at("id").get<std::string>();
+        id = local.createLibraryEntry(LibraryCreateKind::Sheet, " Mago ").get().at("id").get<std::string>();
+        const auto other = local.createLibraryEntry(LibraryCreateKind::Sheet, "Mago").get().at("id").get<std::string>();
         if (id == other || archivedSheetNames(root).size() != 2) return 1;
         const auto sheet = Json::parse(std::ifstream(folder / ("sheet-" + id + ".json")));
         if (sheet.at("identity").at("name") != "Mago") return 1;
@@ -244,9 +243,9 @@ int main()
             clientSheets.applyUpdate({{"id", id}, {"sheet", edited}});
             if (clientSheets.openViews().contains(id) || confirmed->view->notes != "New note") return 1;
         }
-        if (local.deleteSheet(other).get().at("id") != other || fs::exists(folder / ("sheet-" + other + ".json"))) return 1;
+        if (local.deleteLibraryEntry(other).get().at("id") != other || fs::exists(folder / ("sheet-" + other + ".json"))) return 1;
         if (!local.unsubscribe(throwing)) return 1;
-        if (!host.sendEvent("host", "sheets.list", Json::object())) return 1;
+        if (!host.sendEvent("host", "library.list", Json::object())) return 1;
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
         while (local.toView<SessionSection::Connection>().state != ClientConnectionState::Disconnected)
         {
@@ -271,14 +270,14 @@ int main()
         const auto typedRoot = awaitList(local, 1, 0);
         if (!typedRoot.folders.empty() || typedRoot.sheets.size() != 1 || typedRoot.sheets.front().folderId
             || typedRoot.sheets.front().id != id || typedRoot.sheets.front().name != "Mago") return 1;
-        try { local.deleteSheet(id).get(); return 1; } catch (const std::exception &) {}
+        try { local.deleteLibraryEntry(id).get(); return 1; } catch (const std::exception &) {}
         if (!fs::is_regular_file(folder / ("sheet-" + id + ".json"))) return 1;
         fs::remove(index);
         fs::rename(folder / "backup.json", index);
-        local.deleteSheet(id).get();
+        local.deleteLibraryEntry(id).get();
         awaitList(local, 0, 0);
         if (!local.toView<SessionSection::OpenSheets>().empty()) return 1;
-        try { local.deleteSheet("../index").get(); return 1; }
+        try { local.deleteLibraryEntry("../index").get(); return 1; }
         catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::InvalidRequest) return 1; }
         if (!archivedSheetNames(root).empty() || fs::exists(folder / ("sheet-" + id + ".json"))) return 1;
     }
@@ -287,10 +286,9 @@ int main()
         SessionServer host("host", std::nullopt, root);
         SessionClient local;
         test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
-        parent = local.createFolder("PNG").get().at("id");
-        child = local.createFolder("Alleati", parent).get().at("id");
-        sheet = local.createSheet("Merisiel", child).get().at("id");
-        host.saveIdentityState(root / "identities.json");
+        parent = local.createLibraryEntry(LibraryCreateKind::Folder, "PNG").get().at("id");
+        child = local.createLibraryEntry(LibraryCreateKind::Folder, "Alleati", parent).get().at("id");
+        sheet = local.createLibraryEntry(LibraryCreateKind::Sheet, "Merisiel", child).get().at("id");
         SessionClient player;
         const auto admission = player.joinSession("127.0.0.1", *host.toView().listeningPort, SessionCode(host.getSessionCode())).get();
         auto hidden = awaitList(player, 0, 0);
@@ -300,13 +298,13 @@ int main()
         const auto opened = local.openSheet(sheet).get();
         const auto saved = Json::parse(std::ifstream(folder / ("sheet-" + sheet + ".json")));
         if (opened.at("id") != sheet || opened.at("access") != "write" || opened.at("sheet") != saved) return 1;
-        local.setSheetAccess(sheet, admission.userId, SessionSheetAccess::Read).get();
+        local.setLibraryAccess(sheet, admission.userId, LibraryAccess::Read).get();
         for (int i = 0; i < 2; ++i)
         {
             const auto readOnly = player.openSheet(sheet).get();
             if (readOnly.at("access") != "read" || readOnly.at("sheet") != saved) return 1;
             const auto view = player.toView<SessionSection::OpenSheets>().at(sheet);
-            if (view.access != SessionSheetAccess::Read || view.replica->view->identity.name != "Merisiel") return 1;
+            if (view.access != LibraryAccess::Read || view.replica->view->identity.name != "Merisiel") return 1;
         }
         std::promise<Json> readerUpdate, writerUpdate;
         auto readerResult = readerUpdate.get_future(), writerResult = writerUpdate.get_future();
@@ -336,7 +334,7 @@ int main()
             player.closeSheet(sheet).get().at("closed") != true || !player.toView<SessionSection::OpenSheets>().empty() ||
             player.closeSheet(sheet).get().at("closed") != false ||
             local.closeSheet(sheet).get().at("closed") != true) return 1;
-        local.setSheetAccess(sheet, admission.userId, SessionSheetAccess::Write).get();
+        local.setLibraryAccess(sheet, admission.userId, LibraryAccess::Write).get();
         update["changes"] = Json::array({damage});
         auto first = local.updateSheet(sheet, update.at("changes"));
         auto second = player.updateSheet(sheet, update.at("changes"));
@@ -353,12 +351,12 @@ int main()
             if (entry.id == child && entry.name == "Alleati" && entry.parentId == parent) continue;
             return 1;
         }
-        const auto unchanged = player.toView().sheetList;
-        if (player.toView<SessionSection::Sheets>() != unchanged) return 1;
-        const std::string unrelated = local.createFolder("Privata").get().at("id");
+        const auto unchanged = player.toView().libraryList;
+        if (player.toView<SessionSection::Library>() != unchanged) return 1;
+        const std::string unrelated = local.createLibraryEntry(LibraryCreateKind::Folder, "Privata").get().at("id");
         awaitList(local, 1, 3);
         player.getParticipants().get();
-        if (player.toView<SessionSection::Sheets>() != unchanged) return 1;
+        if (player.toView<SessionSection::Library>() != unchanged) return 1;
         local.applyPermissionPreset(admission.userId, PermissionPreset::Master).get();
         awaitList(player, 1, 3);
         local.applyPermissionPreset(admission.userId, PermissionPreset::Player).get();
@@ -366,20 +364,20 @@ int main()
         std::promise<void> downgraded;
         const auto beforeDowngrade = player.toView<SessionSection::OpenSheets>().at(sheet).replica;
         const auto subscription = player.subscribe([&](SessionEvent e) {
-            if (e == SessionEvent::OpenSheetsUpdated && player.toView<SessionSection::OpenSheets>().at(sheet).access == SessionSheetAccess::Read)
+            if (e == SessionEvent::OpenSheetsUpdated && player.toView<SessionSection::OpenSheets>().at(sheet).access == LibraryAccess::Read)
                 downgraded.set_value();
         });
-        local.setSheetAccess(sheet, admission.userId, SessionSheetAccess::Read).get();
+        local.setLibraryAccess(sheet, admission.userId, LibraryAccess::Read).get();
         if (downgraded.get_future().wait_for(std::chrono::seconds(5)) != std::future_status::ready) return 1;
         player.unsubscribe(subscription);
         if (player.toView<SessionSection::OpenSheets>().at(sheet).replica != beforeDowngrade) return 1;
-        local.setSheetAccess(sheet, admission.userId, std::nullopt).get();
+        local.setLibraryAccess(sheet, admission.userId, std::nullopt).get();
         awaitList(player, 0, 0);
         if (!player.toView<SessionSection::OpenSheets>().empty()) return 1;
         if (player.closeSheet(sheet).get().at("closed") != false) return 1;
         player.disconnectFromHost();
-        if (player.toView<SessionSection::Sheets>()) return 1;
-        local.setSheetAccess(sheet, admission.userId, SessionSheetAccess::Read).get();
+        if (player.toView<SessionSection::Library>()) return 1;
+        local.setLibraryAccess(sheet, admission.userId, LibraryAccess::Read).get();
         player.resumeSession("127.0.0.1", *host.toView().listeningPort, SessionCode(host.getSessionCode()), *admission.userToken).get();
         awaitList(player, 1, 2);
         player.openSheet(sheet).get();
@@ -390,7 +388,7 @@ int main()
         player.disconnectFromHost();
         if (!player.toView<SessionSection::OpenSheets>().empty() || !replacement.toView<SessionSection::OpenSheets>().contains(sheet)) return 1;
         if (replacement.closeSheet(sheet).get().at("closed") != true) return 1;
-        local.deleteFolder(unrelated).get();
+        local.deleteLibraryEntry(unrelated).get();
         const auto file = folder / ("sheet-" + sheet + ".json");
         const auto before = Json::parse(std::ifstream(file));
         auto rejects = [](std::future<Json> reply) {
@@ -398,22 +396,22 @@ int main()
             catch (const ProtocolError &e) { return e.code() == ProtocolErrorCode::InvalidRequest; }
             return false;
         };
-        if (!rejects(local.deleteFolder(sheet))
-            || !rejects(local.moveSheetEntry(parent, child)) || !rejects(local.moveSheetEntry(child, child))
-            || !rejects(local.moveSheetEntry(child, sheet))
-            || !rejects(local.createSheet("A", sheet)) || !rejects(local.deleteSheet(parent))) return 1;
-        local.moveSheetEntry(child, std::nullopt).get();
-        local.moveSheetEntry(parent, child).get();
-        local.moveSheetEntry(sheet, parent).get();
+        if (!rejects(local.deleteLibraryEntry("missing"))
+            || !rejects(local.moveLibraryEntry(parent, child)) || !rejects(local.moveLibraryEntry(child, child))
+            || !rejects(local.moveLibraryEntry(child, sheet))
+            || !rejects(local.createLibraryEntry(LibraryCreateKind::Sheet, "A", sheet))) return 1;
+        local.moveLibraryEntry(child, std::nullopt).get();
+        local.moveLibraryEntry(parent, child).get();
+        local.moveLibraryEntry(sheet, parent).get();
         if (Json::parse(std::ifstream(file)) != before) return 1;
     }
     {
         SessionServer host("host", std::nullopt, root);
         SessionClient local;
         test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
-        const std::string direct = local.createSheet("Diretta", child).get().at("id");
-        const std::string sibling = local.createFolder("Giocatori").get().at("id");
-        const std::string keep = local.createSheet("Merisiel", sibling).get().at("id");
+        const std::string direct = local.createLibraryEntry(LibraryCreateKind::Sheet, "Diretta", child).get().at("id");
+        const std::string sibling = local.createLibraryEntry(LibraryCreateKind::Folder, "Giocatori").get().at("id");
+        const std::string keep = local.createLibraryEntry(LibraryCreateKind::Sheet, "Merisiel", sibling).get().at("id");
         auto sheetFile = [&](const std::string &entry) { return folder / ("sheet-" + entry + ".json"); };
         fs::rename(index, folder / "backup.json");
         fs::create_directory(index);
@@ -423,13 +421,13 @@ int main()
             return result;
         };
         const auto beforeFailure = files();
-        try { local.createSheet("Not committed", child).get(); return 1; } catch (const std::exception &) {}
-        try { local.moveSheetEntry(keep, child).get(); return 1; } catch (const std::exception &) {}
-        try { local.deleteFolder(child).get(); return 1; } catch (const std::exception &) {}
+        try { local.createLibraryEntry(LibraryCreateKind::Sheet, "Not committed", child).get(); return 1; } catch (const std::exception &) {}
+        try { local.moveLibraryEntry(keep, child).get(); return 1; } catch (const std::exception &) {}
+        try { local.deleteLibraryEntry(child).get(); return 1; } catch (const std::exception &) {}
         if (files() != beforeFailure || !fs::is_regular_file(sheetFile(sheet)) || !fs::is_regular_file(sheetFile(direct))) return 1;
         fs::remove(index);
         fs::rename(folder / "backup.json", index);
-        if (local.deleteFolder(child).get() != Json{{"id", child}}) return 1;
+        if (local.deleteLibraryEntry(child).get() != Json{{"id", child}}) return 1;
         if (fs::exists(sheetFile(sheet)) || fs::exists(sheetFile(direct)) || !fs::is_regular_file(sheetFile(keep))) return 1;
         const auto reopened = archivedSheetNames(root);
         if (reopened.size() != 1 || reopened.at(keep) != "Merisiel") return 1;
@@ -442,9 +440,10 @@ int main()
         PermissionManager permissions(resources, "host");
         CampaignLibrary library(resources);
         SheetManager sheets(library);
+        library.registerCommands(protocol, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
         sheets.registerCommands(protocol, permissions);
         const auto connection = protocol.registerConnection();
-        for (const auto command : {"sheets.open", "sheets.close", "sheets.update", "sheets.setAccess", "sheets.create", "sheets.delete", "sheets.move", "sheets.folders.create", "sheets.folders.delete"})
+        for (const auto command : {"sheets.open", "sheets.close", "sheets.update", "library.setAccess", "library.create", "library.delete", "library.move"})
         {
             try { protocol.dispatch(command, protocol.makeContext(connection), Json::object()); return 1; }
             catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::Forbidden) return 1; }
@@ -453,7 +452,7 @@ int main()
         protocol.bindUser(connection, "alice");
         const auto actor = protocol.makeContext(connection);
         auto mutationsForbidden = [&] {
-            for (const auto command : {"sheets.setAccess", "sheets.create", "sheets.delete", "sheets.move", "sheets.folders.create", "sheets.folders.delete"})
+            for (const auto command : {"library.setAccess", "library.create", "library.delete", "library.move"})
             {
                 try { protocol.dispatch(command, actor, Json::object()); return false; }
                 catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::Forbidden) return false; }
@@ -467,22 +466,22 @@ int main()
         const Json empty{{"folders", Json::array()}, {"sheets", Json::array()}};
         if (list() != empty) return 1;
         permissions.updatePermissions("host", "alice", Permission::ManageSheets, PermissionSet{});
-        for (const auto &payload : {Json{{"name", "  "}}, Json{{"name", 2}}, Json{{"name", "A"}, {"id", "external"}}})
+        for (const auto &payload : {Json{{"kind", "folder"}, {"name", "  "}}, Json{{"kind", "sheet"}, {"name", 2}}, Json{{"kind", "sheet"}, {"name", "A"}, {"id", "external"}}, Json{{"kind", "image"}, {"name", "A"}}, Json{{"name", "Missing kind"}}})
         {
-            try { protocol.dispatch("sheets.create", actor, payload); }
+            try { protocol.dispatch("library.create", actor, payload); }
             catch (const ProtocolError &e) { if (e.code() == ProtocolErrorCode::InvalidRequest) continue; }
             return 1;
         }
-        for (const auto name : {"sheets.list", "sheets.move"})
+        for (const auto name : {"library.list", "sheets.create", "sheets.folders.create", "sheets.move", "library.move"})
         {
             try { protocol.dispatch(name, actor, {{"id", "missing"}}); return 1; }
             catch (const ProtocolError &e) {
-                if (e.code() != (std::string_view(name) == "sheets.list" ? ProtocolErrorCode::UnknownCommand : ProtocolErrorCode::InvalidRequest)) return 1;
+                if (e.code() != (std::string_view(name) == "library.move" ? ProtocolErrorCode::InvalidRequest : ProtocolErrorCode::UnknownCommand)) return 1;
             }
         }
-        const auto bag = protocol.dispatch("sheets.folders.create", actor, Json{{"name", "Giocatori"}});
-        const auto nested = protocol.dispatch("sheets.folders.create", actor, Json{{"name", "Vuota"}, {"parentId", bag.at("id")}});
-        const auto created = protocol.dispatch("sheets.create", actor, Json{{"name", "Guerriero"}, {"folderId", bag.at("id")}});
+        const auto bag = protocol.dispatch("library.create", actor, Json{{"kind", "folder"}, {"name", "Giocatori"}});
+        const auto nested = protocol.dispatch("library.create", actor, Json{{"kind", "folder"}, {"name", "Vuota"}, {"parentId", bag.at("id")}});
+        const auto created = protocol.dispatch("library.create", actor, Json{{"kind", "sheet"}, {"name", "Guerriero"}, {"parentId", bag.at("id")}});
         const auto snapshot = list();
         auto nestedEntry = nested;
         nestedEntry["parentId"] = bag.at("id");
@@ -492,9 +491,9 @@ int main()
         const auto &folders = snapshot.at("folders");
         if (folders != Json::array({bag, nestedEntry}) && folders != Json::array({nestedEntry, bag})) return 1;
         if (snapshot.at("sheets") != Json::array({sheetEntry})) return 1;
-        protocol.dispatch("sheets.folders.delete", actor, Json{{"id", bag.at("id")}});
+        protocol.dispatch("library.delete", actor, Json{{"id", bag.at("id")}});
         if (list() != empty) return 1;
-        try { protocol.dispatch("sheets.delete", actor, Json{{"id", created.at("id")}}); return 1; }
+        try { protocol.dispatch("library.delete", actor, Json{{"id", created.at("id")}}); return 1; }
         catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::InvalidRequest) return 1; }
         if (!resources.invoke<CampaignLibrary::ListSignature>("library.list", "host").entries.empty()) return 1;
         permissions.updatePermissions("host", "alice", PermissionSet{}, Permission::ManageSheets);
@@ -514,9 +513,13 @@ int main()
         full["folders"].push_back({{"id", "z"}, {"name", "Other"}});
         full["sheets"].push_back({{"id", "s"}, {"name", "Sibling"}, {"folderId", "t"}});
         auto archive = full;
-        archive["images"] = Json::array({{{"id", "map"}, {"name", "Map"}, {"parentId", "z"}, {"access", {{"bob", "read"}}}}});
+        archive["images"] = Json::array({{{"id", "map"}, {"name", "Map"}, {"format", "png"}, {"parentId", "z"}, {"access", {{"bob", "read"}}}}});
         std::ofstream(path) << archive;
         Json writable = filtered;
+        writable["folders"].push_back({{"id", "z"}, {"name", "Other"}});
+        writable["images"] = Json::array({{{"id", "map"}, {"name", "Map"}, {"folderId", "z"}, {"access", "read"}}});
+        full["images"] = writable["images"];
+        full["images"][0]["access"] = "write";
         writable["sheets"][0]["access"] = "write";
         filtered["sheets"][0]["access"] = "read";
         for (auto &entry : full["sheets"]) entry["access"] = "write";
@@ -527,13 +530,14 @@ int main()
             PermissionManager permissions(resources, "host");
             CampaignLibrary library(resources, campaign);
             SheetManager sheets(library);
+            library.registerCommands(protocol, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
             sheets.registerCommands(protocol, permissions);
             permissions.registerUser("alice");
             permissions.registerUser("bob");
             if (resources.invoke<CampaignLibrary::AccessSignature>("library.access", "bob", "map") != LibraryAccess::Read) return 1;
             auto list = [&](const UserId &user) { return sheets.visibleTree(user); };
             auto assign = [&](const UserId &user, Json level) {
-                return protocol.dispatch("sheets.setAccess", CommandContext{"host"}, {{"id", "m"}, {"userId", user}, {"access", level}});
+                return protocol.dispatch("library.setAccess", CommandContext{"host"}, {{"id", "m"}, {"userId", user}, {"access", level}});
             };
             if (!reopened)
             {

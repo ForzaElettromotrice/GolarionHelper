@@ -46,7 +46,7 @@ Client lifecycle ownership uses a shared ClientConnection plus an execution-mute
 
 ## Permission Transaction Hook
 
-The permission command adapters read the previous target mask, run the existing identity.updateUserPermissions transaction, then call protocol.sendEvent only if the effective mask changed. Emission happens after disk replacement and PermissionManager's candidate-map swap, outside the permission mutex. Denied operations, failed writes and effective no-ops produce no notification. The command's ordinary correlated response still goes to its caller.
+The permission command adapters read the previous target mask, apply the change through PermissionManager, then call protocol.sendEvent only if the effective mask changed. Emission happens after disk replacement and PermissionManager's candidate-map swap, outside the permission mutex. Denied operations, failed writes and effective no-ops produce no notification. The command's ordinary correlated response still goes to its caller.
 
 The built-in client callback validates exactly userId/permissions, requires its own admitted UserId, converts the numeric mask through the shared strict parser and updates ClientSnapshot under the connection state mutex. Zero remains a valid connected permission set. After dispatch releases its locks, the client publishes PermissionsUpdated to its local subscribers. Only the affected user receives the network event; administrators receive their command result and may query other users with permissions.get.
 

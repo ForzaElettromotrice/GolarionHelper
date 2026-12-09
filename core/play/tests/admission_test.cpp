@@ -1,3 +1,4 @@
+#include "stored_host.hpp"
 #if defined(_WIN32) && !defined(_WIN32_WINNT)
     #define _WIN32_WINNT 0x0601
 #endif
@@ -201,13 +202,7 @@ namespace
         ~TestDirectory()
         {
             std::error_code ignored;
-            // Fixtures own this one-level directory; never remove recursively.
-            for (fs::directory_iterator iterator(path, ignored), end; iterator != end && !ignored; iterator.increment(ignored))
-            {
-                std::error_code error;
-                fs::remove(iterator->path(), error);
-            }
-            fs::remove(path, ignored);
+            std::filesystem::remove_all(path, ignored);
         }
     };
 
@@ -218,13 +213,7 @@ namespace
         return {std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>()};
     }
 
-    struct Fixture
-    {
-        ResourceManager resources;
-        ServerProtocol protocol{resources};
-        PermissionManager permissions{resources, "host"};
-        ~Fixture() { try { protocol.stopHosting(); } catch (...) { } }
-    };
+    using Fixture = test::StoredHost;
 
     Json join(const Socket &socket, const std::string &code)
     {
@@ -247,9 +236,8 @@ namespace
     void commonDispatchBeforeAdmission()
     {
         TestDirectory directory;
-        Fixture fixture;
-        const auto archive = directory.path / "identities.json";
-        fixture.protocol.saveIdentityState(archive);
+        Fixture fixture(directory.path);
+        const auto archive = directory.path / "identity" / "tokens.json";
         fixture.resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.public", Permission::NoAuth, [](const CommandContext &context, const Json &) { return Json(context.userId.has_value()); });
         std::atomic<int> playerCalls{0};
         fixture.protocol.add_command("test.player", Permission::Permission2, [&](const auto &, const auto &) { return Json(++playerCalls); });
@@ -259,7 +247,7 @@ namespace
         const auto pending = connectClient(port);
         check(acceptedResult(exchangeMessage(pending, request(" test.public ", Json::object()))) == false, "anonymous NoAuth command was not dispatched");
         const auto saved = Json::parse(readText(archive));
-        check(saved.at("users").size() == 1 && saved.at("tokens").empty(), "NoAuth command created an identity");
+        check(fixture.savedUsers().size() == 1 && saved.at("tokens").empty(), "NoAuth command created an identity");
         checkRejected(exchangeMessage(pending, request("test.player", {{"userId", "host"}, {"permissions", 63}})), "FORBIDDEN");
         checkClosed(pending);
         check(playerCalls == 0, "anonymous user reached an authenticated callback");
@@ -277,16 +265,15 @@ namespace
         check(resumed.size() == 2 && resumed.at("userId") == joined.at("userId") && !resumed.contains("userToken"), "resume result did not preserve the common command contract");
         checkClosed(client);
         check(acceptedResult(exchangeMessage(replacement, request("test.public", Json::object()))) == true, "resumed NoAuth context lost identity");
-        check(fixture.permissions.toSaveData().size() == 2, "anonymous command handling duplicated participants");
+        check(fixture.savedUsers().size() == 2, "anonymous command handling duplicated participants");
         fixture.protocol.stopHosting();
     }
 
     void joinResumeAndReplacement()
     {
         TestDirectory directory;
-        Fixture fixture;
-        const auto archive = directory.path / "identities.json";
-        fixture.protocol.saveIdentityState(archive);
+        Fixture fixture(directory.path);
+        const auto archive = directory.path / "identity" / "tokens.json";
         const auto port = fixture.protocol.startHosting("127.0.0.1", 0);
         auto code = fixture.protocol.getSessionCode();
         std::transform(code.begin(), code.end(), code.begin(), [](unsigned char value) { return value >= 'A' && value <= 'Z' ? value + ('a' - 'A') : value; });
@@ -306,7 +293,7 @@ namespace
         const auto otherUser = join(other, code);
         check(otherUser.at("userId") != userId && otherUser.at("userToken") != token, "new clients share an identity");
         check(otherUser.at("userToken") != token, "another client received the original credential");
-        fixture.resources.invoke<PermissionManager::ApplyPresetSignature>("permissions.applyPreset", "host", userId, PermissionPreset::Master);
+        fixture.permissions.applyPreset("host", userId, PermissionPreset::Master);
         const auto wrongCode = connectClient(port);
         checkRejected(exchangeMessage(wrongCode, request("session.resume", {{"sessionCode", "!!!!!"}, {"userToken", token}})), "INVALID_SESSION_CODE");
         checkClosed(wrongCode);
@@ -316,17 +303,16 @@ namespace
         checkRejected(exchangeMessage(original, request("test.echo", Json::object())), "UNKNOWN_COMMAND");
         const auto replacement = connectClient(port);
         const auto resumed = resume(replacement, code, token);
-        check(resumed.at("userId") == userId && resumed.at("permissions") == 31, "resume reset the current permissions");
+        check(resumed.at("userId") == userId && resumed.at("permissions") == permissionsForPreset(PermissionPreset::Master).toMask(), "resume reset the current permissions");
         checkClosed(original);
         checkRejected(exchangeMessage(replacement, request("users.setRole", {{"permissions", 63}})), "UNKNOWN_COMMAND");
         checkRejected(exchangeMessage(replacement, request("session.join", {{"sessionCode", code}, {"displayName", "Giocatore"}})), "ALREADY_ADMITTED");
         checkRejected(exchangeMessage(replacement, request("session.resume", {{"sessionCode", code}, {"userToken", otherUser.at("userToken")}})), "ALREADY_ADMITTED");
         checkRejected(exchangeMessage(other, request("test.echo", Json::object())), "UNKNOWN_COMMAND");
-        check(fixture.permissions.toSaveData().size() == 3 && fixture.protocol.resolveUserToken(token) == userId, "resume duplicated or rotated identity");
-        fixture.protocol.saveIdentityState(archive);
+        check(fixture.savedUsers().size() == 3 && fixture.protocol.resolveUserToken(token) == userId, "resume duplicated or rotated identity");
         const auto saved = readText(archive);
         check(saved.find(token) != std::string::npos && saved.find(otherUser.at("userToken").get<std::string>()) != std::string::npos, "archive missing issued credentials");
-        const auto users = Json::parse(saved).at("users");
+        const auto users = fixture.savedUsers();
         check(std::any_of(users.begin(), users.end(), [&](const auto &entry)
         {
             return entry.at("userId") == userId && entry.at("displayName") == "Giocatore";
@@ -339,9 +325,8 @@ namespace
     void rejectedAdmissionsHaveNoEffects()
     {
         TestDirectory directory;
-        Fixture fixture;
-        const auto archive = directory.path / "identities.json";
-        fixture.protocol.saveIdentityState(archive);
+        Fixture fixture(directory.path);
+        const auto archive = directory.path / "identity" / "tokens.json";
         const auto saved = readText(archive);
         const auto port = fixture.protocol.startHosting("127.0.0.1", 0);
         const auto code = fixture.protocol.getSessionCode();
@@ -368,10 +353,9 @@ namespace
             const auto client = connectClient(port);
             checkRejected(exchangeMessage(client, message), expected);
             checkClosed(client);
-            check(fixture.permissions.toSaveData().size() == 1 && readText(archive) == saved, "rejected admission changed identities");
+            check(fixture.savedUsers().size() == 1 && readText(archive) == saved, "rejected admission changed identities");
         }
-        Fixture foreign;
-        foreign.protocol.saveIdentityState(directory.path / "foreign.json");
+        Fixture foreign(directory.path / "foreign");
         foreign.permissions.registerUser("foreign");
         const auto foreignToken = foreign.protocol.issueUserToken("foreign");
         const auto client = connectClient(port);
@@ -385,15 +369,10 @@ namespace
     void storageFailureRollsBackAndAllowsRetry()
     {
         TestDirectory directory;
-        Fixture fixture;
+        Fixture fixture(directory.path);
         const auto port = fixture.protocol.startHosting("127.0.0.1", 0);
         const auto code = fixture.protocol.getSessionCode();
-        const auto unconfigured = connectClient(port);
-        checkRejected(exchangeMessage(unconfigured, request("session.join", {{"sessionCode", code}, {"displayName", "Giocatore"}})), "ADMISSION_FAILED");
-        checkClosed(unconfigured);
-        check(fixture.permissions.toSaveData().size() == 1, "unconfigured admission registered a user");
-        const auto archive = directory.path / "identities.json";
-        fixture.protocol.saveIdentityState(archive);
+        const auto archive = directory.path / "identity" / "tokens.json";
         const auto original = connectClient(port);
         const auto user = join(original, code);
         const auto saved = readText(archive);
@@ -403,49 +382,45 @@ namespace
         const auto failed = connectClient(port);
         checkRejected(exchangeMessage(failed, request("session.join", {{"sessionCode", code}, {"displayName", "Giocatore"}})), "ADMISSION_FAILED");
         checkClosed(failed);
-        check(fixture.permissions.toSaveData().size() == 2, "failed save left a half-registered Player");
+        check(fixture.savedUsers().size() == 2, "failed save left a half-registered Player");
         check(fixture.protocol.resolveUserToken(user.at("userToken").get<std::string>()) == user.at("userId").get<std::string>(), "failed admission invalidated an existing token");
         check(readText(backup) == saved, "failed admission damaged the prior archive");
-        check(std::distance(fs::directory_iterator(directory.path), fs::directory_iterator{}) == 2, "temporary file leaked after failed admission");
+        check(std::distance(fs::directory_iterator(archive.parent_path()), fs::directory_iterator{}) == 2, "temporary file leaked after failed admission");
         fs::remove(archive);
         fs::rename(backup, archive);
         const auto retry = connectClient(port);
         static_cast<void>(join(retry, code));
-        check(fixture.permissions.toSaveData().size() == 3, "retry did not register exactly one Player");
+        check(fixture.savedUsers().size() == 3, "retry did not register exactly one Player");
         fixture.protocol.stopHosting();
     }
 
     void restoreAndHostingRestart()
     {
         TestDirectory directory;
-        const auto archive = directory.path / "identities.json";
+        const auto archive = directory.path / "identity" / "tokens.json";
         std::string token;
         std::string userId;
         {
-            Fixture first;
-            first.protocol.saveIdentityState(archive);
+            Fixture first(directory.path);
             const auto client = connectClient(first.protocol.startHosting("127.0.0.1", 0));
             const auto user = join(client, first.protocol.getSessionCode());
             token = user.at("userToken").get<std::string>();
             userId = user.at("userId").get<std::string>();
             first.permissions.applyPreset("host", userId, PermissionPreset::Master);
-            first.protocol.saveIdentityState(archive);
             first.protocol.stopHosting();
             checkClosed(client);
         }
-        Fixture restored;
-        restored.protocol.loadIdentityState(archive);
+        Fixture restored(directory.path);
         const auto code = restored.protocol.getSessionCode();
         const auto client = connectClient(restored.protocol.startHosting("127.0.0.1", 0));
-        check(resume(client, code, token).at("permissions") == 31, "archive restore lost the assigned permissions");
+        check(resume(client, code, token).at("permissions") == permissionsForPreset(PermissionPreset::Master).toMask(), "archive restore lost the assigned permissions");
         restored.protocol.stopHosting();
         checkClosed(client);
         const auto replacement = connectClient(restored.protocol.startHosting("127.0.0.1", 0));
         check(resume(replacement, code, token).at("userId") == userId, "hosting restart lost identity");
         restored.protocol.stopHosting();
 
-        SessionServer session("host");
-        session.loadIdentityState(archive);
+        SessionServer session("host", {}, directory.path);
         const auto throughSession = connectClient(session.startHosting("127.0.0.1", 0));
         check(resume(throughSession, session.getSessionCode(), token).at("userId") == userId, "Session facade did not admit a restored user");
         session.stopHosting();
@@ -454,8 +429,7 @@ namespace
     void bufferedFramesAndAdmissionDeadline()
     {
         TestDirectory directory;
-        Fixture fixture;
-        fixture.protocol.saveIdentityState(directory.path / "identities.json");
+        Fixture fixture(directory.path);
         int calls = 0;
         fixture.protocol.add_command("test.echo", Permission::Permission2, [&](const CommandContext &, const Json &) { return Json(++calls); });
         fixture.protocol.add_command("test.public", Permission::NoAuth, [](const CommandContext &context, const Json &) { return Json(context.userId.has_value()); });
@@ -486,7 +460,7 @@ namespace
         sendBytes(client, {0, 0, 0, 1, '{'});
         checkRejected(receiveMessage(client), "INVALID_REQUEST");
         checkClosed(client);
-        check(fixture.permissions.toSaveData().size() == 2, "disconnect removed persistent membership");
+        check(fixture.savedUsers().size() == 2, "disconnect removed persistent membership");
         fixture.protocol.stopHosting();
         check(calls == 4, "commands were lost or executed twice");
     }
@@ -506,8 +480,7 @@ namespace
         std::atomic<int> noops{0};
         std::atomic<int> tails{0};
         std::atomic<int> completed{0};
-        Fixture fixture;
-        fixture.protocol.saveIdentityState(directory.path / "identities.json");
+        Fixture fixture(directory.path);
         fixture.protocol.add_command("test.stage", Permission::Permission2, [&](const auto &, const auto &)
         {
             stagingEntered.set_value();
@@ -571,12 +544,12 @@ namespace
         checkClosed(gate);
         checkClosed(first);
         checkClosed(second);
-        check(fixture.permissions.toSaveData().size() == 4 && fixture.permissions.getPermissions(userId) == permissionsForPreset(PermissionPreset::Master), "stop changed persisted identities or permissions");
+        check(fixture.savedUsers().size() == 4 && fixture.permissions.getPermissions(userId) == permissionsForPreset(PermissionPreset::Master), "stop changed persisted identities or permissions");
         check(fixture.protocol.resolveUserToken(token) == userId && fixture.protocol.getSessionCode() == code, "stop lost token recognition or session code");
 
         check(fixture.protocol.startHosting("127.0.0.1", port) == port, "stop retained the listener port");
         const auto returning = connectClient(port);
-        check(resume(returning, code, token).at("permissions") == 31, "restart lost the returning user's permissions");
+        check(resume(returning, code, token).at("permissions") == permissionsForPreset(PermissionPreset::Master).toMask(), "restart lost the returning user's permissions");
         check(acceptedResult(exchangeMessage(returning, request("test.tail", Json::object()))) == 2, "restart replayed discarded work or rejected new work");
         fixture.protocol.stopHosting();
         checkClosed(returning);
@@ -591,8 +564,7 @@ namespace
         std::promise<void> releaseLocal;
         auto localReleased = releaseLocal.get_future().share();
         std::atomic<int> remoteCalls{0};
-        Fixture fixture;
-        fixture.protocol.saveIdentityState(directory.path / "identities.json");
+        Fixture fixture(directory.path);
         fixture.protocol.add_command("test.local", Permission::ChangePermissions, [&](const auto &, const auto &)
         {
             localEntered.set_value();
@@ -621,14 +593,13 @@ namespace
         stopping.get();
         check(remoteCalls == 0, "remote request ran after waiting for execution during stop");
         checkClosed(client);
-        check(fixture.permissions.toSaveData().size() == 2, "stop removed admitted identities");
+        check(fixture.savedUsers().size() == 2, "stop removed admitted identities");
     }
 
     void authenticatedCommandsAndCurrentPermissions()
     {
         TestDirectory directory;
-        Fixture fixture;
-        fixture.protocol.saveIdentityState(directory.path / "identities.json");
+        Fixture fixture(directory.path);
         fixture.resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.echo", Permission::Permission2, [](const CommandContext &context, const Json &payload)
         {
             return Json{{"actor", *context.userId}, {"connection", *context.connectionId}, {"payload", payload}};
@@ -694,8 +665,7 @@ namespace
     void callbackFailuresAndInvalidResults()
     {
         TestDirectory directory;
-        Fixture fixture;
-        fixture.protocol.saveIdentityState(directory.path / "identities.json");
+        Fixture fixture(directory.path);
         fixture.protocol.add_command("test.ok", Permission::Permission2, [](const auto &, const auto &) { return Json(true); });
         fixture.protocol.add_command("test.invalid", Permission::Permission2, [](const auto &, const auto &) -> Json { throw std::invalid_argument("private validation detail"); });
         fixture.protocol.add_command("test.payload", Permission::Permission2, [](const auto &, const Json &payload) { return Json(payload.at("required").get<int>()); });
@@ -747,10 +717,9 @@ namespace
     void concurrentLocalPermissionsAndNetworkAdmissions()
     {
         TestDirectory directory;
-        Fixture fixture;
+        Fixture fixture(directory.path);
         fixture.permissions.registerUser("local");
-        const auto archive = directory.path / "identities.json";
-        fixture.protocol.saveIdentityState(archive);
+        const auto archive = directory.path / "identity" / "tokens.json";
         const auto port = fixture.protocol.startHosting("127.0.0.1", 0);
         const auto code = fixture.protocol.getSessionCode();
         auto local = std::async(std::launch::async, [&]
@@ -760,7 +729,7 @@ namespace
                 fixture.permissions.registerUser("local-" + std::to_string(index));
                 fixture.permissions.applyPreset("host", "local", index % 2 == 0 ? PermissionPreset::Master : PermissionPreset::Spectator);
                 check(fixture.permissions.getPermissions("host") == PermissionSet::all(), "concurrent permissions mutation changed host");
-                static_cast<void>(fixture.permissions.toSaveData());
+                static_cast<void>(fixture.savedUsers());
             }
             fixture.permissions.applyPreset("host", "local", PermissionPreset::Master);
         });
@@ -776,13 +745,11 @@ namespace
         std::set<std::string> ids;
         for (auto &client : clients) ids.insert(client.get().at("userId").get<std::string>());
         local.get();
-        check(ids.size() == 8 && fixture.permissions.toSaveData().size() == 50, "concurrent registration lost or duplicated users");
+        check(ids.size() == 8 && fixture.savedUsers().size() == 50, "concurrent registration lost or duplicated users");
         check(fixture.permissions.getPermissions("local") == permissionsForPreset(PermissionPreset::Master), "network admission overwrote a local permission change");
-        fixture.protocol.saveIdentityState(archive);
         fixture.protocol.stopHosting();
-        Fixture restored;
-        restored.protocol.loadIdentityState(archive);
-        check(restored.permissions.toSaveData().size() == 50 && restored.permissions.getPermissions("local") == permissionsForPreset(PermissionPreset::Master), "concurrent state was not persisted");
+        Fixture restored(directory.path);
+        check(restored.savedUsers().size() == 50 && restored.permissions.getPermissions("local") == permissionsForPreset(PermissionPreset::Master), "concurrent state was not persisted");
     }
 }
 

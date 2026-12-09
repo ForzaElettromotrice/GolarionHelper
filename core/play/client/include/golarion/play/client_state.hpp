@@ -11,7 +11,7 @@
 
 namespace golarion::play
 {
-    enum class SessionEvent { SheetListUpdated, OpenSheetsUpdated, RoomsUpdated, PermissionsUpdated, ParticipantsUpdated, ConnectionUpdated, CommandCompleted };
+    enum class SessionEvent { LibraryListUpdated, OpenSheetsUpdated, RoomsUpdated, PermissionsUpdated, ParticipantsUpdated, ConnectionUpdated, CommandCompleted };
 
     enum class ClientConnectionState
     {
@@ -40,7 +40,7 @@ namespace golarion::play
         std::optional<UserId> userId = std::nullopt;
         std::optional<PermissionSet> permissions = std::nullopt;
         std::optional<ParticipantsSnapshot> participants = std::nullopt;
-        std::shared_ptr<const SessionSheetList> sheetList = nullptr;
+        std::shared_ptr<const SessionLibraryList> libraryList = nullptr;
         OpenSheetViews openSheets{};
         std::shared_ptr<const SessionRoomList> roomList;
     };

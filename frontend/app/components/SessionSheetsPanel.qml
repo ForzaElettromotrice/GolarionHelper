@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Dialogs as Dialogs
 import QtQuick.Layouts
 import Golarion.App
 
@@ -12,9 +13,9 @@ Frame {
     readonly property bool ready: tree.folders !== undefined
     property var collapsed: []
     property string destination: ""
-    property string contextSheetId: ""
+    property string contextFileId: ""
     property var selectedEntry: null
-    readonly property var contextSheet: contextSheetId ? (tree.sheets ?? []).find(s => s.id === contextSheetId) : null
+    readonly property var contextFile: contextFileId ? ((tree.sheets ?? []).find(s => s.id === contextFileId) ?? (tree.images ?? []).find(i => i.id === contextFileId)) : null
     property bool creatingFolder: false
     property Item draggedRow: null
     readonly property Item dropTarget: draggedRow ? targetAt(draggedRow.pointer) : null
@@ -47,13 +48,14 @@ Frame {
 
     function visibleRows() {
         const children = new Map()
-        function append(entry, parentId, folder) {
+        function append(entry, parentId, folder, image = false) {
             const key = parentId || ""
             if (!children.has(key)) children.set(key, [])
-            children.get(key).push({ id: entry.id, name: entry.name, parentId: key, folder: folder })
+            children.get(key).push({ id: entry.id, name: entry.name, parentId: key, folder: folder, image: image })
         }
         for (const entry of tree.folders || []) append(entry, entry.parentId, true)
         for (const entry of tree.sheets || []) append(entry, entry.folderId, false)
+        for (const entry of tree.images || []) append(entry, entry.folderId, false, true)
         for (const entries of children.values())
             entries.sort((a, b) => Number(b.folder) - Number(a.folder) || a.name.localeCompare(b.name))
         const rows = []
@@ -77,13 +79,13 @@ Frame {
             objectName: "sheetTreeRoot"
             Layout.fillWidth: true
             padding: 4
-            text: qsTr("Schede della partita · Cartella principale")
+            text: qsTr("Libreria della partita · Cartella principale")
             font.weight: Font.DemiBold
             DropHighlight {}
         }
         Label {
             visible: !panel.ready || rows.count === 0
-            text: panel.ready ? qsTr("Nessuna scheda o cartella visibile.") : qsTr("In attesa dell’elenco…")
+            text: panel.ready ? qsTr("Nessun elemento visibile.") : qsTr("In attesa dell’elenco…")
         }
         Column {
             id: treeRows
@@ -115,9 +117,10 @@ Frame {
                         y: Math.floor(row.height / 2)
                         width: 12; height: 1; color: "#a9afb3"
                     }
-                    text: (modelData.folder ? (panel.collapsed.includes(modelData.id) ? "▸  " : "▾  ") : "") + modelData.name
+                    text: (modelData.folder ? (panel.collapsed.includes(modelData.id) ? "▸  " : "▾  ") : modelData.image ? qsTr("Immagine · ") : "") + modelData.name
                     font.weight: modelData.folder ? Font.DemiBold : Font.Normal
                     onClicked: {
+                        if (modelData.image) return
                         if (!modelData.folder) { panel.controller.openSessionSheet(modelData.id); return }
                         const id = modelData.id
                         panel.collapsed = panel.collapsed.includes(id) ? panel.collapsed.filter(x => x !== id) : panel.collapsed.concat([id])
@@ -161,7 +164,7 @@ Frame {
 
     TapHandler {
         parent: panel
-        enabled: panel.ready && panel.controller.canManageSheets
+        enabled: panel.ready && (panel.controller.canManageSheets || panel.controller.canImportImages)
         acceptedButtons: Qt.RightButton
         onTapped: (point, button) => {
             const pos = treeRows.mapFromItem(panel, point.position)
@@ -169,10 +172,11 @@ Frame {
             const entry = row?.modelData
             panel.selectedEntry = entry ?? null
             if (entry && !entry.folder) {
-                panel.contextSheetId = entry.id
+                if (!panel.controller.canManageSheets) return
+                panel.contextFileId = entry.id
                 sheetMenu.popup()
             } else if (entry?.folder || rootHeading.contains(rootHeading.mapFromItem(panel, point.position))) {
-                panel.contextSheetId = ""
+                panel.contextFileId = ""
                 panel.destination = entry?.id ?? ""
                 folderMenu.popup()
             }
@@ -181,12 +185,19 @@ Frame {
     Menu {
         id: folderMenu
         objectName: "sheetCreationMenu"
-        MenuItem { objectName: "createSheetAction"; text: qsTr("Nuova scheda"); onTriggered: panel.askName(false) }
-        MenuItem { objectName: "createFolderAction"; text: qsTr("Nuova cartella"); onTriggered: panel.askName(true) }
+        MenuItem { objectName: "createSheetAction"; visible: panel.controller.canManageSheets; height: visible ? implicitHeight : 0; text: qsTr("Nuova scheda"); onTriggered: panel.askName(false) }
+        MenuItem { objectName: "createFolderAction"; visible: panel.controller.canManageSheets; height: visible ? implicitHeight : 0; text: qsTr("Nuova cartella"); onTriggered: panel.askName(true) }
+        MenuItem {
+            objectName: "importImageAction"
+            text: qsTr("Importa immagine…")
+            visible: panel.controller.canImportImages
+            height: visible ? implicitHeight : 0
+            onTriggered: imagePicker.open()
+        }
         MenuItem {
             objectName: "deleteSessionFolderAction"
             text: qsTr("Elimina")
-            visible: !!panel.selectedEntry
+            visible: panel.controller.canManageSheets && !!panel.selectedEntry
             enabled: visible
             height: visible ? implicitHeight : 0
             onTriggered: removal.open()
@@ -198,12 +209,25 @@ Frame {
         MenuItem {
             objectName: "editSheetAccessAction"
             text: qsTr("Modifica accesso")
-            visible: panel.controller.canManageSheets && !!panel.contextSheet
+            visible: panel.controller.canManageSheets && !!panel.contextFile
             enabled: visible
             height: visible ? implicitHeight : 0
             onTriggered: if (visible) accessDialog.open()
         }
-        MenuItem { text: qsTr("Elimina"); onTriggered: removal.open() }
+        MenuItem {
+            text: qsTr("Elimina")
+            objectName: "deleteSessionFileAction"
+            visible: panel.controller.canManageSheets && !!panel.contextFile
+            enabled: visible
+            height: visible ? implicitHeight : 0
+            onTriggered: removal.open()
+        }
+    }
+    Dialogs.FileDialog {
+        id: imagePicker
+        title: qsTr("Importa immagine nella libreria")
+        nameFilters: [qsTr("Immagini (*.png *.jpg *.jpeg *.webp *.gif)"), qsTr("Tutti i file (*)")]
+        onAccepted: panel.controller.importSessionImage(selectedFile, panel.destination)
     }
     function askName(folder) {
         if (!controller.canManageSheets) return
@@ -220,7 +244,7 @@ Frame {
     SheetAccessDialog {
         id: accessDialog
         controller: panel.controller
-        sheet: panel.contextSheet
+        fileEntry: panel.contextFile
     }
     Dialog {
         id: removal
@@ -229,16 +253,17 @@ Frame {
         anchors.centerIn: parent
         width: Math.min(380, parent.width - 24)
         modal: true
-        title: panel.selectedEntry?.folder ? qsTr("Elimina cartella") : qsTr("Elimina scheda")
+        title: panel.selectedEntry?.folder ? qsTr("Elimina cartella") : panel.selectedEntry?.image ? qsTr("Elimina immagine") : qsTr("Elimina scheda")
         standardButtons: Dialog.Yes | Dialog.Cancel
         onOpened: standardButton(Dialog.Cancel).forceActiveFocus()
         onAccepted: if (panel.controller.canManageSheets && panel.selectedEntry)
-                        panel.controller.deleteSessionEntry(panel.selectedEntry.id, panel.selectedEntry.folder)
+                        panel.controller.deleteSessionEntry(panel.selectedEntry.id)
         Label {
             width: parent.width
             wrapMode: Text.WordWrap
             textFormat: Text.PlainText
-            text: panel.selectedEntry?.folder ? qsTr("Eliminare «%1» e tutte le schede e sottocartelle che contiene?").arg(panel.selectedEntry.name)
+            text: panel.selectedEntry?.folder ? qsTr("Eliminare «%1» e tutto il suo contenuto?").arg(panel.selectedEntry.name)
+                                              : panel.selectedEntry?.image ? qsTr("Eliminare l’immagine «%1»?").arg(panel.selectedEntry.name)
                                               : qsTr("Eliminare la scheda «%1»?").arg(panel.selectedEntry?.name ?? "")
         }
     }

@@ -4,9 +4,47 @@
 
 namespace golarion::play
 {
-    SessionServer::SessionServer(UserId hostId, std::optional<SessionCode> hostCode, const std::filesystem::path &campaignDirectory) : protocolManager_(resourceManager_, std::move(hostCode)), permissionManager_(resourceManager_, std::move(hostId)), campaignLibrary_(resourceManager_, campaignDirectory), sheetManager_(campaignLibrary_)
+    namespace
     {
-        permissionManager_.registerCommands();
+        std::filesystem::path preparePermissionsPath(const std::filesystem::path &directory, const UserId &host)
+        {
+            if (directory.empty()) return {};
+            const auto identities = directory / "identity";
+            const auto permissions = identities / "permissions.json";
+            if (std::filesystem::exists(identities))
+            {
+                if (!std::filesystem::is_regular_file(permissions) || !std::filesystem::is_regular_file(identities / "tokens.json"))
+                    throw std::runtime_error("incomplete campaign identity directory");
+                return permissions;
+            }
+
+            std::filesystem::create_directories(directory);
+            const auto stage = directory / ("identity.tmp." + UserToken::generate().value());
+            if (!std::filesystem::create_directory(stage)) throw std::runtime_error("cannot stage campaign identities");
+            try
+            {
+                // Publish a complete pair of files for a new campaign.
+                {
+                    ResourceManager resources;
+                    PermissionManager accounts(resources, host, stage / "permissions.json");
+                    ServerProtocol credentials(resources, std::nullopt, stage / "tokens.json");
+                }
+                std::filesystem::rename(stage, identities);
+            }
+            catch (...)
+            {
+                std::error_code ignored;
+                std::filesystem::remove_all(stage, ignored);
+                throw;
+            }
+            return permissions;
+        }
+    }
+
+    SessionServer::SessionServer(UserId hostId, std::optional<SessionCode> hostCode, const std::filesystem::path &campaignDirectory) : permissionManager_(resourceManager_, hostId, preparePermissionsPath(campaignDirectory, hostId)), protocolManager_(resourceManager_, std::move(hostCode), campaignDirectory.empty() ? campaignDirectory : campaignDirectory / "identity" / "tokens.json"), campaignLibrary_(resourceManager_, campaignDirectory), sheetManager_(campaignLibrary_)
+    {
+        permissionManager_.registerCommands([this] { protocolManager_.publishSheetLists(); protocolManager_.publishRoomLists(); });
+        campaignLibrary_.registerCommands(protocolManager_, [this](const auto &ids) { sheetManager_.forgetEntries(ids); });
         roomManager_.registerCommands(protocolManager_, permissionManager_);
         sheetManager_.registerCommands(protocolManager_, permissionManager_);
     }
@@ -47,14 +85,6 @@ namespace golarion::play
         return {protocolManager_.hostCode(), hosting.listeningPort, std::move(hosting.participants)};
     }
 
-    SessionData SessionServer::toData() const
-    {
-        return {
-            .code = protocolManager_.hostCode(),
-            .identities = protocolManager_.toIdentityData()
-        };
-    }
-
     UserToken SessionServer::issueHostConnectionToken() { return protocolManager_.issueHostConnectionToken(); }
     void SessionServer::add_command(std::string_view name, CommandRequirements requirements, ServerProtocol::CommandCallback callback) { protocolManager_.add_command(name, requirements, std::move(callback)); }
     bool SessionServer::sendEvent(const UserId &userId, std::string_view name, const nlohmann::json &payload) { return protocolManager_.sendEvent(userId, name, payload); }
@@ -72,16 +102,6 @@ namespace golarion::play
     std::string SessionServer::issueUserToken(const UserId &userId)
     {
         return protocolManager_.issueUserToken(userId);
-    }
-
-    void SessionServer::saveIdentityState(const std::filesystem::path &path)
-    {
-        protocolManager_.saveIdentityState(path);
-    }
-
-    void SessionServer::loadIdentityState(const std::filesystem::path &path)
-    {
-        protocolManager_.loadIdentityState(path);
     }
 
     ConnectionId SessionServer::registerConnection()

@@ -9,10 +9,10 @@ Dialog {
     id: dialog
     objectName: "sheetAccessDialog"
     required property SessionController controller
-    required property var sheet
+    required property var fileEntry
     property string userId: ""
     readonly property var players: controller.participants.filter(p => !p.isHost)
-    readonly property bool editable: controller.canManageSheets && !!sheet
+    readonly property bool editable: controller.canManageSheets && !!fileEntry
     readonly property int playerIndex: players.findIndex(p => p.userId === userId)
 
     parent: Overlay.overlay
@@ -28,7 +28,7 @@ Dialog {
         spacing: 8
         Label {
             Layout.fillWidth: true
-            text: dialog.sheet?.name ?? ""
+            text: dialog.fileEntry?.name ?? ""
             textFormat: Text.PlainText
             font.weight: Font.DemiBold
             elide: Text.ElideRight
@@ -71,7 +71,7 @@ Dialog {
             Layout.fillWidth: true
             visible: player.visible
             wrapMode: Text.WordWrap
-            text: qsTr("La modifica riguarda solo il giocatore scelto. Chi può gestire le schede ha sempre accesso completo.")
+            text: qsTr("La modifica riguarda solo il giocatore scelto. Chi può gestire la libreria ha sempre accesso completo.")
         }
     }
     footer: DialogButtonBox {
@@ -84,5 +84,5 @@ Dialog {
         }
     }
     onAccepted: if (editable && playerIndex >= 0 && access.currentIndex >= 0)
-                    controller.setSessionSheetAccess(sheet.id, userId, access.currentValue)
+                    controller.setSessionLibraryAccess(fileEntry.id, userId, access.currentValue)
 }

@@ -21,6 +21,7 @@ namespace golarion::play
     public:
         explicit SheetManager(CampaignLibrary &library);
         ~SheetManager();
+        void forgetEntries(const std::vector<std::string> &ids);
         void registerCommands(ServerProtocol &protocol, const PermissionManager &permissions);
         nlohmann::json visibleTree(const UserId &user) const;
 
@@ -29,7 +30,6 @@ namespace golarion::play
         bool close(const std::string &id, const UserId &user);
         CharacterSheet &loadSheet(const std::string &id);
         void pruneViewers(const UserId &user, bool disconnected);
-        std::string create(LibraryEntryKind kind, const std::string &name, std::optional<std::string> parent);
 
         CampaignLibrary &library_;
         std::set<std::string> changedSheets_;

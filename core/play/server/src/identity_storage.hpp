@@ -1,11 +1,13 @@
 #pragma once
 
-#include "golarion/play/identity_save_data.hpp"
+#include "identity_data.hpp"
 
 #include <filesystem>
 
 namespace golarion::play::detail
 {
-    IdentitySaveData readIdentityState(const std::filesystem::path &path);
-    void writeIdentityState(const std::filesystem::path &path, const IdentitySaveData &data);
+    PermissionManagerData readPermissions(const std::filesystem::path &path);
+    ServerProtocolData readTokens(const std::filesystem::path &path);
+    void writePermissions(const std::filesystem::path &path, const PermissionManagerData &data);
+    void writeTokens(const std::filesystem::path &path, const ServerProtocolData &data);
 }

@@ -1,5 +1,6 @@
 #include "socket_support.hpp"
 #include "client_connection.hpp"
+#include "golarion/play/campaign_library_client.hpp"
 #include "protocol.hpp"
 #include "permission_json.hpp"
 
@@ -123,6 +124,7 @@ namespace golarion::play
         std::vector<std::uint8_t> input;
         std::atomic<bool> stopRequested{false};
         mutable std::mutex stateMutex;
+        CampaignLibraryClient library;
         ClientSheetManager sheets;
         ClientRoomManager rooms;
         ClientSnapshot state{ClientConnectionState::Connecting, std::nullopt, std::nullopt};
@@ -155,7 +157,7 @@ namespace golarion::play
             const std::lock_guard lock(stateMutex);
             auto result = state;
             result.roomList = rooms.toView();
-            result.sheetList = sheets.toView();
+            result.libraryList = library.toView();
             result.openSheets = sheets.openViews();
             return result;
         }
@@ -166,10 +168,11 @@ namespace golarion::play
             return !context.userId && context.connectionId == connectionId && state.state == ClientConnectionState::Connected && !stopRequested;
         }
 
-        void updateSheetList(const Json &payload)
+        void updateLibraryList(const Json &payload)
         {
             const std::lock_guard lock(stateMutex);
-            sheets.applyList(payload);
+            library.applyList(payload);
+            sheets.reconcileOpenSheets(library.toView()->sheets);
         }
 
         void updatePermissions(PermissionSet permissions)
@@ -478,6 +481,7 @@ namespace golarion::play
                 const std::lock_guard lock(stateMutex);
                 hadOpenSheets = !sheets.openViews().empty();
                 state = ClientSnapshot{};
+                library = {};
                 sheets = {};
                 rooms = {};
                 outgoing.clear();
@@ -504,10 +508,10 @@ namespace golarion::play
     std::future<ClientAdmission> ClientProtocol::ClientConnection::takeResult() { return impl_->admission.get_future(); }
     void ClientProtocol::ClientConnection::start() { impl_->worker = std::thread([this] { impl_->run(); }); }
     ClientSnapshot ClientProtocol::ClientConnection::snapshot() const { return impl_->snapshot(); }
-    std::shared_ptr<const SessionSheetList> ClientProtocol::ClientConnection::sheetListView() const
+    std::shared_ptr<const SessionLibraryList> ClientProtocol::ClientConnection::libraryListView() const
     {
         const std::lock_guard lock(impl_->stateMutex);
-        return impl_->sheets.toView();
+        return impl_->library.toView();
     }
     std::shared_ptr<const SessionRoomList> ClientProtocol::ClientConnection::roomListView() const
     {
@@ -547,7 +551,7 @@ namespace golarion::play
         return impl_->state.participants;
     }
     bool ClientProtocol::ClientConnection::acceptsContext(const CommandContext &context) const { return impl_->acceptsContext(context); }
-    void ClientProtocol::ClientConnection::updateSheetList(const nlohmann::json &payload) { impl_->updateSheetList(payload); }
+    void ClientProtocol::ClientConnection::updateLibraryList(const nlohmann::json &payload) { impl_->updateLibraryList(payload); }
     void ClientProtocol::ClientConnection::updatePermissions(PermissionSet permissions) { impl_->updatePermissions(permissions); }
     void ClientProtocol::ClientConnection::updateParticipants(ParticipantsSnapshot participants) { impl_->updateParticipants(std::move(participants)); }
     std::future<nlohmann::json> ClientProtocol::ClientConnection::enqueueCommand(std::string name, nlohmann::json payload, std::string requestId) { return impl_->enqueueCommand(std::move(name), std::move(payload), std::move(requestId)); }

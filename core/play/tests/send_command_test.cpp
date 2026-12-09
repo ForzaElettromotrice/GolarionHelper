@@ -1,3 +1,4 @@
+#include "stored_host.hpp"
 #include "host_client.hpp"
 #include "client_wire.hpp"
 #include "socket_support.hpp"
@@ -55,17 +56,11 @@ namespace
         ~Directory()
         {
             std::error_code error;
-            for (std::filesystem::directory_iterator it(path, error), end; it != end && !error; it.increment(error)) std::filesystem::remove(it->path(), error);
-            std::filesystem::remove(path, error);
+            std::filesystem::remove_all(path, error);
         }
     };
 
-    struct Host
-    {
-        ResourceManager resources;
-        PermissionManager permissions{resources, "actual-host"};
-        ServerProtocol protocol{resources};
-    };
+    struct Host : test::StoredHost { explicit Host(const std::filesystem::path &dir = {}) : StoredHost(dir, "actual-host") {} };
 
     void hostAdmission()
     {
@@ -102,7 +97,7 @@ namespace
     void realHostCommandsAndSerialization()
     {
         Directory directory;
-        Host host;
+        Host host(directory.path);
         int active = 0;
         int sequence = 0;
         host.protocol.add_command("echo", Permission::Permission2, [&](const auto &context, const auto &payload)
@@ -117,7 +112,6 @@ namespace
         host.protocol.add_command("failure", Permission::Permission2, [](const auto &, const auto &) -> Json { throw std::runtime_error("private detail"); });
         host.protocol.add_command("null", Permission::Permission2, [](const auto &, const auto &) { return Json(nullptr); });
         host.protocol.add_command("no-flags", PermissionSet{}, [](const auto &context, const auto &) { return Json(*context.userId); });
-        host.protocol.saveIdentityState(directory.path / "identities.json");
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
         ResourceManager localResources;
         ClientProtocol local(localResources);
@@ -138,7 +132,6 @@ namespace
         for (const auto flag : {Permission::Permission1, Permission::Permission2, Permission::Permission3}) host.permissions.updatePermissions("actual-host", user.userId, PermissionSet{}, flag);
         check(completed(ClientWire::request(client, "no-flags", Json::object())) == user.userId, "authenticated empty-permission user could not execute an empty requirement");
         rejected(ClientWire::request(client, "echo", {{"value", 9}}), ProtocolErrorCode::Forbidden);
-        host.protocol.saveIdentityState(directory.path / "identities.json");
         client.disconnectFromHost();
         const auto resumedEmpty = completed(client.resumeSession("127.0.0.1", port, SessionCode(host.protocol.getSessionCode()), *user.userToken));
         check(resumedEmpty.permissions == PermissionSet{} && client.getClientState().permissions == PermissionSet{}, "zero mask was mistaken for missing identity or public access");
@@ -181,7 +174,7 @@ namespace
     void hostingStopWithLocalAndRemoteWork()
     {
         Directory directory;
-        Host host;
+        Host host(directory.path);
         std::promise<void> entered;
         std::promise<void> release;
         auto released = release.get_future().share();
@@ -193,7 +186,6 @@ namespace
             return Json(true);
         });
         host.protocol.add_command("remote", Permission::Permission2, [&](const auto &, const auto &) { return Json(++remoteCalls); });
-        host.protocol.saveIdentityState(directory.path / "identities.json");
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
         const SessionCode code(host.protocol.getSessionCode());
         ResourceManager clientResources;

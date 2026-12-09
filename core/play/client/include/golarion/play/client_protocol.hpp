@@ -28,7 +28,7 @@ namespace golarion::play
         std::future<ClientAdmission> resumeSession(std::string ip, std::uint16_t port, SessionCode code, UserToken token, std::optional<std::string> displayName = std::nullopt);
         void disconnectFromHost();
         ClientSnapshot getClientState() const;
-        std::shared_ptr<const SessionSheetList> sheetListView() const;
+        std::shared_ptr<const SessionLibraryList> libraryListView() const;
         OpenSheetViews openSheetsView() const;
         std::shared_ptr<const SessionRoomList> roomListView() const;
         ClientConnectionView connectionView() const;
@@ -42,6 +42,7 @@ namespace golarion::play
 
     private:
         friend class ClientWire;
+        friend class CampaignLibraryClient;
         class ClientConnection;
         void notify(SessionEvent event) const;
         void receiveEvent(std::string_view name, const CommandContext &context, const nlohmann::json &payload) const;

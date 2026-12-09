@@ -1,6 +1,5 @@
 #include "golarion/play/permission_manager.hpp"
 #include "golarion/play/server_protocol.hpp"
-#include "identity_transaction.hpp"
 #include "permission_json.hpp"
 
 #include <algorithm>
@@ -46,15 +45,16 @@ namespace
         catch (const std::invalid_argument &) { throw ProtocolError(ProtocolErrorCode::InvalidRequest, "invalid permission operation"); }
     }
 
-    PermissionSet changePermissions(ResourceManager &resources, const UserId &target, detail::UserPermissionsMutation mutation)
+    template<typename Mutation>
+    PermissionSet changePermissions(ResourceManager &resources, const UserId &target, const std::function<void()> &changed, Mutation mutate)
     {
         const auto previous = resources.invoke<PermissionManager::GetPermissionsSignature>("permissions.getPermissions", target);
-        const auto current = resources.invoke<detail::UpdateUserPermissionsSignature>(detail::UpdateUserPermissionsFeature, std::move(mutation));
-        if (current != previous)
+        const auto current = mutate();
+        if (previous != current)
         {
-            // Persistence and the manager's swap have completed; delivery cannot roll them back.
+            if (changed) changed();
             try { resources.invoke<ServerProtocol::SendEventSignature>("protocol.sendEvent", target, "permissions.changed", Json{{"userId", target}, {"permissions", current.toMask()}}); }
-            catch (...) { } // An unavailable transport must not turn a committed mutation into failure.
+            catch (...) { } // Delivery cannot undo a persisted change.
         }
         return current;
     }
@@ -62,30 +62,28 @@ namespace
 
 namespace golarion::play
 {
-    void PermissionManager::registerCommands()
+    void PermissionManager::registerCommands(std::function<void()> changed)
     {
         auto &resources = resources_;
         resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "permissions.get", Permission::Any, [&resources](const CommandContext &context, const Json &payload)
         {
             if (!payload.empty()) requireFields(payload, {"targetUserId"});
             const auto target = payload.empty() ? *context.userId : targetId(payload);
-            if (target != *context.userId && !resources.invoke<HasPermissionSignature>("permissions.hasPermission", *context.userId, Permission::ChangePermissions)) throw ProtocolError(ProtocolErrorCode::Forbidden, "cannot inspect another participant's permissions");
+            if (target != *context.userId && !resources.invoke<HasPermissionsSignature>("permissions.hasPermissions", *context.userId, Permission::ChangePermissions)) throw ProtocolError(ProtocolErrorCode::Forbidden, "cannot inspect another participant's permissions");
             return resultFor(target, [&] { return resources.invoke<GetPermissionsSignature>("permissions.getPermissions", target); });
         });
-        resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "permissions.applyPreset", Permission::ChangePermissions, [&resources](const CommandContext &context, const Json &payload)
+        resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "permissions.applyPreset", Permission::ChangePermissions, [this, &resources, changed](const CommandContext &context, const Json &payload)
         {
             requireFields(payload, {"targetUserId", "preset"});
             const auto target = targetId(payload);
             const auto preset = presetValue(payload.at("preset"));
             return resultFor(target, [&]
             {
-                return changePermissions(resources, target, [&](const PermissionsCommit &commit)
-                {
-                    return resources.invoke<ApplyPresetWithCommitSignature>("permissions.applyPresetWithCommit", *context.userId, target, preset, commit);
-                });
+                if (storagePath_.empty()) throw ProtocolError(ProtocolErrorCode::CommandFailed, "permission storage is not configured");
+                return changePermissions(resources, target, changed, [&] { return applyPreset(*context.userId, target, preset); });
             });
         });
-        resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "permissions.update", Permission::ChangePermissions, [&resources](const CommandContext &context, const Json &payload)
+        resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "permissions.update", Permission::ChangePermissions, [this, &resources, changed](const CommandContext &context, const Json &payload)
         {
             requireFields(payload, {"targetUserId", "grant", "revoke"});
             const auto target = targetId(payload);
@@ -93,10 +91,8 @@ namespace golarion::play
             {
                 const auto grant = detail::parsePermissions(payload.at("grant"));
                 const auto revoke = detail::parsePermissions(payload.at("revoke"));
-                return changePermissions(resources, target, [&](const PermissionsCommit &commit)
-                {
-                    return resources.invoke<UpdatePermissionsWithCommitSignature>("permissions.updatePermissionsWithCommit", *context.userId, target, grant, revoke, commit);
-                });
+                if (storagePath_.empty()) throw ProtocolError(ProtocolErrorCode::CommandFailed, "permission storage is not configured");
+                return changePermissions(resources, target, changed, [&] { return updatePermissions(*context.userId, target, grant, revoke); });
             });
         });
     }

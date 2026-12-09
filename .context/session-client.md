@@ -6,11 +6,11 @@ Status: connected-participant snapshots/query/events integrated 2026-11-19 along
 
 SessionServer is the host-only API. SessionClient() constructs the client with only ResourceManager and ClientProtocol. Its toView() returns a detached ClientSnapshot directly. Host operations are absent from the client API. Sheet, room and permission methods delegate request encoding to their client subsystems. Session info, participant queries and admission use ClientProtocol. The raw wire request is private to the client implementation and protocol tests; the Qt controller never sends a named command.
 
-`SessionClient::toView<SessionSection::Sheets>()` reads the sheet manager's immutable local tree directly, without copying the rest of the session or contacting the server. It returns the same shared snapshot as `toView().sheetList`: null until delivery or after disconnect, non-null even when the received tree is empty.
+`SessionClient::toView<SessionSection::Library>()` reads the campaign library client's immutable local tree directly, without copying the rest of the session or contacting the server. It returns the same shared snapshot as `toView().libraryList`: null until delivery or after disconnect, non-null even when the received tree is empty.
 
 | Session/protocol API | Contract |
 | --- | --- |
-| `subscribe(callback)` / `unsubscribe(id)` | After a valid incoming `sheets.list` updates the local tree, subscribers receive `SessionEvent::SheetListUpdated` on the network worker. Dispatch and state locks are released first. Delivery snapshots the subscribers: removal affects future deliveries, not a callback already captured. Observer exceptions are isolated. Read a view or enqueue GUI work; do not block the worker or manage the connection from a callback. |
+| `subscribe(callback)` / `unsubscribe(id)` | After a valid incoming `library.list` updates the local tree, subscribers receive `SessionEvent::LibraryListUpdated` on the network worker. Dispatch and state locks are released first. Delivery snapshots the subscribers: removal affects future deliveries, not a callback already captured. Observer exceptions are isolated. Read a view or enqueue GUI work; do not block the worker or manage the connection from a callback. |
 | `toView<SessionSection::Connection>()` | Connection state and optional current user ID, without credentials. |
 | `toView<SessionSection::Permissions>()` | Current optional permission mask. No admission is distinct from an admitted user with no permissions. |
 | `toView<SessionSection::Participants>()` | Detached optional roster (including revision); absent until delivered and after disconnect. |
@@ -47,7 +47,7 @@ The Qt controller uses the asynchronous Session client API and queues notificati
 
 Each admitted campaign is saved atomically in an individual JSON file under the application's per-user local data directory (`campaigns/`). Token values stay in C++ and files use owner read/write permissions. Disconnection preserves these records; a malformed entry stays on disk. Admission and the host archive remain authoritative for membership.
 
-Desktop hosts use `SessionServer::registerSessionInfo` for the campaign name. The desktop client requests it after admission. If the command is absent, the client uses the known campaign name or `Sessione <IPv4>:<port>`. Participant names are separate, supplied from the locally stored home field during v4 join/resume and published in participant snapshots. Host identities are saved in archive v4.
+Desktop hosts use `SessionServer::registerSessionInfo` for the campaign name. The desktop client requests it after admission. If the command is absent, the client uses the known campaign name or `Sessione <IPv4>:<port>`. Participant names are separate, supplied from the locally stored home field during v4 join/resume and published in participant snapshots. Host account/credential files are described in [identity storage](session-tokens.md).
 
 ## Verification
 

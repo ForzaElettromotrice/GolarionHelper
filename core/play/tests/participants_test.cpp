@@ -3,9 +3,11 @@
 #include "socket_support.hpp"
 #include "protocol.hpp"
 #include "participants_json.hpp"
+#include "identity_storage.hpp"
 #include "golarion/play/session_client.hpp"
 #include "golarion/play/session_server.hpp"
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -54,8 +56,7 @@ namespace
         ~Directory()
         {
             std::error_code error;
-            for (std::filesystem::directory_iterator it(path, error), end; it != end && !error; it.increment(error)) std::filesystem::remove(it->path(), error);
-            std::filesystem::remove(path, error);
+            std::filesystem::remove_all(path, error);
         }
     };
     bool ready(const detail::Socket &socket, bool writing, Clock::time_point deadline)
@@ -183,13 +184,12 @@ namespace
     void connectedListAndPresence()
     {
         Directory directory;
-        const auto archive = directory.path / "identities.json";
-        SessionServer host("host");
+        const auto archive = directory.path / "identity" / "permissions.json";
+        SessionServer host("host", {}, directory.path);
         host.setHostDisplayName("Marta");
         host.registerUser("remembered-offline");
         const auto initial = host.toView().participants;
         check(initial == ParticipantsSnapshot{1, {{"host", true, "Marta"}}}, "offline membership was advertised as connected");
-        host.saveIdentityState(archive);
         const auto port = host.startHosting("127.0.0.1", 0);
         ResourceManager localResources;
         ClientProtocol local(localResources);
@@ -275,16 +275,22 @@ namespace
         const auto stopped = host.toView();
         check(!stopped.listeningPort && stopped.participants.participants == initial.participants, "stopped view retained listening or presence state");
         check(hostView.listeningPort == port && hostView.participants == both, "previous view changed after stop");
-        const auto saved = host.toData();
-        check(saved.code.matches(code.value()) && saved.identities.users.size() == 4, "disconnect changed the code or deleted persistent users");
+        const auto permissions = detail::readPermissions(archive);
+        check(permissions.hostId == "host" && std::ranges::any_of(permissions.users, [&](const auto &u) {
+            return u.userId == a.userId && u.permissions == a.permissions && u.displayName == "Giulia R.";
+        }), "permission data lost host identity or renamed membership");
+        const auto tokens = detail::readTokens(archive.parent_path() / "tokens.json").tokens;
+        check(tokens.size() == 2 && std::ranges::any_of(tokens, [&](const auto &t) {
+            return t.userId == a.userId && t.token == a.userToken->value();
+        }), "protocol data lost the persistent token association");
+        check(code.matches(host.getSessionCode()) && permissions.users.size() == 4, "disconnect changed the code or deleted persistent users");
     }
 
     void rawInitialSnapshotAndHostReconstruction()
     {
         Directory directory;
-        const auto archive = directory.path / "identities.json";
-        std::optional<SessionServer> host(std::in_place, "host");
-        host->saveIdentityState(archive);
+        const auto archive = directory.path / "identity" / "permissions.json";
+        std::optional<SessionServer> host(std::in_place, "host", std::nullopt, directory.path);
         auto port = host->startHosting("127.0.0.1", 0);
         SessionCode code(host->getSessionCode());
         auto peer = connectPeer(port);
@@ -304,8 +310,7 @@ namespace
         const auto previousRevision = client.getClientState().participants->revision;
         host.reset();
         eventually([&] { return client.getClientState().state == ClientConnectionState::Disconnected; });
-        host.emplace("host");
-        host->loadIdentityState(archive);
+        host.emplace("host", std::nullopt, directory.path);
         check(host->toView().participants.participants == std::vector<ParticipantInfo>{{"host", true, "Host"}}, "restoring identities restored stale connections");
         port = host->startHosting("127.0.0.1", 0);
         code = SessionCode(host->getSessionCode());
@@ -316,8 +321,7 @@ namespace
         host->stopHosting();
         client.disconnectFromHost();
         host.reset();
-        host.emplace("host");
-        host->loadIdentityState(archive);
+        host.emplace("host", std::nullopt, directory.path);
         port = host->startHosting("127.0.0.1", 0);
         completed(client.resumeSession("127.0.0.1", port, SessionCode(host->getSessionCode()), token));
         eventually([&] { return client.getClientState().participants.has_value(); });
@@ -424,8 +428,7 @@ namespace
     void simultaneousAdmissions()
     {
         Directory directory;
-        SessionServer host("host");
-        host.saveIdentityState(directory.path / "identities.json");
+        SessionServer host("host", {}, directory.path);
         const auto port = host.startHosting("127.0.0.1", 0);
         const SessionCode code(host.getSessionCode());
         std::array<SessionClient, 6> clients{};

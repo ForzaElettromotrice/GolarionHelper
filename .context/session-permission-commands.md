@@ -32,17 +32,11 @@ const auto result = reply.get(); // Player mask 7 becomes 23.
 
 Only Host grants/revokes ChangePermissions. Delegates change other non-host users, including other delegates, but cannot target self or Host, including no-ops. Presets replace ordinary flags and preserve the target's ChangePermissions bit. Full mask 63 does not grant Host identity. Current permissions are checked on every execution regardless of a client's cached admission mask.
 
-## Transaction Coordination
+## Storage and notifications
 
-Mutations require a previously configured saveIdentityState/loadIdentityState archive. Without it they fail with COMMAND_FAILED without changing memory. Local and remote callers share the callback/execution path.
+The command calls the permission manager's own update/preset method, which validates the mutation and atomically saves the new users/masks to the configured permissions file before changing memory. No protocol storage coordinator or token snapshot is involved. Storage or authorization failure does not notify clients.
 
-ServerProtocol publishes trusted internal identity.updateUserPermissions, defined by private identity_transaction.hpp. It accepts a synchronous UserPermissionsMutation and returns PermissionSet. It acquires execution then identity locks, snapshots Host ID and credentials and supplies one persistence callback. The callback must be used synchronously once, must not escape, and writes the existing version-4 archive without reentering managers or their locks. It is not a network command.
-
-PermissionManager's transactional mutation features validate restrictions under its mutex, build a candidate map/sorted snapshot, invoke persistence, then install the candidate with a nonthrowing swap and return its mask. Failed persistence leaves live state unchanged. The existing exclusive temporary file/flush/atomic replacement preserves the old file on storage failure. Lock order is execution, identity, permissions; a permission commit callback must not call saveIdentityState.
-
-Direct updatePermissions/applyPreset remain trusted in-memory domain operations. The commands use transactional variants and save the full current permission snapshot with existing tokens before success. Tokens are not reissued/rotated. Reads do not save. No-op mutations retain authorization checks and the same commit path. Snapshot restoration/staged commit remain internal trusted APIs.
-
-After the transaction returns, changePermissions in the command adapters compares the previous/effective masks and invokes protocol.sendEvent for that target only. No-ops, denied changes and failed writes emit nothing. Delivery cannot roll back an already committed transaction; offline targets obtain current masks on resume. Direct manager setters do not publish events.
+After persistence succeeds, changePermissions in the command adapters compares the previous/effective masks and invokes protocol.sendEvent for that target only. No-ops, denied changes and failed writes emit nothing. Delivery cannot roll back an already committed transaction; offline targets obtain current masks on resume. Direct manager setters do not publish events.
 
 ServerProtocol owns the identity and sendEvent features only in Host mode. Constructor collisions roll back successfully owned providers; destruction joins workers before unregistering services. Client mode owns only its callback-only protocol.add_command provider. PermissionManager manages the lifetime of its own features.
 
@@ -50,6 +44,6 @@ ServerProtocol owns the identity and sendEvent features only in Host mode. Const
 
 PermissionDenied derives from std::invalid_argument for domain compatibility. Adapters translate it to FORBIDDEN. Invalid fields/flags/presets/targets yield INVALID_REQUEST; absent archives and write failures yield COMMAND_FAILED. Existing wire messages remain sanitized Italian. Ordinary admitted errors keep the connection usable.
 
-play_permission_commands_test covers local/offline/TCP operations, service/command collisions, missing archives, strict payloads, pre-admission rejection, zero-mask reads, metadata visibility, self/host protection, host-only delegation, preset preservation, immediate revocation, concurrent local/remote transactions and full host reconstruction/resume. Batch cases verify disjoint edits are preserved across concurrent updates and a prohibited flag rejects the entire change. A blocked archive destination verifies unchanged memory and byte-identical original file contents after storage failure. Manager tests also cover failed/empty commits, candidate snapshots and feature collisions.
+play_permission_commands_test covers local/offline/TCP operations, service/command collisions, missing permission storage, strict payloads, pre-admission rejection, zero-mask reads, metadata visibility, self/host protection, host-only delegation, preset preservation, immediate revocation, concurrent local/remote transactions and full host reconstruction/resume. Batch cases verify disjoint edits are preserved across concurrent updates and a prohibited flag rejects the entire change. A blocked archive destination verifies unchanged memory and byte-identical original file contents after storage failure. Manager tests also cover failed/empty commits, candidate snapshots and feature collisions.
 
 The repository-root Debug/Ninja CMake build passes all seventeen play suites on Windows, with binaries/tests under build/core/play. play_events_test adds targeted delivery, snapshot refresh and absence of events after failed/no-op mutations. A mutation CLI prompt remains deferred; callers use Session::sendCommand. See development.md.

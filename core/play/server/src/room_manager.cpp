@@ -44,18 +44,19 @@ namespace golarion::play
             return name;
         };
         protocol.setRoomListProvider([this, &permissions](const ParticipantsSnapshot &connected) {
-            std::unordered_map<std::string, int> counts;
+            auto positions = Json::object();
             for (const auto &player : connected.participants)
-                if (!player.isHost) ++counts[currentRooms_.try_emplace(player.userId, "home").first->second];
-            return [this, &permissions, counts = std::move(counts)](const UserId &user) {
+                positions[player.userId] = currentRooms_.try_emplace(player.userId, "home").first->second;
+            return [this, &permissions, positions = std::move(positions)](const UserId &user) {
                 const auto &current = currentRooms_.try_emplace(user, "home").first->second;
-                const bool all = permissions.hasPermission(user, Permission::RoomManager);
+                const bool all = permissions.hasPermissions(user, Permission::RoomManager);
                 auto rows = Json::array();
                 for (const auto &room : rooms_)
                     if (all || room.name == current)
-                        rows.push_back({{"name", room.name}, {"left", room.left}, {"right", room.right}, {"top", room.top}, {"bottom", room.bottom},
-                            {"playerCount", counts.contains(room.name) ? counts.at(room.name) : 0}});
-                return Json{{"currentRoom", current}, {"rooms", std::move(rows)}};
+                        rows.push_back({{"name", room.name}, {"left", room.left}, {"right", room.right}, {"top", room.top}, {"bottom", room.bottom}});
+                Json result{{"currentRoom", current}, {"rooms", std::move(rows)}};
+                if (all) result["userRooms"] = positions;
+                return result;
             };
         });
         protocol.add_command("rooms.create", Permission::RoomManager, [this, &protocol, roomName](const CommandContext &, const Json &p) {

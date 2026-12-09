@@ -1,6 +1,6 @@
 #pragma once
 
-#include "golarion/play/identity_save_data.hpp"
+#include "identity_data.hpp"
 
 #include <functional>
 #include <optional>

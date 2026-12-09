@@ -2,7 +2,10 @@
 #include "golarion/play/permission_error.hpp"
 #include "golarion/play/user_token.hpp"
 #include "atomic_file.hpp"
+#include "golarion/play/permission_manager.hpp"
+#include "golarion/play/resource_manager.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 #include <utility>
 
@@ -55,7 +58,15 @@ namespace golarion::play
 
     std::string CampaignLibrary::importImage(const UserId &actor, std::string name, std::optional<std::string> folderId, std::span<const std::uint8_t> bytes)
     {
-        if (!managesLibrary(actor)) throw PermissionDenied("Managing the campaign library is required to import images");
+        if (!resources_.invoke<PermissionManager::HasPermissionsSignature>("permissions.hasPermissions", actor, Permission::ImportImages))
+            throw PermissionDenied("Image import permission required");
+        const bool manager = managesLibrary(actor);
+        if (!manager && folderId)
+        {
+            const auto view = list(actor);
+            if (!std::ranges::any_of(view.entries, [&](const auto &row) { return row.kind == LibraryEntryKind::Folder && row.id == *folderId; }))
+                throw PermissionDenied("Destination folder is not visible");
+        }
         validateName(name);
         if (bytes.empty() || bytes.size() > MaximumImageBytes) throw std::invalid_argument("Invalid library image size");
         const std::string_view data(reinterpret_cast<const char *>(bytes.data()), bytes.size());
@@ -75,6 +86,7 @@ namespace golarion::play
         ImageContent content{format, {}};
         if (path.empty()) content.memoryBytes = std::make_shared<const std::vector<std::uint8_t>>(bytes.begin(), bytes.end());
         next.emplace(id, Entry{std::move(folderId), std::move(name), LibraryEntryKind::Image, {}, std::move(content)});
+        if (!manager) next.at(id).grants.emplace(actor, LibraryAccess::Write);
         if (!path.empty())
         {
             fs::create_directories(path.parent_path());

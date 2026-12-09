@@ -182,8 +182,7 @@ namespace
     void targetedNotificationsAndSharedDispatch()
     {
         Directory directory;
-        SessionServer host("host");
-        host.saveIdentityState(directory.path / "identities.json");
+        SessionServer host("host", {}, directory.path);
         host.add_command("echo", PermissionSet{}, [&](const CommandContext &context, const Json &payload)
         {
             check(host.sendEvent(*context.userId, "example.changed", payload), "callback could not enqueue an event");
@@ -232,9 +231,8 @@ namespace
     void permissionSnapshotsAndTransactionalDelivery()
     {
         Directory directory;
-        const auto archive = directory.path / "identities.json";
-        SessionServer host("host");
-        host.saveIdentityState(archive);
+        const auto archive = directory.path / "identity" / "permissions.json";
+        SessionServer host("host", {}, directory.path);
         host.registerUser("raw-user");
         const auto rawToken = host.issueUserToken("raw-user");
         const auto port = host.startHosting("127.0.0.1", 0);
@@ -266,10 +264,12 @@ namespace
         writeBytes(raw, detail::encodeMessage({"session.resume", "raw-1", {{"sessionCode", code.value()}, {"userToken", rawToken}}}));
         check(readMessage(raw, input).type == "request.accepted", "raw client was not admitted");
         check(readMessage(raw, input).type == "session.participantsChanged", "raw client missed the initial participant snapshot");
-        check(readMessage(raw, input).type == "sheets.list", "raw client missed the initial sheet tree");
+        check(readMessage(raw, input).type == "library.list", "raw client missed the initial sheet tree");
         check(readMessage(raw, input).type == "rooms.list", "raw client missed the initial room list");
         const Json batch{{"targetUserId", "raw-user"}, {"grant", 24}, {"revoke", 6}};
         completed(ClientWire::request(local, "permissions.update", batch));
+        const auto rooms = readMessage(raw, input);
+        check(rooms.type == "rooms.list" && rooms.payload.at("userRooms").contains("raw-user"), "promoted user missed the room roster");
         const auto event = readMessage(raw, input);
         check(event.type == "permissions.changed" && !event.requestId && event.payload == Json{{"userId", "raw-user"}, {"permissions", 25}}, "wrong permission event envelope");
         completed(ClientWire::request(local, "permissions.update", batch));
@@ -290,7 +290,7 @@ namespace
         target.disconnectFromHost();
         completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "master"}}));
         const auto resumed = completed(target.resumeSession("127.0.0.1", port, code, *b.userToken));
-        check(resumed.permissions == PermissionSet::fromMask(31), "offline mutation was not recovered by resume");
+        check(resumed.permissions == permissionsForPreset(PermissionPreset::Master), "offline mutation was not recovered by resume");
     }
 
     void fragmentedEventsInterleavedWithReplies()
@@ -340,7 +340,7 @@ namespace
 
     void invalidEventsAndStaleContexts()
     {
-        for (const auto &payload : std::vector<Json>{{{"userId", "other"}, {"permissions", 7}}, {{"userId", "alice"}, {"permissions", -1}}, {{"userId", "alice"}, {"permissions", 64}}, {{"userId", "alice"}, {"permissions", 1.0}}, {{"userId", "alice"}, {"permissions", true}}, {{"permissions", 7}}, {{"userId", "alice"}, {"permissions", 7}, {"extra", true}}})
+        for (const auto &payload : std::vector<Json>{{{"userId", "other"}, {"permissions", 7}}, {{"userId", "alice"}, {"permissions", -1}}, {{"userId", "alice"}, {"permissions", 128}}, {{"userId", "alice"}, {"permissions", 1.0}}, {{"userId", "alice"}, {"permissions", true}}, {{"permissions", 7}}, {{"userId", "alice"}, {"permissions", 7}, {"extra", true}}})
         {
             ScriptedHost server([&](const auto &peer, auto &, const auto &stop)
             {
@@ -356,8 +356,7 @@ namespace
         }
 
         Directory directory;
-        SessionServer host("host");
-        host.saveIdentityState(directory.path / "identities.json");
+        SessionServer host("host", {}, directory.path);
         const auto port = host.startHosting("127.0.0.1", 0);
         ResourceManager resources;
         ClientProtocol client(resources);
@@ -387,9 +386,8 @@ namespace
     {
         Directory directory;
         ResourceManager resources;
-        PermissionManager permissions(resources, "host");
-        ServerProtocol protocol(resources);
-        protocol.saveIdentityState(directory.path / "identities.json");
+        PermissionManager permissions(resources, "host", directory.path / "permissions.json");
+        ServerProtocol protocol(resources, {}, directory.path / "tokens.json");
         std::atomic<int> queued{0};
         protocol.add_command("flood", PermissionSet{}, [&](const CommandContext &context, const auto &)
         {
@@ -464,8 +462,7 @@ namespace
     void concurrentStopAndCallbackSafety()
     {
         Directory directory;
-        SessionServer host("host");
-        host.saveIdentityState(directory.path / "identities.json");
+        SessionServer host("host", {}, directory.path);
         const auto port = host.startHosting("127.0.0.1", 0);
         ResourceManager clientResources;
         ClientProtocol client(clientResources);

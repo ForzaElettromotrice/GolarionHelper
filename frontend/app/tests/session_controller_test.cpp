@@ -49,7 +49,7 @@ private slots:
     void requiresExplicitConfirmationInCampaignList();
     void editsParticipantPermissionsOnSave();
     void sessionSheetTreeMenu();
-    void editsSessionSheetAccess();
+    void editsLibraryAccess();
     void dragsSessionSheetEntries();
     void opensLiveSheetWindow();
     void guestSeesAssignedRoom();
@@ -107,8 +107,18 @@ void SessionControllerTest::localProfileWindows()
     ProfileController current(directory.path()), other(directory.path());
     using Result = ProfileController::OpenResult;
     const auto personal = current.defaultId();
+    for (const QString name : {"campaigns", "sheets"}) {
+        QVERIFY(QDir(directory.path()).mkdir(name));
+        QFile save(directory.filePath(name + "/example.json"));
+        QVERIFY(save.open(QIODevice::WriteOnly));
+        QCOMPARE(save.write("{}"), 2);
+    }
     QCOMPARE(current.select(personal), Result::Opened);
-    QCOMPARE(current.directory(), directory.path());
+    QCOMPARE(current.directory(), directory.filePath("profiles/personal"));
+    for (const QString name : {"campaigns", "sheets"}) {
+        QVERIFY(QFileInfo::exists(directory.filePath(name)));
+        QVERIFY(!QFileInfo::exists(QDir(current.directory()).filePath(name + "/example.json")));
+    }
     QSignalSpy focus(&current, &ProfileController::activationRequested);
     QCOMPARE(other.select(personal), Result::AlreadyOpen);
     QTRY_COMPARE(focus.count(), 1);
@@ -116,6 +126,8 @@ void SessionControllerTest::localProfileWindows()
     QVERIFY(!id.isEmpty());
     QVERIFY(current.createProfile(" giocatore ").isEmpty());
     QCOMPARE(other.select(id), Result::Opened);
+    QVERIFY(!QFileInfo::exists(QDir(other.directory()).filePath("campaigns/example.json")));
+    QVERIFY(!QFileInfo::exists(QDir(other.directory()).filePath("sheets/example.json")));
     QCOMPARE(other.displayName(), "Giocatore");
     other.setDisplayName("Alice");
     QVERIFY(QFileInfo::exists(other.settingsFile()));
@@ -168,7 +180,7 @@ void SessionControllerTest::restoresMembershipAfterRestart()
     QTemporaryDir data;
     QVERIFY(data.isValid());
     const auto campaignDirectory = data.filePath(QStringLiteral("campaigns"));
-    const auto archive = std::filesystem::u8path(data.filePath(QStringLiteral("host.json")).toUtf8().constData());
+    const auto archive = std::filesystem::u8path(data.filePath(QStringLiteral("host")).toUtf8().constData());
     constexpr auto name = "La Città Sommersa";
     std::mutex observedMutex;
     std::vector<UserId> observedUsers;
@@ -183,8 +195,7 @@ void SessionControllerTest::restoresMembershipAfterRestart()
     };
 
     {
-        SessionServer host("host");
-        host.saveIdentityState(archive);
+        SessionServer host("host", {}, archive);
         registerName(host);
         const auto hostAddress = QStringLiteral("127.0.0.1:%1").arg(host.startHosting("127.0.0.1", 0));
         const auto code = QString::fromStdString(host.getSessionCode());
@@ -225,7 +236,7 @@ void SessionControllerTest::restoresMembershipAfterRestart()
             const std::lock_guard lock(observedMutex);
             recipient = observedUsers.at(0);
         }
-        QVERIFY(host.sendEvent(recipient, "sheets.list", {{"folders", {{{"id", "f"}, {"name", "Alleati"}}}},
+        QVERIFY(host.sendEvent(recipient, "library.list", {{"folders", {{{"id", "f"}, {"name", "Alleati"}}}},
             {"sheets", {{{"id", "s"}, {"name", "Merisiel"}, {"folderId", "f"}, {"access", "read"}}}}}));
         QTRY_COMPARE(controller.sheetList().value("sheets").toList().size(), 1);
         QCOMPARE(controller.sheetList().value("sheets").toList().front().toMap().value("folderId").toString(), QStringLiteral("f"));
@@ -239,8 +250,7 @@ void SessionControllerTest::restoresMembershipAfterRestart()
         QCOMPARE(controller.campaigns().size(), 1);
     }
 
-    SessionServer reopenedHost("host");
-    reopenedHost.loadIdentityState(archive);
+    SessionServer reopenedHost("host", {}, archive);
     registerName(reopenedHost);
     const auto newAddress = QStringLiteral("127.0.0.1:%1").arg(reopenedHost.startHosting("127.0.0.1", 0));
     SessionController reopened(campaignDirectory);
@@ -267,10 +277,8 @@ void SessionControllerTest::listsMultipleCampaigns()
     QTemporaryDir data;
     QVERIFY(data.isValid());
     const auto archiveDirectory = std::filesystem::u8path(data.path().toStdString());
-    SessionServer firstHost("host");
-    SessionServer secondHost("host");
-    firstHost.saveIdentityState(archiveDirectory / "first-host.json");
-    secondHost.saveIdentityState(archiveDirectory / "second-host.json");
+    SessionServer firstHost("host", {}, archiveDirectory / "first-host");
+    SessionServer secondHost("host", {}, archiveDirectory / "second-host");
     const auto firstAddress = QStringLiteral("127.0.0.1:%1").arg(firstHost.startHosting("127.0.0.1", 0));
     const auto secondAddress = QStringLiteral("127.0.0.1:%1").arg(secondHost.startHosting("127.0.0.1", 0));
     const auto firstCode = QString::fromStdString(firstHost.getSessionCode());
@@ -359,7 +367,7 @@ void SessionControllerTest::removesOnlySelectedHostedCampaign()
     QVERIFY(!controller.trashHostedCampaign(id, name, code));
     controller.closeHostedCampaign();
 
-    for (const auto &lockPath : {path + QStringLiteral(".hosting.lock"), QDir(path).filePath(QStringLiteral("hosting.lock"))})
+    for (const auto &lockPath : {path + QStringLiteral(".hosting.lock")})
     {
         QLockFile lock(lockPath);
         QVERIFY(lock.tryLock());
@@ -598,7 +606,7 @@ void SessionControllerTest::editsParticipantPermissionsOnSave()
     open(38);
 
     const auto campaignId = host.hostedCampaigns().front().toMap().value(QStringLiteral("id")).toString();
-    const auto archive = data.filePath(QStringLiteral("host/%1/identities.json").arg(campaignId));
+    const auto archive = data.filePath(QStringLiteral("host/%1/identity/permissions.json").arg(campaignId));
     const auto backup = archive + QStringLiteral(".backup");
     QVERIFY(QFile::rename(archive, backup));
     QVERIFY(QDir().mkdir(archive));
@@ -651,7 +659,9 @@ void SessionControllerTest::sessionSheetTreeMenu()
     const auto headingCenter = heading->mapToScene({heading->width() / 2, heading->height() / 2}).toPoint();
     QTest::mouseClick(&view, Qt::RightButton, {}, headingCenter);
     QTRY_VERIFY(menu->property("visible").toBool());
-    QCOMPARE(menu->property("count").toInt(), 3); // Delete is hidden on the root.
+    QCOMPARE(menu->property("count").toInt(), 4); // Delete is hidden on the root.
+    auto *importImage = view.rootObject()->findChild<QObject *>("importImageAction");
+    QVERIFY(importImage && importImage->property("visible").toBool());
     auto *deleteFolder = view.rootObject()->findChild<QObject *>("deleteSessionFolderAction");
     QVERIFY(deleteFolder && !deleteFolder->property("visible").toBool());
     QVERIFY(!sheetMenu->property("visible").toBool());
@@ -687,6 +697,15 @@ void SessionControllerTest::sessionSheetTreeMenu()
     QTest::keyClick(&view, Qt::Key_Return);
     QTRY_COMPARE(host.sheetList().value("sheets").toList().size(), 1);
     QCOMPARE(host.sheetList().value("sheets").toList().first().toMap().value("folderId").toString(), id);
+    const auto imagePath = data.filePath("Mappa.png");
+    QImage map(1, 1, QImage::Format_RGB32);
+    map.fill(Qt::black);
+    QVERIFY(map.save(imagePath));
+    host.importSessionImage(QUrl::fromLocalFile(data.filePath("missing.png")), id);
+    QTRY_VERIFY(host.errorMessage().startsWith(QStringLiteral("Importazione non riuscita")));
+    host.importSessionImage(QUrl::fromLocalFile(imagePath), id);
+    QTRY_COMPARE(host.sheetList().value("images").toList().size(), 1);
+    QCOMPARE(host.sheetList().value("images").toList().first().toMap().value("folderId").toString(), id);
     auto *removal = view.rootObject()->findChild<QObject *>("deleteEntryDialog");
     QVERIFY(removal);
     for (bool confirm : {false, true})
@@ -708,11 +727,12 @@ void SessionControllerTest::sessionSheetTreeMenu()
     view.rootObject()->setProperty("controller", QVariant::fromValue(&player));
     QTest::mouseClick(&view, Qt::RightButton, {}, headingCenter);
     QVERIFY(!menu->property("visible").toBool() && !sheetMenu->property("visible").toBool());
+    QVERIFY(!player.canImportImages() && !importImage->property("visible").toBool());
     player.moveSessionEntry(id, {});
     QVERIFY(player.errorMessage().contains("permesso"));
 }
 
-void SessionControllerTest::editsSessionSheetAccess()
+void SessionControllerTest::editsLibraryAccess()
 {
     QTemporaryDir data;
     SessionController host(data.filePath("host")), player(data.filePath("player"));
@@ -745,22 +765,26 @@ void SessionControllerTest::editsSessionSheetAccess()
     auto *choice = root->findChild<QObject *>("sheetAccessChoice");
     auto *apply = root->findChild<QObject *>("applySheetAccess");
     QVERIFY(action && sheetMenu && folderMenu && dialog && target && choice && apply);
-    const auto rightClickSheet = [&] {
+    QString fileName = QStringLiteral("Merisiel");
+    const auto rightClickFile = [&] {
         auto items = root->childItems();
         while (!items.isEmpty())
         {
             auto *item = items.takeLast();
-            if (item->objectName() == "sessionTreeRow")
+            if (item->objectName() == "sessionTreeRow" && item->property("text").toString().endsWith(fileName))
             {
+                item->parentItem()->ensurePolished();
                 QTest::mouseClick(&view, Qt::RightButton, {}, item->mapToScene({20, item->height() / 2}).toPoint());
                 return;
             }
             items.append(item->childItems());
         }
-        QFAIL("Sheet row missing");
+        QFAIL("Library file row missing");
     };
     const auto assign = [&](int index) {
-        rightClickSheet();
+        rightClickFile();
+        const auto files = host.sheetList().value(fileName == "Merisiel" ? "sheets" : "images").toList();
+        QCOMPARE(root->property("contextFileId").toString(), files.front().toMap().value("id").toString());
         QTRY_VERIFY(sheetMenu->property("visible").toBool());
         QCOMPARE(sheetMenu->property("count").toInt(), 2);
         QVERIFY(!folderMenu->property("visible").toBool());
@@ -785,9 +809,9 @@ void SessionControllerTest::editsSessionSheetAccess()
     const QPointer<SheetController> presenter = opened.first().at(1).value<SheetController *>();
     QVERIFY(presenter && !presenter->sessionWritable());
     root->setProperty("controller", QVariant::fromValue(&player));
-    rightClickSheet();
+    rightClickFile();
     QVERIFY(!action->property("visible").toBool());
-    player.setSessionSheetAccess(id, player.participants().last().toMap().value("userId").toString(), SessionController::SheetAccessChoice::ReadWrite);
+    player.setSessionLibraryAccess(id, player.participants().last().toMap().value("userId").toString(), SessionController::LibraryAccessChoice::ReadWrite);
     QVERIFY(player.errorMessage().contains("permesso"));
     root->setProperty("controller", QVariant::fromValue(&host));
     assign(1); // Read and write.
@@ -795,6 +819,28 @@ void SessionControllerTest::editsSessionSheetAccess()
     assign(2); // Revoke.
     QTRY_VERIFY(player.sheetList().value("sheets").toList().isEmpty());
     QTRY_VERIFY(!presenter);
+
+    fileName = QStringLiteral("Mappa.png");
+    const auto path = data.filePath(fileName);
+    QImage map(1, 1, QImage::Format_RGB32);
+    map.fill(Qt::black);
+    QVERIFY(map.save(path));
+    host.importSessionImage(QUrl::fromLocalFile(path), {});
+    QTRY_COMPARE(host.sheetList().value("images").toList().size(), 1);
+    assign(0);
+    QTRY_COMPARE(player.sheetList().value("images").toList().size(), 1);
+    assign(2);
+    QTRY_VERIFY(player.sheetList().value("images").toList().isEmpty());
+    rightClickFile();
+    auto *deleteFile = root->findChild<QObject *>("deleteSessionFileAction");
+    auto *removal = root->findChild<QObject *>("deleteEntryDialog");
+    QVERIFY(deleteFile && removal);
+    QTRY_VERIFY(deleteFile->property("visible").toBool());
+    QVERIFY(QMetaObject::invokeMethod(deleteFile, "click"));
+    QTRY_VERIFY(removal->property("visible").toBool());
+    QCOMPARE(removal->property("title").toString(), QStringLiteral("Elimina immagine"));
+    QVERIFY(QMetaObject::invokeMethod(removal, "accept"));
+    QTRY_VERIFY(host.sheetList().value("images").toList().isEmpty());
     QVERIFY(host.errorMessage().isEmpty());
 }
 
@@ -864,6 +910,16 @@ void SessionControllerTest::dragsSessionSheetEntries()
     QVERIFY(entry("folders", "Alleati").value("parentId").toString().isEmpty());
     drag(row("Merisiel"), root);
     QTRY_VERIFY(entry("sheets", "Merisiel").value("folderId").toString().isEmpty());
+    const auto path = data.filePath("Mappa.png");
+    QImage map(1, 1, QImage::Format_RGB32);
+    map.fill(Qt::black);
+    QVERIFY(map.save(path));
+    host.importSessionImage(QUrl::fromLocalFile(path), {});
+    QTRY_VERIFY(row("Mappa.png"));
+    drag(row("Mappa.png"), row("Gruppo"));
+    QTRY_COMPARE(entry("images", "Mappa.png").value("folderId").toString(), group);
+    drag(row("Mappa.png"), root);
+    QTRY_VERIFY(entry("images", "Mappa.png").value("folderId").toString().isEmpty());
     QCOMPARE(opened.count(), 0);
 }
 
@@ -1012,7 +1068,7 @@ void SessionControllerTest::guestSeesAssignedRoom()
     QCOMPARE(name->property("userId").toString(), hostId);
     guest.movePlayerToRoom(guestId, "home", false);
     guest.movePlayerToRoom(hostId, "Cripta", false);
-    QTRY_COMPARE(guest.playerPins().value(hostId).toString(), "Cripta");
+    QTRY_VERIFY(guest.playerPins().contains(hostId));
     QTRY_COMPARE(host.currentRoom().value("name").toString(), "Cripta");
     QCOMPARE(guest.currentRoom().value("name").toString(), "Cripta");
     QVERIFY(!guest.playerPins().contains(guestId));
@@ -1020,7 +1076,13 @@ void SessionControllerTest::guestSeesAssignedRoom()
     QQuickItem *crypt = nullptr;
     QVERIFY(cards);
     QTRY_VERIFY(QMetaObject::invokeMethod(cards, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, crypt), Q_ARG(int, 1)) && crypt);
-    QTRY_COMPARE(crypt->property("followers").toInt(), 1);
+    QTRY_COMPARE(crypt->property("followers").toInt(), 0);
+    QTRY_COMPARE(crypt->property("pinned").value<QJSValue>().property("length").toInt(), 1);
+    host.moveSelfToRoom("Cortile");
+    QTRY_COMPARE(guest.userRooms().value(hostId).toString(), "Cortile");
+    QTRY_VERIFY(QMetaObject::invokeMethod(cards, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, crypt), Q_ARG(int, 1)) && crypt);
+    QTRY_COMPARE(crypt->property("pinned").value<QJSValue>().property("length").toInt(), 0);
+    QVERIFY(guest.playerPins().contains(hostId));
 }
 
 void SessionControllerTest::opensLiveSheetWindow()
@@ -1138,7 +1200,11 @@ void SessionControllerTest::hostsAndRestoresPlayer()
             manifest.close();
         }
         controller.openHostedCampaign(0);
-        if (legacyCampaign) firstCode = controller.inviteCode();
+        if (legacyCampaign) {
+            QVERIFY(controller.inviteCode().isEmpty());
+            QVERIFY(!controller.errorMessage().isEmpty());
+            return;
+        }
         QCOMPARE(controller.inviteCode(), firstCode);
         QCOMPARE(firstCode.size(), 5);
 
@@ -1254,7 +1320,7 @@ void SessionControllerTest::hostsAndRestoresPlayer()
                 QTest::mouseRelease(&page, Qt::LeftButton, {}, destination);
             };
             dragName(target);
-            QTRY_COMPARE(controller.playerPins().value(pinnedId).toString(), QStringLiteral("Cripta"));
+            QTRY_VERIFY(controller.playerPins().contains(pinnedId));
             controller.movePartyToRoom("home");
             QTRY_COMPARE((alice ? second : first).currentRoom().value("name").toString(), QStringLiteral("home"));
             QCOMPARE((alice ? first : second).currentRoom().value("name").toString(), QStringLiteral("Cripta"));

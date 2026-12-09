@@ -16,14 +16,21 @@ namespace golarion::play
         roomListProvider_ = std::move(provider);
     }
 
-    void ServerProtocol::publishSheetLists() noexcept { publishLists("sheets.list", sheetListProvider_, &Peer::lastSheetList); }
+    void ServerProtocol::publishSheetLists() noexcept { publishLists("library.list", sheetListProvider_, &Peer::lastSheetList); }
     void ServerProtocol::publishRoomLists() noexcept
     {
         try
         {
             const std::lock_guard lock(executionMutex_);
             if (roomListProvider_)
-                publishLists("rooms.list", roomListProvider_(getParticipants()), &Peer::lastRoomList);
+            {
+                auto connected = getParticipants();
+                {
+                    const std::lock_guard peers(connectionsMutex_);
+                    std::erase_if(connected.participants, [this](const auto &p) { return !activeConnections_.contains(p.userId); });
+                }
+                publishLists("rooms.list", roomListProvider_(connected), &Peer::lastRoomList);
+            }
         }
         catch (...) { failEventDelivery(); }
     }

@@ -5,20 +5,18 @@
 #include <future>
 #include <nlohmann/json_fwd.hpp>
 #include <memory>
+#include <map>
+#include <optional>
 #include <vector>
 
 namespace golarion::play
 {
-    struct SessionRoomView : Room
-    {
-        int playerCount = 0;
-    };
-
     struct SessionRoomList
     {
-        std::vector<SessionRoomView> rooms;
+        std::vector<Room> rooms;
+        std::optional<std::map<UserId, std::string>> userRooms;
         std::size_t currentIndex = 0;
-        const SessionRoomView &currentRoom() const { return rooms.at(currentIndex); }
+        const Room &currentRoom() const { return rooms.at(currentIndex); }
     };
 
     class ClientProtocol;

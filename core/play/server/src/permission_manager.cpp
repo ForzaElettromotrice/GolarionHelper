@@ -1,6 +1,7 @@
 #include "golarion/play/permission_manager.hpp"
 #include "golarion/play/display_name.hpp"
 
+#include "identity_storage.hpp"
 #include <algorithm>
 #include <array>
 #include <stdexcept>
@@ -9,11 +10,9 @@
 
 namespace
 {
-    constexpr std::array<std::string_view, 14> FeatureNames{
-        "permissions.registerUser", "permissions.getHostId", "permissions.getPermissions", "permissions.hasPermission", "permissions.hasPermissions",
-        "permissions.updatePermissions", "permissions.applyPreset", "permissions.toSaveData", "permissions.restoreSaveData", "permissions.registerUserWithCommit",
-        "permissions.applyPresetWithCommit",
-        "permissions.getDisplayName", "permissions.setDisplayNameWithCommit", "permissions.updatePermissionsWithCommit"
+    constexpr std::array<std::string_view, 8> FeatureNames{
+        "permissions.registerUser", "permissions.getHostId", "permissions.getPermissions", "permissions.hasPermissions",
+        "permissions.getDisplayName", "permissions.setDisplayName", "permissions.undoRegistration", "permissions.containsUser"
     };
 
     void validateUserId(const golarion::play::UserId &userId)
@@ -36,39 +35,40 @@ namespace golarion::play
         std::sort(result.begin(), result.end(), [](const auto &left, const auto &right) { return left.userId < right.userId; });
         return result;
     }
-    PermissionManager::PermissionManager(ResourceManager &resources, UserId hostId) : resources_(resources), hostId_(std::move(hostId))
+    PermissionManager::PermissionManager(ResourceManager &resources, UserId hostId, std::filesystem::path storagePath) : storagePath_(std::move(storagePath)), resources_(resources), hostId_(std::move(hostId))
     {
         validateUserId(hostId_);
         users_.emplace(hostId_, UserState{PermissionSet::all(), {}});
+        if (!storagePath_.empty())
+        {
+            if (std::filesystem::exists(storagePath_))
+            {
+                const auto data = detail::readPermissions(storagePath_);
+                if (data.hostId != hostId_) throw std::invalid_argument("saved host does not match the session host");
+                restoreSaveData(data.users);
+            }
+            else persist(users_);
+        }
         try
         {
-            resources_.registerFeature<RegisterUserSignature>(FeatureNames[0], [this](UserId userId) { registerUser(std::move(userId)); });
+            resources_.registerFeature<RegisterUserSignature>(FeatureNames[0], [this](UserId id, std::string name) { registerUser(std::move(id), std::move(name)); });
             ++registeredFeatureCount_;
             resources_.registerFeature<GetHostIdSignature>(FeatureNames[1], [this] { return getHostId(); });
             ++registeredFeatureCount_;
             resources_.registerFeature<GetPermissionsSignature>(FeatureNames[2], [this](const UserId &userId) { return getPermissions(userId); });
             ++registeredFeatureCount_;
-            resources_.registerFeature<HasPermissionSignature>(FeatureNames[3], [this](const UserId &userId, Permission permission) { return hasPermission(userId, permission); });
+            resources_.registerFeature<HasPermissionsSignature>(FeatureNames[3], [this](const UserId &userId, PermissionSet required) { return hasPermissions(userId, required); });
             ++registeredFeatureCount_;
-            resources_.registerFeature<HasPermissionsSignature>(FeatureNames[4], [this](const UserId &userId, PermissionSet required) { return hasPermissions(userId, required); });
+            resources_.registerFeature<GetDisplayNameSignature>(FeatureNames[4], [this](const UserId &id) { return getDisplayName(id); });
             ++registeredFeatureCount_;
-            resources_.registerFeature<UpdatePermissionsSignature>(FeatureNames[5], [this](const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke) { updatePermissions(actorId, targetId, grant, revoke); });
+            resources_.registerFeature<bool(const UserId &, std::string)>(FeatureNames[5], [this](const UserId &id, std::string name) { return setDisplayName(id, std::move(name)); });
             ++registeredFeatureCount_;
-            resources_.registerFeature<ApplyPresetSignature>(FeatureNames[6], [this](const UserId &actorId, const UserId &targetId, PermissionPreset preset) { applyPreset(actorId, targetId, preset); });
+            resources_.registerFeature<void(const UserId &)>(FeatureNames[6], [this](const UserId &id) { undoRegistration(id); });
             ++registeredFeatureCount_;
-            resources_.registerFeature<ToSaveDataSignature>(FeatureNames[7], [this] { return toSaveData(); });
-            ++registeredFeatureCount_;
-            resources_.registerFeature<RestoreSaveDataSignature>(FeatureNames[8], [this](const std::vector<UserPermissionsSaveData> &data) { restoreSaveData(data); });
-            ++registeredFeatureCount_;
-            resources_.registerFeature<RegisterUserWithCommitSignature>(FeatureNames[9], [this](UserId userId, RegistrationCommit commit, std::string name) { registerUserWithCommit(std::move(userId), commit, std::move(name)); });
-            ++registeredFeatureCount_;
-            resources_.registerFeature<ApplyPresetWithCommitSignature>(FeatureNames[10], [this](const UserId &actorId, const UserId &targetId, PermissionPreset preset, PermissionsCommit commit) { return applyPresetWithCommit(actorId, targetId, preset, commit); });
-            ++registeredFeatureCount_;
-            resources_.registerFeature<GetDisplayNameSignature>(FeatureNames[11], [this](const UserId &userId) { return getDisplayName(userId); });
-            ++registeredFeatureCount_;
-            resources_.registerFeature<SetDisplayNameWithCommitSignature>(FeatureNames[12], [this](const UserId &userId, std::string name, RegistrationCommit commit) { return setDisplayNameWithCommit(userId, std::move(name), commit); });
-            ++registeredFeatureCount_;
-            resources_.registerFeature<UpdatePermissionsWithCommitSignature>(FeatureNames[13], [this](const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke, PermissionsCommit commit) { return updatePermissionsWithCommit(actorId, targetId, grant, revoke, commit); });
+            resources_.registerFeature<bool(const UserId &)>(FeatureNames[7], [this](const UserId &id) {
+                const std::lock_guard lock(mutex_);
+                return users_.contains(id);
+            });
             ++registeredFeatureCount_;
         }
         catch (...)
@@ -80,23 +80,30 @@ namespace golarion::play
 
     PermissionManager::~PermissionManager() { unregisterFeatures(); }
 
-    void PermissionManager::registerUser(UserId userId)
+    void PermissionManager::persist(const Users &candidate) const
     {
-        validateUserId(userId);
-        const std::lock_guard lock(mutex_);
-        if (!users_.emplace(std::move(userId), UserState{permissionsForPreset(PermissionPreset::Player), {}}).second) throw std::invalid_argument("user is already registered");
+        if (!storagePath_.empty()) detail::writePermissions(storagePath_, {hostId_, saveUsers(candidate)});
     }
 
-    void PermissionManager::registerUserWithCommit(UserId userId, const RegistrationCommit &commit, std::string displayName)
+    void PermissionManager::undoRegistration(const UserId &id)
+    {
+        const std::lock_guard lock(mutex_);
+        if (id == hostId_) throw std::invalid_argument("cannot remove the host");
+        auto candidate = users_;
+        if (!candidate.erase(id)) throw std::invalid_argument("unknown registration");
+        persist(candidate);
+        users_.swap(candidate);
+    }
+
+    void PermissionManager::registerUser(UserId userId, std::string displayName)
     {
         validateUserId(userId);
-        if (!commit) throw std::invalid_argument("registration commit callback must not be empty");
         if (!displayName.empty()) displayName = normalizeDisplayName(displayName);
         const std::lock_guard lock(mutex_);
         auto candidate = users_;
-        if (!candidate.emplace(std::move(userId), UserState{permissionsForPreset(PermissionPreset::Player), std::move(displayName)}).second) throw std::invalid_argument("user is already registered");
-        // Commit callbacks receive staged data and must not reenter managers or acquire their locks.
-        commit(saveUsers(candidate));
+        if (!candidate.emplace(std::move(userId), UserState{permissionsForPreset(PermissionPreset::Player), std::move(displayName)}).second)
+            throw std::invalid_argument("user is already registered");
+        persist(candidate);
         users_.swap(candidate);
     }
 
@@ -107,18 +114,15 @@ namespace golarion::play
         return user == users_.end() ? std::string{} : user->second.displayName;
     }
 
-    bool PermissionManager::setDisplayNameWithCommit(const UserId &userId, std::string displayName, const RegistrationCommit &commit)
+    bool PermissionManager::setDisplayName(const UserId &userId, std::string displayName)
     {
         displayName = normalizeDisplayName(displayName);
-        if (!commit) throw std::invalid_argument("display name commit callback must not be empty");
         const std::lock_guard lock(mutex_);
-        auto &name = users_.at(userId).displayName;
-        if (name == displayName) return false;
-        auto candidate = saveUsers(users_);
-        const auto entry = std::find_if(candidate.begin(), candidate.end(), [&](const auto &user) { return user.userId == userId; });
-        entry->displayName = displayName;
-        commit(candidate);
-        name.swap(displayName);
+        if (users_.at(userId).displayName == displayName) return false;
+        auto candidate = users_;
+        candidate.at(userId).displayName = std::move(displayName);
+        persist(candidate);
+        users_.swap(candidate);
         return true;
     }
 
@@ -137,7 +141,6 @@ namespace golarion::play
         return getPermissionsUnlocked(userId);
     }
 
-    bool PermissionManager::hasPermission(const UserId &userId, Permission permission) const { return hasPermissions(userId, PermissionSet(permission)); }
 
     bool PermissionManager::hasPermissions(const UserId &userId, PermissionSet required) const
     {
@@ -156,10 +159,15 @@ namespace golarion::play
         }
     }
 
-    void PermissionManager::updatePermissions(const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke)
+    PermissionSet PermissionManager::updatePermissions(const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke)
     {
         const std::lock_guard lock(mutex_);
-        users_.at(targetId).permissions = updatedPermissionsUnlocked(actorId, targetId, grant, revoke);
+        const auto replacement = updatedPermissionsUnlocked(actorId, targetId, grant, revoke);
+        auto candidate = users_;
+        candidate.at(targetId).permissions = replacement;
+        persist(candidate);
+        users_.swap(candidate);
+        return replacement;
     }
 
     PermissionSet PermissionManager::updatedPermissionsUnlocked(const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke) const
@@ -174,10 +182,15 @@ namespace golarion::play
         return replacement;
     }
 
-    void PermissionManager::applyPreset(const UserId &actorId, const UserId &targetId, PermissionPreset preset)
+    PermissionSet PermissionManager::applyPreset(const UserId &actorId, const UserId &targetId, PermissionPreset preset)
     {
         const std::lock_guard lock(mutex_);
-        users_.at(targetId).permissions = presetPermissionsUnlocked(actorId, targetId, preset);
+        const auto replacement = presetPermissionsUnlocked(actorId, targetId, preset);
+        auto candidate = users_;
+        candidate.at(targetId).permissions = replacement;
+        persist(candidate);
+        users_.swap(candidate);
+        return replacement;
     }
 
     PermissionSet PermissionManager::presetPermissionsUnlocked(const UserId &actorId, const UserId &targetId, PermissionPreset preset) const
@@ -187,35 +200,6 @@ namespace golarion::play
         const auto target = users_.at(targetId).permissions;
         if (target.hasAll(Permission::ChangePermissions)) replacement.add(Permission::ChangePermissions);
         return replacement;
-    }
-
-    PermissionSet PermissionManager::commitPermissionsUnlocked(const UserId &targetId, PermissionSet replacement, const PermissionsCommit &commit)
-    {
-        auto candidate = users_;
-        candidate.at(targetId).permissions = replacement;
-        commit(saveUsers(candidate));
-        users_.swap(candidate);
-        return replacement;
-    }
-
-    PermissionSet PermissionManager::applyPresetWithCommit(const UserId &actorId, const UserId &targetId, PermissionPreset preset, const PermissionsCommit &commit)
-    {
-        if (!commit) throw std::invalid_argument("permission commit callback must not be empty");
-        const std::lock_guard lock(mutex_);
-        return commitPermissionsUnlocked(targetId, presetPermissionsUnlocked(actorId, targetId, preset), commit);
-    }
-
-    PermissionSet PermissionManager::updatePermissionsWithCommit(const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke, const PermissionsCommit &commit)
-    {
-        if (!commit) throw std::invalid_argument("permission commit callback must not be empty");
-        const std::lock_guard lock(mutex_);
-        return commitPermissionsUnlocked(targetId, updatedPermissionsUnlocked(actorId, targetId, grant, revoke), commit);
-    }
-
-    std::vector<UserPermissionsSaveData> PermissionManager::toSaveData() const
-    {
-        const std::lock_guard lock(mutex_);
-        return saveUsers(users_);
     }
 
     void PermissionManager::restoreSaveData(const std::vector<UserPermissionsSaveData> &data)

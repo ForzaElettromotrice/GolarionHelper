@@ -19,6 +19,7 @@ QSettings profileSettings(const QString &file)
     if (file.isEmpty()) return QSettings{};
     return QSettings(file, QSettings::IniFormat);
 }
+
 }
 
 struct ProfileController::Instance {
@@ -46,8 +47,7 @@ QString ProfileController::defaultId() const
 }
 
 QString ProfileController::name() const { return label(id_); }
-// Personal keeps the original directories and settings, including absolute paths in the sheet index.
-QString ProfileController::directory() const { return id_ == personal ? root_ : QDir(root_).filePath("profiles/" + id_); }
+QString ProfileController::directory() const { return QDir(root_).filePath("profiles/" + id_); }
 QString ProfileController::settingsFile() const { return id_ == personal ? QString{} : QDir(directory()).filePath("settings.ini"); }
 QString ProfileController::displayName() const
 {

@@ -8,7 +8,7 @@
 
 namespace golarion::play
 {
-    constexpr std::string_view SheetListMessage = "sheets.list";
+    constexpr std::string_view LibraryListMessage = "library.list";
 
     ClientProtocol::ClientProtocol(ResourceManager &resources, std::function<void(SessionEvent)> notify) : resources_(resources), notify_(std::move(notify))
     {
@@ -69,11 +69,11 @@ namespace golarion::play
         // Keep worker lifecycle calls forbidden even after dispatch releases its locks.
         const detail::DispatchScope scope(*this);
         const auto key = detail::normalizedName(name);
-        const bool sheetEvent = key == SheetListMessage || key == "sheets.updated";
+        const bool sheetEvent = key == LibraryListMessage || key == "sheets.updated";
         const auto before = sheetEvent ? openSheetsView() : OpenSheetViews{};
         dispatchEvent(name, context, payload);
         if (notify_ && key == "rooms.list") notify_(SessionEvent::RoomsUpdated);
-        if (notify_ && key == SheetListMessage) notify_(SessionEvent::SheetListUpdated);
+        if (notify_ && key == LibraryListMessage) notify_(SessionEvent::LibraryListUpdated);
         if (notify_ && key == "permissions.changed") notify_(SessionEvent::PermissionsUpdated);
         if (notify_ && key == "session.participantsChanged") notify_(SessionEvent::ParticipantsUpdated);
         if (sheetEvent && before != openSheetsView()) notify(SessionEvent::OpenSheetsUpdated);
@@ -90,9 +90,9 @@ namespace golarion::play
         on_event("rooms.list", [this](const CommandContext &, const nlohmann::json &payload) {
             activeConnection_.lock()->updateRoomList(payload);
         });
-        on_event(SheetListMessage, [this](const CommandContext &, const nlohmann::json &payload)
+        on_event(LibraryListMessage, [this](const CommandContext &, const nlohmann::json &payload)
         {
-            activeConnection_.lock()->updateSheetList(payload);
+            activeConnection_.lock()->updateLibraryList(payload);
         });
         on_event("session.participantsChanged", [this](const CommandContext &, const nlohmann::json &payload)
         {
@@ -169,11 +169,11 @@ namespace golarion::play
         return connection ? connection->snapshot() : ClientSnapshot{};
     }
 
-    std::shared_ptr<const SessionSheetList> ClientProtocol::sheetListView() const
+    std::shared_ptr<const SessionLibraryList> ClientProtocol::libraryListView() const
     {
         const std::lock_guard lock(executionMutex_);
         const auto connection = activeConnection_.lock();
-        return connection ? connection->sheetListView() : nullptr;
+        return connection ? connection->libraryListView() : nullptr;
     }
 
     std::shared_ptr<const SessionRoomList> ClientProtocol::roomListView() const

@@ -7,6 +7,7 @@ endif()
 find_package(Threads REQUIRED)
 
 add_library(golarion_play STATIC
+    client/src/campaign_library_client.cpp
     client/src/client_connection.cpp
     client/src/client_permission_manager.cpp
     client/src/client_room_manager.cpp
@@ -14,10 +15,12 @@ add_library(golarion_play STATIC
     client/src/client_sheet_replica.cpp
     client/src/session_client.cpp
     server/src/admission.cpp
+    server/src/campaign_library_commands.cpp
     server/src/campaign_library.cpp
     server/src/campaign_library_images.cpp
     server/src/campaign_library_storage.cpp
     server/src/hosting.cpp
+    server/src/image_import_command.cpp
     server/src/identity_storage.cpp
     server/src/participants.cpp
     server/src/permission_commands.cpp
@@ -74,7 +77,7 @@ if(BUILD_TESTING)
     add_test(NAME play_sheet_manager_test COMMAND play_sheet_manager_test)
 
     add_executable(play_participants_test tests/participants_test.cpp)
-    target_include_directories(play_participants_test PRIVATE client/src ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_include_directories(play_participants_test PRIVATE server/src client/src ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(play_participants_test PRIVATE golarion_play)
     add_test(NAME play_participants_test COMMAND play_participants_test)
     set_tests_properties(play_participants_test PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR} TIMEOUT 40)

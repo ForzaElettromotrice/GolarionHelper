@@ -1,10 +1,13 @@
 #pragma once
 
 #include "golarion/play/user_id.hpp"
+#include "golarion/play/library_create_kind.hpp"
+#include "golarion/play/library_access.hpp"
 
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
+#include <functional>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -17,9 +20,9 @@
 namespace golarion::play
 {
     class ResourceManager;
+    class ServerProtocol;
 
     enum class LibraryEntryKind { Folder, Sheet, Image };
-    enum class LibraryAccess { Read, Write };
 
     struct LibraryEntryView
     {
@@ -50,18 +53,24 @@ namespace golarion::play
         CampaignLibrary(const CampaignLibrary &) = delete;
         CampaignLibrary &operator=(const CampaignLibrary &) = delete;
 
+        void registerCommands(ServerProtocol &protocol, std::function<void(const std::vector<std::string> &)> onRemoved);
+        std::string entryName(const std::string &id) const;
+        void discardUpload(const UserId &user);
+
         // Trusted server-side operations, not network commands.
         void addEntry(std::string id, LibraryEntryKind kind, std::string name, std::optional<std::string> parentId = std::nullopt);
         std::string importImage(const UserId &actor, std::string name, std::optional<std::string> folderId, std::span<const std::uint8_t> bytes);
         void setAccess(const std::string &entryId, const UserId &userId, std::optional<LibraryAccess> grant);
         void moveEntry(const std::string &id, std::optional<std::string> parentId);
-        std::vector<std::string> removeEntry(const std::string &id, LibraryEntryKind expected);
+        std::vector<std::string> removeEntry(const std::string &id);
         std::optional<LibraryEntryKind> kindOf(const std::string &id) const;
         std::filesystem::path sheetPath(const std::string &id) const; // Empty for an in-memory campaign.
         CampaignLibraryView list(const UserId &userId, std::optional<LibraryEntryKind> fileKind = std::nullopt) const;
         std::optional<LibraryAccess> access(const UserId &userId, const std::string &entryId) const;
 
     private:
+        void registerImageCommand(ServerProtocol &protocol);
+        std::string create(LibraryCreateKind kind, const std::string &name, std::optional<std::string> parent);
         enum class ImageFormat { Png, Jpeg, WebP, Gif };
         struct ImageContent
         {
@@ -97,5 +106,7 @@ namespace golarion::play
         std::filesystem::path directory_;
         mutable std::mutex mutex_;
         Index entries_;
+        struct Upload { std::string token, name; std::optional<std::string> folder; std::vector<std::uint8_t> bytes; };
+        std::map<UserId, Upload> uploads_; // Serialized by server protocol dispatch.
     };
 }

@@ -5,6 +5,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QtConcurrentRun>
 #include <QGuiApplication>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -58,30 +59,6 @@ namespace
     {
         // Keep the lock beside the campaign so the whole directory can be moved on Windows.
         return directory.absolutePath() + QStringLiteral(".hosting.lock");
-    }
-
-    SessionCode openCampaignCode(const QDir &directory)
-    {
-        const auto manifest = directory.filePath(QStringLiteral("campaign.json"));
-        auto data = readCampaignData(manifest);
-        if (data.contains(QStringLiteral("code"))) return campaignCode(data);
-
-        QLockFile lock(hostedLockPath(directory));
-        lock.setStaleLockTime(0);
-        if (!lock.tryLock()) throw std::runtime_error("cannot lock the campaign");
-        QLockFile legacyLock(directory.filePath(QStringLiteral("hosting.lock")));
-        legacyLock.setStaleLockTime(0);
-        if (!legacyLock.tryLock()) throw std::runtime_error("cannot lock the campaign archive");
-        data = readCampaignData(manifest);
-        if (data.contains(QStringLiteral("code"))) return campaignCode(data);
-        if (data.value(QStringLiteral("name")).toString().trimmed().isEmpty())
-            throw std::invalid_argument("invalid campaign manifest");
-
-        const auto code = SessionCode::generate();
-        data.insert(QStringLiteral("code"), normalizedCode(code));
-        if (!writeCampaignData(manifest, data))
-            throw std::runtime_error("cannot persist the campaign code");
-        return code;
     }
 
     QString rejectionMessage(ProtocolErrorCode code)
@@ -140,10 +117,9 @@ SessionController::SessionController(QString campaignDirectory, std::function<bo
         QMetaObject::invokeMethod(this, [this, event] {
             switch (event)
             {
-                case SessionEvent::SheetListUpdated: refreshSheetList(); break;
+                case SessionEvent::LibraryListUpdated: refreshSheetList(); break;
                 case SessionEvent::OpenSheetsUpdated: refreshOpenSheets(); break;
                 case SessionEvent::RoomsUpdated:
-                    if (restoreDeletedRoomPins()) emit playerPinsChanged();
                     emit currentRoomChanged();
                     break;
                 case SessionEvent::PermissionsUpdated:
@@ -169,7 +145,7 @@ SessionController::~SessionController()
 void SessionController::refreshSheetList()
 {
     // Read the current connection, never a snapshot captured by an old queued notification.
-    auto current = session_.toView<SessionSection::Sheets>();
+    auto current = session_.toView<SessionSection::Library>();
     if (sheetList_ == current) return;
     sheetList_ = std::move(current);
     emit sheetListChanged();
@@ -177,6 +153,8 @@ void SessionController::refreshSheetList()
 
 void SessionController::updateManagementPermissions(PermissionSet permissions)
 {
+    const bool imports = permissions.hasAll(Permission::ImportImages);
+    if (imports != canImportImages_) { canImportImages_ = imports; emit canImportImagesChanged(); }
     const bool rooms = permissions.hasAll(Permission::RoomManager);
     if (rooms != canManageRooms_)
     {
@@ -231,7 +209,7 @@ void SessionController::refreshOpenSheets()
                 catch (const std::exception &) { presenter->reportSessionError(tr("Impossibile inviare la modifica.")); }
             });
         }
-        it->second->presentSessionSheet(entry.replica, entry.access == SessionSheetAccess::Write);
+        it->second->presentSessionSheet(entry.replica, entry.access == LibraryAccess::Write);
         if (created) emit sessionSheetReady(id, it->second);
     }
 }
@@ -276,6 +254,29 @@ void SessionController::pollSheetRequests()
     }
 }
 
+void SessionController::importSessionImage(const QUrl &file, const QString &folderId)
+{
+    if (!canImportImages_ || !file.isLocalFile()) return;
+    if (imageReply_) { setErrorMessage(tr("È già in corso un’importazione.")); return; }
+    try
+    {
+        auto reply = session_.importImage(QFileInfo(file.toLocalFile()).filesystemFilePath(), folderId.isEmpty() ? std::nullopt : std::optional(folderId.toStdString()));
+        auto *watcher = new QFutureWatcher<bool>(this);
+        imageReply_ = watcher;
+        connect(watcher, &QFutureWatcher<bool>::finished, this, [this, watcher] {
+            watcher->deleteLater();
+            if (watcher != imageReply_) return; // Left the campaign while uploading.
+            imageReply_ = nullptr;
+            if (!watcher->result()) setErrorMessage(tr("Importazione non riuscita. Verifica il formato, il limite di 64 MiB e il permesso di importazione."));
+        });
+        watcher->setFuture(QtConcurrent::run([reply = std::move(reply)]() mutable {
+            try { reply.get(); return true; } catch (const std::exception &) { return false; }
+        }));
+        clearError();
+    }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile avviare l’importazione dell’immagine.")); }
+}
+
 void SessionController::createSessionSheet(const QString &name, const QString &folderId) { requestSheetCreation(name, folderId, false); }
 void SessionController::createSessionFolder(const QString &name, const QString &parentId) { requestSheetCreation(name, parentId, true); }
 
@@ -283,31 +284,31 @@ void SessionController::requestSheetCreation(const QString &name, const QString 
 {
     if (name.trimmed().isEmpty()) { setErrorMessage(tr("Inserisci un nome.")); return; }
     const auto parent = parentId.isEmpty() ? std::nullopt : std::optional(parentId.toStdString());
-    submitSheetTreeCommand([&] { return folder ? session_.createFolder(name.trimmed().toStdString(), parent)
-                                             : session_.createSheet(name.trimmed().toStdString(), parent); });
+    const auto kind = folder ? LibraryCreateKind::Folder : LibraryCreateKind::Sheet;
+    submitSheetTreeCommand([&] { return session_.createLibraryEntry(kind, name.trimmed().toStdString(), parent); });
 }
 
-void SessionController::deleteSessionEntry(const QString &id, bool folder)
+void SessionController::deleteSessionEntry(const QString &id)
 {
-    if (!id.isEmpty()) submitSheetTreeCommand([&] { return folder ? session_.deleteFolder(id.toStdString()) : session_.deleteSheet(id.toStdString()); });
+    if (!id.isEmpty()) submitSheetTreeCommand([&] { return session_.deleteLibraryEntry(id.toStdString()); });
 }
 
 void SessionController::moveSessionEntry(const QString &id, const QString &folderId)
 {
-    submitSheetTreeCommand([&] { return session_.moveSheetEntry(id.toStdString(), folderId.isEmpty() ? std::nullopt : std::optional(folderId.toStdString())); });
+    submitSheetTreeCommand([&] { return session_.moveLibraryEntry(id.toStdString(), folderId.isEmpty() ? std::nullopt : std::optional(folderId.toStdString())); });
 }
 
-void SessionController::setSessionSheetAccess(const QString &id, const QString &userId, SheetAccessChoice access)
+void SessionController::setSessionLibraryAccess(const QString &id, const QString &userId, LibraryAccessChoice access)
 {
-    std::optional<SessionSheetAccess> level;
+    std::optional<LibraryAccess> level;
     switch (access)
     {
-    case SheetAccessChoice::ReadOnly: level = SessionSheetAccess::Read; break;
-    case SheetAccessChoice::ReadWrite: level = SessionSheetAccess::Write; break;
-    case SheetAccessChoice::Revoke: level = std::nullopt; break;
+    case LibraryAccessChoice::ReadOnly: level = LibraryAccess::Read; break;
+    case LibraryAccessChoice::ReadWrite: level = LibraryAccess::Write; break;
+    case LibraryAccessChoice::Revoke: level = std::nullopt; break;
     default: setErrorMessage(tr("Seleziona un accesso valido.")); return;
     }
-    submitSheetTreeCommand([&] { return session_.setSheetAccess(id.toStdString(), userId.toStdString(), level); });
+    submitSheetTreeCommand([&] { return session_.setLibraryAccess(id.toStdString(), userId.toStdString(), level); });
 }
 
 void SessionController::submitSheetTreeCommand(const std::function<std::future<nlohmann::json>()> &request)
@@ -376,33 +377,17 @@ void SessionController::movePartyToRoom(const QString &room)
 {
     if (!canManageRooms_ || room.isEmpty()) return;
     const auto actor = session_.toView<SessionSection::Connection>().userId;
-    const auto players = session_.toView<SessionSection::Participants>();
-    if (!actor || !players) return;
+    const auto rooms = session_.toView<SessionSection::Rooms>();
+    if (!actor || !rooms || !rooms->userRooms) return;
     clearError();
     const auto destination = room.toStdString();
-    for (const auto &player : players->participants)
+    for (const auto &[user, current] : *rooms->userRooms)
     {
-        const auto id = QString::fromStdString(player.userId);
-        if (player.userId == *actor || playerPins_.contains(id) || std::ranges::any_of(playerMoves_, [&](const auto &move) { return move.id == id; })) continue;
-        try { roomEditReplies_.push_back(session_.moveUserToRoom(player.userId, destination)); }
+        const auto id = QString::fromStdString(user);
+        if (current == destination || user == *actor || playerPins_.contains(id) || std::ranges::any_of(playerMoves_, [&](const auto &move) { return move.id == id; })) continue;
+        try { roomEditReplies_.push_back(session_.moveUserToRoom(user, destination)); }
         catch (const std::exception &) { setErrorMessage(tr("Non è stato possibile spostare tutti i giocatori.")); }
     }
-}
-
-bool SessionController::restoreDeletedRoomPins()
-{
-    if (playerPins_.isEmpty() || !session_.toView<SessionSection::Permissions>().value_or(PermissionSet{}).hasAll(Permission::RoomManager)) return false;
-    const auto list = session_.toView<SessionSection::Rooms>();
-    if (!list) return false;
-    bool changed = false;
-    for (auto &pin : playerPins_) {
-        const auto room = pin.toString().toStdString();
-        if (room != "home" && std::ranges::none_of(list->rooms, [&](const auto &entry) { return entry.name == room; })) {
-            pin = QStringLiteral("home");
-            changed = true;
-        }
-    }
-    return changed;
 }
 
 void SessionController::movePlayerToRoom(const QString &userId, const QString &room, bool rejoinParty)
@@ -414,7 +399,7 @@ void SessionController::movePlayerToRoom(const QString &userId, const QString &r
     const auto players = session_.toView<SessionSection::Participants>();
     if (!players || std::ranges::none_of(players->participants, [&](const auto &p) { return p.userId == target; })) return;
     try {
-        playerMoves_.push_back({userId, room, rejoinParty, session_.moveUserToRoom(target, room.toStdString())});
+        playerMoves_.push_back({userId, rejoinParty, session_.moveUserToRoom(target, room.toStdString())});
         clearError();
     } catch (const std::exception &) { setErrorMessage(tr("Impossibile spostare il giocatore.")); }
 }
@@ -442,10 +427,19 @@ QVariantList SessionController::visibleRooms() const
     if (const auto list = session_.toView<SessionSection::Rooms>())
         for (const auto &room : list->rooms)
             rooms.append(QVariantMap{{"name", QString::fromStdString(room.name)},
-                                     {"playerCount", room.playerCount},
                                      {"columns", qint64(room.right) - room.left + 1},
                                      {"rows", qint64(room.bottom) - room.top + 1}});
     return rooms;
+}
+
+QVariantMap SessionController::userRooms() const
+{
+    QVariantMap result;
+    const auto list = session_.toView<SessionSection::Rooms>();
+    if (list && list->userRooms)
+        for (const auto &[user, room] : *list->userRooms)
+            result.insert(QString::fromStdString(user), QString::fromStdString(room));
+    return result;
 }
 
 QVariantMap SessionController::currentRoom() const
@@ -467,7 +461,11 @@ QVariantMap SessionController::sheetList() const
     for (const auto &sheet : sheetList_->sheets)
         sheets.append(QVariantMap{{"id", QString::fromStdString(sheet.id)}, {"name", QString::fromStdString(sheet.name)},
             {"folderId", sheet.folderId ? QVariant(QString::fromStdString(*sheet.folderId)) : QVariant{}}});
-    return {{"folders", folders}, {"sheets", sheets}};
+    QVariantList images;
+    for (const auto &image : sheetList_->images)
+        images.append(QVariantMap{{"id", QString::fromStdString(image.id)}, {"name", QString::fromStdString(image.name)},
+            {"folderId", image.folderId ? QVariant(QString::fromStdString(*image.folderId)) : QVariant{}}});
+    return {{"folders", folders}, {"sheets", sheets}, {"images", images}};
 }
 
 QVariantList SessionController::campaigns() const
@@ -609,10 +607,8 @@ bool SessionController::trashHostedCampaign(const QString &id, const QString &co
 
     const QDir directory(path);
     QLockFile lock(hostedLockPath(directory));
-    QLockFile legacyLock(directory.filePath(QStringLiteral("hosting.lock")));
     lock.setStaleLockTime(0);
-    legacyLock.setStaleLockTime(0);
-    if (!lock.tryLock() || !legacyLock.tryLock())
+    if (!lock.tryLock())
     {
         setErrorMessage(tr("La campagna è in uso o non è accessibile. Chiudila nelle altre finestre e riprova."));
         return false;
@@ -624,8 +620,6 @@ bool SessionController::trashHostedCampaign(const QString &id, const QString &co
         setErrorMessage(tr("La campagna salvata è cambiata. Riapri l’app prima di riprovare."));
         return false;
     }
-    // The sibling lock still excludes hosting when the old in-directory lock is released.
-    legacyLock.unlock();
     if (!moveToTrash_(path))
     {
         setErrorMessage(tr("Impossibile spostare la campagna nel Cestino."));
@@ -680,11 +674,11 @@ void SessionController::openHostedCampaign(int campaignIndex)
     try
     {
         const QDir directory(QDir(campaignDirectory_).filePath(QString::fromStdString(data.id)));
-        data.code = openCampaignCode(directory);
+        data.code = campaignCode(readCampaignData(directory.filePath(QStringLiteral("campaign.json"))));
     }
     catch (const std::exception &)
     {
-        setErrorMessage(tr("Impossibile caricare o salvare il codice d’invito della campagna."));
+        setErrorMessage(tr("Impossibile caricare il codice d’invito della campagna."));
         return;
     }
     openHostedCampaign_ = campaignIndex;
@@ -757,24 +751,12 @@ SessionController::Hosting SessionController::launchHosting(SessionClient &clien
             : tr("Impossibile accedere alla cartella della campagna.");
         return result;
     }
-    result.legacyLock = std::make_unique<QLockFile>(directory.filePath(QStringLiteral("hosting.lock")));
-    result.legacyLock->setStaleLockTime(0);
-    if (!result.legacyLock->tryLock())
-    {
-        result.error = tr("Questa campagna è già in uso o non è accessibile.");
-        return result;
-    }
-
     try
     {
         const auto manifest = directory.filePath(QStringLiteral("campaign.json"));
         const auto code = campaignCode(readCampaignData(manifest));
         result.session = std::make_unique<SessionServer>(campaign.id, code, directory.filesystemAbsolutePath());
-        const auto archive = std::filesystem::u8path(directory.filePath(QStringLiteral("identities.json")).toStdString());
-        const bool existingArchive = std::filesystem::exists(archive);
-        if (existingArchive) result.session->loadIdentityState(archive);
         result.session->setHostDisplayName(displayName);
-        if (!existingArchive) result.session->saveIdentityState(archive);
         result.session->registerSessionInfo(campaign.name);
     }
     catch (const std::exception &)
@@ -797,7 +779,6 @@ SessionController::Hosting SessionController::launchHosting(SessionClient &clien
     {
         client.disconnectFromHost();
         result.session.reset();
-        result.legacyLock.reset();
         result.lock.reset();
         return result;
     }
@@ -846,6 +827,7 @@ void SessionController::stopHosting()
     playerPins_.clear();
     emit playerPinsChanged();
     sheetTreeReplies_.clear();
+    imageReply_ = nullptr;
     sheetRequests_.clear();
     refreshOpenSheets();
     try { hosting_->session->stopHosting(); }
@@ -932,6 +914,7 @@ void SessionController::disconnectSession()
     playerPins_.clear();
     emit playerPinsChanged();
     sheetTreeReplies_.clear();
+    imageReply_ = nullptr;
     sheetRequests_.clear();
     refreshOpenSheets();
     setParticipants({});
@@ -971,14 +954,13 @@ void SessionController::handleReplies()
             if (move.reply.wait_for(0ms) != std::future_status::ready) return false;
             try {
                 move.reply.get();
-                if (move.rejoin) playerPins_.remove(move.id);
-                else playerPins_.insert(move.id, move.room);
+                if (move.rejoin) playerPins_.removeAll(move.id);
+                else if (!playerPins_.contains(move.id)) playerPins_.append(move.id);
                 pinsChanged = true;
             } catch (const std::exception &) { setErrorMessage(tr("Il server non ha confermato lo spostamento del giocatore.")); }
             return true;
         });
         if (pinsChanged) {
-            restoreDeletedRoomPins();
             emit playerPinsChanged();
         }
         std::erase_if(roomEditReplies_, [this](auto &reply) {
@@ -1195,7 +1177,7 @@ void SessionController::loadCampaigns()
         if (name.isEmpty()) continue;
         try
         {
-            const auto code = data.contains(QStringLiteral("code")) ? std::make_optional(campaignCode(data)) : std::nullopt;
+            const auto code = campaignCode(data);
             hostedCampaigns_.append(HostedCampaign(HostedCampaignData{id.toStdString(), name.toStdString(), code}));
         }
         catch (const std::invalid_argument &) {} // Keep unreadable entries on disk.

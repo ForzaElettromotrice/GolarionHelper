@@ -17,7 +17,8 @@ namespace golarion::play
         ManageSheets = ManageLibrary, // Existing sheet commands use the same serialized bit.
         RoomManager = 1ULL << 4,
         Permission5 = RoomManager, // Former name of the same serialized bit.
-        ChangePermissions = 1ULL << 5
+        ChangePermissions = 1ULL << 5,
+        ImportImages = 1ULL << 6
     };
 
     enum class PermissionPreset
@@ -39,7 +40,7 @@ namespace golarion::play
 
         static constexpr PermissionSet all() noexcept
         {
-            return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageLibrary, Permission::RoomManager, Permission::ChangePermissions};
+            return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageLibrary, Permission::RoomManager, Permission::ChangePermissions, Permission::ImportImages};
         }
 
         static constexpr PermissionSet fromMask(std::uint64_t mask)
@@ -70,6 +71,7 @@ namespace golarion::play
                 case Permission::Permission3:
                 case Permission::ManageLibrary:
                 case Permission::RoomManager:
+                case Permission::ImportImages:
                 case Permission::ChangePermissions:
                     return static_cast<std::uint64_t>(permission);
             }
@@ -94,7 +96,7 @@ namespace golarion::play
     {
         switch (preset)
         {
-            case PermissionPreset::Master: return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageLibrary, Permission::RoomManager};
+            case PermissionPreset::Master: return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageLibrary, Permission::RoomManager, Permission::ImportImages};
             case PermissionPreset::Player: return {Permission::Permission1, Permission::Permission2, Permission::Permission3};
             case PermissionPreset::Spectator: return {Permission::Permission1};
         }

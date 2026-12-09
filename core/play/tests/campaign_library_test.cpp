@@ -102,38 +102,51 @@ namespace
         CampaignLibrary library(resources);
         SheetManager sheets(library);
         ServerProtocol protocol(resources);
+        library.registerCommands(protocol, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
         sheets.registerCommands(protocol, permissions);
         const auto host = [&](const char *name, const Json &p) { return protocol.dispatch(name, CommandContext{"host"}, p); };
         const auto list = [&] { return resources.invoke<CampaignLibrary::ListSignature>("library.list", "alice"); };
         const auto access = [&](const std::string &id) { return resources.invoke<CampaignLibrary::AccessSignature>("library.access", "alice", id); };
-        const auto folder = host("sheets.folders.create", {{"name", "Party"}}).at("id").get<std::string>();
-        const auto sheet = host("sheets.create", {{"name", "Scout"}, {"folderId", folder}}).at("id").get<std::string>();
+        const auto folder = host("library.create", {{"kind", "folder"}, {"name", "Party"}}).at("id").get<std::string>();
+        const auto sheet = host("library.create", {{"kind", "sheet"}, {"name", "Scout"}, {"parentId", folder}}).at("id").get<std::string>();
         library.addEntry("maps", Kind::Folder, "Maps");
         const auto mapId = library.importImage("host", "Cave", "maps", test::pixelPng);
-        library.setAccess(mapId, "alice", Access::Read);
+        host("library.setAccess", {{"id", mapId}, {"userId", "alice"}, {"access", "read"}});
+        host("library.setAccess", {{"id", mapId}, {"userId", "alice"}, {"access", "write"}});
+        check(access(mapId) == Access::Write, "Image write grant was not applied");
+        host("library.setAccess", {{"id", mapId}, {"userId", "alice"}, {"access", nullptr}});
+        check(!access(mapId) && list().entries.empty(), "Revoking image access left its path visible");
+        host("library.setAccess", {{"id", mapId}, {"userId", "alice"}, {"access", "read"}});
         const auto artOnly = list();
-        const Json empty{{"sheets", Json::array()}, {"folders", Json::array()}};
-        check(artOnly.entries.size() == 2 && sheets.visibleTree("alice") == empty, "Image paths leaked into the sheet-only event");
+        const auto imageTree = sheets.visibleTree("alice");
+        check(artOnly.entries.size() == 2 && imageTree.at("sheets").empty() && imageTree.at("images").at(0).at("id") == mapId && imageTree.at("folders").at(0).at("id") == "maps", "Library event omitted visible image or its path");
 
-        host("sheets.setAccess", {{"id", sheet}, {"userId", "alice"}, {"access", "read"}});
+        host("library.setAccess", {{"id", sheet}, {"userId", "alice"}, {"access", "read"}});
         check(list().entries.size() == 4 && access(sheet) == Access::Read, "Sheet commands did not populate the library");
         library.setAccess(sheet, "alice", Access::Write);
         check(protocol.dispatch("sheets.open", CommandContext{"alice"}, {{"id", sheet}}).at("access") == "write", "Opening used a stale sheet grant");
+        try { protocol.dispatch("library.delete", CommandContext{"alice"}, {{"id", sheet}}); throw std::runtime_error("File write access allowed deletion"); }
+        catch (const ProtocolError &e) { check(e.code() == ProtocolErrorCode::Forbidden, "Expected forbidden for a file writer"); }
         const Json changes = Json::array({{{"method", "setNotes"}, {"args", {{"notes", "In memory"}}}}});
         protocol.dispatch("sheets.update", CommandContext{"alice"}, {{"id", sheet}, {"changes", changes}});
         check(host("sheets.open", {{"id", sheet}}).at("sheet").at("notes") == "In memory"
             && !std::filesystem::exists("sheet-" + sheet + ".json"), "In-memory campaigns must not write sheet files");
         check(rejects([&] { host("sheets.open", {{"id", mapId}}); })
-            && rejects([&] { host("sheets.setAccess", {{"id", mapId}, {"userId", "alice"}, {"access", "write"}}); })
+            && rejects([&] { host("library.setAccess", {{"id", folder}, {"userId", "alice"}, {"access", "write"}}); })
             && rejects([&] { host("sheets.move", {{"id", mapId}, {"folderId", folder}}); })
             && rejects([&] { host("sheets.delete", {{"id", mapId}}); }), "Sheet commands accepted an image ID");
 
-        host("sheets.move", {{"id", sheet}, {"folderId", nullptr}});
+        host("library.move", {{"id", mapId}, {"parentId", folder}});
+        check(sheets.visibleTree("alice").at("images").at(0).at("folderId") == folder && access(mapId) == Access::Read, "Moving image lost its path or access");
+        host("library.move", {{"id", mapId}, {"parentId", "maps"}});
+        host("library.move", {{"id", sheet}, {"parentId", nullptr}});
         check(list().entries.size() == 3 && !sheets.visibleTree("alice").at("sheets").at(0).contains("folderId"), "Moving a sheet kept its old path");
         library.moveEntry(sheet, folder);
         check(sheets.visibleTree("alice").at("sheets").at(0).at("folderId") == folder, "Sheet tree did not observe a library move");
-        host("sheets.folders.delete", {{"id", folder}});
-        check(list() == artOnly && !access(sheet) && sheets.visibleTree("alice") == empty, "Subtree deletion did not remove the same metadata and grants");
+        host("library.delete", {{"id", folder}});
+        check(list() == artOnly && !access(sheet) && sheets.visibleTree("alice") == imageTree, "Subtree deletion did not remove the same metadata and grants");
+        host("library.delete", {{"id", mapId}});
+        check(list().entries.empty(), "Deleted image remained visible");
         check(!protocol.dispatch("sheets.close", CommandContext{"alice"}, {{"id", sheet}}).at("closed").get<bool>(), "Deletion kept an open viewer");
     }
 

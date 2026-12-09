@@ -92,7 +92,7 @@ namespace
             assert(rejects([&] { protocol.dispatch(name, CommandContext{"host"}, Json::object()); }));
         }
         assert(rejects([&] { protocol.add_command("empty", Permission::Permission2, {}); }));
-        for (const Permission invalid : {static_cast<Permission>(3), static_cast<Permission>(64), static_cast<Permission>(99)})
+        for (const Permission invalid : {static_cast<Permission>(3), static_cast<Permission>(128), static_cast<Permission>(99)})
         {
             assert(rejects([&] { protocol.add_command("invalid", invalid, callback); }));
         }
@@ -128,7 +128,7 @@ namespace
         }
         for (unsigned owned = 0; owned < 64; ++owned)
         {
-            permissions.restoreSaveData({{"host", PermissionSet::all()}, {"user", PermissionSet::fromMask(owned)}});
+            permissions.updatePermissions("host", "user", PermissionSet::fromMask(owned), PermissionSet::fromMask(PermissionSet::all().toMask() ^ owned));
             for (unsigned required = 0; required < 64; ++required)
             {
                 const auto context = protocol.makeContext(connection);
@@ -158,12 +158,12 @@ namespace
         permissions.updatePermissions("host", "delegate", Permission::ChangePermissions, PermissionSet{});
         permissions.updatePermissions("host", "other-delegate", Permission::ChangePermissions, PermissionSet{});
         int calls = 0;
-        resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.updatePermission", Permission::ChangePermissions, [&resources, &calls](const CommandContext &context, const Json &payload)
+        resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.updatePermission", Permission::ChangePermissions, [&permissions, &calls](const CommandContext &context, const Json &payload)
         {
             ++calls;
             const PermissionSet selected(static_cast<Permission>(payload.at("flag").get<std::uint64_t>()));
             const bool enabled = payload.at("enabled").get<bool>();
-            resources.invoke<PermissionManager::UpdatePermissionsSignature>("permissions.updatePermissions", *context.userId, payload.at("target").get<UserId>(), enabled ? selected : PermissionSet{}, enabled ? PermissionSet{} : selected);
+            permissions.updatePermissions(*context.userId, payload.at("target").get<UserId>(), enabled ? selected : PermissionSet{}, enabled ? PermissionSet{} : selected);
             return Json(true);
         });
         const auto connection = protocol.registerConnection();
@@ -174,7 +174,7 @@ namespace
             return protocol.dispatch("test.updatePermission", context, {{"target", target}, {"flag", static_cast<std::uint64_t>(flag)}, {"enabled", enabled}});
         };
         assert(change("player", Permission::Permission2, false) == true);
-        assert(!permissions.hasPermission("player", Permission::Permission2));
+        assert(!permissions.hasPermissions("player", Permission::Permission2));
         assert(change("other-delegate", Permission::Permission5, true) == true);
         assert(rejects([&] { change("delegate", Permission::Permission5, true); }));
         assert(rejects([&] { change("host", Permission::Permission5, false); }));
@@ -500,11 +500,9 @@ namespace
             catch (const std::logic_error &) { ++rejected; }
             try { protocol.stopHosting(); }
             catch (const std::logic_error &) { ++rejected; }
-            try { protocol.loadIdentityState("unused.json"); }
-            catch (const std::logic_error &) { ++rejected; }
             return Json(rejected);
         });
-        assert(protocol.dispatch("lifecycle", CommandContext{"host"}, Json::object()) == 3);
+        assert(protocol.dispatch("lifecycle", CommandContext{"host"}, Json::object()) == 2);
         protocol.stopHosting();
     }
 

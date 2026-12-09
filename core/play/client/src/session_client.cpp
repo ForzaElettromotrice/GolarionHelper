@@ -1,6 +1,7 @@
 #include "golarion/play/session_client.hpp"
 
 #include "golarion/play/client_permission_manager.hpp"
+#include "golarion/play/campaign_library_client.hpp"
 
 #include <stdexcept>
 #include <utility>
@@ -63,6 +64,11 @@ namespace golarion::play
         return getClientState();
     }
 
+    std::future<nlohmann::json> SessionClient::importImage(std::filesystem::path file, std::optional<std::string> folder)
+    {
+        return CampaignLibraryClient::importImage(protocolManager_, std::move(file), std::move(folder));
+    }
+
     std::future<nlohmann::json> SessionClient::openSheet(std::string id)
     {
         return ClientSheetManager::openSheet(protocolManager_, std::move(id));
@@ -78,34 +84,24 @@ namespace golarion::play
         return ClientSheetManager::closeSheet(protocolManager_, std::move(id));
     }
 
-    std::future<nlohmann::json> SessionClient::createSheet(std::string name, std::optional<std::string> parent)
+    std::future<nlohmann::json> SessionClient::createLibraryEntry(LibraryCreateKind kind, std::string name, std::optional<std::string> parent)
     {
-        return ClientSheetManager::createSheet(protocolManager_, std::move(name), std::move(parent));
+        return CampaignLibraryClient::create(protocolManager_, kind, std::move(name), std::move(parent));
     }
 
-    std::future<nlohmann::json> SessionClient::createFolder(std::string name, std::optional<std::string> parent)
+    std::future<nlohmann::json> SessionClient::deleteLibraryEntry(std::string id)
     {
-        return ClientSheetManager::createFolder(protocolManager_, std::move(name), std::move(parent));
+        return CampaignLibraryClient::remove(protocolManager_, std::move(id));
     }
 
-    std::future<nlohmann::json> SessionClient::deleteSheet(std::string id)
+    std::future<nlohmann::json> SessionClient::moveLibraryEntry(std::string id, std::optional<std::string> folder)
     {
-        return ClientSheetManager::deleteSheet(protocolManager_, std::move(id));
+        return CampaignLibraryClient::move(protocolManager_, std::move(id), std::move(folder));
     }
 
-    std::future<nlohmann::json> SessionClient::deleteFolder(std::string id)
+    std::future<nlohmann::json> SessionClient::setLibraryAccess(std::string id, UserId user, std::optional<LibraryAccess> access)
     {
-        return ClientSheetManager::deleteFolder(protocolManager_, std::move(id));
-    }
-
-    std::future<nlohmann::json> SessionClient::moveSheetEntry(std::string id, std::optional<std::string> folder)
-    {
-        return ClientSheetManager::moveSheetEntry(protocolManager_, std::move(id), std::move(folder));
-    }
-
-    std::future<nlohmann::json> SessionClient::setSheetAccess(std::string id, UserId user, std::optional<SessionSheetAccess> access)
-    {
-        return ClientSheetManager::setSheetAccess(protocolManager_, std::move(id), std::move(user), std::move(access));
+        return CampaignLibraryClient::setAccess(protocolManager_, std::move(id), std::move(user), std::move(access));
     }
 
     std::future<nlohmann::json> SessionClient::createRoom(std::string room)

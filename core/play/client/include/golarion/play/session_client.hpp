@@ -2,9 +2,11 @@
 
 #include "golarion/play/client_protocol.hpp"
 #include "golarion/play/resource_manager.hpp"
+#include "golarion/play/library_create_kind.hpp"
 
 #include <cstdint>
 #include <functional>
+#include <filesystem>
 #include <future>
 #include <map>
 #include <memory>
@@ -14,7 +16,7 @@
 
 namespace golarion::play
 {
-    enum class SessionSection { Sheets, Connection, Permissions, Participants, OpenSheets, Rooms };
+    enum class SessionSection { Library, Connection, Permissions, Participants, OpenSheets, Rooms };
 
     class SessionClient final
     {
@@ -34,15 +36,14 @@ namespace golarion::play
         template<SessionSection Section>
         auto toView() const;
 
+        std::future<nlohmann::json> importImage(std::filesystem::path file, std::optional<std::string> folder = std::nullopt);
         std::future<nlohmann::json> openSheet(std::string id);
         std::future<nlohmann::json> updateSheet(std::string id, nlohmann::json changes);
         std::future<nlohmann::json> closeSheet(std::string id);
-        std::future<nlohmann::json> createSheet(std::string name, std::optional<std::string> parent = std::nullopt);
-        std::future<nlohmann::json> createFolder(std::string name, std::optional<std::string> parent = std::nullopt);
-        std::future<nlohmann::json> deleteSheet(std::string id);
-        std::future<nlohmann::json> deleteFolder(std::string id);
-        std::future<nlohmann::json> moveSheetEntry(std::string id, std::optional<std::string> folder);
-        std::future<nlohmann::json> setSheetAccess(std::string id, UserId user, std::optional<SessionSheetAccess> access);
+        std::future<nlohmann::json> createLibraryEntry(LibraryCreateKind kind, std::string name, std::optional<std::string> parent = std::nullopt);
+        std::future<nlohmann::json> deleteLibraryEntry(std::string id);
+        std::future<nlohmann::json> moveLibraryEntry(std::string id, std::optional<std::string> folder);
+        std::future<nlohmann::json> setLibraryAccess(std::string id, UserId user, std::optional<LibraryAccess> access);
         std::future<nlohmann::json> createRoom(std::string room);
         std::future<nlohmann::json> createRoom(std::string room, int width, int height);
         std::future<nlohmann::json> deleteRoom(std::string room);
@@ -71,9 +72,9 @@ namespace golarion::play
     }
 
     template<>
-    inline auto SessionClient::toView<SessionSection::Sheets>() const
+    inline auto SessionClient::toView<SessionSection::Library>() const
     {
-        return protocolManager_.sheetListView();
+        return protocolManager_.libraryListView();
     }
 
     template<>

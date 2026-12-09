@@ -107,7 +107,8 @@ Dialog {
                         { flag: 4, label: qsTr("Permission3") },
                         { flag: 8, label: qsTr("Gestire le schede") },
                         { flag: 16, label: qsTr("Gestione stanze") },
-                        { flag: 32, label: qsTr("Gestire i permessi") }
+                        { flag: 32, label: qsTr("Gestire i permessi") },
+                        { flag: 64, label: qsTr("Importare immagini") }
                     ]
                     delegate: CheckBox {
                         required property var modelData

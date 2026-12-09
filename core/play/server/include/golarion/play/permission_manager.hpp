@@ -7,59 +7,38 @@
 
 #include <cstddef>
 #include <functional>
+#include <filesystem>
 #include <mutex>
 #include <unordered_map>
 #include <vector>
 
 namespace golarion::play
 {
-    struct UserPermissionsSaveData
-    {
-        UserId userId;
-        PermissionSet permissions;
-        std::string displayName = {};
-    };
+    struct UserPermissionsSaveData;
 
     class PermissionManager final
     {
     public:
-        using RegisterUserSignature = void(UserId);
+        using RegisterUserSignature = void(UserId, std::string);
         using GetHostIdSignature = UserId();
         using GetPermissionsSignature = PermissionSet(const UserId &);
-        using HasPermissionSignature = bool(const UserId &, Permission);
         using HasPermissionsSignature = bool(const UserId &, PermissionSet);
-        using UpdatePermissionsSignature = void(const UserId &, const UserId &, PermissionSet, PermissionSet);
-        using ApplyPresetSignature = void(const UserId &, const UserId &, PermissionPreset);
-        using ToSaveDataSignature = std::vector<UserPermissionsSaveData>();
-        using RestoreSaveDataSignature = void(const std::vector<UserPermissionsSaveData> &);
-        using RegistrationCommit = std::function<void(const std::vector<UserPermissionsSaveData> &)>;
-        using RegisterUserWithCommitSignature = void(UserId, RegistrationCommit, std::string);
         using GetDisplayNameSignature = std::string(const UserId &);
-        using SetDisplayNameWithCommitSignature = bool(const UserId &, std::string, RegistrationCommit);
-        using PermissionsCommit = RegistrationCommit;
-        using ApplyPresetWithCommitSignature = PermissionSet(const UserId &, const UserId &, PermissionPreset, PermissionsCommit);
-        using UpdatePermissionsWithCommitSignature = PermissionSet(const UserId &, const UserId &, PermissionSet, PermissionSet, PermissionsCommit);
 
-        PermissionManager(ResourceManager &resources, UserId hostId);
+        PermissionManager(ResourceManager &resources, UserId hostId, std::filesystem::path storagePath = {});
         ~PermissionManager();
         PermissionManager(const PermissionManager &) = delete;
         PermissionManager &operator=(const PermissionManager &) = delete;
         PermissionManager(PermissionManager &&) = delete;
         PermissionManager &operator=(PermissionManager &&) = delete;
 
-        void registerUser(UserId userId);
-        void registerUserWithCommit(UserId userId, const RegistrationCommit &commit, std::string displayName = {});
-        void registerCommands();
+        void registerUser(UserId userId, std::string displayName = {});
+        void registerCommands(std::function<void()> changed = {});
         UserId getHostId() const;
         PermissionSet getPermissions(const UserId &userId) const;
-        bool hasPermission(const UserId &userId, Permission permission) const;
         bool hasPermissions(const UserId &userId, PermissionSet required) const;
-        void updatePermissions(const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke);
-        void applyPreset(const UserId &actorId, const UserId &targetId, PermissionPreset preset);
-        PermissionSet updatePermissionsWithCommit(const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke, const PermissionsCommit &commit);
-        PermissionSet applyPresetWithCommit(const UserId &actorId, const UserId &targetId, PermissionPreset preset, const PermissionsCommit &commit);
-        std::vector<UserPermissionsSaveData> toSaveData() const;
-        void restoreSaveData(const std::vector<UserPermissionsSaveData> &data);
+        PermissionSet updatePermissions(const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke);
+        PermissionSet applyPreset(const UserId &actorId, const UserId &targetId, PermissionPreset preset);
 
     private:
         struct UserState
@@ -71,14 +50,17 @@ namespace golarion::play
 
         static std::vector<UserPermissionsSaveData> saveUsers(const Users &users);
         std::string getDisplayName(const UserId &userId) const;
-        bool setDisplayNameWithCommit(const UserId &userId, std::string displayName, const RegistrationCommit &commit);
         PermissionSet getPermissionsUnlocked(const UserId &userId) const;
         void requireCanModifyUnlocked(const UserId &actorId, const UserId &targetId) const;
         PermissionSet updatedPermissionsUnlocked(const UserId &actorId, const UserId &targetId, PermissionSet grant, PermissionSet revoke) const;
         PermissionSet presetPermissionsUnlocked(const UserId &actorId, const UserId &targetId, PermissionPreset preset) const;
-        PermissionSet commitPermissionsUnlocked(const UserId &targetId, PermissionSet replacement, const PermissionsCommit &commit);
         void unregisterFeatures() noexcept;
 
+        void restoreSaveData(const std::vector<UserPermissionsSaveData> &data);
+        bool setDisplayName(const UserId &userId, std::string displayName);
+        void persist(const Users &candidate) const;
+        void undoRegistration(const UserId &id);
+        const std::filesystem::path storagePath_;
         ResourceManager &resources_;
         const UserId hostId_;
         mutable std::mutex mutex_;

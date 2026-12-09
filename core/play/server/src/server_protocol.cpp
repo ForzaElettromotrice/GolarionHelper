@@ -2,7 +2,6 @@
 #include "hosting.hpp"
 #include "dispatch_support.hpp"
 #include "identity_storage.hpp"
-#include "identity_transaction.hpp"
 #include "permission_json.hpp"
 #include "golarion/play/display_name.hpp"
 #include "participants_json.hpp"
@@ -44,25 +43,38 @@ namespace
 
 namespace golarion::play
 {
-    ServerProtocol::ServerProtocol(ResourceManager &resources, std::optional<SessionCode> hostCode)
+    ServerProtocol::ServerProtocol(ResourceManager &resources, std::optional<SessionCode> hostCode, std::filesystem::path tokenPath)
         : resources_(resources), sessionCode_(hostCode ? *hostCode : SessionCode::generate()), userTokens_(std::make_unique<detail::UserTokens>())
     {
+        tokenPath_ = std::move(tokenPath);
+        if (!tokenPath_.empty())
+        {
+            if (std::filesystem::exists(tokenPath_))
+            {
+                const auto data = detail::readTokens(tokenPath_);
+                auto restored = detail::UserTokens::fromSaveData(data.tokens);
+                const auto host = resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId");
+                for (const auto &row : data.tokens)
+                {
+                    if (row.userId == host) throw std::invalid_argument("unexpected persistent host token");
+                    static_cast<void>(resources_.invoke<PermissionManager::GetPermissionsSignature>("permissions.getPermissions", row.userId));
+                }
+                *userTokens_ = std::move(restored);
+            }
+            else detail::writeTokens(tokenPath_, {});
+        }
         registerAdmissionCommands();
         registerParticipantCommands();
         resources_.registerFeature<AddCommandSignature>(AddCommandFeature, [this](std::string_view name, CommandRequirements requirements, CommandCallback callback)
         {
             add_command(name, requirements, std::move(callback));
         });
-        bool eventFeatureRegistered = false;
         try
         {
             resources_.registerFeature<SendEventSignature>(SendEventFeature, [this](const UserId &userId, std::string_view name, const nlohmann::json &payload) { return sendEvent(userId, name, payload); });
-            eventFeatureRegistered = true;
-            resources_.registerFeature<detail::UpdateUserPermissionsSignature>(detail::UpdateUserPermissionsFeature, [this](detail::UserPermissionsMutation mutation) { return updateUserPermissions(mutation); });
         }
         catch (...)
         {
-            if (eventFeatureRegistered) resources_.unregisterFeature(SendEventFeature);
             resources_.unregisterFeature(AddCommandFeature);
             throw;
         }
@@ -74,8 +86,6 @@ namespace golarion::play
         try { resources_.unregisterFeature(AddCommandFeature); }
         catch (...) { } // Destruction must not throw if registration was already removed.
         try { resources_.unregisterFeature(SendEventFeature); }
-        catch (...) { }
-        try { resources_.unregisterFeature(detail::UpdateUserPermissionsFeature); }
         catch (...) { }
     }
 
@@ -220,11 +230,10 @@ namespace golarion::play
         if (userId == resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId"))
             throw std::invalid_argument("the host cannot use a persistent user token");
         static_cast<void>(resources_.invoke<PermissionManager::GetPermissionsSignature>("permissions.getPermissions", userId));
-        if (!identityArchivePath_) throw std::logic_error("save or load an identity archive before issuing tokens");
+        if (tokenPath_.empty()) throw std::logic_error("token storage is not configured");
         auto candidate = std::make_unique<detail::UserTokens>(*userTokens_);
         auto token = candidate->issue(userId);
-        const IdentitySaveData data{resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId"), resources_.invoke<PermissionManager::ToSaveDataSignature>("permissions.toSaveData"), candidate->toSaveData()};
-        detail::writeIdentityState(*identityArchivePath_, data);
+        detail::writeTokens(tokenPath_, {candidate->toSaveData()});
         userTokens_.swap(candidate);
         return token;
     }
@@ -235,29 +244,6 @@ namespace golarion::play
         return userTokens_->resolve(token);
     }
 
-    PermissionSet ServerProtocol::updateUserPermissions(const std::function<PermissionSet(const PermissionManager::PermissionsCommit &)> &mutation)
-    {
-        if (!mutation) throw std::invalid_argument("permission mutation must not be empty");
-        const std::lock_guard executionLock(executionMutex_);
-        const std::lock_guard identityLock(identityMutex_);
-        if (!identityArchivePath_) throw ProtocolError(ProtocolErrorCode::CommandFailed, "configure an identity archive before updating permissions");
-        const auto hostId = resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId");
-        const auto tokens = userTokens_->toSaveData();
-        bool committed = false;
-        const PermissionManager::PermissionsCommit commit = [&](const std::vector<UserPermissionsSaveData> &users)
-        {
-            if (committed) throw std::logic_error("a permission mutation must commit once");
-            try { detail::writeIdentityState(*identityArchivePath_, IdentitySaveData{hostId, users, tokens}); }
-            catch (...) { throw ProtocolError(ProtocolErrorCode::CommandFailed, "cannot persist the permission change"); }
-            committed = true;
-        };
-        const auto result = mutation(commit);
-        if (!committed) throw std::logic_error("permission mutation did not commit");
-        publishSheetLists();
-        publishRoomLists();
-        return result;
-    }
-
     ServerProtocol::HostingSnapshot ServerProtocol::getHostingSnapshot() const
     {
         detail::requireOutsideDispatch(*this);
@@ -266,24 +252,9 @@ namespace golarion::play
         return {port, getParticipants()};
     }
 
-    IdentitySaveData ServerProtocol::identityDataLocked() const
-    {
-        return {
-            resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId"),
-            resources_.invoke<PermissionManager::ToSaveDataSignature>("permissions.toSaveData"),
-            userTokens_->toSaveData()
-        };
-    }
-
     bool ServerProtocol::commitDisplayNameLocked(const UserId &userId, std::string displayName)
     {
-        const auto hostId = resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId");
-        return resources_.invoke<PermissionManager::SetDisplayNameWithCommitSignature>("permissions.setDisplayNameWithCommit", userId, std::move(displayName),
-            [this, &hostId](const std::vector<UserPermissionsSaveData> &users)
-            {
-                if (!identityArchivePath_) return;
-                detail::writeIdentityState(*identityArchivePath_, IdentitySaveData{hostId, users, userTokens_->toSaveData()});
-            });
+        return resources_.invoke<bool(const UserId &, std::string)>("permissions.setDisplayName", userId, std::move(displayName));
     }
 
     void ServerProtocol::setHostDisplayName(std::string displayName)
@@ -296,50 +267,6 @@ namespace golarion::play
             changed = commitDisplayNameLocked(hostId, std::move(displayName));
         }
         if (changed) publishParticipantsChanged();
-    }
-
-    IdentitySaveData ServerProtocol::toIdentityData() const
-    {
-        const std::lock_guard lock(identityMutex_);
-        return identityDataLocked();
-    }
-
-    void ServerProtocol::saveIdentityState(const std::filesystem::path &path)
-    {
-        if (path.empty()) throw std::invalid_argument("identity archive path must not be empty");
-        std::optional<std::filesystem::path> destination(std::filesystem::absolute(path).lexically_normal());
-        const std::lock_guard lock(identityMutex_);
-        if (std::filesystem::exists(*destination) && (!identityArchivePath_ || *identityArchivePath_ != *destination))
-        {
-            throw std::logic_error("load an existing identity archive before replacing it");
-        }
-        detail::writeIdentityState(*destination, identityDataLocked());
-        identityArchivePath_.swap(destination);
-    }
-
-    void ServerProtocol::loadIdentityState(const std::filesystem::path &path)
-    {
-        detail::requireOutsideDispatch(*this);
-        if (path.empty()) throw std::invalid_argument("identity archive path must not be empty");
-        std::optional<std::filesystem::path> source(std::filesystem::absolute(path).lexically_normal());
-        const std::lock_guard hostingLock(hostingMutex_);
-        if (hosting_) throw std::logic_error("stop hosting before restoring identities");
-        const std::lock_guard executionLock(executionMutex_);
-        const std::lock_guard identityLock(identityMutex_);
-        const auto data = detail::readIdentityState(*source);
-        if (data.hostId != resources_.invoke<PermissionManager::GetHostIdSignature>("permissions.getHostId")) throw std::invalid_argument("saved host does not match this Session's host");
-        auto candidate = std::make_unique<detail::UserTokens>(detail::UserTokens::fromSaveData(data.tokens));
-        decltype(activeConnections_) previous;
-        {
-            const std::lock_guard connectionsLock(connectionsMutex_);
-            resources_.invoke<PermissionManager::RestoreSaveDataSignature>("permissions.restoreSaveData", data.users);
-            userTokens_.swap(candidate);
-            identityArchivePath_.swap(source);
-            connections_.clear();
-            previous.swap(activeConnections_);
-        }
-        if (releaseUserSheets_) for (const auto &[user, id] : previous) releaseUserSheets_(user);
-        if (!previous.empty()) publishParticipantsChanged();
     }
 
     ConnectionId ServerProtocol::registerConnection() { return registerConnection(false); }

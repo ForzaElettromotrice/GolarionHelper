@@ -24,7 +24,7 @@ flowchart TB
     P -->|pubblica permissions.*| RM
     PM -->|verifica identità e bit richiesti| RM
     RM --> P
-    RM -->|protocol.add_command, protocol.sendEvent, identity.updateUserPermissions| PM
+    RM -->|protocol.add_command, protocol.sendEvent| PM
     PM --> Q[Coda eventi per ConnectionId]
     Q -->|prepareOutput e send| H
     PM --> CB[Callback registrata]
@@ -45,7 +45,7 @@ sequenceDiagram
     participant H as Hosting
     App->>S: SessionServer(hostId)
     Note over S,PM: ResourceManager, ServerProtocol e PermissionManager pronti
-    App->>S: saveIdentityState oppure loadIdentityState
+    App->>S: inizializza i sottosistemi con i percorsi della campagna
     S->>PM: prepara archivio v2 e identità
     App->>S: startHosting(IP, porta)
     S->>PM: startHosting
@@ -72,12 +72,12 @@ sequenceDiagram
     PM->>PM: lookup: requisito Permission::NoAuth
     Note over PM: Accesso pubblico esplicito, zero bit richiesti
     PM->>PM: callback verifica codice e payload
-    PM->>RM: permissions.registerUserWithCommit
+    PM->>RM: permissions.registerUser
     RM->>P: prepara utente con preset Player
-    P->>F: callback salva candidato, hostId e hash token
+    P->>F: salva il nuovo utente in permissions.json
     F-->>P: salvataggio riuscito
     P-->>PM: conferma registrazione tramite RM
-    PM->>PM: conferma token e binding
+    PM->>PM: salva tokens.json e conferma token e binding
     PM-->>C: request.accepted con userId, permissions=7, token
 ```
 
@@ -193,15 +193,13 @@ sequenceDiagram
     App->>PM: updatePermissions o applyPermissionPreset tramite SessionClient
     PM->>RM: verifica ChangePermissions dell'attore corrente
     PM->>RM: callback registrata da PermissionManager
-    RM->>PM: identity.updateUserPermissions
-    Note over PM,P: lock esecuzione, identità, poi permessi
-    PM->>P: variante WithCommit
+    RM->>P: esegui il comando permessi
     P->>P: verifica bersaglio e prepara candidato
-    P->>F: callback salva utenti candidati e hash esistenti
+    P->>F: salva solo permissions.json
     alt Salvataggio riuscito
         F-->>P: conferma
         P->>P: installa candidato in memoria
-        P-->>PM: maschera risultante tramite coordinatore
+        P-->>PM: maschera risultante
         opt Maschera effettivamente cambiata
             PM->>RM: callback invoca protocol.sendEvent
             RM->>PM: sendEvent(target, permissions.changed, payload)
@@ -262,7 +260,7 @@ Risposte e notifiche possono arrivare nello stesso blocco TCP o in frammenti. Gl
 | Ammissione sull'host | Hosting::acceptConnection/processInput, registerConnection, handleMessage/handleCommand, makeContext/dispatch, admitNewUser/resumeUser, bindUser | hosting.cpp, admission.cpp, server_protocol.cpp: contesto, codice/token, persistenza e binding. |
 | Richiesta remota | ClientConnection::enqueueCommand/monitor, Hosting::receive/processInput, ServerProtocol::handleCommand/dispatch | client_connection.cpp, hosting.cpp, admission.cpp: richiesta correlata e verifica corrente dell'attore. |
 | Richiesta locale dell'host | SessionClient::resumeSession, metodi di dominio | Identità host tramite token monouso in memoria; stessa connessione TCP su loopback. |
-| Mutazione persistente | changePermissions, identity.updateUserPermissions, ServerProtocol::updateUserPermissions, updatePermissionsWithCommit/applyPresetWithCommit, writeIdentityState | permission_commands.cpp, server_protocol.cpp, permission_manager.cpp, identity_storage.cpp: commit prima dello stato confermato e della notifica. |
+| Mutazione persistente | changePermissions, updatePermissions/applyPreset, writePermissions | permission_commands.cpp, server_protocol.cpp, permission_manager.cpp, identity_storage.cpp: commit prima dello stato confermato e della notifica. |
 | Risposta al comando | makeCommandReply/makeRejection, encodeMessage, Hosting::send, ClientConnection::processMessages | admission.cpp, protocol.cpp, hosting.cpp, client_connection.cpp: risultato/errore e completamento del future corretto. |
 | Notifica mirata | ServerProtocol::sendEvent/takeEvent, Hosting::prepareOutput/send, ClientConnection::processMessages, dispatch | server_protocol.cpp, hosting.cpp, client_connection.cpp: stessa rete, percorso di ricezione distinto dalle risposte. |
 | Aggiornamento permessi client | callback di registerClientEvents, ClientConnection::updatePermissions, getClientState/snapshot | client_protocol.cpp, client_connection.cpp: maschera dell'utente ammesso sotto mutex. |

@@ -29,7 +29,7 @@ Both callbacks require a live pending connection. Local calls without a connecti
 
 ## Transaction and Lifecycle
 
-Join holds execution, identity and connection locks, stages a new token/binding and calls permissions.registerUserWithCommit. Its callback writes version-4 IdentitySaveData with the explicit Host ID, candidate users/permission masks and tokens. The host ID is obtained before entering the permission callback. Only successful storage installs the staged user/token registry; failures roll back the logical binding and return ADMISSION_FAILED. Public UserIds are generated independently from credentials, with bounded collision retries.
+Join registers the new player and persists the candidate token separately, undoing only that registration on token-write failure (see session-tokens.md).
 
 Resume resolves the existing token and obtains current permissions. If the supplied name changes, the host saves it before replacing the binding. Failed storage preserves the old name and active connection. A missing or unchanged name requires no write. Name changes publish a new participant revision, including on socket replacement. Hosting closes the replaced socket and ignores late disconnections from that generation. Resume keeps the original token and permissions.
 
