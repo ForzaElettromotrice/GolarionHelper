@@ -60,7 +60,7 @@ namespace
         library.setAccess("sheet", "alice", Access::Write);
         library.setAccess("root-file", "bob", Access::Read);
         CampaignLibraryView expected{{
-            {image, "nested", "Scout", Kind::Image, Access::Read},
+            {image, "nested", "Scout", Kind::Image, Access::Read, 1, 1},
             {"nested", "parent", "Chapter", Kind::Folder, std::nullopt},
             {"parent", std::nullopt, "Campaign", Kind::Folder, std::nullopt},
             {"sheet", "nested", "Scout", Kind::Sheet, Access::Write}
@@ -74,7 +74,11 @@ namespace
 
         permissions.applyPreset("host", "alice", PermissionPreset::Master);
         check(list("alice") == full && access("alice", image) == Access::Write, "Manager override not reflected");
-        permissions.updatePermissions("host", "alice", {}, Permission::ManageLibrary);
+        permissions.applyPreset("host", "alice", PermissionPreset::Spectator);
+        check(list("alice").entries.size() == full.entries.size() && access("alice", "sheet") == Access::Read && access("alice", secret) == Access::Read, "Spectator must see all entries without write access");
+        permissions.updatePermissions("host", "alice", Permission::WriteSharedSheets, {});
+        check(access("alice", "sheet") == Access::Write && access("alice", secret) == Access::Read, "Explicit write capability did not respect file grants");
+        permissions.applyPreset("host", "alice", PermissionPreset::Player);
         check(list("alice") == expected, "Removing global permission destroyed explicit grants");
         library.setAccess(image, "alice", Access::Write);
         library.setAccess("sheet", "alice", std::nullopt);
@@ -128,6 +132,11 @@ namespace
         try { protocol.dispatch("library.delete", CommandContext{"alice"}, {{"id", sheet}}); throw std::runtime_error("File write access allowed deletion"); }
         catch (const ProtocolError &e) { check(e.code() == ProtocolErrorCode::Forbidden, "Expected forbidden for a file writer"); }
         const Json changes = Json::array({{{"method", "setNotes"}, {"args", {{"notes", "In memory"}}}}});
+        permissions.applyPreset("host", "alice", PermissionPreset::Spectator);
+        check(protocol.dispatch("sheets.open", CommandContext{"alice"}, {{"id", sheet}}).at("access") == "read", "Spectator opened an editable sheet");
+        try { protocol.dispatch("sheets.update", CommandContext{"alice"}, {{"id", sheet}, {"changes", changes}}); throw std::runtime_error("Spectator changed a previously writable sheet"); }
+        catch (const ProtocolError &e) { check(e.code() == ProtocolErrorCode::Forbidden, "Expected forbidden for a spectator"); }
+        permissions.applyPreset("host", "alice", PermissionPreset::Player);
         protocol.dispatch("sheets.update", CommandContext{"alice"}, {{"id", sheet}, {"changes", changes}});
         check(host("sheets.open", {{"id", sheet}}).at("sheet").at("notes") == "In memory"
             && !std::filesystem::exists("sheet-" + sheet + ".json"), "In-memory campaigns must not write sheet files");

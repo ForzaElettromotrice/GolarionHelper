@@ -72,6 +72,7 @@ namespace golarion::play
         const bool sheetEvent = key == LibraryListMessage || key == "sheets.updated";
         const auto before = sheetEvent ? openSheetsView() : OpenSheetViews{};
         dispatchEvent(name, context, payload);
+        if (notify_ && key == "audio.list") notify_(SessionEvent::AudioUpdated);
         if (notify_ && key == "rooms.list") notify_(SessionEvent::RoomsUpdated);
         if (notify_ && key == LibraryListMessage) notify_(SessionEvent::LibraryListUpdated);
         if (notify_ && key == "permissions.changed") notify_(SessionEvent::PermissionsUpdated);
@@ -87,6 +88,7 @@ namespace golarion::play
 
     void ClientProtocol::registerClientEvents()
     {
+        on_event("audio.list", [this](const CommandContext &, const nlohmann::json &p){ activeConnection_.lock()->updateAudio(p); });
         on_event("rooms.list", [this](const CommandContext &, const nlohmann::json &payload) {
             activeConnection_.lock()->updateRoomList(payload);
         });
@@ -181,6 +183,12 @@ namespace golarion::play
         const std::lock_guard lock(executionMutex_);
         const auto connection = activeConnection_.lock();
         return connection ? connection->roomListView() : nullptr;
+    }
+    std::shared_ptr<const AudioMix> ClientProtocol::audioView() const
+    {
+        const std::lock_guard lock(executionMutex_);
+        const auto connection = activeConnection_.lock();
+        return connection ? connection->audioView() : nullptr;
     }
 
     ClientConnectionView ClientProtocol::connectionView() const

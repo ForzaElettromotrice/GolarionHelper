@@ -2,7 +2,7 @@
 #include <nlohmann/json.hpp>
 #include "golarion/play/client_room_manager.hpp"
 #include "golarion/play/protocol_error.hpp"
-#include <limits>
+#include "room_json.hpp"
 #include <unordered_set>
 
 namespace golarion::play
@@ -19,15 +19,8 @@ namespace golarion::play
             std::unordered_set<std::string> names;
             for (const auto &row : rows)
             {
-                const auto integer = [&](const char *key) {
-                    const auto &v = row.at(key);
-                    if (!v.is_number_integer() || (v.is_number_unsigned()
-                        ? v.get<std::uint64_t>() > std::numeric_limits<int>::max()
-                        : v.get<std::int64_t>() < std::numeric_limits<int>::min() || v.get<std::int64_t>() > std::numeric_limits<int>::max())) throw invalid();
-                    return v.get<int>();
-                };
-                Room room{row.at("name").get<std::string>(), integer("left"), integer("right"), integer("top"), integer("bottom")};
-                if (room.name.empty() || !names.insert(room.name).second || room.left > room.right || room.top > room.bottom) throw invalid();
+                Room room = detail::readRoom(row);
+                if (!names.insert(room.name).second) throw invalid();
                 if (room.name == current) next->currentIndex = next->rooms.size();
                 next->rooms.push_back(std::move(room));
             }
@@ -42,8 +35,16 @@ namespace golarion::play
                     positions.emplace(id, room);
                 }
             }
+            std::unordered_set<std::string> visible;
+            for (const auto &room : next->rooms) for (const auto &image : room.images) visible.insert(image.imageId);
+            if (view_) for (const auto &id : visible) {
+                if (const auto it = view_->imageFiles.find(id); it != view_->imageFiles.end()) next->imageFiles.emplace(*it);
+                if (view_->unavailableImages.contains(id)) next->unavailableImages.insert(id);
+            }
+            if (download_ && (!visible.contains(download_->id))) download_.reset();
             view_ = std::move(next);
-        } catch (const nlohmann::json::exception &) { throw invalid(); }
+        } catch (const std::invalid_argument &) { throw invalid(); }
+        catch (const nlohmann::json::exception &) { throw invalid(); }
     }
 
     std::future<nlohmann::json> ClientRoomManager::createRoom(ClientProtocol &protocol, std::string room)
@@ -64,6 +65,46 @@ namespace golarion::play
     std::future<nlohmann::json> ClientRoomManager::moveUserToRoom(ClientProtocol &protocol, UserId user, std::string room)
     {
         return ClientWire::request(protocol, "rooms.moveUser", {{"targetUserId", user}, {"room", room}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::placeRoomImage(ClientProtocol &protocol, std::string room, std::string id, double x, double y, double width, double height, RoomLayer layer)
+    {
+        return ClientWire::request(protocol, "rooms.placeImage", {{"room", room}, {"layer", static_cast<int>(layer)}, {"id", id}, {"x", x}, {"y", y}, {"width", width}, {"height", height}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::setRoomImageLayer(ClientProtocol &protocol, std::string room, std::string placementId, RoomLayer layer)
+    {
+        return ClientWire::request(protocol, "rooms.setImageLayer", {{"room", room}, {"placementId", placementId}, {"layer", static_cast<int>(layer)}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::moveRoomImage(ClientProtocol &protocol, std::string room, std::string placementId, double x, double y)
+    {
+        return ClientWire::request(protocol, "rooms.moveImage", {{"room", room}, {"placementId", placementId}, {"x", x}, {"y", y}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::resizeRoomImage(ClientProtocol &protocol, std::string room, std::string placementId, double width, double height)
+    {
+        return ClientWire::request(protocol, "rooms.resizeImage", {{"room", room}, {"placementId", placementId}, {"width", width}, {"height", height}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::rotateRoomImage(ClientProtocol &protocol, std::string room, std::string placementId, double angle)
+    {
+        return ClientWire::request(protocol, "rooms.rotateImage", {{"room", room}, {"placementId", placementId}, {"angle", angle}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::reorderRoomImage(ClientProtocol &protocol, std::string room, std::string placementId, LayerStep step)
+    {
+        return ClientWire::request(protocol, "rooms.reorderImage", {{"room", room}, {"placementId", placementId}, {"direction", step == LayerStep::Forward ? "forward" : "backward"}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::flipRoomImage(ClientProtocol &protocol, std::string room, std::string placementId)
+    {
+        return ClientWire::request(protocol, "rooms.flipImage", {{"room", room}, {"placementId", placementId}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::deleteRoomImage(ClientProtocol &protocol, std::string room, std::string placementId)
+    {
+        return ClientWire::request(protocol, "rooms.deleteImage", {{"room", room}, {"placementId", placementId}});
     }
 
     std::future<nlohmann::json> ClientRoomManager::expandRoom(ClientProtocol &protocol, std::string room, RoomSide side, int count)

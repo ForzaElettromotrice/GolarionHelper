@@ -109,6 +109,8 @@ namespace
             jpeg = import("host", "Cover", {}, test::pixelJpeg);
             webp = import("gm", "../Map.jpg", {}, test::pixelWebP);
             gif = import("gm", "Scout", "nested", test::pixelGif);
+            for (const auto &entry : library.list("host").entries)
+                if (entry.kind == Kind::Image) check(entry.pixelWidth == 1 && entry.pixelHeight == 1, "Incorrect imported image dimensions");
             check(png != webp && fileCount() == 4 && !fs::exists(campaign / "Map.jpg"), "Labels were used as file paths or IDs");
             check(matches(images / (png + ".png"), test::pixelPng) && matches(images / (jpeg + ".jpeg"), test::pixelJpeg)
                 && matches(images / (webp + ".webp"), test::pixelWebP) && matches(images / (gif + ".gif"), test::pixelGif), "Imported bytes or detected format changed");
@@ -143,6 +145,8 @@ namespace
             CampaignLibrary reopened(resources, campaign);
             check(reopened.list("reader").entries.size() == 3 && reopened.access("reader", png) == LibraryAccess::Write
                 && matches(images / (png + ".png"), test::pixelPng), "Restart lost the image, its new path in the tree or its grants");
+            for (const auto &entry : reopened.list("host").entries)
+                if (entry.kind == Kind::Image) check(entry.pixelWidth == 1 && entry.pixelHeight == 1, "Incorrect reopened image dimensions");
             reopened.removeEntry(jpeg);
             check(!fs::exists(images / (jpeg + ".jpeg")) && fileCount() == 3, "Direct deletion left the managed copy or deleted siblings");
             reopened.removeEntry("nested");

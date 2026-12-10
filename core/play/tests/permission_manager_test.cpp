@@ -13,7 +13,7 @@ namespace
 {
     using namespace golarion::play;
 
-    constexpr std::array<Permission, 7> Flags{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5, Permission::ChangePermissions, Permission::ImportImages};
+    constexpr std::array<Permission, 8> Flags{Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageSheets, Permission::Permission5, Permission::ChangePermissions, Permission::ImportImages, Permission::ManageAudio};
     constexpr std::array<std::string_view, 8> Features{
         "permissions.registerUser", "permissions.getHostId", "permissions.getPermissions", "permissions.hasPermissions",
         "permissions.getDisplayName", "permissions.setDisplayName", "permissions.undoRegistration", "permissions.containsUser"
@@ -61,7 +61,7 @@ namespace
         }
         check(rejects([&] { permissions.getPermissions("unknown"); }), "unknown user returned permissions");
         check(rejects([&] { permissions.hasPermissions("unknown", {}); }), "unknown user passed an empty requirement");
-        check(rejects([&] { permissions.hasPermissions("alice", static_cast<Permission>(128)); }), "unknown permission accepted");
+        check(rejects([&] { permissions.hasPermissions("alice", static_cast<Permission>(256)); }), "unknown permission accepted");
         check(initial == permissions.getPermissions("alice"), "failed validation changed users");
     }
 
@@ -71,7 +71,7 @@ namespace
         PermissionManager permissions(resources, "host");
         permissions.registerUser("actor");
         permissions.registerUser("target");
-        for (unsigned actorFlags = 0; actorFlags < 128; ++actorFlags)
+        for (unsigned actorFlags = 0; actorFlags < 256; ++actorFlags)
         {
             for (const bool targetCanModify : {false, true})
             {
@@ -133,9 +133,12 @@ namespace
             {
                 permissions.updatePermissions("host", "target", delegatedTarget ? PermissionSet(Permission::ChangePermissions) : PermissionSet{}, delegatedTarget ? PermissionSet{} : PermissionSet(Permission::ChangePermissions));
                 permissions.updatePermissions("host", "target", Permission::Permission5, PermissionSet{});
-                permissions.applyPreset("delegate", "target", preset);
+                if (preset == PermissionPreset::Spectator && delegatedTarget) {
+                    check(rejects([&] { permissions.applyPreset("delegate", "target", preset); }), "delegate revoked another delegation");
+                    permissions.applyPreset("host", "target", preset);
+                } else permissions.applyPreset("delegate", "target", preset);
                 auto expected = permissionsForPreset(preset);
-                if (delegatedTarget) expected.add(Permission::ChangePermissions);
+                if (delegatedTarget && preset != PermissionPreset::Spectator) expected.add(Permission::ChangePermissions);
                 check(permissions.getPermissions("target") == expected, "preset merged ordinary flags or changed ChangePermissions");
                 permissions.updatePermissions("host", "target", PermissionSet{}, Permission::Permission1);
                 check(!permissions.hasPermissions("target", Permission::Permission1), "preset remained an inherited role");
@@ -170,10 +173,10 @@ namespace
             resources.invoke<PermissionManager::RegisterUserSignature>("permissions.registerUser", "alice", "");
             permissions.updatePermissions("host", "alice", Permission::Permission5, PermissionSet{});
             check(resources.invoke<PermissionManager::HasPermissionsSignature>("permissions.hasPermissions", "alice", Permission::Permission5), "single permission feature is wrong");
-            check(resources.invoke<PermissionManager::HasPermissionsSignature>("permissions.hasPermissions", "alice", Permission::Permission1 | Permission::Permission5), "combined permission feature is wrong");
+            check(resources.invoke<PermissionManager::HasPermissionsSignature>("permissions.hasPermissions", "alice", Permission::MovePlayerPieces | Permission::Permission5), "combined permission feature is wrong");
             permissions.applyPreset("host", "alice", PermissionPreset::Spectator);
-            check(!resources.invoke<PermissionManager::HasPermissionsSignature>("permissions.hasPermissions", "alice", Permission::Permission1 | Permission::Permission5), "partial match satisfied combined permissions");
-            check(resources.invoke<PermissionManager::GetPermissionsSignature>("permissions.getPermissions", "alice") == PermissionSet(Permission::Permission1), "preset feature is wrong");
+            check(!resources.invoke<PermissionManager::HasPermissionsSignature>("permissions.hasPermissions", "alice", Permission::MovePlayerPieces | Permission::Permission5), "partial match satisfied combined permissions");
+            check(resources.invoke<PermissionManager::GetPermissionsSignature>("permissions.getPermissions", "alice") == permissionsForPreset(PermissionPreset::Spectator), "preset feature is wrong");
             resources.invoke<PermissionManager::RegisterUserSignature>("permissions.registerUser", "bob", "Bob");
             resources.invoke<void(const UserId &)>("permissions.undoRegistration", "bob");
             check(rejects([&] { permissions.getPermissions("bob"); }), "registration rollback retained a user");
@@ -222,7 +225,7 @@ namespace
                     permissions.updatePermissions("host", userId, Permission::Permission5, PermissionSet{});
                     check(permissions.hasPermissions(userId, Permission::Permission5), "concurrent mutation was lost");
                     permissions.applyPreset("host", userId, PermissionPreset::Spectator);
-                    check(permissions.getPermissions(userId) == PermissionSet(Permission::Permission1), "concurrent preset left mixed state");
+                    check(permissions.getPermissions(userId) == permissionsForPreset(PermissionPreset::Spectator), "concurrent preset left mixed state");
                     check(permissions.getPermissions("host") == PermissionSet::all(), "concurrent mutation changed host permissions");
                 }
             }));

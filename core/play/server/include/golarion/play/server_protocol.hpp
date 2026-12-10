@@ -50,6 +50,8 @@ namespace golarion::play
         using RoomListProvider = std::function<RoomListProjection(const ParticipantsSnapshot &)>;
         void setRoomListProvider(RoomListProvider provider);
         void publishRoomLists() noexcept;
+        void setAudioProvider(RoomListProjection provider);
+        void publishAudio() noexcept;
         UserToken issueHostConnectionToken();
         bool sendEvent(const UserId &userId, std::string_view name, const nlohmann::json &payload);
 
@@ -126,7 +128,8 @@ namespace golarion::play
         std::function<void(const UserId &)> releaseUserSheets_;
         std::function<void()> flushSheetUpdates_;
         RoomListProvider roomListProvider_;
-        struct Peer { std::optional<UserId> userId; bool loopback; nlohmann::json lastSheetList = nullptr, lastRoomList = nullptr; };
+        RoomListProjection audioProvider_;
+        struct Peer { std::optional<UserId> userId; bool loopback; nlohmann::json lastSheetList = nullptr, lastRoomList = nullptr, lastAudio = nullptr; };
         void publishLists(std::string_view event, const std::function<nlohmann::json(const UserId &)> &provider, nlohmann::json Peer::*cache) noexcept;
         std::unordered_map<ConnectionId, Peer> connections_;
         std::unordered_map<UserId, ConnectionId> activeConnections_;

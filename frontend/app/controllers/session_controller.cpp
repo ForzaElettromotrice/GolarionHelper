@@ -1,4 +1,5 @@
 #include "session_controller.hpp"
+#include <QQmlEngine>
 #include "golarion/play/display_name.hpp"
 
 #include <QClipboard>
@@ -119,6 +120,7 @@ SessionController::SessionController(QString campaignDirectory, std::function<bo
             {
                 case SessionEvent::LibraryListUpdated: refreshSheetList(); break;
                 case SessionEvent::OpenSheetsUpdated: refreshOpenSheets(); break;
+                case SessionEvent::AudioUpdated: refreshAudio(); break;
                 case SessionEvent::RoomsUpdated:
                     emit currentRoomChanged();
                     break;
@@ -151,11 +153,36 @@ void SessionController::refreshSheetList()
     emit sheetListChanged();
 }
 
+int SessionController::presetMask(const QString &preset) const
+{
+    if (preset == "spectator") return static_cast<int>(permissionsForPreset(PermissionPreset::Spectator).toMask());
+    if (preset == "player") return static_cast<int>(permissionsForPreset(PermissionPreset::Player).toMask());
+    if (preset == "master") return static_cast<int>(permissionsForPreset(PermissionPreset::Master).toMask());
+    return 0;
+}
+
+QVariantMap SessionController::capabilities() const
+{
+    const auto &p = permissions_;
+    return {{"browse", p.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::ManageRooms | Permission::MoveParticipants)},
+            {"navigate", p.hasAll(Permission::NavigateRooms)}, {"moveUsers", p.hasAll(Permission::MoveParticipants)},
+            {"editLayers", QVariantList{p.hasAll(Permission::EditMapLayer), p.hasAll(Permission::EditMasterLayer), p.hasAll(Permission::EditPlayerLayer)}},
+            {"movePieces", p.hasAll(Permission::MovePlayerPieces)}, {"importAudio", p.hasAll(Permission::ImportAudio)}};
+}
+
 void SessionController::updateManagementPermissions(PermissionSet permissions)
 {
+    if (permissions != permissions_) {
+        permissions_ = permissions;
+        observedRoom_.clear();
+        emit capabilitiesChanged();
+        emit currentRoomChanged();
+    }
+    const bool audio = permissions.hasAll(Permission::ManageAudio);
+    if (audio != canManageAudio_) { canManageAudio_ = audio; emit canManageAudioChanged(); }
     const bool imports = permissions.hasAll(Permission::ImportImages);
     if (imports != canImportImages_) { canImportImages_ = imports; emit canImportImagesChanged(); }
-    const bool rooms = permissions.hasAll(Permission::RoomManager);
+    const bool rooms = permissions.hasAll(Permission::ManageRooms);
     if (rooms != canManageRooms_)
     {
         canManageRooms_ = rooms;
@@ -256,17 +283,29 @@ void SessionController::pollSheetRequests()
 
 void SessionController::importSessionImage(const QUrl &file, const QString &folderId)
 {
-    if (!canImportImages_ || !file.isLocalFile()) return;
-    if (imageReply_) { setErrorMessage(tr("È già in corso un’importazione.")); return; }
+    importSessionMedia(file, folderId, false);
+}
+
+void SessionController::importSessionAudio(const QUrl &file, const QString &folderId)
+{
+    importSessionMedia(file, folderId, true);
+}
+
+void SessionController::importSessionMedia(const QUrl &file, const QString &folderId, bool audio)
+{
+    if (!(audio ? permissions_.hasAll(Permission::ImportAudio) : canImportImages_) || !file.isLocalFile()) return;
+    if (mediaReply_) { setErrorMessage(tr("È già in corso un’importazione.")); return; }
     try
     {
-        auto reply = session_.importImage(QFileInfo(file.toLocalFile()).filesystemFilePath(), folderId.isEmpty() ? std::nullopt : std::optional(folderId.toStdString()));
+        const auto path = QFileInfo(file.toLocalFile()).filesystemFilePath();
+        const auto folder = folderId.isEmpty() ? std::nullopt : std::optional(folderId.toStdString());
+        auto reply = audio ? session_.importAudio(path, folder) : session_.importImage(path, folder);
         auto *watcher = new QFutureWatcher<bool>(this);
-        imageReply_ = watcher;
+        mediaReply_ = watcher;
         connect(watcher, &QFutureWatcher<bool>::finished, this, [this, watcher] {
             watcher->deleteLater();
-            if (watcher != imageReply_) return; // Left the campaign while uploading.
-            imageReply_ = nullptr;
+            if (watcher != mediaReply_) return; // Left the campaign while uploading.
+            mediaReply_ = nullptr;
             if (!watcher->result()) setErrorMessage(tr("Importazione non riuscita. Verifica il formato, il limite di 64 MiB e il permesso di importazione."));
         });
         watcher->setFuture(QtConcurrent::run([reply = std::move(reply)]() mutable {
@@ -274,7 +313,7 @@ void SessionController::importSessionImage(const QUrl &file, const QString &fold
         }));
         clearError();
     }
-    catch (const std::exception &) { setErrorMessage(tr("Impossibile avviare l’importazione dell’immagine.")); }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile avviare l’importazione del file.")); }
 }
 
 void SessionController::createSessionSheet(const QString &name, const QString &folderId) { requestSheetCreation(name, folderId, false); }
@@ -351,6 +390,56 @@ void SessionController::createRoom(const QString &name, int columns, int rows)
     catch (const std::exception &) { setErrorMessage(tr("Impossibile inviare la richiesta di creazione.")); }
 }
 
+void SessionController::refreshAudio()
+{
+    const auto mix = session_.toView<SessionSection::Audio>();
+    QStringList ids;
+    QVariantMap states;
+    if (mix) for (const auto &t : *mix) {
+        auto id = QString::fromStdString(t.id);
+        auto &out = outputs_[id];
+        if (!out) { out = std::make_unique<RoomAudioOutput>(); QQmlEngine::setObjectOwnership(out.get(), QQmlEngine::CppOwnership); }
+        out->update(t);
+        ids.append(id);
+        states[id] = QVariantMap{{"name",QString::fromStdString(t.name)},{"loop",t.loop},{"playing",t.playback && !t.playback->paused},
+            {"paused",t.playback && t.playback->paused},{"output",QVariant::fromValue(static_cast<QObject *>(out.get()))}};
+    }
+    const bool changed = ids != audioIds_;
+    audioIds_ = ids; audioStates_ = states;
+    if (changed) emit audioTrackIdsChanged();
+    emit audioChanged();
+    std::erase_if(outputs_,[&](const auto &entry){return !ids.contains(entry.first);});
+}
+
+void SessionController::controlAudio(const QString &id, AudioCommand command, qint64 value, const QString &target)
+{
+    if (!canManageAudio_ || !outputs_.contains(id)) return;
+    try {
+        PlaybackAction action;
+        switch (command) {
+            case AudioCommand::Play: action = PlaybackAction::Play; break;
+            case AudioCommand::Pause: action = PlaybackAction::Pause; break;
+            case AudioCommand::Stop: action = PlaybackAction::Stop; break;
+            case AudioCommand::Seek: action = PlaybackAction::Seek; break;
+            case AudioCommand::Loop: action = PlaybackAction::Loop; break;
+            case AudioCommand::Remove: action = PlaybackAction::Remove; break;
+            case AudioCommand::ReplaceTarget: action = PlaybackAction::ReplaceTarget; break;
+            default: return;
+        }
+        roomEditReplies_.push_back(session_.controlAudio(id.toStdString(),action,outputs_.at(id)->duration(),value,value!=0,target.toStdString()));
+        clearError();
+    } catch (const std::exception &) { setErrorMessage(tr("Impossibile controllare l’audio.")); }
+}
+
+void SessionController::insertAudio(const QString &asset, InsertMode mode, const QString &target)
+{
+    if (!canManageAudio_) return;
+    try {
+        roomEditReplies_.push_back(session_.insertAudio(asset.toStdString(), mode==InsertMode::Solo?AudioInsert::Solo:mode==InsertMode::Add?AudioInsert::Add:AudioInsert::Replace,target.toStdString()));
+        clearError();
+    } catch (const std::exception &) { setErrorMessage(tr("Impossibile aggiungere la traccia.")); }
+}
+
 void SessionController::deleteRoom(const QString &name)
 {
     if (!canManageRooms_ || name.isEmpty() || name == QStringLiteral("home")) return;
@@ -364,7 +453,15 @@ void SessionController::deleteRoom(const QString &name)
 
 void SessionController::moveSelfToRoom(const QString &room)
 {
-    if (!canManageRooms_ || room.isEmpty() || room == currentRoom().value("name").toString()) return;
+    if (room.isEmpty() || room == currentRoom().value("name").toString()) return;
+    if (!permissions_.hasAll(Permission::NavigateRooms)) {
+        const auto rooms = session_.toView<SessionSection::Rooms>();
+        if (rooms && std::ranges::find(rooms->rooms, room.toStdString(), &Room::name) != rooms->rooms.end()) {
+            observedRoom_ = room;
+            emit currentRoomChanged();
+        }
+        return;
+    }
     const auto user = session_.toView<SessionSection::Connection>().userId;
     if (!user) return;
     try {
@@ -375,7 +472,7 @@ void SessionController::moveSelfToRoom(const QString &room)
 
 void SessionController::movePartyToRoom(const QString &room)
 {
-    if (!canManageRooms_ || room.isEmpty()) return;
+    if (!permissions_.hasAll(Permission::MoveParticipants) || room.isEmpty()) return;
     const auto actor = session_.toView<SessionSection::Connection>().userId;
     const auto rooms = session_.toView<SessionSection::Rooms>();
     if (!actor || !rooms || !rooms->userRooms) return;
@@ -392,7 +489,7 @@ void SessionController::movePartyToRoom(const QString &room)
 
 void SessionController::movePlayerToRoom(const QString &userId, const QString &room, bool rejoinParty)
 {
-    if (!canManageRooms_ || room.isEmpty()) return;
+    if (!permissions_.hasAll(Permission::MoveParticipants) || room.isEmpty()) return;
     const auto actor = session_.toView<SessionSection::Connection>().userId;
     const auto target = userId.toStdString();
     if (!actor || target == *actor) return;
@@ -427,6 +524,7 @@ QVariantList SessionController::visibleRooms() const
     if (const auto list = session_.toView<SessionSection::Rooms>())
         for (const auto &room : list->rooms)
             rooms.append(QVariantMap{{"name", QString::fromStdString(room.name)},
+
                                      {"columns", qint64(room.right) - room.left + 1},
                                      {"rows", qint64(room.bottom) - room.top + 1}});
     return rooms;
@@ -442,13 +540,25 @@ QVariantMap SessionController::userRooms() const
     return result;
 }
 
+int SessionController::keyboardModifiers() const
+{
+    return QGuiApplication::keyboardModifiers().toInt();
+}
+
 QVariantMap SessionController::currentRoom() const
 {
     const auto list = session_.toView<SessionSection::Rooms>();
     if (!list) return {};
-    const auto &room = list->currentRoom();
-    return {{"name", QString::fromStdString(room.name)}, {"left", room.left}, {"right", room.right},
-            {"top", room.top}, {"bottom", room.bottom}};
+    const auto observed = std::ranges::find(list->rooms, observedRoom_.toStdString(), &Room::name);
+    const auto &room = observed == list->rooms.end() ? list->currentRoom() : *observed;
+    QVariantList images;
+    for (const auto &image : room.images) {
+        const auto file = list->imageFiles.find(image.imageId);
+        images.append(QVariantMap{{"layer", static_cast<int>(image.layer)}, {"placementId", QString::fromStdString(image.placementId)}, {"width", image.width}, {"height", image.height}, {"angle", image.angle}, {"flipped", image.flipped}, {"x", image.x}, {"y", image.y}, {"source", file == list->imageFiles.end() ? QUrl{} : QUrl::fromLocalFile(QString::fromStdU16String(file->second->u16string()))}});
+    }
+    return {{"name", QString::fromStdString(room.name)}, {"assigned", room.name == list->currentRoom().name}, {"left", room.left}, {"right", room.right},
+            {"top", room.top}, {"bottom", room.bottom},
+            {"images", images}, {"imageLoadFailed", !list->unavailableImages.empty()}};
 }
 
 QVariantMap SessionController::sheetList() const
@@ -463,9 +573,13 @@ QVariantMap SessionController::sheetList() const
             {"folderId", sheet.folderId ? QVariant(QString::fromStdString(*sheet.folderId)) : QVariant{}}});
     QVariantList images;
     for (const auto &image : sheetList_->images)
-        images.append(QVariantMap{{"id", QString::fromStdString(image.id)}, {"name", QString::fromStdString(image.name)},
+        images.append(QVariantMap{{"id", QString::fromStdString(image.id)}, {"name", QString::fromStdString(image.name)}, {"pixelWidth", image.pixelWidth}, {"pixelHeight", image.pixelHeight},
             {"folderId", image.folderId ? QVariant(QString::fromStdString(*image.folderId)) : QVariant{}}});
-    return {{"folders", folders}, {"sheets", sheets}, {"images", images}};
+    QVariantList audio;
+    for (const auto &entry : sheetList_->audio)
+        audio.append(QVariantMap{{"id", QString::fromStdString(entry.id)}, {"name", QString::fromStdString(entry.name)},
+            {"folderId", entry.folderId ? QVariant(QString::fromStdString(*entry.folderId)) : QVariant{}}});
+    return {{"folders", folders}, {"sheets", sheets}, {"images", images}, {"audio", audio}};
 }
 
 QVariantList SessionController::campaigns() const
@@ -819,15 +933,17 @@ void SessionController::stopHosting()
     permissionsReply_ = {};
     clearError();
     session_.disconnectFromHost();
+    refreshAudio();
     refreshSheetList();
     emit currentRoomChanged();
     updateManagementPermissions({});
     roomEditReplies_.clear();
+    roomImageEditReplies_.clear();
     playerMoves_.clear();
     playerPins_.clear();
     emit playerPinsChanged();
     sheetTreeReplies_.clear();
-    imageReply_ = nullptr;
+    mediaReply_ = nullptr;
     sheetRequests_.clear();
     refreshOpenSheets();
     try { hosting_->session->stopHosting(); }
@@ -906,15 +1022,17 @@ void SessionController::disconnectSession()
     if (activeName_.isEmpty() || openHostedCampaign_) return;
     permissionsReply_ = {};
     session_.disconnectFromHost();
+    refreshAudio();
     refreshSheetList();
     emit currentRoomChanged();
     updateManagementPermissions({});
     roomEditReplies_.clear();
+    roomImageEditReplies_.clear();
     playerMoves_.clear();
     playerPins_.clear();
     emit playerPinsChanged();
     sheetTreeReplies_.clear();
-    imageReply_ = nullptr;
+    mediaReply_ = nullptr;
     sheetRequests_.clear();
     refreshOpenSheets();
     setParticipants({});
@@ -963,6 +1081,15 @@ void SessionController::handleReplies()
         if (pinsChanged) {
             emit playerPinsChanged();
         }
+        std::erase_if(roomImageEditReplies_, [this](auto &move) {
+            if (move.reply.wait_for(0ms) != std::future_status::ready) return false;
+            try { move.reply.get(); }
+            catch (const std::exception &) {
+                emit roomImageEditRejected(move.placementId);
+                setErrorMessage(tr("Il server non ha confermato la modifica all’immagine."));
+            }
+            return true;
+        });
         std::erase_if(roomEditReplies_, [this](auto &reply) {
             if (reply.wait_for(0ms) != std::future_status::ready) return false;
             try { reply.get(); }
@@ -1043,6 +1170,7 @@ void SessionController::finishAdmission(const QString &name)
 void SessionController::failAdmission(const QString &message)
 {
     session_.disconnectFromHost();
+    refreshAudio();
     refreshSheetList();
     emit currentRoomChanged();
     pending_.reset();

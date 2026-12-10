@@ -8,15 +8,18 @@ find_package(Threads REQUIRED)
 
 add_library(golarion_play STATIC
     client/src/campaign_library_client.cpp
+    client/src/client_audio_manager.cpp
     client/src/client_connection.cpp
     client/src/client_permission_manager.cpp
     client/src/client_room_manager.cpp
+    client/src/client_room_images.cpp
     client/src/client_sheet_manager.cpp
     client/src/client_sheet_replica.cpp
     client/src/session_client.cpp
     server/src/admission.cpp
     server/src/campaign_library_commands.cpp
     server/src/campaign_library.cpp
+    server/src/campaign_library_audio.cpp
     server/src/campaign_library_images.cpp
     server/src/campaign_library_storage.cpp
     server/src/hosting.cpp
@@ -25,7 +28,9 @@ add_library(golarion_play STATIC
     server/src/participants.cpp
     server/src/permission_commands.cpp
     server/src/permission_manager.cpp
+    server/src/room_storage.cpp
     server/src/room_manager.cpp
+    server/src/session_audio_manager.cpp
     server/src/session_server.cpp
     server/src/sheet_events.cpp
     server/src/sheet_actions.cpp
@@ -65,8 +70,14 @@ if(BUILD_TESTING)
     add_executable(play_campaign_library_images_test tests/campaign_library_images_test.cpp)
     target_link_libraries(play_campaign_library_images_test PRIVATE golarion_play)
     add_test(NAME play_campaign_library_images_test COMMAND play_campaign_library_images_test)
+    add_executable(play_campaign_library_audio_test tests/campaign_library_audio_test.cpp)
+    target_link_libraries(play_campaign_library_audio_test PRIVATE golarion_play)
+    add_test(NAME play_campaign_library_audio_test COMMAND play_campaign_library_audio_test)
 
     add_executable(play_room_sync_test tests/room_sync_test.cpp)
+    add_executable(play_room_storage_test tests/room_storage_test.cpp)
+    target_link_libraries(play_room_storage_test PRIVATE golarion_play)
+    add_test(NAME play_room_storage_test COMMAND play_room_storage_test)
     target_include_directories(play_room_sync_test PRIVATE client/src)
     target_link_libraries(play_room_sync_test PRIVATE golarion_play)
     add_test(NAME play_room_sync_test COMMAND play_room_sync_test)

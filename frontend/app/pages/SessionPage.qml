@@ -38,16 +38,32 @@ ScrollView {
             spacing: 12
 
             RoomGrid {
+                id: roomGrid
                 objectName: "sessionRoomGrid"
+                onImagePlacementRequested: (id, x, y, w, h) => page.controller.placeRoomImage(id, x, y, w, h, roomGrid.activeLayer)
+                onImageLayerRequested: (id, layer) => page.controller.setRoomImageLayer(id, layer)
+                onImageMoveRequested: (id, x, y) => page.controller.moveRoomImage(id, x, y)
+                onImageRotateRequested: (id, angle) => page.controller.rotateRoomImage(id, angle)
+                onImageReorderRequested: (id, forward) => page.controller.reorderRoomImage(id, forward)
+                onImageFlipRequested: id => page.controller.flipRoomImage(id)
+                onImageResizeRequested: (id, w, h) => page.controller.resizeRoomImage(id, w, h)
+                Connections {
+                    target: page.controller
+                    function onRoomImageEditRejected(id) { roomGrid.finishEdit(id) }
+                }
+                onImageDeleteRequested: id => page.controller.deleteRoomImage(id)
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 visible: page.live
                 room: page.controller.currentRoom
                 canExpand: page.controller.canManageRooms
+                editLayers: page.controller.capabilities.editLayers
+                movePieces: page.controller.capabilities.movePieces && !!roomGrid.room.assigned
                 onExpansionRequested: (roomName, side, count) => page.controller.expandRoom(roomName, side, count)
                 RoomGallery {
+                    id: gallery
                     parent: page
-                    visible: page.visible && page.live && page.controller.canManageRooms
+                    visible: page.visible && page.live && page.controller.capabilities.browse
                     rooms: page.controller.visibleRooms
                     participants: page.controller.participants
                     userRooms: page.controller.userRooms
@@ -56,6 +72,7 @@ ScrollView {
                     onPartyMoveRequested: name => page.controller.movePartyToRoom(name)
                     onRoomSelected: name => page.controller.moveSelfToRoom(name)
                     canCreate: page.controller.canManageRooms
+                    canMoveUsers: page.controller.capabilities.moveUsers
                     onCreationRequested: (name, columns, rows) => page.controller.createRoom(name, columns, rows)
                     onDeletionRequested: name => page.controller.deleteRoom(name)
                     currentName: page.controller.currentRoom.name ?? ""
@@ -106,7 +123,12 @@ ScrollView {
                 participants: page.controller.participants
                 onPermissionsRequested: (userId, displayName) => page.permissionsRequested(userId, displayName)
             }
-            SessionSheetsPanel { Layout.fillWidth: true; controller: page.controller }
+            SessionSheetsPanel {
+                Layout.fillWidth: true; controller: page.controller
+                onAudioDropped: (asset, pos) => audioPanel.dropAsset(asset,pos)
+                onImageDropped: (id, pos, w, h, modifiers) => roomGrid.dropImage(id, pos, w, h, modifiers)
+            }
+            SessionAudioPanel { id: audioPanel; Layout.fillWidth: true; controller: page.controller }
         }
     }
 }

@@ -127,6 +127,8 @@ namespace golarion::play
         CampaignLibraryClient library;
         ClientSheetManager sheets;
         ClientRoomManager rooms;
+        ClientAudioManager audio;
+        bool audioRequest = false;
         ClientSnapshot state{ClientConnectionState::Connecting, std::nullopt, std::nullopt};
         std::promise<ClientAdmission> admission;
         std::unordered_map<std::string, Pending> pending;
@@ -157,6 +159,7 @@ namespace golarion::play
             const std::lock_guard lock(stateMutex);
             auto result = state;
             result.roomList = rooms.toView();
+            result.audio = audio.view();
             result.libraryList = library.toView();
             result.openSheets = sheets.openViews();
             return result;
@@ -217,6 +220,22 @@ namespace golarion::play
             try { outgoing.push_back({std::move(id), std::move(bytes)}); }
             catch (...) { pending.erase(entry); throw; }
             return result;
+        }
+
+        // Called only by the receive worker. Never wait for a reply inside event dispatch.
+        static constexpr auto mediaRequestId = "room-media-chunk";
+        void requestNextRoomMedia()
+        {
+            const std::lock_guard lock(stateMutex);
+            if (stopRequested || pending.size() >= 64 || pending.contains(mediaRequestId)) return;
+            auto request = audio.request();
+            audioRequest = request.has_value();
+            if (!request) request = rooms.nextMediaRequest();
+            if (request) {
+                auto bytes = detail::encodeMessage({audioRequest ? "audio.chunk" : "rooms.imageChunk", mediaRequestId, std::move(*request)});
+                pending.emplace(mediaRequestId, Pending{{}, Clock::now() + std::chrono::seconds(5)});
+                outgoing.push_back({mediaRequestId, std::move(bytes)});
+            }
         }
 
         void waitReady(bool writing, Deadline deadline)
@@ -339,6 +358,7 @@ namespace golarion::play
                     if (reply->type == "request.accepted" || reply->type == "request.rejected") invalidReply();
                     // Dispatch without state/lifecycle locks; callbacks may read the snapshot.
                     owner.receiveEvent(reply->type, CommandContext{std::nullopt, connectionId}, reply->payload);
+                    if ((reply->type == "rooms.list" || reply->type == "audio.list")) requestNextRoomMedia();
                     continue;
                 }
                 auto parsed = parseCommandReply(*reply);
@@ -347,6 +367,15 @@ namespace golarion::play
                 const auto entry = pending.find(*reply->requestId);
                 if (entry == pending.end() || !entry->second.sent) invalidReply();
                 if (Clock::now() >= entry->second.deadline) throw std::system_error(std::make_error_code(std::errc::timed_out), "client command timed out");
+                if (*reply->requestId == mediaRequestId) {
+                    const auto *result = parsed.failure ? nullptr : &parsed.result;
+                    const bool updated = audioRequest ? audio.accept(result) : rooms.acceptMediaReply(result);
+                    pending.erase(entry);
+                    lock.unlock();
+                    if (updated) owner.notify(audioRequest ? SessionEvent::AudioUpdated : SessionEvent::RoomsUpdated);
+                    requestNextRoomMedia();
+                    continue;
+                }
                 if (parsed.failure) entry->second.result.set_exception(parsed.failure);
                 else
                 {
@@ -368,6 +397,7 @@ namespace golarion::play
                 lock.unlock();
                 if (changed) owner.notify(SessionEvent::OpenSheetsUpdated);
                 owner.notify(SessionEvent::CommandCompleted);
+                requestNextRoomMedia();
             }
         }
 
@@ -483,7 +513,7 @@ namespace golarion::play
                 state = ClientSnapshot{};
                 library = {};
                 sheets = {};
-                rooms = {};
+                rooms = {}; audio = {};
                 outgoing.clear();
                 for (auto &[id, request] : pending)
                 {
@@ -518,6 +548,9 @@ namespace golarion::play
         const std::lock_guard lock(impl_->stateMutex);
         return impl_->rooms.toView();
     }
+
+    std::shared_ptr<const AudioMix> ClientProtocol::ClientConnection::audioView() const { const std::lock_guard lock(impl_->stateMutex); return impl_->audio.view(); }
+    void ClientProtocol::ClientConnection::updateAudio(const Json &p) { const std::lock_guard lock(impl_->stateMutex); impl_->audio.applyList(p); }
 
     void ClientProtocol::ClientConnection::updateRoomList(const Json &payload)
     {

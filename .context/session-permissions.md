@@ -4,19 +4,21 @@ Status: integrated 2026-11-17; targeted live refresh added 2026-11-18. Host Sess
 
 ## Model and Policy
 
-- `Permission` is a closed `enum class` with explicit `std::uint64_t` values: Any (authenticated) and NoAuth (public) are command-only requirements, Permission1–3 occupy bits 0–2, ManageLibrary uses bit 3 (ManageSheets is the same bit for existing sheet commands), RoomManager uses bit 4 (Permission5 remains an alias), ChangePermissions uses bit 5, and ImportImages uses bit 6. See [campaign library](game-management.md#campaign-library) for effective file access.
+- `Permission` is a closed uint64_t enum. Any (authenticated) and NoAuth (public) are command requirements only. Bits 0–2 are reserved legacy flags; bits 3–7 are ManageLibrary, ManageRooms, ChangePermissions, ImportImages and ManageAudio. Bits 9–19 are ObserveRooms, NavigateRooms, MoveParticipants, ViewMasterLayer, EditMapLayer, EditMasterLayer, EditPlayerLayer, MovePlayerPieces, ReadAllLibrary, WriteSharedSheets and ImportAudio.
 - `PermissionSet` in `golarion/play/permission_set.hpp` is a value wrapper holding one private 64-bit mask. Its default value is empty. Construction accepts a single assignable typed flag or an initializer list; Any, NoAuth, invalid enum values and combined enum values are rejected. Combine known flags with `|`. fromMask(uint64_t) validates that only known bits are set; toMask() is used by the actual JSON/storage consumers. Numeric zero is a valid empty set, not an assigned Any flag.
-- `hasAll(required)` tests `(owned & required) == required`; `hasAny(candidates)` tests a nonzero intersection. `add` and `remove` accept sets, with a validated implicit conversion from a single Permission. `all()` contains the seven known flags. Sets support value equality and are trivially copyable.
+- `hasAll(required)` tests `(owned & required) == required`; `hasAny(candidates)` tests a nonzero intersection. `add` and `remove` accept sets, with a validated implicit conversion from a single Permission. `all()` contains all assignable flags. Sets support value equality and are trivially copyable.
 - Empty requirements match every registered user; an unknown UserId still rejects. CommandRequirements(Permission::NoAuth) explicitly selects Public access, used for join/resume. Permission::Any, a default requirement or PermissionSet{} selects Authenticated access with no flags. Both masks are zero but have distinct access modes. Public access cannot combine participant flags, and unknown access enum values reject registration. See `session-commands.md`.
 - The immutable Host UserId is stored separately from permissions. The host always owns all permissions; runtime mutations and presets cannot target the host, including no-op changes. There is no Host role or hierarchy inside this model.
 - Only the host grants or revokes ChangePermissions. A non-host possessing it can change ordinary flags on other registered participants, including another delegate, but cannot modify itself or the host. Checks run before mutation and before no-op treatment; revocations take effect on the next call.
-- Master, Player and Spectator are enum-based presets, not participant roles or inherited permissions. Applying a preset replaces all ordinary flags and preserves the target's existing ChangePermissions bit. No preset grants that bit. After application individual flags may be freely customized by an authorized actor.
+- Master, Player and Spectator are enum-based presets, not participant roles or inherited permissions. Applying a preset replaces all ordinary flags and preserves an existing delegation except for Spectator: only the host may demote a delegate to this read-only preset. No preset grants that bit. After application individual flags may be freely customized by an authorized actor.
 
 | Preset | Ordinary permissions |
 | --- | --- |
-| Spectator | Permission1 |
-| Player | Permission1, Permission2, Permission3 |
-| Master | Permission1, Permission2, Permission3, ManageSheets, RoomManager, ImportImages |
+| Spectator | ObserveRooms, ViewMasterLayer, ReadAllLibrary. Browsing rooms locally does not move the participant. |
+| Player | MovePlayerPieces (current room, layer 2, position only), WriteSharedSheets (requires per-file write access). |
+| Master | All ordinary permissions, excluding ChangePermissions. |
+
+ReadAllLibrary exposes every folder and file, without write privileges. Per-file write access requires WriteSharedSheets to edit a sheet, or ManageLibrary overrides it. Image transfers between layers require edit access to both. EditMasterLayer includes visibility; ViewMasterLayer alone does not permit editing.
 
 New registered users receive Player permissions, with no administrative flag. UserId is shared in `golarion/play/user_id.hpp`; IDs remain case sensitive and reject empty values and ASCII whitespace/control characters. PermissionManager has no dependency on RoleManager or the network/frontend.
 

@@ -38,9 +38,14 @@ namespace golarion::play
             const bool sheet = entry.kind == LibraryEntryKind::Sheet;
             Json row{{"id", entry.id}, {"name", entry.name}};
             const bool image = entry.kind == LibraryEntryKind::Image;
-            if (entry.parentId) row[sheet || image ? "folderId" : "parentId"] = *entry.parentId;
-            if (sheet || image) row["access"] = detail::libraryAccessName(entry.access.value());
-            tree[image ? "images" : sheet ? "sheets" : "folders"].push_back(std::move(row));
+            const bool audio = entry.kind == LibraryEntryKind::Audio;
+            if (image && entry.pixelWidth && entry.pixelHeight) {
+                row["pixelWidth"] = entry.pixelWidth;
+                row["pixelHeight"] = entry.pixelHeight;
+            }
+            if (entry.parentId) row[sheet || image || audio ? "folderId" : "parentId"] = *entry.parentId;
+            if (sheet || image || audio) row["access"] = detail::libraryAccessName(entry.access.value());
+            tree[audio ? "audio" : image ? "images" : sheet ? "sheets" : "folders"].push_back(std::move(row));
         }
         return tree;
     }

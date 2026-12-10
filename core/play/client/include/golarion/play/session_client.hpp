@@ -16,7 +16,7 @@
 
 namespace golarion::play
 {
-    enum class SessionSection { Library, Connection, Permissions, Participants, OpenSheets, Rooms };
+    enum class SessionSection { Library, Connection, Permissions, Participants, OpenSheets, Rooms, Audio };
 
     class SessionClient final
     {
@@ -37,6 +37,7 @@ namespace golarion::play
         auto toView() const;
 
         std::future<nlohmann::json> importImage(std::filesystem::path file, std::optional<std::string> folder = std::nullopt);
+        std::future<nlohmann::json> importAudio(std::filesystem::path file, std::optional<std::string> folder = std::nullopt);
         std::future<nlohmann::json> openSheet(std::string id);
         std::future<nlohmann::json> updateSheet(std::string id, nlohmann::json changes);
         std::future<nlohmann::json> closeSheet(std::string id);
@@ -47,8 +48,18 @@ namespace golarion::play
         std::future<nlohmann::json> createRoom(std::string room);
         std::future<nlohmann::json> createRoom(std::string room, int width, int height);
         std::future<nlohmann::json> deleteRoom(std::string room);
+        std::future<nlohmann::json> insertAudio(std::string asset, AudioInsert mode, std::string target = {});
+        std::future<nlohmann::json> controlAudio(std::string id, PlaybackAction action, std::int64_t duration = 0, std::int64_t position = 0, bool loop = false, std::string target = {});
         std::future<nlohmann::json> moveUserToRoom(UserId user, std::string room);
         std::future<nlohmann::json> expandRoom(std::string room, RoomSide side, int count);
+        std::future<nlohmann::json> placeRoomImage(std::string room, std::string id, double x, double y, double width, double height, RoomLayer layer = RoomLayer::Map);
+        std::future<nlohmann::json> setRoomImageLayer(std::string room, std::string placementId, RoomLayer layer);
+        std::future<nlohmann::json> moveRoomImage(std::string room, std::string placementId, double x, double y);
+        std::future<nlohmann::json> resizeRoomImage(std::string room, std::string placementId, double width, double height);
+        std::future<nlohmann::json> rotateRoomImage(std::string room, std::string placementId, double angle);
+        std::future<nlohmann::json> reorderRoomImage(std::string room, std::string placementId, LayerStep step);
+        std::future<nlohmann::json> flipRoomImage(std::string room, std::string placementId);
+        std::future<nlohmann::json> deleteRoomImage(std::string room, std::string placementId);
         std::future<nlohmann::json> getPermissions(std::optional<UserId> user = std::nullopt);
         std::future<nlohmann::json> updatePermissions(UserId user, PermissionSet grant, PermissionSet revoke);
         std::future<nlohmann::json> applyPermissionPreset(UserId user, PermissionPreset preset);
@@ -65,6 +76,8 @@ namespace golarion::play
         ClientProtocol protocolManager_;
     };
 
+    template<>
+    inline auto SessionClient::toView<SessionSection::Audio>() const { return protocolManager_.audioView(); }
     template<>
     inline auto SessionClient::toView<SessionSection::Rooms>() const
     {

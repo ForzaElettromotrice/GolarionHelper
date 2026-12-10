@@ -23,12 +23,14 @@ namespace golarion::play
         std::shared_ptr<const SessionLibraryList> libraryListView() const;
         OpenSheetViews openSheetsView() const;
         std::shared_ptr<const SessionRoomList> roomListView() const;
+        std::shared_ptr<const AudioMix> audioView() const;
         void updateOpenSheet(const nlohmann::json &payload);
         ClientConnectionView connectionView() const;
         std::optional<PermissionSet> permissionsView() const;
         std::optional<ParticipantsSnapshot> participantsView() const;
         bool acceptsContext(const CommandContext &context) const;
         void updateLibraryList(const nlohmann::json &payload);
+        void updateAudio(const nlohmann::json &payload);
         void updateRoomList(const nlohmann::json &payload);
         void updatePermissions(PermissionSet permissions);
         void updateParticipants(ParticipantsSnapshot participants);

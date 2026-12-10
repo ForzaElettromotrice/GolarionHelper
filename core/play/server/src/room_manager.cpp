@@ -1,6 +1,9 @@
 #include "golarion/play/room_manager.hpp"
 #include "golarion/play/server_protocol.hpp"
 
+#include "golarion/play/campaign_library.hpp"
+#include "golarion/play/user_token.hpp"
+#include "room_json.hpp"
 #include <algorithm>
 #include <limits>
 #include <stdexcept>
@@ -28,11 +31,25 @@ namespace golarion::play
     void RoomManager::expand(RoomSide side, int count, std::string_view room)
     {
         for (auto &entry : rooms_)
-            if (entry.name == room) return entry.expand(side, count);
+            if (entry.name == room) return editRooms([&] { entry.expand(side, count); });
         throw std::invalid_argument("Unknown room");
     }
 
-    void RoomManager::registerCommands(ServerProtocol &protocol, const PermissionManager &permissions)
+    bool RoomManager::forgetLibraryEntries(const std::vector<std::string> &ids)
+    {
+        std::size_t removed = 0;
+        for (auto &room : rooms_) {
+            removed += std::erase_if(room.images, [&](const RoomImage &image) { return std::ranges::find(ids, image.imageId) != ids.end(); });
+        }
+        if (removed) {
+            // The library has already durably deleted these IDs. Loading also filters such
+            // references if this best-effort compaction fails or the host stops between writes.
+            try { saveRooms(); } catch (const std::system_error &) {}
+        }
+        return removed != 0;
+    }
+
+    void RoomManager::registerCommands(ServerProtocol &protocol, const PermissionManager &permissions, const CampaignLibrary &library)
     {
         using Json = nlohmann::json;
         const auto roomName = [](const Json &p, std::size_t fields) -> const std::string & {
@@ -49,17 +66,21 @@ namespace golarion::play
                 positions[player.userId] = currentRooms_.try_emplace(player.userId, "home").first->second;
             return [this, &permissions, positions = std::move(positions)](const UserId &user) {
                 const auto &current = currentRooms_.try_emplace(user, "home").first->second;
-                const bool all = permissions.hasPermissions(user, Permission::RoomManager);
+                const auto flags = permissions.getPermissions(user);
+                const bool all = flags.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::MoveParticipants | Permission::ManageRooms);
+                const bool masterLayer = flags.hasAny(Permission::ViewMasterLayer | Permission::EditMasterLayer);
                 auto rows = Json::array();
                 for (const auto &room : rooms_)
-                    if (all || room.name == current)
-                        rows.push_back({{"name", room.name}, {"left", room.left}, {"right", room.right}, {"top", room.top}, {"bottom", room.bottom}});
+                    if (all || room.name == current) {
+                        auto row = detail::roomJson(room, masterLayer);
+                        rows.push_back(std::move(row));
+                    }
                 Json result{{"currentRoom", current}, {"rooms", std::move(rows)}};
                 if (all) result["userRooms"] = positions;
                 return result;
             };
         });
-        protocol.add_command("rooms.create", Permission::RoomManager, [this, &protocol, roomName](const CommandContext &, const Json &p) {
+        protocol.add_command("rooms.create", Permission::ManageRooms, [this, &protocol, roomName](const CommandContext &, const Json &p) {
             const bool sized = p.contains("width") || p.contains("height");
             const auto &name = roomName(p, sized ? 3 : 1);
             Room room{name};
@@ -77,26 +98,179 @@ namespace golarion::play
             }
             if (std::ranges::find(rooms_, name, &Room::name) != rooms_.end())
                 throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Room already exists");
-            rooms_.push_back(std::move(room));
+            editRooms([&] { rooms_.push_back(std::move(room)); });
             protocol.publishRoomLists();
             return p;
         });
-        protocol.add_command("rooms.delete", Permission::RoomManager, [this, &protocol, roomName](const CommandContext &, const Json &p) {
+        const auto number = [](const Json &p, const char *key) {
+            const auto it = p.find(key);
+            if (it == p.end() || !it->is_number()) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected numeric image geometry");
+            return it->get<double>();
+        };
+        const auto requireLayer = [this, &permissions](const UserId &user, const Room &room, RoomLayer layer, bool moveOnly = false) {
+            const auto flags = permissions.getPermissions(user);
+            const auto current = currentRooms_.find(user);
+            const bool here = room.name == (current == currentRooms_.end() ? "home" : current->second);
+            const auto edit = layer == RoomLayer::Map ? Permission::EditMapLayer :
+                              layer == RoomLayer::Master ? Permission::EditMasterLayer : Permission::EditPlayerLayer;
+            if (!(here || flags.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::MoveParticipants | Permission::ManageRooms)) ||
+                !(flags.hasAll(edit) || (moveOnly && here && layer == RoomLayer::Players && flags.hasAll(Permission::MovePlayerPieces))))
+                throw ProtocolError(ProtocolErrorCode::Forbidden, "Layer edit not permitted");
+        };
+        const auto requestedLayer = [](const Json &p) {
+            if (!p.contains("layer")) return RoomLayer::Map;
+            try { return detail::readLayer(p.at("layer")); }
+            catch (const std::invalid_argument &) { throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected layer 0, 1 or 2"); }
+        };
+        protocol.add_command("rooms.placeImage", Permission::Any, [this, &protocol, &library, roomName, number, requestedLayer, requireLayer](const CommandContext &ctx, const Json &p) {
+            const auto &name = roomName(p, p.contains("layer") ? 7 : 6);
+            const auto layer = requestedLayer(p);
+            auto room = std::ranges::find(rooms_, name, &Room::name);
+            if (room == rooms_.end() || !p.contains("id") || !p["id"].is_string())
+                throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected room and image ID");
+            const auto id = p["id"].get<std::string>();
+            requireLayer(*ctx.userId, *room, layer);
+            if (!library.access(*ctx.userId, id)) throw ProtocolError(ProtocolErrorCode::Forbidden, "Image is not readable");
+            if (library.kindOf(id) != LibraryEntryKind::Image) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a library image");
+            const auto x = number(p, "x"), y = number(p, "y"), width = number(p, "width"), height = number(p, "height");
+            if (!room->overlapsImage(x, y, width, height)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Image must overlap the room");
+            std::size_t count = 0;
+            for (const auto &entry : rooms_) count += entry.images.size();
+            if (count >= 4096) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Too many placed images");
+            const auto placementId = UserToken::generate().value();
+            editRooms([&] { room->images.push_back({id, placementId, x, y, width, height, 0, false, layer}); });
+            protocol.publishRoomLists();
+            return Json{{"placementId", placementId}, {"room", name}, {"id", id}, {"x", p.at("x")}, {"y", y}, {"width", width}, {"height", height}};
+        });
+        const auto placement = [this, roomName](const Json &p, std::size_t fields) {
+            const auto room = std::ranges::find(rooms_, roomName(p, fields), &Room::name);
+            if (room == rooms_.end() || !p.contains("placementId") || !p["placementId"].is_string())
+                throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected room and placement ID");
+            const auto image = std::ranges::find(room->images, p["placementId"].get_ref<const std::string &>(), &RoomImage::placementId);
+            if (image == room->images.end()) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown image placement");
+            return std::pair{room, image};
+        };
+        protocol.add_command("rooms.moveImage", Permission::Any, [this, &protocol, placement, number, requireLayer](const CommandContext &ctx, const Json &p) {
+            const auto [room, image] = placement(p, 4);
+            requireLayer(*ctx.userId, *room, image->layer, true);
+            const auto x = number(p, "x"), y = number(p, "y");
+            if (!room->overlapsImage(x, y, image->width, image->height, image->angle)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Image must overlap the room");
+            editRooms([&] { image->x = x; image->y = y; });
+            protocol.publishRoomLists();
+            return p;
+        });
+
+        protocol.add_command("rooms.resizeImage", Permission::Any, [this, &protocol, placement, number, requireLayer](const CommandContext &ctx, const Json &p) {
+            const auto [room, image] = placement(p, 4);
+            requireLayer(*ctx.userId, *room, image->layer);
+            const auto width = number(p, "width"), height = number(p, "height");
+            if (!room->overlapsImage(image->x, image->y, width, height, image->angle)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Image must overlap the room");
+            editRooms([&] { image->width = width; image->height = height; });
+            protocol.publishRoomLists();
+            return p;
+        });
+        const auto orient = [this, &protocol](Room &room, RoomImage &image, double degrees, bool flipped) {
+            if (!std::isfinite(degrees)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a finite angle");
+            double angle = std::fmod(degrees, 360.0);
+            if (angle < 0) angle += 360;
+            if (angle == 360) angle = 0;
+            if (!room.overlapsImage(image.x, image.y, image.width, image.height, angle))
+                throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Image must overlap the room");
+            editRooms([&] { image.angle = angle; image.flipped = flipped; });
+            protocol.publishRoomLists();
+        };
+        protocol.add_command("rooms.rotateImage", Permission::Any, [placement, number, orient, requireLayer](const CommandContext &ctx, const Json &p) {
+            const auto [room, image] = placement(p, 3);
+            requireLayer(*ctx.userId, *room, image->layer);
+            orient(*room, *image, number(p, "angle"), image->flipped);
+            return p;
+        });
+        protocol.add_command("rooms.flipImage", Permission::Any, [placement, orient, requireLayer](const CommandContext &ctx, const Json &p) {
+            const auto [room, image] = placement(p, 2);
+            requireLayer(*ctx.userId, *room, image->layer);
+            orient(*room, *image, -image->angle, !image->flipped);
+            return p;
+        });
+        protocol.add_command("rooms.setImageLayer", Permission::Any, [this, &protocol, placement, requestedLayer, requireLayer](const CommandContext &ctx, const Json &p) {
+            const auto [room, image] = placement(p, 3);
+            requireLayer(*ctx.userId, *room, image->layer);
+            if (!p.contains("layer")) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a layer");
+            const auto layer = requestedLayer(p);
+            requireLayer(*ctx.userId, *room, layer);
+            if (image->layer == layer) return p;
+            editRooms([&] {
+                image->layer = layer;
+                std::rotate(image, image + 1, room->images.end());
+            });
+            protocol.publishRoomLists();
+            return p;
+        });
+        protocol.add_command("rooms.reorderImage", Permission::Any, [this, &protocol, placement, requireLayer](const CommandContext &ctx, const Json &p) {
+            const auto [room, image] = placement(p, 3);
+            requireLayer(*ctx.userId, *room, image->layer);
+            const auto direction = p.find("direction");
+            if (direction == p.end() || (*direction != "forward" && *direction != "backward"))
+                throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected forward or backward layer direction");
+            const auto step = *direction == "forward" ? LayerStep::Forward : LayerStep::Backward;
+            auto neighbour = image;
+            do {
+                if (step == LayerStep::Forward) {
+                    if (++neighbour == room->images.end()) return p;
+                } else {
+                    if (neighbour == room->images.begin()) return p;
+                    --neighbour;
+                }
+            } while (neighbour->layer != image->layer);
+            editRooms([&] { std::iter_swap(image, neighbour); });
+            protocol.publishRoomLists();
+            return p;
+        });
+        protocol.add_command("rooms.deleteImage", Permission::Any, [this, &protocol, placement, requireLayer](const CommandContext &ctx, const Json &p) {
+            const auto [room, image] = placement(p, 2);
+            requireLayer(*ctx.userId, *room, image->layer);
+            editRooms([&] { room->images.erase(image); });
+            protocol.publishRoomLists();
+            return p;
+        });
+        protocol.add_command("rooms.imageChunk", Permission::Any, [this, &library, &permissions, roomName](const CommandContext &ctx, const Json &p) {
+            const auto &name = roomName(p, 3);
+            const auto room = std::ranges::find(rooms_, name, &Room::name);
+            if (!p.contains("id") || !p["id"].is_string() || !p.contains("offset") || !p["offset"].is_number_unsigned() ||
+                p["offset"] >= CampaignLibrary::MaximumImageBytes) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Invalid image range");
+            const auto id = p["id"].get<std::string>();
+            const auto current = currentRooms_.find(*ctx.userId);
+            const auto flags = permissions.getPermissions(*ctx.userId);
+            if (room == rooms_.end() || (name != (current == currentRooms_.end() ? "home" : current->second) &&
+                !flags.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::MoveParticipants | Permission::ManageRooms)) ||
+                !std::ranges::any_of(room->images, [&](const RoomImage &image) {
+                    return image.imageId == id && (image.layer != RoomLayer::Master || flags.hasAny(Permission::ViewMasterLayer | Permission::EditMasterLayer));
+                }))
+                throw ProtocolError(ProtocolErrorCode::Forbidden, "Media is not assigned to your room");
+            const auto chunk = library.readMediaChunk(id, p["offset"].get<std::size_t>(), LibraryEntryKind::Image);
+            constexpr char digits[] = "0123456789abcdef";
+            std::string hex;
+            hex.reserve(chunk.bytes.size()*2);
+            for (unsigned char c : chunk.bytes) { hex += digits[c >> 4]; hex += digits[c & 15]; }
+            return Json{{"data", std::move(hex)}, {"total", chunk.total}};
+        });
+        protocol.add_command("rooms.delete", Permission::ManageRooms, [this, &protocol, roomName](const CommandContext &, const Json &p) {
             const auto &name = roomName(p, 1);
             if (name == "home") throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Cannot delete the home room");
             const auto room = std::ranges::find(rooms_, name, &Room::name);
             if (room == rooms_.end()) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown room");
+            editRooms([&] { rooms_.erase(room); });
             for (auto &[user, current] : currentRooms_)
                 if (current == name) current = "home";
-            rooms_.erase(room);
             protocol.publishRoomLists();
             return p;
         });
-        protocol.add_command("rooms.moveUser", Permission::RoomManager, [this, &protocol, &permissions, roomName](const CommandContext &, const Json &p) {
+        protocol.add_command("rooms.moveUser", Permission::Any, [this, &protocol, &permissions, roomName](const CommandContext &ctx, const Json &p) {
             const auto &name = roomName(p, 2);
             if (!p.contains("targetUserId") || !p["targetUserId"].is_string())
                 throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected targetUserId");
             const auto &user = p["targetUserId"].get_ref<const UserId &>();
+            if (!permissions.hasPermissions(*ctx.userId, user == *ctx.userId ? Permission::NavigateRooms : Permission::MoveParticipants))
+                throw ProtocolError(ProtocolErrorCode::Forbidden, "Room movement not permitted");
             if (std::ranges::find(rooms_, name, &Room::name) == rooms_.end())
                 throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown room");
             try { static_cast<void>(permissions.getPermissions(user)); }
@@ -105,7 +279,7 @@ namespace golarion::play
             protocol.publishRoomLists();
             return p;
         });
-        protocol.add_command("rooms.expand", Permission::RoomManager, [this, &protocol](const CommandContext &, const Json &p) {
+        protocol.add_command("rooms.expand", Permission::ManageRooms, [this, &protocol](const CommandContext &, const Json &p) {
             if (!p.is_object() || p.size() != 3 || !p.contains("room") || !p["room"].is_string()
                 || !p.contains("side") || !p.contains("count") || !p["count"].is_number_integer()
                 || p["count"] <= 0 || p["count"].get<std::uint64_t>() > std::numeric_limits<int>::max())

@@ -84,6 +84,20 @@ Dialog {
             text: qsTr("Caricamento dei permessi…")
         }
 
+        RowLayout {
+            visible: dialog.loadedMask >= 0
+            Repeater {
+                model: [{key: "spectator", name: qsTr("Spettatore")}, {key: "player", name: qsTr("Giocatore")}, {key: "master", name: qsTr("Master")}]
+                Button {
+                    required property var modelData
+                    text: modelData.name
+                    enabled: !dialog.saving && (modelData.key !== "spectator" || dialog.canEditDelegation || !(dialog.loadedMask & 32))
+                    onClicked: dialog.draftMask = dialog.controller.presetMask(modelData.key)
+                        | (modelData.key === "spectator" ? 0 : dialog.loadedMask & 32)
+                }
+            }
+        }
+
         ScrollView {
             id: permissionScroll
             visible: dialog.loadedMask >= 0
@@ -102,13 +116,22 @@ Dialog {
 
                 Repeater {
                     model: [
-                        { flag: 1, label: qsTr("Permission1") },
-                        { flag: 2, label: qsTr("Permission2") },
-                        { flag: 4, label: qsTr("Permission3") },
-                        { flag: 8, label: qsTr("Gestire le schede") },
+                        { flag: 8, label: qsTr("Gestire la libreria") },
                         { flag: 16, label: qsTr("Gestione stanze") },
                         { flag: 32, label: qsTr("Gestire i permessi") },
-                        { flag: 64, label: qsTr("Importare immagini") }
+                        { flag: 64, label: qsTr("Importare immagini") },
+                        { flag: 128, label: qsTr("Gestire l’audio") },
+                        { flag: 512, label: qsTr("Osservare tutte le stanze") },
+                        { flag: 1024, label: qsTr("Cambiare la propria stanza") },
+                        { flag: 2048, label: qsTr("Spostare i partecipanti") },
+                        { flag: 4096, label: qsTr("Vedere il livello master") },
+                        { flag: 8192, label: qsTr("Modificare il livello mappa") },
+                        { flag: 16384, label: qsTr("Modificare il livello master") },
+                        { flag: 32768, label: qsTr("Modificare il livello giocatori") },
+                        { flag: 65536, label: qsTr("Spostare le pedine dei giocatori") },
+                        { flag: 131072, label: qsTr("Leggere tutta la libreria") },
+                        { flag: 262144, label: qsTr("Modificare schede con accesso in scrittura") },
+                        { flag: 524288, label: qsTr("Importare audio") }
                     ]
                     delegate: CheckBox {
                         required property var modelData

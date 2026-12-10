@@ -53,6 +53,7 @@ private slots:
     void dragsSessionSheetEntries();
     void opensLiveSheetWindow();
     void guestSeesAssignedRoom();
+    void synchronizedRoomAudio();
     void hostingWindowSize_data();
     void hostingWindowSize();
     void opensCatalogFromHome();
@@ -587,46 +588,47 @@ void SessionControllerTest::editsParticipantPermissionsOnSave()
     };
     QVERIFY(findItem(QStringLiteral("Daniele"), QStringLiteral("participantRow")));
     QVERIFY(!findItem(QStringLiteral("Daniele"), QStringLiteral("participantRow"))->isEnabled());
-    open(7);
+    const int playerMask = host.presetMask("player");
+    open(playerMask);
     QVERIFY(findItem(QStringLiteral("Salva")));
     QVERIFY(!findItem(QStringLiteral("Salva"))->isEnabled());
     click(findItem(QStringLiteral("Gestire i permessi")));
-    QTRY_COMPARE(dialog->property("draftMask").toInt(), 39);
+    QTRY_COMPARE(dialog->property("draftMask").toInt(), playerMask | 32);
     click(findItem(QStringLiteral("Annulla")));
     QTRY_VERIFY(!dialog->property("visible").toBool());
     QVERIFY(allowedRows().isEmpty());
 
-    open(7);
-    click(findItem(QStringLiteral("Permission1")));
+    open(playerMask);
+    click(findItem(QStringLiteral("Importare immagini")));
     click(findItem(QStringLiteral("Gestire i permessi")));
-    QTRY_COMPARE(dialog->property("draftMask").toInt(), 38);
+    QTRY_COMPARE(dialog->property("draftMask").toInt(), playerMask | 96);
     click(findItem(QStringLiteral("Salva")));
     QTRY_VERIFY(!dialog->property("visible").toBool());
     QTRY_COMPARE(allowedRows(), QStringList{QStringLiteral("Giulia")});
-    open(38);
+    open(playerMask | 96);
 
     const auto campaignId = host.hostedCampaigns().front().toMap().value(QStringLiteral("id")).toString();
     const auto archive = data.filePath(QStringLiteral("host/%1/identity/permissions.json").arg(campaignId));
     const auto backup = archive + QStringLiteral(".backup");
     QVERIFY(QFile::rename(archive, backup));
     QVERIFY(QDir().mkdir(archive));
-    click(findItem(QStringLiteral("Gestire le schede")));
+    click(findItem(QStringLiteral("Gestire la libreria")));
     click(findItem(QStringLiteral("Salva")));
     QTRY_VERIFY(!dialog->property("requestError").toString().isEmpty());
     QVERIFY(dialog->property("visible").toBool());
-    QCOMPARE(dialog->property("draftMask").toInt(), 46);
+    QCOMPARE(dialog->property("draftMask").toInt(), playerMask | 104);
     QVERIFY(QDir().rmdir(archive));
     QVERIFY(QFile::rename(backup, archive));
     click(findItem(QStringLiteral("Salva")));
     QTRY_VERIFY(!dialog->property("visible").toBool());
 
-    open(46);
+    open(playerMask | 104);
     QTRY_VERIFY(delegate.canManageSheets());
-    click(findItem(QStringLiteral("Gestire le schede")));
+    click(findItem(QStringLiteral("Gestire la libreria")));
     click(findItem(QStringLiteral("Salva")));
     QTRY_VERIFY(!dialog->property("visible").toBool());
     QTRY_VERIFY(!delegate.canManageSheets());
-    open(38);
+    open(playerMask | 96);
     host.stopHosting();
     QTRY_VERIFY(!dialog->property("visible").toBool());
 }
@@ -1017,6 +1019,123 @@ void SessionControllerTest::hostingWindowSize()
     }
 }
 
+void SessionControllerTest::synchronizedRoomAudio()
+{
+    QTemporaryDir directory;
+    const auto path = directory.filePath("rain.wav");
+    QFile wav(path);
+    QVERIFY(wav.open(QIODevice::WriteOnly));
+    QByteArray data = QByteArray::fromHex("52494646a438000057415645666d74201000000001000100401f0000401f0000010008006461746180380000");
+    data.append(QByteArray(14464, char(128))); // 1.808 seconds of 8-bit PCM.
+    QCOMPARE(wav.write(data), data.size());
+    wav.close();
+    SessionController host(directory.filePath("host")), guest(directory.filePath("guest"));
+    QVERIFY(host.createHostedCampaign("Audio"));
+    host.openHostedCampaign(0);
+    host.startHosting(0, "GM");
+    QTRY_VERIFY(host.hostingPort() && host.canManageRooms());
+    host.importSessionAudio(QUrl::fromLocalFile(path), {});
+    QTRY_COMPARE(host.sheetList().value("audio").toList().size(), 1);
+    auto id = host.sheetList().value("audio").toList().first().toMap().value("id").toString();
+
+    QQuickView page;
+    page.setInitialProperties({{"controller", QVariant::fromValue(&host)}, {"localName", "GM"}});
+    page.setResizeMode(QQuickView::SizeRootObjectToView);
+    page.resize(1100, 760);
+    page.setSource(QUrl("qrc:/qt/qml/Golarion/App/SessionPage.qml"));
+    QVERIFY(page.rootObject());
+    page.show();
+    const auto item = [&](const QString &name) -> QQuickItem * {
+        auto items=page.rootObject()->childItems();
+        while (!items.empty()) {auto *i=items.takeLast(); if(i->objectName()==name)return i; items.append(i->childItems());}
+        return nullptr;
+    };
+    QVERIFY(QTest::qWaitForWindowExposed(&page));
+    QTRY_VERIFY(host.canManageAudio() && item("sessionTreeRow") && item("sessionTreeRow")->width()>70);
+    auto *row=item("sessionTreeRow");
+    auto center=[](QQuickItem *i){return i->mapToScene(i->boundingRect().center()).toPoint();};
+    QTest::mouseDClick(&page,Qt::LeftButton,{},center(row));
+    QTRY_COMPARE(host.audioTrackIds().size(),1);
+    auto track=host.audioTrackIds().first();
+    auto state=[&](SessionController &c){return c.audioStates().value(track).toMap();};
+    auto output=[&](SessionController &c){return state(c).value("output").value<QObject *>();};
+    auto *play=item("roomAudioPlay"),*stop=item("roomAudioStop");
+    QTRY_VERIFY(play && stop && play->isEnabled());
+    QTRY_VERIFY(output(host)->property("position").toLongLong()>=200);
+    const auto click = [&](QQuickItem *button) { QTest::mouseClick(&page, Qt::LeftButton, {}, button->mapToScene(button->boundingRect().center()).toPoint()); };
+    QTRY_COMPARE(play->property("text").toString(), QStringLiteral("Ⅱ"));
+    click(play);
+    QTRY_VERIFY(state(host).value("paused").toBool());
+    QTRY_COMPARE(play->property("text").toString(), QStringLiteral("▶"));
+    guest.enter(QStringLiteral("127.0.0.1:%1").arg(host.hostingPort()), host.inviteCode(), -1, "Alice");
+    QTRY_VERIFY(state(guest).value("paused").toBool());
+    QTRY_VERIFY(output(guest)->property("position").toLongLong() >= 200);
+    const auto pausedAt = output(guest)->property("position").toLongLong();
+    QTest::qWait(150);
+    QCOMPARE(output(guest)->property("position").toLongLong(), pausedAt);
+    auto *timeline = item("roomAudioTimeline");
+    QVERIFY(timeline && timeline->isEnabled());
+    const auto point = [&](double ratio) { return timeline->mapToScene({timeline->width() * ratio, timeline->height() / 2}).toPoint(); };
+    QTest::mousePress(&page, Qt::LeftButton, {}, point(0.3));
+    QTest::mouseMove(&page, point(0.7));
+    QCOMPARE(output(guest)->property("position").toLongLong(), pausedAt);
+    QTest::mouseRelease(&page, Qt::LeftButton, {}, point(0.7));
+    QTRY_VERIFY(output(guest)->property("position").toLongLong() > 1100);
+    QVERIFY(state(guest).value("paused").toBool());
+    click(play);
+    QTRY_VERIFY(state(guest).value("playing").toBool());
+    QTRY_VERIFY(output(guest)->property("position").toLongLong() > 1200);
+    QTest::mouseClick(&page, Qt::LeftButton, {}, point(0.3));
+    QTRY_VERIFY(output(guest)->property("position").toLongLong() < 850);
+    QVERIFY(state(guest).value("playing").toBool());
+    QVERIFY(guest.sheetList().value("audio").toList().isEmpty());
+    output(guest)->setProperty("muted", true);
+    QVERIFY(!output(host)->property("muted").toBool());
+    output(guest)->setProperty("volume", 0.25f);
+    QCOMPARE(output(host)->property("volume").toFloat(), 1.0f);
+    QTRY_VERIFY(output(guest)->property("finished").toBool());
+    QTRY_VERIFY(output(host)->property("finished").toBool());
+    host.controlAudio(track, SessionController::AudioCommand::Play);
+    QTRY_VERIFY(!output(guest)->property("finished").toBool());
+    QTRY_VERIFY(output(guest)->property("position").toLongLong() > 0);
+    QTRY_VERIFY(stop->isEnabled());
+    QTest::mouseClick(&page, Qt::LeftButton, {}, stop->mapToScene(stop->boundingRect().center()).toPoint());
+    QTRY_VERIFY(!state(guest).value("playing").toBool());
+    QTRY_COMPARE(output(guest)->property("position").toLongLong(), 0);
+    click(item("audioLoop"));
+    QTRY_VERIFY(state(guest).value("loop").toBool());
+    click(play);
+    QTRY_VERIFY(output(guest)->property("position").toLongLong() > 1200);
+    QTRY_VERIFY(output(guest)->property("position").toLongLong() < 800);
+    QVERIFY(!output(guest)->property("finished").toBool());
+
+    const auto dragTo = [&](QQuickItem *from, QPoint end) {
+        const auto start = center(from);
+        QTest::mousePress(&page, Qt::LeftButton, {}, start);
+        QTest::mouseMove(&page, start + QPoint(24, 0));
+        QTest::mouseMove(&page, start + QPoint(32, 0));
+        QTest::mouseMove(&page, end);
+        QTest::mouseRelease(&page, Qt::LeftButton, {}, end);
+    };
+    dragTo(row, center(item("audioAddZone")));
+    QTRY_COMPARE(guest.audioTrackIds().size(), 2);
+    QTRY_COMPARE(host.audioTrackIds(), guest.audioTrackIds());
+    QQuickItem *handle = item("audioDragHandle");
+    QVERIFY(handle);
+    const auto before = host.audioTrackIds();
+    const auto targetPosition = center(handle);
+    dragTo(row, targetPosition);
+    QTRY_VERIFY(host.audioTrackIds() != before);
+    QCOMPARE(host.audioTrackIds().size(), 2);
+    const auto after = host.audioTrackIds();
+    QCOMPARE(static_cast<int>(before.contains(after[0])) + static_cast<int>(before.contains(after[1])), 1);
+    QTRY_COMPARE(guest.audioTrackIds(), after);
+    QTRY_VERIFY(item("audioDragHandle")->width() > 0);
+    dragTo(item("audioDragHandle"), QPoint(80, 120));
+    QTRY_COMPARE(guest.audioTrackIds().size(), 1);
+    QCOMPARE(host.sheetList().value("audio").toList().size(), 1);
+}
+
 void SessionControllerTest::guestSeesAssignedRoom()
 {
     QTemporaryDir data;
@@ -1042,6 +1161,195 @@ void SessionControllerTest::guestSeesAssignedRoom()
     QTRY_VERIFY(window->width() > before.width() && window->height() > before.height());
     auto *toggle = window->findChild<QQuickItem *>("roomListToggle");
     QVERIFY(toggle && !toggle->isVisible());
+    QImage map(250, 125, QImage::Format_RGB32);
+    map.fill(Qt::darkGreen);
+    const auto path = data.filePath("map.png");
+    QVERIFY(map.save(path));
+    host.importSessionImage(QUrl::fromLocalFile(path), {});
+    const auto libraryImages = [&] { return host.sheetList().value("images").toList(); };
+    QTRY_COMPARE(libraryImages().size(), 1);
+    const auto id = libraryImages().front().toMap().value("id").toString();
+    QCOMPARE(libraryImages().front().toMap().value("pixelWidth").toUInt(), 250u);
+    QCOMPARE(libraryImages().front().toMap().value("pixelHeight").toUInt(), 125u);
+    host.placeRoomImage(id, 2, 1, 2.5, 1.25);
+    QTRY_COMPARE(guest.currentRoom().value("images").toList().size(), 1);
+    QVERIFY(guest.sheetList().value("images").toList().isEmpty());
+    auto *repeater = grid->findChild<QObject *>("roomImages");
+    auto *viewport = grid->findChild<QQuickItem *>("roomViewport");
+    QVERIFY(repeater && viewport);
+    QQuickItem *placed = nullptr;
+    QTRY_VERIFY(QMetaObject::invokeMethod(repeater, "itemAt", Q_RETURN_ARG(QQuickItem *, placed), Q_ARG(int, 0)) &&
+                placed && placed->width() > 0 && placed->property("status").toInt() == 1);
+    const auto cell = viewport->property("cell").toDouble();
+    QCOMPARE(placed->width(), 2.5 * cell);
+    QCOMPARE(placed->height(), 1.25 * cell);
+    QCOMPARE(placed->x(), 2 * cell);
+    QCOMPARE(placed->y(), cell);
+    const auto editor = host.participants().last().toMap().value("userId").toString();
+    host.updateParticipantPermissions(editor, static_cast<int>((Permission::ManageRooms | Permission::EditMapLayer | Permission::NavigateRooms | Permission::MoveParticipants).toMask()), 0);
+    QTRY_VERIFY(grid->property("canExpand").toBool());
+    grid->setProperty("activeLayer", 0);
+    QTRY_VERIFY(QMetaObject::invokeMethod(repeater, "itemAt", Q_RETURN_ARG(QQuickItem *, placed), Q_ARG(int, 0)) && placed && placed->width() > 0);
+    const auto grab = placed->mapToScene(QPointF(cell / 2, cell / 2)).toPoint();
+    const auto drop = grab + QPoint(qRound(cell), qRound(cell));
+    auto *imageMenu = grid->findChild<QObject *>("roomImageMenu");
+    auto *roomMenu = grid->findChild<QObject *>("roomExpansionMenu");
+    QVERIFY(imageMenu && roomMenu);
+    QTest::mouseClick(window, Qt::RightButton, {}, grab);
+    QTRY_VERIFY(imageMenu->property("visible").toBool());
+    QVERIFY(!roomMenu->property("visible").toBool());
+    QTest::keyClick(window, Qt::Key_Escape);
+    QTRY_VERIFY(!imageMenu->property("visible").toBool());
+    const auto emptyCell = placed->mapToScene(QPointF(-cell, cell / 2)).toPoint();
+    QTest::mouseClick(window, Qt::RightButton, {}, emptyCell);
+    QTRY_VERIFY(roomMenu->property("visible").toBool());
+    QVERIFY(!imageMenu->property("visible").toBool());
+    QTest::keyClick(window, Qt::Key_Escape);
+    QTRY_VERIFY(!roomMenu->property("visible").toBool());
+    QTest::mousePress(window, Qt::LeftButton, {}, grab);
+    QVERIFY(!grid->property("selectedPlacement").toString().isEmpty());
+    QTest::mouseMove(window, drop);
+    QTest::mouseRelease(window, Qt::LeftButton, {}, drop);
+    const auto anchor = [&] { return host.currentRoom().value("images").toList().value(0).toMap(); };
+    QTRY_COMPARE(anchor().value("x").toInt(), 3);
+    QCOMPARE(anchor().value("y").toInt(), 2);
+    QTRY_COMPARE(guest.currentRoom().value("images").toList().value(0).toMap().value("x").toDouble(), 3.);
+    QTRY_VERIFY(QMetaObject::invokeMethod(repeater, "itemAt", Q_RETURN_ARG(QQuickItem *, placed), Q_ARG(int, 0)) &&
+                placed && qAbs(placed->x() - 3 * viewport->property("cell").toDouble()) < 0.01);
+    auto *grip = grid->findChild<QQuickItem *>("roomImageResizeGrip");
+    QVERIFY(grip && grip->isVisible());
+    QSignalSpy sizes(grid, SIGNAL(imageResizeRequested(QString,double,double)));
+    const auto waitForFrame = [&] {
+        QSignalSpy frame(window, &QQuickWindow::frameSwapped);
+        window->update();
+        QVERIFY(frame.wait());
+    };
+    const auto resizeImage = [&](Qt::KeyboardModifiers modifiers) {
+        QTRY_COMPARE(grip->parentItem()->property("image").value<QVariantMap>().value("x"), anchor().value("x"));
+        QTRY_VERIFY(grid->property("pendingEdits").value<QJSValue>().property(
+            grid->property("selectedPlacement").toString()).isUndefined());
+        QTRY_VERIFY(grip->childItems().front()->isEnabled());
+        waitForFrame();
+        const auto corner = grip->mapToScene(grip->boundingRect().center()).toPoint();
+        const auto dest = corner + QPoint(qRound(cell * 0.4), qRound(cell * 0.2));
+        QTest::mousePress(window, Qt::LeftButton, modifiers, corner);
+        QVERIFY2(!grip->parentItem()->property("activeId").toString().isEmpty(),
+                 qPrintable(QString("Resize press missed at %1,%2; now %3,%4; pending=%5; grabber=%6")
+                     .arg(corner.x()).arg(corner.y()).arg(grip->mapToScene(grip->boundingRect().center()).x()).arg(grip->mapToScene(grip->boundingRect().center()).y())
+                     .arg(grip->parentItem()->property("pending").value<QJSValue>().isObject())
+                     .arg(window->mouseGrabberItem() ? QString::fromLatin1(window->mouseGrabberItem()->metaObject()->className()) + "/" +
+                         window->mouseGrabberItem()->parentItem()->objectName() : QStringLiteral("none"))));
+        QTest::mouseMove(window, dest);
+        QTest::mouseRelease(window, Qt::LeftButton, modifiers, dest);
+    };
+    resizeImage(Qt::NoModifier);
+    QCOMPARE(sizes.size(), 1);
+    QTRY_COMPARE(anchor().value("width").toDouble(), 3.);
+    QCOMPARE(anchor().value("height").toDouble(), 1.5);
+    QTRY_VERIFY(!grip->parentItem()->property("pending").value<QJSValue>().isObject());
+    resizeImage(Qt::AltModifier);
+    QCOMPARE(sizes.size(), 2);
+    const auto altWidth = sizes.back().at(1).toDouble();
+    QVERIFY(altWidth > 3.3 && altWidth < 3.5);
+    QTRY_COMPARE(anchor().value("width").toDouble(), altWidth);
+    QTRY_COMPARE(guest.currentRoom().value("images").toList().value(0).toMap().value("width").toDouble(), altWidth);
+    QTRY_COMPARE(grip->parentItem()->property("image").toMap().value("width"), anchor().value("width"));
+    QTRY_VERIFY(grip->childItems().front()->isEnabled());
+    waitForFrame();
+    QTRY_VERIFY(QMetaObject::invokeMethod(repeater, "itemAt", Q_RETURN_ARG(QQuickItem *, placed), Q_ARG(int, 0)) && placed);
+    const auto currentCell = viewport->property("cell").toDouble();
+    const auto start = placed->mapToScene(QPointF(currentCell / 2, currentCell / 2)).toPoint();
+    const auto end = start + QPoint(qRound(currentCell / 2), 0);
+    QSignalSpy moves(grid, SIGNAL(imageMoveRequested(QString,double,double)));
+    QTest::mousePress(window, Qt::LeftButton, {}, start);
+    QVERIFY(!grid->property("selectedPlacement").toString().isEmpty());
+    QTest::mouseMove(window, end);
+    QTest::mouseRelease(window, Qt::LeftButton, Qt::AltModifier, end);
+    QCOMPARE(moves.size(), 1);
+    const auto freeX = moves.front().at(1).toDouble();
+    QVERIFY(freeX > 3.4 && freeX < 3.6);
+    QVERIFY(QMetaObject::invokeMethod(repeater, "itemAt", Q_RETURN_ARG(QQuickItem *, placed), Q_ARG(int, 0)) && placed);
+    QVERIFY(qAbs(placed->x() - freeX * currentCell) < 0.01);
+    QTRY_COMPARE(anchor().value("x").toDouble(), freeX);
+    QTRY_COMPARE(guest.currentRoom().value("images").toList().value(0).toMap().value("x").toDouble(), freeX);
+    resizeImage(Qt::NoModifier);
+    QCOMPARE(sizes.size(), 3);
+    const auto offGridWidth = sizes.back().at(1).toDouble();
+    QVERIFY(offGridWidth > altWidth + 0.3 && offGridWidth < altWidth + 0.5);
+    QTRY_COMPARE(anchor().value("width").toDouble(), offGridWidth);
+    const double cornerHeight = anchor().value("height").toDouble();
+    for (bool horizontal : {true, false}) {
+        QTRY_VERIFY(!grip->parentItem()->property("pending").value<QJSValue>().isObject());
+        grip = grid->findChild<QQuickItem *>(horizontal ? "roomImageWidthGrip" : "roomImageHeightGrip");
+        QVERIFY(grip && grip->isVisible());
+        const auto count = sizes.size();
+        const auto previousWidth = anchor().value("width").toDouble();
+        resizeImage(Qt::NoModifier);
+        QCOMPARE(sizes.size(), count + 1);
+        QTRY_COMPARE(anchor().value(horizontal ? "width" : "height").toDouble(), sizes.back().at(horizontal ? 1 : 2).toDouble());
+        if (horizontal) {
+            QVERIFY(anchor().value("width").toDouble() > previousWidth);
+            QCOMPARE(anchor().value("height").toDouble(), cornerHeight);
+        } else {
+            QVERIFY(anchor().value("height").toDouble() > cornerHeight);
+            QCOMPARE(anchor().value("width").toDouble(), previousWidth);
+        }
+    }
+    auto *rotate = grid->findChild<QQuickItem *>("roomImageRotateGrip");
+    auto *flip = grid->findChild<QQuickItem *>("roomImageFlipButton");
+    QVERIFY(rotate && flip);
+    const auto beforeRotation = anchor();
+    QTRY_COMPARE(grip->parentItem()->property("image").toMap().value("height"), beforeRotation.value("height"));
+    QTRY_VERIFY(rotate->isEnabled());
+    waitForFrame();
+    const auto pivot = [&] {
+        QQuickItem *item = nullptr;
+        QMetaObject::invokeMethod(repeater, "itemAt", Q_RETURN_ARG(QQuickItem *, item), Q_ARG(int, 0));
+        return item ? item->mapToScene(item->boundingRect().center()) : QPointF{};
+    };
+    const auto center = pivot();
+    for (const auto modifiers : {Qt::NoModifier, Qt::AltModifier}) {
+        QTRY_VERIFY(rotate->isVisible() && rotate->isEnabled());
+        const auto start = rotate->mapToScene(rotate->boundingRect().center()).toPoint();
+        QTransform rotation;
+        rotation.rotate(26);
+        const auto end = (center + rotation.map(QPointF(start) - center)).toPoint();
+        QTest::mousePress(window, Qt::LeftButton, modifiers, start);
+        QTest::mouseMove(window, end);
+        QVERIFY(QLineF(center, pivot()).length() < 0.01);
+        QTest::mouseRelease(window, Qt::LeftButton, modifiers, end);
+        if (modifiers == Qt::NoModifier) { QTRY_COMPARE(anchor().value("angle").toDouble(), 30.); }
+        else { QTRY_VERIFY(anchor().value("angle").toDouble() > 53 && anchor().value("angle").toDouble() < 59); }
+        QTRY_COMPARE(guest.currentRoom().value("images").toList().value(0).toMap().value("angle"), anchor().value("angle"));
+        QVERIFY(QLineF(center, pivot()).length() < 0.01);
+    }
+    const auto angle = anchor().value("angle").toDouble();
+    QTRY_VERIFY(flip->isEnabled());
+    QTest::mouseClick(window, Qt::LeftButton, {}, flip->mapToScene(flip->boundingRect().center()).toPoint());
+    QTRY_VERIFY(anchor().value("flipped").toBool());
+    QCOMPARE(anchor().value("angle").toDouble(), 360. - angle);
+
+    for (const auto *key : {"x", "y", "width", "height"}) QCOMPARE(anchor().value(key), beforeRotation.value(key));
+    auto *raise = grid->findChild<QQuickItem *>("roomImageRaiseButton");
+    auto *lower = grid->findChild<QQuickItem *>("roomImageLowerButton");
+    QVERIFY(raise && lower && !raise->isEnabled() && !lower->isEnabled());
+    const auto selected = grid->property("selectedPlacement").toString();
+    host.placeRoomImage(id, 3, 1, 2.5, 1.25);
+    QTRY_VERIFY(raise->isEnabled() && !lower->isEnabled());
+    const auto other = host.currentRoom().value("images").toList().last().toMap().value("placementId").toString();
+    QTest::mouseClick(window, Qt::LeftButton, {}, raise->mapToScene(raise->boundingRect().center()).toPoint());
+    QTRY_COMPARE(host.currentRoom().value("images").toList().last().toMap().value("placementId").toString(), selected);
+    QTRY_VERIFY(!raise->isEnabled() && lower->isEnabled());
+    QTest::mouseClick(window, Qt::LeftButton, {}, lower->mapToScene(lower->boundingRect().center()).toPoint());
+    QTRY_COMPARE(host.currentRoom().value("images").toList().first().toMap().value("placementId").toString(), selected);
+    host.deleteRoomImage(other);
+    QTRY_COMPARE(guest.currentRoom().value("images").toList().size(), 1);
+    grid->forceActiveFocus();
+    QTest::keyClick(window, Qt::Key_Delete);
+    QTRY_VERIFY(host.currentRoom().value("images").toList().isEmpty());
+    QCOMPARE(libraryImages().size(), 1);
+    host.updateParticipantPermissions(editor, 0, static_cast<int>((Permission::ManageRooms | Permission::EditMapLayer | Permission::NavigateRooms | Permission::MoveParticipants).toMask()));
+    QTRY_VERIFY(!guest.canManageRooms());
     host.createRoom("Cripta", 24, 12);
     QTRY_COMPARE(host.visibleRooms().size(), 2);
     host.movePartyToRoom("Cripta");
@@ -1049,7 +1357,7 @@ void SessionControllerTest::guestSeesAssignedRoom()
     QCOMPARE(grid->property("rows").toInt(), 12);
     QCOMPARE(host.currentRoom().value("name").toString(), "home");
     QTRY_COMPARE(host.participants().size(), 2);
-    host.updateParticipantPermissions(host.participants().last().toMap().value("userId").toString(), static_cast<int>(Permission::RoomManager), 0);
+    host.updateParticipantPermissions(host.participants().last().toMap().value("userId").toString(), static_cast<int>((Permission::ManageRooms | Permission::EditMapLayer | Permission::NavigateRooms | Permission::MoveParticipants).toMask()), 0);
     QTRY_VERIFY(guest.canManageRooms());
     guest.createRoom("Cortile", 10, 10);
     QTRY_COMPARE(guest.visibleRooms().size(), 3);

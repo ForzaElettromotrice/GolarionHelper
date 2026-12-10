@@ -113,7 +113,8 @@ int main()
     ServerProtocol protocol(resources);
     PermissionManager permissions(resources, "host");
     RoomManager rooms;
-    rooms.registerCommands(protocol, permissions);
+    CampaignLibrary library(resources);
+    rooms.registerCommands(protocol, permissions, library);
     permissions.registerUser("player");
     if (rooms.rooms().size() != 1 || rooms.rooms().front().name != "home") return 1;
     const auto &home = rooms.rooms().front();

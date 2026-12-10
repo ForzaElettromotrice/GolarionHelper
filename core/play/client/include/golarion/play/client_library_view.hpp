@@ -12,6 +12,7 @@ namespace golarion::play
         std::string id, name;
         std::optional<std::string> folderId;
         LibraryAccess access = LibraryAccess::Read;
+        unsigned pixelWidth = 0, pixelHeight = 0;
     };
 
     struct SessionFolderEntry
@@ -25,5 +26,6 @@ namespace golarion::play
         std::vector<SessionLibraryFileEntry> sheets;
         std::vector<SessionLibraryFileEntry> images;
         std::vector<SessionFolderEntry> folders;
+        std::vector<SessionLibraryFileEntry> audio;
     };
 }

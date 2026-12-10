@@ -198,7 +198,10 @@ namespace golarion::play
         auto replacement = permissionsForPreset(preset);
         requireCanModifyUnlocked(actorId, targetId);
         const auto target = users_.at(targetId).permissions;
-        if (target.hasAll(Permission::ChangePermissions)) replacement.add(Permission::ChangePermissions);
+        if (target.hasAll(Permission::ChangePermissions)) {
+            if (preset != PermissionPreset::Spectator) replacement.add(Permission::ChangePermissions);
+            else if (actorId != hostId_) throw PermissionDenied("only the host can revoke ChangePermissions");
+        }
         return replacement;
     }
 
@@ -212,6 +215,7 @@ namespace golarion::play
             if (!restored.emplace(entry.userId, UserState{entry.permissions, std::move(name)}).second) throw std::invalid_argument("duplicate user ID in permission data");
         }
         const auto host = restored.find(hostId_);
+        if (host != restored.end() && host->second.permissions.toMask() == 255) host->second.permissions = PermissionSet::all();
         if (host == restored.end() || host->second.permissions != PermissionSet::all()) throw std::invalid_argument("permission data must preserve this host and all its permissions");
         const std::lock_guard lock(mutex_);
         users_.swap(restored);

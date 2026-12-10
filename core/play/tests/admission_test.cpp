@@ -219,7 +219,7 @@ namespace
     {
         const auto reply = exchangeMessage(socket, request("session.join", {{"sessionCode", code}, {"displayName", "Giocatore"}}));
         const auto payload = acceptedResult(reply);
-        check(payload.size() == 3 && payload.at("permissions") == 7, "join did not create a Player");
+        check(payload.size() == 3 && payload.at("permissions") == permissionsForPreset(PermissionPreset::Player).toMask(), "join did not create a Player");
         check(payload.at("userId").get<std::string>() != payload.at("userToken").get<std::string>(), "public ID exposes the credential");
         static_cast<void>(UserToken(payload.at("userToken").get<std::string>()));
         return payload;
@@ -240,7 +240,7 @@ namespace
         const auto archive = directory.path / "identity" / "tokens.json";
         fixture.resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.public", Permission::NoAuth, [](const CommandContext &context, const Json &) { return Json(context.userId.has_value()); });
         std::atomic<int> playerCalls{0};
-        fixture.protocol.add_command("test.player", Permission::Permission2, [&](const auto &, const auto &) { return Json(++playerCalls); });
+        fixture.protocol.add_command("test.player", Permission::MovePlayerPieces, [&](const auto &, const auto &) { return Json(++playerCalls); });
         fixture.protocol.add_command("test.invalid.public", Permission::NoAuth, [](const auto &, const auto &) -> Json { throw std::invalid_argument("invalid public payload"); });
         const auto port = fixture.protocol.startHosting("127.0.0.1", 0);
         const auto code = fixture.protocol.getSessionCode();
@@ -256,7 +256,7 @@ namespace
         checkClosed(invalid);
         const auto client = connectClient(port);
         const auto joined = acceptedResult(exchangeMessage(client, request(" session.join ", {{"sessionCode", code}, {"displayName", "Giocatore"}}, "padded-join")));
-        check(joined.at("permissions") == 7 && joined.size() == 3, "padded join did not use the registered command");
+        check(joined.at("permissions") == permissionsForPreset(PermissionPreset::Player).toMask() && joined.size() == 3, "padded join did not use the registered command");
         check(acceptedResult(exchangeMessage(client, request("test.public", Json::object()))) == true, "newly admitted NoAuth context has no identity");
         check(acceptedResult(exchangeMessage(client, request("test.player", Json::object()))) == 1, "join did not enable the assigned Player permissions");
         checkRejected(exchangeMessage(client, request(" session.resume ", {{"sessionCode", code}, {"userToken", joined.at("userToken")}})), "ALREADY_ADMITTED");
@@ -431,7 +431,7 @@ namespace
         TestDirectory directory;
         Fixture fixture(directory.path);
         int calls = 0;
-        fixture.protocol.add_command("test.echo", Permission::Permission2, [&](const CommandContext &, const Json &) { return Json(++calls); });
+        fixture.protocol.add_command("test.echo", Permission::MovePlayerPieces, [&](const CommandContext &, const Json &) { return Json(++calls); });
         fixture.protocol.add_command("test.public", Permission::NoAuth, [](const CommandContext &context, const Json &) { return Json(context.userId.has_value()); });
         const auto port = fixture.protocol.startHosting("127.0.0.1", 0);
         const auto client = connectClient(port);
@@ -445,7 +445,7 @@ namespace
         }
         sendBytes(client, bytes);
         const auto joined = receiveMessage(client);
-        check(joined.at("requestId") == "join" && acceptedResult(joined).at("permissions") == 7, "coalesced join failed");
+        check(joined.at("requestId") == "join" && acceptedResult(joined).at("permissions") == permissionsForPreset(PermissionPreset::Player).toMask(), "coalesced join failed");
         int expected = 0;
         for (const auto id : {"first", "second"})
         {
@@ -481,14 +481,14 @@ namespace
         std::atomic<int> tails{0};
         std::atomic<int> completed{0};
         Fixture fixture(directory.path);
-        fixture.protocol.add_command("test.stage", Permission::Permission2, [&](const auto &, const auto &)
+        fixture.protocol.add_command("test.stage", Permission::MovePlayerPieces, [&](const auto &, const auto &)
         {
             stagingEntered.set_value();
             check(stagingReleased.wait_for(3s) == std::future_status::ready, "staging callback was not released");
             return Json(true);
         });
-        fixture.protocol.add_command("test.noop", Permission::Permission2, [&](const auto &, const auto &) { return Json(++noops); });
-        fixture.protocol.add_command("test.tail", Permission::Permission2, [&](const auto &, const auto &)
+        fixture.protocol.add_command("test.noop", Permission::MovePlayerPieces, [&](const auto &, const auto &) { return Json(++noops); });
+        fixture.protocol.add_command("test.tail", Permission::MovePlayerPieces, [&](const auto &, const auto &)
         {
             const int count = ++tails;
             if (count == 1)
@@ -600,18 +600,18 @@ namespace
     {
         TestDirectory directory;
         Fixture fixture(directory.path);
-        fixture.resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.echo", Permission::Permission2, [](const CommandContext &context, const Json &payload)
+        fixture.resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.echo", Permission::MovePlayerPieces, [](const CommandContext &context, const Json &payload)
         {
             return Json{{"actor", *context.userId}, {"connection", *context.connectionId}, {"payload", payload}};
         });
         std::atomic<int> privilegedCalls{0};
         fixture.protocol.add_command("test.master", Permission::ManageSheets, [&](const auto &, const auto &) { ++privilegedCalls; return Json("ok"); });
-        fixture.protocol.add_command("test.value", Permission::Permission1, [](const auto &, const Json &payload) { return payload.at("value"); });
-        fixture.protocol.add_command("test.nested", Permission::Permission2, [&, registered = false](const CommandContext &context, const Json &payload) mutable
+        fixture.protocol.add_command("test.value", Permission::Any, [](const auto &, const Json &payload) { return payload.at("value"); });
+        fixture.protocol.add_command("test.nested", Permission::MovePlayerPieces, [&, registered = false](const CommandContext &context, const Json &payload) mutable
         {
             if (!registered)
             {
-                fixture.resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.inner", Permission::Permission2, [count = 0](const auto &, const auto &) mutable { return Json(++count); });
+                fixture.resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "test.inner", Permission::MovePlayerPieces, [count = 0](const auto &, const auto &) mutable { return Json(++count); });
                 registered = true;
             }
             return fixture.protocol.dispatch("test.inner", context, payload);
@@ -642,12 +642,12 @@ namespace
         check(acceptedResult(exchangeMessage(client, request("test.nested", Json::object()))) == 1, "nested network dispatch failed");
         check(acceptedResult(exchangeMessage(client, request("test.nested", Json::object()))) == 2, "callback state was copied or reset");
 
-        fixture.protocol.add_command("test.counter", Permission::Permission1, [count = 0](const auto &, const auto &) mutable { return Json(++count); });
+        fixture.protocol.add_command("test.counter", Permission::WriteSharedSheets, [count = 0](const auto &, const auto &) mutable { return Json(++count); });
         auto local = std::async(std::launch::async, [&]
         {
             for (int index = 0; index < 50; ++index)
             {
-                fixture.protocol.add_command("runtime." + std::to_string(index), Permission::Permission2, [](const auto &, const auto &) { return Json(true); });
+                fixture.protocol.add_command("runtime." + std::to_string(index), Permission::MovePlayerPieces, [](const auto &, const auto &) { return Json(true); });
                 static_cast<void>(fixture.protocol.dispatch("test.counter", CommandContext{"host"}, Json::object()));
             }
         });
@@ -666,13 +666,13 @@ namespace
     {
         TestDirectory directory;
         Fixture fixture(directory.path);
-        fixture.protocol.add_command("test.ok", Permission::Permission2, [](const auto &, const auto &) { return Json(true); });
-        fixture.protocol.add_command("test.invalid", Permission::Permission2, [](const auto &, const auto &) -> Json { throw std::invalid_argument("private validation detail"); });
-        fixture.protocol.add_command("test.payload", Permission::Permission2, [](const auto &, const Json &payload) { return Json(payload.at("required").get<int>()); });
-        fixture.protocol.add_command("test.forbidden", Permission::Permission2, [](const auto &, const auto &) -> Json { throw ProtocolError(ProtocolErrorCode::Forbidden, "private authorization detail"); });
-        fixture.protocol.add_command("test.failure", Permission::Permission2, [](const auto &, const auto &) -> Json { throw std::runtime_error("private storage detail"); });
-        fixture.protocol.add_command("test.nonstandard", Permission::Permission2, [](const auto &, const auto &) -> Json { throw 42; });
-        fixture.protocol.add_command("test.lifecycle", Permission::Permission2, [&](const auto &, const auto &) { fixture.protocol.stopHosting(); return Json(true); });
+        fixture.protocol.add_command("test.ok", Permission::MovePlayerPieces, [](const auto &, const auto &) { return Json(true); });
+        fixture.protocol.add_command("test.invalid", Permission::MovePlayerPieces, [](const auto &, const auto &) -> Json { throw std::invalid_argument("private validation detail"); });
+        fixture.protocol.add_command("test.payload", Permission::MovePlayerPieces, [](const auto &, const Json &payload) { return Json(payload.at("required").get<int>()); });
+        fixture.protocol.add_command("test.forbidden", Permission::MovePlayerPieces, [](const auto &, const auto &) -> Json { throw ProtocolError(ProtocolErrorCode::Forbidden, "private authorization detail"); });
+        fixture.protocol.add_command("test.failure", Permission::MovePlayerPieces, [](const auto &, const auto &) -> Json { throw std::runtime_error("private storage detail"); });
+        fixture.protocol.add_command("test.nonstandard", Permission::MovePlayerPieces, [](const auto &, const auto &) -> Json { throw 42; });
+        fixture.protocol.add_command("test.lifecycle", Permission::MovePlayerPieces, [&](const auto &, const auto &) { fixture.protocol.stopHosting(); return Json(true); });
         std::atomic<int> invalidResults{0};
         fixture.protocol.add_command("test.result", Permission::NoAuth, [&](const auto &, const Json &payload) -> Json
         {

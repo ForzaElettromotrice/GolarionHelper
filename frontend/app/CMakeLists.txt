@@ -15,6 +15,8 @@ set(app_qml_files
     components/SessionSheetsPanel.qml
     components/RoomGrid.qml
     components/RoomGallery.qml
+    components/RoomAudioPlayer.qml
+    components/SessionAudioPanel.qml
     components/SheetAccessDialog.qml
 )
 foreach(file IN LISTS app_qml_files)
@@ -26,6 +28,8 @@ set(profile_controller_sources controllers/profile_controller.cpp controllers/pr
 set(session_controller_sources
     controllers/session_controller.hpp
     controllers/session_controller.cpp
+    controllers/session_room_images.cpp
+    controllers/room_audio_output.cpp controllers/room_audio_output.hpp
 )
 set(sheet_controller_sources
     controllers/session_changes.cpp
@@ -51,7 +55,7 @@ qt_add_qml_module(golarion_helper
 )
 set_source_files_properties(controllers/catalog_editor.cpp controllers/sheet_controller.cpp controllers/sheet_spell_controller.cpp PROPERTIES COMPILE_DEFINITIONS QT_NO_KEYWORDS)
 target_include_directories(golarion_helper PRIVATE controllers)
-target_link_libraries(golarion_helper PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::Network Qt6::Concurrent
+target_link_libraries(golarion_helper PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::Network Qt6::Concurrent Qt6::Multimedia
     golarion_play golarion_model golarion_sheet_ui golarion_sheet_uiplugin nlohmann_json::nlohmann_json)
 if(MSVC)
     target_compile_options(golarion_helper PRIVATE /utf-8)
@@ -104,7 +108,7 @@ if(BUILD_TESTING)
         FILES ${app_qml_files} "${app_qmldir}"
     )
     target_link_libraries(golarion_session_controller_test PRIVATE
-        Qt6::Quick Qt6::QuickControls2 Qt6::Test Qt6::Network Qt6::Concurrent
+        Qt6::Quick Qt6::QuickControls2 Qt6::Test Qt6::Network Qt6::Concurrent Qt6::Multimedia
         golarion_play golarion_model golarion_sheet_ui golarion_sheet_uiplugin nlohmann_json::nlohmann_json)
     if(MSVC)
         target_compile_options(golarion_session_controller_test PRIVATE /utf-8)

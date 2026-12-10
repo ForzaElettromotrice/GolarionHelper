@@ -63,7 +63,17 @@ namespace golarion::play
             {
                 parseEntries("images", "folderId", result.images);
                 for (std::size_t i = 0; i < result.images.size(); ++i)
-                    result.images[i].access = detail::parseAccess(reply.at("images").at(i).at("access"));
+                {
+                    const auto &image = reply.at("images").at(i);
+                    result.images[i].access = detail::parseAccess(image.at("access"));
+                    result.images[i].pixelWidth = image.value("pixelWidth", 0u);
+                    result.images[i].pixelHeight = image.value("pixelHeight", 0u);
+                }
+            }
+            if (reply.contains("audio")) {
+                parseEntries("audio", "folderId", result.audio);
+                for (std::size_t i = 0; i < result.audio.size(); ++i)
+                    result.audio[i].access = detail::parseAccess(reply.at("audio").at(i).at("access"));
             }
             parseEntries("folders", "parentId", result.folders);
         }
@@ -76,22 +86,32 @@ namespace golarion::play
 
     std::future<nlohmann::json> CampaignLibraryClient::importImage(ClientProtocol &protocol, std::filesystem::path file, std::optional<std::string> folder)
     {
+        return upload(protocol, std::move(file), std::move(folder), "library.importImage");
+    }
+
+    std::future<nlohmann::json> CampaignLibraryClient::importAudio(ClientProtocol &protocol, std::filesystem::path file, std::optional<std::string> folder)
+    {
+        return upload(protocol, std::move(file), std::move(folder), "library.importAudio");
+    }
+
+    std::future<nlohmann::json> CampaignLibraryClient::upload(ClientProtocol &protocol, std::filesystem::path file, std::optional<std::string> folder, const char *command)
+    {
         detail::requireOutsideDispatch(protocol);
         const std::lock_guard lock(protocol.connectionMutex_);
         if (!protocol.connection_) throw std::logic_error("Client is not connected");
         if (!protocol.nextRequestId_) throw std::overflow_error("Client request ID space is exhausted");
-        const auto prefix = "image-" + std::to_string(protocol.nextRequestId_++) + "-";
-        return std::async(std::launch::async, [peer = std::weak_ptr(protocol.connection_), prefix, file = std::move(file), folder = std::move(folder)] {
-            if (!std::filesystem::is_regular_file(file)) throw std::invalid_argument("Expected a regular image file");
+        const auto prefix = "media-" + std::to_string(protocol.nextRequestId_++) + "-";
+        return std::async(std::launch::async, [peer = std::weak_ptr(protocol.connection_), prefix, command, file = std::move(file), folder = std::move(folder)] {
+            if (!std::filesystem::is_regular_file(file)) throw std::invalid_argument("Expected a regular media file");
             const auto size = std::filesystem::file_size(file);
-            if (!size || size > detail::ImageLimitBytes) throw std::invalid_argument("Invalid image size");
+            if (!size || size > detail::ImageLimitBytes) throw std::invalid_argument("Invalid media size");
             std::ifstream input(file, std::ios::binary);
             const auto filename = file.filename().u8string();
             std::string token;
             for (std::size_t offset = 0; offset < size;)
             {
                 std::string buffer(std::min<std::size_t>(detail::ImageChunkBytes, size - offset), '\0');
-                if (!input.read(buffer.data(), buffer.size())) throw std::runtime_error("Could not read image");
+                if (!input.read(buffer.data(), buffer.size())) throw std::runtime_error("Could not read media file");
                 const bool final = offset + buffer.size() == size;
                 nlohmann::json chunk{{"final", final}};
                 if (!offset) {
@@ -104,15 +124,15 @@ namespace golarion::play
                 for (unsigned char c : buffer) { data += digits[c >> 4]; data += digits[c & 15]; }
                 chunk["data"] = std::move(data);
                 auto connection = peer.lock();
-                if (!connection) throw std::runtime_error("Client disconnected during image upload");
-                auto reply = connection->enqueueCommand("library.importImage", std::move(chunk), prefix + std::to_string(offset));
+                if (!connection) throw std::runtime_error("Client disconnected during media upload");
+                auto reply = connection->enqueueCommand(command, std::move(chunk), prefix + std::to_string(offset));
                 connection.reset();
                 auto result = reply.get();
                 if (final) return result;
                 token = result.at("token").get<std::string>();
                 offset += buffer.size();
             }
-            throw std::logic_error("Incomplete image upload");
+            throw std::logic_error("Incomplete media upload");
         });
     }
 }

@@ -4,7 +4,7 @@ pkgver=@PROJECT_VERSION@
 pkgrel=1
 pkgdesc='Desktop character sheet and tabletop application for Pathfinder'
 arch=('x86_64')
-depends=('glibc' 'gcc-libs' 'qt6-base>=@Qt6_VERSION_MAJOR@.@Qt6_VERSION_MINOR@' 'qt6-declarative>=@Qt6_VERSION_MAJOR@.@Qt6_VERSION_MINOR@' 'qt6-svg')
+depends=('glibc' 'gcc-libs' 'qt6-base>=@Qt6_VERSION_MAJOR@.@Qt6_VERSION_MINOR@' 'qt6-declarative>=@Qt6_VERSION_MAJOR@.@Qt6_VERSION_MINOR@' 'qt6-svg' 'qt6-multimedia-ffmpeg')
 options=('!debug')
 PKGEXT='.pkg.tar.zst'
 

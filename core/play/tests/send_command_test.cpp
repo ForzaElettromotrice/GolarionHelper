@@ -100,7 +100,7 @@ namespace
         Host host(directory.path);
         int active = 0;
         int sequence = 0;
-        host.protocol.add_command("echo", Permission::Permission2, [&](const auto &context, const auto &payload)
+        host.protocol.add_command("echo", Permission::MovePlayerPieces, [&](const auto &context, const auto &payload)
         {
             check(++active == 1, "local and remote callbacks overlap");
             std::this_thread::sleep_for(1ms);
@@ -109,8 +109,8 @@ namespace
             return result;
         });
         host.protocol.add_command("privileged", Permission::ManageSheets, [](const auto &, const auto &) { return Json::array({true, nullptr, 4}); });
-        host.protocol.add_command("failure", Permission::Permission2, [](const auto &, const auto &) -> Json { throw std::runtime_error("private detail"); });
-        host.protocol.add_command("null", Permission::Permission2, [](const auto &, const auto &) { return Json(nullptr); });
+        host.protocol.add_command("failure", Permission::MovePlayerPieces, [](const auto &, const auto &) -> Json { throw std::runtime_error("private detail"); });
+        host.protocol.add_command("null", Permission::MovePlayerPieces, [](const auto &, const auto &) { return Json(nullptr); });
         host.protocol.add_command("no-flags", PermissionSet{}, [](const auto &context, const auto &) { return Json(*context.userId); });
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
         ResourceManager localResources;
@@ -129,7 +129,7 @@ namespace
         rejected(ClientWire::request(client, "failure", Json::object()), ProtocolErrorCode::CommandFailed);
         rejected(ClientWire::request(client, "session.join", {{"sessionCode", host.protocol.getSessionCode()}}), ProtocolErrorCode::AlreadyAdmitted);
         check(completed(ClientWire::request(client, "null", Json::object())).is_null(), "null command result was lost");
-        for (const auto flag : {Permission::Permission1, Permission::Permission2, Permission::Permission3}) host.permissions.updatePermissions("actual-host", user.userId, PermissionSet{}, flag);
+        for (const auto flag : {Permission::WriteSharedSheets, Permission::MovePlayerPieces}) host.permissions.updatePermissions("actual-host", user.userId, PermissionSet{}, flag);
         check(completed(ClientWire::request(client, "no-flags", Json::object())) == user.userId, "authenticated empty-permission user could not execute an empty requirement");
         rejected(ClientWire::request(client, "echo", {{"value", 9}}), ProtocolErrorCode::Forbidden);
         client.disconnectFromHost();
@@ -185,7 +185,7 @@ namespace
             check(released.wait_for(4s) == std::future_status::ready, "stop test did not release the local command");
             return Json(true);
         });
-        host.protocol.add_command("remote", Permission::Permission2, [&](const auto &, const auto &) { return Json(++remoteCalls); });
+        host.protocol.add_command("remote", Permission::MovePlayerPieces, [&](const auto &, const auto &) { return Json(++remoteCalls); });
         const auto port = host.protocol.startHosting("127.0.0.1", 0);
         const SessionCode code(host.protocol.getSessionCode());
         ResourceManager clientResources;

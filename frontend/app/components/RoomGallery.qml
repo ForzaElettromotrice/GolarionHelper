@@ -8,6 +8,7 @@ ToolButton {
     id: gallery
     objectName: "roomListToggle"
     required property var rooms
+    property bool canMoveUsers: canCreate
     required property bool canCreate
     required property var participants
     readonly property var players: participants.filter(p => !p.isSelf)
@@ -188,7 +189,7 @@ ToolButton {
                         HoverHandler { id: cardHover }
                         MouseArea {
                             anchors.fill: parent
-                            enabled: gallery.canCreate && !card.current
+                            enabled: !card.current
                             cursorShape: Qt.PointingHandCursor
                             onClicked: gallery.roomSelected(card.modelData.name)
                         }
@@ -238,7 +239,7 @@ ToolButton {
                         }
                         property alias partyMarker: partyBadge
                         readonly property var occupants: gallery.players.filter(p => gallery.userRooms[p.userId] === modelData.name)
-                        readonly property var pinned: gallery.canCreate ? occupants.filter(p => gallery.playerPins.includes(p.userId)) : []
+                        readonly property var pinned: gallery.canMoveUsers ? occupants.filter(p => gallery.playerPins.includes(p.userId)) : []
                         readonly property int followers: occupants.length - pinned.length
                         Column {
                             anchors.left: parent.left
@@ -248,8 +249,8 @@ ToolButton {
                             PlayerBadge {
                                 id: partyBadge
                                 objectName: "partyBadge"
-                                visible: card.followers > 0 || (gallery.canCreate && !gallery.hasFollowers && card.modelData.name === "home")
-                                draggable: gallery.canCreate && card.followers > 0
+                                visible: card.followers > 0 || (gallery.canMoveUsers && !gallery.hasFollowers && card.modelData.name === "home")
+                                draggable: gallery.canMoveUsers && card.followers > 0
                                 text: qsTr("Party · %1").arg(card.followers)
                             }
                             Repeater {
@@ -297,7 +298,7 @@ ToolButton {
     component PlayerBadge: Label {
         id: badge
         property string userId: ""
-        property bool draggable: gallery.canCreate
+        property bool draggable: gallery.canMoveUsers
         opacity: ghost.sourceBadge === badge ? 0.5 : 1
         color: "white"
         font.bold: true

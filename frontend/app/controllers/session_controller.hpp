@@ -4,6 +4,7 @@
 #include "golarion/play/session_server.hpp"
 #include "golarion/play/campaign.hpp"
 #include "sheet_controller.hpp"
+#include "room_audio_output.hpp"
 
 #include <QLockFile>
 #include <QObject>
@@ -39,6 +40,10 @@ class SessionController : public QObject
     Q_PROPERTY(QVariantList participants READ participants NOTIFY participantsChanged FINAL)
     Q_PROPERTY(QVariantMap sheetList READ sheetList NOTIFY sheetListChanged FINAL)
     Q_PROPERTY(QVariantMap currentRoom READ currentRoom NOTIFY currentRoomChanged FINAL)
+    Q_PROPERTY(QStringList audioTrackIds READ audioTrackIds NOTIFY audioTrackIdsChanged FINAL)
+    Q_PROPERTY(QVariantMap audioStates READ audioStates NOTIFY audioChanged FINAL)
+    Q_PROPERTY(QVariantMap capabilities READ capabilities NOTIFY capabilitiesChanged FINAL)
+    Q_PROPERTY(bool canManageAudio READ canManageAudio NOTIFY canManageAudioChanged FINAL)
     Q_PROPERTY(QVariantList visibleRooms READ visibleRooms NOTIFY currentRoomChanged FINAL)
     Q_PROPERTY(bool canManageRooms READ canManageRooms NOTIFY canManageRoomsChanged FINAL)
     Q_PROPERTY(bool canImportImages READ canImportImages NOTIFY canImportImagesChanged FINAL)
@@ -63,13 +68,33 @@ public:
     QVariantList participants() const;
     QVariantMap sheetList() const;
     QVariantMap currentRoom() const;
+    QStringList audioTrackIds() const { return audioIds_; }
+    QVariantMap audioStates() const { return audioStates_; }
+    QVariantMap capabilities() const;
+    Q_INVOKABLE int presetMask(const QString &preset) const;
+    bool canManageAudio() const { return canManageAudio_; }
+    enum class AudioCommand { Play, Pause, Stop, Seek, Loop, Remove, ReplaceTarget };
+    enum class InsertMode { Solo, Add, Replace };
+    Q_ENUM(InsertMode)
+    Q_ENUM(AudioCommand)
+    Q_INVOKABLE void controlAudio(const QString &id, AudioCommand command, qint64 value = 0, const QString &target = {});
     QVariantList visibleRooms() const;
     Q_PROPERTY(QVariantMap userRooms READ userRooms NOTIFY currentRoomChanged FINAL)
     QVariantMap userRooms() const;
     bool canManageRooms() const { return canManageRooms_; }
+    Q_INVOKABLE int keyboardModifiers() const;
     Q_INVOKABLE void expandRoom(const QString &room, const QString &side, int count);
+    Q_INVOKABLE void placeRoomImage(const QString &id, double x, double y, double width, double height, int layer = 0);
+    Q_INVOKABLE void setRoomImageLayer(const QString &placementId, int layer);
+    Q_INVOKABLE void moveRoomImage(const QString &placementId, double x, double y);
+    Q_INVOKABLE void resizeRoomImage(const QString &placementId, double width, double height);
+    Q_INVOKABLE void rotateRoomImage(const QString &placementId, double angle);
+    Q_INVOKABLE void reorderRoomImage(const QString &placementId, bool forward);
+    Q_INVOKABLE void flipRoomImage(const QString &placementId);
+    Q_INVOKABLE void deleteRoomImage(const QString &placementId);
     Q_INVOKABLE void createRoom(const QString &name, int columns, int rows);
     Q_INVOKABLE void deleteRoom(const QString &name);
+    Q_INVOKABLE void insertAudio(const QString &asset, InsertMode mode, const QString &target = {});
     Q_INVOKABLE void movePartyToRoom(const QString &room);
     Q_INVOKABLE void moveSelfToRoom(const QString &room);
     Q_INVOKABLE void movePlayerToRoom(const QString &userId, const QString &room, bool rejoinParty);
@@ -78,6 +103,7 @@ public:
     bool canImportImages() const { return canImportImages_; }
     bool canManageSheets() const { return canManageSheets_; }
     Q_INVOKABLE void importSessionImage(const QUrl &file, const QString &folderId);
+    Q_INVOKABLE void importSessionAudio(const QUrl &file, const QString &folderId);
     Q_INVOKABLE void createSessionSheet(const QString &name, const QString &folderId);
     Q_INVOKABLE void openSessionSheet(const QString &id);
     Q_INVOKABLE void closeSessionSheet(const QString &id);
@@ -114,6 +140,11 @@ signals:
     void playerPinsChanged();
     void sheetListChanged();
     void currentRoomChanged();
+    void audioTrackIdsChanged();
+    void audioChanged();
+    void capabilitiesChanged();
+    void canManageAudioChanged();
+    void roomImageEditRejected(const QString &placementId);
     void canManageRoomsChanged();
     void canImportImagesChanged();
     void canManageSheetsChanged();
@@ -179,16 +210,26 @@ private:
     std::future<nlohmann::json> permissionsReply_;
     bool savingPermissions_ = false;
     golarion::play::SessionClient session_;
+    void refreshAudio();
+    std::map<QString,std::unique_ptr<RoomAudioOutput>> outputs_;
+    QStringList audioIds_;
+    QVariantMap audioStates_;
+    QString observedRoom_;
+    golarion::play::PermissionSet permissions_;
+    bool canManageAudio_ = false;
     golarion::play::SessionClient::SubscriptionId subscription_;
     std::shared_ptr<const golarion::play::SessionLibraryList> sheetList_;
     bool canImportImages_ = false;
     bool canManageSheets_ = false;
     bool canManageRooms_ = false;
     std::vector<std::future<nlohmann::json>> roomEditReplies_;
+    struct RoomImageEditReply { QString placementId; std::future<nlohmann::json> reply; };
+    std::vector<RoomImageEditReply> roomImageEditReplies_;
     QStringList playerPins_;
     struct PlayerMove { QString id; bool rejoin; std::future<nlohmann::json> reply; };
     std::vector<PlayerMove> playerMoves_;
-    QFutureWatcher<bool> *imageReply_ = nullptr; // Owned by this controller.
+    void importSessionMedia(const QUrl &file, const QString &folderId, bool audio);
+    QFutureWatcher<bool> *mediaReply_ = nullptr; // Owned by this controller.
     std::vector<std::future<nlohmann::json>> sheetTreeReplies_;
     std::map<QString, SheetController *> sheetPresenters_;
     enum class SheetOperation { Open, Close, Edit };

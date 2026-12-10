@@ -250,10 +250,10 @@ namespace
             return Json{{"targetUserId", userId}, {"grant", enabled ? static_cast<std::uint64_t>(flag) : 0}, {"revoke", enabled ? 0 : static_cast<std::uint64_t>(flag)}};
         };
         completed(ClientWire::request(local, "permissions.update", change(a.userId, Permission::ChangePermissions, true)));
-        eventually([&] { return delegate.getClientState().permissions == PermissionSet::fromMask(39); });
+        eventually([&] { return delegate.getClientState().permissions == (permissionsForPreset(PermissionPreset::Player) | Permission::ChangePermissions); });
         completed(ClientWire::request(delegate, "permissions.update", change(b.userId, Permission::Permission5, true)));
-        eventually([&] { return target.getClientState().permissions == PermissionSet::fromMask(23); });
-        check(delegate.getClientState().permissions == PermissionSet::fromMask(39), "target change altered another client's snapshot");
+        eventually([&] { return target.getClientState().permissions == (permissionsForPreset(PermissionPreset::Player) | Permission::ManageRooms); });
+        check(delegate.getClientState().permissions == (permissionsForPreset(PermissionPreset::Player) | Permission::ChangePermissions), "target change altered another client's snapshot");
 
         detail::SocketRuntime runtime;
         detail::Socket raw(::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP));
@@ -266,12 +266,13 @@ namespace
         check(readMessage(raw, input).type == "session.participantsChanged", "raw client missed the initial participant snapshot");
         check(readMessage(raw, input).type == "library.list", "raw client missed the initial sheet tree");
         check(readMessage(raw, input).type == "rooms.list", "raw client missed the initial room list");
+        check(readMessage(raw, input).type == "audio.list", "raw client missed the initial mix");
         const Json batch{{"targetUserId", "raw-user"}, {"grant", 24}, {"revoke", 6}};
         completed(ClientWire::request(local, "permissions.update", batch));
         const auto rooms = readMessage(raw, input);
         check(rooms.type == "rooms.list" && rooms.payload.at("userRooms").contains("raw-user"), "promoted user missed the room roster");
         const auto event = readMessage(raw, input);
-        check(event.type == "permissions.changed" && !event.requestId && event.payload == Json{{"userId", "raw-user"}, {"permissions", 25}}, "wrong permission event envelope");
+        check(event.type == "permissions.changed" && !event.requestId && event.payload == Json{{"userId", "raw-user"}, {"permissions", (permissionsForPreset(PermissionPreset::Player).toMask() | 24)}}, "wrong permission event envelope");
         completed(ClientWire::request(local, "permissions.update", batch));
         check(input.empty() && !ready(raw, false, Clock::now() + 100ms), "no-op emitted a permission event");
 
@@ -284,7 +285,7 @@ namespace
         std::filesystem::remove(archive);
         std::filesystem::rename(backup, archive);
         completed(ClientWire::request(local, "permissions.applyPreset", {{"targetUserId", b.userId}, {"preset", "spectator"}}));
-        completed(ClientWire::request(local, "permissions.update", change(b.userId, Permission::Permission1, false)));
+        completed(ClientWire::request(local, "permissions.update", {{"targetUserId", b.userId}, {"grant", 0}, {"revoke", permissionsForPreset(PermissionPreset::Spectator).toMask()}}));
         eventually([&] { return target.toView<SessionSection::Permissions>() == PermissionSet{}; });
         check(target.getClientState().state == ClientConnectionState::Connected, "zero permissions disconnected a client");
         target.disconnectFromHost();
@@ -340,7 +341,7 @@ namespace
 
     void invalidEventsAndStaleContexts()
     {
-        for (const auto &payload : std::vector<Json>{{{"userId", "other"}, {"permissions", 7}}, {{"userId", "alice"}, {"permissions", -1}}, {{"userId", "alice"}, {"permissions", 128}}, {{"userId", "alice"}, {"permissions", 1.0}}, {{"userId", "alice"}, {"permissions", true}}, {{"permissions", 7}}, {{"userId", "alice"}, {"permissions", 7}, {"extra", true}}})
+        for (const auto &payload : std::vector<Json>{{{"userId", "other"}, {"permissions", 7}}, {{"userId", "alice"}, {"permissions", -1}}, {{"userId", "alice"}, {"permissions", 256}}, {{"userId", "alice"}, {"permissions", 1.0}}, {{"userId", "alice"}, {"permissions", true}}, {{"permissions", 7}}, {{"userId", "alice"}, {"permissions", 7}, {"extra", true}}})
         {
             ScriptedHost server([&](const auto &peer, auto &, const auto &stop)
             {

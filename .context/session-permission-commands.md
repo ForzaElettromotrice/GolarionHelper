@@ -30,7 +30,7 @@ const auto result = reply.get(); // Player mask 7 becomes 23.
 {"version":4,"type":"request.accepted","requestId":"client-4","payload":{"result":{"userId":"user-example","permissions":23}}}
 ```
 
-Only Host grants/revokes ChangePermissions. Delegates change other non-host users, including other delegates, but cannot target self or Host, including no-ops. Presets replace ordinary flags and preserve the target's ChangePermissions bit. Full mask 63 does not grant Host identity. Current permissions are checked on every execution regardless of a client's cached admission mask.
+Only Host grants/revokes ChangePermissions. Delegates change other non-host users, including other delegates, but cannot target self or Host, including no-ops. Presets replace ordinary flags and preserve an existing ChangePermissions bit except that applying Spectator removes it (host only when the target is delegated). The full mask does not grant Host identity. Current permissions are checked on every execution regardless of a client's cached admission mask.
 
 ## Storage and notifications
 

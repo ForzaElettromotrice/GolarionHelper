@@ -69,6 +69,11 @@ namespace golarion::play
         return CampaignLibraryClient::importImage(protocolManager_, std::move(file), std::move(folder));
     }
 
+    std::future<nlohmann::json> SessionClient::importAudio(std::filesystem::path file, std::optional<std::string> folder)
+    {
+        return CampaignLibraryClient::importAudio(protocolManager_, std::move(file), std::move(folder));
+    }
+
     std::future<nlohmann::json> SessionClient::openSheet(std::string id)
     {
         return ClientSheetManager::openSheet(protocolManager_, std::move(id));
@@ -114,6 +119,12 @@ namespace golarion::play
         return ClientRoomManager::createRoom(protocolManager_, std::move(room), width, height);
     }
 
+    std::future<nlohmann::json> SessionClient::insertAudio(std::string asset, AudioInsert mode, std::string target) {
+        return ClientAudioManager::insert(protocolManager_,std::move(asset),mode,std::move(target));
+    }
+    std::future<nlohmann::json> SessionClient::controlAudio(std::string id, PlaybackAction action, std::int64_t duration, std::int64_t position, bool loop, std::string target) {
+        return ClientAudioManager::control(protocolManager_,std::move(id),action,duration,position,loop,std::move(target));
+    }
     std::future<nlohmann::json> SessionClient::deleteRoom(std::string room)
     {
         return ClientRoomManager::deleteRoom(protocolManager_, std::move(room));
@@ -122,6 +133,46 @@ namespace golarion::play
     std::future<nlohmann::json> SessionClient::moveUserToRoom(UserId user, std::string room)
     {
         return ClientRoomManager::moveUserToRoom(protocolManager_, std::move(user), std::move(room));
+    }
+
+    std::future<nlohmann::json> SessionClient::placeRoomImage(std::string room, std::string id, double x, double y, double width, double height, RoomLayer layer)
+    {
+        return ClientRoomManager::placeRoomImage(protocolManager_, std::move(room), std::move(id), x, y, width, height, layer);
+    }
+
+    std::future<nlohmann::json> SessionClient::setRoomImageLayer(std::string room, std::string placementId, RoomLayer layer)
+    {
+        return ClientRoomManager::setRoomImageLayer(protocolManager_, std::move(room), std::move(placementId), layer);
+    }
+
+    std::future<nlohmann::json> SessionClient::moveRoomImage(std::string room, std::string placementId, double x, double y)
+    {
+        return ClientRoomManager::moveRoomImage(protocolManager_, std::move(room), std::move(placementId), x, y);
+    }
+
+    std::future<nlohmann::json> SessionClient::resizeRoomImage(std::string room, std::string placementId, double width, double height)
+    {
+        return ClientRoomManager::resizeRoomImage(protocolManager_, std::move(room), std::move(placementId), width, height);
+    }
+
+    std::future<nlohmann::json> SessionClient::rotateRoomImage(std::string room, std::string placementId, double angle)
+    {
+        return ClientRoomManager::rotateRoomImage(protocolManager_, std::move(room), std::move(placementId), angle);
+    }
+
+    std::future<nlohmann::json> SessionClient::reorderRoomImage(std::string room, std::string placementId, LayerStep step)
+    {
+        return ClientRoomManager::reorderRoomImage(protocolManager_, std::move(room), std::move(placementId), step);
+    }
+
+    std::future<nlohmann::json> SessionClient::flipRoomImage(std::string room, std::string placementId)
+    {
+        return ClientRoomManager::flipRoomImage(protocolManager_, std::move(room), std::move(placementId));
+    }
+
+    std::future<nlohmann::json> SessionClient::deleteRoomImage(std::string room, std::string placementId)
+    {
+        return ClientRoomManager::deleteRoomImage(protocolManager_, std::move(room), std::move(placementId));
     }
 
     std::future<nlohmann::json> SessionClient::expandRoom(std::string room, RoomSide side, int count)

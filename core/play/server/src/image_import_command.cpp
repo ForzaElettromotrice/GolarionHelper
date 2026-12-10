@@ -8,12 +8,13 @@ namespace golarion::play
 {
     void CampaignLibrary::discardUpload(const UserId &user) { uploads_.erase(user); }
 
-    void CampaignLibrary::registerImageCommand(ServerProtocol &protocol)
+    void CampaignLibrary::registerImportCommand(ServerProtocol &protocol, LibraryEntryKind kind)
     {
         static_assert(MaximumImageBytes == detail::ImageLimitBytes);
-        protocol.add_command("library.importImage", Permission::ImportImages, [this, &protocol](const CommandContext &context, const nlohmann::json &p) -> nlohmann::json {
+        const bool audio = kind == LibraryEntryKind::Audio;
+        protocol.add_command(audio ? "library.importAudio" : "library.importImage", audio ? Permission::ImportAudio : Permission::ImportImages, [this, &protocol, kind](const CommandContext &context, const nlohmann::json &p) -> nlohmann::json {
             const auto &user = context.userId.value();
-            const auto invalid = [] { return ProtocolError(ProtocolErrorCode::InvalidRequest, "Invalid image upload chunk"); };
+            const auto invalid = [] { return ProtocolError(ProtocolErrorCode::InvalidRequest, "Invalid media upload chunk"); };
             try
             {
                 const auto &data = p.at("data").get_ref<const std::string &>();
@@ -35,17 +36,17 @@ namespace golarion::play
                     validateName(name);
                     std::optional<std::string> folder;
                     if (p.contains("folderId")) { folder = p.at("folderId").get<std::string>(); validateId(*folder); }
-                    uploads_.insert_or_assign(user, Upload{UserToken::generate().value(), std::move(name), std::move(folder), {}});
+                    uploads_.insert_or_assign(user, Upload{kind, UserToken::generate().value(), std::move(name), std::move(folder), {}});
                 }
                 auto it = uploads_.find(user);
-                if (it == uploads_.end() || (continuation && (p.at("token").get_ref<const std::string &>() != it->second.token || p.at("offset") != it->second.bytes.size()))) throw invalid();
+                if (it == uploads_.end() || it->second.kind != kind || (continuation && (p.at("token").get_ref<const std::string &>() != it->second.token || p.at("offset") != it->second.bytes.size()))) throw invalid();
                 auto &upload = it->second;
                 if (chunk.size() > MaximumImageBytes - upload.bytes.size()) { uploads_.erase(it); throw invalid(); }
                 upload.bytes.insert(upload.bytes.end(), chunk.begin(), chunk.end());
                 if (!final) return {{"token", upload.token}};
                 auto complete = uploads_.extract(it);
                 const auto &file = complete.mapped();
-                auto id = importImage(user, file.name, file.folder, file.bytes);
+                auto id = importMedia(user, file.name, file.folder, file.bytes, kind);
                 protocol.publishSheetLists();
                 return {{"id", id}};
             }

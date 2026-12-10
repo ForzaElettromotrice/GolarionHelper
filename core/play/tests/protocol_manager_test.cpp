@@ -55,7 +55,7 @@ namespace
         protocol.bindUser(connection, "player");
         const auto remote = protocol.makeContext(connection);
         const Json payload{{"value", 7}, {"details", {{"enabled", true}}}};
-        resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", " example.echo ", Permission::Permission2, [](const CommandContext &context, const Json &input)
+        resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", " example.echo ", Permission::MovePlayerPieces, [](const CommandContext &context, const Json &input)
         {
             return Json{{"sender", *context.userId}, {"connection", *context.connectionId}, {"payload", input}};
         });
@@ -88,16 +88,16 @@ namespace
         const auto callback = [&calls](const CommandContext &, const Json &) { return Json(++calls); };
         for (const std::string_view name : {"", " \t\r\n"})
         {
-            assert(rejects([&] { protocol.add_command(name, Permission::Permission2, callback); }));
+            assert(rejects([&] { protocol.add_command(name, Permission::MovePlayerPieces, callback); }));
             assert(rejects([&] { protocol.dispatch(name, CommandContext{"host"}, Json::object()); }));
         }
-        assert(rejects([&] { protocol.add_command("empty", Permission::Permission2, {}); }));
-        for (const Permission invalid : {static_cast<Permission>(3), static_cast<Permission>(128), static_cast<Permission>(99)})
+        assert(rejects([&] { protocol.add_command("empty", Permission::MovePlayerPieces, {}); }));
+        for (const Permission invalid : {static_cast<Permission>(3), static_cast<Permission>(256), static_cast<Permission>(99)})
         {
             assert(rejects([&] { protocol.add_command("invalid", invalid, callback); }));
         }
-        protocol.add_command("value", Permission::Permission2, callback);
-        assert(rejects([&] { protocol.add_command(" value ", Permission::Permission1, [](const CommandContext &, const Json &) { return Json(99); }); }));
+        protocol.add_command("value", Permission::MovePlayerPieces, callback);
+        assert(rejects([&] { protocol.add_command(" value ", Permission::WriteSharedSheets, [](const CommandContext &, const Json &) { return Json(99); }); }));
         assert(rejects([&] { protocol.dispatch("missing", CommandContext{"host"}, Json::object()); }));
         assert(rejects([&] { protocol.dispatch("value", CommandContext{}, Json::object()); }));
         assert(rejects([&] { protocol.dispatch("value", CommandContext{"unknown", ConnectionId{1}}, Json::object()); }));
@@ -173,8 +173,8 @@ namespace
         {
             return protocol.dispatch("test.updatePermission", context, {{"target", target}, {"flag", static_cast<std::uint64_t>(flag)}, {"enabled", enabled}});
         };
-        assert(change("player", Permission::Permission2, false) == true);
-        assert(!permissions.hasPermissions("player", Permission::Permission2));
+        assert(change("player", Permission::MovePlayerPieces, false) == true);
+        assert(!permissions.hasPermissions("player", Permission::MovePlayerPieces));
         assert(change("other-delegate", Permission::Permission5, true) == true);
         assert(rejects([&] { change("delegate", Permission::Permission5, true); }));
         assert(rejects([&] { change("host", Permission::Permission5, false); }));
@@ -182,10 +182,10 @@ namespace
         assert(rejects([&] { change("other-delegate", Permission::ChangePermissions, false); }));
         permissions.updatePermissions("host", "delegate", PermissionSet{}, Permission::ChangePermissions);
         const int before = calls;
-        assert(rejects([&] { change("player", Permission::Permission2, true); }));
+        assert(rejects([&] { change("player", Permission::MovePlayerPieces, true); }));
         assert(calls == before);
         permissions.updatePermissions("host", "delegate", Permission::ChangePermissions, PermissionSet{});
-        assert(change("player", Permission::Permission2, true) == true);
+        assert(change("player", Permission::MovePlayerPieces, true) == true);
     }
 
     void dependencyLifecycleAndRegistrationCollision()
@@ -201,7 +201,7 @@ namespace
             ServerProtocol protocol(resources);
             assert(rejects([&] { ServerProtocol duplicate(resources); }));
             int calls = 0;
-            resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "value", Permission::Permission1, [&calls, retained](const CommandContext &, const Json &)
+            resources.invoke<ServerProtocol::AddCommandSignature>("protocol.add_command", "value", Permission::WriteSharedSheets, [&calls, retained](const CommandContext &, const Json &)
             {
                 ++calls;
                 return Json(*retained);
@@ -234,7 +234,7 @@ namespace
             {
                 for (int index = 0; index < 32; ++index)
                 {
-                    protocol.add_command("nested." + std::to_string(index), Permission::Permission2, [index](const CommandContext &, const Json &) { return Json(index); });
+                    protocol.add_command("nested." + std::to_string(index), Permission::MovePlayerPieces, [index](const CommandContext &, const Json &) { return Json(index); });
                 }
                 registered = true;
             }
@@ -391,7 +391,7 @@ namespace
         PermissionManager permissions(resources, "host");
         permissions.registerUser("alice");
         int calls = 0;
-        protocol.add_command("echo", Permission::Permission2, [&calls](const CommandContext &context, const nlohmann::json &)
+        protocol.add_command("echo", Permission::MovePlayerPieces, [&calls](const CommandContext &context, const nlohmann::json &)
         {
             ++calls;
             return nlohmann::json{{"userId", *context.userId}, {"connectionId", *context.connectionId}};
@@ -431,7 +431,7 @@ namespace
             ++calls;
             return Json(context.userId.has_value());
         });
-        protocol.add_command("authenticated", Permission::Permission1, [](const auto &, const auto &) { return Json(true); });
+        protocol.add_command("authenticated", Permission::WriteSharedSheets, [](const auto &, const auto &) { return Json(true); });
         const auto pending = protocol.registerConnection();
         const auto anonymous = protocol.makeContext(pending);
         assert(!anonymous.userId && anonymous.connectionId == pending);
@@ -469,10 +469,10 @@ namespace
         protocol.add_command("no-flags", Permission::Any, [](const auto &, const auto &) { return Json(true); });
         const auto pendingWithoutPermissions = protocol.registerConnection();
         assert(rejectsWithCode(ProtocolErrorCode::Forbidden, [&] { protocol.dispatch("no-flags", protocol.makeContext(pendingWithoutPermissions), Json::object()); }));
-        for (const auto flag : {Permission::Permission1, Permission::Permission2, Permission::Permission3}) permissions.updatePermissions("host", "alice", PermissionSet{}, flag);
+        for (const auto flag : {Permission::WriteSharedSheets, Permission::MovePlayerPieces, Permission::Permission3}) permissions.updatePermissions("host", "alice", PermissionSet{}, flag);
         assert(protocol.dispatch("no-flags", protocol.makeContext(replacement), Json::object()) == true);
         assert(rejects([&] { protocol.add_command("bad-access", CommandRequirements{static_cast<CommandAccess>(99)}, [](const auto &, const auto &) { return Json(true); }); }));
-        assert(rejects([&] { protocol.add_command("public-with-flags", CommandRequirements{CommandAccess::Public, Permission::Permission1}, [](const auto &, const auto &) { return Json(true); }); }));
+        assert(rejects([&] { protocol.add_command("public-with-flags", CommandRequirements{CommandAccess::Public, Permission::WriteSharedSheets}, [](const auto &, const auto &) { return Json(true); }); }));
 
         ResourceManager missingPermissions;
         ServerProtocol incomplete(missingPermissions);
@@ -523,7 +523,7 @@ namespace
             auto enteredFuture = entered.get_future();
             std::promise<void> release;
             auto released = release.get_future().share();
-            protocol.add_command("slow", Permission::Permission2, [&](const auto &, const auto &)
+            protocol.add_command("slow", Permission::MovePlayerPieces, [&](const auto &, const auto &)
             {
                 entered.set_value();
                 if (released.wait_for(3s) != std::future_status::ready) throw std::runtime_error("test callback was not released");

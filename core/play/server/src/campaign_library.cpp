@@ -79,7 +79,7 @@ namespace golarion::play
         validateId(id);
         validateName(name);
         if (kind != LibraryEntryKind::Folder && kind != LibraryEntryKind::Sheet)
-            throw std::invalid_argument("Expected a sheet or folder; use importImage for images");
+            throw std::invalid_argument("Expected a sheet or folder; media files must be imported");
 
         const std::lock_guard lock(mutex_);
         requireFolder(entries_, parentId);
@@ -153,34 +153,41 @@ namespace golarion::play
         return resources_.invoke<PermissionManager::HasPermissionsSignature>("permissions.hasPermissions", userId, Permission::ManageLibrary);
     }
 
-    std::optional<LibraryAccess> CampaignLibrary::fileAccess(const Entry &entry, const UserId &userId, bool manages)
+    std::optional<LibraryAccess> CampaignLibrary::fileAccess(const Entry &entry, const UserId &userId, bool manages, bool readsAll, bool writesShared)
     {
         if (entry.kind == LibraryEntryKind::Folder) return std::nullopt;
         if (manages) return LibraryAccess::Write;
         const auto grant = entry.grants.find(userId);
-        if (grant != entry.grants.end()) return grant->second;
+        if (grant != entry.grants.end()) return writesShared ? grant->second : LibraryAccess::Read;
+        if (readsAll) return LibraryAccess::Read;
         return std::nullopt;
     }
 
     std::optional<LibraryAccess> CampaignLibrary::access(const UserId &userId, const std::string &entryId) const
     {
-        const bool manages = managesLibrary(userId);
+        const auto flags = resources_.invoke<PermissionManager::GetPermissionsSignature>("permissions.getPermissions", userId);
+        const bool manages = flags.hasAll(Permission::ManageLibrary);
+        const bool readsAll = flags.hasAll(Permission::ReadAllLibrary);
+        const bool writesShared = flags.hasAll(Permission::WriteSharedSheets);
         const std::lock_guard lock(mutex_);
         const auto entry = entries_.find(entryId);
         if (entry == entries_.end()) return std::nullopt;
-        return fileAccess(entry->second, userId, manages);
+        return fileAccess(entry->second, userId, manages, readsAll, writesShared);
     }
 
     CampaignLibraryView CampaignLibrary::list(const UserId &userId, std::optional<LibraryEntryKind> fileKind) const
     {
-        const bool manages = managesLibrary(userId);
+        const auto flags = resources_.invoke<PermissionManager::GetPermissionsSignature>("permissions.getPermissions", userId);
+        const bool manages = flags.hasAll(Permission::ManageLibrary);
+        const bool readsAll = flags.hasAll(Permission::ReadAllLibrary);
+        const bool writesShared = flags.hasAll(Permission::WriteSharedSheets);
         const std::lock_guard lock(mutex_);
         std::set<std::string> visibleFolders;
-        if (!manages)
+        if (!manages && !readsAll)
         {
             for (const auto &[id, entry] : entries_)
             {
-                if ((fileKind && entry.kind != *fileKind) || !fileAccess(entry, userId, false)) continue;
+                if ((fileKind && entry.kind != *fileKind) || !fileAccess(entry, userId, false, false, writesShared)) continue;
                 for (auto parent = entry.parentId; parent && visibleFolders.insert(*parent).second;)
                     parent = entries_.at(*parent).parentId;
             }
@@ -190,9 +197,10 @@ namespace golarion::play
         for (const auto &[id, entry] : entries_)
         {
             if (fileKind && entry.kind != *fileKind && entry.kind != LibraryEntryKind::Folder) continue;
-            const auto grant = fileAccess(entry, userId, manages);
-            if (grant || (entry.kind == LibraryEntryKind::Folder && (manages || visibleFolders.contains(id))))
-                view.entries.push_back({id, entry.parentId, entry.name, entry.kind, grant});
+            const auto grant = fileAccess(entry, userId, manages, readsAll, writesShared);
+            if (grant || (entry.kind == LibraryEntryKind::Folder && (manages || readsAll || visibleFolders.contains(id))))
+                view.entries.push_back({id, entry.parentId, entry.name, entry.kind, grant,
+                    entry.image ? entry.image->pixelWidth : 0, entry.image ? entry.image->pixelHeight : 0});
         }
         return view;
     }

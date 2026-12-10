@@ -7,6 +7,7 @@
 #include "golarion/play/session_view.hpp"
 #include "golarion/play/sheet_manager.hpp"
 #include "golarion/play/room_manager.hpp"
+#include "golarion/play/session_audio_manager.hpp"
 
 #include <cstdint>
 #include <filesystem>
@@ -49,5 +50,6 @@ namespace golarion::play
         CampaignLibrary campaignLibrary_;
         SheetManager sheetManager_;
         RoomManager roomManager_;
+        SessionAudioManager audioManager_;
     };
 }

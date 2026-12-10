@@ -47,10 +47,18 @@ namespace golarion::play
                 Entry entry{std::nullopt, row.at("name").get<std::string>(), kind, {}};
                 validateId(id);
                 validateName(entry.name);
-                if (row.contains("format"))
+                if (kind == LibraryEntryKind::Audio) entry.audio = AudioContent{parseAudioFormat(row.at("format").get<std::string>()), {}};
+                else if (row.contains("format"))
                 {
                     if (kind != LibraryEntryKind::Image) throw std::invalid_argument("Only library images may specify an image format");
                     entry.image = ImageContent{parseImageFormat(row.at("format").get_ref<const std::string &>()), {}};
+                    const auto path = imagePath(id, entry.image->format);
+                    if (fs::is_regular_file(fs::symlink_status(path))) {
+                        std::ifstream input(path, std::ios::binary);
+                        const auto [width, height] = readImageSize(entry.image->format, input);
+                        entry.image->pixelWidth = width;
+                        entry.image->pixelHeight = height;
+                    }
                 }
                 if (kind == LibraryEntryKind::Image && !entry.image) throw std::invalid_argument("Missing library image format");
                 if (row.contains(parentKey) && !row.at(parentKey).is_null()) entry.parentId = row.at(parentKey).get<std::string>();
@@ -70,6 +78,7 @@ namespace golarion::play
         readGroup(archive.at("folders"), LibraryEntryKind::Folder);
         readGroup(archive.at("sheets"), LibraryEntryKind::Sheet);
         if (archive.contains("images")) readGroup(archive.at("images"), LibraryEntryKind::Image);
+        if (archive.contains("audio")) readGroup(archive.at("audio"), LibraryEntryKind::Audio);
         // Parents may appear after their children. Validate the complete graph without recursion.
         for (const auto &[id, entry] : entries) requireFolder(entries, entry.parentId);
         std::set<std::string> verified;
@@ -96,11 +105,13 @@ namespace golarion::play
             Json row{{"id", id}, {"name", entry.name}};
             if (entry.parentId) row[entry.kind == LibraryEntryKind::Sheet ? "folderId" : "parentId"] = *entry.parentId;
             if (entry.image) row["format"] = imageFormatName(entry.image->format);
+            if (entry.audio) row["format"] = audioFormatName(entry.audio->format);
             for (const auto &[user, access] : entry.grants) row["access"][user] = detail::libraryAccessName(access);
             switch (entry.kind)
             {
                 case LibraryEntryKind::Sheet: archive["sheets"].push_back(std::move(row)); break;
                 case LibraryEntryKind::Folder: archive["folders"].push_back(std::move(row)); break;
+                case LibraryEntryKind::Audio: archive["audio"].push_back(std::move(row)); break;
                 case LibraryEntryKind::Image: archive["images"].push_back(std::move(row)); break;
             }
         }
@@ -118,6 +129,7 @@ namespace golarion::play
             fs::path path;
             if (entry.kind == LibraryEntryKind::Sheet) path = sheetPath(id);
             else if (entry.image) path = imagePath(id, entry.image->format);
+            else if (entry.audio) path = audioPath(id, entry.audio->format);
             else continue; // Folders have no payload.
             if (!fs::is_regular_file(fs::symlink_status(path))) throw std::runtime_error("Missing or invalid campaign library file");
             files.push_back(std::move(path));

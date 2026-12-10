@@ -252,7 +252,7 @@ namespace
 
     Json accepted(const Json &request, bool withToken = true)
     {
-        Json result{{"userId", "alice"}, {"permissions", 7}};
+        Json result{{"userId", "alice"}, {"permissions", permissionsForPreset(PermissionPreset::Player).toMask()}};
         if (withToken) result["userToken"] = "0123456789abcdef";
         return Json{{"version", 4}, {"type", "request.accepted"}, {"requestId", request.at("requestId")}, {"payload", {{"result", std::move(result)}}}};
     }
@@ -376,7 +376,7 @@ namespace
             [](auto &reply) { reply["payload"]["result"]["permissions"] = true; },
             [](auto &reply) { reply["payload"]["result"]["permissions"] = nullptr; },
             [](auto &reply) { reply["payload"]["result"]["permissions"] = Json::array(); },
-            [](auto &reply) { reply["payload"]["result"]["permissions"] = 128; },
+            [](auto &reply) { reply["payload"]["result"]["permissions"] = 256; },
             [](auto &reply) { reply["payload"]["result"]["permissions"] = std::numeric_limits<std::uint64_t>::max(); },
             [](auto &reply) { reply["payload"]["result"].erase("permissions"); },
             [](auto &reply) { reply["payload"]["result"]["userId"] = "bad id"; },
@@ -508,7 +508,7 @@ namespace
         {
             check(request.at("type") == "session.resume" && request.at("payload") == Json{{"sessionCode", "A7K2Q"}, {"userToken", "0123456789abcdef"}}, "client sent the wrong resume payload");
             auto reply = accepted(request, false);
-            reply["payload"]["result"]["permissions"] = 1;
+            reply["payload"]["result"]["permissions"] = permissionsForPreset(PermissionPreset::Spectator).toMask();
             writeBytes(socket, frame(reply));
         });
         SessionClient client;

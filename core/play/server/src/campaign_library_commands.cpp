@@ -48,7 +48,8 @@ namespace golarion::play
 
     void CampaignLibrary::registerCommands(ServerProtocol &protocol, std::function<void(const std::vector<std::string> &)> onRemoved)
     {
-        registerImageCommand(protocol);
+        registerImportCommand(protocol, LibraryEntryKind::Image);
+        registerImportCommand(protocol, LibraryEntryKind::Audio);
         protocol.add_command("library.delete", Permission::ManageLibrary, [this, &protocol, onRemoved = std::move(onRemoved)](const CommandContext &, const Json &p) {
             if (p.size() != 1 || !p.contains("id") || !p.at("id").is_string())
                 throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a library entry ID");

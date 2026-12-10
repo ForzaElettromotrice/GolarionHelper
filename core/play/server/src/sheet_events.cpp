@@ -10,6 +10,9 @@ namespace golarion::play
         flushSheetUpdates_ = std::move(flushUpdates);
     }
 
+    void ServerProtocol::setAudioProvider(RoomListProjection provider) { audioProvider_ = std::move(provider); }
+    void ServerProtocol::publishAudio() noexcept { publishLists("audio.list", audioProvider_, &Peer::lastAudio); }
+
     void ServerProtocol::setRoomListProvider(RoomListProvider provider)
     {
         const std::lock_guard lock(executionMutex_);

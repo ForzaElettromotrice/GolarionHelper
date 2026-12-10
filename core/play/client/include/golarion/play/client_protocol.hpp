@@ -31,6 +31,7 @@ namespace golarion::play
         std::shared_ptr<const SessionLibraryList> libraryListView() const;
         OpenSheetViews openSheetsView() const;
         std::shared_ptr<const SessionRoomList> roomListView() const;
+        std::shared_ptr<const AudioMix> audioView() const;
         ClientConnectionView connectionView() const;
         std::optional<PermissionSet> permissionsView() const;
         std::optional<ParticipantsSnapshot> participantsView() const;

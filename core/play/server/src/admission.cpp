@@ -96,6 +96,7 @@ namespace golarion::play
                 auto result = makeAdmissionResult(admitNewUser(connectionId, std::move(name)));
                 publishSheetLists();
                 publishRoomLists();
+                publishAudio();
                 return result;
             }
             catch (const ProtocolError &) { throw; }
@@ -112,6 +113,7 @@ namespace golarion::play
                 if (!result) throw ProtocolError(ProtocolErrorCode::InvalidUserToken, "user token is malformed or unknown");
                 publishSheetLists();
                 publishRoomLists();
+                publishAudio();
                 return makeAdmissionResult(*result);
             }
             catch (const ProtocolError &) { throw; }
