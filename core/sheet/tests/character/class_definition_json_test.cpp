@@ -31,7 +31,7 @@ int main()
             {"level": 1, "baseAttackBonus": 0, "baseSavingThrows": {"fortitude": 0, "reflex": 0, "will": 2}},
             {"level": 2, "baseAttackBonus": 1, "baseSavingThrows": {"fortitude": 0, "reflex": 0, "will": 3}}
         ],
-        "features": [{"id": "school", "name": "Scuola", "description": "Scegli una scuola.", "progression": [
+        "features": [{"id": "school", "name": "Scuola", "parameters": ["effectiveLevel"], "description": "Scegli una scuola.", "progression": [
             {"id": "school.initial", "level": 1,
              "effects": [{"id": "notice", "type": "reminder", "message": "Regola iniziale."}],
              "choices": [{"id": "school", "prompt": "Scegli una scuola", "selectionCount": 1, "blocksAdvancement": false,
@@ -46,6 +46,7 @@ int main()
     })json");
 
     const auto definition = classDefinitionFromJson(fixture);
+    assert(definition.features[0].parameters.at(0).id == "effectiveLevel");
     assert(definition.type == CharacterClassType::Wizard);
     assert(definition.hitDie == ClassHitDie::D6);
     assert(definition.classSkills.contains(SkillType::KnowledgeArcana));
@@ -65,6 +66,8 @@ int main()
         mutate(input);
         rejects([&] { (void)classDefinitionFromJson(input); });
     };
+    rejectMutation([](Json &j) { j["features"][0]["parameters"] = {"other"}; });
+    rejectMutation([](Json &j) { j["features"][0]["parameters"] = {"effectiveLevel", "effectiveLevel"}; });
     rejectMutation([](Json &j) { j["type"] = "unknown"; });
     rejectMutation([](Json &j) { j["hitDie"] = 4; });
     rejectMutation([](Json &j) { j["hitDie"] = 6.5; });

@@ -39,6 +39,8 @@ namespace
 int main()
 {
     using namespace golarion;
+    const nlohmann::json exclusion{{"id", "block"}, {"type", "bonusTypeExclusion"}, {"bonusType", "morale"}};
+    assert(effectDefinitionToJson(roundTripEffect(exclusion)) == exclusion);
     check<RoutineProgressionGrant>(AttackRoutineProgressionGrantsResource, R"({"type":"routineProgressionGrant","routineId":"base.fullAttack","slotId":"weapon","progression":{"kind":"fixed","countExpression":"1"}})");
     check<RoutineAttackBonusAdjustment>(AttackRoutineBonusAdjustmentsResource, R"({"type":"routineAttackBonusAdjustment","routineId":"base.fullAttack","slotId":"weapon","expression":"-2","requirements":[{"slotId":"weapon","requiredTag":"weapon"}]})");
     check<AttackRoutine>(AttackRoutinesResource, R"({"type":"attackRoutine","name":"Test","actionId":"attack","slots":[{"id":"main","name":"Attacco","selectionMode":"chooseOne","strikeUsage":"default","progressions":[{"kind":"fixed","countExpression":"1"}]}]})");

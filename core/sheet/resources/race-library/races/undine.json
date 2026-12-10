@@ -1,582 +1,278 @@
 {
   "id": "undine",
   "name": "Ondine",
+  "description": "L’ondine è un essere umano il cui lignaggio risale a creature provenienti dal Piano dell’Acqua. Già a prima vista si può notare l’importanza del proprio lignaggio: la carne delle ondine assomiglia infatti al colore dei laghi, dei mari e degli oceani. Indipendentemente dal fatto che abbiano nel proprio sangue il sangue dei marid o dei mephit, tutte le ondine si distinguono per il proprio lignaggio. Riconoscono le proprie differenze come doni e esplorano appieno gli aspetti soprannaturali della propria eredità unica.\nGli ondine sono una razza orgogliosa e mostra poco timore esterno. Sebbene siano gentili e un po’ giocosi tra i propri simili, si comportano con maggiore riservatezza e serietà quando sono in compagnia di persone che non appartengono alla loro razza. Hanno un eccellente controllo emotivo e riescono a passare da uno stato di calma a uno di rabbia, e viceversa, in soli pochi minuti. Anche se alcuni potrebbero definire il loro comportamento irrequieto, gli ondine sono semplicemente un po’ più melodrammatici rispetto alla maggior parte delle razze. Certo, non sono mai imprevedibili e non si arrabbiano, si eccitano o si comportano in modo emotivo senza alcuna provocazione. Come amici intimi, alcuni li trovano troppo possessivi, anche se sono anche estremamente protettivi nei confronti delle persone che amano.\nLe ondine tendono a vivere vicino all’acqua, soprattutto in climi più caldi. Anche se vivono sulla terraferma, trascorrono gran parte del tempo nell’acqua. Per questo motivo, le ondine indossano vestiti semplici, sufficienti soltanto a proteggerle dagli elementi naturali; pochi di loro indossano scarpe. Evitano di portare gioielli al collo e tengono i capelli raccolti in nodi stretti, in modo che i capelli o altri oggetti non possano distrarle durante la nuotata. Allo stesso modo, le ondine che praticano arti marziali scelgono armi che possono utilizzare sia sulla terraferma che in acqua.\nDescrizione fisica: Le ondine presentano una vasta gamma di tonalità di pelle, che vanno dal turchese pallido al blu scuro fino al verde mare. I capelli delle ondine sono lunghi e spessi, e tendono ad avere un colore simile, ma leggermente più scuro, rispetto alla loro pelle. Tutte hanno occhi blu chiarissimi. Fisicamente, le ondine assomigliano maggiormente agli esseri umani; la loro corporatura riflette la diversità umana in termini di altezza e tipo fisico. Oltre al colore della pelle, i tratti caratteristici delle ondine sono i loro orecchi simili a pinne e le mani e i piedi palmati.\nLa società degli ondine si definisce come una razza unica, in grado di produrre figli di ondine. Anche se sono in grado di intersecarsi con gli umani, tendono a vivere da sole, formando piccole comunità nascoste vicino ad acque naturali, o in alcuni casi, insediamenti galleggianti. Una comunità tipica degli ondine è guidata da un piccolo consiglio composto da membri nominati per consenso. I posti nel consiglio possono essere ricoperti per un periodo indefinito, tuttavia una comunità insoddisfatta delle prestazioni di un membro del consiglio può chiedere la sua dimissione.\nNelle comunità degli ondine, i matrimoni tra membri di famiglie diverse è molto comune; i bambini vengono cresciuti in modo collettivo. La cultura degli ondine presenta una notevole diversità regionale, influenzata dalle origini specifiche dei vari insediamenti. Va anche sottolineato che non tutti gli ondine di un determinato insediamento rivendicano la stessa origine, poiché gli ondine possono sposare altri ondine provenienti da altre comunità.\nRelazioni: Le ondine non nutrono alcun pregiudizio o discriminazione nei confronti di qualsiasi razza particolare. Le loro comunità dipendono principalmente dal commercio, il che le offre molte opportunità per interagire con una varietà di esterni e stranieri. Non hanno alcun problema nel creare quartieri all’interno delle comunità di altre razze, purché venga rispettato adeguatamente sia le ondine che i corsi d’acqua circostanti. Tuttavia, in tali casi, ogni comunità ondine fa del suo meglio per mantenere la propria autonomia.\nL’ondine si relaziona molto bene con gli elfi e gli gnomi. Spesso queste razze si dividono i compiti di protezione dei laghi e dei corsi d’acqua coperti da foreste. Allo stesso modo, interagiscono positivamente con gli umani acquatici, buoni o neutrali, condividendo molti interessi comuni. Scambiano liberamente risorse come metallo e tessuti con gli umani e i nani.\nAlleanza e religione: La maggior parte delle ondine sono neutrali. I loro principali interessi riguardano il benessere del proprio popolo, e quindi le loro preoccupazioni morali si concentrano sulla comunità e su loro stesse. Questa visione neutrale permette loro di interagire con un ampio numero di razze non appartenenti all’ordine delle ondine, con cui possono commerciare. Sebbene non siano profondamente religiose, le ondine possiedono una forte connessione spirituale sia con i propri antenati soprannaturali che con l’acqua stessa. Coloro che seguono percorsi non secolari quasi sempre venerano gli dèi dei propri antenati o dei i cui attributi riguardano l’acqua.\nAvventurieri: A volte, un ondine abbandona il proprio popolo per cercare una vita piena di avventure. Come l’acqua stessa, alcune ondine sentono il bisogno di muoversi, e l’avventura rappresenta per loro un ottimo modo per vivere lungo il cammino. Altri invece viaggiano per motivi meno nobili, e l’esilio è una punizione comune per i crimini commessi all’interno della società ondine. Senza altre opzioni, la maggior parte degli esiliati si rivolge all’avventura, sperando di trovare un nuovo posto nel mondo. La predilezione delle ondine per l’acqua le rende particolarmente brave druidi; inoltre, i maghi ondine di solito hanno discendenza acquatica.\nNomi maschili: Aven, Dharak, Ghiv, Jamash, Maakor, Ondir, Radid, Shiradahz.\nNomi femminili: Afzara, Baarah, Calah, Iryani, Maarin, Nylgune, Pari, Radabeh, Urdahna.",
   "qualities": [
     {
-      "id": "undine.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Esterno nativo. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "undine.base.2-dexterity-2-wisdom-2-strength",
+      "name": "+2 Destrezza, +2 Saggezza, -2 Forza",
+      "description": "Ondine sono perspicaci e agili, ma un po’ deboli.",
+      "sourceName": "+2 Dexterity, +2 Wisdom, -2 Strength",
+      "sourceDescription": "Undines are perceptive and agile, but somewhat weak."
     },
     {
-      "id": "undine.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "undine.base.native-outsider",
+      "name": "Esterno nativo",
+      "description": "Sono esterni con il sottotipo nativo.",
+      "sourceName": "Native Outsider",
+      "sourceDescription": "Undines are outsiders with the native subtype."
     },
     {
-      "id": "undine.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "undine.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Undines are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "undine.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
+      "id": "undine.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Undines have a base speed of 30 feet on land."
     },
     {
-      "id": "undine.languages",
+      "id": "undine.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "aquan",
-          "type": "languageGrant",
-          "languageId": "aquan"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "auran",
-            "elven",
-            "gnome",
-            "halfling",
-            "ignan",
-            "dwarven",
-            "terran"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "undine.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "bardCountersong",
-          "type": "favoredClassBonus",
-          "name": "Bardo — +1 alle prove di Controcanto contro creature acqua/acquatiche",
-          "classes": [
-            "bard"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 alle prove di Controcanto contro creature acqua/acquatiche. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 alle prove di Controcanto contro creature acqua/acquatiche. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "clericSpellResistance",
-          "type": "favoredClassBonus",
-          "name": "Chierico — +1 alle prove LI contro RI di creature acqua/acquatiche",
-          "classes": [
-            "cleric"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 alle prove LI contro RI di creature acqua/acquatiche. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 alle prove LI contro RI di creature acqua/acquatiche. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "summonerLifeLink",
-          "type": "favoredClassBonus",
-          "name": "Convocatore — +1,5 m portata Legame Vitale per eidolon con forma base acquatica",
-          "classes": [
-            "summoner"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1,5 m portata Legame Vitale per eidolon con forma base acquatica. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1,5 m portata Legame Vitale per eidolon con forma base acquatica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "druidWildEmpathy",
-          "type": "favoredClassBonus",
-          "name": "Druido — +1 Empatia Selvatica su animali/bestie magiche acquatiche",
-          "classes": [
-            "druid"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 Empatia Selvatica su animali/bestie magiche acquatiche. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 Empatia Selvatica su animali/bestie magiche acquatiche. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "wizardSpell",
-          "type": "favoredClassBonus",
-          "name": "Mago — Aggiungi al libro un incantesimo di chierico/druido/mago; se assente dalla lista mago conta un livello più alto",
-          "classes": [
-            "wizard"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "Aggiungi al libro un incantesimo di chierico/druido/mago; se assente dalla lista mago conta un livello più alto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Aggiungi al libro un incantesimo di chierico/druido/mago; se assente dalla lista mago conta un livello più alto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererUnderwater",
-          "type": "favoredClassBonus",
-          "name": "Stregone — +1 prove LI per lanciare incantesimi sott'acqua",
-          "classes": [
-            "sorcerer"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 prove LI per lanciare incantesimi sott'acqua. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 prove LI per lanciare incantesimi sott'acqua. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkGrappleAndStunning",
-          "type": "favoredClassBonus",
-          "name": "Monaco — Difesa e Attacco Stordente",
-          "classes": [
-            "monk"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 DMC contro lotta e +1/3 uso giornaliero di Attacco Stordente per selezione. La frazione degli usi resta manuale.",
-          "effects": [
-            {
-              "id": "grapple",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.grapple",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            },
-            {
-              "id": "stunning",
-              "type": "reminder",
-              "message": "Accumula1/3 uso giornaliero di Attacco Stordente per scelta; completa un uso ogni3 selezioni. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "Le ondine iniziano il gioco parlando Comune e Aquan. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Auran, Nanico, Elfico, Gnomesco, Halfling, Ignan e Terran.",
+      "sourceName": "Languages",
+      "sourceDescription": "Undines begin play speaking Common and Aquan. Undines with high Intelligence scores can choose from the following bonus languages: Auran, Dwarven, Elven, Gnome, Halfling, Ignan, and Terran."
     }
   ],
   "standardFeatures": [
     {
-      "id": "undine.darkvision",
+      "id": "undine.base.swim-speed",
+      "name": "Velocità di nuoto",
+      "description": "La velocità di nuoto è di 9 m. Possono muoversi in acqua senza effettuare prove di Nuotare e per loro Nuotare è sempre un’abilità di classe.",
+      "sourceName": "Swim Speed",
+      "sourceDescription": "Undines have a swim speed of 30 feet, can move in water without making Swim checks, and always treat Swim as a class skill."
+    },
+    {
+      "id": "undine.base.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Undines can see in the dark up to 60 feet."
     },
     {
-      "id": "undine.swim",
-      "name": "Nuotare",
-      "description": "Nuotare",
-      "effects": [
-        {
-          "id": "swim",
-          "type": "movementGrant",
-          "movementType": "swim",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false
-        },
-        {
-          "id": "swimBonus",
-          "type": "modifier",
-          "resource": "skill.swim",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        },
-        {
-          "id": "swimClass",
-          "type": "classSkillGrant",
-          "resource": "skill.swim"
-        },
-        {
-          "id": "swimRules",
-          "type": "reminder",
-          "message": "La velocità di nuoto consente movimento ordinario senza prova; regole di nuoto e prendere10 si applicano manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "undine.base.spell-like-ability",
+      "name": "Capacità magica",
+      "description": "Una volta al giorno possono usare Spinta Idraulica come capacità magica. Il livello dell’incantatore è pari al livello di personaggio.",
+      "sourceName": "Spell-Like Ability",
+      "sourceDescription": "Undines can cast hydraulic push once per day as a spell-like ability (with a caster level equal to the undine's character level)."
     },
     {
-      "id": "undine.energyResistance",
+      "id": "undine.base.energy-resistance",
       "name": "Resistenza all'Energia",
-      "description": "Resistenza all'Energia",
-      "effects": [
-        {
-          "id": "cold",
-          "type": "energyResistance",
-          "energy": "cold",
-          "expression": "5"
-        }
-      ]
+      "description": "L’ondine ha una resistenza al freddo pari a 5.",
+      "sourceName": "Energy Resistance",
+      "sourceDescription": "Undines have cold resistance 5."
     },
     {
-      "id": "undine.waterAffinity",
+      "id": "undine.base.water-affinity",
       "name": "Affinità all'Acqua",
-      "description": "Affinità all'Acqua",
-      "effects": [
-        {
-          "id": "affinity",
-          "type": "reminder",
-          "message": "Stirpe elementale acqua: Carisma effettivo+2 per magie/capacità da stregone. Dominio Acqua: LI+1 a poteri/incantesimi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "undine.spellLikeAbility",
-      "name": "Capacità Magiche",
-      "description": "Capacità Magiche",
-      "effects": [
-        {
-          "id": "spell",
-          "type": "reminder",
-          "message": "Spinta Idraulica1/giorno, LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Le stregoni ondine appartenenti alla stirpe degli elementi (acqua) considerano il proprio Carisma come 2 punti in più, per quanto riguarda tutti gli incantesimi e le abilità della classe stregone. I preti ondine appartenenti al dominio dell’Acqua utilizzano i poteri e gli incantesimi del loro dominio con un livello dell’incantatore pari a +1.",
+      "sourceName": "Water Affinity",
+      "sourceDescription": "Undine sorcerers with the elemental (water) bloodline treat their Charisma scores as 2 points higher for the purposes of all sorcerer spells and class abilities. Undine clerics with the Water domain cast their Water domain powers and spells at +1 caster level."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "undine.amphibious",
-      "name": "Anfibio",
-      "description": "Acquisisce sottotipo acquatico e capacità anfibio: respirazione in acqua e aria. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Acquisisce sottotipo acquatico e capacità anfibio: respirazione in acqua e aria. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "undine.terrainChameleon",
-      "name": "Camaleonte Ambientale",
-      "description": "Camaleonte Ambientale",
-      "effects": [
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Sott'acqua, colorazione camaleontica attiva"
-        },
-        {
-          "id": "activation",
-          "type": "reminder",
-          "message": "Azione standard per attivare la colorazione; gratuita per tornare normale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.energyResistance"
-      ]
-    },
-    {
-      "id": "undine.fleshChameleon",
-      "name": "Carnagione Camaleontica",
-      "description": "Carnagione Camaleontica",
-      "effects": [
-        {
-          "id": "disguise",
-          "type": "modifier",
-          "resource": "skill.disguise",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Apparire umano con carnagione camaleontica attiva"
-        },
-        {
-          "id": "activation",
-          "type": "reminder",
-          "message": "Azione standard per assumere carnagione umana; gratuita per ripristinarla. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.energyResistance"
-      ]
-    },
-    {
-      "id": "undine.nereidFascination",
-      "name": "Fascinazione della Nereide",
-      "description": "1/giorno azione standard: aura6 m affascina umanoidi per metà livello round(minimo1), Volontà CD10 + metà livello + Carisma nega. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno azione standard: aura6 m affascina umanoidi per metà livello round(minimo1), Volontà CD10 + metà livello + Carisma nega. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "undine.waterSense",
-      "name": "Percezione Acquatica",
-      "description": "Percezione cieca9 m per creature nella stessa massa d'acqua. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Percezione cieca9 m per creature nella stessa massa d'acqua. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.energyResistance"
-      ]
-    },
-    {
-      "id": "undine.acidBreath",
-      "name": "Soffio Acido",
-      "description": "1/giorno cono1,5 m:1d8 acido ogni2 livelli, massimo5d8; Riflessi CD10 + metà livello + Costituzione dimezza. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno cono1,5 m:1d8 acido ogni2 livelli, massimo5d8; Riflessi CD10 + metà livello + Costituzione dimezza. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "undine.oozeBreath",
-      "name": "Soffio di Melma",
-      "description": "1/giorno cono1,5 m:1d4 acido ogni2 livelli, massimo5d4; infermo3 round. Riflessi CD10 + metà livello + Costituzione dimezza e nega infermità. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno cono1,5 m:1d4 acido ogni2 livelli, massimo5d4; infermo3 round. Riflessi CD10 + metà livello + Costituzione dimezza e nega infermità. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "undine.deepsight",
+      "id": "undine.alternate.deepsight",
       "name": "Visione di Profondità",
-      "description": "Scurovisione36 m solo sott'acqua; nessuna scurovisione altrove. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione36 m solo sott'acqua; nessuna scurovisione altrove. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.darkvision"
-      ]
+      "description": "Gli occhi di alcune ondine sono particolarmente adatti alle profondità senza luce degli oceani, ma non alle ambientazioni piene d’aria. Un ondine con questo tratto razziale possiede una scurovisione di 36 m sott’acqua, ma al resto del corpo non possiede alcuna scurovisione.",
+      "sourceName": "Deepsight",
+      "sourceDescription": "The eyes of some undines are especially adapted to the lightless depths of the oceans, but not to air-filled environments. An undine with this racial trait has darkvision 120 feet when underwater, but otherwise has no darkvision at all.",
+      "replacementText": "Scurovisione",
+      "sourceReplacementText": "Darkvision"
     },
     {
-      "id": "undine.hydratedVitality",
+      "id": "undine.alternate.flesh-chameleon",
+      "name": "Carnagione Camaleontica",
+      "description": "Alcune ondine possono cambiare il loro colore per adattarsi al tono della pelle umana. Come azione standard, un’ondine con questo tratto razziale può cambiare il suo colore blu naturale per adattarsi a qualsiasi tono della pelle umana, e può tornare al suo colore naturale tramite un’azione gratuita. Questo conferisce un bonus razziale di +4 alle prove Camuffare per poter apparire umana.",
+      "sourceName": "Flesh Chameleon",
+      "sourceDescription": "Some undines can change their coloration to match human skin tones. As a standard action, an undine with this racial trait can change her natural blue hue to match any normal human skin tone, and can revert to normal as a free action. This grants a +4 racial bonus on Disguise checks to appear human.",
+      "replacementText": "Resistenza all'Energia",
+      "sourceReplacementText": "Energy Resistance"
+    },
+    {
+      "id": "undine.alternate.terrain-chameleon",
+      "name": "Camaleonte Ambientale",
+      "description": "Alcune ondine possono cambiare il proprio colore per adattarsi al paesaggio sottomarino, mescolando i colori marrone, grigio e verde per assomigliare alla kelp o ad altre piante naturali presenti nell’acqua. Come azione standard, un’ondine con questo tratto razziale può cambiare il proprio colore, ottenendo un bonus +4 nelle prove di Furtività in ambienti sottomarini. Può tornare al suo colore normale tramite un’azione gratuita.",
+      "sourceName": "Terrain Chameleon",
+      "sourceDescription": "Some undines can change their coloration to blend in with underwater terrain, mixing browns, grays, and greens to resemble kelp or other natural water plants. As a standard action, an undine with this racial trait can change her coloration, gaining a +4 bonus on Stealth checks in underwater environments. She can return to normal as a free action.",
+      "replacementText": "Resistenza all'Energia",
+      "sourceReplacementText": "Energy Resistance"
+    },
+    {
+      "id": "undine.alternate.water-sense",
+      "name": "Percezione Acquatica",
+      "description": "Le ondine dotate di questo tratto razziale sono in grado di percepire le vibrazioni presenti nell’acqua, ottenendo una percezione cieca a una distanza di 9 m rispetto alle creature che entrano in contatto con lo stesso corpo d’acqua.",
+      "sourceName": "Water Sense",
+      "sourceDescription": "Undines with this racial trait can sense vibrations in water, granting them blindsense 30 feet against creatures in contact with the same body of water.",
+      "replacementText": "Resistenza all'Energia",
+      "sourceReplacementText": "Energy Resistance"
+    },
+    {
+      "id": "undine.alternate.mostly-human",
+      "name": "Quasi umano",
+      "description": "Qualche esterno, oreade, sulis, sylph e ondine ha un aspetto molto simile a quello dei loro antenati umani; in realtà, potrebbero nemmeno rendersi conto della propria vera natura. Questi geniekin sembrano essere esseri umani, ad eccezione di alcune caratteristiche minori come il colore degli occhi, e vengono considerati sia umanoidi che esterni per tutti gli scopi (come per incantesimi che influenzano l’aspetto umano, come “charm person” o “enlarge person”). Questi geniekin non acquisiscono automaticamente la lingua elementale associata alla loro razza (ma possono sceglierla come lingua bonus se la loro Intelligenza è sufficientemente alta).",
+      "sourceName": "Mostly Human",
+      "sourceDescription": "A few ifrits, oreads, sulis, sylphs, and undines have appearances much closer to those of their human ancestors; in fact, they may not even realize their true race. Such geniekin appear to be human, save perhaps minor features like unusual eye color, and they count as humanoid (human) as well as outsider (native) for all purposes (such as humanoid-affecting spells such as charm person or enlarge person). These geniekin do not automatically gain their associated elemental language (but may select it as a bonus language if their Intelligence is high enough).",
+      "replacementText": "Linguaggi, sottotipo, tipo",
+      "sourceReplacementText": "Languages, Subtype, Type"
+    },
+    {
+      "id": "undine.alternate.acid-breath",
+      "name": "Soffio Acido",
+      "description": "Le ondine il cui retaggio extraplanare risale a un mephit dell’acqua possono usare una volta al giorno un’arma a soffio: un cono di acqua acida di 1,5 m. Infligge 1d8 danni da acido ogni due livelli del personaggio, fino a un massimo di 5d8. Un tiro salvezza su Riflessi dimezza i danni. La CD è pari a 10 + metà del livello dell’ondine + il suo modificatore di Costituzione.",
+      "sourceName": "Acid Breath",
+      "sourceDescription": "Undines whose outsider heritage can be traced to a water mephit can wield acid as a weapon. Such an undine has a breath weapon that is a 5-foot cone of acidic water usable once per day. The breath deals 1d8 points of acid damage per two character levels (maximum 5d8). A Reflex saving throw (DC 10 + 1/2 the undine's level + the undine's Constitution modifier) halves the damage.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "undine.alternate.amphibious",
+      "name": "Anfibio",
+      "description": "Alcune ondine nascono con un legame permanente con l’acqua. Le ondine che possiedono questo tratto razziale ottengono il sottotipo acquatico e una particolare qualità anfibia.",
+      "sourceName": "Amphibious",
+      "sourceDescription": "Some undines are born with a permanent bond to water. Undines with this racial trait gain the aquatic subtype and amphibious special quality.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "undine.alternate.nereid-fascination",
+      "name": "Fascinazione della Nereide",
+      "description": "Alcune ondine possono risalire le proprie origini alle Nereidi, o anche agli esterni. Una volta al giorno, tramite un’azione standard, un’ondine può creare un’aura con un raggio di 6 m; gli umanoidi che si trovano entro questo raggio diventano affascinati da lei per un numero di round pari a 1/2 del livello della personalità dell’ondine (minimo 1). I bersagli possono resistere all’effetto dell’aura con un tentativo di volontà (CD 10 + 1/2 del livello dell’ondine + il modificatore Carisma dell’ondine). Questa è una capacità soprannaturale.",
+      "sourceName": "Nereid Fascination",
+      "sourceDescription": "Some undines can trace their ancestry to nereids as well as to outsiders. Once per day as a standard action, such an undine can create a 20-foot-radius aura that causes humanoids within the aura's range to become fascinated with her for a number of rounds equal to 1/2 the undine's character level (minimum 1). Targets may resist with a Will save (DC 10 + 1/2 the undine's level + the undine's Charisma modifier). This is a supernatural ability.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "undine.alternate.ooze-breath",
+      "name": "Soffio di Melma",
+      "description": "Alcuni esterni ondine possiedono un’eredità legata ai mephit. Questi ondine dispongono di un’arma a respiro: un cono di muco lungo 1,5 m, utilizzabile una volta al giorno. Il muco infligge 1d4 punti di danno acido per ogni due livelli del personaggio (massimo 5d4), e paralizza le creature presenti nella zona per 3 round. Un tentativo riuscito Riflessi (CD 10 + 1/2 del livello dell’ondine + il modificatore Costituzione dell’ondine) riduce il danno e annulla l’effetto paralizzante.",
+      "sourceName": "Ooze Breath",
+      "sourceDescription": "Some undines' outsider heritage can be traced to ooze mephits. These undines have a breath weapon that is a 5-foot cone of slime usable once per day. The slime deals 1d4 points of acid damage per two character levels (maximum 5d4) and sickens creatures in the area for 3 rounds. A successful Reflex saving throw (DC 10 + 1/2 the undine's level + the undine's Constitution modifier) halves the damage and negates the sickened effect.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "undine.alternate.triton-magic",
+      "name": "Magia dei tritoni",
+      "description": "Alcune ondine – spesso provenienti da Outsea – discendono dai tritone, e non dai geni. Le ondine che possiedono questo tratto razziale possono utilizzare la capacità magica “Chiamare il alleato della natura” come capacità magica, ma solo per evocare un delfino.",
+      "sourceName": "Triton Magic",
+      "sourceDescription": "Some undines - often from Outsea - descend from tritons, rather than genies. Undines with this racial trait can use summon nature's ally I as a spell-like ability, but only to summon a dolphin.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "undine.alternate.hydrated-vitality",
       "name": "Vitalità Idratata",
-      "description": "Immersione completa in acqua naturale non stagnante/avvelenata: Guarigione Rapida2 per1 round, massimo2 PF/livello al giorno. Non vale in invasi artificiali. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Immersione completa in acqua naturale non stagnante/avvelenata: Guarigione Rapida2 per1 round, massimo2 PF/livello al giorno. Non vale in invasi artificiali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "undine.waterAffinity"
-      ]
+      "description": "Quando si immerge completamente in uno specchio naturale di acqua dolce, salata o salmastra, l’ondine ottiene guarigione rapida 2 per 1 round. L’acqua stagnante, avvelenata o intrappolata, per esempio in una fossa artificiale o in una borsa conservante, non attiva la capacità. L’ondine può recuperare così fino a 2 punti ferita per livello al giorno, dopodiché la capacità smette di funzionare.",
+      "sourceName": "Hydrated Vitality",
+      "sourceDescription": "An undine with this racial trait gains fast healing 2 for 1 round anytime she submerges completely within a body of natural salt water, fresh water, or brackish water. Stagnant, poisoned, or trapped water (such as an artificial pit or a bag of holding) does not activate this ability. The undine can heal up to 2 hit points per level per day with this ability, after which it ceases to function.",
+      "replacementText": "Affinità all'Acqua",
+      "sourceReplacementText": "Water Affinity"
+    }
+  ],
+  "sourceDescription": "Undines are humans who trace their ancestry to creatures from the Plane of Water. Even at first glance, one notices the potency of their ancestry, for an undine's very flesh mimics the color of lakes, seas, and oceans. Whether they have the blood of marids or water mephits as their kin, all undines define themselves through their ancestry. They perceive their individual differences as gifts and explore the supernatural aspects of their unique heritage to the fullest.\nThe undines are a proud race and show little outward fear. While good-natured and somewhat playful among their own kind, they behave with slightly more reserve and seriousness in the company of non-undines. They have excellent emotional control, and can edge their tempers from calm to raging and back again within but a few minutes. While some might dub their behavior erratic, undines are simply a bit more outwardly melodramatic than most races. Certainly, they are not moody and do not become angered, excited, or otherwise emotional without provocation. As close friends, some find them overly possessive, though they are also extremely protective of those they care about.\nUndines tend to settle near water, usually in warmer climates. Though land-dwellers, they spend a fair amount of time in the water. For this reason, most dress sparsely, wearing only enough clothing to protect themselves from the elements, and few wear shoes. They avoid wearing jewelry around their necks and keep their hair slicked back and tied into tight knots. This prevents hair or other objects from becoming a distraction or hindrance while swimming. Similarly, undines pursuing martial classes choose weapons that they can wield efficiently on land as well as in water.\nPhysical Description: Undines display a wide variation of skin tones, ranging from pale turquoise to deep blue to sea green. An undine's straight, thick hair tends to be of a similar, yet slightly darker color than her skin. All have limpid blue eyes. Physically, undines most resemble humans, and their physiques show human diversity in regard to overall height and body type. Aside from their coloration, their most racially defining traits remain their fin-like ears and webbed hands and feet.\nSociety: Undines define themselves as a unique race and are capable of producing undine offspring. While they remain able to interbreed with humans, they tend to keep to themselves, and form small, reclusive communities near bodies of water, or in some cases, floating settlements. A typical undine community lives under the guidance of a small council comprising officials appointed by consensus. Council positions can be held indefinitely, though a community unhappy with the performance of a council member can call for her resignation.\nIntermarriage in undine communities is common, with children raised communally. A fair amount of regional diversity exists in undine culture, as influenced by the specific ancestry of independent settlements. It should also be noted that not all undine in a single settlement claim the same ancestry, as undines may marry other undines from outside their own communities.\nRelations: Undines hold no biases or prejudices toward any particular races. Their communities rely primarily on trade, giving them ample opportunity to interact with a diverse range of outsiders and foreigners. They have no qualms about establishing neighborhoods within the settlements of other races, provided adequate respect is given to both the undines and any nearby bodies of water. Still, in such instances, a given undine community does what it can to retain its autonomy.\nUndines get along quite well with elves and gnomes. Often these races share protective duties over forested lakes and streams. Similarly, they interact favorably with good or neutral aquatic humanoids, sharing many common interests. They barter most freely with humans and dwarves for resources such as metal and cloth.\nAlignment and Religion: Most undines are neutral. Their principle interests lie in the welfare of their people, and thus their moral concerns focus upon the community and upon themselves. This neutral view also allows them to interact with a broad scope of non-undine races with whom they trade. While not deeply religious, undines possess a strong spiritual connection to both their supernatural ancestors and to water itself. Those who pursue non-secular paths almost always worship the gods of their ancestors or gods whose portfolios feature some aspect of water.\nAdventurers: On occasion, an undine leaves her people to seek out a life of adventure. Like water itself, some undines simply feel compelled to move, and adventuring gives them an ample excuse for living on the road. Others adventure for less wholesome reasons, and exile is a common punishment for crimes within undine society. With few other options, most exiles turn to adventuring hoping to find a new place in the world. Undines' affinity toward water makes them particularly good druids, while undine sorcerers usually have aquatic bloodlines.\nMale Names: Aven, Dharak, Ghiv, Jamash, Maakor, Ondir, Radid, Shiradahz.\nFemale Names: Afzara, Baarah, Calah, Iryani, Maarin, Nylgune, Pari, Radabeh, Urdahna.",
+  "sources": [
+    "Inner Sea Races",
+    "Advanced Race Guide",
+    "Bestiary 2",
+    "Plane-Hopper's Handbook",
+    "Wilderness Origins"
+  ],
+  "heritages": [
+    {
+      "name": "Anima di nebbia (ondine del vapore)",
+      "description": "Calme e perspicaci, le ondine si muovono nel mondo con una forza e un’azione sincera e determinata.\nAllineamento tipico: NB\nModificatori di caratteristica: +2 Cos, +2 Sag, -2 Int\nCapacità magica alternativa: Mistsouls ottengono una nebbia oscurante come capacità magica.\nAffinità razziale: questo tratto razziale funge da base per l’affinità con l’ondine, e può essere sostituito da essa. Tuttavia, questo tratto razziale è vantaggioso per i maghi che possiedono la stirpe “Dreamspun” e per i maghi che utilizzano il dominio “Repose”.\nCon spiriti gentili e menti contemplative, i Mistsouls sono attratti dagli aspetti più mistici del proprio elemento. La loro natura effimera e vaporosa permette loro di cullare gli altri in uno stato di sonnolenza, oppure di facilitare una transizione pacifica verso la vita successiva. Tendono a cercare luoghi in cui si incontrano idee e concetti politici diversi; per questo motivo, si sentono a loro agio in comunità come quella dei comuni cittadini di Brevoy.\nDal punto di vista fisico, i Mistsouls presentano caratteristiche arrotondate e movimenti eleganti e misurati. Preferiscono indossare abiti morbidi e di alta qualità, di tonalità neutre o naturali; inoltre, preferiscono utilizzare gioielli semplici, scelti per il loro valore estetico piuttosto che per il loro costo.",
+      "sourceName": "Mistsoul (Vapor Undine)",
+      "sourceDescription": "Soothing and insightful, mistsoul undines move through the world with airy resilience and earnest action.\nTypical Alignment NG\nAbility Modifiers +2 Con, +2 Wis, -2 Int\nAlternate Spell-Like Ability Mistsouls gain obscuring mist as a spell-like ability.\nMist Affinity This racial trait functions as and can be replaced as the base undine's water affinity, except it benefits sorcerers with the dreamspun bloodline and spellcasters with the Repose domain.\nWith gentle spirits and contemplative minds, mistsouls are drawn to the more mystic aspects of their element. Their ephemeral, vaporous natures can allow them to lull others into a dreamlike state, or facilitate a peaceful transition into the next life. They tend to seek out places where ideological and political struggles converge, and thus they are at home in communities like those of the common folk of Brevoy.\nPhysically, mistsouls have rounded features and graceful deliberation in their movement. They prefer soft, high-quality garments of neutral or earth tones and simple jewelry chosen for significance rather than expense."
+    },
+    {
+      "name": "Anima di brina (ondine del gelo)",
+      "description": "Ondine di Rimesoul sono distanti e arroganti, distaccate nel loro modo di pensare e riluttanti a cambiare il proprio modo di vivere.\nAllineamento tipico: LN\nModificatori di caratteristica: +2 Des, +2 Int, -2 Car\nLe capacità magiche alternative, Rimesouls, acquisiscono una sensibilità particolare, come parte delle capacità magiche.\nAffinità con il ghiaccio: questo tratto razziale funge da base per l’affinità con l’acqua dell’ondine, e può essere sostituito da essa. Tuttavia, questo tratto è vantaggioso per i maghi appartenenti alla stirpe boreale e per i maghi che utilizzano incantesimi legati al sottodominaio del ghiaccio.\nCome i loro antenati ricoperti di ghiaccio, i Rimesouls rappresentano la solidificazione del cambiamento. Hanno menti precise e ordinate, capaci di concentrarsi sui propri obiettivi. Spesso i Rimesouls preferiscono vivere in zone poco popolate, come Irrisen e Varisia. Quando vivono nelle città, scelgono di abitare in zone caratterizzate da una cultura disciplinata, come Druma e Cheliax.\nDal punto di vista dell’aspetto, i Rimesouls sono spesso di colore pallido; a volte la loro pelle è traslucida o presenta sfumature blu. I Rimesouls di solito indossano abiti semplici e sobri, che creano un’impressione di sobrietà.",
+      "sourceName": "Rimesoul (Frost Undine)",
+      "sourceDescription": "Rimesoul undines are distant and imperious, aloof in their intellect and hesitant to change their ways.\nTypical Alignment LN\nAbility Modifiers +2 Dex, +2 Int, -2 Cha\nAlternate Spell-Like Ability Rimesouls gain chill touch as a spell-like ability.\nIce Affinity This racial trait functions as and can be replaced as the base undine's water affinity, except it benefits sorcerers with the boreal bloodline and spellcasters with the Ice subdomain.\nLike their ice-coated ancestors, rimesouls represent the solidification of change. They have precise, ordered minds that take well to individual pursuits. Rimesouls often choose to live in sparsely populated areas in Irrisen and Varisia. When they do live in cities, they prefer areas of disciplined culture such as Druma and Cheliax.\nIn appearance, rimesouls are frequently pale, sometimes with translucent or blue-tinged skin. Rimesouls usually dress in crisp, understated fashions that present an impression of austerity."
+    }
+  ],
+  "favoredClassDescriptions": [
+    {
+      "name": "Bardo",
+      "description": "Aggiungi un bonus di +1 al test Intrattenere per utilizzare l’esibizione bardica contro le creature che hanno i sottotipi “acquatico” o “acqua”.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add a +1 bonus on Perform checks to use the countersong bardic performance against creatures with the aquatic or water subtypes."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiungi un bonus di +1 alle prove di livello dell’incantatore per poter lanciare incantesimi sott’acqua.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add a +1 bonus on caster level checks to cast spells underwater."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungi un bonus di +1 alle prove di livello dell’incantatore per superare la resistenza agli incantesimi delle creature appartenenti al sottotipo acquatico o idrico.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add a +1 bonus on caster level checks to overcome the spell resistance of creatures with the aquatic or water subtype."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi un bonus di +1 ai prove di “empatia” per influenzare animali e creature magiche appartenenti al sottotipo acquatico.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +1 bonus on wild empathy checks to influence animals and magical beasts with the aquatic subtype."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungi +1 al DMC del monaco quando resiste a un attacco di artiglieria, e +1/3 al numero di attacchi di stordimento che può tentare al giorno.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add +1 to the monk's CMD when resisting a grapple and +⅓ to the number of stunning attacks he can attempt per day."
+    },
+    {
+      "name": "Mago",
+      "description": "Aggiungi una magia contenuta nella lista delle magie del chierico, del druido o del mago, utilizzando il descrizione relativo all’acqua, alla libreria di magie del mago. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto di magia che il mago può evocare. Questa magia viene considerata come se avesse un livello superiore, a meno che non appaia anche nella lista delle magie del mago.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Add one spell with the water descriptor from the cleric, druid, or wizard spell list to the wizard's spellbook. This spell must be at least one level below the highest spell level the wizard can cast. This spell is treated as one level higher unless it also appears on the wizard spell list."
+    },
+    {
+      "name": "Morfico",
+      "description": "Aggiungi un bonus di +1 ai prove di “empatia” per influenzare animali e creature magiche appartenenti al sottotipo acquatico.",
+      "sourceName": "Shifter",
+      "sourceDescription": "Add a +1 bonus on wild empathy checks to influence animals and magical beasts with the aquatic subtype."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Se l’eidolon del convocatore possiede una forma acquatica, allora l’ampiezza dell’abilità “link life” del convocatore verrà aumentata di +1,5 m.",
+      "sourceName": "Summoner",
+      "sourceDescription": "If the summoner's eidolon has an aquatic base form, add +5 feet to the range of the summoner's life link ability."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 60 anni · Classe intuitiva +4d6 · Classe autodidatta +6d6 · Classe addestrata +8d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 60 years · Intuitive +4d6 · Self-Taught +6d6 · Trained +8d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 150 anni · Vecchiaia 200 anni · Età venerabile 250 anni · Età massima 250 + 6d% anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 150 years · Old 200 years · Venerable 250 years · Maximum Age 250 + 6d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 4 piedi 10 pollici · Peso base 120 libbre · Modificatore 2d10 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 4 ft. 10 in. · Base Weight 120 lbs. · Modifier 2d10 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 4 piedi 5 pollici · Peso base 85 libbre · Modificatore 2d10 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 4 ft. 5 in. · Base Weight 85 lbs. · Modifier 2d10 · Weight Modifier ×5 lbs."
     }
   ]
 }

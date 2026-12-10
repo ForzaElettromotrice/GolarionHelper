@@ -1,293 +1,105 @@
 {
   "id": "kasatha",
   "name": "Kasatha",
+  "description": "Kasathas sono una razza nomade umanoide a quattro armi da un mondo desertico che orbita un sole rosso molto oltre il sistema solare di Golarion. I kasathas di Golarion hanno una tradizione culturale di esplorazione, e quando vengono di età, lasciano il loro clan, di solito per 1 anno, poi ritornano al loro popolo con qualsiasi ricchezza o conoscenza acquisita durante i loro viaggi. Questo rituale \"tempering\" permette ai giovani adulti di subire un periodo di auto-scoperta prima di assumere le loro responsabilità per adulti.\nNessuno è sicuro di come i kasatha siano arrivati per la prima volta a Golarion – persino i kasatha hanno versioni diverse della storia. Il fatto che si trovino principalmente nelle zone selvagge e nei luoghi nascosti di Numeria suggerisce che possano avere qualche relazione con gli androidi e altre creature strane di quella terra selvaggia. Tuttavia, se ci fosse davvero del vero in questa storia, probabilmente non lo sapremo mai, a causa della natura segreta dei kasatha e della mancanza di memoria culturale.",
   "qualities": [
     {
-      "id": "kasatha.type",
-      "name": "Tipo",
-      "description": "Umanoide (kasatha).",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide (kasatha). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "kasatha.base.2-dexterity-2-wisdom",
+      "name": "+2 Destrezza, +2 Saggezza",
+      "description": "I kasatha sono agili e dotati di una percezione acuta.",
+      "sourceName": "+2 Dexterity, +2 Wisdom",
+      "sourceDescription": "Kasathas are nimble and sharply perceptive."
     },
     {
-      "id": "kasatha.size",
-      "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "kasatha.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Kasathas are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "kasatha.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "kasatha.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Kasathas have a base speed of 30 feet."
     },
     {
-      "id": "kasatha.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "kasatha.languages",
+      "id": "kasatha.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "kasatha",
-          "type": "languageGrant",
-          "languageId": "kasatha"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "draconic",
-            "gnoll",
-            "dwarven",
-            "orc",
-            "sphinx"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I kasatha iniziano il gioco parlando Comune e Kasatha. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Nanico, Draconico, Gnoll, Orchesco e Sfinge.",
+      "sourceName": "Languages",
+      "sourceDescription": "Kasathas begin play speaking Common and Kasatha. Kasathas with high Intelligence scores can choose from the following bonus languages: Dwarven, Draconic, Gnoll, Orc, and Sphinx."
     }
   ],
   "standardFeatures": [
     {
-      "id": "kasatha.defensiveTraining",
-      "name": "Addestramento Difensivo",
-      "description": "Addestramento Difensivo",
-      "effects": [
-        {
-          "id": "dodge",
-          "type": "modifier",
-          "resource": "armorClass.reflexive",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "dodge",
-          "expression": "2"
-        }
-      ]
+      "id": "kasatha.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo kasatha.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Kasathas are humanoids with the kasatha subtype."
     },
     {
-      "id": "kasatha.desertRunner",
+      "id": "kasatha.base.defensive-training",
+      "name": "Addestramento difensivo",
+      "description": "I kasatha hanno un bonus di +2 nel caso di schivare i nemici, in termini di Classe Armatura.",
+      "sourceName": "Defensive Training",
+      "sourceDescription": "Kasathas have a +2 dodge bonus to Armor Class."
+    },
+    {
+      "id": "kasatha.base.desert-runner",
       "name": "Corridore del Deserto",
-      "description": "Corridore del Deserto",
-      "effects": [
-        {
-          "id": "constitution",
-          "type": "modifier",
-          "resource": "abilityCheck.con",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Resistere a fatica, esaurimento, corsa, marcia forzata, fame, sete o clima caldo/freddo"
-        },
-        {
-          "id": "fortitude",
-          "type": "modifier",
-          "resource": "savingThrow.fortitude",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Resistere a fatica, esaurimento, corsa, marcia forzata, fame, sete o clima caldo/freddo"
-        }
-      ]
+      "description": "Il bonus razziale di una kasatha è pari a +4 nelle prove legate alla Costituzione e alla Tempra, permettendole di evitare affaticamento, esaurimento e altri effetti negativi causati da corsa, marce forzate, fame, sete, o ambienti troppo caldi o troppo freddi.",
+      "sourceName": "Desert Runner",
+      "sourceDescription": "A kasatha has a +4 racial bonus on Constitution checks and Fortitude saves to avoid fatigue, exhaustion, and other ill effects from running, forced marches, starvation, thirst, and hot or cold environments."
     },
     {
-      "id": "kasatha.desertStride",
+      "id": "kasatha.base.desert-stride",
       "name": "Andatura nel Deserto",
-      "description": "Andatura nel Deserto",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Ignora il terreno difficile non magico negli ambienti desertici. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Anche kasatha può muoversi con velocità normale attraverso terreni difficili, non magici, nei deserti.",
+      "sourceName": "Desert Stride",
+      "sourceDescription": "A kasatha moves through nonmagical difficult terrain in desert environments at normal speed."
     },
     {
-      "id": "kasatha.multiArmed",
-      "name": "Molte Braccia",
-      "description": "Molte Braccia",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Quattro braccia: una mano primaria e tre secondarie. Occupazione, equipaggiamento e combinazioni di attacchi vanno configurati manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "kasatha.stalker",
-      "name": "Predatore",
-      "description": "Predatore",
-      "effects": [
-        {
-          "id": "skill_stealth",
-          "type": "classSkillGrant",
-          "resource": "skill.stealth"
-        },
-        {
-          "id": "skill_perception",
-          "type": "classSkillGrant",
-          "resource": "skill.perception"
-        }
-      ]
-    },
-    {
-      "id": "kasatha.jumper",
+      "id": "kasatha.base.jumper",
       "name": "Saltatore",
-      "description": "Saltatore",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Per saltare è sempre considerato dotato di rincorsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Quando si provano le prove di Acrobazia per saltare, si considera che ogni kasatha abbia sempre un salto iniziale.",
+      "sourceName": "Jumper",
+      "sourceDescription": "A kasatha is always considered to have a running start when attempting Acrobatics checks to jump."
+    },
+    {
+      "id": "kasatha.base.multi-armed",
+      "name": "Braccia multiple",
+      "description": "Anche il kasatha possiede quattro braccia. Una di queste è considerata il braccio principale; le altre sono considerate “braccia secondarie”. Il kasatha può utilizzare qualsiasi braccio per scopi che richiedono l’uso di mani libere.",
+      "sourceName": "Multi-Armed",
+      "sourceDescription": "A kasatha has four arms. One hand is considered its primary hand; all others are considered off hands. It can use any of its hands for other purposes that require free hands."
+    },
+    {
+      "id": "kasatha.base.stalker",
+      "name": "Predatore furtivo",
+      "description": "Furtività e Percezione sono abilità di classe per i kasatha.",
+      "sourceName": "Stalker",
+      "sourceDescription": "Perception and Stealth are class skills for kasathas."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [
+    {
+      "id": "kasatha.alternate.stealthy",
+      "name": "Furtivo",
+      "description": "I kasatha che vivono su Golarion devono spesso fare grandi sforzi per nascondere la propria esistenza agli altri. Tali kasatha ottengono un bonus razziale di +2 nelle prove di Furtività. La Furtività è sempre considerata un’abilità di classe per loro. Questo tratto razziale sostituisce i personaggi “jumper” e “stalker”.",
+      "sourceName": "Stealthy",
+      "sourceDescription": "Kasatha living on Golarion must often take great pains to hide their existence from others. Such kasathas gain a +2 racial bonus on Stealth checks. Stealth is always a class skill for them. This racial trait replaces jumper and stalker.",
+      "replacementText": "Saltatore, Predatore furtivo",
+      "sourceReplacementText": "Jumper, Stalker"
+    }
+  ],
+  "sourceDescription": "Kasathas are a four-armed nomadic humanoid race from a desert world that orbits a red sun far beyond Golarion's own solar system. The kasathas of Golarion have a cultural tradition of exploration, and when they come of age, they leave their clan, usually for 1 year, then return to their people with any riches or knowledge acquired during their journeys. This ritual \"tempering\" allows young adults to undergo a period of self-discovery before they assume their adult responsibilities.\nNo one is quite sure how kasathas first came to Golarion - even the kasathas have differing accounts. The fact that they are primarily found in the wilds and hidden places of Numeria suggests that they have some relation to the androids and other strange beings of that savage land. Whether there is any truth to this, however, may never be known, thanks to the kasathas' secretive nature and lack of cultural memory.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 4",
+    "People of the Stars"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

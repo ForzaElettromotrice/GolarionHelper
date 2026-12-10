@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "../fixtures/advance_sheet.hpp"
 #include "../fixtures/class_definition.hpp"
 #include "golarion/persistence/json.hpp"
@@ -25,6 +26,7 @@ namespace
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     using namespace golarion;
     const auto &human = RaceDefinitionManager::instance().get("human");
     const std::string reviewMarker = "Ehi, appena hai tempo vedi di correggermi se necessario!";

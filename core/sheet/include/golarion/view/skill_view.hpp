@@ -54,5 +54,6 @@ namespace golarion
         int effectiveRanks = 0;
         std::vector<SkillRankGrantView> rankGrants{};
         bool customClassSkill = false;
+        std::vector<std::string> untrainedConditions{};
     };
 }

@@ -1,5 +1,6 @@
 #include "golarion/character/character_class.hpp"
 #include "golarion/character/feats.hpp"
+#include "golarion/character/favored_classes.hpp"
 #include "golarion/character/spellcastings.hpp"
 #include "golarion/resource/resource_manager.hpp"
 
@@ -189,6 +190,47 @@ int main()
             assert(castings.toView().castings.empty());
         }
         assert(castings.toView().castings.empty());
+    }
+    {
+        auto featureClass = definition();
+        auto &feature = featureClass.features.front();
+        feature.progression.front().effects = {ContributionEffectDefinition{"scale", "bonus", "@param.scaling + @classLevel"}};
+        rejects([&] { CharacterClass instance(resources, "scaled", featureClass); });
+        feature.parameters = {{"scaling", "Scala", "@param.base"}, {"base", "Base", "@classLevel"}};
+        const auto endpoint = featureParameterResource("scaled", feature.id, "scaling");
+        const Modifier early({.type = ModifierType::Bonus, .source = "Test", .description = "Effective level",
+            .bonusType = BonusType::Generic, .expression = "3"});
+        resources.addModifier(endpoint, early);
+        for (int attempt = 0; attempt < 2; ++attempt)
+        {
+            CharacterClass instance(resources, "scaled", featureClass);
+            assert(resources.targetValue(endpoint) == 4);
+            assert(resources.contributionTotal("bonus") == 5);
+            rejects([&] { CharacterClass duplicate(resources, "scaled", featureClass); });
+            assert(resources.targetValue(endpoint) == 4);
+        }
+        rejects([&] { resources.targetValue(endpoint); });
+        resources.removeModifier(endpoint, early.id());
+    }
+    {
+        FavoredClasses favored(resources);
+        auto tracked = definition();
+        auto &choice = tracked.features.front().progression.front().choices.front();
+        choice.trackOptionLevel = true;
+        choice.options.front().progression.front().effects = {ContributionEffectDefinition{"scale", "choice", "@param.effectiveLevel"}};
+        CharacterClass instance(resources, "scaledChoice", tracked);
+        instance.selectOption({"first", "path", "a"});
+        const auto parameter = instance.toView().features.front().parameters.at(0);
+        const Modifier extra({.type = ModifierType::Bonus, .source = "Test", .description = "Effective level",
+            .bonusType = BonusType::Generic, .expression = "2"});
+        resources.addModifier(parameter.id, extra);
+        assert(resources.contributionTotal("choice") == 3);
+        instance.unselectOption({"first", "path", "a"});
+        assert(resources.contributionTotal("choice") == 0);
+        rejects([&] { resources.targetValue(parameter.id); });
+        instance.selectOption({"first", "path", "a"});
+        assert(resources.contributionTotal("choice") == 3);
+        resources.removeModifier(parameter.id, extra.id());
     }
     return 0;
 }

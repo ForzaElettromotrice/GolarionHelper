@@ -52,6 +52,15 @@ int main()
     highestOnly.addModifier(bonus("Discendenza", BonusType::Racial, "2"));
     assert(highestOnly.calculateTotal(manager) == 6);
 
+    for (const auto *id : {"first", "second"})
+        manager.addToCollection(BonusTypeExclusionsResource, BonusTypeExclusion{id, id, BonusType::Morale});
+    highestOnly.addModifier(bonus("Rage", BonusType::Morale, "3"));
+    assert(highestOnly.calculateTotal(manager) == 6);
+    manager.removeFromCollection(BonusTypeExclusionsResource, "first");
+    assert(highestOnly.toView(manager).total == 6);
+    manager.removeFromCollection(BonusTypeExclusionsResource, "second");
+    assert(highestOnly.calculateTotal(manager) == 9);
+
     ModifierSet stacking;
     stacking.addModifier(bonus("Prima capacità", BonusType::Dodge, "1"));
     stacking.addModifier(bonus("Seconda capacità", BonusType::Dodge, "2"));

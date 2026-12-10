@@ -131,6 +131,21 @@ int main()
 
     Skill handleAnimal(SkillType::HandleAnimal);
     assert(!handleAnimal.usable(manager));
+    handleAnimal.registerResources(manager);
+    const Modifier specific({.type = ModifierType::Bonus,
+        .source = "Test", .description = "Training exception", .bonusType = BonusType::Racial, .expression = "1",
+        .condition = "Specific task"});
+    manager.addModifier("untrained.skill.handleAnimal", specific);
+    assert(!handleAnimal.usable(manager));
+    assert(!handleAnimal.usable(manager, {"Other task"}));
+    assert(handleAnimal.usable(manager, {"Specific task"}));
+    manager.removeModifier("untrained.skill.handleAnimal", specific.id());
+    const Modifier general({.type = ModifierType::Bonus,
+        .source = "Test", .description = "General training exception", .bonusType = BonusType::Racial, .expression = "1"});
+    manager.addModifier("untrained.skill.handleAnimal", general);
+    assert(handleAnimal.usable(manager) && handleAnimal.effectiveRanks(manager) == 0);
+    manager.removeModifier("untrained.skill.handleAnimal", general.id());
+    assert(!handleAnimal.usable(manager));
     handleAnimal.setRanks(1);
     assert(handleAnimal.usable(manager));
 

@@ -1,0 +1,90 @@
+{
+  "id": "syrinx",
+  "name": "Syrinx",
+  "description": "Dai nobili monasteri situati tra le scogliere e le valli montane, i membri della razza dei syrinx cercano di portare la pace in tutte le terre che si trovano all’interno del loro dominio. Essi sono studiosi eruditi e distaccati, che amano l’arte, la filosofia e le religioni misteriose, cercando di distanziarsi dalla storia di barbarie e rovina. A tal fine, cercano di sottomettere tutte le razze inferiori, soprattutto quelle senza ali. La loro cultura elitaria si basa su migliaia di individui, organizzati in una complessa gerarchia di schiavi. Direttamente sotto i syrinx vivono gli strix, una razza che essi hanno modificato magicamente nel passato per farne guerrieri e padroni di schiavi.",
+  "qualities": [
+    {
+      "id": "syrinx.base.2-wisdom-2-dexterity",
+      "name": "+2 Saggezza, -2 Destrezza",
+      "description": "Le Syrinxes sono persone riflessive e pazienti; queste caratteristiche le rendono un po’ lente nell’agire.",
+      "sourceName": "+2 Wisdom, -2 Dexterity",
+      "sourceDescription": "Syrinxes are contemplative and patient, traits that make them somewhat slow to act."
+    },
+    {
+      "id": "syrinx.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Syrinxes have a base speed of 30 feet."
+    },
+    {
+      "id": "syrinx.base.languages",
+      "name": "Linguaggi",
+      "description": "Gli syrinx iniziano il gioco parlando Syrinx. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Auran, Azlant, Celestiale, Strix e Infernale.",
+      "sourceName": "Languages",
+      "sourceDescription": "Syrinxes begin play speaking Syrinx. Syrinxes with high Intelligence scores can choose from the following bonus languages: Auran, Azlant, Celestial, Strix, and Infernal."
+    }
+  ],
+  "standardFeatures": [
+    {
+      "id": "syrinx.base.flight",
+      "name": "Volo",
+      "description": "Le Syrinxes hanno una velocità di Volare di 18 m, con una manovrabilità media.",
+      "sourceName": "Flight",
+      "sourceDescription": "Syrinxes have a fly speed of 60 feet with average maneuverability."
+    },
+    {
+      "id": "syrinx.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Syrinxes can see twice as far as humans in conditions of dim light."
+    },
+    {
+      "id": "syrinx.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Syrinxes can see in the dark up to 60 feet."
+    },
+    {
+      "id": "syrinx.base.nocturnal",
+      "name": "Notturno",
+      "description": "Le Syrinx ricevono un bonus razziale di +2 per le prove di Percezione e Furtività durante la notte.",
+      "sourceName": "Nocturnal",
+      "sourceDescription": "Syrinxes gain a +2 racial bonus on Perception and Stealth checks at night."
+    },
+    {
+      "id": "syrinx.base.pride",
+      "name": "Orgoglio",
+      "description": "Le Syrinx ricevono un bonus razziale di +2 nei tiri salvezza contro gli effetti che influenzano la mente.",
+      "sourceName": "Pride",
+      "sourceDescription": "Syrinxes receive a +2 racial bonus on saving throws against mind-affecting effects."
+    },
+    {
+      "id": "syrinx.base.speak-with-avians",
+      "name": "Parlare con gli uccelli",
+      "description": "Le Syrinx possono comunicare con tutti gli uccelli appartenenti al tipo animale, nonché con gli animali magici simili agli uccelli (come le fenice e i raganelli).",
+      "sourceName": "Speak with Avians",
+      "sourceDescription": "Syrinxes can speak with all birds of the animal creature type and bird-like magical beasts (such as phoenixes and thunderbirds)."
+    }
+  ],
+  "alternateFeatures": [
+    {
+      "id": "syrinx.alternate.oppressive",
+      "name": "Oppressivo",
+      "description": "I syrinx spesso possiedono un talento naturale per percepire come destabilizzare e opprimere altre creature. Come azione veloce, un syrinx può effettuare una prova Intuizione contro una CD pari a 10 più il Dice Vita della creatura più il modificatore Carisma della creatura, oppure 10 più il modificatore Raggirare della creatura, a seconda di quale valore sia più alto. In caso di successo, il syrinx ottiene un bonus razziale di +4 nelle prove Intimidate contro quel bersaglio, e un bonus razziale di +1 sul CD di qualsiasi effetto della paura che utilizza contro quel bersaglio. Questo tratto razziale sostituisce i tratti “Notturno” e “Pride”.",
+      "sourceName": "Oppressive",
+      "sourceDescription": "Syrinxes often have a natural talent for sensing how to unsettle and oppress other creatures. As a swift action, a syrinx can attempt a Sense Motive check against a DC of 10 + a creature's Hit Dice + its Charisma modifier or a DC of 10 + the creature's Bluff modifier, whichever is higher. On a success, syrinx gains a +4 racial bonus on Intimidate checks against that target and a +1 racial bonus to the DC of any fear effects she uses against that target. This racial trait replaces nocturnal and pride.",
+      "replacementText": "Notturno, Orgoglio",
+      "sourceReplacementText": "Nocturnal, Pride"
+    }
+  ],
+  "sourceDescription": "From lofty monastery-cities entrenched in soaring cliff sides and high mountain valleys, the syrinx seek to bring peace to all lands that fall within sight of their marbled spires. Erudite and aloof, the owl-like scholars embrace art, philosophy, and nebulous faiths, seeking to distance themselves from a history of barbarism and ruin. To this end, they seek to enslave all lesser races, especially those without wings. Their elitist culture rests upon thousands of backs in an elaborate hierarchy of slaves. Directly below the syrinx are the strix, a race they magically modified in the distant past to serve as warriors and slave masters.",
+  "sources": [
+    "Inner Sea Races",
+    "Inner Sea Bestiary"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
+}

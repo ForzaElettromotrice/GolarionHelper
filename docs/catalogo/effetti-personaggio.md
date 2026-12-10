@@ -10,6 +10,8 @@ Ogni blocco è **un effetto**, non un documento da importare. Gli esempi di test
 
 Aggiunge una componente numerica al totale. Scegli la risorsa destinataria e un tipo ammesso; la condizione è testo situazionale, non un interruttore automatico. Una penalità usa la propria convenzione di segno e non ha bonusType.
 
+Un bonus di 1 su `untrained.skill.spellcraft` rende Sapienza Magica utilizzabile senza gradi. Il campo `condition` può limitare il permesso a una prova specifica. Per tutte le Conoscenze insieme usa `untrained.skill.knowledge`. Un bonus su `languages.linguistics.extraPerRank` concede lingue aggiuntive per ogni grado investito in Linguistica.
+
 Nel blocco qui sotto, oltre a `type` e `id`, il parser richiede: `description`, `expression`, `modifierType`, `resource`.
 
 Campi del modulo: `resource` (Bersaglio; `resource`); `description` (Descrizione; `multiline`); `modifierType` (Operazione; `modifierType`); `bonusType` (Tipo di bonus; `bonusType`); `expression` (Formula; `text`); `condition` (Condizione; `text`); `skillRankBudget` (Calcolo dei gradi di abilità; `skillRankBudget`).
@@ -26,6 +28,16 @@ Campi del modulo: `resource` (Bersaglio; `resource`); `description` (Descrizione
 ```
 
 [Definizione o prova di origine](../../core/sheet/resources/race-library/races/android.json).
+
+<a id="bonusTypeExclusion"></a>
+
+### bonusTypeExclusion — Escludi un tipo di bonus
+
+Il campo `bonusType` seleziona la categoria da escludere dai totali di tutta la scheda. Il dettaglio del modificatore mostra la fonte che lo esclude. Quando viene rimossa l’ultima esclusione per quella categoria, i bonus ancora presenti tornano a contribuire.
+
+```json
+{"id": "morale", "type": "bonusTypeExclusion", "bonusType": "morale"}
+```
 
 <a id="reminder"></a>
 
@@ -52,6 +64,8 @@ Campi del modulo: `message` (Testo del promemoria; `multiline`).
 ### contribution — Contributo
 
 Alimenta una somma registrata dal sottosistema, senza categoria di bonus. Usalo per un incremento di budget o base: non per aggirare le regole di cumulo dei modificatori.
+
+Un contributo di 1 su `condition.negativeLevels.preventHitPointLoss` protegge dalla perdita di PF dovuta ai livelli negativi.
 
 Nel blocco qui sotto, oltre a `type` e `id`, il parser richiede: `expression`, `resource`.
 
@@ -151,6 +165,23 @@ Campi del modulo: `weaponId` (Arma; `text`); `weaponCategory` (Categoria di arma
 ```
 
 [Definizione o prova di origine](../../core/sheet/resources/feat-library/a/armorProficiencyLight.json).
+
+<a id="creatureTypeGrant"></a>
+
+### Tipo e sottotipo di creatura
+
+Usa `creatureTypeGrant` per il tipo e `creatureSubtypeGrant` per il sottotipo. Specifica il tipo di appartenenza anche sul sottotipo. Ogni registrazione appartiene alla fonte che la concede. La scheda la rimuove quando la fonte smette di applicarsi.
+
+Per un esterno nativo:
+
+```json
+[
+  {"id":"type","type":"creatureTypeGrant","creatureType":"outsider"},
+  {"id":"subtype","type":"creatureSubtypeGrant","creatureType":"outsider","creatureSubtype":"native"}
+]
+```
+
+Per una classificazione aggiuntiva come Umanoide (umano), imposta `classificationScope` a `countsAs` su entrambe le registrazioni. Il valore predefinito è `actual`. La distinzione appare nella sezione Razza. I singoli incantesimi e prerequisiti richiedono un controllo dedicato per utilizzare questi dati.
 
 <a id="senseGrant"></a>
 

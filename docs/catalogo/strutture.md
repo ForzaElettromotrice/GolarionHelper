@@ -229,7 +229,7 @@ Per una procedura con prerequisiti, opzioni e comportamento alla revoca vedi [Ta
 | `description` | Descrizione | testo libero |
 | `effects` | Effetti | elenco di [effetto](indice-effetti.md) |
 | `choices` | Scelte | elenco di [racialChoice](#racialchoice) |
-| `enhancement` | Potenziamento attivabile | [abilityEnhancement](#abilityenhancement) |
+| `enhancement` | Potenziamento attivabile | [racialEnhancement](#racialenhancement) |
 
 ### alternateElement
 
@@ -240,7 +240,7 @@ Per una procedura con prerequisiti, opzioni e comportamento alla revoca vedi [Ta
 | `description` | Descrizione | testo libero |
 | `effects` | Effetti | elenco di [effetto](indice-effetti.md) |
 | `choices` | Scelte | elenco di [racialChoice](#racialchoice) |
-| `enhancement` | Potenziamento attivabile | [abilityEnhancement](#abilityenhancement) |
+| `enhancement` | Potenziamento attivabile | [racialEnhancement](#racialenhancement) |
 | `replaces` | Sostituisce | elenco di `baselineId` |
 
 ### racialChoice
@@ -259,6 +259,14 @@ Per una procedura con prerequisiti, opzioni e comportamento alla revoca vedi [Ta
 | --- | --- | --- |
 | `name` | Nome | testo |
 | `id` | Identificativo | testo |
+| `effects` | Effetti | elenco di [effetto](indice-effetti.md) |
+
+### racialEnhancement
+
+| Campo JSON | Significato nel modulo | Valore |
+| --- | --- | --- |
+| `name` | Nome | testo |
+| `startsInactive` | Inizialmente disattivato | vero/falso, predefinito falso |
 | `effects` | Effetti | elenco di [effetto](indice-effetti.md) |
 
 ### abilityEnhancement

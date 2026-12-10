@@ -134,6 +134,7 @@ namespace golarion
             auto filter = std::get<FeatSlotGrantEffectDefinition>(effectDefinitionFromJson(slotJson)).filter;
             return FeatPrerequisiteAlternativeEffectDefinition{id, normalize(json.at("target").get<std::string>()), normalize(json.at("expression").get<std::string>()), std::move(filter)};
         }
+        if (type == "bonusTypeExclusion") return CollectionEffectDefinition{id, BonusTypeExclusion{id, "effect", bonusTypeFromJson(json)}};
         if (type == "modifier")
         {
             SkillRankBudgetPolicy budget = SkillRankBudgetPolicy::Included;
@@ -241,7 +242,9 @@ namespace golarion
 
             FavoredClassBonusEffectDefinition option{
                 .id = id, .name = normalize(json.at("name").get<std::string>()), .description = json.at("description").get<std::string>(),
-                .classes = std::move(classes), .selectionsPerBenefit = integer("selectionsPerBenefit", 1, 1)
+                .classes = std::move(classes), .selectionsPerBenefit = integer("selectionsPerBenefit", 1, 1),
+                .choiceGroup = optionalString(json, "choiceGroup").value_or(""),
+                .effectiveLevelChoice = optionalString(json, "effectiveLevelChoice").value_or("")
             };
             if (json.contains("replaces"))
             {
@@ -408,7 +411,7 @@ namespace golarion
                 if (!value.is_number_integer() || value <= 0 || value > std::numeric_limits<int>::max()) throw std::invalid_argument("spell usage value must be a positive integer");
                 return value.get<int>();
             };
-            SpellGrantEffectDefinition effect{id, normalize(json.at("spellId").get<std::string>()), mode};
+            SpellGrantEffectDefinition effect{id, normalize(json.at("spellId").get<std::string>()), normalize(json.at("casterLevelExpression").get<std::string>()), mode};
             if (usage.contains("capacity")) effect.capacity = positive(usage.at("capacity"));
             if (usage.contains("poolId")) effect.poolId = normalize(usage.at("poolId").get<std::string>());
             if (usage.contains("cost")) effect.cost = positive(usage.at("cost"));

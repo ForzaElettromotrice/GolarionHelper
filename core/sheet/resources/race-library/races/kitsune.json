@@ -1,489 +1,279 @@
 {
   "id": "kitsune",
   "name": "Kitsune",
+  "description": "I kitsune, o popoli delle volpi, sono esseri capabili di trasformarsi in qualsiasi forma, noti per il loro amore per il inganno e l’arte. I kitsune possiedono due forme: quella di umane donne affascinanti, con occhi incantevoli, e la loro vera forma, quella di volpi antropomorfe. Nonostante il loro carattere incline all’inganno, i kitsune apprezzano la lealtà e diventano veri compagni. Si dedicano con piacere alle arti, in particolare alle enigmi e alla narrazione, e vivono in clan ancestrali, prendendo saggezza sia dalle persone viventi che dagli spiriti.\nBrave e agili, le kitsune sono eccellenti bardi e furfanti. Non è raro che qualcuno si dedichi alla magia; mentre quelle poche nate con peli bianchi e occhi pallidi diventano solitamente oracoli.",
   "qualities": [
     {
-      "id": "kitsune.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (kitsune, mutaforma). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "kitsune.base.2-dexterity-2-charisma-2-strength",
+      "name": "+2 Destrezza, +2 Carisma, -2 Forza",
+      "description": "I kitsune sono agili e socievoli, ma tendono ad essere fisicamente deboli.",
+      "sourceName": "+2 Dexterity, +2 Charisma, -2 Strength",
+      "sourceDescription": "Kitsune are agile and companionable, but tend to be physically weak."
     },
     {
-      "id": "kitsune.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "kitsune.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Kitsune are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "kitsune.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "kitsune.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Kitsune have a base speed of 30 feet."
     },
     {
-      "id": "kitsune.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "kitsune.languages",
+      "id": "kitsune.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "sylvan",
-          "type": "languageGrant",
-          "languageId": "sylvan"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "dtang",
-            "erutaki",
-            "hallit",
-            "honLa",
-            "hwan",
-            "iobarian",
-            "kelish",
-            "minatan",
-            "minkaian",
-            "osiriani",
-            "polyglot",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "tien",
-            "varisian",
-            "varki",
-            "vudrani",
-            "common",
-            "aklo",
-            "celestial",
-            "elven",
-            "gnome",
-            "tengu"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "kitsune.lowLightVision",
-      "name": "Visione Crepuscolare",
-      "description": "Distanza visiva doppia rispetto a un umano con luce scarsa.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Distanza visiva doppia rispetto a un umano con luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "kitsune.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "bardSocial",
-          "type": "favoredClassBonus",
-          "classes": [
-            "bard"
-          ],
-          "name": "Bardo — Abilità sociali",
-          "description": "Bardo — Abilità sociali",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "skilldiplomacy",
-              "type": "modifier",
-              "resource": "skill.diplomacy",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Raccogliere informazioni"
-            },
-            {
-              "id": "skillbluff",
-              "type": "modifier",
-              "resource": "skill.bluff",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Mentire"
-            }
-          ]
-        },
-        {
-          "id": "druidAttitude",
-          "type": "favoredClassBonus",
-          "classes": [
-            "druid"
-          ],
-          "name": "Druido — Atteggiamenti",
-          "description": "Druido — Atteggiamenti",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "skilldiplomacy",
-              "type": "modifier",
-              "resource": "skill.diplomacy",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Modificare l'atteggiamento di una creatura"
-            },
-            {
-              "id": "skillintimidate",
-              "type": "modifier",
-              "resource": "skill.intimidate",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Modificare l'atteggiamento di una creatura"
-            }
-          ]
-        },
-        {
-          "id": "rogueTalent",
-          "type": "favoredClassBonus",
-          "classes": [
-            "rogue"
-          ],
-          "name": "Ladro — Dote",
-          "description": "Ladro — Dote — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 6,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Scegliere una nuova Dote da Ladro. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleWeapon",
-          "type": "favoredClassBonus",
-          "classes": [
-            "oracle"
-          ],
-          "name": "Oracolo — Competenza",
-          "description": "Oracolo — Competenza — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Ridurre di 1 la penalità di incompetenza per un'arma scelta; a zero conta come il talento di competenza da guerra/esotica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererEnchantment",
-          "type": "favoredClassBonus",
-          "classes": [
-            "sorcerer"
-          ],
-          "name": "Stregone — Ammaliamento",
-          "description": "Stregone — Ammaliamento — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Aumentare di 1 le CD degli incantesimi di ammaliamento. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I kitsune iniziano il gioco parlando Comune e Silvano. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: any human language, Aklo, Celestiale, Elfico, Gnomesco e Tengu.",
+      "sourceName": "Languages",
+      "sourceDescription": "Kitsune begin play speaking Common and Sylvan. Kitsune with high Intelligence scores can choose from the following bonus languages: any human language, Aklo, Celestial, Elven, Gnome, and Tengu."
     }
   ],
   "standardFeatures": [
     {
-      "id": "kitsune.naturalWeapons",
-      "name": "Armi Naturali",
-      "description": "Armi Naturali",
-      "effects": [
-        {
-          "id": "bite",
-          "type": "strikeGrant",
-          "name": "Morso",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "usageChannels": [
-            "bite"
-          ],
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 4
-              },
-              "types": [
-                "bludgeoning",
-                "piercing",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Morso utilizzabile solo nella forma naturale; la scheda non rileva il cambio di forma. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "kitsune.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con i sottotipi kitsune e mutaforma.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Kitsune are humanoids with the kitsune and shapechanger subtypes."
     },
     {
-      "id": "kitsune.changeShape",
-      "name": "Cambiare Forma",
-      "description": "Cambiare Forma",
-      "effects": [
-        {
-          "id": "skilldisguise",
-          "type": "modifier",
-          "resource": "skill.disguise",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "10",
-          "condition": "In forma umana per apparire umano"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Azione standard: assume una sola forma umana fissa del proprio sesso, senza limite di durata né variazioni alle caratteristiche; niente morso in tale forma. Gestione della forma manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "kitsune.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Kitsune can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "kitsune.kitsuneMagic",
-      "name": "Magia dei Kitsune",
-      "description": "+1 CD ammaliamenti; con Carisma almeno 11, Luci Danzanti 3/giorno, LI pari al livello.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+1 CD ammaliamenti; con Carisma almeno 11, Luci Danzanti 3/giorno, LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "kitsune.base.change-shape",
+      "name": "Cambiare forma",
+      "description": "Una kitsune può assumere l’aspetto di un essere umano di sesso opposto. La kitsune utilizza sempre questa abilità per assumere quel particolare aspetto. Una kitsune in forma umana non può utilizzare l’attacco con il morso, ma ottiene un bonus razziale di +10 nelle prove di Camuffare effettuate per assumere l’aspetto umano. Cambiare forma è un’azione standard. Questa abilità funge da “alter ego”, ma la kitsune non modifica i propri punteggi di caratteristica e può rimanere in questa forma per sempre.",
+      "sourceName": "Change Shape",
+      "sourceDescription": "A kitsune can assume the appearance of a specific single human form of the same sex. The kitsune always takes this specific form when she uses this ability. A kitsune in human form cannot use her bite attack, but gains a +10 racial bonus on Disguise checks made to appear human. Changing shape is a standard action. This ability otherwise functions as alter self, except that the kitsune does not adjust her ability scores and can remain in this form indefinitely."
     },
     {
-      "id": "kitsune.agile",
+      "id": "kitsune.base.agile",
       "name": "Flessuoso",
-      "description": "Flessuoso",
-      "effects": [
-        {
-          "id": "skillacrobatics",
-          "type": "modifier",
-          "resource": "skill.acrobatics",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "I kitsune ricevono un bonus razziale di +2 per le prove di Acrobazia.",
+      "sourceName": "Agile",
+      "sourceDescription": "Kitsune receive a +2 racial bonus on Acrobatics checks."
+    },
+    {
+      "id": "kitsune.base.kitsune-magic",
+      "name": "Magia dei Kitsune",
+      "description": "I kitsune aggiungono 1 ai CD di qualsiasi tira salvezza per resistere alle capacità magiche ammaliamento. Le kitsune con un punteggio di Carisma pari o superiore a 11 ottengono la seguente capacità magica: 3/ giorno – luci danzanti.",
+      "sourceName": "Kitsune Magic",
+      "sourceDescription": "Kitsune add 1 to the DCs of any saving throws to resist enchantment spells that they cast. Kitsune with a Charisma score of 11 or higher gain the following spell-like ability: 3/day-dancing lights."
+    },
+    {
+      "id": "kitsune.base.natural-weapons",
+      "name": "Armi naturali",
+      "description": "Nella sua forma naturale, una kitsune può attaccare con un morso che causa danni pari a 1d4 punti.",
+      "sourceName": "Natural Weapons",
+      "sourceDescription": "In her natural form, a kitsune has a bite attack that deals 1d4 points of damage."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "kitsune.fastShifter",
-      "name": "Cambia Forma Rapido",
-      "description": "Cambia Forma Rapido",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Cambiare Forma richiede azione di movimento, anziché standard. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "kitsune.kitsuneMagic"
-      ]
+      "id": "kitsune.alternate.keen-kitsune",
+      "name": "Kitsune perspicace",
+      "description": "Anche se sono amichevoli, le kitsune sono notoriamente intelligenti e astute, spesso molto più di quanto sembrino. Questi personaggi ottengono un bonus di +2 per Destrezza e Intelligenza, invece di un bonus per Destrezza e Carisma.",
+      "sourceName": "Keen Kitsune",
+      "sourceDescription": "Although amiable, kitsune are notoriously clever and cunning, often far more than they seem. Such characters gain a +2 bonus to Dexterity and Intelligence instead of Dexterity and Charisma.",
+      "replacementText": "Modificatori di caratteristica",
+      "sourceReplacementText": "Ability Score Modifiers"
     },
     {
-      "id": "kitsune.gregarious",
-      "name": "Socievolezza",
-      "description": "Socievolezza",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Dopo aver conquistato un individuo con Diplomazia, questi ha −2 per resistere alle prove di abilità basate su Carisma del kitsune per 24 ore. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "kitsune.agile"
-      ]
+      "id": "kitsune.alternate.gregarious-ex",
+      "name": "Socievole (Str)",
+      "description": "Anche fra i tuoi simili spicchi per la facilità con cui stringi amicizia. Quando usi con successo Diplomazia per conquistare il favore di qualcuno, per le successive 24 ore quella creatura subisce una penalità di −2 per opporsi alle tue prove di abilità basate sul Carisma.",
+      "sourceName": "Gregarious (Ex)",
+      "sourceDescription": "Even among your own kind, your gift for making friends stands out. Whenever you successfully use Diplomacy to win over an individual, that creature takes a -2 penalty to resist any of your Charisma-based skill checks for the next 24 hours.",
+      "replacementText": "Flessuoso",
+      "sourceReplacementText": "Agile"
+    },
+    {
+      "id": "kitsune.alternate.skilled",
+      "name": "Abile",
+      "description": "Alcuni kitsune si concentrano sulla diversificazione della loro abilità imposta per meglio fondersi con i loro coetanei umani. Essi guadagnano un grado di abilità supplementare al 1 ° livello e un grado di abilità aggiuntivo ogni volta che ottengono un livello.",
+      "sourceName": "Skilled",
+      "sourceDescription": "Some kitsune focus on diversifying their skill set in order to better blend in with their human peers. They gain an additional skill rank at 1st level and one additional skill rank whenever they gain a level.",
+      "replacementText": "Flessuoso, Magia dei Kitsune",
+      "sourceReplacementText": "Agile, Kitsune Magic"
+    },
+    {
+      "id": "kitsune.alternate.multilingual",
+      "name": "Poliglotta",
+      "description": "Anche se la maggior parte delle kitsune parla soltanto la lingua comune, alcune di loro imparano rapidamente altre lingue umane per avere un vantaggio quando si trovano a confrontarsi con gli esseri umani. Parlano la lingua comune, la lingua senzar, e anche la lingua della loro etnia umana. Inoltre, possono imparare qualsiasi lingua desiderino (ad eccezione delle lingue druidiche e di altre lingue segrete), purché abbiano un alto livello di Intelligenza.",
+      "sourceName": "Multilingual",
+      "sourceDescription": "Although most kitsune speak only Common, some quickly learn other human languages in order to give themselves an edge when dealing with humanity. They speak Common, Senzar, and the racial language of their human form's ethnicity, and they can learn any language they want (except Druidic and other secret languages) if they have high Intelligence scores.",
+      "replacementText": "Flessuoso, Linguaggi",
+      "sourceReplacementText": "Agile, Languages"
+    },
+    {
+      "id": "kitsune.alternate.duplicitous",
+      "name": "Doppiogiochista",
+      "description": "Molte kitsune preferiscono evitare l’attenzione che spesso attirano dai vicini umani, e cercano di convincere tutti intorno a loro che sono esseri umani. Ottengono un bonus razziale di +2 nelle prove di Raggirare e Camuffare.",
+      "sourceName": "Duplicitous",
+      "sourceDescription": "Many kitsune prefer to avoid the attention they often attract from human neighbors and attempt to convince all around them that they are human. They gain a +2 racial bonus on Bluff and Disguise checks.",
+      "replacementText": "Magia dei Kitsune",
+      "sourceReplacementText": "Kitsune Magic"
+    },
+    {
+      "id": "kitsune.alternate.fast-shifter-su",
+      "name": "Mutamento rapido (Sop)",
+      "description": "Sei nato con un talento innato per cambiare tra le vostre forme naturali. L’uso della capacità di cambiare forma a seconda della razza è considerata un’azione di movimento, e non un’azione standard.",
+      "sourceName": "Fast Shifter (Su)",
+      "sourceDescription": "You were born with an innate talent for switching between your natural forms. Using your racial change shape ability is a move action instead of a standard action.",
+      "replacementText": "Magia dei Kitsune",
+      "sourceReplacementText": "Kitsune Magic"
+    },
+    {
+      "id": "kitsune.alternate.superior-shapeshifter",
+      "name": "Mutaforma superiore",
+      "description": "Alcune kitsune dotate di talento preferiscono utilizzare la capacità di trasformarsi piuttosto che la magia, e sviluppano quel dono. Ottengono la forma di una volpe come talento bonus al primo livello, senza dover rispettare i requisiti necessari per ottenere tale forma.",
+      "sourceName": "Superior Shapeshifter",
+      "sourceDescription": "Some talented kitsune take more naturally to shapeshifting than magic, and develop that gift. They gain Fox Shape as a bonus feat at 1st level, ignoring its prerequisites.",
+      "replacementText": "Magia dei Kitsune",
+      "sourceReplacementText": "Kitsune Magic"
+    }
+  ],
+  "sourceDescription": "Kitsune, or fox folk, are vulpine shapeshifters known for their love of both trickery and art. Kitsune possess two forms: that of an attractive human of slender build with salient eyes, and their true form of an anthropomorphic fox. Despite an irrepressible penchant for deception, kitsune prize loyalty and make true companions. They delight in the arts, particularly riddles and storytelling, and settle in ancestral clans, taking their wisdom from both the living and spirits.\nQuick-witted and nimble, kitsune make excellent bards and rogues. It is not uncommon for one to pursue sorcery, while those few born with white fur and pale eyes usually become oracles.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 4",
+    "Advanced Race Guide",
+    "Dragon Empires Gazetteer",
+    "Dragon Empires Primer",
+    "Blood of the Beast",
+    "Wilderness Origins"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Arcanista",
+      "description": "Quando si utilizzano incantesimi arcanista, si determina la durata dell’incantesimo aggiungendo +1/3 al livello effettivo dell’incantatore.",
+      "sourceName": "Arcanist",
+      "sourceDescription": "When casting arcanist enchantment spells, determine the spell's duration by adding +⅓ to the effective caster level."
+    },
+    {
+      "name": "Bardo",
+      "description": "Aggiungi un +1/2 bonus su Bluff controlla mentire e su Diplomacy controlli per raccogliere informazioni.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add a +½ bonus on Bluff checks to lie and on Diplomacy checks to gather information."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi 1/3 ai tiri per i danni effettuati dal guerriero con gli attacchi con le armi contro un avversario che si trova nella sua linea di tiro o contro un avversario al quale è negato il bonus di Destrezza per il livello di difesa.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +⅓ to damage rolls the fighter makes with weapon attacks against an opponent that he is flanking or that is denied its Dexterity bonus to AC."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Riduciamo la penalità per l’incompetenza nell’uso di un’arma di 1 punto. Quando la penalità per l’incompetenza nell’uso di un’arma diventa 0 grazie a questa abilità, l’oracolo viene considerato come se possedesse il talento appropriato per l’uso dell’arma in questione.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Reduce the penalty for not being proficient with one weapon by 1. When the nonproficiency penalty for a weapon becomes 0 because of this ability, the oracle is treated as having the appropriate Martial or Exotic Weapon Proficiency feat for that weapon."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiungi +1/4 al valore CD delle magie ammaliamento.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add +¼ to the DC of enchantment spells."
+    },
+    {
+      "name": "Intrepido",
+      "description": "Aggiungi 1/4 di punto alla riserva di eleganza.",
+      "sourceName": "Swashbuckler",
+      "sourceDescription": "Increase the total number of points in the swashbuckler's panache pool by +¼."
+    },
+    {
+      "name": "Vigilante",
+      "description": "Aggiungi +1/2 al bonus legato al Camuffare fornito da “seamless guise”.",
+      "sourceName": "Vigilante",
+      "sourceDescription": "Add +½ to the Disguise bonus provided by seamless guise."
+    },
+    {
+      "name": "Cavaliere",
+      "description": "Bonus dello stendardo: +1/4.",
+      "sourceName": "Cavalier",
+      "sourceDescription": "Add +¼ to the cavalier's banner bonus."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungere un bonus di +1/2 a prove di Diplomazia e Intimidare per cambiare l’atteggiamento di una creatura.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +½ bonus on Diplomacy and Intimidate checks to change a creature's attitude."
+    },
+    {
+      "name": "Samurai",
+      "description": "Bonus dello stendardo: +1/4.",
+      "sourceName": "Samurai",
+      "sourceDescription": "Add +¼ to the samurai's banner bonus."
+    },
+    {
+      "name": "Sciamano",
+      "description": "Aggiungi una magia ammaliamento alla lista delle magie che il sciamano conosce. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto di magia che il sciamano può evocare.",
+      "sourceName": "Shaman",
+      "sourceDescription": "Add one enchantment spell from the sorcerer/wizard spell list that isn't on the shaman spell list to the list of spells the shaman knows. This spell must be at least one level below the highest spell level the shaman can cast."
+    },
+    {
+      "name": "Morfico",
+      "description": "Aggiungi +1/4 al numero di minuti che la morfico può assumere la sua forma minore ogni giorno.",
+      "sourceName": "Shifter",
+      "sourceDescription": "Add +¼ to the number of minutes the shifter can assume her minor form each day."
+    },
+    {
+      "name": "Attaccabrighe",
+      "description": "Aumentare di 1/4 il numero di volte al giorno in cui l’attaccabrighe può utilizzare la sua abilità di agilità marziale.",
+      "sourceName": "Brawler",
+      "sourceDescription": "Increase the number of times per day the brawler can use martial flexibility by ¼."
+    },
+    {
+      "name": "Mesmerista",
+      "description": "Aumentare il numero di trucchi mesmerista che un mesmerista può utilizzare al giorno di +1/3.",
+      "sourceName": "Mesmerist",
+      "sourceDescription": "Increase the number of mesmerist tricks the mesmerist can use per day by +⅓."
+    },
+    {
+      "name": "Ladro",
+      "description": "Ottieni 1/6 di una nuova dote da ladro.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Gain ⅙ of a new rogue talent."
+    },
+    {
+      "name": "Qualsiasi classe",
+      "description": "Ottenere 1/6 di un nuovo talento “Coda Magica”. Qualsiasi personaggio kitsune può scegliere questo bonus una volta raggiunto un certo livello nella propria classe preferita.",
+      "sourceName": "Any class",
+      "sourceDescription": "Gain ⅙ of a new Magical Tail feat. Any kitsune character can choose this bonus upon gaining a level in their favored class."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 15 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 15 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 32 year · Vecchiaia 50 anni · Età venerabile 65 anni · Età massima 65 + 3d12 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 32 year · Old 50 years · Venerable 65 years · Maximum Age 65 + 3d12 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 4 piedi 10 pollici · Peso base 100 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 4 ft. 10 in. · Base Weight 100 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 4 piedi 5 pollici · Peso base 85 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 4 ft. 5 in. · Base Weight 85 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
     }
   ]
 }

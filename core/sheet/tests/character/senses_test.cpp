@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/effect/effect_compiler.hpp"
 #include "golarion/effect/effect_json.hpp"
@@ -9,6 +10,7 @@
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     using namespace golarion;
     ResourceManager resources;
     Senses senses(resources);

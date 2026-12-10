@@ -47,6 +47,7 @@ namespace golarion
             std::string id;
             EffectApply apply;
             std::function<EffectCleanup(bool)> grantGroup{};
+            bool initiallyActive = true;
 
             EffectCleanup activate(ResourceManager &resources, bool active) const
             {
@@ -61,7 +62,7 @@ namespace golarion
         std::vector<const RacialElementDefinition *> activeElements(const RaceDefinition &definition, const std::vector<std::string> &alternateFeatureIds) const;
         CompiledEffects compileEffects(const RaceDefinition &definition) const;
         std::vector<std::string> desiredEffectIds(const RaceDefinition &definition, const std::vector<std::string> &alternateFeatureIds, const ChoiceSelections &choices) const;
-        void transitionEffects(const std::vector<std::string> &desiredIds, const CompiledEffects &desiredCompiledEffects, const std::vector<std::string> *savedInactiveGroups = nullptr);
+        void transitionEffects(const std::vector<std::string> &desiredIds, const CompiledEffects &desiredCompiledEffects, const RaceSaveData *savedState = nullptr);
 
         ResourceManager &resourceManager_;
         Enhancements &enhancements_;

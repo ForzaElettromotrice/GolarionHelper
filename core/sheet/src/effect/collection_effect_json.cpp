@@ -178,6 +178,15 @@ namespace golarion
             if (j.contains("weaponId")) return finish(ProficiencyGrant{id, source, text(j, "weaponId")});
             return finish(ProficiencyGrant{id, source, weaponCategoryFromId(text(j, "weaponCategory"))});
         }
+        if (type == "creatureTypeGrant" || type == "creatureSubtypeGrant")
+        {
+            const auto creature = creatureTypeFromId(text(j, "creatureType"));
+            const auto scope = classificationScopeFromId(j.value("classificationScope", "actual"));
+            if (type == "creatureSubtypeGrant")
+                return finish(CreatureSubtypeGrant{id, source, creature, creatureSubtypeFromId(text(j, "creatureSubtype")), scope});
+            if (j.contains("creatureSubtype")) throw std::invalid_argument("Unexpected subtype on creature type grant");
+            return finish(CreatureTypeGrant{id, source, creature, scope});
+        }
         if (type == "senseGrant")
         {
             std::optional<int> range;

@@ -28,6 +28,7 @@ namespace golarion
     {
         normalize(effect.id);
         normalize(effect.spellId);
+        normalize(effect.casterLevelExpression);
         switch (effect.usage)
         {
         case GrantedSpellUsage::Limited:
@@ -180,7 +181,7 @@ namespace golarion
                         resourceManager.removeFromCollection(GrantedSpells::Resource, id);
                     };
                     resourceManager.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{
-                        context.instanceId, context.source, effect.spellId, effect.usage, effect.capacity, pool, effect.cost});
+                        context.instanceId, context.source, effect.spellId, effect.casterLevelExpression, effect.usage, effect.capacity, pool, effect.cost});
                     return cleanup;
                 };
             }
@@ -340,7 +341,7 @@ namespace golarion
                 for (const auto &benefit : effect.effects) std::visit([&](const auto &value) { compileEffect(value, context); }, benefit);
                 return [effect = std::move(effect), context](ResourceManager &resources) -> EffectCleanup
                 {
-                    resources.addToCollection(FavoredClasses::OptionsResource, FavoredClassBonusOption{context.instanceId, effect.name, effect.description, effect.classes, effect.effects, effect.replaces, effect.selectionsPerBenefit, context.usagePool});
+                    resources.addToCollection(FavoredClasses::OptionsResource, FavoredClassBonusOption{context.instanceId, effect.name, effect.description, effect.classes, effect.effects, effect.replaces, effect.selectionsPerBenefit, context.usagePool, effect.choiceGroup, effect.effectiveLevelChoice});
                     return [&resources, id = context.instanceId] { resources.removeFromCollection(FavoredClasses::OptionsResource, id); };
                 };
             }

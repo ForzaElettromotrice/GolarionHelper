@@ -68,6 +68,12 @@ TestCase {
     SignalSpy { id: favoredSpy; signalName: "favoredClassRequested" }
     SignalSpy { id: dieSpy; signalName: "hitDieResultRequested" }
     SignalSpy { id: bonusSpy; signalName: "favoredBonusRequested" }
+    function test_effectiveFeatureLevel() {
+        const panel = createTemporaryObject(component, testCase, {classes: fixture(), width: 800});
+        const entry = {features: [{name: "Controcanto", parameters: [{name:"Livello effettivo", value:11}, {name:"Danni", value:3}],
+            acquisitions: [{active: true, level: 1}]}]};
+        compare(panel.levelText(panel.activeFeatures(entry)[0]), "Livello 1 · Livello effettivo 11 · Danni 3");
+    }
     function test_favoredBonuses() {
         const snapshot = fixture();
         snapshot.favoredClasses = {classes: [{type: 6, favored: true,
@@ -92,6 +98,24 @@ TestCase {
         compare(Array.from(bonusSpy.signalArguments[0]), [6, 3, "both"]);
         compare(findChild(panel, "favoredBonus_6_3").text, "+");
         compare(JSON.stringify(snapshot), original);
+    }
+    function test_namedBonusChoice() {
+        const snapshot = fixture();
+        const group = "Bardo — Esibizione bardica";
+        snapshot.favoredClasses = {classes: [{type: 6, favored: true, options: [
+            {id: "courage", name: "Ispirare Coraggio", choiceGroup: group, available: true},
+            {id: "song", name: "Controcanto", choiceGroup: group, available: true}
+        ]}]};
+        const panel = createTemporaryObject(component, testCase, {classes: snapshot, width: 800});
+        bonusSpy.target = panel; bonusSpy.clear();
+        panel.editBonus(6, 1);
+        tryCompare(panel.bonusPopup, "opened", true);
+        compare(panel.bonusPopup.choices.length, 1);
+        mouseClick(findChild(panel.bonusPopup.contentItem, "favoredBonusGroup_" + group));
+        compare(bonusSpy.count, 0);
+        compare(panel.bonusPopup.choices.map(option => option.name), ["Controcanto", "Ispirare Coraggio"]);
+        mouseClick(findChild(panel.bonusPopup.contentItem, "favoredBonusOption_song"));
+        compare(Array.from(bonusSpy.signalArguments[0]), [6, 1, "song"]);
     }
     function test_favoredStarAndHitDice() {
         const snapshot = fixture();

@@ -1,487 +1,253 @@
 {
   "id": "grippli",
   "name": "Grippli",
+  "description": "Gripplis si erge appena sopra i 0,6 m e ha la pelle verde-e-brown orticata. La maggior parte dei gripplis sono raccoglitori primitivi cacciatori, che vivono su grandi insetti e pesci trovati vicino alle loro case alberate, e sono incerti su eventi al di fuori delle loro paludi. Il raro grippli che lascia la sicurezza della palude tende ad essere un ranger o alchimista che cerca di commerciare per metalli e gemme.",
   "qualities": [
     {
-      "id": "grippli.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (grippli). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "grippli.base.2-dexterity-2-wisdom-2-strength",
+      "name": "+2 Destrezza, +2 Saggezza, -2 Forza",
+      "description": "Grippli sono agili e attenti, ma hanno un aspetto esile e fragile.",
+      "sourceName": "+2 Dexterity, +2 Wisdom, -2 Strength",
+      "sourceDescription": "Gripplis are nimble and alert, but spindly."
     },
     {
-      "id": "grippli.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "grippli.base.small",
+      "name": "Taglia Piccola",
+      "description": "La taglia Piccola conferisce un bonus di taglia di +1 alla CA e ai tiri per colpire, una penalità di −1 alle prove di manovra in combattimento e alla DMC e un bonus di taglia di +4 alle prove di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Gripplis are Small creatures and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "grippli.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "grippli.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Gripplis have a base speed of 30 feet."
     },
     {
-      "id": "grippli.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "grippli.languages",
+      "id": "grippli.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "grippli",
-          "type": "languageGrant",
-          "languageId": "grippli"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "boggard",
-            "draconic",
-            "elven",
-            "gnome",
-            "goblin",
-            "sylvan"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "grippli.darkvision",
-      "name": "Scurovisione",
-      "description": "Scurovisione 18 m.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "grippli.climbSpeed",
-      "name": "Velocità di Scalare",
-      "description": "Velocità di Scalare",
-      "effects": [
-        {
-          "id": "climb",
-          "type": "movementGrant",
-          "movementType": "climb",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false
-        },
-        {
-          "id": "skillclimb",
-          "type": "modifier",
-          "resource": "skill.climb",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scalata: prendere 10 anche sotto minaccia; conserva Destrezza alla CA. Gestire manualmente pareti, cadute e scalata accelerata. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "grippli.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "alchemistToxicSkin",
-          "type": "favoredClassBonus",
-          "classes": [
-            "alchemist"
-          ],
-          "name": "Alchimista — Pelle Tossica",
-          "description": "Alchimista — Pelle Tossica — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un uso/giorno aggiuntivo di Pelle Tossica, se posseduta. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "druidConcentration",
-          "type": "favoredClassBonus",
-          "classes": [
-            "druid"
-          ],
-          "name": "Druido — Concentrazione",
-          "description": "Druido — Concentrazione — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 Concentrazione; raddoppiare in foresta o palude. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "roguePerception",
-          "type": "favoredClassBonus",
-          "classes": [
-            "rogue"
-          ],
-          "name": "Ladro — Percezione",
-          "description": "Ladro — Percezione",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "skillperception",
-              "type": "modifier",
-              "resource": "skill.perception",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Foresta o palude"
-            }
-          ]
-        },
-        {
-          "id": "gunslingerDeeds",
-          "type": "favoredClassBonus",
-          "classes": [
-            "gunslinger"
-          ],
-          "name": "Pistolero — Gesta",
-          "description": "Pistolero — Gesta",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "attackall",
-              "type": "modifier",
-              "resource": "attack.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Colpo di Utilità o Colpo Letale"
-            }
-          ]
-        },
-        {
-          "id": "rangerSwim",
-          "type": "favoredClassBonus",
-          "classes": [
-            "ranger"
-          ],
-          "name": "Ranger — Nuotare",
-          "description": "Nuotare +1; movimento alla soglia gestito manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "skillswim",
-              "type": "modifier",
-              "resource": "skill.swim",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "racial",
-              "expression": "1"
-            },
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Al raggiungimento di +8 da questa opzione, aggiungere velocità di nuoto 4,5 m senza un altro +8 alla prova. Soglia e movimento manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I grippli iniziano il gioco parlando Comune e Grippli. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Boggard, Draconico, Elfico, Gnomesco, Goblin e Silvano.",
+      "sourceName": "Languages",
+      "sourceDescription": "Gripplis begin play speaking Common and Grippli. Gripplis with high Intelligence scores can choose from the following bonus languages: Boggard, Draconic, Elven, Gnome, Goblin, and Sylvan."
     }
   ],
   "standardFeatures": [
     {
-      "id": "grippli.swampStride",
-      "name": "Andatura nelle Paludi",
-      "description": "Ignora terreno difficile non magico nelle paludi.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Ignora terreno difficile non magico nelle paludi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "grippli.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo grippli.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Gripplis are humanoids with the grippli subtype."
     },
     {
-      "id": "grippli.weaponFamiliarity",
-      "name": "Familiarità nelle Armi",
-      "description": "Competenza nelle reti.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Competenza nelle reti. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "grippli.base.natural-climber",
+      "name": "Scalatore Naturale",
+      "description": "La velocità di scalare è di 6 m.",
+      "sourceName": "Natural Climber",
+      "sourceDescription": "Gripplis have a climb speed of 20 feet."
     },
     {
-      "id": "grippli.camouflage",
+      "id": "grippli.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Gripplis can see in the dark up to 60 feet."
+    },
+    {
+      "id": "grippli.base.camouflage",
       "name": "Mimetismo",
-      "description": "Mimetismo",
-      "effects": [
-        {
-          "id": "skillstealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Area boscosa o paludosa"
-        }
-      ]
+      "description": "I Furtività ricevono un bonus razziale +4 per le prove di Furtività nei luoghi paludosi e nelle aree boschive.",
+      "sourceName": "Camouflage",
+      "sourceDescription": "Gripplis receive a +4 racial bonus on Stealth checks in marshes and forested areas."
+    },
+    {
+      "id": "grippli.base.swamp-stride",
+      "name": "Andatura nelle Paludi",
+      "description": "Un grippli può muoversi attraverso terreni difficili alla sua velocità normale, anche all’interno di una palude. Il terreno, modificato magicamente, influisce normalmente sul comportamento del grippli.",
+      "sourceName": "Swamp Stride",
+      "sourceDescription": "A grippli can move through difficult terrain at its normal speed while within a swamp. Magically altered terrain affects a grippli normally."
+    },
+    {
+      "id": "grippli.base.weapon-familiarity",
+      "name": "Familiarità nelle Armi",
+      "description": "Grippli sono esperti nell’uso delle reti.",
+      "sourceName": "Weapon Familiarity",
+      "sourceDescription": "Gripplis are proficient with nets."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "grippli.toxicSkin",
-      "name": "Pelle Tossica",
-      "description": "Pelle Tossica",
-      "effects": [
-        {
-          "id": "ownGrippliPoison",
-          "type": "immunity",
-          "targetId": "ownGrippliPoison",
-          "name": "Proprio veleno di grippli"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno: veleno con azione veloce su arma/contatto o standard sul corpo contro il primo colpo naturale/senz'armi. Dura 1 ora; Tempra CD 10 + metà DV + Cos, 1d2 Des/round per 6 round, cura 1 TS. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "grippli.swampStride",
-        "grippli.camouflage"
-      ]
-    },
-    {
-      "id": "grippli.glider",
-      "name": "Planatore",
-      "description": "Planatore",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Caduta considerata dimezzata; spostamento orizzontale fino a metà discesa. Non funziona con armatura/carico pesante o impossibilità di reagire. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "grippli.swampStride"
-      ]
-    },
-    {
-      "id": "grippli.princely",
-      "name": "Principesco",
-      "description": "Principesco",
-      "effects": [
-        {
-          "id": "skilldiplomacy",
-          "type": "modifier",
-          "resource": "skill.diplomacy",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "skillintimidate",
-          "type": "modifier",
-          "resource": "skill.intimidate",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Competenza nello stocco. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "grippli.swampStride",
-        "grippli.weaponFamiliarity"
-      ]
-    },
-    {
-      "id": "grippli.jumper",
+      "id": "grippli.alternate.jumper",
       "name": "Saltatore",
-      "description": "Saltatore",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Per Saltare è sempre considerato con rincorsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "grippli.camouflage"
-      ]
+      "description": "Con questa caratteristica, i personaggi dotati di grippli sono sempre considerati in grado di partire con un salto più veloce, quando eseguono i movimenti Acrobazia.",
+      "sourceName": "Jumper",
+      "sourceDescription": "Gripplis with this trait are always considered to have a running start when making Acrobatics checks to jump.",
+      "replacementText": "Mimetismo",
+      "sourceReplacementText": "Camouflage"
+    },
+    {
+      "id": "grippli.alternate.glider",
+      "name": "Planatore",
+      "description": "I corpi aerodinamici dei grippli e le strutture rigide tra le dita permettono a un grippli in caduta di considerare la distanza percorsa come la metà della distanza effettiva. Il grippli può controllare la propria direzione durante la caduta, muovendosi orizzontalmente fino a una distanza pari alla metà della distanza verticale percorsa. Tuttavia, il grippli non può utilizzare questa capacità se indossa un’armatura pesante, trasporta un carico ingombrante, o se è incapace di reagire alla caduta (ad esempio, se è impotente).",
+      "sourceName": "Glider",
+      "sourceDescription": "Gripplis' aerodynamic bodies and thick webbing between the toes enable a falling grippli to treat the distance fallen as half the actual distance. The grippli can steer himself while falling, moving horizontally up to a number of feet equal to half the vertical distance fallen. The grippli cannot use this trait if it is wearing heavy armor, is carrying a heavy load, or is unable to react to the fall (such as being helpless).",
+      "replacementText": "Andatura nelle Paludi",
+      "sourceReplacementText": "Swamp Stride"
+    },
+    {
+      "id": "grippli.alternate.toxic-skin-ex",
+      "name": "Pelle tossica (Str)",
+      "description": "Una volta al giorno, tramite azione veloce, il grippli può creare un veleno che può essere applicato a un’arma o distribuito attraverso un attacco fisico. In alternativa, il grippli può spalmare il veleno sul proprio corpo, tramite azione standard, influenzando la prima creatura che lo colpisce con un attacco non armato o con un’arma naturale. Il veleno perde la sua efficacia dopo 1 ora. Il grippli è immune al proprio veleno.\nGrippli Veleno\nInserisci “Skin” o “Contatto con l’arma” o “Infortunio”.\nSalvare il forte di CD 10 + il 1/2 dei punti DV dei grippli + il loro modificatore di abilità\nInizio immediato\nFrequenza: 1 volta per 6 round.\nEffetto: danno fisico di 1d2 punti.\nCure 1 salvare",
+      "sourceName": "Toxic Skin (Ex)",
+      "sourceDescription": "Once per day as a swift action, a grippli can create a poison that can be applied to a weapon or delivered as a touch attack. Alternatively, the grippli can smear the poison on its own body as a standard action, affecting the first creature to hit it with an unarmed strike or natural weapon. The poison loses its potency after 1 hour. The grippli is immune to its own poison.\nGrippli Poison\nType Skin or weapon-contact or injury\nSave DC Fort 10 + 1/2 the grippli's HD + their Con modifier\nOnset immediate\nFrequency 1/round for 6 rounds\nEffect 1d2 Dex damage\nCure 1 save",
+      "replacementText": "Andatura nelle Paludi, Mimetismo",
+      "sourceReplacementText": "Swamp Stride, Camouflage"
+    },
+    {
+      "id": "grippli.alternate.defensive-training",
+      "name": "Addestramento difensivo",
+      "description": "Grippli di Golarion, comuni nella giungla di Valashmai, vivono spesso vicino a animali molto grandi e creature pericolose. Devono imparare a evitarle per poter sopravvivere. Questi grippli ottengono un bonus di +2 nel di schivare contro animali di grandi dimensioni e creature magiche.",
+      "sourceName": "Defensive Training",
+      "sourceDescription": "Gripplis of Golarion, common in the Valashmai Jungle, often live in close proximity to very large animals and dangerous creatures they must learn to avoid in order to survive. They gain a +2 dodge bonus to AC against Large or larger animals and magical beasts.",
+      "replacementText": "Andatura nelle Paludi, Familiarità nelle Armi",
+      "sourceReplacementText": "Swamp Stride, Weapon Familiarity"
+    },
+    {
+      "id": "grippli.alternate.princely",
+      "name": "Principesco",
+      "description": "Grippli acquisisce abilità con gli spade razziali, oltre a un bonus razziale di +2 nelle prove di Diplomazia e Intimidate.",
+      "sourceName": "Princely",
+      "sourceDescription": "The grippli gains proficiency with rapiers and a +2 racial bonus on Diplomacy and Intimidate checks.",
+      "replacementText": "Andatura nelle Paludi, Familiarità nelle Armi",
+      "sourceReplacementText": "Swamp Stride, Weapon Familiarity"
+    }
+  ],
+  "sourceDescription": "Gripplis stand just over 2 feet tall and have mottled green-and-brown skin. Most gripplis are primitive hunter gatherers, living on large insects and fish found near their treetop homes, and are unconcerned about events outside their swamps. The rare grippli who leaves the safety of the swamp tends to be a ranger or alchemist seeking to trade for metals and gems.",
+  "sources": [
+    "Inner Sea Races",
+    "Advanced Race Guide",
+    "Bestiary 2",
+    "Blood of the Beast",
+    "Wilderness Origins"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Aggiungere +1/4 al numero di utilizzi tossici della pelle al giorno.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add +¼ to the number of toxic skin uses per day."
+    },
+    {
+      "name": "Bardo",
+      "description": "Aggiungete 1,5 m alla portata di un’esibizione bardica.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add 5 feet to the range of one bardic performance."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungere una magia con descrizioni legate al veleno o all’acqua, presenti nella lista delle magie del druido. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto che l’oracolo può lanciare. La magia viene considerata come avendo un livello superiore, a meno che non sia già presente nella lista delle magie dell’oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add one spell known with the poison or water descriptor from the druid spell list . This spell must be at least one level below the highest spell level the oracle can cast. The spell is treated as being one level higher, unless it is also on the oracle spell list."
+    },
+    {
+      "name": "Scaldo",
+      "description": "Aggiungi 1 round giornaliero di canto furioso.",
+      "sourceName": "Skald",
+      "sourceDescription": "Increase the skald's total number of raging song rounds per day by 1."
+    },
+    {
+      "name": "Predatore",
+      "description": "Aggiungi +1/3 al danno causato dal predatore con armi di osso (massimo +4).",
+      "sourceName": "Slayer",
+      "sourceDescription": "Add +⅓ to the damage the slayer deals with bone weapons (maximum +4)."
+    },
+    {
+      "name": "Intrepido",
+      "description": "Quando si utilizza il “derring-do deed”, si aggiunge +1/2 ai prove di intrepido Acrobazia, Scalare, Artista della Fuga, Volare, Montare e Nuotare dell’intrepido.",
+      "sourceName": "Swashbuckler",
+      "sourceDescription": "Add +½ to the swashbuckler's Acrobatics, Climb, Escape Artist, Fly, Ride, and Swim checks when using the derring-do deed."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi un bonus del 1/2 alle prove di concentrazione. Questo bonus aumenta di due volte in ambienti come foreste o paludi.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +½ bonus on concentration checks. This bonus doubles in a forest or swamp terrain."
+    },
+    {
+      "name": "Medium",
+      "description": "Aggiungi +1/4 al bonus legato ai prove, quando il medium utilizza la capacità di “Spirit Surge”.",
+      "sourceName": "Medium",
+      "sourceDescription": "Add +¼ to the bonus on checks when the medium uses the spirit surge ability."
+    },
+    {
+      "name": "Sciamano",
+      "description": "Aggiungi agli incantesimi conosciuti come sciamano un incantesimo della lista da druido assente dalla lista da sciamano. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come sciamano.",
+      "sourceName": "Shaman",
+      "sourceDescription": "Add one spell from the druid spell list that isn't on the shaman spell list to the list of spells the shaman knows. This spell must be at least one level below the highest spell level the shaman can cast."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi +1/3 alla CD del tiro salvezza contro il veleno del famiglio del fattucchiere.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add +⅓ to the saving throw DC to resist the poison of the witch's familiar."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi un bonus razziale di +1 alle prove di Nuotare. Quando questo bonus raggiunge +8, il ranger ottiene una velocità di nuoto di 4,5 m (questo bonus non conferisce al ranger un altro bonus razziale di +8 alle prove di Nuotare).",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add a +1 racial bonus on Swim skill checks. When this bonus reaches +8, the ranger gains a swim speed of 15 feet (this does not grant the ranger another +8 racial bonus on Swim checks)."
+    },
+    {
+      "name": "Morfico",
+      "description": "Aggiungi un bonus di +1 ai test di Sopravvivenza per poter seguire le tracce nei pantani.",
+      "sourceName": "Shifter",
+      "sourceDescription": "Add a +1 bonus on Survival checks to follow tracks through swamps."
+    },
+    {
+      "name": "Pistolero",
+      "description": "Quando si effettua un tiro utilitario o un tiro “dead shot”, si ottiene un bonus di +1/4 ai tiri per colpire.",
+      "sourceName": "Gunslinger",
+      "sourceDescription": "Add a +¼ bonus on attack rolls when making a utility shot or a dead shot."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Aggiungi +⅕ al bonus di armatura fornito dall’armatura di pelle o dall’armatura di ossa indossata dal barbaro (massimo +3).",
+      "sourceName": "Barbarian",
+      "sourceDescription": "Add +⅕ to the armor bonus granted by hide armor or bone armor the barbarian wears (maximum +3)."
+    },
+    {
+      "name": "Ladro",
+      "description": "Durante il soggiorno in una foresta o in un pantano, si ottiene un bonus di +1/2 al test di Percezione.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +½ bonus on Perception checks while in a forest or swamp."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 12 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 12 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 20 anni · Vecchiaia 30 anni · Età venerabile 40 anni · Età massima 40 + 1d20 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 20 years · Old 30 years · Venerable 40 years · Maximum Age 40 + 1d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 1 piedi 7 pollici · Peso base 25 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 1 ft. 7 in. · Base Weight 25 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 1 piedi 5 pollici · Peso base 20 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 1 ft. 5 in. · Base Weight 20 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
     }
   ]
 }

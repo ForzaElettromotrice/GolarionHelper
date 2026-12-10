@@ -1,482 +1,93 @@
 {
   "id": "reptoid",
   "name": "Rettiloide",
+  "description": "I rettiloidi sono rettili bipedi che provengono da un altro pianeta, forse persino da un altro piano. Rifiutano di rivelare le proprie origini agli umanoidi, anche sotto costrizione. Assumono le sembianze di altri popoli per occupare posizioni di potere e preparare di nascosto un’invasione dal loro mondo. Persino chi conosce la loro presenza fatica a distinguere gli infiltrati. Molti rettiloidi usano l’ammaliamento e la magia psichica per occultare gli inganni e assicurarsi l’acquiescenza, talvolta persino la complicità, dei loro futuri sudditi.",
   "qualities": [
     {
-      "id": "reptoid.type",
-      "name": "Tipo",
-      "description": "Il rettiloide è un umanoide di origine aliena con la capacità di cambiare forma. I suoi sottotipi sono mutaforma e rettile.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide (mutaforma, rettile). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "reptoid.base.2-strength-2-charisma-2-dexterity",
+      "name": "+2 Forza, +2 Carisma, -2 Destrezza",
+      "description": "I rettiloidi sono sia manipolatori che forti, ma i loro movimenti sono deliberati.",
+      "sourceName": "+2 Strength, +2 Charisma, -2 Dexterity",
+      "sourceDescription": "Reptoids are both manipulative and strong, but they're deliberate in their movements."
     },
     {
-      "id": "reptoid.size",
-      "name": "Taglia",
-      "description": "Come creature Medie, i rettiloidi non hanno bonus o penalità derivanti dalla loro Taglia.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "reptoid.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Reptoids are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "reptoid.baseSpeed",
-      "name": "Velocità",
-      "description": "I rettiloidi hanno una velocità base sul terreno di 9 metri.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "reptoid.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Reptoids have a base speed of 30 feet."
     },
     {
-      "id": "reptoid.abilityScores",
-      "name": "Caratteristiche",
-      "description": "La forza fisica e la capacità di manipolare gli altri si riflettono in un bonus di +2 alla Forza e al Carisma. I movimenti ponderati comportano una penalità di −2 alla Destrezza.",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "reptoid.languages",
+      "id": "reptoid.base.languages",
       "name": "Linguaggi",
-      "description": "Le lingue iniziali del rettiloide sono il Comune e il rettiloide. Un punteggio elevato di Intelligenza permette di scegliere liberamente i linguaggi bonus, salvo quelli segreti, come il Druidico.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "reptoid",
-          "type": "languageGrant",
-          "languageId": "reptoid"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I rettiloidi iniziano il gioco parlando Comune e Reptoid. Con un alto punteggio di Intelligenza possono scegliere qualsiasi linguaggio tranne quelli segreti, come il Druidico.",
+      "sourceName": "Languages",
+      "sourceDescription": "Reptoids begin play speaking Common and Reptoid. Reptoids with high Intelligence scores can choose any languages they want (except secret languages, such as Druidic)."
     }
   ],
   "standardFeatures": [
     {
-      "id": "reptoid.senses",
-      "name": "Visione Crepuscolare",
-      "description": "Con luce scarsa vede a una distanza doppia rispetto a un umano.",
-      "effects": [
-        {
-          "id": "lowLightVision",
-          "type": "senseGrant",
-          "sense": "lowLightVision"
-        }
-      ]
+      "id": "reptoid.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con i sottotipi rettile e mutaforma.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Reptoids are humanoids with the reptilian and shapechanger subtypes."
     },
     {
-      "id": "reptoid.coldBlooded",
-      "name": "Sangue Freddo",
-      "description": "I rettiloidi ricevono bonus razziale +2 ai tiri salvezza contro gli effetti di influenza mentale e il veleno.",
-      "effects": [
-        {
-          "id": "mindAffecting",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Contro effetti di influenza mentale"
-        },
-        {
-          "id": "poison",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Contro veleni"
-        }
-      ]
+      "id": "reptoid.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Reptoids can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "reptoid.naturalArmor",
-      "name": "Squame",
-      "description": "In forma naturale, le squame conferiscono al rettiloide un bonus di armatura naturale di +1 alla CA."
+      "id": "reptoid.base.scales",
+      "name": "Scaglie",
+      "description": "Nel suo stato naturale, un rettiloide possiede un bonus di armatura naturale pari a +1.",
+      "sourceName": "Scales",
+      "sourceDescription": "When in its natural form, a reptoid has a +1 natural armor bonus."
     },
     {
-      "id": "reptoid.changeShape",
-      "name": "Cambiare Forma",
-      "description": "Il Rettiloide può assumere l’aspetto di un solo umanoide Medio specifico. Ottiene un bonus razziale di +10 alle prove di Camuffare per impersonarlo. La capacità funziona come Alterare Se Stesso, ma il Rettiloide conserva i propri punteggi di caratteristica. Con una settimana di preparazione può scegliere una nuova forma, che sostituisce la precedente.",
-      "effects": [
-        {
-          "id": "disguise",
-          "type": "modifier",
-          "resource": "skill.disguise",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "10",
-          "condition": "Impersonare la forma umanoide selezionata"
-        },
-        {
-          "id": "form",
-          "type": "reminder",
-          "message": "Una sola forma specifica di umanoide Medio, come Alterare Se Stesso ma senza modificare caratteristiche. Una settimana di preparazione sostituisce irrevocabilmente la forma disponibile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "reptoid.base.cold-blooded-ex",
+      "name": "Sangue freddo (Str)",
+      "description": "I rettiloidi ricevono un bonus di +2 nel tiro salvezza contro gli effetti che influenzano la mente e i veleni.",
+      "sourceName": "Cold-Blooded (Ex)",
+      "sourceDescription": "Reptoids receive a +2 racial saving throw bonus against mind-affecting effects and poison."
     },
     {
-      "id": "reptoid.naturalWeapons",
-      "name": "Armi Naturali",
-      "description": "Nella sua forma naturale, il Rettiloide può attaccare con un morso e due artigli. Ogni attacco infligge 1d3 danni.",
-      "enhancement": {
-        "name": "Forma naturale",
-        "effects": [
-          {
-            "id": "armor",
-            "type": "modifier",
-            "resource": "armorClass.solid",
-            "description": "alla CA (armatura naturale)",
-            "modifierType": "bonus",
-            "bonusType": "naturalArmor",
-            "expression": "1"
-          },
-          {
-            "id": "leftClaw",
-            "type": "strikeGrant",
-            "name": "Artiglio sinistro",
-            "mode": "melee",
-            "tags": [
-              "natural"
-            ],
-            "naturalAttackClassification": "primary",
-            "usageChannels": [
-              "leftClaw"
-            ],
-            "ability": "str",
-            "damageAbilityRule": "full",
-            "reach": {
-              "maximumUnits": 1
-            },
-            "damageComponents": [
-              {
-                "id": "base",
-                "role": "base",
-                "dice": {
-                  "diceCount": 1,
-                  "dieSize": 3
-                },
-                "types": [
-                  "bludgeoning",
-                  "slashing"
-                ],
-                "typeMode": "all",
-                "criticalRule": "multiplied"
-              }
-            ]
-          },
-          {
-            "id": "rightClaw",
-            "type": "strikeGrant",
-            "name": "Artiglio destro",
-            "mode": "melee",
-            "tags": [
-              "natural"
-            ],
-            "naturalAttackClassification": "primary",
-            "usageChannels": [
-              "rightClaw"
-            ],
-            "ability": "str",
-            "damageAbilityRule": "full",
-            "reach": {
-              "maximumUnits": 1
-            },
-            "damageComponents": [
-              {
-                "id": "base",
-                "role": "base",
-                "dice": {
-                  "diceCount": 1,
-                  "dieSize": 3
-                },
-                "types": [
-                  "bludgeoning",
-                  "slashing"
-                ],
-                "typeMode": "all",
-                "criticalRule": "multiplied"
-              }
-            ]
-          },
-          {
-            "id": "bite",
-            "type": "strikeGrant",
-            "name": "Morso",
-            "mode": "melee",
-            "tags": [
-              "natural"
-            ],
-            "naturalAttackClassification": "primary",
-            "usageChannels": [
-              "bite"
-            ],
-            "ability": "str",
-            "damageAbilityRule": "full",
-            "reach": {
-              "maximumUnits": 1
-            },
-            "damageComponents": [
-              {
-                "id": "base",
-                "role": "base",
-                "dice": {
-                  "diceCount": 1,
-                  "dieSize": 3
-                },
-                "types": [
-                  "bludgeoning",
-                  "piercing",
-                  "slashing"
-                ],
-                "typeMode": "all",
-                "criticalRule": "multiplied"
-              }
-            ]
-          }
-        ]
-      }
+      "id": "reptoid.base.natural-weapons-ex",
+      "name": "Armi naturali (Str)",
+      "description": "Nel suo stato naturale, un rettiloide può attaccare con un morso e due attacchi con le unghie, ciascuno causando 1d3 punti di danno.",
+      "sourceName": "Natural Weapons (Ex)",
+      "sourceDescription": "When in its natural form, a reptoid has a bite attack and two claw attacks that deal 1d3 points of damage each."
     },
     {
-      "id": "reptoid.mentalPotency",
-      "name": "Potenza Mentale",
-      "description": "Potenza Mentale",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Quando lanci un incantesimo di Ammaliamento o Illusione, aumenta di 1 ciascun limite di DV previsto: quello per singola creatura e quello complessivo. Se l'incantesimo può bersagliare più creature (per esempio, una per livello), puoi bersagliarne una in più. Il bonus si cumula con Potenza Mentale del Mesmerista. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "reptoid.base.change-shape-su",
+      "name": "Cambiare forma (Sop)",
+      "description": "Un rettiloide può assumere l’aspetto di un specifico umanoide medium. Quando utilizza questa abilità, il rettiloide assume sempre questa forma specifica. Il rettiloide ottiene un bonus razziale di +10 nelle prove di Camuffare, per poter apparire come quel tipo di umanoide. Inoltre, questa abilità funge da “alter ego”, ma il rettiloide non modifica i propri punteggi di caratteristica. Un rettiloide può scegliere una nuova forma umanoide, spendendo 1 settimana per prepararsi al cambiamento, ma in seguito non può più assumere la sua precedente forma umanoide.",
+      "sourceName": "Change Shape (Su)",
+      "sourceDescription": "A reptoid can assume the appearance of a specific single Medium humanoid. The reptoid always takes this specific form when it uses this ability. The reptoid gains a +10 racial bonus on Disguise checks to appear as that type of humanoid. This ability otherwise functions as alter self, except the reptoid does not adjust its ability scores. A reptoid can select a new humanoid form by spending 1 week preparing itself for the change, but can then no longer assume its previous humanoid form."
+    },
+    {
+      "id": "reptoid.base.mental-potency-ex",
+      "name": "Potenza mentale (Str)",
+      "description": "Gli effetti mentali di un reptoide possono influenzare creature più potenti o un maggior numero di creature che normali. Sia il limite Hit Die che il numero totale di Dadi Hit colpiti da ogni incantesimo di incanto o illusione che getta aumenta di 1. Per incantesimi di incanto e illusione si lancia che mirano a un certo numero di creature più grandi di una, il numero di creature colpite aumenta anche di una (così un incantesimo che mira una creatura per livello sarebbe interessato, ma un incantesimo che mira solo una creatura non sarebbe). Questa abilità si impila con la capacità del mesmerico dello stesso nome.",
+      "sourceName": "Mental Potency (Ex)",
+      "sourceDescription": "A reptoid's mental effects can affect more powerful creatures or a greater number of creatures than normal. Both the Hit Die limit and the total number of Hit Dice affected by each enchantment or illusion spell it casts increase by 1. For enchantment and illusion spells it casts that target a number of creatures greater than one, the number of creatures affected also increases by one (so a spell that targets one creature per level would be affected, but a spell that targets only one creature would not be). This ability stacks with the mesmerist's ability of the same name."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "Reptoids are bipedal reptiles from another planet, or perhaps even another plane - they refuse to reveal their origins to humanoids, even under duress. Disguised as members of others races, the reptoids seek positions of power in order to secretly prepare for an invasion from their homeworld. Even those who are aware of reptoids in their midst can never be truly sure who is real and who is an alien, as these creatures are often adept at enchantment and psychic magic, which they use to cover the tracks of their deceptions and to ensure the complacency or even collusion of their soon-to-be thralls.",
+  "sources": [
+    "Bestiary 5"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

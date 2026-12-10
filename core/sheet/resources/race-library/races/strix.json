@@ -1,670 +1,244 @@
 {
   "id": "strix",
   "name": "Strix",
+  "description": "I vicini umani raccontano storie orribili riguardo ai massacri commessi dagli strix, e parlano di sospetti e paura quando si tratta di questi animali. Tuttavia, gli strix raccontano invece storie di aggressioni e di lotte per il territorio e le risorse. Per secoli, gli umani hanno invaso le terre degli strix, combattendo battaglie sanguinose contro quelle creature feroci e dal pelo nero, che venivano considerate demoni alati. Col passare del tempo, gli strix hanno sviluppato un odio verso gli umani e ora proteggono con tutte le loro forze il proprio numero sempre più ridotto.",
   "qualities": [
     {
-      "id": "strix.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (strix). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "strix.base.2-dexterity-2-charisma",
+      "name": "+2 Destrezza, -2 Carisma",
+      "description": "Le strix sono animali veloci e furtivi, ma tendono ad essere testardi e facilmente arrabbiati.",
+      "sourceName": "+2 Dexterity, -2 Charisma",
+      "sourceDescription": "Strix are swift and elusive, but tend to be stubborn and swift to anger."
     },
     {
-      "id": "strix.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "strix.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Strix are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "strix.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "strix.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Strix have a base speed of 30 feet on land."
     },
     {
-      "id": "strix.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "strix.languages",
+      "id": "strix.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "strix",
-          "type": "languageGrant",
-          "languageId": "strix"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "auran",
-            "common",
-            "draconic",
-            "giant",
-            "gnome",
-            "goblin",
-            "infernal"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "strix.flySpeed",
-      "name": "Velocità di Volare",
-      "description": "Velocità di Volare",
-      "effects": [
-        {
-          "id": "fly",
-          "type": "movementGrant",
-          "movementType": "fly",
-          "baseSpeedExpression": "12",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false,
-          "maneuverability": "average"
-        }
-      ]
-    },
-    {
-      "id": "strix.lowLightVision",
-      "name": "Visione Crepuscolare",
-      "description": "Distanza visiva doppia rispetto a un umano con luce scarsa.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Distanza visiva doppia rispetto a un umano con luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "strix.darkvision",
-      "name": "Scurovisione",
-      "description": "Scurovisione 18 m.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "strix.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "brawlerUnarmed",
-          "type": "favoredClassBonus",
-          "classes": [
-            "brawler"
-          ],
-          "name": "Attaccabrighe — Colpo senz'armi",
-          "description": "Attaccabrighe — Colpo senz'armi — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 livello effettivo per i danni del colpo senz'armi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "barbarianRage",
-          "type": "favoredClassBonus",
-          "classes": [
-            "barbarian"
-          ],
-          "name": "Barbaro — Ira",
-          "description": "Barbaro — Ira — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 round di ira al giorno. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "hunterCompanion",
-          "type": "favoredClassBonus",
-          "classes": [
-            "hunter"
-          ],
-          "name": "Cacciatore — Compagno",
-          "description": "Cacciatore — Compagno — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 PF al compagno animale, trasferito al sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "druidNature",
-          "type": "favoredClassBonus",
-          "classes": [
-            "druid"
-          ],
-          "name": "Druido — Natura",
-          "description": "Druido — Natura",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "skillknowledgenature",
-              "type": "modifier",
-              "resource": "skill.knowledge.nature",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Determinare il tempo atmosferico o identificare animali volanti"
-            }
-          ]
-        },
-        {
-          "id": "witchSpell",
-          "type": "favoredClassBonus",
-          "classes": [
-            "witch"
-          ],
-          "name": "Fattucchiere — Incantesimo",
-          "description": "Fattucchiere — Incantesimo — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un incantesimo da fattucchiere al famiglio, almeno un livello sotto il massimo lanciabile; trasferire al sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "fighterHatred",
-          "type": "favoredClassBonus",
-          "classes": [
-            "fighter"
-          ],
-          "name": "Guerriero — Odio",
-          "description": "Guerriero — Odio",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "attackall",
-              "type": "modifier",
-              "resource": "attack.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Contro umanoidi con sottotipo umano"
-            }
-          ]
-        },
-        {
-          "id": "bloodragerRage",
-          "type": "favoredClassBonus",
-          "classes": [
-            "bloodrager"
-          ],
-          "name": "Iracondo di Stirpe — Ira",
-          "description": "Iracondo di Stirpe — Ira — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 round al giorno di Ira di Stirpe. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkKi",
-          "type": "favoredClassBonus",
-          "classes": [
-            "monk"
-          ],
-          "name": "Monaco — Ki",
-          "description": "Monaco — Ki — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 punto alla riserva ki. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleSpell",
-          "type": "favoredClassBonus",
-          "classes": [
-            "oracle"
-          ],
-          "name": "Oracolo — Incantesimo",
-          "description": "Oracolo — Incantesimo — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un incantesimo conosciuto da oracolo, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "slayerStudiedTarget",
-          "type": "favoredClassBonus",
-          "classes": [
-            "slayer"
-          ],
-          "name": "Predatore — Bersaglio Studiato",
-          "description": "Incremento alle abilità del Bersaglio Studiato; Furtività dopo Persecutore manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "skillperception",
-              "type": "modifier",
-              "resource": "skill.perception",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Bersaglio Studiato"
-            },
-            {
-              "id": "skillsurvival",
-              "type": "modifier",
-              "resource": "skill.survival",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Bersaglio Studiato"
-            },
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Con Persecutore, applicare anche +1 al bonus di Bersaglio Studiato per Furtività. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rangerBond",
-          "type": "favoredClassBonus",
-          "classes": [
-            "ranger"
-          ],
-          "name": "Ranger — Legame",
-          "description": "Ranger — Legame — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 round di durata del bonus ai compagni conferito da Legame del Cacciatore. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "shamanSpiritAnimal",
-          "type": "favoredClassBonus",
-          "classes": [
-            "shaman"
-          ],
-          "name": "Sciamano — Animale spirituale",
-          "description": "Sciamano — Animale spirituale — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 livello effettivo per armatura naturale, Intelligenza e capacità dell'animale spirituale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "Gli strix iniziano il gioco parlando Strix. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Auran, Azlanti, Comune, Draconico, Gigante, Gnomesco, Goblin e Infernale.",
+      "sourceName": "Languages",
+      "sourceDescription": "Strix begin play speaking Strix. Strix with high Intelligence scores can choose from the following bonus languages: Auran, Azlanti, Common, Draconic, Giant, Gnome, Goblin, and Infernal."
     }
   ],
   "standardFeatures": [
     {
-      "id": "strix.hatred",
+      "id": "strix.base.flight",
+      "name": "Volo",
+      "description": "Le strix hanno una velocità di Volare di 18 m (media).",
+      "sourceName": "Flight",
+      "sourceDescription": "Strix have a fly speed of 60 feet (average)."
+    },
+    {
+      "id": "strix.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Strix can see twice as far as humans in conditions of dim light."
+    },
+    {
+      "id": "strix.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Strix can see in the dark up to 60 feet."
+    },
+    {
+      "id": "strix.base.hatred",
       "name": "Odio",
-      "description": "Odio",
-      "effects": [
-        {
-          "id": "attackall",
-          "type": "modifier",
-          "resource": "attack.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "1",
-          "condition": "Contro umanoidi con sottotipo umano"
-        }
-      ]
+      "description": "Le strix ricevono un bonus +1 nei tiri per colpire contro le creature umanoidi di tipo umano, grazie alla loro speciale formazione per combattere contro questi nemici odiati.",
+      "sourceName": "Hatred",
+      "sourceDescription": "Strix receive a +1 bonus on attack rolls against humanoid creatures of the human subtype because of their special training against these hated foes."
     },
     {
-      "id": "strix.suspicious",
-      "name": "Sospettoso",
-      "description": "Sospettoso",
-      "effects": [
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Incantesimi o effetti di illusione"
-        }
-      ]
-    },
-    {
-      "id": "strix.nocturnal",
+      "id": "strix.base.nocturnal",
       "name": "Notturno",
-      "description": "Notturno",
-      "effects": [
-        {
-          "id": "skillstealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Luce fioca o buio"
-        },
-        {
-          "id": "skillperception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Luce fioca o buio"
-        }
-      ]
+      "description": "La strix ottiene un bonus razziale di +2 nelle prove di Percezione e Furtività in condizioni di scarsa illuminazione o buio.",
+      "sourceName": "Nocturnal",
+      "sourceDescription": "Strix gain a +2 racial bonus on Perception and Stealth checks in dim light or darkness."
+    },
+    {
+      "id": "strix.base.suspicious",
+      "name": "Sospettoso",
+      "description": "La strix riceve un bonus razziale del +2 nei tiri salvezza contro gli incantesimi o gli effetti legati all’illusione.",
+      "sourceName": "Suspicious",
+      "sourceDescription": "Strix receive a +2 racial bonus on saving throws against illusion spells or effects."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "strix.wingClipped",
-      "name": "Ali Tarpate",
-      "description": "Ali Tarpate",
-      "effects": [
-        {
-          "id": "fly",
-          "type": "movementGrant",
-          "movementType": "fly",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false,
-          "maneuverability": "poor"
-        },
-        {
-          "id": "skilldiplomacy",
-          "type": "modifier",
-          "resource": "skill.diplomacy",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "skillbluff",
-          "type": "modifier",
-          "resource": "skill.bluff",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "skillclimb",
-          "type": "modifier",
-          "resource": "skill.climb",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Per guadagnare quota occorre Volare CD 30. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "strix.flySpeed"
-      ]
+      "id": "strix.alternate.cautious-brawler",
+      "name": "Lottatore prudente",
+      "description": "Poiché le strix sono molto attente a non causare danni agli altri strix, anche quando combattono tra loro, sviluppano una capacità nel combattere senza causare danni permanenti. Quando infliggono danni non letali, ottengono un bonus razziale di +1 nei tiri per i danni. Inoltre, quando infliggono danni non letali utilizzando armi letali, non subiscono alcuna penalità legata agli attacchi.",
+      "sourceName": "Cautious Brawler",
+      "sourceDescription": "Because strix are careful to avoid injuring other strix even when they fight with each other, they develop a talent for fighting without causing lasting harm. They gain a +1 racial bonus on damage rolls when dealing nonlethal damage and take no attack penalty when dealing nonlethal damage with a lethal weapon.",
+      "replacementText": "Odio, Sospettoso",
+      "sourceReplacementText": "Hatred, Suspicious"
     },
     {
-      "id": "strix.tough",
-      "name": "Duro",
-      "description": "Duro",
-      "effects": [
-        {
-          "id": "savingThrowfortitude",
-          "type": "modifier",
-          "resource": "savingThrow.fortitude",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "1"
-        }
-      ],
-      "replaces": [
-        "strix.suspicious"
-      ]
-    },
-    {
-      "id": "strix.dayguard",
+      "id": "strix.alternate.dayguard",
       "name": "Guardia Diurna",
-      "description": "Guardia Diurna",
-      "effects": [
-        {
-          "id": "skillperception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "skillperceptionClass",
-          "type": "classSkillGrant",
-          "resource": "skill.perception"
-        }
-      ],
-      "replaces": [
-        "strix.nocturnal"
-      ]
+      "description": "Esperto nel vigilare sul proprio popolo durante il giorno, la strix ottiene un bonus razziale di +2 nelle prove di Percezione e considera la Percezione come un’abilità di classe.",
+      "sourceName": "Dayguard",
+      "sourceDescription": "Familiar with watching over its tribe during the day, the strix gains a +2 racial bonus on Perception checks and treats Perception as a class skill.",
+      "replacementText": "Notturno",
+      "sourceReplacementText": "Nocturnal"
     },
     {
-      "id": "strix.nimble",
-      "name": "Leggiadria",
-      "description": "Leggiadria",
-      "effects": [
-        {
-          "id": "savingThrowreflex",
-          "type": "modifier",
-          "resource": "savingThrow.reflex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "1"
-        }
-      ],
-      "replaces": [
-        "strix.suspicious"
-      ]
-    },
-    {
-      "id": "strix.frightening",
+      "id": "strix.alternate.frightening",
       "name": "Spaventare",
-      "description": "Spaventare",
-      "effects": [
-        {
-          "id": "skillintimidate",
-          "type": "modifier",
-          "resource": "skill.intimidate",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ],
-      "replaces": [
-        "strix.nocturnal"
-      ]
+      "description": "La strix sembra particolarmente minacciosa, e ne approfitta per ottenere un bonus razziale di +2 nelle prove di Intimidate.",
+      "sourceName": "Frightening",
+      "sourceDescription": "The strix looks particularly menacing and use this to its advantage, gaining a +2 racial bonus on Intimidate checks.",
+      "replacementText": "Notturno",
+      "sourceReplacementText": "Nocturnal"
+    },
+    {
+      "id": "strix.alternate.wing-clipped",
+      "name": "Ali Tarpate",
+      "description": "Le strix con le ali legate presentano una forza inferiore al normale, sia a causa di deformità che di infortuni. La loro velocità di Volare è di soli 6 m, invece della velocità normale. Devono superare una prova CD 30 per poter volare verso l’alto. Essere rifiutate dalla propria tribù e costrette a rapportarsi con altre razze, queste strix compensano la propria debolezza ottenendo un bonus razziale +2 nelle prove Raggirare, Scalare e Diplomazia.",
+      "sourceName": "Wing-Clipped",
+      "sourceDescription": "The flight of wing-clipped strix is weaker than normal, whether from deformity or injury. Their fly speed is 20 feet (poor) instead of the normal fly speed, and they must make a DC 30 Fly check to fly upward. Ostracized by their tribes and forced to deal with other races, these strix compensate for their weakness by gaining a +2 racial bonus on Bluff, Climb, and Diplomacy checks.",
+      "replacementText": "Velocità normale",
+      "sourceReplacementText": "Normal Speed"
+    },
+    {
+      "id": "strix.alternate.nimble",
+      "name": "Agile",
+      "description": "La strix riceve un bonus razziale di +1 per i Riflessi.",
+      "sourceName": "Nimble",
+      "sourceDescription": "The strix receives a +1 racial bonus on Reflex saves.",
+      "replacementText": "Sospettoso",
+      "sourceReplacementText": "Suspicious"
+    },
+    {
+      "id": "strix.alternate.tough",
+      "name": "Duro",
+      "description": "La strix riceve un bonus razziale di +1 per i tentativi di sopravvivenza basati sulla Tempra.",
+      "sourceName": "Tough",
+      "sourceDescription": "The strix receives a +1 racial bonus on Fortitude saves.",
+      "replacementText": "Sospettoso",
+      "sourceReplacementText": "Suspicious"
+    }
+  ],
+  "sourceDescription": "Human neighbors tell horrific tales of slaughter woven with frightened suspicion when speaking of strix. Strix, however, tell a tale of encroachment and a struggle for land and resources. For ages, humans invaded strix lands fighting bloody battles against the fierce, black-skinned creatures they thought to be winged devils. Over time, strix have developed a hatred for humankind and now fiercely protect their dwindling numbers.",
+  "sources": [
+    "Inner Sea Races",
+    "Advanced Race Guide",
+    "Inner Sea World Guide",
+    "Pathfinder #25: The Bastards of Erebus",
+    "Pathfinder #101: The Kintargo Contract"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Iracondo di Stirpe",
+      "description": "Aggiungi 1 round giornaliero di ira di stirpe.",
+      "sourceName": "Bloodrager",
+      "sourceDescription": "Increase the bloodrager's total number of bloodrage rounds per day by 1."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi +1/4 al bonus ottenuto dal tiro per colpire derivante dal tratto razziale “odio” della strix.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +¼ to the attack roll bonus from the strix's hatred racial trait."
+    },
+    {
+      "name": "Cacciatore",
+      "description": "Aggiungi 1 punto ferita al compagno animale. In caso di sostituzione, il bonus passa al nuovo compagno animale.",
+      "sourceName": "Hunter",
+      "sourceDescription": "Add +1 hit point to the hunter's animal companion. If the hunter ever replaces her animal companion, the new animal companion gains these bonus hit points."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi agli incantesimi conosciuti un incantesimo della lista da oracolo. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add one spell known from the oracle spell list . This spell must be at least one level below the highest spell level the oracle can cast."
+    },
+    {
+      "name": "Predatore",
+      "description": "Aggiungi +1/4 al bonus per la Percezione e i tentativi di Sopravvivenza del bersaglio studiato. Quando il predatore ottiene la caratteristica di classe “Stalker”, questa quantità viene aggiunta anche al bonus per i tentativi di Furtività del bersaglio studiato.",
+      "sourceName": "Slayer",
+      "sourceDescription": "Add +¼ to the studied target bonus on Perception and Survival checks. When the slayer gains the stalker class feature, he also adds this amount to the studied target bonus on Stealth checks."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungere un bonus del 1/2 alle prove di conoscenza legate alla natura, relative al clima e agli animali volanti.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +½ bonus on Knowledge (nature) checks related to weather and flying animals."
+    },
+    {
+      "name": "Monaco",
+      "description": "Riserva ki: +1/4.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add +¼ point to the monk's ki pool."
+    },
+    {
+      "name": "Sciamano",
+      "description": "Aggiungi +1/2 al livello di classe effettivo del sciamano, al fine di determinare l’adeguamento dell’armatura naturale, l’Intelligenza e le abilità speciali dell’animale spirituale del sciamano.",
+      "sourceName": "Shaman",
+      "sourceDescription": "Add +½ to the shaman's effective class level for the purpose of determining her spirit animal's natural armor adjustment, Intelligence, and special abilities."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi agli incantesimi conosciuti dal famiglio un incantesimo della lista da fattucchiere. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come fattucchiere. Se il famiglio viene sostituito, il nuovo famiglio conosce questi incantesimi bonus.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add one spell from the witch spell list to the witch's familiar. This spell must be at least one level below the highest spell level the witch can cast. If the witch ever replaces her familiar, the new familiar knows these bonus spells."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi 1/2 turno alla durata del bonus concesso ai compagni del ranger, grazie all’abilità “Cacciatore” utilizzata dal ranger stesso.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +½ round to the duration of the bonus granted to the companions of the ranger using his hunter's bond ability."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Round giornalieri di ira: +1.",
+      "sourceName": "Barbarian",
+      "sourceDescription": "Add +1 to the barbarian's total number of rage rounds per day."
+    },
+    {
+      "name": "Attaccabrighe",
+      "description": "Aggiungi +1/4 al livello effettivo dell’attaccabrighe per determinare il danno causato dai suoi colpi non armati.",
+      "sourceName": "Brawler",
+      "sourceDescription": "Add +¼ to the brawler's effective level to determine her unarmed strike damage."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 12 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 12 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 20 anni · Vecchiaia 30 anni · Età venerabile 40 anni · Età massima 40 +1d20 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 20 years · Old 30 years · Venerable 40 years · Maximum Age 40 +1d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 4 pollici · Peso base 125 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 4 in. · Base Weight 125 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 2 pollici · Peso base 115 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 2 in. · Base Weight 115 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
     }
   ]
 }

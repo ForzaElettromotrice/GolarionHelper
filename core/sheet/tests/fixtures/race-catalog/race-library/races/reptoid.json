@@ -1,0 +1,482 @@
+{
+  "id": "reptoid",
+  "name": "Rettiloide",
+  "qualities": [
+    {
+      "id": "reptoid.type",
+      "name": "Tipo",
+      "description": "Il rettiloide è un umanoide di origine aliena con la capacità di cambiare forma. I suoi sottotipi sono mutaforma e rettile.",
+      "effects": [
+        {
+          "id": "bodyType",
+          "type": "carryingBodyType",
+          "bodyType": "biped"
+        },
+        {
+          "id": "type",
+          "type": "reminder",
+          "message": "Umanoide (mutaforma, rettile). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    },
+    {
+      "id": "reptoid.size",
+      "name": "Taglia",
+      "description": "Come creature Medie, i rettiloidi non hanno bonus o penalità derivanti dalla loro Taglia.",
+      "effects": [
+        {
+          "id": "size",
+          "type": "sizeBase",
+          "category": "medium"
+        }
+      ]
+    },
+    {
+      "id": "reptoid.baseSpeed",
+      "name": "Velocità",
+      "description": "I rettiloidi hanno una velocità base sul terreno di 9 metri.",
+      "effects": [
+        {
+          "id": "land",
+          "type": "movementGrant",
+          "movementType": "land",
+          "baseSpeedExpression": "6",
+          "affectedByArmor": true,
+          "affectedByLoad": true,
+          "supportsRunning": true
+        }
+      ]
+    },
+    {
+      "id": "reptoid.abilityScores",
+      "name": "Caratteristiche",
+      "description": "La forza fisica e la capacità di manipolare gli altri si riflettono in un bonus di +2 alla Forza e al Carisma. I movimenti ponderati comportano una penalità di −2 alla Destrezza.",
+      "effects": [
+        {
+          "id": "str",
+          "type": "modifier",
+          "resource": "str",
+          "description": "Tratto razziale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "2"
+        },
+        {
+          "id": "cha",
+          "type": "modifier",
+          "resource": "cha",
+          "description": "Tratto razziale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "2"
+        },
+        {
+          "id": "dex",
+          "type": "modifier",
+          "resource": "dex",
+          "description": "Tratto razziale",
+          "modifierType": "penalty",
+          "expression": "2"
+        }
+      ]
+    },
+    {
+      "id": "reptoid.languages",
+      "name": "Linguaggi",
+      "description": "Le lingue iniziali del rettiloide sono il Comune e il rettiloide. Un punteggio elevato di Intelligenza permette di scegliere liberamente i linguaggi bonus, salvo quelli segreti, come il Druidico.",
+      "effects": [
+        {
+          "id": "common",
+          "type": "languageGrant",
+          "languageId": "common"
+        },
+        {
+          "id": "reptoid",
+          "type": "languageGrant",
+          "languageId": "reptoid"
+        },
+        {
+          "id": "intelligence",
+          "type": "languageOptions",
+          "origin": "intelligence",
+          "languageIds": [
+            "aboleth",
+            "abyssal",
+            "adlet",
+            "aklo",
+            "ancientOsiriani",
+            "aquan",
+            "auran",
+            "azlanti",
+            "boggard",
+            "canto",
+            "catfolk",
+            "celestial",
+            "ceratioidi",
+            "common",
+            "cyclops",
+            "draconic",
+            "dtang",
+            "dwarven",
+            "elven",
+            "erutaki",
+            "flailSnail",
+            "garuda",
+            "giant",
+            "girtablilu",
+            "gnoll",
+            "gnome",
+            "goblin",
+            "grippli",
+            "gug",
+            "halfling",
+            "hallit",
+            "honLa",
+            "hwan",
+            "ignan",
+            "infernal",
+            "iobarian",
+            "jistkan",
+            "kasatha",
+            "kech",
+            "kelish",
+            "kuru",
+            "minatan",
+            "minkaian",
+            "munavri",
+            "nagaji",
+            "necril",
+            "orc",
+            "orvian",
+            "osiriani",
+            "pathfinderSignLanguage",
+            "polyglot",
+            "reptoid",
+            "rougarou",
+            "sahuagin",
+            "samsaran",
+            "sasquatch",
+            "senzar",
+            "shadowtongue",
+            "shoanti",
+            "shory",
+            "skald",
+            "sphinx",
+            "strix",
+            "sylvan",
+            "syrinx",
+            "tekritanin",
+            "tengu",
+            "terran",
+            "thassilonian",
+            "thriae",
+            "tien",
+            "treant",
+            "undercommon",
+            "vanaran",
+            "varisian",
+            "varisianSignLanguage",
+            "varki",
+            "vegepygmy",
+            "vishkanya",
+            "vudrani",
+            "wayang",
+            "yaddithian"
+          ]
+        },
+        {
+          "id": "linguistics",
+          "type": "languageOptions",
+          "origin": "linguistics",
+          "languageIds": [
+            "aboleth",
+            "abyssal",
+            "adlet",
+            "aklo",
+            "ancientOsiriani",
+            "aquan",
+            "auran",
+            "azlanti",
+            "boggard",
+            "canto",
+            "catfolk",
+            "celestial",
+            "ceratioidi",
+            "common",
+            "cyclops",
+            "draconic",
+            "dtang",
+            "dwarven",
+            "elven",
+            "erutaki",
+            "flailSnail",
+            "garuda",
+            "giant",
+            "girtablilu",
+            "gnoll",
+            "gnome",
+            "goblin",
+            "grippli",
+            "gug",
+            "halfling",
+            "hallit",
+            "honLa",
+            "hwan",
+            "ignan",
+            "infernal",
+            "iobarian",
+            "jistkan",
+            "kasatha",
+            "kech",
+            "kelish",
+            "kuru",
+            "minatan",
+            "minkaian",
+            "munavri",
+            "nagaji",
+            "necril",
+            "orc",
+            "orvian",
+            "osiriani",
+            "pathfinderSignLanguage",
+            "polyglot",
+            "reptoid",
+            "rougarou",
+            "sahuagin",
+            "samsaran",
+            "sasquatch",
+            "senzar",
+            "shadowtongue",
+            "shoanti",
+            "shory",
+            "skald",
+            "sphinx",
+            "strix",
+            "sylvan",
+            "syrinx",
+            "tekritanin",
+            "tengu",
+            "terran",
+            "thassilonian",
+            "thriae",
+            "tien",
+            "treant",
+            "undercommon",
+            "vanaran",
+            "varisian",
+            "varisianSignLanguage",
+            "varki",
+            "vegepygmy",
+            "vishkanya",
+            "vudrani",
+            "wayang",
+            "yaddithian"
+          ]
+        }
+      ]
+    }
+  ],
+  "standardFeatures": [
+    {
+      "id": "reptoid.senses",
+      "name": "Visione Crepuscolare",
+      "description": "Con luce scarsa vede a una distanza doppia rispetto a un umano.",
+      "effects": [
+        {
+          "id": "lowLightVision",
+          "type": "senseGrant",
+          "sense": "lowLightVision"
+        }
+      ]
+    },
+    {
+      "id": "reptoid.coldBlooded",
+      "name": "Sangue Freddo",
+      "description": "I rettiloidi ricevono bonus razziale +2 ai tiri salvezza contro gli effetti di influenza mentale e il veleno.",
+      "effects": [
+        {
+          "id": "mindAffecting",
+          "type": "modifier",
+          "resource": "savingThrow.all",
+          "description": "Tratto razziale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "2",
+          "condition": "Contro effetti di influenza mentale"
+        },
+        {
+          "id": "poison",
+          "type": "modifier",
+          "resource": "savingThrow.all",
+          "description": "Tratto razziale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "2",
+          "condition": "Contro veleni"
+        }
+      ]
+    },
+    {
+      "id": "reptoid.naturalArmor",
+      "name": "Squame",
+      "description": "In forma naturale, le squame conferiscono al rettiloide un bonus di armatura naturale di +1 alla CA."
+    },
+    {
+      "id": "reptoid.changeShape",
+      "name": "Cambiare Forma",
+      "description": "Il Rettiloide può assumere l’aspetto di un solo umanoide Medio specifico. Ottiene un bonus razziale di +10 alle prove di Camuffare per impersonarlo. La capacità funziona come Alterare Se Stesso, ma il Rettiloide conserva i propri punteggi di caratteristica. Con una settimana di preparazione può scegliere una nuova forma, che sostituisce la precedente.",
+      "effects": [
+        {
+          "id": "disguise",
+          "type": "modifier",
+          "resource": "skill.disguise",
+          "description": "Tratto razziale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "10",
+          "condition": "Impersonare la forma umanoide selezionata"
+        },
+        {
+          "id": "form",
+          "type": "reminder",
+          "message": "Una sola forma specifica di umanoide Medio, come Alterare Se Stesso ma senza modificare caratteristiche. Una settimana di preparazione sostituisce irrevocabilmente la forma disponibile. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    },
+    {
+      "id": "reptoid.naturalWeapons",
+      "name": "Armi Naturali",
+      "description": "Nella sua forma naturale, il Rettiloide può attaccare con un morso e due artigli. Ogni attacco infligge 1d3 danni.",
+      "enhancement": {
+        "name": "Forma naturale",
+        "effects": [
+          {
+            "id": "armor",
+            "type": "modifier",
+            "resource": "armorClass.solid",
+            "description": "alla CA (armatura naturale)",
+            "modifierType": "bonus",
+            "bonusType": "naturalArmor",
+            "expression": "1"
+          },
+          {
+            "id": "leftClaw",
+            "type": "strikeGrant",
+            "name": "Artiglio sinistro",
+            "mode": "melee",
+            "tags": [
+              "natural"
+            ],
+            "naturalAttackClassification": "primary",
+            "usageChannels": [
+              "leftClaw"
+            ],
+            "ability": "str",
+            "damageAbilityRule": "full",
+            "reach": {
+              "maximumUnits": 1
+            },
+            "damageComponents": [
+              {
+                "id": "base",
+                "role": "base",
+                "dice": {
+                  "diceCount": 1,
+                  "dieSize": 3
+                },
+                "types": [
+                  "bludgeoning",
+                  "slashing"
+                ],
+                "typeMode": "all",
+                "criticalRule": "multiplied"
+              }
+            ]
+          },
+          {
+            "id": "rightClaw",
+            "type": "strikeGrant",
+            "name": "Artiglio destro",
+            "mode": "melee",
+            "tags": [
+              "natural"
+            ],
+            "naturalAttackClassification": "primary",
+            "usageChannels": [
+              "rightClaw"
+            ],
+            "ability": "str",
+            "damageAbilityRule": "full",
+            "reach": {
+              "maximumUnits": 1
+            },
+            "damageComponents": [
+              {
+                "id": "base",
+                "role": "base",
+                "dice": {
+                  "diceCount": 1,
+                  "dieSize": 3
+                },
+                "types": [
+                  "bludgeoning",
+                  "slashing"
+                ],
+                "typeMode": "all",
+                "criticalRule": "multiplied"
+              }
+            ]
+          },
+          {
+            "id": "bite",
+            "type": "strikeGrant",
+            "name": "Morso",
+            "mode": "melee",
+            "tags": [
+              "natural"
+            ],
+            "naturalAttackClassification": "primary",
+            "usageChannels": [
+              "bite"
+            ],
+            "ability": "str",
+            "damageAbilityRule": "full",
+            "reach": {
+              "maximumUnits": 1
+            },
+            "damageComponents": [
+              {
+                "id": "base",
+                "role": "base",
+                "dice": {
+                  "diceCount": 1,
+                  "dieSize": 3
+                },
+                "types": [
+                  "bludgeoning",
+                  "piercing",
+                  "slashing"
+                ],
+                "typeMode": "all",
+                "criticalRule": "multiplied"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "reptoid.mentalPotency",
+      "name": "Potenza Mentale",
+      "description": "Potenza Mentale",
+      "effects": [
+        {
+          "id": "rule",
+          "type": "reminder",
+          "message": "Quando lanci un incantesimo di Ammaliamento o Illusione, aumenta di 1 ciascun limite di DV previsto: quello per singola creatura e quello complessivo. Se l'incantesimo può bersagliare più creature (per esempio, una per livello), puoi bersagliarne una in più. Il bonus si cumula con Potenza Mentale del Mesmerista. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    }
+  ],
+  "alternateFeatures": []
+}

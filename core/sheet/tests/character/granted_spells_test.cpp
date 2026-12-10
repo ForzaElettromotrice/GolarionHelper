@@ -22,14 +22,43 @@ int main()
     using namespace golarion;
     using Json = nlohmann::json;
     ResourceManager resources;
-    const auto limitedJson = Json::parse(R"({"id":"magic","type":"spellGrant","spellId":"fireball","usage":{"type":"limited","capacity":2}})");
+    const auto limitedJson = Json::parse(R"({"id":"magic","type":"spellGrant","casterLevelExpression":"5","spellId":"fireball","usage":{"type":"limited","capacity":2}})");
+    {
+        CharacterSheet aasimar;
+        aasimar.setRace("aasimar");
+        auto oldSave = aasimar.toSaveData();
+        oldSave.grantedSpells.spells.clear();
+        CharacterSheet restored(oldSave, ClassDefinitionManager::instance());
+        const auto grant = restored.toView().grantedSpells.at(0);
+        assert(grant.spellId == "daylight" && grant.capacity == 1 && grant.remaining == 1);
+        assert(restored.consumeGrantedSpell(grant.id).casterLevel == restored.level());
+        rejects([&] { restored.consumeGrantedSpell(grant.id); });
+        CharacterSheet spent(restored.toSaveData(), ClassDefinitionManager::instance());
+        assert(spent.toView().grantedSpells.at(0).remaining == 0);
+        spent.refillGrantedSpell(grant.id);
+        assert(spent.toView().grantedSpells.at(0).remaining == 1);
+        spent.selectAlternateRacialFeature("aasimar.heavenborn");
+        assert(spent.toView().grantedSpells.empty());
+    }
+    auto noLevel = limitedJson;
+    noLevel.erase("casterLevelExpression");
+    rejects([&] { effectDefinitionFromJson(noLevel); });
+    noLevel["casterLevelExpression"] = "  ";
+    rejects([&] { effectDefinitionFromJson(noLevel); });
+    int level = 5;
+    resources.registerTarget("level", [&] { return level; });
     {
         GrantedSpells spells(resources);
         rejects([&] { GrantedSpells duplicate(resources); });
-        auto apply = compileEffect(effectDefinitionFromJson(limitedJson), {"race.magic", "Razza"});
+        auto scaling = limitedJson;
+        scaling["casterLevelExpression"] = "@level";
+        auto apply = compileEffect(effectDefinitionFromJson(scaling), {"race.magic", "Razza"});
         auto cleanup = apply(resources);
         assert(spells.toView()[0].remaining == 2);
-        spells.consume(" race.magic ");
+        assert(spells.toView()[0].casterLevel == 5);
+        level = 6;
+        assert(spells.consume(" race.magic ").casterLevel == 6);
+        assert(spells.toView()[0].casterLevel == 6);
         const auto saved = spells.toData();
         assert(saved.spells[0].remaining == 1);
         spells.consume("race.magic");
@@ -85,8 +114,8 @@ int main()
             rejects([&] { spells.refill("free"); });
             release();
         }
-        rejects([&] { resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"bad", "Test", "missing", GrantedSpellUsage::AtWill}); });
-        rejects([&] { resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"bad", "Test", "fireball", static_cast<GrantedSpellUsage>(999)}); });
+        rejects([&] { resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"bad", "Test", "missing", "5", GrantedSpellUsage::AtWill}); });
+        rejects([&] { resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"bad", "Test", "fireball", "5", static_cast<GrantedSpellUsage>(999)}); });
         for (int error = 0; error < 8; ++error)
         {
             auto bad = limitedJson;
@@ -100,7 +129,7 @@ int main()
             if (error == 7) bad["usage"]["cost"] = 1;
             rejects([&] { effectDefinitionFromJson(bad); });
         }
-        const auto external = effectDefinitionFromJson(Json::parse(R"({"id":"item","type":"spellGrant","spellId":"fireball","usage":{"type":"sharedPool","poolId":"charges","cost":2}})"));
+        const auto external = effectDefinitionFromJson(Json::parse(R"({"id":"item","type":"spellGrant","casterLevelExpression":"5","spellId":"fireball","usage":{"type":"sharedPool","poolId":"charges","cost":2}})"));
         rejects([&] { compileEffect(external, {"bad", "Test"}); });
         auto pool = std::make_shared<UsagePool>(3);
         auto sharedApply = compileEffect(external, {"shared", "Test", [pool](std::string_view) { return pool; }});
@@ -115,7 +144,7 @@ int main()
         assert(spells.toView()[0].remaining == 1);
         revoke();
     }
-    rejects([&] { resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"free", "Test", "fireball", GrantedSpellUsage::AtWill}); });
+    rejects([&] { resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"free", "Test", "fireball", "5", GrantedSpellUsage::AtWill}); });
     GrantedSpells recreated(resources);
 
     // Exercise the actual item compiler, activation lifecycle, sheet facade and save/load path.
@@ -124,8 +153,8 @@ int main()
         "weightGrams":0,"volumeMilliliters":0,"tags":[],"slot":"ring",
         "usagePools":[{"id":"charges","capacity":3}],
         "effects":[
-            {"id":"one","activation":"possessed","type":"spellGrant","spellId":"fireball","usage":{"type":"sharedPool","poolId":"charges"}},
-            {"id":"two","activation":"equipped","type":"spellGrant","spellId":"fireball","usage":{"type":"sharedPool","poolId":"charges","cost":2}}
+            {"id":"one","activation":"possessed","type":"spellGrant","casterLevelExpression":"5","spellId":"fireball","usage":{"type":"sharedPool","poolId":"charges"}},
+            {"id":"two","activation":"equipped","type":"spellGrant","casterLevelExpression":"5","spellId":"fireball","usage":{"type":"sharedPool","poolId":"charges","cost":2}}
         ]
     })"));
     ResourceManager itemResources;

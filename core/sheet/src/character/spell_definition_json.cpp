@@ -432,6 +432,13 @@ namespace
 
 namespace golarion
 {
+    std::string_view spellDescriptorId(SpellDescriptor descriptor)
+    {
+        for (const auto &[name, value] : EnumNames<SpellDescriptor>::values)
+            if (value == descriptor) return name;
+        throw std::invalid_argument("invalid spell descriptor");
+    }
+
     nlohmann::json spellSavingThrowToJson(const SpellSavingThrowDefinition &save)
     {
         return {{"savingThrowType", enumName(save.type)}, {"effect", enumName(save.effect)}, {"description", save.description}};
@@ -457,7 +464,7 @@ namespace golarion
         put("effect", d.effect);
         put("area", d.area);
         result["descriptors"] = Json::array();
-        for (const auto value : d.descriptors) result["descriptors"].push_back(enumName(value));
+        for (const auto value : d.descriptors) result["descriptors"].push_back(spellDescriptorId(value));
         result["components"] = Json::array();
         for (const auto value : d.components) result["components"].push_back(enumName(value));
         result["spellLevelByClass"] = Json::object();

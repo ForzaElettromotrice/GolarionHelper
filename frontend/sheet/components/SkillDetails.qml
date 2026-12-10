@@ -14,7 +14,10 @@ InfoDetails {
         if ((skill.rankGrants ?? []).length)
             lines.push({kind: InfoDetails.Note, text: qsTr("Si usa il valore maggiore, non la somma.")});
         lines.push({kind: InfoDetails.Spacer, text: ""}, {kind: InfoDetails.Heading, text: qsTr("Punteggio")});
-        if (!skill.usable)
+        if (!skill.usable && skill.untrainedConditions?.length)
+            for (const condition of skill.untrainedConditions)
+                lines.push({kind: InfoDetails.Note, text: qsTr("Utilizzabile senza gradi: %1").arg(condition)});
+        else if (!skill.usable)
             lines.push({kind: InfoDetails.Note, text: skill.trainedOnly ? qsTr("Richiede addestramento.") : qsTr("Abilità non utilizzabile.")});
         const abilityNames = [qsTr("Forza"), qsTr("Destrezza"), qsTr("Costituzione"), qsTr("Intelligenza"), qsTr("Saggezza"), qsTr("Carisma")];
         const options = skill.abilityOptions ?? [];

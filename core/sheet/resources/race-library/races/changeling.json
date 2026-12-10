@@ -1,472 +1,204 @@
 {
   "id": "changeling",
   "name": "Changeling",
+  "description": "Nati da origini misteriose e cresciuti da genitori adottivi che non ne erano a conoscenza, i changeling sono i figli delle streghe e dei loro amanti ingannati. La maggior parte di loro non conosce le proprie origini mostruose, ma arriva un momento nella vita di ogni changeling in cui queste radici iniziano a richiamare il loro “ospite”, spingendo la ragazza confusa verso un destino che non riesce a comprendere.\nI cambiamenti sono sempre femminili, alti e snelli. I capelli di un cambiante sono tipicamente scuri e la sua pelle anormalmente pallida, ma altrimenti cerca per tutti gli scopi pratici come un membro della razza del padre. Un tratto frequente ma non universale di mutamenti è il loro occhi errati, di colore diverso. Dopo aver raggiunto la pubertà e l'età adulta, il cambiamento medio è alto circa 5-1/0,6 m e pesa circa 110 libbre.\nChangeling Covens\nIl sangue della strega che scorre nelle vene dei changeling li rende particolarmente abili nell’uso della magia. Le streghe changeling, dotate del potere della magia, possono formare gruppi composti da tre changeling senza l’uso di membri appartenenti alla strega. Tuttavia, man mano che i changeling attingono al potere della loro stirpe, il desiderio di cadere nelle mani della loro madre strega diventa sempre più forte; i changeling che formano gruppi solo tra loro subiscono una penalità di -1 nelle prove di salvezza, a causa dello stress aumentato.\nLe fattucchiere che desiderano formare un coven devono intrattenere un rituale che dura 1 ora. Una volta completato il rituale, il coven dei changeling ottiene accesso alle seguenti capacità magiche, in base al livello del fattucchiere con il livello più basso tra i partecipanti.\nPrimo livello: Camuffare gli altri, creare una nuvola di nebbia\n3° livello: Scagliare Maledizione\n5° livello: Parlare con i Morti\n7° livello: Metamorfosi Funesta\n9° livello: Miraggio Arcano\n11° livello: Gabbia di Forza\n13° livello: Comunione\n15° livello: Controllare Tempo Atmosferico\n17° livello: Visione\n19° livello: Vuoto Mentale\nLe magie del coven utilizzano il livello dell’incantatore del coven più potente. Per lanciare queste magie, è necessario che tutti i membri del coven partecipino contemporaneamente, utilizzando un’azione di round completo o il tempo normale per l’uso della magia, a seconda di quale sia il tempo più lungo. Un coven di changeling può lanciare tre magie al giorno, indipendentemente dal livello della magia.",
   "qualities": [
     {
-      "id": "changeling.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (changeling). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "changeling.base.2-wisdom-2-charisma-2-constitution",
+      "name": "+2 Saggezza, +2 Carisma, -2 Costituzione",
+      "description": "I changeling sono deboli, ma sono intelligenti e carini.",
+      "sourceName": "+2 Wisdom, +2 Charisma, -2 Constitution",
+      "sourceDescription": "Changelings are frail, but are clever and comely."
     },
     {
-      "id": "changeling.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "changeling.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Changelings are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "changeling.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "changeling.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Changelings have a base speed of 30 feet."
     },
     {
-      "id": "changeling.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "changeling.languages",
+      "id": "changeling.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "draconic",
-            "elven",
-            "giant",
-            "gnoll",
-            "goblin",
-            "dwarven",
-            "orc"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        },
-        {
-          "id": "hostLanguage",
-          "type": "reminder",
-          "message": "Aggiungere la lingua della società adottiva: scelta aperta non ancora automatizzata. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "changeling.darkvision",
-      "name": "Scurovisione",
-      "description": "Scurovisione 18 m.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "changeling.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "witchSpell",
-          "type": "favoredClassBonus",
-          "classes": [
-            "witch"
-          ],
-          "name": "Fattucchiere — Incantesimo del famiglio",
-          "description": "Fattucchiere — Incantesimo del famiglio — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un incantesimo da fattucchiere, almeno un livello sotto il massimo lanciabile, al famiglio; resta al sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rogueTalent",
-          "type": "favoredClassBonus",
-          "classes": [
-            "rogue"
-          ],
-          "name": "Ladro — Dote",
-          "description": "Ladro — Dote — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 6,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Scegliere una nuova Dote da Ladro. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleCurse",
-          "type": "favoredClassBonus",
-          "classes": [
-            "oracle"
-          ],
-          "name": "Oracolo — Maledizione",
-          "description": "Oracolo — Maledizione — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Aumentare di 1 il livello effettivo della Maledizione dell'Oracolo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I changeling iniziano il gioco parlando Comune e la lingua principale della comunità che li ospita. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Draconico, Nanico, Elfico, Gigante, Gnoll, Goblin e Orchesco.",
+      "sourceName": "Languages",
+      "sourceDescription": "Changelings begin play speaking Common and the primary language of their host societies. Changelings with high Intelligence scores can choose from the following bonus languages: Aklo, Draconic, Dwarven, Elven, Giant, Gnoll, Goblin, and Orc."
     }
   ],
   "standardFeatures": [
     {
-      "id": "changeling.claws",
+      "id": "changeling.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo changeling.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Changelings are humanoids with the changeling subtype."
+    },
+    {
+      "id": "changeling.base.hag-racial-trait",
+      "name": "Tratto razziale della megera",
+      "description": "Ogni changeling eredita un tratto razziale, in base al tipo di madre che lo ha generato (vedi qui sotto).",
+      "sourceName": "Hag Racial Trait",
+      "sourceDescription": "Each changeling inherits a racial trait, depending on her mother's hag type (see below)."
+    },
+    {
+      "id": "changeling.base.claws",
       "name": "Artigli",
-      "description": "Artigli",
-      "effects": [
-        {
-          "id": "leftClaw",
-          "type": "strikeGrant",
-          "name": "Artiglio sinistro",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "usageChannels": [
-            "leftClaw"
-          ],
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 4
-              },
-              "types": [
-                "bludgeoning",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "rightClaw",
-          "type": "strikeGrant",
-          "name": "Artiglio destro",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "usageChannels": [
-            "rightClaw"
-          ],
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 4
-              },
-              "types": [
-                "bludgeoning",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        }
-      ]
+      "description": "I denti dei changeling sono duri e affilati, il che permette loro di utilizzare due attacchi a forma di artiglio (cada uno causa 1d4 punti di danno).",
+      "sourceName": "Claws",
+      "sourceDescription": "Changelings' fingernails are hard and sharp, granting them two claw attacks (1d4 points of damage each)."
     },
     {
-      "id": "changeling.naturalArmor",
-      "name": "Armatura Naturale",
-      "description": "Armatura Naturale",
-      "effects": [
-        {
-          "id": "armorClasssolid",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "1"
-        }
-      ]
+      "id": "changeling.base.natural-armor",
+      "name": "Armatura naturale",
+      "description": "Bonus di armatura naturale di +1 alla CA.",
+      "sourceName": "Natural Armor",
+      "sourceDescription": "Changelings have a +1 natural armor bonus."
     },
     {
-      "id": "changeling.hagTrait",
-      "name": "Retaggio Matriarcale",
-      "description": "Scegliere il tratto corrispondente alla madre.",
-      "effects": [],
-      "choices": [
-        {
-          "id": "heritage",
-          "prompt": "Retaggio materno",
-          "selectionCount": 1,
-          "options": [
-            {
-              "id": "annis",
-              "name": "Changeling Imponente",
-              "effects": [
-                {
-                  "id": "damagemelee",
-                  "type": "modifier",
-                  "resource": "damage.melee",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "1"
-                }
-              ]
-            },
-            {
-              "id": "sea",
-              "name": "Polmoni Marini",
-              "effects": [
-                {
-                  "id": "manual",
-                  "type": "reminder",
-                  "message": "Trattiene il respiro per 3 × Costituzione round prima di rischiare annegamento. Ehi, appena hai tempo vedi di correggermi se necessario!"
-                }
-              ]
-            },
-            {
-              "id": "green",
-              "name": "Vedova Verde",
-              "effects": [
-                {
-                  "id": "skillbluff",
-                  "type": "modifier",
-                  "resource": "skill.bluff",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2",
-                  "condition": "Contro una creatura sessualmente attratta dal personaggio"
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "id": "changeling.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Changelings can see in the dark up to 60 feet."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "changeling.oceansDaughter",
-      "name": "Figlia dell'Oceano",
-      "description": "Figlia dell'Oceano",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Solo retaggio Megera Marina: sostituisce Polmoni Marini. +1 di tratto a Nuotare; successo automatico alle prove contro danni non letali da nuoto. Tipo bonus di tratto non ancora disponibile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "changeling.hagTrait"
-      ]
+      "id": "changeling.alternate.witchborn",
+      "name": "Nato da una strega",
+      "description": "La maggior parte dei changeling sono streghe dotate di grande talento. Questi cambieling ottengono un bonus di +2 in Intelligenza e Carisma, invece di un bonus di +2 in Saggezza e Carisma.",
+      "sourceName": "Witchborn",
+      "sourceDescription": "Most changelings are talented witches. They gain a +2 bonus to Intelligence and Charisma instead of a +2 bonus to Wisdom and Charisma.",
+      "replacementText": "Modificatori di caratteristica",
+      "sourceReplacementText": "Ability Score Modifiers"
     },
     {
-      "id": "changeling.mistChild",
-      "name": "Figlia della Nebbia",
-      "description": "Figlia della Nebbia",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Solo retaggio Megera Annis: sostituisce Changeling Imponente. Quando occultata, aumenta di 5 punti percentuali la probabilità di essere mancata. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "changeling.hagTrait"
-      ]
+      "id": "changeling.alternate.hag-magic",
+      "name": "Magia delle megere",
+      "description": "Alcuni changeling sviluppano una capacità nel lanciare incantesimi, invece di ereditare i tratti spaventosi delle loro madri. Un changeling con questa caratteristica presenta, da bambina, una o più strisce bianche nel suo capelli. La CD di ogni tira salvezza contro gli incantesimi ammaliamento aumenta di 1; inoltre, se il punteggio di Carisma è 11 o superiore, il changeling ottiene anche le seguenti capacità magiche, utilizzabili una volta al giorno: “Dancing Lights”, “Detect Magic”, “Disguise Self” e “Pass Without Trace”. Il livello dell’incantatore di queste capacità magiche è uguale al livello del personaggio del changeling. La CD di queste capacità magiche è pari a 10 + il livello dell’incantesimo + il modificatore di Carisma del changeling.",
+      "sourceName": "Hag Magic",
+      "sourceDescription": "Some changelings develop a gift for spellcasting instead of their mothers' overtly fearsome traits. A changeling with this trait displays one or more stark white streaks in her hair as a child. The DCs of any saving throws against enchantment spells she casts increase by 1, and if her Charisma score is 11 or higher, she also gains the following spell-like abilities, usable once per day each: dancing lights, detect magic, disguise self, and pass without trace. The caster level of these spell-like abilities is equal to the changeling's character level. The DC for these spell-like abilities is equal to 10 + the spell's level + the changeling's Charisma modifier.",
+      "replacementText": "Artigli, Armatura naturale",
+      "sourceReplacementText": "Claws, Natural Armor"
+    }
+  ],
+  "sourceDescription": "Born of mysterious origins and raised by unknowing foster parents, changelings are the children of hags and their tricked lovers. Most do not know of their monstrous origins, but there comes a time in every changeling's life when these roots begin to call out to their host, urging the confused girl toward some end she cannot identify.\nChangelings are always female, tall, and slender. A changeling's hair is typically dark and her skin abnormally pale, but she otherwise looks for all practical purposes like a member of her father's race. A frequent but not universal trait of changelings is their mismatched, different-colored eyes. Upon reaching puberty and adulthood, the average changeling stands approximately 5-1/2 feet tall and weighs about 110 pounds.\nChangeling Covens\nThe hag blood coursing through changelings' veins makes them especially adept at coven magic. Changeling witches with the coven hex can form covens of three changelings without the usual need for a hag member. But as a changeling draws upon the power of her heritage, the call to wander into her hag mother's clutches becomes more persistent; changelings who form a coven only with other changelings take a -1 penalty on Will saving throws due to this increased stress.\nChangeling witches with the coven hex who wish to form a coven must perform a 1-hour ritual. When the ritual is complete, the changeling coven gains access to the following spell-like abilities based on the witch level of their lowest-level participant.\n1st Level: disguise other, fog cloud\n3rd Level: bestow curse\n5th Level: speak with dead\n7th Level: baleful polymorph\n9th Level: mirage arcana\n11th Level: forcecage\n13th Level: commune\n15th Level: control weather\n17th Level: vision\n19th Level: mind blank.\nCoven spells use the caster level of the coven's most powerful witch. They require each member of the coven to participate simultaneously, taking a full-round action or the spell's normal casting time to cast, whichever is longer. A changeling coven can cast a total of three coven spells each day, regardless of the spell level.",
+  "sources": [
+    "Blood of the Coven",
+    "Inner Sea Races",
+    "Agents of Evil",
+    "Advanced Race Guide",
+    "Cheliax, the Infernal Empire",
+    "Bestiary 4",
+    "Pathfinder #43: Haunting of Harrowstone"
+  ],
+  "heritages": [
+    {
+      "name": "Discendente di una megera annis (Slag May)",
+      "description": "Con spalle ampie e un fisico atletico, i Slag dimostrano un talento incredibile per qualsiasi tipo di attività fisica. Condividono una certa vivacità, una passione per i nuovi spettacoli e le nuove esperienze, e hanno anche la tendenza a collezionare souvenir ovunque vadano.\nNota: questa sottoreplica è stata pubblicata in diversi articoli, con valori tratti razziali diversi. È possibile scegliere soltanto una delle opzioni presentate.\nAscendenza: megera annis\nAllineamento tipico: CN\nModificatori di caratteristica: +2 For, +2 Car, -2 Cos\nOpzione 1 per il tratto razziale: Un enorme changeling. Il changeling ottiene un bonus razziale +1 nei tiri per i danni.\nOpzione 2 per il tratto razziale: Bambino cambiamento. Quando il changeling possiede una capacità di nascondimento o una nascondibilità totale, la probabilità che gli attacchi contro di lei aumentano del 5%.\nErede di Hag… Le tue artigli affilati causano ferite gravi; con un colpo riuscito, infliggi 1 punto di danno legato all’emorragia.",
+      "sourceName": "Annis-Born (Slag May)",
+      "sourceDescription": "Broad-shouldered and athletic, slag mays demonstrate incredible talent for all physical tasks. They share a vivacity, an addiction to new sights and experiences, and a tendency to collect souvenirs wherever they go.\nNote This subrace was printed in different publications with different hag racial traits. You may choose only one of the presented options.\nAncestry Annis hag\nTypical Alignment CN\nAbility Modifiers +2 Str, +2 Cha, -2 Con\nHag Racial Trait Option 1 Hulking Changeling The changeling gains a +1 racial bonus on melee damage rolls.\nHag Racial Trait Option 2 Mist Child When the changeling has concealment or total concealment, the miss chance of attacks against her increases by 5%.\nAwakened Hag Heritage Your jagged claws cause gaping wounds, dealing 1 point of bleed damage on a successful critical hit."
     },
     {
-      "id": "changeling.objectOfDesire",
-      "name": "Oggetto del Desiderio",
-      "description": "Oggetto del Desiderio",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Solo retaggio Megera Verde: sostituisce Vedova Verde. LI +1 per Charme su Persone e Charme sui Mostri. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "changeling.hagTrait"
-      ]
+      "name": "Discendente di una megera della cenere (Hearth May)",
+      "description": "Posseduti da un fuoco interno ardente, i May sono persone appassionate e facilmente influenzabili. Il loro comportamento può variare da esuberante a irascibile; tuttavia, mancano di delicatezza emotiva. Tuttavia, la loro determinazione e la loro disciplina permettono loro di superare quasi ogni ostacolo.\nNota: questa sottoreplica è stata pubblicata in diversi articoli, con valori tratti razziali diversi. È possibile scegliere soltanto una delle opzioni presentate.\nAscendenza: megera della cenere\nAllineamento tipico: LN\nModificatori di caratteristica: +2 Sag, +2 Car, -2 Cos\nHag Racial Trait Option 1 Cambiamenti nati da cenere guadagnano un +1 bonus razziale sui rotoli di danno per incantesimi con il descrittore di fuoco. Questo bonus aumenta di 1 per ogni 4 livelli di carattere che il cambiamento ha oltre il 1 °.\nOpzione 2 per il tratto razziale: Pyrophile. Il changeling ottiene un bonus razziale di +1 nei tiri per i danni, quando utilizza incantesimi con la descrizione “fuoco”. Questo bonus aumenta di 1 per ogni 4 livelli che il changeling supera il primo livello.\nEredi di Hag: otterrai l’immunità dalle condizioni estremamente calde, come se fossi sotto l’effetto di un incantesimo che rende gli elementi caldi permanenti e insuperabili.",
+      "sourceName": "Ash-Born (Hearth May)",
+      "sourceDescription": "Possessed of a blazing inner fire, hearth mays are passionate and excitable. Ranging from bubbly to irate, they lack emotional nuance, but their drive and discipline can overcome nearly any obstacle.\nNote This subrace was printed in different publications with different hag racial traits. You may choose only one of the presented options.\nAncestry Ash hag\nTypical Alignment LN\nAbility Modifiers +2 Wis, +2 Cha, -2 Con\nHag Racial Trait Option 1 Ash-born changelings gain a +1 racial bonus on damage rolls for spells with the fire descriptor. This bonus increases by 1 for every 4 character levels the changeling has beyond 1st.\nHag Racial Trait Option 2 Pyrophile The changeling gains a +1 racial bonus on damage rolls when using spells with the fire descriptor. This bonus increases by 1 for every 4 levels the changeling has beyond 1st.\nAwakened Hag Heritage You gain immunity to extremely warm conditions, as if you were under the effects of a permanent endure elements spell (heat only) that cannot be dispelled."
+    },
+    {
+      "name": "Discendente di una megera del sangue (Veil May)",
+      "description": "Dotati di un viso adatto a ogni situazione sociale, i Veil May riescono a adattarsi a qualsiasi circostanza, mostrando agli altri esattamente ciò che desiderano vedere. Proprio come riescono a leggere nei pensieri degli altri, sono anche molto abili nel nascondere le proprie intenzioni reali.\nNota: questa sottoreplica è stata pubblicata in diversi articoli, con valori tratti razziali diversi. È possibile scegliere soltanto una delle opzioni presentate.\nAscendenza: megera del sangue\nAllineamento tipico: N\nModificatori di caratteristica: +2 Sag, +2 Car, -2 Int\nOpzione 1: Tratto razziale “Pelle che striscia” Il changeling ottiene un bonus di +2 nelle prove di Camuffare effettuate per assomigliare a individui specifici.\nOpzione 2 per il tratto razziale: Le prove Intuizione necessarie per ottenere informazioni su un changeling di origine sangue aumentano di 5.\nRisvegliato Hag Heritage Si ottiene un +2 bonus razziale su Bluff, Diplomacy e Sense Motive abilità controlli come i vostri regali per la lettura e manipolare gli altri matura.",
+      "sourceName": "Blood-Born (Veil May)",
+      "sourceDescription": "Gifted with a face for every occasion, veil mays can adjust to any social situation, showing those around them exactly what they want to see. As easily as they read others, they are equally gifted at hiding their true intentions.\nNote This subrace was printed in different publications with different hag racial traits. You may choose only one of the presented options.\nAncestry Blood hag\nTypical Alignment N\nAbility Modifiers +2 Wis, +2 Cha, -2 Int\nHag Racial Trait Option 1 Crawling Skin The changeling gains a +2 bonus on Disguise checks made to look like specific individuals.\nHag Racial Trait Option 2 The DCs of Sense Motive checks to gain a hunch about a blood-born changeling increase by 5.\nAwakened Hag Heritage You gain a +2 racial bonus on Bluff, Diplomacy, and Sense Motive skill checks as your gifts for reading and manipulating others matures."
+    },
+    {
+      "name": "Discendente di una megera ladra di sogni (Waker May)",
+      "description": "Rari al punto di essere quasi inimmaginabili… Questi esseri esistono soltanto come risultato di rituali orribili e di anime macchiate dal male. Maledetti fin dalla nascita, maturano come frutti velenosi, diventando le più pericolose e potenti delle streghe.\nAscendenza: megera ladra di sogni\nAllineamento tipico: NM\nModificatori di caratteristica: +2 For, +2 Car, -2 Sag\nI changeling nati da Hag, a causa del loro tratto razziale, guadagnano un bonus razziale di +2 nei tiri salvezza contro gli effetti che influenzano la mente.\nIl “Hag Heritage” è stato risvegliato… Non hai più bisogno di dormire, e non ti sentirai mai più stanco a causa della mancanza di sonno. Tuttavia, potrai comunque essere influenzato da altri effetti che causano lo stato di stanchezza. Devi riposarti per 8 ore per poter lanciare incantesimi o recuperare le capacità della tua classe, anche se questo tempo non viene trascorso dormendo.",
+      "sourceName": "Dreamthief-Born (Waker May)",
+      "sourceDescription": "Rare beyond measure, waker mays exist only as the result of horrific rituals and bear stained souls. Cursed from birth, they mature like foul fruit into the deadliest of and most powerful of hags.\nAncestry Dreamthief hag\nTypical Alignment NE\nAbility Modifiers +2 Str, +2 Cha, -2 Wis\nHag Racial Trait Dreamthief-born changelings gain a +2 racial bonus on saving throws against mind-affecting effects.\nAwakened Hag Heritage You no longer need to sleep and cannot become fatigued due to lack of sleep. You can still be affected by other effects that inflict the fatigued condition, and must rest for 8 hours in order to prepare spells or regain uses of class abilities as normal, even if this time is not spent sleeping."
+    },
+    {
+      "name": "Discendente di una megera verde (Callow May)",
+      "description": "Esse sono donne timide e riservate nel linguaggio, ma dotate di grande grazia e intelligenza. Sono abili manipolatrici, che apprezzano profondamente le cose belle che esistono nel mondo.\nNota: questa sottoreplica è stata pubblicata in diversi articoli, con valori tratti razziali diversi. È possibile scegliere soltanto una delle opzioni presentate.\nAscendenza: megera verde\nAllineamento tipico: CN\nModificatori di caratteristica: +2 Sag, +2 Car, -2 Cos\nOpzione 1: Tratto razziale “Vendicatrice Verde”. Il changeling ottiene un bonus razziale di +2 nelle prove Raggirare, rispetto a creature che potrebbero essere attratti sessualmente da lei.\nOpzione 2 per il tratto razziale: Oggetto del desiderio. Il changeling aggiunge +1 al livello dell’incantatore quando utilizza le incantazioni “Charm Person” e “Charm Monster”.\nTratto razziale: Puoi utilizzare Camuffare una volta al giorno come capacità magica, considerando il livello del proprio personaggio come livello dell’incantatore. Il bonus ottenuto dalle prove Raggirare si applica anche nel caso in cui qualcuno possa essere attratto sessualmente dalla propria forma Camuffata.",
+      "sourceName": "Green-Born (Callow May)",
+      "sourceDescription": "Shy and soft-spoken, but possessed of grace and insight, callow mays are masterful manipulators who deeply appreciate the beautiful things in the world.\nNote This subrace was printed in different publications with different hag racial traits. You may choose only one of the presented options.\nAncestry Green hag\nTypical Alignment CN\nAbility Modifiers +2 Wis, +2 Cha, -2 Con\nHag Racial Trait Option 1 Green Widow The changeling gains a +2 racial bonus on Bluff checks against creatures that could be sexually attracted to her.\nHag Racial Trait Option 2 Object of Desire The changeling adds +1 to her caster level when casting charm person and charm monster.\nAwakened Hag Heritage You can cast disguise self once per day as a spell-like ability, treating your character level as your caster level. The bonus on Bluff checks you gain from your hag racial trait applies when someone could be sexually attracted to your disguised form as well."
+    },
+    {
+      "name": "Discendente di una megera muta (Sorrow May)",
+      "description": "È unica tra le sue controparti: la sofferenza può manifestarsi spontaneamente, senza la necessità di alcun “spirito malvagio” che la stimoli. Tuttavia, ha anche il potenziale di corrompersi da sola; se il suo cuore diventa freddo, potrebbe trasformarsi in uno spirito malvagio.\nAscendenza: megera muta\nAllineamento tipico: CN\nModificatori di caratteristica: +2 Int, +2 Sag, -2 Cos\nTratto razziale: occhi morti. Uno degli occhi del changeling è di un nero solido e morto (senza alcuna traccia di bianco nemmeno sulle loro bordi); questo le conferisce un bonus +2 in tutti i tentativi di resistenza contro attacchi visivi e illusioni visive.\nQuando effettui un colpo critico con l’attacco a zampa, il tuo avversario rimane cieco per 1d6 round. Tuttavia, se il bersaglio riesce a superare la prova di Tempra (CD = 10 + metà del tuo livello di personaggio + il modificatore del Carisma), rimarrà accecato per 1 round.",
+      "sourceName": "Mute-Born (Sorrow May)",
+      "sourceDescription": "Unique among their kind, sorrow mays manifest spontaneously without the need for hag mothers, and likewise hold the potential to corrupt themselves, transforming into hags should their hearts grow cold.\nAncestry Mute hag\nTypical Alignment CN\nAbility Modifiers +2 Int, +2 Wis, -2 Con\nHag Racial Trait Dead Eyes One of the changeling's eyes is a solid, dead black (with no whites even at its edges); this gives her a +2 bonus on all saves against gaze attacks and visual illusions.\nAwakened Hag Heritage When you confirm a critical hit with your claw attack, your opponent is blinded for 1d6 rounds. A target that succeeds at a Fortitude saving throw (DC = 10 + half your character level + your Charisma modifier) is dazzled for 1 round instead."
+    },
+    {
+      "name": "Discendente di una megera notturna (Moon May)",
+      "description": "Anche se sono “nati” dalla notte, le lune sono state deliberatamente create da donne malvagie, con destini orribili in mente. Il destino pervade le loro vite, trasformando il loro orgoglio e il loro talento naturale in megalomania.\nNota: questa sottoreplica è stata pubblicata in diversi articoli, con valori tratti razziali diversi. È possibile scegliere soltanto una delle opzioni presentate.\nAscendenza: megera notturna\nAllineamento tipico: N\nModificatori di caratteristica: +2 Sag, +2 Car, -2 Des\nOpzione 1: Tratto razziale “Figlia della Luna” – La personaggio ottiene un bonus di +1 alle capacità di intuito, ma subisce una penalità di -2 nelle prove di salvezza legate alla volontà. Se la luna è visibile, sia il bonus che la penalità aumentano di 1.\nOpzione 2: I changeling nati durante la notte ottengono un bonus razziale di +2 nei tiri salvezza contro le malattie.\nTiri salvezza e bonus razziale: è possibile creare una “Lesser Heartstone” eseguendo un rituale di 8 ore su qualsiasi gemma valutata almeno 500 monete d’oro. Durante il tempo in cui è in tuo possesso, la Lesser Heartstone ti permette di applicare il tuo bonus razziale +2 ai tiri salvezza contro le malattie. Inoltre, la Lesser Heartstone può essere utilizzata come focus per sostituire qualsiasi componente magica materiale che costi almeno 10 monete d’oro. La Lesser Heartstone è considerata avere un livello dell’incantatore uguale al tuo livello di personaggio al momento della sua creazione.",
+      "sourceName": "Night-Born (Moon May)",
+      "sourceDescription": "As much made as born, moon mays are deliberately created by night hags with foul futures in mind. Destiny haunts their lives, fanning pride and natural talent into megalomania.\nNote This subrace was printed in different publications with different hag racial traits. You may choose only one of the presented options.\nAncestry Night hag\nTypical Alignment N\nAbility Modifiers +2 Wis, +2 Cha, -2 Dex\nHag Racial Trait Option 1 Moon Daughter The changling gains a +1 insight bonus to her AC but takes a -2 penalty to Will saving throws. If a moon is visible, the bonus and penalty each increase by 1.\nHag Racial Trait Option 2 Night-born changelings gain a +2 racial bonus on saving throws against disease.\nAwakened Hag Heritage You can form a lesser heartstone by performing an 8-hour ritual over any gem worth at least 500 gp. While you carry it, a lesser heartstone allows you to apply your +2 racial bonus on saving throws against disease to all Fortitude saves. A lesser heartstone can also be used as a focus to replace any material spell components worth 10 gp or less. A lesser heartstone is considered to have a caster level equal to your character level at the time of its creation."
+    },
+    {
+      "name": "Discendente di una megera marina (Brine May)",
+      "description": "Spiriti liberi e indomabili… La maggior parte di loro vaga senza meta, proprio come il vento e l’acqua. Proprio come gli elementi naturali, non curano affatto dei piani degli altri.\nNota: questa sottoreplica è stata pubblicata in diversi articoli, con valori tratti razziali diversi. È possibile scegliere soltanto una delle opzioni presentate.\nAscendenza: megera marina\nAllineamento tipico: CN\nModificatori di caratteristica: +2 Des, +2 Sag, -2 Cos\nOpzione 1 per il tratto razziale: “Polmoni”. Il changeling può trattenere il respiro per un numero di round pari a 3 × la sua Costituzione, prima di rischiare di annegare.\nOpzione 2: Tratto razziale “Figlia dell’Oceano” – Il changeling ottiene un bonus di +1 per le prove di Nuotare. Riesce automaticamente alle prove di Nuotare effettuate per evitare danni non letali derivanti dalla Nuotare.\nAbilità di classe “Awakened Hag Heritage”: Ottieni una velocità di nuotare pari alla tua velocità base e puoi muoverti nell’acqua senza dover affrontare prove di Nuotare. Il Nuotare è un’abilità di classe per te.",
+      "sourceName": "Sea-Born (Brine May)",
+      "sourceDescription": "Dauntless free spirits, brine mays wander like the wind and water, and just like the elements, they have little concern for others' plans.\nNote This subrace was printed in different publications with different hag racial traits. You may choose only one of the presented options.\nAncestry Sea hag\nTypical Alignment CN\nAbility Modifiers +2 Dex, +2 Wis, -2 Con\nHag Racial Trait Option 1 Sea Lungs The changeling can hold her breath for a number of rounds equal to 3 × her Constitution before she risks drowning.\nHag Racial Trait Option 2 Ocean's Daughter The changeling gains a +1 trait bonus on Swim checks. She automatically succeeds at Swim checks made to avoid nonlethal damage from swimming.\nAwakened Hag Heritage You gain a swim speed equal to your base speed and can move in water without attempting Swim checks. Swim is a class skill for you."
+    },
+    {
+      "name": "Discendente di una megera della tempesta (Virga May)",
+      "description": "Nati con un temperamento freddo, ma con passioni intense, i virga mays rifiutano le folle numerose e gli spazi aperti; preferiscono mantenere le proprie emozioni sotto stretto controllo. Sanno bene che, sotto la loro apparente calma, si nascondono forze potenti e impetuose.\nNota: questa sottoreplica è stata pubblicata in diversi articoli, con valori tratti razziali diversi. È possibile scegliere soltanto una delle opzioni presentate.\nAscendenza: megera della tempesta\nAllineamento tipico: CN\nModificatori di caratteristica: +2 Sag, +2 Car, -2 Cos\nOpzione 1 per il tratto razziale: Controvento. Il changeling ottiene un bonus razziale di +1 nei tiri per i danni a distanza.\nOpzione 2 per il tratto razziale: I changeling nati dal vento vengono considerati come due categorie di dimensioni maggiori, al fine di risolvere gli effetti legati al vento.\nRisvegliato patrimonio di Hag È possibile lanciare le seguenti abilità simili a incantesimo: 1 / giorno-alter venti, creare acqua, e nebbia oscurante. Il livello dell’incantatore per questi effetti è uguale al vostro livello. La CD per questi incantesimi è pari a 10 + il livello dell'incantesimo + il tuo modificatore Charisma.",
+      "sourceName": "Storm-Born (Virga May)",
+      "sourceDescription": "Born with cold temperaments but hot passions, virga mays reject large crowds and open spaces and prefer to keep their emotions under tight control, all too aware of raging torrents that burble below their calm exteriors.\nNote This subrace was printed in different publications with different hag racial traits. You may choose only one of the presented options.\nAncestry Storm hag\nTypical Alignment CN\nAbility Modifiers +2 Wis, +2 Cha, -2 Con\nHag Racial Trait Option 1 Into the Wind The changeling gains a +1 racial bonus on ranged damage rolls.\nHag Racial Trait Option 2 Storm-born changelings are treated as two size categories larger for the purpose of resolving wind effects.\nAwakened Hag Heritage You can cast following spell-like abilities: 1/day-alter winds, create water, and obscuring mist. The caster level for these effects is equal to your level. The DC for these spells is equal to 10 + the spell's level + your Charisma modifier."
+    },
+    {
+      "name": "Discendente di una megera invernale (Snow May)",
+      "description": "Sono donne divertenti e facilmente divertite da qualsiasi cosa; sembrano essere allegre, ma quando si arrabbiano, diventano terribilmente creative. Queste donne capricciose hanno delle fasi diverse nel corso della loro vita: la loro crudeltà apparente può facilmente trasformarsi in gentilezza.\nNota: questa sottoreplica è stata pubblicata in diversi articoli, con valori tratti razziali diversi. È possibile scegliere soltanto una delle opzioni presentate.\nAscendenza: megera invernale\nAllineamento tipico: CN\nModificatori di caratteristica: +2 Int, +2 Car, -2 Cos\nOpzione 1: Tratto razziale “Flesh Frostlaced” – Il changeling non lascia tracce nella neve, e ottiene un bonus razziale di +2 per tutti i test di sopravvivenza contro gli effetti del freddo.\nOpzione 2: Bonus razziale. I changeling nati in inverno ottengono un bonus razziale di +5 nelle prove di Acrobazia e Scalare su superfici ghiacciate o scivolose.\nSi ottiene una resistenza al freddo pari al livello del personaggio; inoltre, non si sarà più influenzati da freddo intenso o estremo.",
+      "sourceName": "Winter-Born (Snow May)",
+      "sourceDescription": "Playful and easily amused, snow mays are lighthearted but terribly creative once their anger is roused. Little phases these capricious women for long, and their casual cruelty can easily melt back to kindness.\nNote This subrace was printed in different publications with different hag racial traits. You may choose only one of the presented options.\nAncestry Winter hag\nTypical Alignment CN\nAbility Modifiers +2 Int, +2 Cha, -2 Con\nHag Racial Trait Option 1 Frostlaced Flesh The changeling leaves no tracks in snow, and gains a +2 racial bonus on all saves versus cold effects.\nHag Racial Trait Option 2 Winter-born changelings gain a +5 racial bonus on Acrobatics and Climb checks on icy or slippery surfaces.\nAwakened Hag Heritage You gain cold resistance equal to your character level and are no longer affected by severe cold or extreme cold."
+    }
+  ],
+  "favoredClassDescriptions": [
+    {
+      "name": "Oracolo",
+      "description": "Aggiungere +1/2 al livello dell’oracolo, al fine di determinare gli effetti della capacità maledetta dell’oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add +½ to the oracle's level for the purpose of determining the effects of the oracle's curse ability."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi agli incantesimi conosciuti dal famiglio un incantesimo della lista da fattucchiere. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come fattucchiere. Se il famiglio viene sostituito, il nuovo famiglio conosce questi incantesimi bonus.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add one spell from the witch spell list to the witch's familiar. This spell must be at least one level below the highest spell level the witch can cast. If the witch ever replaces her familiar, the new familiar knows these bonus spells."
+    },
+    {
+      "name": "Ladro",
+      "description": "Ottieni 1/6 di una nuova dote da ladro.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Gain ⅙ of a new rogue talent."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 15 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 15 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 35 anni · Vecchiaia 53 anni · Età venerabile 70 anni · Età massima 70 + 2d20 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 35 years · Old 53 years · Venerable 70 years · Maximum Age 70 + 2d20 years"
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 2 pollici · Peso base 85 libbre · Modificatore 2d4 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 2 in. · Base Weight 85 lbs. · Modifier 2d4 · Weight Modifier ×5 lbs."
     }
   ]
 }

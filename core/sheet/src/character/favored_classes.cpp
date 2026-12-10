@@ -17,17 +17,30 @@ namespace golarion
             .id = std::string(SkillRankOption), .name = "+1 grado", .description = "Un grado di abilità aggiuntivo.",
             .effects = {ContributionEffectDefinition{"skillRank", "skill.ranks.max", "1"}}
         });
+        declarations_ = options_;
         resources_.registerCollectionResource<FavoredClassGrant>(GrantsResource, [this](auto grant) { addGrant(std::move(grant)); }, [this](auto id) { removeGrant(id); });
         try
         {
             resources_.registerCollectionResource<FavoredClassBonusOption>(OptionsResource, [this](auto option) { addOption(std::move(option)); }, [this](auto id) { removeOption(id); });
         }
         catch (...) { resources_.unregisterCollectionResource(GrantsResource); throw; }
+        try
+        {
+            resources_.registerCollectionResource<ClassOptionLevel>(OptionLevelsResource,
+                [this](auto level) { addOptionLevel(std::move(level)); }, [this](auto id) { removeOptionLevel(id); });
+        }
+        catch (...)
+        {
+            resources_.unregisterCollectionResource(OptionsResource);
+            resources_.unregisterCollectionResource(GrantsResource);
+            throw;
+        }
     }
 
     FavoredClasses::~FavoredClasses()
     {
         clearState();
+        resources_.unregisterCollectionResource(OptionLevelsResource);
         resources_.unregisterCollectionResource(OptionsResource);
         resources_.unregisterCollectionResource(GrantsResource);
     }
@@ -156,6 +169,47 @@ namespace golarion
         try { reconcile(); } catch (...) { grants_.insert(std::move(node)); throw; }
     }
 
+    void FavoredClasses::refreshOptions()
+    {
+        std::map<std::string, FavoredClassBonusOption> next;
+        for (const auto &[id, declaration] : declarations_)
+        {
+            if (declaration.effectiveLevelChoice.empty())
+            {
+                next.emplace(id, declaration);
+                continue;
+            }
+            for (const auto &[target, level] : optionLevels_)
+            {
+                if (level.choiceId != declaration.effectiveLevelChoice || !declaration.classes.contains(level.type)) continue;
+                auto option = declaration;
+                option.id = "choiceLevel." + std::to_string(id.size()) + ":" + id + target;
+                option.name = level.name;
+                option.classes = {level.type};
+                option.effects.emplace_back(ModifierEffectDefinition{"effectiveLevel", target, declaration.description,
+                    ModifierType::Bonus, BonusType::Generic, "1"});
+                const auto key = option.id;
+                next.emplace(key, std::move(option));
+            }
+        }
+        options_.swap(next);
+        try { reconcile(); } catch (...) { options_.swap(next); throw; }
+    }
+
+    void FavoredClasses::addOptionLevel(ClassOptionLevel level)
+    {
+        const auto target = level.target;
+        if (!optionLevels_.emplace(target, level).second) throw std::invalid_argument("duplicate class option level");
+        try { refreshOptions(); } catch (...) { optionLevels_.erase(target); throw; }
+    }
+
+    void FavoredClasses::removeOptionLevel(std::string_view target)
+    {
+        auto node = optionLevels_.extract(std::string(target));
+        if (node.empty()) throw std::invalid_argument("unknown class option level");
+        try { refreshOptions(); } catch (...) { optionLevels_.insert(std::move(node)); throw; }
+    }
+
     void FavoredClasses::addOption(FavoredClassBonusOption option)
     {
         if (option.id.empty() || option.id.starts_with("base.") || option.selectionsPerBenefit < 1) throw std::invalid_argument("invalid favored class bonus option");
@@ -169,16 +223,18 @@ namespace golarion
             compileEffect(value, {"favored.validation", option.name, option.usagePool});
         }, effect);
         const auto id = option.id;
-        if (!options_.emplace(id, std::move(option)).second) throw std::invalid_argument("duplicate favored class bonus option");
-        try { reconcile(); } catch (...) { options_.erase(id); throw; }
+        if (!option.effectiveLevelChoice.empty() && (option.classes.empty() || !option.replaces.empty()))
+            throw std::invalid_argument("a class choice level bonus requires a class restriction and cannot replace a base bonus");
+        if (!declarations_.emplace(id, std::move(option)).second) throw std::invalid_argument("duplicate favored class bonus option");
+        try { refreshOptions(); } catch (...) { declarations_.erase(id); throw; }
     }
 
     void FavoredClasses::removeOption(std::string_view id)
     {
         if (id == HitPointOption || id == SkillRankOption) throw std::invalid_argument("base favored class options cannot be removed");
-        auto node = options_.extract(std::string(id));
+        auto node = declarations_.extract(std::string(id));
         if (node.empty()) throw std::invalid_argument("unknown favored class bonus option");
-        try { reconcile(); } catch (...) { options_.insert(std::move(node)); throw; }
+        try { refreshOptions(); } catch (...) { declarations_.insert(std::move(node)); throw; }
     }
 
     FavoredClassesData FavoredClasses::toData() const
@@ -227,7 +283,7 @@ namespace golarion
                             : contribution && contribution->resource == "skill.ranks.max" ? FavoredClassBenefitType::SkillRank : FavoredClassBenefitType::Other);
                     }
                     if (types.empty()) types.insert(FavoredClassBenefitType::Other);
-                    entry.options.push_back({id, option.name, option.description, available(type, id), option.selectionsPerBenefit, counts[id], counts[id] / option.selectionsPerBenefit, {types.begin(), types.end()}});
+                    entry.options.push_back({id, option.name, option.description, available(type, id), option.selectionsPerBenefit, counts[id], counts[id] / option.selectionsPerBenefit, {types.begin(), types.end()}, option.choiceGroup});
                 }
             view.classes.push_back(std::move(entry));
         }

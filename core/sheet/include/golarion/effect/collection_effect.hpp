@@ -1,4 +1,5 @@
 #pragma once
+#include "golarion/character/creature_classification.hpp"
 #include "golarion/character/senses.hpp"
 #include "golarion/character/arcane_spell_failure.hpp"
 
@@ -57,7 +58,7 @@ namespace golarion
     // Definitions reuse endpoint schemas. Source and entry IDs are supplied by the owner.
     using CollectionEffectEntry = std::variant<
         EnergyResistanceDefinition, EnergyResistanceAdjustmentDefinition, EnergyVulnerabilityDefinition,
-        SenseGrant, ProficiencyGrant, ArmorProficiencyGrant, ArcaneFailureRule,
+        BonusTypeExclusion, CreatureTypeGrant, CreatureSubtypeGrant, SenseGrant, ProficiencyGrant, ArmorProficiencyGrant, ArcaneFailureRule,
         DamageReductionDefinition, DamageReductionAdjustmentDefinition, ImmunityDefinition,
         SpellResistanceDefinition, SpellResistanceAdjustmentDefinition, FastHealingDefinition, RegenerationDefinition,
         SizeReplacementDefinition, SizeAdjustmentDefinition, CarryingCapacityMultiplierDefinition,

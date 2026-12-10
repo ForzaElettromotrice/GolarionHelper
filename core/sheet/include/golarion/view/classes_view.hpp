@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -40,12 +41,20 @@ namespace golarion
         std::vector<ClassChoiceView> choices;
     };
 
+    struct ClassFeatureParameterView
+    {
+        std::string id;
+        std::string name;
+        int value;
+    };
+
     struct ClassFeatureView
     {
         std::string id;
         std::string name;
         std::string description;
         std::vector<ClassAcquisitionView> acquisitions;
+        std::vector<ClassFeatureParameterView> parameters{};
     };
 
     struct ArchetypeView

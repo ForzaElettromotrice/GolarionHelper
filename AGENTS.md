@@ -41,10 +41,11 @@
 - Keep the core independently compilable and testable without a frontend.
 - Add focused tests alongside each new model component.
 
-## Pathfinder Rules References
+## Pathfinder 1e catalog sources
 
-- Use the Golarion wiki as the primary Pathfinder rules and setting reference: <https://golarion.altervista.org/wiki/Pagina_principale>.
-- Follow the English wiki reference linked from the relevant Golarion page for official English terminology.
+- Use the project's Pathfinder 1e datasets as the sole source of catalog content, including names, descriptions and mechanics. Check across the available datasets when an entry or detail is missing from one.
+- Audit dataset coverage against both the [Italian Golarion wiki](https://golarion.altervista.org/wiki/Pagina_principale) and the corresponding English wiki. Compare entries and their options, traits and other details. Use online references and locally archived wiki pages only for this completeness check.
+- If an entry or detail appears in either wiki but is missing from all available datasets, report the gap. Add it to the catalog once a dataset supplies it.
 
 ## Project context
 

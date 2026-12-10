@@ -66,10 +66,22 @@ ColumnLayout {
                 [entry.id.replace(/([a-z])([A-Z])/g, "$1_$2").toUpperCase(), entry.label]))
             return Schema.enumValues.spellClass.split(" ").map(id => ({id, label:names.get(id) ?? id}))
         }
-        if (["resource", "contributionResource", "target"].includes(kind))
-            return (fieldOptions[kind] ?? []).map(id => ({
-                id, label: Schema.resourceLabels[id] ?? Schema.valueLabels[id] ?? fieldOptions.skill?.find(entry => entry.id === id)?.label ?? id
+        if (["resource", "contributionResource", "target"].includes(kind)) {
+            const choices = (fieldOptions[kind] ?? []).map(id => ({
+                id, label: fieldOptions.featureParameterLabels?.[id] ?? Schema.resourceLabels[id] ?? Schema.valueLabels[id] ?? fieldOptions.skill?.find(entry => entry.id === id)?.label ?? id
             }))
+            if (kind === "target") {
+                if (frames.some(frame => ["classChoice", "sharedChoice"].includes(frame.kind) && frame.value.trackOptionLevel))
+                    choices.unshift({id:"param.effectiveLevel", label:qsTr("Livello effettivo dell’opzione")})
+                const feature = frames.find(frame => frame.kind === "classFeature")
+                if (feature) choices.unshift({id:"classLevel", label:qsTr("Livello della classe")})
+                for (const parameter of feature?.value.parameters ?? []) {
+                    if (frame.kind === "featureParameter" && frame.value.id === parameter.id) continue
+                    if (parameter.id) choices.unshift({id:"param." + parameter.id, label:parameter.name || parameter.id})
+                }
+            }
+            return choices
+        }
         return (Schema.enumValues[kind] ?? "").split(" ").filter(Boolean).map(id => ({
             id, label: Schema.valueLabels[id] ?? Schema.valueLabels[id.toLowerCase()] ?? id
         }))

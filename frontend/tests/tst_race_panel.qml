@@ -11,6 +11,19 @@ TestCase {
     Component { id: component; RacePanel {} }
     SignalSpy { id: changeSpy; signalName: "setRaceRequested" }
     SignalSpy { id: choiceSpy; signalName: "changeChoiceRequested" }
+    function test_creatureClassification() {
+        const panel = createTemporaryObject(component, testCase, {
+            width: 300, classificationLabels: {outsider: "Esterno", native: "Nativo", humanoid: "Umanoide", human: "Umano"},
+            race: {race: {id: "aasimar", name: "Aasimar"}, classification: [
+                {scope: "actual", creatureType: "outsider", hasType: true, subtypes: ["native"]},
+                {scope: "countsAs", creatureType: "humanoid", hasType: true, subtypes: ["human"]}
+            ]}
+        });
+        compare(findChild(panel, "classification_actual_outsider").text, "Esterno (nativo)");
+        compare(findChild(panel, "classification_countsAs_humanoid").text, "Per effetti e prerequisiti: Umanoide (umano)");
+        panel.race = {classification: []};
+        verify(!findChild(panel, "classification_actual_outsider"));
+    }
     function test_completeMissingChoice() {
         const snapshot = {race: {id: "human", name: "Umano"}, activeElements: [{id: "alternate", name: "Doppia Dote",
             description: "Descrizione", choices: [], missingChoices: [{id: "abilities", prompt: "Scegli due", selectionCount: 2,

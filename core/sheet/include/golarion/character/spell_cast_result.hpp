@@ -17,8 +17,9 @@ namespace golarion
         int maxTargets = -1;
         std::vector<EffectDefinition> effects;
         std::optional<MetamagicEvaluation> metamagic;
+        std::optional<int> casterLevel;
     };
 
     // Call only after spending the slot/uses. Export failures do not refund them.
-    SpellCastResult exportSpellCast(const SpellDefinition &spell, ResourceManager &caster, std::optional<MetamagicEvaluation> metamagic = std::nullopt);
+    SpellCastResult exportSpellCast(const SpellDefinition &spell, ResourceManager &caster, std::optional<MetamagicEvaluation> metamagic = std::nullopt, std::optional<int> grantedCasterLevel = std::nullopt);
 }

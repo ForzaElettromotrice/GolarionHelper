@@ -1,260 +1,72 @@
 {
   "id": "astomoi",
   "name": "Astomoi",
+  "description": "Questi misteriosi umanoidi sono privi di bocca e di occhi. Percepiscono il mondo con la mente e assorbono dall’aria tutto il nutrimento di cui hanno bisogno. Questa sensibilità li rende vulnerabili: odori intensi e veleni inalati possono lasciare un astomoi indifeso. Inclini all’ascetismo, di rado indossano più di qualche straccio.\nGli astomoi sono definiti in base ai livelli di classe – non hanno Dadi Vita legati alla razza. Gli astomoi presentano i seguenti tratti razziali.",
   "qualities": [
     {
-      "id": "astomoi.type",
-      "name": "Tipo",
-      "description": "Tipo non specificato nella pagina razziale.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Tipo non specificato nella pagina razziale. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "astomoi.base.2-constitution-2-intelligence-2-wisdom",
+      "name": "-2 Costituzione, +2 Intelligenza, +2 Saggezza",
+      "description": "Gli astomoi cercano sempre l’illuminazione attraverso il rinuncia a se stessi e sono in sintonia psichicamente con il proprio ambiente circostante. Tuttavia, i loro corpi delicati sono più suscettibili ai pericoli fisici del mondo.",
+      "sourceName": "-2 Constitution, +2 Intelligence, +2 Wisdom",
+      "sourceDescription": "Astomoi ever pursue enlightenment through self-denial and are psychically attuned to their surroundings, but their delicate bodies are more susceptible to the physical dangers of the world."
     },
     {
-      "id": "astomoi.size",
-      "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "astomoi.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Astomoi are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "astomoi.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "astomoi.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Astomoi have a base speed of 30 feet."
     },
     {
-      "id": "astomoi.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "astomoi.languages",
+      "id": "astomoi.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "abyssal",
-            "aklo",
-            "celestial",
-            "elven",
-            "gnome",
-            "infernal",
-            "sylvan"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "Gli astomoi conoscono il Comune, ma, essendo privi di bocca, non possono parlare. Comunicano telepaticamente entro 30 metri. Con un alto punteggio di Intelligenza possono scegliere come linguaggi bonus Abissale, Aklo, Celestiale, Elfico, Gnomesco, Infernale e Silvano.",
+      "sourceName": "Languages",
+      "sourceDescription": "Astomoi begin play knowing Common, but as they have no mouths, they cannot speak. They have telepathy with a range of 100 feet. Astomoi with high Intelligence scores can choose from the following bonus languages: Abyssal, Aklo, Celestial, Elven, Gnome, Infernal, and Sylvan."
     }
   ],
   "standardFeatures": [
     {
-      "id": "astomoi.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Fiuto; percezione mentale limitata a 18 m come scurovisione, nessuna vista oltre tale distanza. Telepatia 30 m, senza voce. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "astomoi.base.scent",
+      "name": "Fiuto",
+      "description": "Gli astomoi possiedono la speciale capacità di fiuto.",
+      "sourceName": "Scent",
+      "sourceDescription": "Astomoi have the scent special ability."
     },
     {
-      "id": "astomoi.delicateBreath",
-      "name": "Respirazione Delicata",
-      "description": "Respirazione Delicata",
-      "effects": [
-        {
-          "id": "saves",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2",
-          "condition": "Malattia o veleno inalato"
-        }
-      ]
-    },
-    {
-      "id": "astomoi.telepathicSenses",
+      "id": "astomoi.base.telepathic-senses",
       "name": "Sensi Telepatici",
-      "description": "Sensi Telepatici",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Sostituire le componenti verbali degli incantesimi con quelle di pensiero. La telepatia permette capacità dipendenti dal linguaggio, non quelle che richiedono suoni. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Gli astomoi non possono parlare né vedere, ma possono percepire mentalmente l’area entro 18 m, secondo quanto indicato da scurovisione. Inoltre, possono comunicare telepaticamente. Gli astomoi non riescono a vedere nulla al di là dei 18 m. Devono quindi fornire i “componenti mentali” necessari per i sortilezi che normalmente richiedono componenti verbali. Possono utilizzare abilità legate al linguaggio tramite la telepatia, ma non possono utilizzare abilità che dipendono da componenti udibili.",
+      "sourceName": "Telepathic Senses",
+      "sourceDescription": "Astomoi can't speak or see, but can mentally sense the area within 60 feet, as per darkvision, and can speak telepathically. An astomoi can't see anything beyond 60 feet. An astomoi must provide thought components for spells that normally require verbal components. It can use language-dependent abilities with its telepathy, but not abilities that depend on audible components."
     },
     {
-      "id": "astomoi.mouthless",
-      "name": "Senza Labbra",
-      "description": "Senza Labbra",
-      "effects": [
-        {
-          "id": "ingestedPoison",
-          "type": "immunity",
-          "targetId": "ingestedPoison",
-          "name": "Veleno ingerito"
-        },
-        {
-          "id": "nutrition",
-          "type": "reminder",
-          "message": "Sopravvive senza mangiare o bere; assorbe nutrienti e pozioni rendendo il cibo inutilizzabile. L'assenza di bocca impedisce normalmente l'esposizione a veleni ingeriti. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "astomoi.base.sensitive-breath",
+      "name": "Respiro sensibile",
+      "description": "Gli astomoi subiscono una penalità di -2 per i tiri salvezza contro le malattie e i veleni inalati.",
+      "sourceName": "Sensitive Breath",
+      "sourceDescription": "Astomoi take a -2 penalty on saving throws against disease and inhaled poisons."
+    },
+    {
+      "id": "astomoi.base.mouthless",
+      "name": "Privo di bocca",
+      "description": "Gli astomoi non hanno bisogno di mangiare o bere per sopravvivere. Invece, assorbono l’essenza dei cibi e delle bevande; questo consuma i nutrienti presenti nei cibi, rendendo il cibo inutile per gli altri. Gli astomoi consumano anche pozioni e altri materiali ingeribili nello stesso modo. Poiché non ingeriscono mai nulla veramente, normalmente non possono essere esposti a sostanze tossiche.",
+      "sourceName": "Mouthless",
+      "sourceDescription": "Astomoi don't need to eat or drink to survive. Instead, they absorb the essence of food and drink; this consumes the nutrients of the meal as though it had been eaten, rendering the food useless to others. Astomoi consume potions and other ingested materials in the same fashion. Since they never actually ingest anything, they can't normally be exposed to ingested poisons."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "These mysterious humanoids require no food - indeed, they have no mouths - and they have no eyes with which to survey their environment. Instead, they rely on their powerful minds to sense the world around them, and subsist on nutrients absorbed from the air. This can turn against them, however, as powerful smells and inhaled poisons can render an astomoi helpless. Predisposed to asceticism, astomoi rarely wear more than rags, if they wear anything at all.\nAstomoi are defined by class levels - they don't have racial Hit Dice. Astomoi have the following racial traits.",
+  "sources": [
+    "Bestiary 5"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

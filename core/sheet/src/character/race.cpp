@@ -371,14 +371,21 @@ namespace golarion
         }
 
         std::vector<std::string> inactive;
+        std::vector<std::string> activated;
         for (const auto &id : appliedEffectIds_)
-            if (compiledEffects_.at(id).grantGroup && !enhancements_.groupActive(id)) inactive.push_back(id);
+        {
+            const auto &effect = compiledEffects_.at(id);
+            if (!effect.grantGroup) continue;
+            if (!enhancements_.groupActive(id)) inactive.push_back(id);
+            else if (!effect.initiallyActive) activated.push_back(id);
+        }
 
         return RaceSaveData{
             .raceDefinitionId = definition_.has_value() ? std::optional<std::string>(definition_->get().id) : std::nullopt,
             .alternateFeatureIds = alternateFeatureIds_,
             .choices = std::move(choices),
-            .inactiveEnhancementIds = std::move(inactive)
+            .inactiveEnhancementIds = std::move(inactive),
+            .activatedEnhancementIds = std::move(activated)
         };
     }
 
@@ -386,7 +393,7 @@ namespace golarion
     {
         if (!data.raceDefinitionId.has_value())
         {
-            if (!data.alternateFeatureIds.empty() || !data.choices.empty() || !data.inactiveEnhancementIds.empty())
+            if (!data.alternateFeatureIds.empty() || !data.choices.empty() || !data.inactiveEnhancementIds.empty() || !data.activatedEnhancementIds.empty())
             {
                 throw std::invalid_argument("race save without a race cannot contain racial selections or enhancement state");
             }
@@ -414,7 +421,11 @@ namespace golarion
         for (const auto &id : data.inactiveEnhancementIds)
             if (std::ranges::find(desiredIds, id) == desiredIds.end() || !compiledEffects.at(id).grantGroup)
                 throw std::invalid_argument("unknown racial enhancement in save data: " + id);
-        transitionEffects(desiredIds, compiledEffects, &data.inactiveEnhancementIds);
+        for (const auto &id : data.activatedEnhancementIds)
+            if (std::ranges::find(desiredIds, id) == desiredIds.end() || !compiledEffects.at(id).grantGroup ||
+                std::ranges::find(data.inactiveEnhancementIds, id) != data.inactiveEnhancementIds.end())
+                throw std::invalid_argument("invalid active racial enhancement in save data: " + id);
+        transitionEffects(desiredIds, compiledEffects, &data);
         definition_ = std::cref(definition);
         alternateFeatureIds_ = alternateFeatureIds;
         choices_ = std::move(choices);
@@ -495,7 +506,7 @@ namespace golarion
                     auto definition = group;
                     definition.active = active;
                     return enhancements_.grantGroup(std::move(definition), effectInstanceId);
-                }});
+                }, element.enhancementInitiallyActive});
             }
             for (const EffectDefinition &effect : element.effects)
             {
@@ -554,19 +565,24 @@ namespace golarion
         return desiredIds;
     }
 
-    void Race::transitionEffects(const std::vector<std::string> &desiredIds, const CompiledEffects &desiredCompiledEffects, const std::vector<std::string> *savedInactiveGroups)
+    void Race::transitionEffects(const std::vector<std::string> &desiredIds, const CompiledEffects &desiredCompiledEffects, const RaceSaveData *savedState)
     {
         const std::set<std::string> desiredIdSet(desiredIds.begin(), desiredIds.end());
-        const auto desiredActive = [savedInactiveGroups](const std::string &id)
+        const auto desiredActive = [&](const std::string &id)
         {
-            return !savedInactiveGroups || std::ranges::find(*savedInactiveGroups, id) == savedInactiveGroups->end();
+            if (savedState)
+            {
+                if (std::ranges::find(savedState->inactiveEnhancementIds, id) != savedState->inactiveEnhancementIds.end()) return false;
+                if (std::ranges::find(savedState->activatedEnhancementIds, id) != savedState->activatedEnhancementIds.end()) return true;
+            }
+            return desiredCompiledEffects.at(id).initiallyActive;
         };
         std::set<std::string> removedIds;
         std::set<std::string> removedInactiveGroups;
         for (const std::string &effectId : appliedEffectIds_)
         {
             const bool grantedGroup = static_cast<bool>(compiledEffects_.at(effectId).grantGroup);
-            if (!desiredIdSet.contains(effectId) || (savedInactiveGroups && grantedGroup && enhancements_.groupActive(effectId) != desiredActive(effectId)))
+            if (!desiredIdSet.contains(effectId) || (savedState && grantedGroup && enhancements_.groupActive(effectId) != desiredActive(effectId)))
             {
                 removedIds.insert(effectId);
                 if (grantedGroup && !enhancements_.groupActive(effectId)) removedInactiveGroups.insert(effectId);

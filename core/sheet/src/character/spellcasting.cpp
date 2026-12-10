@@ -1,4 +1,5 @@
 #include "golarion/character/spell_catalog.hpp"
+#include "golarion/character/spell_definition_json.hpp"
 #include "golarion/character/spellcasting.hpp"
 #include "golarion/resource/resource_manager.hpp"
 #include "golarion/util/string_utils.hpp"
@@ -237,7 +238,10 @@ namespace golarion
         if (casterLevelExpression_)
         {
             const long long base = resources_.evaluateExpression(*casterLevelExpression_);
-            const auto level = base + resources_.modifierSetView(casterLevelResource_, conditions).total;
+            auto casterLevelConditions = conditions;
+            for (const auto descriptor : spell.descriptors)
+                casterLevelConditions.push_back("descriptor." + std::string(spellDescriptorId(descriptor)));
+            const auto level = base + resources_.modifierSetView(casterLevelResource_, casterLevelConditions).total;
             if (level < std::numeric_limits<int>::min() || level > std::numeric_limits<int>::max())
                 throw std::overflow_error("caster level is out of range");
             evaluation.casterLevel = static_cast<int>(level);

@@ -1,457 +1,189 @@
 {
   "id": "svirfneblin",
   "name": "Svirfneblin",
+  "description": "Nell’oscurità del sottosuolo gli svirfneblin proteggono le loro piccole comunità dai terrori degli abissi senza luce. Questi gnomi austeri dalla pelle color ardesia hanno scelto una vita molto diversa da quella dei loro cugini di superficie. Dimorano nelle profondità e difendono il mondo di sopra dalle creature maligne che condividono le loro caverne, le grandi sale sotterranee e i cunicoli.",
   "qualities": [
     {
-      "id": "svirfneblin.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (gnomo). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "svirfneblin.base.2-dexterity-2-wisdom-2-strength-4-charisma",
+      "name": "+2 Destrezza, +2 Saggezza, -2 Forza, -4 Carisma",
+      "description": "Svirfneblin sono rapidi e attenti, ma relativamente deboli e distanziati emotivamente.",
+      "sourceName": "+2 Dexterity, +2 Wisdom, -2 Strength, -4 Charisma",
+      "sourceDescription": "Svirfneblin are fast and observant but relatively weak and emotionally distant."
     },
     {
-      "id": "svirfneblin.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "svirfneblin.base.small",
+      "name": "Taglia Piccola",
+      "description": "La taglia Piccola conferisce un bonus di taglia di +1 alla CA e ai tiri per colpire, una penalità di −1 alle prove di manovra in combattimento e alla DMC e un bonus di taglia di +4 alle prove di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Svirfneblin are Small creatures and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "svirfneblin.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "svirfneblin.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "4"
-        }
-      ]
-    },
-    {
-      "id": "svirfneblin.languages",
+      "id": "svirfneblin.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "gnome",
-          "type": "languageGrant",
-          "languageId": "gnome"
-        },
-        {
-          "id": "undercommon",
-          "type": "languageGrant",
-          "languageId": "undercommon"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "common",
-            "draconic",
-            "elven",
-            "giant",
-            "dwarven",
-            "orc",
-            "terran"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "svirfneblin.senses",
-      "name": "Sensi",
-      "description": "Scurovisione 36 m e visione crepuscolare.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione 36 m e visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "svirfneblin.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "alchemistFormula",
-          "type": "favoredClassBonus",
-          "classes": [
-            "alchemist"
-          ],
-          "name": "Alchimista — Formula",
-          "description": "Alchimista — Formula — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Una formula da alchimista al formulario, almeno un livello sotto il massimo preparabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleSpell",
-          "type": "favoredClassBonus",
-          "classes": [
-            "oracle"
-          ],
-          "name": "Oracolo — Incantesimo",
-          "description": "Oracolo — Incantesimo — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un incantesimo conosciuto da oracolo, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rangerCompanionReduction",
-          "type": "favoredClassBonus",
-          "classes": [
-            "ranger"
-          ],
-          "name": "Ranger — Riduzione del compagno",
-          "description": "Ranger — Riduzione del compagno — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Al compagno: RD 1/magia iniziale, poi incrementi di 1/2 per scelta, massimo 10/magia; trasferire al sostituto. Progressione iniziale e limite manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "Gli svirfneblin iniziano il gioco parlando Gnomesco e Sottocomune. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Comune, Draconico, Nanico, Elfico, Gigante, Goblin, Orchesco e Terran.",
+      "sourceName": "Languages",
+      "sourceDescription": "Svirfneblin begin play speaking Gnome and Undercommon. Svirfneblin with high Intelligence scores can choose from the following bonus languages: Aklo, Common, Draconic, Dwarven, Elven, Giant, Goblin, Orc, and Terran."
     }
   ],
   "standardFeatures": [
     {
-      "id": "svirfneblin.hatred",
-      "name": "Odio",
-      "description": "Odio",
-      "effects": [
-        {
-          "id": "attackall",
-          "type": "modifier",
-          "resource": "attack.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "1",
-          "condition": "Contro umanoidi rettili o nani"
-        }
-      ]
+      "id": "svirfneblin.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo gnomo.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Svirfneblin are humanoids with the gnome subtype."
     },
     {
-      "id": "svirfneblin.defensiveTraining",
-      "name": "Allenamento Difensivo",
-      "description": "Allenamento Difensivo",
-      "effects": [
-        {
-          "id": "armorClassreflexive",
-          "type": "modifier",
-          "resource": "armorClass.reflexive",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "dodge",
-          "expression": "2"
-        }
-      ]
+      "id": "svirfneblin.base.slow-speed",
+      "name": "Velocità ridotta",
+      "description": "La velocità base sul terreno è di 6 m.",
+      "sourceName": "Slow Speed",
+      "sourceDescription": "Svirfneblin have a base speed of 20 feet."
     },
     {
-      "id": "svirfneblin.fortunate",
+      "id": "svirfneblin.base.defensive-training",
+      "name": "Addestramento difensivo",
+      "description": "I svirfneblin ottengono un bonus di +2 nel caso di schivare i nemici.",
+      "sourceName": "Defensive Training",
+      "sourceDescription": "Svirfneblin gain a +2 dodge bonus to their AC."
+    },
+    {
+      "id": "svirfneblin.base.superior-darkvision",
+      "name": "Scurovisione superiore",
+      "description": "Scurovisione fino a 36 m.",
+      "sourceName": "Superior Darkvision",
+      "sourceDescription": "Svirfneblin can see in the dark up to 120 feet."
+    },
+    {
+      "id": "svirfneblin.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Svirfneblin can see twice as far as humans in conditions of dim light."
+    },
+    {
+      "id": "svirfneblin.base.fortunate",
       "name": "Fortunato",
-      "description": "Fortunato",
-      "effects": [
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "I svirfneblin ottengono un bonus razziale di +2 per tutti i tiri salvezza.",
+      "sourceName": "Fortunate",
+      "sourceDescription": "Svirfneblin gain a +2 racial bonus on all saving throws."
     },
     {
-      "id": "svirfneblin.spellResistance",
-      "name": "Resistenza agli Incantesimi",
-      "description": "Resistenza agli Incantesimi",
-      "effects": [
-        {
-          "id": "resistance",
-          "type": "spellResistance",
-          "expression": "11 + @level"
-        }
-      ]
-    },
-    {
-      "id": "svirfneblin.svirfneblinMagic",
-      "name": "Magia Svirfneblin",
-      "description": "+1 CD illusioni. Anti-individuazione permanente; Camuffare Se Stesso, Cecità/Sordità e Sfocatura ciascuno 1/giorno. LI pari al livello; Cecità/Sordità CD 12 + Carisma.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+1 CD illusioni. Anti-individuazione permanente; Camuffare Se Stesso, Cecità/Sordità e Sfocatura ciascuno 1/giorno. LI pari al livello; Cecità/Sordità CD 12 + Carisma. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "svirfneblin.skilled",
+      "id": "svirfneblin.base.skilled",
       "name": "Abile",
-      "description": "Abile",
-      "effects": [
-        {
-          "id": "skillstealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "undergroundStealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Nel sottosuolo"
-        },
-        {
-          "id": "skillperception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+2 razziale Artigianato (alchimia); specializzazione da gestire manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "I svirfneblin ottengono un bonus razziale di +2 nelle prove di Furtività; sottoterra, questo bonus aumenta a +4. Ottengono anche un bonus razziale di +2 nelle prove di Artigianato e Percezione.",
+      "sourceName": "Skilled",
+      "sourceDescription": "Svirfneblin gain a +2 racial bonus on Stealth checks; this improves to a +4 bonus underground. They gain a +2 racial bonus on Craft (alchemy) checks and Perception checks."
     },
     {
-      "id": "svirfneblin.stonecunning",
+      "id": "svirfneblin.base.hatred",
+      "name": "Odio",
+      "description": "I svirfneblin ricevono un bonus di +1 nei tiri per colpire contro le creature umanoidi dei sottotipi rettili e nanici, grazie all’addestramento ricevuto contro questi nemici odiati.",
+      "sourceName": "Hatred",
+      "sourceDescription": "Svirfneblin receive a +1 bonus on attack rolls against humanoid creatures of the reptilian and dwarven subtypes due to training against these hated foes."
+    },
+    {
+      "id": "svirfneblin.base.stonecunning",
       "name": "Esperto Minatore",
-      "description": "Esperto Minatore",
-      "effects": [
-        {
-          "id": "skillperception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Opere insolite, trappole o porte segrete in pietra"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Entro 3 m dalle opere in pietra, prova di Percezione anche senza ricerca attiva. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Svirfneblin, come nani, possiede la caratteristica di essere astuti e ingegnosi.",
+      "sourceName": "Stonecunning",
+      "sourceDescription": "Svirfneblin gain the stonecunning trait as dwarves."
+    },
+    {
+      "id": "svirfneblin.base.spell-resistance",
+      "name": "Resistenza agli Incantesimi",
+      "description": "Un svirfneblin possiede una resistenza agli incantesimi pari a 11 + il livello del suo personaggio.",
+      "sourceName": "Spell Resistance",
+      "sourceDescription": "A svirfneblin has an amount of spell resistance equal to 11 + his character level."
+    },
+    {
+      "id": "svirfneblin.base.svirfneblin-magic",
+      "name": "Magia Svirfneblin",
+      "description": "Gli svirfneblin aggiungono +1 alla CD dei tiri salvezza contro gli incantesimi di illusione che lanciano. Ottengono Anti-individuazione come capacità magica costante. Possono inoltre usare Cecità/Sordità, Sfocatura e Camuffare Se Stesso una volta al giorno ciascuno. Il livello dell’incantatore è pari al livello del personaggio.",
+      "sourceName": "Svirfneblin Magic",
+      "sourceDescription": "Svirfneblin add 1 to the DCs of any saving throws to resist illusion spells they cast. Svirfneblin also gain the following spell-like abilities: constant-nondetection; 1/day-blindness/deafness, blur, disguise self; caster level equals the svirfneblin's character level."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "svirfneblin.healthy",
+      "id": "svirfneblin.alternate.healthy",
       "name": "Florido",
-      "description": "Florido",
-      "effects": [
-        {
-          "id": "savingThrowfortitude",
-          "type": "modifier",
-          "resource": "savingThrow.fortitude",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "4",
-          "condition": "Malattie, incluse magiche, o veleno"
-        }
-      ],
-      "replaces": [
-        "svirfneblin.fortunate"
-      ]
+      "description": "I svirfneblin ottengono un bonus di +4 nei test di Tempra per resistere alle malattie e ai veleni, comprese le malattie magiche.",
+      "sourceName": "Healthy",
+      "sourceDescription": "Svirfneblin gain a +4 bonus on Fortitude saves against disease and poison, including magical diseases.",
+      "replacementText": "Fortunato",
+      "sourceReplacementText": "Fortunate"
     },
     {
-      "id": "svirfneblin.stoneseer",
+      "id": "svirfneblin.alternate.stalwart-watcher",
+      "name": "Osservatore tenace",
+      "description": "I svirfneblin arrivarono per la prima volta a Golarion per contrastare i piani dei folletti malvagi. Coloro che continuano a svolgere questa missione, vivendo principalmente nei insediamenti situati lontano da Andoran, ottengono un bonus razziale di +1 nei tiri per colpire i folletto, e un bonus razziale di +2 nei tiri salvezza contro gli effetti che influenzano la mente.",
+      "sourceName": "Stalwart Watcher",
+      "sourceDescription": "Svirfneblin first came to Golarion to thwart the schemes of evil fey. Those who still keep to this mission, primarily dwelling in settlements far beneath Andoran, gain a +1 racial bonus on attack rolls against fey creatures and a +2 racial bonus on saving throws against mind-affecting effects.",
+      "replacementText": "Odio, Abile",
+      "sourceReplacementText": "Hatred, Skilled"
+    },
+    {
+      "id": "svirfneblin.alternate.stoneseer",
       "name": "Veggente della Pietra",
-      "description": "Veggente della Pietra",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+1 LI incantesimi terra; Anti-individuazione permanente; Scolpire Pietra, Pietra Magica, Pietre Parlanti ciascuno 1/giorno, LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "svirfneblin.svirfneblinMagic"
-      ]
+      "description": "I svirfneblin aggiungono +1 al livello dell’incantatore di qualsiasi incantesimo che contiene la descrizione “terra”. Inoltre, gli svirfneblin acquisiscono le seguenti capacità magiche: “Costante-non rilevamento”; “1/giorno-pietra magica, forma di pietra, segno di pietra”; il livello dell’incantatore è uguale ai livelli di classe dello svirfneblin.",
+      "sourceName": "Stoneseer",
+      "sourceDescription": "Svirfneblin add +1 to the caster level of any spells with the earth descriptor they cast. Svirfneblin also gain the following spell-like abilities: Constant-nondetection; 1/day-magic stone, stone shape, stone tell; caster level equals the svirfneblin's class levels.",
+      "replacementText": "Magia Svirfneblin",
+      "sourceReplacementText": "Svirfneblin Magic"
+    }
+  ],
+  "sourceDescription": "In the dark below earth, svirfneblin protect their enclaves, keeping their small communities safe from the terrors of the lightless depths. Serious creatures with slate-gray skin, these gnomes vary greatly from their surface cousins by choosing to live in the shadowy depths and protect the world above from the foul creatures sharing their chambers, vaults, and tunnels.",
+  "sources": [
+    "Inner Sea Races",
+    "Advanced Race Guide",
+    "Pathfinder RPG Bestiary"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Aggiungi al formulario una formula dalla lista degli estratti da alchimista. Deve essere di almeno un livello inferiore al livello massimo delle formule che il personaggio può preparare come alchimista.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add one extract formula from the alchemist extract list to the alchemist's formula book. This formula must be at least one level below the highest formula level the alchemist can create."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi agli incantesimi conosciuti un incantesimo della lista da oracolo. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add one spell known from the oracle spell list . This spell must be at least one level below the highest spell level the oracle can cast."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi RD 1/magia al compagno animale del ranger. Ogni volta che il ranger sceglie questo beneficio, il RD/magia aumenta di +1/2 (massimo RD 10/magia). Se il ranger dovesse sostituire il proprio compagno animale, il nuovo compagno animale otterrà questo beneficio.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add DR 1/magic to the ranger's animal companion. Each additional time the ranger selects this benefit, the DR/magic increases by +½ (maximum DR 10/magic). If the ranger ever replaces his animal companion, the new animal companion gains this DR."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 40 anni · Classe intuitiva +4d6 · Classe autodidatta +6d6 · Classe addestrata +9d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 40 years · Intuitive +4d6 · Self-Taught +6d6 · Trained +9d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 100 anni · Vecchiaia 150 anni · Età venerabile 200 anni · Età massima 200 + 3d% anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 100 years · Old 150 years · Venerable 200 years · Maximum Age 200 + 3d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 3 piedi 0 pollici · Peso base 35 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 3 ft. 0 in. · Base Weight 35 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 2 piedi 10 pollici · Peso base 30 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 2 ft. 10 in. · Base Weight 30 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
     }
   ]
 }

@@ -1,259 +1,90 @@
 {
   "id": "trox",
   "name": "Trox",
+  "description": "I trox un tempo facevano parte di una razza molto più piccola e docile di creature che vivevano nelle tenebre sotterranee. Ma molto tempo fa furono schiavizzati dai duergar e trasformati in creature utili. Alla fine, alcuni clan di trox riuscirono a fuggire dai loro schiavisti e a raggiungere il mondo sopra terra. Tuttavia, scoprirono che le creature che vivevano al di sopra non avevano alcuna intenzione di liberarli. La maggior parte dei trox continua a vivere una vita di schiavitù. Un trox libero tende ad essere leale nei confronti dei propri veri amici e curioso, anche se può nutrire profonde rancure e risentimenti.",
   "qualities": [
     {
-      "id": "trox.type",
-      "name": "Tipo",
-      "description": "Umanoide mostruoso.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide mostruoso. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "trox.base.6-strength-2-intelligence-2-wisdom-2-charisma",
+      "name": "+6 Forza, -2 Intelligenza, -2 Saggezza, -2 Carisma",
+      "description": "Trox sono molto forti, ma possono essere indifferenti, poco ospitali e difficili da trattare.",
+      "sourceName": "+6 Strength, -2 Intelligence, -2 Wisdom, -2 Charisma",
+      "sourceDescription": "Trox are very strong, but they can be dim, unreceptive, and inhospitable."
     },
     {
-      "id": "trox.size",
-      "name": "Taglia",
-      "description": "Grande.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "large"
-        }
-      ]
+      "id": "trox.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Trox have a base speed of 30 feet."
     },
     {
-      "id": "trox.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "trox.base.large",
+      "name": "Taglia Grande",
+      "description": "I trox sono di grandi dimensioni e subiscono una penalità di -1 per il loro AC; inoltre, subiscono una penalità di -4 per i tentativi di Furtività. Inoltre, ottengono un bonus di +1 per i tentativi di manovra combattiva e per la difesa legata a tali manovre.",
+      "sourceName": "Large",
+      "sourceDescription": "Trox are Large and take a -1 size penalty to their AC, take a -4 size penalty on Stealth checks, and gain a +1 size bonus on combat maneuver checks and to combat maneuver defense."
     },
     {
-      "id": "trox.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "6"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "trox.languages",
+      "id": "trox.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "terran",
-          "type": "languageGrant",
-          "languageId": "terran"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "common",
-            "giant",
-            "dwarven",
-            "orc",
-            "undercommon"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I trox iniziano il gioco parlando Terran. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Comune, Nanico, Gigante, Orchesco e Sottocomune.",
+      "sourceName": "Languages",
+      "sourceDescription": "Trox begin play speaking Terran. Trox with high Intelligence scores can choose from the following bonus languages: Common, Dwarven, Giant, Orc, and Undercommon."
     }
   ],
   "standardFeatures": [
     {
-      "id": "trox.burrow",
+      "id": "trox.base.monstrous-humanoid",
+      "name": "Umanoide mostruoso",
+      "description": "Trox sono umanoidi mostruosi.",
+      "sourceName": "Monstrous Humanoid",
+      "sourceDescription": "Trox are monstrous humanoids"
+    },
+    {
+      "id": "trox.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Trox can see in the dark up to 60 feet."
+    },
+    {
+      "id": "trox.base.burrow",
       "name": "Movimento: scavare",
-      "description": "Movimento: scavare",
-      "effects": [
-        {
-          "id": "burrow",
-          "type": "movementGrant",
-          "movementType": "burrow",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false
-        }
-      ]
+      "description": "La velocità di scavare è di 6 m.",
+      "sourceName": "Burrow",
+      "sourceDescription": "Trox have a burrow speed of 20 feet."
     },
     {
-      "id": "trox.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Scurovisione 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "trox.grabbingAppendages",
-      "name": "Appendici Afferranti",
-      "description": "Appendici Afferranti",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Lottare Migliorato bonus; le appendici mantengono la lotta mentre le braccia principali attaccano. Talento e gestione degli arti da configurare manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "trox.frenzy",
+      "id": "trox.base.frenzy",
       "name": "Frenesia",
-      "description": "Frenesia",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "1/giorno, dopo aver subito danni: per 1 minuto +2 razziale a Forza e Costituzione, −2 CA. Attivazione, durata e applicazione tramite potenziamento manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Ogni giorno, quando un trox subisce danni, si lancia in una fuga frenetica per 1 minuto, ottenendo un bonus razziale +2 per la Costituzione e la Forza, ma subendo una penalità di -2 sul livello di difesa.",
+      "sourceName": "Frenzy",
+      "sourceDescription": "Once per day when a trox takes damage, it flies into a frenzy for 1 minute, gaining a +2 racial bonus to Constitution and Strength, but a -2 penalty to their AC."
+    },
+    {
+      "id": "trox.base.grabbing-appendages",
+      "name": "Appendici Afferranti",
+      "description": "I bracci più piccoli dei trox sono utili soprattutto per aiutare nel lancio di grappoli. I trox, inoltre, ricevono un bonus per il talento “Grapple”, e possono continuare a utilizzare i grappoli per attaccare con i propri bracci principali.",
+      "sourceName": "Grabbing Appendages",
+      "sourceDescription": "A trox's smaller arms are useful for little more than aiding it with grappling. Trox gain Improved Grapple as a bonus feat, and can maintain a grapple and still make attacks with their main arms."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [
+    {
+      "id": "trox.alternate.tremorsense",
+      "name": "Percezione tellurica",
+      "description": "Alcuni individui con tratto razziale particolare hanno sviluppato una stretta relazione con la terra, il che li aiuta a evitare l’invisibilità dei loro nemici duergar. Questi individui acquisiscono la capacità di percepire i movimenti tellurici a una distanza di 9 m. Questo tratto razziale sostituisce i comportamenti aggressivi e le abitudini di scavo.",
+      "sourceName": "Tremorsense",
+      "sourceDescription": "Some trox have developed a closeness to the earth that helps them thwart the invisibility of their duergar enemies. They gain tremorsense to a range of 30 feet. This racial trait replaces frenzy and burrow.",
+      "replacementText": "Movimento: scavare, Frenesia",
+      "sourceReplacementText": "Burrow, Frenzy"
+    }
+  ],
+  "sourceDescription": "Trox were once members of a much smaller and more docile race of subterranean burrowers, but were long ago enslaved by the duergar and bred into useful brutes. Eventually, several clans of trox were able to escape their slavers and reach the surface world, though they found the creatures above were just as eager to enslave them. Most trox still live a life of servitude. A free trox tends to be loyal to its true friends and inquisitive, though it can harbor deep grudges and resentments.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 4"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

@@ -447,6 +447,7 @@ namespace
             {"raceDefinitionId", optionalToJson(data.raceDefinitionId)},
             {"alternateFeatureIds", data.alternateFeatureIds},
             {"inactiveEnhancementIds", data.inactiveEnhancementIds},
+            {"activatedEnhancementIds", data.activatedEnhancementIds},
             {"choices", std::move(choices)}
         };
     }
@@ -467,7 +468,8 @@ namespace
             .raceDefinitionId = optionalFromJson<std::string>(json, "raceDefinitionId"),
             .alternateFeatureIds = json.at("alternateFeatureIds").get<std::vector<std::string>>(),
             .choices = std::move(choices),
-            .inactiveEnhancementIds = json.at("inactiveEnhancementIds").get<std::vector<std::string>>()
+            .inactiveEnhancementIds = json.at("inactiveEnhancementIds").get<std::vector<std::string>>(),
+            .activatedEnhancementIds = json.value("activatedEnhancementIds", std::vector<std::string>{})
         };
     }
 

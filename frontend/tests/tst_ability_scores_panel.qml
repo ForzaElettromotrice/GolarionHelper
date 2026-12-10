@@ -127,6 +127,7 @@ TestCase {
             { type: AbilityScoresPanel.Bonus, bonusType: AbilityScoresPanel.Enhancement, source: "Cintura", resolvedValue: 4, active: true },
             { type: AbilityScoresPanel.Bonus, bonusType: AbilityScoresPanel.Enhancement, source: "Incantesimo", resolvedValue: 2, active: true },
             { type: AbilityScoresPanel.Penalty, source: "Affaticamento", resolvedValue: 2, active: true },
+            { type: AbilityScoresPanel.Bonus, bonusType: AbilityScoresPanel.Morale, source: "Ira", resolvedValue: 2, active: false, excludedBy: "Privo di emozioni" },
             { type: AbilityScoresPanel.Bonus, source: "Effetto sospeso", resolvedValue: 1, active: false }
         ] };
         panel.abilities = next;
@@ -141,6 +142,7 @@ TestCase {
         verify(detail.summaryText.includes("Penalità\n    −2 Affaticamento"));
         verify(detail.text.includes('<font size="3" color="#666666"><i>Bonus di potenziamento</i></font>'));
         verify(!detail.text.includes("Effetto sospeso"));
+        verify(detail.summaryText.includes("+2 Ira · Escluso da Privo di emozioni"));
         compare(detail.text.match(/Totale/g).length, 1);
         verify(detail.text.includes("Totale modificatori: +2"));
         waitForRendering(panel);

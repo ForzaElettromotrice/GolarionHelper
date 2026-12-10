@@ -6,6 +6,7 @@ A sinistra trovi cosa vuoi ottenere, a destra il discriminatore esatto da selezi
 
 ## Caratteristiche, competenze, talenti e lingue
 
+- Escludere un tipo di bonus da tutta la scheda. [bonusTypeExclusion](effetti-personaggio.md#bonusTypeExclusion).
 - Modificatore: [`modifier`](effetti-personaggio.md#modifier).
 - Promemoria: [`reminder`](effetti-personaggio.md#reminder).
 - Contributo: [`contribution`](effetti-personaggio.md#contribution).
@@ -13,6 +14,8 @@ A sinistra trovi cosa vuoi ottenere, a destra il discriminatore esatto da selezi
 - Slot talento: [`featSlotGrant`](effetti-personaggio.md#featSlotGrant).
 - Prerequisito alternativo: [`featPrerequisiteAlternative`](effetti-personaggio.md#featPrerequisiteAlternative).
 - Competenza: [`proficiencyGrant`](effetti-personaggio.md#proficiencyGrant).
+- Tipo e sottotipo di creatura: [registrazioni](effetti-personaggio.md#creatureTypeGrant).
+
 - Senso: [`senseGrant`](effetti-personaggio.md#senseGrant).
 - Lingua: [`languageGrant`](effetti-personaggio.md#languageGrant).
 - Lingue selezionabili: [`languageOptions`](effetti-personaggio.md#languageOptions).

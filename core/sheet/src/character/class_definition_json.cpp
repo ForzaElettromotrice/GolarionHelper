@@ -111,7 +111,7 @@ namespace
                     throw std::invalid_argument("class choice selection count must be positive and within the option count");
                 ClassChoiceDefinition choice{.id = text(value.at("id")), .prompt = text(value.at("prompt")),
                     .selectionCount = static_cast<std::size_t>(count), .options = {},
-                    .blocksAdvancement = value.value("blocksAdvancement", true)};
+                    .blocksAdvancement = value.value("blocksAdvancement", true), .trackOptionLevel = value.value("trackOptionLevel", false)};
                 registerId(choiceIds, choice.id);
                 std::set<std::string> optionIds;
                 for (const auto &optionJson : options)
@@ -158,6 +158,31 @@ namespace
         for (const auto &id : state.acquisitions) visit(id);
     }
 
+    std::vector<ClassFeatureParameter> featureParameters(const Json &feature, CharacterClassType owner)
+    {
+        const auto parameters = feature.value("parameters", Json::array());
+        requireArray(parameters);
+        std::vector<ClassFeatureParameter> result;
+        std::set<std::string> ids;
+        for (const auto &entry : parameters)
+        {
+            ClassFeatureParameter parameter;
+            if (entry == "effectiveLevel")
+                parameter = {"effectiveLevel", "Livello effettivo", "@classLevel", 0};
+            else
+            {
+                parameter = {text(entry.at("id")), text(entry.at("name")), text(entry.at("baseExpression"))};
+                if (entry.contains("minimum")) parameter.minimum = integer(entry.at("minimum"));
+            }
+            registerId(ids, parameter.id);
+            (void)featureParameterResource(std::string(characterClassId(owner)), text(feature.at("id")), parameter.id);
+            if (parameter.name.empty() || parameter.baseExpression.empty())
+                throw std::invalid_argument("missing class feature parameter name or base expression");
+            result.push_back(std::move(parameter));
+        }
+        return result;
+    }
+
     Json progressionToJson(const std::vector<ClassFeatureProgressionDefinition> &progression)
     {
         Json result = Json::array();
@@ -173,6 +198,7 @@ namespace
                         {"progression", progressionToJson(option.progression)}});
                 choices.push_back({{"id", choice.id}, {"prompt", choice.prompt}, {"selectionCount", choice.selectionCount},
                     {"blocksAdvancement", choice.blocksAdvancement}, {"options", std::move(options)}});
+                if (choice.trackOptionLevel) choices.back()["trackOptionLevel"] = true;
             }
             result.push_back({{"id", acquisition.id}, {"level", acquisition.level}, {"effects", std::move(effects)},
                 {"choices", std::move(choices)}, {"replaces", acquisition.replaces}});
@@ -233,7 +259,7 @@ namespace golarion
             for (const auto &value : features)
             {
                 ClassFeatureDefinition feature{.id = text(value.at("id")), .name = text(value.at("name")), .description = text(value.at("description")),
-                    .progression = progressionFromJson(value.value("progression", Json::array()), state, {})};
+                    .progression = progressionFromJson(value.value("progression", Json::array()), state, {}), .parameters = featureParameters(value, result.classType)};
                 registerId(featureIds, feature.id);
                 result.addedFeatures.push_back(std::move(feature));
             }
@@ -244,6 +270,18 @@ namespace golarion
         {
             throw std::invalid_argument("invalid archetype definition JSON: " + std::string(error.what()));
         }
+    }
+
+    static Json featureToJson(const ClassFeatureDefinition &feature)
+    {
+        Json result{{"id", feature.id}, {"name", feature.name}, {"description", feature.description}, {"progression", progressionToJson(feature.progression)}};
+        for (const auto &parameter : feature.parameters)
+        {
+            Json entry{{"id", parameter.id}, {"name", parameter.name}, {"baseExpression", parameter.baseExpression}};
+            if (parameter.minimum) entry["minimum"] = *parameter.minimum;
+            result["parameters"].push_back(std::move(entry));
+        }
+        return result;
     }
 
     nlohmann::json archetypeDefinitionToJson(const ArchetypeDefinition &definition)
@@ -261,7 +299,7 @@ namespace golarion
             impacts.push_back({{"featureId", impact.featureId}, {"type", type}});
         }
         for (const auto &feature : definition.addedFeatures)
-            features.push_back({{"id", feature.id}, {"name", feature.name}, {"description", feature.description}, {"progression", progressionToJson(feature.progression)}});
+            features.push_back(featureToJson(feature));
         Json result{{"id", definition.id}, {"classType", characterClassId(definition.classType)}, {"name", definition.name}, {"description", definition.description},
             {"affectedFeatures", std::move(impacts)}, {"removedFeatureIds", definition.removedFeatureIds},
             {"removedAcquisitionIds", definition.removedAcquisitionIds}, {"addedFeatures", std::move(features)}};
@@ -323,7 +361,7 @@ namespace golarion
             {
                 ClassFeatureDefinition feature{.id = text(value.at("id")), .name = text(value.at("name")),
                     .description = text(value.at("description")),
-                    .progression = progressionFromJson(value.value("progression", Json::array()), state, {})};
+                    .progression = progressionFromJson(value.value("progression", Json::array()), state, {}), .parameters = featureParameters(value, result.type)};
                 registerId(featureIds, feature.id);
                 result.features.push_back(std::move(feature));
             }
@@ -352,8 +390,7 @@ namespace golarion
             progression.push_back({{"level", row.level}, {"baseAttackBonus", row.baseAttackBonus}, {"baseSavingThrows", std::move(saves)}});
         }
         for (const auto &feature : definition.features)
-            features.push_back({{"id", feature.id}, {"name", feature.name}, {"description", feature.description},
-                {"progression", progressionToJson(feature.progression)}});
+            features.push_back(featureToJson(feature));
         Json result{{"type", characterClassId(definition.type)}, {"name", definition.name}, {"description", definition.description},
             {"hitDie", static_cast<int>(definition.hitDie)}, {"skillRanksPerLevel", definition.skillRanksPerLevel},
             {"classSkills", std::move(skills)}, {"progression", std::move(progression)}, {"features", std::move(features)}};

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "golarion/character/character_sheet.hpp"
+#include "race_catalog_fixture.hpp"
 #include <algorithm>
 #include <stdexcept>
 
@@ -30,6 +31,7 @@ namespace golarion::test
             if (!before.identity.alignment) sheet.setAlignment(Alignment::Neutral);
             if (temporaryRace)
             {
+                loadRaceFixtures();
                 sheet.setRace("human");
                 sheet.selectAlternateRacialFeature("human.dualTalent");
                 sheet.setRacialChoice("human.dualTalent", "abilities", {"wisdom", "charisma"});

@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "../fixtures/advance_sheet.hpp"
 #include "golarion/character/ability.hpp"
 #include "golarion/character/character_sheet.hpp"
@@ -31,6 +32,7 @@ namespace
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     using namespace golarion;
 
     {

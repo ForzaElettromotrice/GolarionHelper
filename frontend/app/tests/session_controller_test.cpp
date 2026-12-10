@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "../controllers/session_controller.hpp"
 #include "../controllers/sheet_controller.hpp"
 #include "../controllers/catalog_editor.hpp"
@@ -63,6 +64,7 @@ private slots:
 
 void SessionControllerTest::initTestCase()
 {
+    golarion::test::loadRaceFixtures();
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     qmlRegisterUncreatableType<SessionController>("Golarion.App", 1, 0, "SessionController", "Provided by the test");
     qmlRegisterUncreatableType<SheetController>("Golarion.App", 1, 0, "SheetController", "Provided by the test");
@@ -929,6 +931,11 @@ void SessionControllerTest::opensCatalogFromHome()
 {
     QTemporaryDir directory;
     QVERIFY(QDir().mkpath(directory.filePath("sources/feat-library")));
+    QVERIFY(QDir().mkpath(directory.filePath("sources/race-library/races")));
+    QFile race(directory.filePath("sources/race-library/races/reptoid.json"));
+    QVERIFY(race.open(QIODevice::WriteOnly));
+    race.write(R"({"id":"reptoid","name":"Rettiloide","description":"Testo italiano","sourceDescription":"First line.\nSecond line.\nThird line.\nFourth line.\nFifth line.","heritages":[{"name":"Retaggio","description":"Descrizione","sourceName":"Heritage","sourceDescription":"Description"}],"favoredClassDescriptions":[{"name":"Bardo","description":"Descrizione","sourceName":"Bard","sourceDescription":"Description"}]})");
+    race.close();
     SessionController session(directory.filePath("sessions"));
     SheetController sheet;
     CatalogEditor catalog(directory.filePath("sources"), directory.filePath("runtime"));
@@ -955,6 +962,46 @@ void SessionControllerTest::opensCatalogFromHome()
         const auto center = button->mapToScene({button->width() / 2, button->height() / 2});
         QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, center.toPoint());
     };
+    click("openWiki");
+    click("openWikiRaces");
+    QTRY_VERIFY(find("wikiRaceList"));
+    QCOMPARE(find("wikiRaceList")->property("count").toInt(), 1);
+    auto *search = find("wikiRaceSearch");
+    QVERIFY(search);
+    search->setProperty("text", "ELFO");
+    QTRY_VERIFY(find("wikiRaceEmpty"));
+    search->setProperty("text", "RETT");
+    QTRY_VERIFY(find("wikiRaceList"));
+    click("wikiRace_reptoid");
+    QTRY_VERIFY(find("wikiRaceTitle"));
+    QCOMPARE(find("wikiRaceTitle")->property("text").toString(), "Rettiloide");
+    auto *article = find("wikiRaceOriginal");
+    QVERIFY(article);
+    QVERIFY(!article->property("checked").toBool());
+    auto *introduction = find("wikiRaceIntroduction");
+    QVERIFY(introduction);
+    QCOMPARE(introduction->property("body").toString(), "Testo italiano");
+    QVERIFY(!find("wikiRaceIntroductionToggle"));
+    click("wikiRaceOriginal");
+    QTRY_VERIFY(article->property("checked").toBool());
+    QVERIFY(introduction->property("body").toString().startsWith("First line."));
+    QTRY_VERIFY(find("wikiRaceIntroductionToggle"));
+    click("wikiRaceIntroductionToggle");
+    QTRY_VERIFY(introduction->property("expanded").toBool());
+    click("wikiRaceIntroductionToggle");
+    QTRY_VERIFY(!introduction->property("expanded").toBool());
+    click("wikiRaceOriginal");
+    QTRY_VERIFY(!find("wikiRaceIntroductionToggle"));
+    click("navigateBack");
+    QCOMPARE(find("wikiRaceSearch")->property("text").toString(), "RETT");
+    click("navigateBack");
+    QTRY_VERIFY(find("openWikiRaces"));
+    QVERIFY(race.remove());
+    click("openWikiRaces");
+    QTRY_VERIFY(find("wikiRaceEmpty"));
+    QVERIFY(!find("wikiRaceSearch"));
+    click("navigateBack");
+    click("navigateBack");
     click("openCatalogEditor");
     QTRY_VERIFY(find("catalogFeatCategory"));
     click("catalogFeatCategory");
@@ -1448,7 +1495,7 @@ void SessionControllerTest::opensLiveSheetWindow()
     presenter->setRace("elf");
     QTRY_COMPARE(presenter->race().value("race").toMap().value("id").toString(), "elf");
     QVERIFY(!presenter->classCatalog().isEmpty());
-    const QVariantMap gift{{"id", "gift"}, {"type", "spellGrant"}, {"activation", "possessed"}, {"spellId", "magicMissile"},
+    const QVariantMap gift{{"id", "gift"}, {"type", "spellGrant"}, {"casterLevelExpression", "5"}, {"activation", "possessed"}, {"spellId", "magicMissile"},
         {"usage", QVariantMap{{"type", "sharedPool"}, {"poolId", "charges"}, {"cost", 1}}}};
     presenter->addCustomItem({{"name", "Bacchetta di prova"}, {"weightGrams", 10}, {"volumeMilliliters", 1},
         {"usagePools", QVariantList{QVariantMap{{"id", "charges"}, {"capacity", 1}}}}, {"effects", QVariantList{gift}}});
@@ -1459,6 +1506,7 @@ void SessionControllerTest::opensLiveSheetWindow()
     QTRY_VERIFY(lastCast().contains("maxTargets"));
     QVERIFY(lastCast().contains("effects"));
     QVERIFY(lastCast().value("metamagic").isNull());
+    QCOMPARE(lastCast().value("casterLevel").toInt(), 5);
     QTRY_COMPARE(grants().first().toMap().value("remaining").toInt(), 0);
     QVERIFY(offline.lastCast().value("lastCast").toMap().isEmpty());
     w->close();

@@ -84,7 +84,7 @@ if(BUILD_TESTING)
     set_tests_properties(play_room_sync_test PROPERTIES TIMEOUT 20)
 
     add_executable(play_sheet_manager_test tests/sheet_manager_test.cpp)
-    target_link_libraries(play_sheet_manager_test PRIVATE golarion_play)
+    target_link_libraries(play_sheet_manager_test PRIVATE race_test_fixtures golarion_play)
     add_test(NAME play_sheet_manager_test COMMAND play_sheet_manager_test)
 
     add_executable(play_participants_test tests/participants_test.cpp)

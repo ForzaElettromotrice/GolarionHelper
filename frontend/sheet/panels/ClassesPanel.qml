@@ -82,28 +82,55 @@ Item {
     function editBonus(type, level) {
         editingBonusClass = favoredEntry(type);
         editingBonusLevel = level;
+        bonusPicker.choiceGroup = "";
         bonusPicker.open();
     }
     Dialog {
         id: bonusPicker
         parent: Overlay.overlay
         modal: true
-        title: qsTr("Bonus di classe preferita · livello %1").arg(root.editingBonusLevel)
+        property string choiceGroup: ""
+        readonly property var choices: {
+            const options = root.editingBonusClass?.options ?? [];
+            if (choiceGroup) return options.filter(option => option.choiceGroup === choiceGroup)
+                .sort((a, b) => a.name.localeCompare(b.name));
+            const rows = [];
+            const groups = new Map();
+            for (const option of options) {
+                if (!option.choiceGroup) {
+                    rows.push(option);
+                    continue;
+                }
+                let group = groups.get(option.choiceGroup);
+                if (!group) {
+                    group = {name: option.choiceGroup, opensGroup: true, available: false};
+                    groups.set(group.name, group);
+                    rows.push(group);
+                }
+                if (option.available) group.available = true;
+            }
+            return rows;
+        }
+        title: choiceGroup || qsTr("Bonus di classe preferita · livello %1").arg(root.editingBonusLevel)
         width: Math.min(520, (parent?.width ?? root.width) - 24)
         x: ((parent?.width ?? root.width) - width) / 2
         y: Math.max(12, ((parent?.height ?? 600) - height) / 2)
-        footer: DialogButtonBox { Button { text: qsTr("Annulla"); onClicked: bonusPicker.reject() } }
+        footer: DialogButtonBox {
+            Button { visible: !!bonusPicker.choiceGroup; text: qsTr("Indietro"); onClicked: bonusPicker.choiceGroup = "" }
+            Button { text: qsTr("Annulla"); onClicked: bonusPicker.reject() }
+        }
         contentItem: ListView {
             id: bonusList
             implicitHeight: Math.min(320, Math.max(64, contentHeight), (bonusPicker.parent?.height ?? 600) * 0.45)
-            model: root.editingBonusClass?.options ?? []
+            model: bonusPicker.choices
+            onModelChanged: positionViewAtBeginning()
             clip: true
             ScrollBar.vertical: ScrollBar {}
             delegate: ItemDelegate {
                 id: bonusOption
                 required property var modelData
                 width: bonusList.width
-                objectName: "favoredBonusOption_" + modelData.id
+                objectName: modelData.opensGroup ? "favoredBonusGroup_" + modelData.name : "favoredBonusOption_" + modelData.id
                 enabled: modelData.available === true
                 contentItem: Column {
                     spacing: 4
@@ -112,10 +139,17 @@ Item {
                         FavoredBonusIcons { types: root.bonusTypes(bonusOption.modelData) }
                         Label { Layout.fillWidth: true; text: bonusOption.modelData.name; textFormat: Text.PlainText; wrapMode: Text.Wrap; font.bold: true }
                     }
-                    Label { width: parent.width; text: bonusOption.modelData.description; textFormat: Text.PlainText; wrapMode: Text.Wrap; color: "#687c88" }
+                    Label { width: parent.width; visible: !!bonusOption.modelData.description; text: bonusOption.modelData.description ?? ""; textFormat: Text.PlainText; wrapMode: Text.Wrap; color: "#687c88" }
                     Label { visible: bonusOption.modelData.selectionsPerBenefit > 1; text: qsTr("Un beneficio ogni %1 scelte · %2 scelte totali").arg(bonusOption.modelData.selectionsPerBenefit).arg(bonusOption.modelData.selections); wrapMode: Text.Wrap; width: parent.width }
                 }
-                onClicked: { root.favoredBonusRequested(root.editingBonusClass.type, root.editingBonusLevel, modelData.id); bonusPicker.close(); }
+                onClicked: {
+                    if (modelData.opensGroup) {
+                        bonusPicker.choiceGroup = modelData.name;
+                        return;
+                    }
+                    root.favoredBonusRequested(root.editingBonusClass.type, root.editingBonusLevel, modelData.id);
+                    bonusPicker.close();
+                }
             }
         }
     }
@@ -275,7 +309,7 @@ Item {
 
     function activeFeatures(entry) {
         return (entry.features ?? []).map(feature => ({
-            id: feature.id, name: feature.name, description: feature.description,
+            id: feature.id, name: feature.name, description: feature.description, parameters: feature.parameters,
             acquisitions: (feature.acquisitions ?? []).filter(acquisition => acquisition.active === true)
         })).filter(feature => feature.acquisitions.length > 0);
     }
@@ -292,7 +326,8 @@ Item {
     }
     function levelText(feature) {
         const levels = [...new Set(feature.acquisitions.map(acquisition => acquisition.level))].sort((a, b) => a - b);
-        return levels.length === 1 ? qsTr("Livello %1").arg(levels[0]) : qsTr("Livelli %1").arg(levels.join(" · "));
+        const acquired = levels.length === 1 ? qsTr("Livello %1").arg(levels[0]) : qsTr("Livelli %1").arg(levels.join(" · "));
+        return [acquired].concat((feature.parameters ?? []).map(parameter => parameter.name + " " + parameter.value)).join(" · ");
     }
     Column {
         id: content

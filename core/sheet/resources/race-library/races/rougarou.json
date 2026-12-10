@@ -1,277 +1,65 @@
 {
   "id": "rougarou",
   "name": "Rougarou",
+  "description": "I rougarou sono umanoidi con la testa di lupo che possono trasformarsi in lupi. Anche se a volte questo fatto fa sì che gli altri confondano un rougarou con un licantropo, questi umanoidi non sono licantropi. In realtà, la maggior parte di loro odia i licantropi e li caccia senza pietà.\nI rougarou non sono numerosi né diffusi in modo ampio; tendono a vivere in comunità isolate. Sono molto protettivi nei confronti delle loro famiglie e amici, e le comunità che formano tendono ad essere rigorose e legate alle leggi. Nella loro terra natale, i rougarou sono più numerosi nei pantani e nelle paludi del sud, dove si crede che abbiano avuto origine. Tuttavia, da allora si sono diffusi in tutto il resto del mondo.\nAnche se la maggior parte dei rougarou è onesta e affidabile, come ogni gruppo, esistono anche alcuni membri violenti e aggressivi. Questi malvagi e solitari rougarou, occasionalmente, formano gruppi che attaccano le campagne, saccheggiando i giusti e le persone buone. Fortunatamente, i rougarou sono generalmente civili e leali, e la maggior parte di loro è pronta a catturare e punire i propri simili per le loro azioni malvagie.\nI rougarou si comportano come gli esseri umani, ma tendono ad essere leggermente più alti e più pesanti rispetto alle persone comuni.",
   "qualities": [
     {
-      "id": "rougarou.type",
-      "name": "Tipo",
-      "description": "Umanoide mutaforma.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide mutaforma. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "rougarou.base.2-str-2-wis-2-int",
+      "name": "+2 Str, +2 Wis, -2 Int",
+      "description": "I rougarou sono forti e vigili, ma anche troppo semplicistici.",
+      "sourceName": "+2 Str, +2 Wis, -2 Int",
+      "sourceDescription": "Rougarous are strong and alert, but simplistic."
     },
     {
-      "id": "rougarou.size",
-      "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "rougarou.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Rougarous are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "rougarou.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "rougarou.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Rougarous have a base speed of 30 feet."
     },
     {
-      "id": "rougarou.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "rougarou.languages",
+      "id": "rougarou.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "rougarou",
-          "type": "languageGrant",
-          "languageId": "rougarou"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "elven",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "sylvan"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I rougarou iniziano il gioco parlando Comune e Rougarou. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Elfico, Gnoll, Gnomesco, Goblin e o Silvano.",
+      "sourceName": "Languages",
+      "sourceDescription": "Rougarous begin play speaking Common and Rougarou. Rougarous with high Intelligence scores can choose from the following bonus languages: Aklo, Elven, Gnoll, Gnome, Goblin, and or Sylvan."
     }
   ],
   "standardFeatures": [
     {
-      "id": "rougarou.senses",
+      "id": "rougarou.base.senses",
       "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Visione crepuscolare e fiuto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "I rougarou hanno una visione crepuscolare ottima e una speciale capacità legata al fiuto.",
+      "sourceName": "Senses",
+      "sourceDescription": "Rougarous have low-light vision and the scent special ability."
     },
     {
-      "id": "rougarou.naturalAttack",
-      "name": "Morso",
-      "description": "Morso",
-      "effects": [
-        {
-          "id": "bite",
-          "type": "strikeGrant",
-          "name": "Morso",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "bite"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 4
-              },
-              "types": [
-                "bludgeoning",
-                "piercing",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "usage",
-          "type": "reminder",
-          "message": "Per il morso scegliere utilizzo naturale singolo (1,5 volte il bonus di Forza) quando è l’unico attacco naturale; utilizzo secondario quando si combina con armi manufatte. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "rougarou.base.change-shape-su",
+      "name": "Cambiare forma (Sop)",
+      "description": "Un rougarou può cambiare forma una volta al giorno in un lupo, come azione standard. Inoltre, può tornare alla sua forma originale con un’azione veloce.",
+      "sourceName": "Change Shape (Su)",
+      "sourceDescription": "A rougarou can change shape once per day into a wolf as a standard action, as beast shape I. A rougarou can revert to its true form as a swift action."
     },
     {
-      "id": "rougarou.changeShape",
-      "name": "Cambiare Forma",
-      "description": "Cambiare Forma",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "1/giorno, azione standard: trasformazione in lupo come Forma Ferina I. Ritorno alla forma originaria con azione veloce; modifiche della trasformazione manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "rougarou.base.natural-weapon",
+      "name": "Arma naturale",
+      "description": "I rougarou possono attaccare con un danno pari a 1d4 punti di danno. Questo è un attacco secondario, soprattutto quando un rougarou utilizza un’arma fabbricata.",
+      "sourceName": "Natural Weapon",
+      "sourceDescription": "Rougarous have a bite attack that deals 1d4 points of damage. This is a secondary attack if a rougarou wields a manufactured weapon."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "Rougarous are wolf-headed humanoids who can transform into wolves. While this sometimes confuses others into mistaking a rougarou for a werewolf, these humanoids are not lycanthropes. In fact, most detest werewolves and hunt them mercilessly.\nThe race isn't numerous or widespread, and rougarous tend to live in secluded communities. They are very protective of their families and friends, and the communities they form tend to be strict and lawful. In their homeland, rougarous are most plentiful in southern swamps and marshes, where it is believed they originated, but have since spread throughout the rest of the world.\nWhile most of rougarou society is upstanding and trustworthy, as with any group there are some violent and aggressive members. These evil, loner rougarous occasionally form into packs that raid the countryside and prey upon the just and kind. Thankfully, rougarous are generally civilized and loyal, and most are quick to hunt down and punish their feral kin for their foul deeds.\nRougarous age like humans, but they tend to be slightly taller and heavier than typical humans.",
+  "sources": [
+    "Bestiary 6"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

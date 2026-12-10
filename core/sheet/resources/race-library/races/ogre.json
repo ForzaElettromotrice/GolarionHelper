@@ -1,241 +1,101 @@
 {
   "id": "ogre",
   "name": "Ogre",
+  "description": "L’ogre è un gigante massiccio, dagli occhi piccoli e dall’aspetto minaccioso. Profilo razziale del capitolo sulla creazione delle razze dell’Advanced Race Guide (23 PR).",
   "qualities": [
     {
-      "id": "ogre.type",
+      "id": "ogre.base.type",
       "name": "Tipo",
-      "description": "Umanoide (gigante).",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide (gigante). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Umanoide (gigante)",
+      "sourceName": "Type",
+      "sourceDescription": "Humanoid (giant)"
     },
     {
-      "id": "ogre.size",
+      "id": "ogre.base.size",
       "name": "Taglia",
-      "description": "Grande.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "large"
-        }
-      ]
+      "description": "Taglia Grande",
+      "sourceName": "Size",
+      "sourceDescription": "Large"
     },
     {
-      "id": "ogre.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "ogre.base.base-speed",
+      "name": "Velocità base",
+      "description": "Velocità base normale (9 m).",
+      "sourceName": "Base Speed",
+      "sourceDescription": "Normal"
     },
     {
-      "id": "ogre.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
+      "id": "ogre.base.ability-score-modifiers",
+      "name": "Modificatori di caratteristica",
+      "description": "Esemplare (+4 For, –2 Int, –2 Car, –2 Sag)",
+      "sourceName": "Ability Score Modifiers",
+      "sourceDescription": "Paragon (+4 Str, –2 Int, –2 Cha, –2 Wis)"
     },
     {
-      "id": "ogre.languages",
+      "id": "ogre.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "giant",
-          "type": "languageGrant",
-          "languageId": "giant"
-        },
-        {
-          "id": "intelligence",
-          "type": "reminder",
-          "message": "La pagina non specifica lingue aggiuntive per Intelligenza: concordare eventuali opzioni con il GM. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "Linguaggi xenofobi.",
+      "sourceName": "Languages",
+      "sourceDescription": "Xenophobic"
     }
   ],
   "standardFeatures": [
     {
-      "id": "ogre.naturalArmor",
-      "name": "Armatura Naturale",
-      "description": "Armatura Naturale",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "2"
-        }
-      ]
+      "id": "ogre.base.advanced-constitution",
+      "name": "Costituzione avanzata",
+      "description": "Bonus razziale aggiuntivo di +2 alla Costituzione.",
+      "sourceName": "Advanced Constitution",
+      "sourceDescription": "Advanced Constitution (+2)"
     },
     {
-      "id": "ogre.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Scurovisione 18 m e visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "ogre.base.advanced-wisdom",
+      "name": "Saggezza avanzata",
+      "description": "Bonus razziale aggiuntivo di +2 alla Saggezza.",
+      "sourceName": "Advanced Wisdom",
+      "sourceDescription": "Advanced Wisdom (+2)"
     },
     {
-      "id": "ogre.reach",
+      "id": "ogre.base.improved-natural-armor",
+      "name": "Armatura naturale migliorata",
+      "description": "Bonus aggiuntivo di +1 all’armatura naturale.",
+      "sourceName": "Improved natural armor",
+      "sourceDescription": "Improved natural armor (+1)"
+    },
+    {
+      "id": "ogre.base.natural-armor",
+      "name": "Armatura naturale",
+      "description": "Bonus di armatura naturale di +1 alla CA.",
+      "sourceName": "Natural armor",
+      "sourceDescription": "Natural armor. Members of this race gain a +1 natural armor bonus to their Armor Class."
+    },
+    {
+      "id": "ogre.base.reach",
       "name": "Portata",
-      "description": "Portata",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Portata 3 m: impostarla sugli attacchi creati; non esiste una portata razziale globale per tutti gli attacchi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Portata di 3 m.",
+      "sourceName": "Reach",
+      "sourceDescription": "Reach. Members of this race have a reach of 10 feet."
+    },
+    {
+      "id": "ogre.base.darkvision-60-ft",
+      "name": "Scurovisione 18 m",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision 60 ft.",
+      "sourceDescription": "Darkvision 60 ft."
+    },
+    {
+      "id": "ogre.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vede a una distanza doppia rispetto a un umano.",
+      "sourceName": "Low-light vision",
+      "sourceDescription": "Low-light vision. Members of this race can see twice as far as a race with normal vision in conditions of dim light."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "This lumbering giant's beady eyes are devoid of wit or kindness, and its puffy face features a wide mouth with ill-fitting teeth. Race Builder: Ogre. 23 RP.",
+  "sources": [
+    "Advanced Race Guide",
+    "Pathfinder RPG Bestiary"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

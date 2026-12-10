@@ -1,87 +1,23 @@
-# Race catalog expansion
+# Race catalog
 
-## Scope and status
+The official catalog contains 84 race articles under `core/sheet/resources/race-library/races/`. The Wiki displays the introduction, racial traits, alternate racial traits and favored-class options. The catalog also stores heritages and supplementary information for future use. See [dataset coverage and editorial status](race-source-coverage.md) before updating entries. Adaro registers its ability adjustments, aquatic classification, languages, senses, movement, natural armor and bite. Rain Frenzy starts inactive. The player toggles it according to weather and depth. Breathing, poison handling and shark telepathy have reminders.
 
-User requested all playable races, not only core races. Scope: all 63 entries in [Golarion's race index](https://golarion.altervista.org/wiki/Razze), checked 2026-11-13. Process each race's standard traits, languages, alternate traits/replacements and favored-class options. Follow linked English references for identifiers. Race-specific items, spells, feats and class archetypes belong to their own deferred datasets; do not silently grant them.
+Saves resolve race and choice IDs against the active catalog on load. A save using a removed race needs a compatible definition to open. Advancing a character requires choosing a race. Test-only definitions under `core/sheet/tests/fixtures/race-catalog/` exercise these mechanics independently.
 
-Preserve supported effects and source cleanup. All manual benefits, including partial ones, must carry `Ehi, appena hai tempo vedi di correggermi se necessario!`. A reminder is not an automated benefit. Unknown rules remain explicitly unresolved rather than inferred from similar races. Do not mark a race complete merely because its base profile exists.
+The [previous coverage report](../history/2026-11-13-race-catalog.md) records the former 63 entries and their manual portions.
 
-## Checklist
+The Aasimar Sorcerer gains +1 caster level per four selections on Sorcerer casts with the GOOD descriptor. The preview and cast result include it.
 
-All 63 entries are reviewed. This means page coverage, not complete automation. The catalog contains 278 alternate entries and 485 class-filtered favored options. No English-only rules were imported.
+The Aasimar Paladin uses one six-selection interval for the allied save bonuses of Aura of Courage, Resolve and Righteousness. Each acquired aura displays its own morale bonus, starting at +4. Allies apply it to the indicated saves within 3 m.
 
-Edit `core/sheet/resources/race-library/races/<id>.json` directly. Coverage and manual boundaries: [Human](human-catalog.md), [other core races](race-core-coverage.md), [uncommon](race-uncommon-coverage.md), [unusual](race-rare-coverage.md), [other races](race-other-coverage.md).
+The Aasimar Oracle invests in learned revelations. Each six selections for the same revelation increase only its effective Oracle level by one. Removing the revelation suspends those selections; relearning it restores them. Selections saved for the old unspecified reminder need manual reassignment.
 
-`race_catalog_test` checks every baseline, alternate and choice, favored rewards through their thresholds, save/load, cleanup and mandatory reminder markers. Independent numeric assertions cover selected movement, defense and conditional-stacking examples.
+The Aasimar Cleric adds one point per two selections to a shared Channel Energy damage bonus for positive energy against undead or Alignment Channel damage to evil outsiders. The Classes panel displays the bonus for manual channel rolls.
 
-Final verification: sheet-only build and all 96 sheet tests pass (2026-11-13), including the complete catalog integration test. `git diff --check` is clean. No play tests were run; no commit or push was requested for this expansion.
+The Aasimar Cavalier adds one point to Challenge melee damage per four selections. Its daily uses follow real Cavalier level.
 
-| Group | Race/source | Status |
-| --- | --- | --- |
-| Base | [Elfo](https://golarion.altervista.org/wiki/Elfo) | reviewed |
-| Base | [Gnomo](https://golarion.altervista.org/wiki/Gnomo) | reviewed |
-| Base | [Halfling](https://golarion.altervista.org/wiki/Halfling) | reviewed |
-| Base | [Mezzelfo](https://golarion.altervista.org/wiki/Mezzelfo) | reviewed |
-| Base | [Mezzorco](https://golarion.altervista.org/wiki/Mezzorco) | reviewed |
-| Base | [Nano](https://golarion.altervista.org/wiki/Nano) | reviewed |
-| Base | [Umano](https://golarion.altervista.org/wiki/Umano) | reviewed; see human-catalog.md |
-| Peculiari | [Aasimar](https://golarion.altervista.org/wiki/Razze/Aasimar) | reviewed |
-| Peculiari | [Coboldo](https://golarion.altervista.org/wiki/Razze/Coboldo) | reviewed |
-| Peculiari | [Dhampir](https://golarion.altervista.org/wiki/Razze/Dhampir) | reviewed |
-| Peculiari | [Drow](https://golarion.altervista.org/wiki/Razze/Drow) | reviewed |
-| Peculiari | [Felinide](https://golarion.altervista.org/wiki/Razze/Felinide) | reviewed |
-| Peculiari | [Ghermito](https://golarion.altervista.org/wiki/Razze/Ghermito) | reviewed |
-| Peculiari | [Goblin](https://golarion.altervista.org/wiki/Razze/Goblin) | reviewed |
-| Peculiari | [Hobgoblin](https://golarion.altervista.org/wiki/Razze/Hobgoblin) | reviewed |
-| Peculiari | [Ifrit](https://golarion.altervista.org/wiki/Razze/Ifrit) | reviewed |
-| Peculiari | [Ondine](https://golarion.altervista.org/wiki/Razze/Ondine) | reviewed |
-| Peculiari | [Orco](https://golarion.altervista.org/wiki/Razze/Orco) | reviewed |
-| Peculiari | [Oreade](https://golarion.altervista.org/wiki/Razze/Oreade) | reviewed |
-| Peculiari | [Rattoide](https://golarion.altervista.org/wiki/Razze/Rattoide) | reviewed |
-| Peculiari | [Silfide](https://golarion.altervista.org/wiki/Razze/Silfide) | reviewed |
-| Peculiari | [Tengu](https://golarion.altervista.org/wiki/Razze/Tengu) | reviewed |
-| Peculiari | [Tiefling](https://golarion.altervista.org/wiki/Razze/Tiefling) | reviewed |
-| Insolite | [Changeling](https://golarion.altervista.org/wiki/Razze/Changeling) | reviewed |
-| Insolite | [Drow Nobile](https://golarion.altervista.org/wiki/Razze/Drow_Nobile) | reviewed |
-| Insolite | [Duergar](https://golarion.altervista.org/wiki/Razze/Duergar) | reviewed |
-| Insolite | [Grippli](https://golarion.altervista.org/wiki/Razze/Grippli) | reviewed |
-| Insolite | [Kitsune](https://golarion.altervista.org/wiki/Razze/Kitsune) | reviewed |
-| Insolite | [Marinide](https://golarion.altervista.org/wiki/Razze/Marinide) | reviewed |
-| Insolite | [Nagaji](https://golarion.altervista.org/wiki/Razze/Nagaji) | reviewed |
-| Insolite | [Samsaran](https://golarion.altervista.org/wiki/Razze/Samsaran) | reviewed |
-| Insolite | [Strix](https://golarion.altervista.org/wiki/Razze/Strix) | reviewed |
-| Insolite | [Suli](https://golarion.altervista.org/wiki/Razze/Suli) | reviewed |
-| Insolite | [Svirfneblin](https://golarion.altervista.org/wiki/Razze/Svirfneblin) | reviewed |
-| Insolite | [Uomini Pesce](https://golarion.altervista.org/wiki/Razze/Uomini_Pesce) | reviewed |
-| Insolite | [Vanara](https://golarion.altervista.org/wiki/Razze/Vanara) | reviewed |
-| Insolite | [Vishkanya](https://golarion.altervista.org/wiki/Razze/Vishkanya) | reviewed |
-| Insolite | [Wayang](https://golarion.altervista.org/wiki/Razze/Wayang) | reviewed |
-| Altre | [Androide](https://golarion.altervista.org/wiki/Razze/Androide) | reviewed |
-| Altre | [Astomoi](https://golarion.altervista.org/wiki/Razze/Astomoi) | reviewed |
-| Altre | [Caligni](https://golarion.altervista.org/wiki/Razze/Caligni) | reviewed |
-| Altre | [Centauro](https://golarion.altervista.org/wiki/Razze/Centauro) | reviewed |
-| Altre | [Drider](https://golarion.altervista.org/wiki/Razze/Drider) | reviewed |
-| Altre | [Gargoyle](https://golarion.altervista.org/wiki/Razze/Gargoyle) | reviewed |
-| Altre | [Gathlain](https://golarion.altervista.org/wiki/Razze/Gathlain) | reviewed |
-| Altre | [Ghoran](https://golarion.altervista.org/wiki/Razze/Ghoran) | reviewed |
-| Altre | [Gnoll](https://golarion.altervista.org/wiki/Razze/Gnoll) | reviewed |
-| Altre | [Goblin Scimmia](https://golarion.altervista.org/wiki/Razze/Goblin_Scimmia) | reviewed |
-| Altre | [Ibrido Abitatore del Profondo](https://golarion.altervista.org/wiki/Razze/Ibrido_Abitatore_del_Profondo) | reviewed |
-| Altre | [Kasatha](https://golarion.altervista.org/wiki/Razze/Kasatha) | reviewed |
-| Altre | [Lucertoloide](https://golarion.altervista.org/wiki/Razze/Lucertoloide) | reviewed |
-| Altre | [Munavri](https://golarion.altervista.org/wiki/Razze/Munavri) | reviewed |
-| Altre | [Naiade](https://golarion.altervista.org/wiki/Razze/Naiade) | reviewed |
-| Altre | [Ogre](https://golarion.altervista.org/wiki/Razze/Ogre) | reviewed |
-| Altre | [Orang-Pendak](https://golarion.altervista.org/wiki/Razze/Orang-Pendak) | reviewed |
-| Altre | [Rettiloide](https://golarion.altervista.org/wiki/Razze/Rettiloide) | reviewed |
-| Altre | [Rougarou](https://golarion.altervista.org/wiki/Razze/Rougarou) | reviewed |
-| Altre | [Shabti](https://golarion.altervista.org/wiki/Razze/Shabti) | reviewed |
-| Altre | [Trox](https://golarion.altervista.org/wiki/Razze/Trox) | reviewed |
-| Altre | [Vivarano](https://golarion.altervista.org/wiki/Razze/Vivarano) | reviewed |
-| Altre | [Wyrwood](https://golarion.altervista.org/wiki/Razze/Wyrwood) | reviewed |
-| Altre | [Yaddithian](https://golarion.altervista.org/wiki/Razze/Yaddithian) | reviewed |
-| Altre | [Yenaldooshi](https://golarion.altervista.org/wiki/Razze/Yenaldooshi) | reviewed |
+Each Aasimar Bard performance option awards its own feature one effective level per six selections. The Bard’s toggle applies its competence attack and weapon damage bonuses and conditional morale save bonus on the performing sheet. The grouped picker lists all 13 base Bard performances by name, each with its own six-selection count. The Classes panel shows the effective level on each acquired performance. Historical selections of the unspecified manual option need reassignment.
 
-## Source discrepancies
+Android registers the Android subtype under Humanoid and counts as Construct for type-dependent effects. It grants its physical and sensory traits, six immunity entries and conditional saving throw bonuses. Repairing Nanites replaces the immediate action for Nanite Surge. Its healing trigger, the single-roll bonus and daily use require manual resolution. Emotionless excludes morale bonuses across the sheet through the source-owned bonusTypeExclusion effect.
 
-- Android: Golarion's narrative and racial table differ about biological immunities. The profile exposes this ambiguity as a marked reminder rather than silently treating humanoids as full constructs. Morale-bonus suppression and Nanite Surge remain manual. The Golarion page lists no alternate traits or favored-class bonuses; no English-only additions are imported.
+Aphorite has ten baseline traits, four selectable alternatives and eleven favored-class rewards. Share Knowledge retains electricity resistance and the poison save bonus. Planar Envoy replaces the starting language choice and Skilled. Eternal Smith and Urban Memories each replace Protection from Chaos. Crystalline Dust starts inactive and grants its maintenance action while enabled. The miss roll, daily rounds and crafting progress are manual. Favored rewards track fractional selections, with reminders where a class feature or another character receives the benefit. The Wizard casting grant supplies caster level from Wizard levels. Every three Aphorite Wizard selections add one caster level to lawful spells. Known spells that create glyphs, runes or symbols are matched by spell ID when they lack that descriptor. Other qualifying spells have a reminder.

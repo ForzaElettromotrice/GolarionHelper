@@ -60,7 +60,7 @@ class SheetController : public QObject
 
 public:
     enum SpellCommand { Prepare, PrepareFlexible, ConsumePrepared, ConsumeSpontaneous, ConsumeFlexible,
-        ClearSlot, ClearPreparation, ResetSlots, AddToRepertoire, SelectRepertoire, ConsumeGranted, CastCantrip, CastFlexibleCantrip, RemoveRepertoireSelection, RemoveFromRepertoire };
+        ClearSlot, ClearPreparation, ResetSlots, AddToRepertoire, SelectRepertoire, ConsumeGranted, CastCantrip, CastFlexibleCantrip, RemoveRepertoireSelection, RemoveFromRepertoire, RefillGranted };
     Q_ENUM(SpellCommand)
     explicit SheetController(QObject *parent = nullptr, QString sheetDirectory = {}, QString settingsFile = {});
     bool flushSaves();

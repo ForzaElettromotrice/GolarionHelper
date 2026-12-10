@@ -1,667 +1,254 @@
 {
   "id": "goblin",
   "name": "Goblin",
+  "description": "I goblin sono una razza di creature infantili, con una natura distruttiva e vorace, che li rende quasi universalmente disprezzati. Deboli e codardi, i goblin vengono spesso manipolati o sottomessi da creature più forti, che ne hanno bisogno come soldati distruttivi e facili da utilizzare. Quelli che si affidano alla propria intelligenza per sopravvivere vivono ai margini della società, nutrendosi di rifiuti e dei membri più deboli delle razze più civilizzate. La maggior parte delle altre razze li considera parassiti pericolosi, impossibili da eliminare.\nI goblin possono mangiare quasi qualsiasi cosa, ma preferiscono il cibo di carne. Considerano la carne degli umani e degli gnomi una delizia rara e difficile da ottenere. Anche se temono le razze più grandi, la memoria corta dei goblin e il loro appetito insaziabile li spingono spesso a combattere o a compiere rapine contro altre razze, per soddisfare i propri desideri e riempire i propri grandi magazzini.\nDescrizione fisica: I goblin sono esseri umanoidi piccoli e brutti, con un’altezza di poco superiore ai 0,9 m. I loro corpi magri sono adornati da teste enormi, solitamente calve, con orecchie enormi e occhi rossi, o occasionalmente gialli. Il colore della pelle dei goblin varia a seconda dell’ambiente circostante; i colori più comuni sono il verde, il grigio e il blu, ma sono stati avvistati anche goblin di colore nero o persino bianco. I loro appetiti voraci sono ben serviti dalle loro bocche enormi, piene di denti affilati.\nLa società dei goblin è violenta, ma anche fertile. I goblin vivono in strutture tribali primitive, con un continuo cambiamento di potere tra i vari gruppi. Raramente riescono a soddisfare le proprie necessità attraverso l’agricoltura o la caccia e la raccolta. Le tribù goblin vivono nei luoghi dove c’è abbondanza di cibo, oppure vicino a luoghi da cui possono rubare il cibo. Poiché non sono in grado di costruire fortificazioni significative e sono stati cacciati dalle zone più facilmente accessibili, i goblin tendono a vivere in luoghi spiacevoli e isolati. Le loro scarse capacità di costruzione e pianificazione li costringono a vivere principalmente in caverne rudimentali, villaggi in rovina e strutture abbandonate. Pochi goblin sono abili con gli strumenti o con l’agricoltura; gli rari oggetti di valore che possiedono sono solitamente strumenti abbandonati da esseri umani o altre culture civilizzate.\nI goblin, con i loro appetiti insaziabili e una scarsa pianificazione, formano piccole tribù dominate dai guerrieri più forti. Anche i goblin leader più coraggiosi capiscono rapidamente che la loro sopravvivenza dipende dalla condotta di incursioni frequenti per trovare cibo e uccidere i giovani più aggressivi della tribù. Sia gli uomini che le donne goblin sono brutti e pericolosi, e entrambi i sessi hanno la stessa possibilità di raggiungere posizioni di potere all’interno della tribù.\nI goblin neonati sono quasi completamente autosufficienti non appena nascono, e tali bambini vengono trattati quasi come animali domestici. Molte tribù allevano i propri figli in cattività, dove gli adulti tendono a ignorarli. La mortalità tra i goblin giovani è alta, e quando gli adulti non riescono a nutrirli o quando il cibo scarseggia, i giovani imparano fin da piccoli che il cannibalismo può essere il miglior modo per sopravvivere in una tribù di goblin.\nI goblin tendono a considerare gli altri esseri come fonti di cibo, il che porta a relazioni difficili con la maggior parte delle razze civilizzate. I goblin vivono spesso ai margini della civiltà umana, predando i viaggiatori deboli o persi, e occasionalmente saccheggiando piccoli insediamenti per soddisfare i propri appetiti voraci. Hanno una particolare ostilità nei confronti degli gnomi, e celebrano la cattura o la morte di tali vittime con banchetti. Tra le razze più comuni, gli half-orcs sono i più tolleranti nei confronti dei goblin, condividendo una stessa origine e condividendo lo stesso odio all’interno di molte società. Tuttavia, i goblin sono generalmente ignari della simpatia degli half-orcs e li evitano, perché sono più grandi, più crudeli e meno apprezzabili rispetto agli altri umanoidi.\nAlleanza e religione: I goblin sono di natura avida, capricciosa e distruttiva; pertanto, la maggior parte di loro appartiene alla categoria del male neutro o caotico.\nAvventurieri: I goblin avventurieri sono solitamente curiosi e inclini ad esplorare il mondo… anche se spesso vengono uccisi a causa delle proprie azioni stupide o catturati per i loro atti di distruzione. La loro natura perversa rende quasi impossibile interagire con le razze civilizzate… quindi i goblin tendono a viaggiare ai margini della civiltà o nelle zone selvagge. Gli individui avventurosi che sopravvivono a lungo spesso utilizzano cani goblin o altri animali esotici per cavalcare… e si concentrano sull’arco e balestra per evitare confronti diretti con nemici più grandi. I maghi goblin preferiscono la magia del fuoco e le bombe… rispetto a qualsiasi altro metodo per creare caos.\nNomi maschili: Boorgub, Gogmurch, Rotfoot, Zobmaggle.\nNomi femminili: Geedra, Goomluga, Hoglob, Luckums.",
   "qualities": [
     {
-      "id": "goblin.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide goblinoide. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "goblin.base.4-dexterity-2-strength-2-charisma",
+      "name": "+4 Destrezza, -2 Forza, -2 Carisma",
+      "description": "I goblin sono veloci, ma deboli; inoltre, è sgradevole stare vicino a loro.",
+      "sourceName": "+4 Dexterity, -2 Strength, -2 Charisma",
+      "sourceDescription": "Goblins are fast but weak, and they're unpleasant to be around."
     },
     {
-      "id": "goblin.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "goblin.base.small",
+      "name": "Taglia Piccola",
+      "description": "I goblin sono di piccole dimensioni e ricevono un bonus di +1 per le loro dimensioni nel caso dei tiri per colpire, un bonus di +1 per i tiri per colpire, una penalità di -1 per i tentativi di manovra in combattimento e per la loro difesa legata alle manovre di combattimento, e un bonus di +4 per i tentativi di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Goblins are Small and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "goblin.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "goblin.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Goblins have a base speed of 30 feet."
     },
     {
-      "id": "goblin.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "goblin.languages",
+      "id": "goblin.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "goblin",
-          "type": "languageGrant",
-          "languageId": "goblin"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "common",
-            "draconic",
-            "gnoll",
-            "gnome",
-            "halfling",
-            "dwarven",
-            "orc"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "goblin.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "alchemistFireResistance",
-          "type": "favoredClassBonus",
-          "name": "Alchimista — Resistenza fuoco pari al numero di selezioni; non cumulabile con altre fonti",
-          "classes": [
-            "alchemist"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "Resistenza fuoco pari al numero di selezioni; non cumulabile con altre fonti. Conteggio applicato manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Resistenza fuoco pari al numero di selezioni; non cumulabile con altre fonti. Conteggio applicato manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "barbarianCritical",
-          "type": "favoredClassBonus",
-          "name": "Barbaro — +1 conferma critica senz'armi o naturali; massimo+4, non cumulabile con Critico Focalizzato",
-          "classes": [
-            "barbarian"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 conferma critica senz'armi o naturali; massimo+4, non cumulabile con Critico Focalizzato. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 conferma critica senz'armi o naturali; massimo+4, non cumulabile con Critico Focalizzato. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "bardPerformance",
-          "type": "favoredClassBonus",
-          "name": "Bardo — +1 round/giorno di Esibizione Bardica",
-          "classes": [
-            "bard"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 round/giorno di Esibizione Bardica. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 round/giorno di Esibizione Bardica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "cavalierMount",
-          "type": "favoredClassBonus",
-          "name": "Cavaliere — +1 PF alla cavalcatura, conservato dal sostituto",
-          "classes": [
-            "cavalier"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 PF alla cavalcatura, conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 PF alla cavalcatura, conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "summonerEvolution",
-          "type": "favoredClassBonus",
-          "name": "Convocatore — +1 punto evoluzione, solo evoluzioni di danno/protezione dal fuoco",
-          "classes": [
-            "summoner"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 punto evoluzione, solo evoluzioni di danno/protezione dal fuoco. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 punto evoluzione, solo evoluzioni di danno/protezione dal fuoco. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "druidCompanion",
-          "type": "favoredClassBonus",
-          "name": "Druido — +1 PF al compagno animale, conservato dal sostituto",
-          "classes": [
-            "druid"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 PF al compagno animale, conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 PF al compagno animale, conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "witchSpell",
-          "type": "favoredClassBonus",
-          "name": "Fattucchiere — Un incantesimo da fattucchiere al famiglio, almeno un livello sotto il massimo lanciabile; conservato dal sostituto",
-          "classes": [
-            "witch"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "Un incantesimo da fattucchiere al famiglio, almeno un livello sotto il massimo lanciabile; conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Un incantesimo da fattucchiere al famiglio, almeno un livello sotto il massimo lanciabile; conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleConcentration",
-          "type": "favoredClassBonus",
-          "name": "Oracolo — +1 Concentrazione per incantesimi con descrittore fuoco",
-          "classes": [
-            "oracle"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 Concentrazione per incantesimi con descrittore fuoco. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 Concentrazione per incantesimi con descrittore fuoco. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "gunslingerCritical",
-          "type": "favoredClassBonus",
-          "name": "Pistolero — +1 conferma critica con armi da fuoco; massimo+5, non cumulabile con Critico Focalizzato",
-          "classes": [
-            "gunslinger"
-          ],
-          "selectionsPerBenefit": 3,
-          "description": "+1 conferma critica con armi da fuoco; massimo+5, non cumulabile con Critico Focalizzato. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 conferma critica con armi da fuoco; massimo+5, non cumulabile con Critico Focalizzato. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererSpell",
-          "type": "favoredClassBonus",
-          "name": "Stregone — Un incantesimo da stregone conosciuto con descrittore fuoco, almeno un livello sotto il massimo lanciabile",
-          "classes": [
-            "sorcerer"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "Un incantesimo da stregone conosciuto con descrittore fuoco, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Un incantesimo da stregone conosciuto con descrittore fuoco, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rogueSneakDamage",
-          "type": "favoredClassBonus",
-          "name": "Ladro — Attacco Furtivo",
-          "classes": [
-            "rogue"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 danno furtivo nel round di sorpresa o prima che il bersaglio agisca.",
-          "effects": [
-            {
-              "id": "damage",
-              "type": "modifier",
-              "resource": "damage.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Danni da Attacco Furtivo nel round di sorpresa o prima che il bersaglio agisca"
-            }
-          ]
-        },
-        {
-          "id": "rangerHatedAnimals",
-          "type": "favoredClassBonus",
-          "name": "Ranger — Cani e cavalli",
-          "classes": [
-            "ranger"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 danno contro cani/cavalli e creature simili.",
-          "effects": [
-            {
-              "id": "damage",
-              "type": "modifier",
-              "resource": "damage.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Danni contro cani, cavalli o creature simili"
-            }
-          ]
-        }
-      ]
+      "description": "I goblin iniziano il gioco parlando Goblin. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Comune, Draconico, Nanico, Gnoll, Gnomesco, Halfling e Orchesco.",
+      "sourceName": "Languages",
+      "sourceDescription": "Goblins begin play speaking Goblin. Goblins with high Intelligence scores can choose from the following bonus languages: Common, Draconic, Dwarven, Gnoll, Gnome, Halfling, and Orc."
     }
   ],
   "standardFeatures": [
     {
-      "id": "goblin.darkvision",
-      "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "goblin.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo goblinoide.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Goblins are humanoids with the goblinoid subtype."
     },
     {
-      "id": "goblin.skilled",
-      "name": "Esperto",
-      "description": "Esperto",
-      "effects": [
-        {
-          "id": "ride",
-          "type": "modifier",
-          "resource": "skill.ride",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        }
-      ]
+      "id": "goblin.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Goblins can see in the dark up to 60 feet."
+    },
+    {
+      "id": "goblin.base.skilled",
+      "name": "Abile",
+      "description": "Bonus razziale +4 nelle prove di Cavalcare e Furtività.",
+      "sourceName": "Skilled",
+      "sourceDescription": "+4 racial bonus on Ride and Stealth checks."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "goblin.caveCrawler",
+      "id": "goblin.alternate.cave-crawler",
       "name": "Cavernicolo Strisciante",
-      "description": "Cavernicolo Strisciante",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        },
-        {
-          "id": "climb",
-          "type": "movementGrant",
-          "movementType": "climb",
-          "baseSpeedExpression": "2",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false
-        },
-        {
-          "id": "climbBonus",
-          "type": "modifier",
-          "resource": "skill.climb",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        }
-      ],
-      "replaces": [
-        "goblin.baseSpeed"
-      ]
+      "description": "Alcuni goblin nascono e crescono nelle caverne, e raramente vedono la luce del giorno. I goblin che possiedono questo tratto razziale ottengono una velocità di Scalare di 3 m, nonché un bonus razziale del +8 nelle prove di Scalare. I goblin con questo tratto razziale hanno una velocità base di 6 m.",
+      "sourceName": "Cave Crawler",
+      "sourceDescription": "Some goblins are born and raised in caves and rarely see the light of day. Goblins with this trait gain a climb speed of 10 feet and the +8 racial bonus on Climb checks associated with having a climb speed. Goblins with this racial trait have a base speed of 20 feet.",
+      "replacementText": "Velocità elevata",
+      "sourceReplacementText": "Fast Speed"
     },
     {
-      "id": "goblin.treeRunner",
-      "name": "Corridore Arboreo",
-      "description": "Corridore Arboreo",
-      "effects": [
-        {
-          "id": "acrobatics",
-          "type": "modifier",
-          "resource": "skill.acrobatics",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "climb",
-          "type": "modifier",
-          "resource": "skill.climb",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        }
-      ],
-      "replaces": [
-        "goblin.skilled"
-      ]
-    },
-    {
-      "id": "goblin.weaponFamiliarity",
-      "name": "Familiarità nelle Armi",
-      "description": "Competenza in Affettacani e Squartacavalli; armi con goblin nel nome considerate da guerra. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Competenza in Affettacani e Squartacavalli; armi con goblin nel nome considerate da guerra. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "goblin.skilled"
-      ]
-    },
-    {
-      "id": "goblin.eatAnything",
-      "name": "Mangiatutto",
-      "description": "Mangiatutto",
-      "effects": [
-        {
-          "id": "survival",
-          "type": "modifier",
-          "resource": "skill.survival",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "4",
-          "condition": "Trovare cibo"
-        },
-        {
-          "id": "saves",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Effetti che causano nausea o infermità"
-        }
-      ],
-      "replaces": [
-        "goblin.skilled"
-      ]
-    },
-    {
-      "id": "goblin.oversizedEars",
-      "name": "Orecchie Sproporzionate",
-      "description": "Orecchie Sproporzionate",
-      "effects": [
-        {
-          "id": "perception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "4"
-        }
-      ],
-      "replaces": [
-        "goblin.skilled"
-      ]
-    },
-    {
-      "id": "goblin.cityScavenger",
+      "id": "goblin.alternate.city-scavenger",
       "name": "Spazzino Urbano",
-      "description": "Spazzino Urbano",
-      "effects": [
-        {
-          "id": "perception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "survival",
-          "type": "modifier",
-          "resource": "skill.survival",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "forage",
-          "type": "reminder",
-          "message": "Può cercare cibo in città usando Sopravvivenza. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "goblin.skilled"
-      ]
+      "description": "I goblin che vivono all’interno dei confini delle città umane sopravvivono raccogliendo rifiuti e cacciando animali randagi. I goblin che possiedono questa caratteristica ottengono un bonus razziale di +2 nelle prove di Percezione e Sopravvivenza, e possono utilizzare la capacità di Sopravvivenza per cercare cibo mentre si trovano in una città.",
+      "sourceName": "City Scavenger",
+      "sourceDescription": "Goblins who live within the boundaries of human cities survive by scavenging for refuse and hunting stray animals. Goblins with this trait gain a +2 racial bonus on Perception and Survival checks, and can use Survival to forage for food while in a city.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
     },
     {
-      "id": "goblin.hardHeadBigTeeth",
+      "id": "goblin.alternate.eat-anything",
+      "name": "Mangiatutto",
+      "description": "Cresciuti con poca o nessuna nutrizione adeguata, molti goblin hanno imparato a sopravvivere mangiando qualsiasi cosa trovino, e riescono a digerire quasi tutto senza ammalarsi. I goblin che possiedono questa caratteristica ottengono un bonus razziale di +4 nelle prove di Sopravvivenza per trovare cibo, e un bonus razziale di +4 nelle prove di resistenza contro gli effetti che causano nausea o malattie.",
+      "sourceName": "Eat Anything",
+      "sourceDescription": "Raised with little or no proper food, many goblins have learned to survive by eating whatever they happen across and can digest nearly anything without getting sick. Goblins with this trait gain a +4 on Survival checks to forage for food and a +4 racial bonus on saves versus effects that cause the nauseated or sickened conditions.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "goblin.alternate.hard-head-big-teeth",
       "name": "Testa Dura, Denti Grossi",
-      "description": "Testa Dura, Denti Grossi",
-      "effects": [
-        {
-          "id": "bite",
-          "type": "strikeGrant",
-          "name": "Morso",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "mouth"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 4
-              },
-              "types": [
-                "bludgeoning",
-                "piercing",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        }
-      ],
-      "replaces": [
-        "goblin.skilled"
-      ]
+      "description": "I goblin sono noti per le loro teste simili a palloni e le loro enormi bocche, ma alcuni di loro hanno teste ancora più grandi, piene di denti affilatissimi. I goblin con questa caratteristica possono utilizzare l’attacco del morso come attacco naturale principale, causando danni pari a 1d4 punti di danno.",
+      "sourceName": "Hard Head, Big Teeth",
+      "sourceDescription": "Goblins are known for their balloon-like heads and enormous maws, but some have even more exaggeratedly large heads filled with razor-sharp teeth. Goblins with this trait gain a bite attack as a primary natural attack that deals 1d4 points of damage.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "goblin.alternate.junk-tinker",
+      "name": "Inventore di recupero",
+      "description": "I goblin utilizzano attrezzature e veicoli in condizioni precarie, che sembrano non essere in grado di funzionare correttamente. I goblin ottengono un bonus razziale di +2 nelle prove di guida e nelle prove di Artigianato per costruire o riparare armi e veicoli senza gli strumenti necessari. Possono provare a realizzare oggetti utilizzando qualsiasi materiale che possa mantenere la forma desiderata per alcune utilizzazioni, ma i materiali normalmente inadatti producono oggetti di qualità fragile. Inoltre, i goblin hanno un bonus razziale di +4 nelle prove di Cavalcare.",
+      "sourceName": "Junk Tinker",
+      "sourceDescription": "Goblins use ramshackle equipment and vehicles that seem like they should never function. Goblins gain a +2 racial bonus on driving checks and on Craft checks to build or repair weapons or vehicles without the proper tools. They can make the attempt with any material that can hold the right shape for a few uses, but normally unfit materials produce items with the fragile quality. They also have a +4 racial bonus to Ride checks.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "goblin.alternate.over-sized-ears",
+      "name": "Orecchie Sproporzionate",
+      "description": "Anche se le orecchie dei goblin non sono mai delicate, questi goblin hanno orecchie incredibilmente grandi, in grado di percepire anche i suoni più deboli. I goblin che possiedono questo tratto razziale ottengono un bonus di +4 nelle prove di Percezione.",
+      "sourceName": "Over-Sized Ears",
+      "sourceDescription": "While goblins' ears are never dainty, these goblins have freakishly large ears capable of picking up even the smallest sounds. Goblins with this racial trait gain a +4 bonus on Perception checks.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "goblin.alternate.tree-runner",
+      "name": "Corridore Arboreo",
+      "description": "Nei boschi pluviali e nelle paludi senza sentieri, può essere difficile trovare terreno asciutto su cui costruire. I popoli di goblin che vivono in queste zone hanno imparato a vivere tra le cime degli alberi. Questi goblin ottengono un bonus razziale di +4 nelle prove di Acrobazia e Scalare.",
+      "sourceName": "Tree Runner",
+      "sourceDescription": "In trackless rain forests and marshes, it can be difficult to find dry ground to build on. Goblin tribes living in such areas have learned to live in the treetops. These goblins gain a +4 racial bonus on Acrobatics and Climb checks.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "goblin.alternate.weapon-familiarity",
+      "name": "Familiarità nelle Armi",
+      "description": "Le armi tradizionali dei goblin sono il dogslicer e il horsechopper, armi progettate appositamente per sconfiggere i loro nemici più odiati. I goblin che possiedono queste armi sono esperti nell’uso del dogslicer e del horsechopper, e considerano qualsiasi arma che contenga la parola “goblin” come un’arma da combattimento.",
+      "sourceName": "Weapon Familiarity",
+      "sourceDescription": "Goblins' traditional weapons are the dogslicer and the horsechopper, weapons designed specifically to bring down their most hated foes. Goblins with this trait are proficient with the dogslicer and the horsechopper, and treat any weapon with the word \\\"goblin\\\" in it as martial weapons.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    }
+  ],
+  "sourceDescription": "Goblins are a race of childlike creatures with a destructive and voracious nature that makes them almost universally despised. Weak and cowardly, goblins are frequently manipulated or enslaved by stronger creatures that need destructive, disposable foot soldiers. Those goblins that rely on their own wits to survive live on the fringes of society and feed on refuse and the weaker members of more civilized races. Most other races view them as virulent parasites that have proved impossible to exterminate.\nGoblins can eat nearly anything, but prefer a diet of meat and consider the flesh of humans and gnomes a rare and difficult-to-obtain delicacy. While they fear the bigger races, goblins' short memories and bottomless appetites mean they frequently go to war or execute raids against other races to sate their pernicious urges and fill their vast larders.\nPhysical Description: Goblins are short, ugly humanoids that stand just over 3 feet tall. Their scrawny bodies are topped with oversized and usually hairless heads with massive ears and beady red or occasionally yellow eyes. Goblins' skin tone varies based on the surrounding environment; common skin tones include green, gray, and blue, though black and even pale white goblins have been sighted. Their voracious appetites are served well by their huge mouths filled with jagged teeth.\nSociety: Violent but fecund, goblins exist in primitive tribal structures with constant shifts in power. Rarely able to sustain their own needs through farming or hunting and gathering, goblin tribes live where food is abundant or near places that they can steal it from. Since they are incapable of building significant fortifications and have been driven out of most easily accessible locations, goblins tend to live in unpleasant and remote locations, and their poor building and planning skills ensure that they dwell primarily in crude caves, ramshackle villages, and abandoned structures. Few goblins are good with tools or skilled at farming, and the rare items of any value that they possess are usually cast-off implements from humans or other civilized cultures.\nGoblins' appetites and poor planning lead to small tribes dominated by the strongest warriors. Even the hardiest goblin leaders quickly find out that their survival depends on conducting frequent raids to secure sources of food and kill off the more aggressive youth of the tribe. Both goblin men and women are ugly and vicious, and both sexes are just as likely to rise to positions of power in a tribe.\nGoblin babies are almost completely self-sufficient not long after birth, and such infants are treated almost like pets. Many tribes raise their children communally in cages or pens where adults can largely ignore them. Mortality is high among young goblins, and when the adults fail to feed them or food runs low, youths learn at an early age that cannibalism is sometimes the best means of survival in a goblin tribe.\nRelations: Goblins tend to view other beings as sources of food, which makes for poor relations with most civilized races. Goblins often survive on the fringes of human civilization, preying on weak or lost travelers and occasionally raiding small settlements to fuel their voracious appetites. They have a special animosity toward gnomes, and celebrate the capturing or killing of such victims with a feast. Of the most common races, half-orcs are the most tolerant of goblins, sharing a similar ancestry and experiencing the same hatred within many societies. Goblins are mostly unaware of half-orcs' sympathy, however, and avoid them because they are larger, meaner, and less flavorful than other humanoids.\nAlignment and Religion: Goblins are greedy, capricious, and destructive by nature, and thus most are neutral or chaotic evil.\nAdventurers: Goblin adventurers are usually curious and inclined to explore the world, though they are often killed off by their own foolish misdeeds or hunted down for their random acts of destruction. Their pernicious nature makes interacting with civilized races almost impossible, so goblins tend to adventure on the fringes of civilization or in the wilds. Adventurous individuals who survive long enough often ride goblin dogs or other exotic mounts, and focus on archery to avoid close confrontation with larger enemies. Goblin spellcasters prefer fire magic and bombs over almost all other methods of spreading mayhem.\nMale Names: Boorgub, Gogmurch, Rotfoot, Zobmaggle.\nFemale Names: Geedra, Goomluga, Hoglob, Luckums.",
+  "sources": [
+    "Inner Sea Races",
+    "Pathfinder RPG Bestiary",
+    "Advanced Race Guide",
+    "Monster Codex",
+    "Goblins of Golarion"
+  ],
+  "heritages": [
+    {
+      "name": "Goblin di grossa taglia",
+      "description": "Alcuni goblin diventano molto più grandi rispetto ai loro simili. Nessuno sa esattamente perché crescano fino a diventare giganti tra i propri simili, ma probabilmente è dovuto a una combinazione di fortuna, alimentazione e accesso continuo al cibo. Questi goblin sono veri e propri mostri tra i propri simili: non solo per le loro dimensioni, ma anche per la loro forza. Se non vengono cacciati perché mangiano tutto il cibo della tribù, i goblin di grandi dimensioni diventano spesso i capi delle loro tribù, e i più potenti di loro diventano i leader.\nI goblin di dimensioni eccessive sono di dimensioni medie, e crescono fino a 4-1,5 m di altezza. Tendono ad essere particolarmente obesi, con un peso compreso tra 225 e 275 libbre. Al posto dei normali modificatori dei punteggi di caratteristica per i goblin, i goblin di dimensioni eccessive ottengono un bonus di +2 per Forza, un bonus di +2 per Destrezza, e una penalità di -2 per Carisma.",
+      "sourceName": "Oversized Goblins",
+      "sourceDescription": "A few goblins attain a much larger size than their kin. No one is exactly sure why they grow to be giants among their kind, but it's probably due to a combination of luck, diet, and constant access to food. These goblins are monsters among their own kind, not just in height, but also in girth and in strength. If not cast out for eating all of the tribe's food, oversized goblins often become the bosses of their tribes, and the most powerful of them become chiefs.\nOversized goblins are Medium size, and grow to 4 to 5 feet tall. They tend to be particularly obese, weighing between 225 and 275 pounds. Instead of the normal racial ability score modifiers for goblins, oversized goblins gain a +2 bonus to Strength, a +2 bonus to Dexterity, and a -2 penalty to Charisma."
+    }
+  ],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Ottenere una resistenza al fuoco di 1 unità. Ogni volta che questa ricompensa viene scelta, la resistenza al fuoco aumenta di 1 unità. Tuttavia, questa resistenza al fuoco non si somma a quella ottenuta da altre fonti.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Gain resistance 1 against fire. Each time this reward is selected, increase fire resistance by +1 This fire resistance does not stack with fire resistance gained from other sources."
+    },
+    {
+      "name": "Bardo",
+      "description": "Round giornalieri di esibizione bardica: +1.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add +1 to the bard's total number of bardic performance rounds per day."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi un bonus +1 ai prove di concentrazione effettuati durante l’uso di incantesimi che contengono la descrizione “fuoco”.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add a +1 bonus on concentration checks made when casting spells with the fire descriptor.."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiungi una magia con il desideratum “fuoco” dalla lista delle magie stregone. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto che il stregone può lanciare.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add one spell known with the fire descriptor from the sorcerer spell list . This spell must be at least one level below the highest spell level the sorcerer can cast."
+    },
+    {
+      "name": "Cavaliere",
+      "description": "Aggiungi 1 punto ferita alla cavalcatura. In caso di sostituzione, il bonus passa alla nuova cavalcatura.",
+      "sourceName": "Cavalier",
+      "sourceDescription": "Add +1 hit point to the cavalier's mount. If the cavalier ever replaces his mount, the new mount gains these bonus hit points."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi 1 punto ferita al compagno animale. In caso di sostituzione, il bonus passa al nuovo compagno animale.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add +1 hit point to the druid's animal companion. If the druid ever replaces her animal companion, the new animal companion gains these bonus hit points."
+    },
+    {
+      "name": "Samurai",
+      "description": "Aggiungi 1 punto ferita alla cavalcatura. In caso di sostituzione, il bonus passa alla nuova cavalcatura.",
+      "sourceName": "Samurai",
+      "sourceDescription": "Add +1 hit point to the samurai's mount. If the samurai ever replaces his mount, the new mount gains these bonus hit points."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi agli incantesimi conosciuti dal famiglio un incantesimo della lista da fattucchiere. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come fattucchiere. Se il famiglio viene sostituito, il nuovo famiglio conosce questi incantesimi bonus.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add one spell from the witch spell list to the witch's familiar. This spell must be at least one level below the highest spell level the witch can cast. If the witch ever replaces her familiar, the new familiar knows these bonus spells."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungere un bonus del 1/2 al danno causato a cani (e creature simili ai cani) e cavalli (e creature simili ai cavalli).",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add a +½ bonus on damage dealt to dogs (and dog-like creatures) and horses (and horse-like creatures)."
+    },
+    {
+      "name": "Pistolero",
+      "description": "Si può aggiungere un bonus di +1/3 ai risultati dei dadi utilizzati per verificare i colpi critici eseguiti con armi da fuoco (massimo bonus: +5). Questo bonus non può essere sommato a quello offerto da “Critical Focus”.",
+      "sourceName": "Gunslinger",
+      "sourceDescription": "Add +⅓ on critical hit confirmation rolls made with firearms (maximum bonus of +5). This bonus does not stack with Critical Focus."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Aggiunge un +1/2 ai risultati dei dadi utilizzati per confermare i colpi critici, soprattutto per gli attacchi effettuati con armi naturali (massimo bonus: +4). Questo bonus non può essere sommato a quello offerto da “Critical Focus”.",
+      "sourceName": "Barbarian",
+      "sourceDescription": "Add +½ on critical hit confirmation rolls for attacks made with unarmed strikes or natural weapons (maximum bonus of +4). This bonus does not stack with Critical Focus."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Aggiungi +1/4 punto di evoluzione alla riserva di evoluzione dell’eidolon. Questi punti bonus devono essere utilizzati per evoluzioni che causano danni legati al fuoco o che proteggono l’eidolon dai danni causati dal fuoco (ad esempio: abilità di resistenza al fuoco, attacchi energetici, immunità ai danni causati dal fuoco, armi che emettono gas infuocato, ecc.).",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add +¼ evolution point to the eidolon's evolution pool. These bonus evolution points must be spent on evolutions that deal fire damage or protect the eidolon from fire (for example, resistance, energy attacks, immunity, breath weapon, and so on)."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi un bonus di +1 ai tiri per i danni effettuati dal ladro durante il round sorpresa, o prima che il bersaglio possa reagire in battaglia.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +1 bonus on the rogue's sneak attack damage rolls during the surprise round or before the target has acted in combat."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 12 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 12 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 20 anni · Vecchiaia 30 anni · Età venerabile 40 anni · Età massima 40 + 1d20 anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 20 years · Old 30 years · Venerable 40 years · Maximum Age 40 + 1d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 2 piedi 8 pollici · Peso base 30 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 2 ft. 8 in. · Base Weight 30 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 2 piedi 6 pollici · Peso base 25 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 2 ft. 6 in. · Base Weight 25 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
     }
   ]
 }

@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "golarion/character/ability.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/character/feat_definition_json.hpp"
@@ -26,6 +27,7 @@ class SheetControllerTest : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void initTestCase() { golarion::test::loadRaceFixtures(); }
     void createsReopensAndDeletesSavedSheets()
     {
         QTemporaryDir directory;
@@ -350,7 +352,7 @@ private Q_SLOTS:
         QVERIFY(casting().value("repertoire").toList().contains(QStringLiteral("magicMissile")));
 
         const QVariantMap usage{{"type", QStringLiteral("sharedPool")}, {"poolId", QStringLiteral("charges")}, {"cost", 2}};
-        const QVariantMap effect{{"id", QStringLiteral("spell")}, {"type", QStringLiteral("spellGrant")},
+        const QVariantMap effect{{"id", QStringLiteral("spell")}, {"type", QStringLiteral("spellGrant")}, {"casterLevelExpression", QStringLiteral("5")},
             {"activation", QStringLiteral("possessed")}, {"spellId", QStringLiteral("magicMissile")}, {"usage", usage}};
         controller.addCustomItem({{"name", QStringLiteral("Bastone di prova")}, {"weightGrams", 0}, {"volumeMilliliters", 0},
             {"usagePools", QVariantList{QVariantMap{{"id", QStringLiteral("charges")}, {"capacity", 3}}}},
@@ -358,6 +360,7 @@ private Q_SLOTS:
         QVERIFY2(controller.errorMessage().isEmpty(), qPrintable(controller.errorMessage()));
         const auto grant = [&] { return controller.spells().value("granted").toList().value(0).toMap(); };
         QCOMPARE(grant().value("remaining").toInt(), 3);
+        QCOMPARE(grant().value("casterLevel").toInt(), 5);
         controller.spellCommand(SheetController::ConsumeGranted, grant().value("id").toString(), {});
         QVERIFY2(controller.errorMessage().isEmpty(), qPrintable(controller.errorMessage()));
         QCOMPARE(grant().value("remaining").toInt(), 1);

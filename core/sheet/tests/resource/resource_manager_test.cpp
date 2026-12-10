@@ -104,8 +104,7 @@ int main()
     assert(managerView.enhanceableResources[0].name == "str");
     assert(managerView.enhanceableResources[0].parentResources.empty());
     assert(managerView.enhanceableResources[0].modifiers.total == 0);
-    assert(managerView.collections.size() == 1);
-    assert(managerView.collections[0] == "test.collection");
+    assert((managerView.collections == std::vector<std::string>{std::string(BonusTypeExclusionsResource), "test.collection"}));
 
     manager.registerEnhanceableResource("alpha");
     assert((manager.modifierResourceNames() == std::vector<std::string>{"alpha", "str"}));

@@ -155,7 +155,7 @@ namespace golarion
         SkillView toView(ResourceManager &resourceManager, const std::map<std::string, SkillAbilityReplacement> &abilityReplacements = {}, const std::map<std::string, SkillClassSkillGrant> &classSkillGrants = {}, int armorCheckPenalty = 0, bool customCategoryClassSkill = false, int nonproficiencyPenalty = 0) const;
         SkillSaveData toSaveData() const;
         int totalValue(ResourceManager &resourceManager, int armorCheckPenalty = 0, int nonproficiencyPenalty = 0) const;
-        bool usable(ResourceManager &resourceManager) const;
+        bool usable(ResourceManager &resourceManager, const std::vector<std::string> &activeConditions = {}) const;
         int effectiveRanks(ResourceManager &resourceManager) const;
 
     private:

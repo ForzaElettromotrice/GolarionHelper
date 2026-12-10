@@ -1,701 +1,372 @@
 {
   "id": "kobold",
   "name": "Coboldo",
+  "description": "Poiché i coboldi si identificano con i draghi in modo appassionato, cercano di rafforzare il loro legame attraverso nomi che riflettano la loro discendenza draghi. I nomi di nascita dei coboldi sono relativamente brevi, solitamente composti da due sillabe, e quasi sempre ricordano debolmente i nomi dei draghi.\nPer imitare ulteriormente i propri fratelli draonici, i coboldi cambiano i propri nomi in forme più lunghe e complesse, quando raggiungono importanti traguardi di età, intraprendono azioni straordinarie o ottengono risultati notevoli. Gli avventurieri coboldi spesso aggiungono più sillabe ai propri nomi ogni volta che raggiungono importanti punti nella loro carriera – circa ogni 5 livelli.\nI coboldi raramente hanno cognomi; la maggior parte di loro utilizza invece nomi di clan o appellativi per identificarsi. Quelli che utilizzano cognomi lo fanno solitamente per rivendicare un trono ereditario o per aderire a influenze regionali o culturali.\nNomi maschili: Athraz, Dyrtrax, Fazij, Grytnok, Jekkajak, Kaidynn, Keegyn, Kirrok, Merlokrep, Nydryn, Nyktox, Ryzztyl, Torphrex, Varrann, Vreknog, Xahndyg\nNomi femminili: Ahmmra, Azzlyn, Enga, Grymwyr, Gynnezz, Kregnaan, Jynnjun, Lyrtrahk, Melrynn, Petrahk, Ryzzntyg, Skyxa, Tyrrell, Varshez, Vregma, Zarrnyl",
   "qualities": [
     {
-      "id": "kobold.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide rettile. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "kobold.base.2-dexterity-4-strength-2-constitution",
+      "name": "+2 Destrezza, -4 Forza, -2 Costituzione",
+      "description": "I coboldi sono veloci, ma deboli.",
+      "sourceName": "+2 Dexterity, -4 Strength, -2 Constitution",
+      "sourceDescription": "Kobolds are fast but weak."
     },
     {
-      "id": "kobold.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "kobold.base.small",
+      "name": "Taglia Piccola",
+      "description": "La taglia Piccola conferisce un bonus di taglia di +1 alla CA e ai tiri per colpire, una penalità di −1 alle prove di manovra in combattimento e alla DMC e un bonus di taglia di +4 alle prove di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Kobolds are Small creatures and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "kobold.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "kobold.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Kobolds have a base speed of 30 feet."
     },
     {
-      "id": "kobold.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "4"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "kobold.languages",
+      "id": "kobold.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "draconic",
-          "type": "languageGrant",
-          "languageId": "draconic"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "common",
-            "dwarven",
-            "gnome",
-            "undercommon"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "kobold.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "alchemistBombs",
-          "type": "favoredClassBonus",
-          "name": "Alchimista — +1 bomba giornaliera",
-          "classes": [
-            "alchemist"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 bomba giornaliera. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 bomba giornaliera. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "bardFascinate",
-          "type": "favoredClassBonus",
-          "name": "Bardo — +1 livello effettivo per Affascinare",
-          "classes": [
-            "bard"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 livello effettivo per Affascinare. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per Affascinare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "cavalierMountSpeed",
-          "type": "favoredClassBonus",
-          "name": "Cavaliere — +1,5 m alla cavalcatura in Carica o Ritirata; massimo +4,5 m",
-          "classes": [
-            "cavalier"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1,5 m alla cavalcatura in Carica o Ritirata; massimo +4,5 m. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1,5 m alla cavalcatura in Carica o Ritirata; massimo +4,5 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "clericChannel",
-          "type": "favoredClassBonus",
-          "name": "Chierico — +1 danno incanalato contro chi perde Destrezza alla CA",
-          "classes": [
-            "cleric"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 danno incanalato contro chi perde Destrezza alla CA. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 danno incanalato contro chi perde Destrezza alla CA. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "summonerShieldAlly",
-          "type": "favoredClassBonus",
-          "name": "Convocatore — +1 a Scudo Alleato; massimo +2",
-          "classes": [
-            "summoner"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 a Scudo Alleato; massimo +2. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 a Scudo Alleato; massimo +2. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "druidWildEmpathy",
-          "type": "favoredClassBonus",
-          "name": "Druido — +1 a Empatia Selvatica",
-          "classes": [
-            "druid"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Empatia Selvatica. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 a Empatia Selvatica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "witchAlertnessRange",
-          "type": "favoredClassBonus",
-          "name": "Fattucchiere — +1,5 m al raggio di Allerta del famiglio; massimo +6 m",
-          "classes": [
-            "witch"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1,5 m al raggio di Allerta del famiglio; massimo +6 m. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1,5 m al raggio di Allerta del famiglio; massimo +6 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rogueTrapSense",
-          "type": "favoredClassBonus",
-          "name": "Ladro — +1 alla CA da Percepire Trappole",
-          "classes": [
-            "rogue"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 alla CA da Percepire Trappole. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 alla CA da Percepire Trappole. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "magusConcentration",
-          "type": "favoredClassBonus",
-          "name": "Magus — +1 a Concentrazione per lancio difensivo",
-          "classes": [
-            "magus"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Concentrazione per lancio difensivo. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 a Concentrazione per lancio difensivo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkArmor",
-          "type": "favoredClassBonus",
-          "name": "Monaco — +1 al privilegio Bonus alla CA",
-          "classes": [
-            "monk"
-          ],
-          "selectionsPerBenefit": 3,
-          "description": "+1 al privilegio Bonus alla CA. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 al privilegio Bonus alla CA. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleArmorSpell",
-          "type": "favoredClassBonus",
-          "name": "Oracolo — +1 al bonus di armatura/armatura naturale degli incantesimi lanciati su se stesso",
-          "classes": [
-            "oracle"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 al bonus di armatura/armatura naturale degli incantesimi lanciati su se stesso. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 al bonus di armatura/armatura naturale degli incantesimi lanciati su se stesso. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "gunslingerNimble",
-          "type": "favoredClassBonus",
-          "name": "Pistolero — +1 alla schivata da Leggiadria; massimo +4",
-          "classes": [
-            "gunslinger"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 alla schivata da Leggiadria; massimo +4. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 alla schivata da Leggiadria; massimo +4. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rangerHunterBond",
-          "type": "favoredClassBonus",
-          "name": "Ranger — +1 avversario dello stesso tipo per Legame del Cacciatore",
-          "classes": [
-            "ranger"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 avversario dello stesso tipo per Legame del Cacciatore. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 avversario dello stesso tipo per Legame del Cacciatore. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererEnergyDamage",
-          "type": "favoredClassBonus",
-          "name": "Stregone — Scegli acido, elettricità, freddo o fuoco: +1 danno agli incantesimi da stregone che infliggono tale energia",
-          "classes": [
-            "sorcerer"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "Scegli acido, elettricità, freddo o fuoco: +1 danno agli incantesimi da stregone che infliggono tale energia. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Scegli acido, elettricità, freddo o fuoco: +1 danno agli incantesimi da stregone che infliggono tale energia. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "fighterFlankingDamage",
-          "type": "favoredClassBonus",
-          "name": "Guerriero — Danni opportunistici",
-          "classes": [
-            "fighter"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 danno con armi contro nemici fiancheggiati o privati della Destrezza alla CA.",
-          "effects": [
-            {
-              "id": "damage",
-              "type": "modifier",
-              "resource": "damage.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Attacco con arma contro avversario fiancheggiato o privo di Destrezza alla CA"
-            }
-          ]
-        }
-      ]
+      "description": "I coboldi iniziano il gioco parlando Draconico. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Comune, Nanico, Gnomesco e Sottocomune.",
+      "sourceName": "Languages",
+      "sourceDescription": "Kobolds begin play speaking Draconic. Kobolds with high Intelligence scores can choose from the following bonus languages: Common, Dwarven, Gnome, and Undercommon."
     }
   ],
   "standardFeatures": [
     {
-      "id": "kobold.darkvision",
+      "id": "kobold.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo rettile.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Kobolds are humanoids with the reptilian subtype."
+    },
+    {
+      "id": "kobold.base.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Kobolds can see in the dark up to 60 feet."
     },
     {
-      "id": "kobold.armor",
+      "id": "kobold.base.armor",
       "name": "Armatura",
-      "description": "Armatura",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "1"
-        }
-      ]
+      "description": "Bonus di armatura naturale di +1 alla CA.",
+      "sourceName": "Armor",
+      "sourceDescription": "Kobolds have a +1 natural armor bonus."
     },
     {
-      "id": "kobold.crafty",
+      "id": "kobold.base.crafty",
       "name": "Astuto",
-      "description": "Astuto",
-      "effects": [
-        {
-          "id": "perception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "stealthClass",
-          "type": "classSkillGrant",
-          "resource": "skill.stealth"
-        },
-        {
-          "id": "specializations",
-          "type": "reminder",
-          "message": "+2 ad Artigianato (trappole) e Professione (minatore); Artigianato (trappole) è abilità di classe. Specializzazioni da configurare manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "I coboldi ottengono un bonus razziale di +2 nelle prove di Artigianato, Percezione e Professione (minatore). Le abilità Craft (trappole) e Furtività sono sempre abilità di classe per i coboldi.",
+      "sourceName": "Crafty",
+      "sourceDescription": "Kobolds gain a +2 racial bonus on Craft (traps), Perception, and Profession (miner) checks. Craft (traps) and Stealth are always class skills for a kobold."
     },
     {
-      "id": "kobold.lightSensitivity",
+      "id": "kobold.base.light-sensitivity",
       "name": "Sensibilità alla Luce",
-      "description": "Sensibilità alla Luce",
-      "effects": [
-        {
-          "id": "light",
-          "type": "reminder",
-          "message": "Abbagliato in luce solare intensa o Luce Diurna. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Sono abbagliati nelle aree di luce intensa.",
+      "sourceName": "Light Sensitivity",
+      "sourceDescription": "Kobolds are dazzled in areas of bright light."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "kobold.glidingWings",
-      "name": "Ali Plananti",
-      "description": "Volare CD15 per caduta sicura; un'altra prova CD15 consente 1,5 m laterali ogni 6 m di discesa. Non concede volo. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Volare CD15 per caduta sicura; un'altra prova CD15 consente 1,5 m laterali ogni 6 m di discesa. Non concede volo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "kobold.crafty"
-      ]
+      "id": "kobold.alternate.dragon-affinity",
+      "name": "Affinità con i draghi",
+      "description": "I stregoni coboldo, che discendono da una stirpe dragonica o da una stirpe cobolda, considerano i loro punteggi di Carisma come 2 punti in più per tutti gli incantesimi e le abilità della classe.",
+      "sourceName": "Dragon Affinity",
+      "sourceDescription": "Kobold sorcerers with the draconic bloodline or kobold bloodline treat their Charisma scores as 2 points higher for all sorcerer spells and class abilities.",
+      "replacementText": "Armatura",
+      "sourceReplacementText": "Armor"
     },
     {
-      "id": "kobold.jester",
-      "name": "Giullare",
-      "description": "Giullare",
-      "effects": [
-        {
-          "id": "diplomacy",
-          "type": "modifier",
-          "resource": "skill.diplomacy",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "diplomacyClass",
-          "type": "classSkillGrant",
-          "resource": "skill.diplomacy"
-        },
-        {
-          "id": "perform",
-          "type": "modifier",
-          "resource": "skill.perform",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "performClass",
-          "type": "classSkillGrant",
-          "resource": "skill.perform"
-        }
-      ],
-      "replaces": [
-        "kobold.crafty"
-      ]
+      "id": "kobold.alternate.dragonmaw",
+      "name": "Fauci di drago",
+      "description": "La tua discendenza dragonica ti fa sorridere… non solo perché ti rende felice, ma anche perché i tuoi denti potenti sono la prova del tuo legame con i draghi. Ogni giorno puoi infliggere 1d4 punti di danno con l’attacco del tuo morso. Inoltre, ogni giorno puoi causare 1d6 punti di danno energetico con l’attacco del morso. Il tipo di danno causato dipende dal colore della tua “scala”: danno acido per le scale nere o verdi, danno elettrico per le scale blu, danno da fuoco per le scale rosse, e danno freddo per le scale bianche. Se hai una scala di colore diverso, puoi comunque utilizzare l’attacco del morso, ma non potrai causare danni energetici aggiuntivi.",
+      "sourceName": "Dragonmaw",
+      "sourceDescription": "Your draconic heritage makes you smile-not just because it makes you happy, but also because your powerful jaws and teeth are proof of your kinship to a chromatic dragon. You gain a bite attack that deals 1d4 points of damage. Once per day, you can deal 1d6 points of additional energy damage with your bite attack. The damage type depends on your scale color: acid damage for black or green, electricity for blue, fire for red, or cold for white. If you have a different scale color, you still gain the bite attack, but can't do the additional energy damage.",
+      "replacementText": "Armatura",
+      "sourceReplacementText": "Armor"
     },
     {
-      "id": "kobold.beastBond",
-      "name": "Legame Bestiale",
-      "description": "Legame Bestiale",
-      "effects": [
-        {
-          "id": "handleAnimal",
-          "type": "modifier",
-          "resource": "skill.handleAnimal",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "handleAnimalClass",
-          "type": "classSkillGrant",
-          "resource": "skill.handleAnimal"
-        },
-        {
-          "id": "ride",
-          "type": "modifier",
-          "resource": "skill.ride",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "rideClass",
-          "type": "classSkillGrant",
-          "resource": "skill.ride"
-        }
-      ],
-      "replaces": [
-        "kobold.crafty"
-      ]
-    },
-    {
-      "id": "kobold.dragonScaled",
+      "id": "kobold.alternate.dragon-scaled",
       "name": "Scaglie di Drago",
-      "description": "Scaglie di Drago",
-      "effects": [],
-      "replaces": [
-        "kobold.armor"
-      ],
-      "choices": [
-        {
-          "id": "scales",
-          "prompt": "Scegli il colore delle scaglie.",
-          "selectionCount": 1,
-          "options": [
-            {
-              "id": "black",
-              "name": "Nere",
-              "effects": [
-                {
-                  "id": "acid",
-                  "type": "energyResistance",
-                  "energy": "acid",
-                  "expression": "5"
-                }
-              ]
-            },
-            {
-              "id": "green",
-              "name": "Verdi",
-              "effects": [
-                {
-                  "id": "acid",
-                  "type": "energyResistance",
-                  "energy": "acid",
-                  "expression": "5"
-                }
-              ]
-            },
-            {
-              "id": "blue",
-              "name": "Blu",
-              "effects": [
-                {
-                  "id": "electricity",
-                  "type": "energyResistance",
-                  "energy": "electricity",
-                  "expression": "5"
-                }
-              ]
-            },
-            {
-              "id": "red",
-              "name": "Rosse",
-              "effects": [
-                {
-                  "id": "fire",
-                  "type": "energyResistance",
-                  "energy": "fire",
-                  "expression": "5"
-                }
-              ]
-            },
-            {
-              "id": "white",
-              "name": "Bianche",
-              "effects": [
-                {
-                  "id": "cold",
-                  "type": "energyResistance",
-                  "energy": "cold",
-                  "expression": "5"
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "description": "Alcuni coboldi nascono con scaglie di un colore così vivido da rendere innegabile il loro legame con un certo tipo di drago cromatico. Che questa colorazione sia semplicemente una caratteristica peculiare di un uovo abbandonato, o una caratteristica condivisa da tutti i membri di una tribù, questi coboldi acquisiscono una resistenza particolare che li rende particolarmente adatti a lavorare insieme ai draghi che hanno lo stesso colore delle loro scaglie. I coboldi con scaglie nere e verdi, dotati di questo tratto razziale, acquisiscono una resistenza all’acido del 5%. I coboldi con scaglie blu, dotati di questo tratto razziale, acquisiscono una resistenza all’elettricità del 5%. I coboldi con scaglie rosse, dotati di questo tratto razziale, acquisiscono una resistenza al fuoco del 5%. I coboldi con scaglie bianche, dotati di questo tratto razziale, acquisiscono una resistenza al freddo del 5%.",
+      "sourceName": "Dragon-Scaled",
+      "sourceDescription": "Some kobolds are hatched with scales of such vivid color that their connection to a particular sort of chromatic dragon seems undeniable. Whether this coloration is just a quirk of a stray egg or a trait shared by all the members of a tribe, these kobolds gain a resistance that makes them especially suited to work alongside dragons matching the color of the kobold's scales. Black-scaled and green-scaled kobolds with this racial trait gain acid resistance 5. Blue-scaled kobolds with this racial trait gain electricity resistance 5. Red-scaled kobolds with this racial trait gain fire resistance 5. White-scaled kobolds with this racial trait gain cold resistance 5.",
+      "replacementText": "Armatura",
+      "sourceReplacementText": "Armor"
+    },
+    {
+      "id": "kobold.alternate.frightener",
+      "name": "Intimidatore",
+      "description": "Come i grandi draghi, puoi incutere paura nei cuori dei tuoi nemici con la tua maestosa presenza. Pochi nemici sospettano che tu possa sembrare ancora più pericoloso utilizzando semplici trucchi che hai imparato quando eri appena nato. Ottieni un bonus razziale di +1 sul CD dei tiri salvezza contro gli incantesimi che lanci con il descriptor “paura”.",
+      "sourceName": "Frightener",
+      "sourceDescription": "Like the great dragons, you can strike fear in the hearts of your foes with your majestic presence. Few enemies suspect that you make yourself look more dangerous with simple tricks you learned back when you were newly hatched. You gain a +1 racial bonus to the DC of saving throws against spells you cast with the fear descriptor.",
+      "replacementText": "Armatura",
+      "sourceReplacementText": "Armor"
+    },
+    {
+      "id": "kobold.alternate.prehensile-tail",
+      "name": "Coda prensile",
+      "description": "La tua coda è particolarmente flessibile e forte, quindi hai imparato a utilizzarla sia per i movimenti che per semplici trucchi. Ottieni un bonus razziale di +2 nelle prove di Acrobazia e Scalare. Inoltre, puoi utilizzare la tua coda per nascondere un’arma, come parte dell’azione di movimento, invece di utilizzarla come azione standard.",
+      "sourceName": "Prehensile Tail",
+      "sourceDescription": "Your tail is especially flexible and strong, so you've learned to use it for both movement and simple tricks. You gain a +2 racial bonus on Acrobatics and Climb checks, and you can use your tail to draw a hidden weapon as a move action instead of as a standard action.",
+      "replacementText": "Armatura",
+      "sourceReplacementText": "Armor"
+    },
+    {
+      "id": "kobold.alternate.beast-bond",
+      "name": "Legame Bestiale",
+      "description": "Alcuni coboldi possiedono il talento di addestrare animali e bestie, per aiutarli sia sul campo di battaglia che al di fuori di esso. I coboldi che possiedono questo tratto razziale ottengono un bonus razziale di +2 nelle prove per Addestrare Animali e Cavalcare. Addestrare Animali e Cavalcare sono sempre abilità di classe per loro.",
+      "sourceName": "Beast Bond",
+      "sourceDescription": "Some kobolds have a talent for training animals and beasts to help them both on and off the battlefield. Kobolds with this racial trait gain a +2 racial bonus on Handle Animal and Ride checks. Handle Animal and Ride are always class skills for them.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.echo-whistler",
+      "name": "Fischio dell’eco",
+      "description": "Osservando i rumori nei tunnel sotterranei, hai imparato a imitare in modo incredibile qualsiasi voce o suono che sentivi. Tre volte al giorno, puoi provare a ingannare qualcuno utilizzando questo metodo: effettuando una prova Raggirare contro la prova Intuizione del destinatario. Ottieni un bonus di +2 basato sul bonus di circostanza se ti trovi nei tunnel o in altre strutture in cui la tua voce può echeggiare.",
+      "sourceName": "Echo Whistler",
+      "sourceDescription": "By observing the noises in underground tunnels, you learned to uncannily mimic any voice or sound you heard. Three times per day, you can attempt to trick someone in this way by making a Bluff check against the listener's Sense Motive check. You get a +2 circumstance bonus on this check if you're in tunnels or other structures where your voice can echo.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.gliding-wings",
+      "name": "Ali Plananti",
+      "description": "Alcuni coboldi nascono con delle ali, che, sebbene troppo deboli per permettere un volo vero e proprio, permettono loro di cadere a un ritmo molto lento e sicuro. Un coboldo con ali può utilizzarle per planare. È possibile effettuare un prova Volare di valore 15 per cadere in sicurezza da qualsiasi altezza, senza subire danni legati alla caduta, proprio come se si utilizzasse il meccanismo di caduta controllata. Quando cade in modo sicuro, è possibile effettuare un’altra prova Volare di valore 15 per continuare a planare, muovendosi di 1,5 m lateralmente per ogni 6 m che si perde.",
+      "sourceName": "Gliding Wings",
+      "sourceDescription": "Some kobolds are born with wings that, while too weak for actual flying, do allow them to fall at a very slow and safe pace. A kobold with wings can use them to glide. It can make a DC 15 Fly check to fall safely from any height without taking falling damage, as if using feather fall. When falling safely, it may make an additional DC 15 Fly check to glide, moving 5 feet laterally for every 20 feet it falls.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.jester",
+      "name": "Giullare",
+      "description": "Alcuni coboldi abbandonano il proprio orgoglio e sopravvivono inginocchiandosi, cercando di placare le emozioni dei potenti e di intrattenere gli altri. I coboldi che possiedono questo tratto razziale ottengono un bonus razziale di +2 nelle prove di Diplomazia e Intrattenere. Diplomazia e Intrattenere sono sempre abilità di classe per loro.",
+      "sourceName": "Jester",
+      "sourceDescription": "Some kobolds swallow their pride and survive by groveling, placating, and amusing the powerful. Kobolds with this racial trait gain a +2 racial bonus on Diplomacy and Perform checks. Diplomacy and Perform are always class skills for them.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.secret-strider",
+      "name": "Passo segreto",
+      "description": "Avete la capacità di attraversare il deserto senza una traccia. Due volte al giorno, si può passare attraverso l'ambiente naturale senza lasciare un sentiero per 1 minuto, aumentando la CD di qualsiasi tentativo di rintracciare di 10.",
+      "sourceName": "Secret Strider",
+      "sourceDescription": "You have the ability to traverse the wilderness without a trace. Twice per day, you can move through natural surroundings without leaving a trail for 1 minute, increasing the DC of any attempts to track you by 10.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.shoulder-to-shoulder",
+      "name": "Spalla a spalla",
+      "description": "Avendo vissuto e lavorato in stretta collaborazione con i propri compagni della tribù, hai imparato come muoverti all’interno del loro spazio personale senza disturbare loro. Puoi occupare lo stesso spazio di un altro alleato “Piccolo” senza alcun danno. Se condividi lo spazio con un altro coboldo che possiede questa caratteristica, entrambi otterrai un bonus di circostanza +1 per il livello di difesa, poiché aiutando l’altro coboldo a evitare gli attacchi, contribuisci a creare uno spazio più sicuro. Inoltre, otterrai un bonus razziale +1 per le prove di aiuto compiute insieme.",
+      "sourceName": "Shoulder to Shoulder",
+      "sourceDescription": "Having lived and worked in close quarters with your tribe-mates, you've learned how to maneuver within their personal space without disturbing them. You can occupy the same space as one other Small ally without penalty. If you share a space with another kobold who has this trait, you each gain a +1 circumstance bonus to AC, as you help jostle one another out of the way of incoming attacks. You also gain a +1 racial bonus on aid another rolls.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.spellcaster-sneak",
+      "name": "Incantatore furtivo",
+      "description": "Attraversando i tunnel vicino a quelle creature grandi, spaventose e affamate, hai imparato a rimanere in silenzio… e anche a mantenere bassi i tuoi incantesimi. Ottieni un bonus razziale di +2 nelle prove di Furtività. Ogni giorno, puoi sfruttare il talento “Silent Spell” per ogni incantesimo che lanci.",
+      "sourceName": "Spellcaster Sneak",
+      "sourceDescription": "Traversing the tunnels near big, nasty, hungry creatures, you learned to keep quiet - and to keep your spells quiet too. You gain a +2 racial bonus on Stealth checks, and once per day you can gain the benefit of the Silent Spell feat on a spell you cast.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.wild-forest-kobold",
+      "name": "Coboldo delle foreste selvagge",
+      "description": "Sei uno dei coboldi barbari che abitano nei boschi del mondo superficiale. La tua cultura evita gli strumenti artificiali, ma insegna come sopravvivere e cacciare. Ottieni un bonus razziale di +2 per le prove di Percezione e Sopravvivenza. Furtività e Sopravvivenza sono sempre abilità di classe per te.",
+      "sourceName": "Wild Forest Kobold",
+      "sourceDescription": "You're one of the barbaric kobolds dwelling in the forests of the surface world. Your culture shuns artifice, but teaches how to endure and hunt. You gain a +2 racial bonus on Perception and Survival checks. Stealth and Survival are always class skills for you.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.wyrmcrowned",
+      "name": "Corona draconica",
+      "description": "I tuoi corni sono cresciuti al punto da assomigliare a quelli di un drago che condivide lo stesso colore della tua pelle, conferendo a te una sorta di potere o minaccia nelle tue relazioni con gli altri. Puoi scegliere tra Diplomazia o Intimidire. Ottieni un bonus razziale +2 nelle prove legate a quella abilità, e essa rimane sempre un’abilità di classe per te.",
+      "sourceName": "Wyrmcrowned",
+      "sourceDescription": "Your horns have grown to the extent that they appear similar to those of a dragon who shares your scale color, lending a draconic power or menace to your dealings with others. Choose either Diplomacy or Intimidate. You gain a +2 racial bonus on checks with that skill, and it is always a class skill for you.",
+      "replacementText": "Astuto",
+      "sourceReplacementText": "Crafty"
+    },
+    {
+      "id": "kobold.alternate.day-raider",
+      "name": "Predone diurno",
+      "description": "Sei uno dei pochi coboldi che nascono con una maggiore tolleranza alla luce solare. Non hai sensibilità alla luce, e hai visione crepuscolare invece di scurovisione.",
+      "sourceName": "Day Raider",
+      "sourceDescription": "You're one of the few kobolds born with a greater tolerance for sunlight. You don't have light sensitivity, and you have low-light vision instead of darkvision.",
+      "replacementText": "Sensibilità alla Luce, Scurovisione",
+      "sourceReplacementText": "Light Sensitivity, Darkvision"
+    }
+  ],
+  "sourceDescription": "Because kobolds identify so passionately with dragons, they strive to reinforce their connection through names that reflect their draconic heritage. Kobold birth names are relatively short, usually consisting of two syllables, and are almost always faintly reminiscent of dragons' names.\nTo further emulate their draconic brethren, kobolds change their names to longer and more complex forms as they reach important age milestones, perform spectacular acts, or attain notable achievements. Kobold adventurers often add more syllables to their names upon reaching significant points in their careers-every 5 levels or so.\nKobolds rarely have surnames; most instead use clan names or honorifics to identify themselves. Those kobolds who do use surnames are most often reinforcing a claim to a hereditary throne or attempting to adhere to regional or cultural influences.\nMale Names: Athraz, Dyrtrax, Fazij, Grytnok, Jekkajak, Kaidynn, Keegyn, Kirrok, Merlokrep, Nydryn, Nyktox, Ryzztyl, Torphrex, Varrann, Vreknog, Xahndyg\nFemale Names: Ahmmra, Azzlyn, Enga, Grymwyr, Gynnezz, Kregnaan, Jynnjun, Lyrtrahk, Melrynn, Petrahk, Ryzzntyg, Skyxa, Tyrrell, Varshez, Vregma, Zarrnyl",
+  "sources": [
+    "Inner Sea Races",
+    "Advanced Race Guide",
+    "Pathfinder RPG Bestiary",
+    "Kobolds of Golarion",
+    "Wilderness Origins"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Aggiungi +1/2 al numero di bombe che puoi creare ogni giorno.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add +½ to the number of bombs per day the alchemist can create."
+    },
+    {
+      "name": "Bardo",
+      "description": "Per determinare l’effetto dell’esibizione bardica, si considera il livello del bardo come +1/2 livello in più.",
+      "sourceName": "Bard",
+      "sourceDescription": "Treat the bard's level as +½ level higher for the purpose of determining the effect of the fascinate bardic performance."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi 1/2 ai tiri per i danni effettuati dal guerriero con gli attacchi con le armi contro un avversario che si trova nella sua linea di fuoco, oppure contro un avversario al quale viene negato il bonus di Destrezza per il livello di difesa.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +½ to damage rolls the fighter makes with weapon attacks against an opponent he is flanking or an opponent that is denied its Dexterity bonus to AC."
+    },
+    {
+      "name": "Inquisitore",
+      "description": "Aggiungere +1/2 ai prove di Sopravvivenza utilizzati per monitorare le creature in condizioni di totale oscurità.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Add +½ to Survival checks made to track creatures in total darkness."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi +1/4 al bonus di armatura di cui dispone grazie ai sortilegi lanciati dall’oracolo su di sé.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add +¼ to the armor or natural armor bonus granted by oracle spells she casts on herself."
+    },
+    {
+      "name": "Paladino",
+      "description": "Aggiungi un bonus del 1/4 al bonus di deviazione concesso dalla tua abilità per punire il male.",
+      "sourceName": "Paladin",
+      "sourceDescription": "Add a +¼ bonus to the deflection bonus granted by your smite evil ability."
+    },
+    {
+      "name": "Stregone",
+      "description": "Scegliamo danni causati da acido, freddo, elettricità o fuoco. Aggiungiamo +1/2 punto del danno causato dalla scelta di energia alle magie che causano tale danno, eseguite dal stregone.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Choose acid, cold, electricity, or fire damage. Add +½ point of the chosen energy damage to spells that deal the chosen energy damage cast by the sorcerer."
+    },
+    {
+      "name": "Cavaliere",
+      "description": "Aggiungete 1,5 m (massimo 4,5 m) alla velocità del cavallere quando utilizza l’azione di carica o ritiro.",
+      "sourceName": "Cavalier",
+      "sourceDescription": "Add 5 feet (up to 15 feet maximum) to the cavalier's mount's speed when it uses the charge or withdraw action."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungi +1 al danno causato dall’incanalare energia, quando il danno viene inflitto a creature che non hanno il bonus di Destrezza relativo all’AC. (Indipendentemente dal fatto che la creatura abbia o meno un bonus di Destrezza relativo all’AC.)",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add +1 to channel energy damage dealt to creatures denied their Dexterity bonus to AC (whether or not the creature has a Dexterity bonus to AC)."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi un bonus del 1/2 alle prove di empatia “selvaggia”.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +½ bonus to wild empathy checks."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungi +1/3 al bonus di resistenza dell’abilità della classe del monaco.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add +⅓ to the monk's AC bonus class ability."
+    },
+    {
+      "name": "Samurai",
+      "description": "Aggiungi 1,5 m (massimo 4,5 m) alla velocità del veicolo del samurai quando utilizza l’azione di carica o di ritiro.",
+      "sourceName": "Samurai",
+      "sourceDescription": "Add 5 feet (up to 15 feet maximum) to the samurai's mount's speed when it uses the charge or withdraw action."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi +1,5 m alla distanza a cui il familiare del fattucchiere garantisce il talento “Alertness” (massimo +6 m).",
+      "sourceName": "Witch",
+      "sourceDescription": "Add +5 feet to the distance at which the witch's familiar grants the Alertness feat (maximum +20 feet)."
+    },
+    {
+      "name": "Mago",
+      "description": "Aggiungi +1/2 ai tiri salvezza su Volontà del mago contro gli effetti dell’ammaliamento, oppure aumenta i punti ferita dell’oggetto legato a te di 1.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Add +½ to the wizard's familiar's Will saves against enchantment effects, or increase the hit points of your bonded item by 1."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi +1/4 al numero di nemici che il ranger può selezionare utilizzando il “hunter’s bond”, per ottenere un bonus per gli alleati. Tutte le creature selezionate devono appartenere allo stesso tipo.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +¼ to the number of opponents the ranger may select when using hunter's bond to grant a bonus to allies. All selected creatures must be of the same type."
+    },
+    {
+      "name": "Morfico",
+      "description": "Durante la forma minore o maggiore del morfico, si ottiene un bonus di +1/4 per i prove di Furtività.",
+      "sourceName": "Shifter",
+      "sourceDescription": "Add a +¼ bonus on Stealth checks while in the shifter's minor or major form."
+    },
+    {
+      "name": "Magus",
+      "description": "Aggiungi un bonus del 1/2 alle prove di concentrazione svolte per lanciare attacchi difensivi.",
+      "sourceName": "Magus",
+      "sourceDescription": "Add a +½ bonus on concentration checks made to cast defensively."
+    },
+    {
+      "name": "Pistolero",
+      "description": "Aggiungi +1/4 al bonus di di schivare che viene concesso dalla caratteristica della classe “agile” (massimo +4).",
+      "sourceName": "Gunslinger",
+      "sourceDescription": "Add +¼ to the dodge bonus to AC granted by the nimble class feature (maximum +4)."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Mentre sei arrabbiato, i tuoi attacchi naturali di tipo razziale causano +1/4 punti di danno.",
+      "sourceName": "Barbarian",
+      "sourceDescription": "While you are raging, your racial natural attacks deal +¼ point of damage."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Aggiungi +1/4 al bonus di scudo del convocatore (massimo +2).",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add +¼ to the summoner's shield ally bonus (maximum +2)."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi +1/2 al bonus di percezione della ladro, per aumentare il livello di protezione.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add +½ to the rogue's trap sense bonus to AC."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 12 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 12 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 20 anni · Vecchiaia 30 anni · Età venerabile 40 anni · Età massima 40 + 1d20 anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 20 years · Old 30 years · Venerable 40 years · Maximum Age 40 + 1d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 2 piedi 6 pollici · Peso base 25 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 2 ft. 6 in. · Base Weight 25 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 2 piedi 4 pollici · Peso base 20 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 2 ft. 4 in. · Base Weight 20 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
     }
   ]
 }

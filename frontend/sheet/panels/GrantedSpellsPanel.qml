@@ -8,6 +8,7 @@ Column {
     enum Usage { Limited, AtWill, Constant, SharedPool }
     required property var grantedSpells
     property var spellNames: ({})
+    signal refillRequested(string grantId)
     signal castGrantedSpellRequested(string grantId)
     spacing: 8
 
@@ -72,6 +73,12 @@ Column {
                 ColumnLayout {
                     spacing: 2
                     Label {
+                        objectName: "grantedSpellCasterLevel"
+                        visible: spellCard.modelData.casterLevel != null
+                        text: visible ? qsTr("LI %1").arg(spellCard.modelData.casterLevel) : ""
+                        color: "#365f75"
+                    }
+                    Label {
                         objectName: "grantedSpellAvailability"
                         text: root.availability(spellCard.modelData)
                         color: "#365f75"
@@ -82,13 +89,23 @@ Column {
                         color: "#536976"
                     }
                 }
-                Button {
-                    objectName: "castGrantedSpellButton"
-                    visible: spellCard.modelData.usage !== GrantedSpellsPanel.Constant
-                    enabled: root.canCast(spellCard.modelData)
-                    text: qsTr("Lancia")
-                    Accessible.name: qsTr("Lancia %1").arg(spellName.text)
-                    onClicked: root.castGrantedSpellRequested(spellCard.modelData.id)
+                ColumnLayout {
+                    Button {
+                        objectName: "castGrantedSpellButton"
+                        visible: spellCard.modelData.usage !== GrantedSpellsPanel.Constant
+                        enabled: root.canCast(spellCard.modelData)
+                        text: qsTr("Lancia")
+                        Accessible.name: qsTr("Lancia %1").arg(spellName.text)
+                        onClicked: root.castGrantedSpellRequested(spellCard.modelData.id)
+                    }
+                    Button {
+                        objectName: "refillGrantedSpellButton"
+                        visible: spellCard.modelData.usage === GrantedSpellsPanel.Limited
+                            && spellCard.modelData.remaining < spellCard.modelData.capacity
+                        text: qsTr("Ripristina")
+                        Accessible.name: qsTr("Ripristina gli utilizzi di %1").arg(spellName.text)
+                        onClicked: root.refillRequested(spellCard.modelData.id)
+                    }
                 }
             }
         }

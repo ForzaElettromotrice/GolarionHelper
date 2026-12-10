@@ -173,7 +173,8 @@ namespace golarion
     {
         std::vector<RequirementView> requirementViews;
         requirementViews.reserve(requirements_.size());
-        bool active = true;
+        const auto *excludedBy = resourceManager.bonusExclusionSource(bonusType_);
+        bool active = !excludedBy;
         for (const Requirement &requirement : requirements_)
         {
             RequirementView view = requirement.toView(resourceManager);
@@ -192,7 +193,8 @@ namespace golarion
             .resolvedValue = resolveValue(resourceManager),
             .active = active,
             .requirements = std::move(requirementViews),
-            .skillRankBudget = skillRankBudget_
+            .skillRankBudget = skillRankBudget_,
+            .excludedBy = excludedBy ? std::optional(*excludedBy) : std::nullopt
         };
     }
 

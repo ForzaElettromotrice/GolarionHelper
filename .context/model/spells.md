@@ -12,6 +12,7 @@ For the metamagic structures and separate preparation/casting grant endpoints, r
 
 ## Cast result and effect export
 
+- Each single-spell grant requires a caster-level expression. Its view evaluates that expression live, and consumption snapshots it for @casterLevel and the exported result. Newly introduced catalog grants start at full capacity when opening an older sheet.
 - Prepared, spontaneous and flexible `consume()` and `GrantedSpells::consume()` return `SpellCastResult`: `maxTargets`, ordered `effects`, and optional `metamagic` (absent for single-spell grants). Sheet consumption APIs forward the result and recheck feats even when export throws after consumption. The low-level `GrantedSpell::consume()` remains usage bookkeeping; its container supplies the caster context for export.
 - `SpellDefinition::maxTargetsExpression` is serialized by the shared spell JSON codec. It defaults to `"-1"` for unspecified/unlimited targets; a resolved limit must be -1 or positive. Textual target/range/area descriptions are not parsed into rules. Custom definitions retain this field through Data/View and format-42 persistence; no save migration is needed.
 - Export evaluates target count and numeric effect expressions against the caster's ResourceManager, recursively including collection/casting entries, routine progressions, requirements and nested favored benefits. Expressions in copies become integer literals; catalogs remain unchanged, with no live caster link. `@level` means the existing sheet target (total character level), not an inferred caster level.
@@ -64,7 +65,7 @@ For the metamagic structures and separate preparation/casting grant endpoints, r
 
 ## Caster level
 
-A casting grant can declare `casterLevelExpression`. The Sorcerer uses `@classLevel`, which binds to the level of the granting class instance. Each configured casting exposes the modifier endpoint `spellcasting.<castingId>.casterLevel`. It accepts unconditional modifiers and conditions such as `school.evocation` and `spell.fireball` using ordinary stacking. All casting modes evaluate the effective level for the actual spell before payment. The preview and serialized cast result carry that number. During effect export, `@casterLevel` resolves to the cast snapshot in target counts and numeric effect expressions, including nested effects. `@level` retains its character-level meaning. Casting grants without the expression have no caster level.
+A casting grant can declare `casterLevelExpression`. The Sorcerer uses `@classLevel`, which binds to the level of the granting class instance. Each configured casting exposes the modifier endpoint `spellcasting.<castingId>.casterLevel`. It accepts unconditional modifiers and conditions such as `school.evocation`, `spell.fireball` and `descriptor.GOOD` (any matching catalog descriptor on the spell) using ordinary stacking. All casting modes evaluate the effective level for the actual spell before payment. The preview and serialized cast result carry that number. During effect export, `@casterLevel` resolves to the cast snapshot in target counts and numeric effect expressions, including nested effects. `@level` retains its character-level meaning. Casting grants without the expression have no caster level.
 
 ## Spell resistance checks
 

@@ -86,6 +86,16 @@ namespace
     QVariantMap formDocument(OrderedJson draft, const Category &type, const QString &id)
     {
         if (draft.at(type.idField) != id.toStdString()) fail(QObject::tr("L’ID nel file non corrisponde al nome del file."));
+        if (type.kind == Kind::Class || type.kind == Kind::Archetype)
+        {
+            const auto key = type.kind == Kind::Class ? "features" : "addedFeatures";
+            if (draft.contains(key))
+                for (auto &feature : draft.at(key))
+                    if (feature.contains("parameters"))
+                        for (auto &parameter : feature.at("parameters"))
+                            if (parameter == "effectiveLevel")
+                                parameter = {{"id", "effectiveLevel"}, {"name", "Livello effettivo"}, {"baseExpression", "@classLevel"}, {"minimum", 0}};
+        }
         transferQuantities(draft, type.kind, IntegerTransfer::ToForm);
         return {{"document", QString::fromStdString(draft.dump())}};
     }
@@ -538,10 +548,38 @@ QVariantMap CatalogEditor::fieldOptions() const
         };
         auto modifiers = names(sheet.modifierResourceNames());
         modifiers << QString::fromStdString(golarion::AllConcentrationResource) << QString::fromStdString(golarion::AllSpellPenetrationResource);
+        auto targets = names(sheet.expressionTargetNames());
+        QVariantMap parameterLabels;
+        for (const bool archetypes : {false, true})
+        {
+            const QDir directory(QDir(snapshot.root).filePath(archetypes ? "class-library/archetypes" : "class-library/classes"));
+            for (const auto &file : directory.entryList({"*.json"}, QDir::Files | QDir::NoSymLinks))
+            {
+                const auto bytes = readFile(directory.filePath(file));
+                if (!bytes.contains("parameters")) continue;
+                const auto document = Json::parse(bytes.toStdString());
+                for (const auto &feature : document.value(archetypes ? "addedFeatures" : "features", Json::array()))
+                {
+                    const auto parameters = feature.value("parameters", Json::array());
+                    for (const auto &parameter : parameters)
+                    {
+                        const auto owner = document.at(archetypes ? "classType" : "type").get<std::string>();
+                        const auto id = parameter == "effectiveLevel" ? std::string("effectiveLevel") : parameter.at("id").get<std::string>();
+                        const auto name = parameter == "effectiveLevel" ? tr("Livello effettivo") : label(parameter, "name");
+                        const auto endpoint = QString::fromStdString(golarion::featureParameterResource(owner, feature.at("id").get<std::string>(), id));
+                        parameterLabels.insert(endpoint, tr("%1 · %2 · %3").arg(label(document, "name"), label(feature, "name"), name));
+                        modifiers << endpoint;
+                        targets << endpoint;
+                    }
+                }
+            }
+        }
+        options.insert("featureParameterLabels", parameterLabels);
         modifiers.removeDuplicates();
         options.insert("resource", modifiers);
         options.insert("contributionResource", names(sheet.contributionResourceNames()));
-        options.insert("target", names(sheet.expressionTargetNames()));
+        targets.removeDuplicates();
+        options.insert("target", targets);
         return options;
     }
     catch (const std::exception &error) { return failure(error); }

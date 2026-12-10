@@ -1,5 +1,7 @@
 # Declarative endpoint effects
 
+Creature types use the sheet collection endpoints `creature.types` and `creature.subtypes`. The catalog effects `creatureTypeGrant` and `creatureSubtypeGrant` register by instance ID and clean up independently. See [race model](races.md).
+
 Read this when adding catalog effects or extending the JSON/compiler bridge. The six-point backend audit was addressed on 2026-11-12; this is not a claim that every Pathfinder rule or catalog entry is implemented.
 
 Verification: the sheet-only build and all 85 sheet tests pass, including four new endpoint/rule/sheet-operation integration executables. No `core/play` tests are part of this change.

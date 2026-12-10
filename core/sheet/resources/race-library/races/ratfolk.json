@@ -1,592 +1,319 @@
 {
   "id": "ratfolk",
   "name": "Rattoide",
+  "description": "I rattoidi sono esseri umanoidi di piccole dimensioni, simili ai roditori; originariamente nativi delle zone sotterranee dei deserti e delle pianure aride, ora si trovano più spesso tra le carovane nomadi. Proprio come i roditori, i rattoidi sono esseri nativi dei commerci, e sono maestri nel commercio, soprattutto per quanto riguarda l’acquisto e la riparazione di dispositivi meccanici o magici. Anche se alcuni di loro sono commercianti astuti, capaci di gestire con abilità le varie alleanze dei mercati neri, molti rattoidi preferiscono i propri tesori di oggetti interessanti piuttosto che il denaro. È comune vedere una squadra di commercianti rattoidi uscire dalla città con un carico ancora più grande di quello che avevano portato con sé, il tutto ammassato in modo precario su un carro trainato da enormi rattoidi.\nDescrizione fisica: I tipici rattoidi hanno una statura media di circa 1,2 m e un peso di 80 libbre. Spesso indossano abiti per mantenersi al caldo nel deserto, oppure nascondono la propria forma nelle città, poiché sanno che altri umanoidi trovano disgustose le loro caratteristiche simili a quelle dei roditori. I rattoidi hanno una forte attrazione per i gioielli lucenti, in particolare il rame, il bronzo e l’oro; molti di loro decorano le proprie orecchie e code con piccoli anelli realizzati con questi metalli. Sono noti per addestrare ratti giganteschi (ratti enormi, utilizzati come animali da carico e cavalcabili).\nLa società dei rattoidi è estremamente comunitaria: vivono in grandi grotte, piene di nascondigli in cui possono nascondere le loro riserve o fuggire in momenti di pericolo. Preferiscono vivere in tunnel sotterranei o in condomini affollati nelle baraccopoli delle città. Sentono un forte legame con le loro grandi famiglie e con le reti di parentela, così come con tutti i tipi di roditori. Vivono in armonia caotica e combattono ferocemente per difendersi l’uno dall’altro in caso di minaccia. Sono pronti a utilizzare le loro riserve di armi in battaglia, ma preferiscono risolvere le dispute attraverso scambi reciprocamente vantaggiosi.\nQuando un particolare rattoidi si trova in una situazione di sovraffollamento e l’ambiente circostante non è più in grado di sostenere una comunità più numerosa, i giovani rattoidi cercano istintivamente nuovi luoghi in cui vivere. Se un gruppo sufficientemente numeroso di rattoidi immigrati si stabilisce in una nuova area fertile, possono creare una nuova comunità, spesso con legami politici stretti con la loro terra d’origine. In caso contrario, i singoli rattoidi tendono a lasciare la propria casa e a stabilirsi altrove, o a viaggiare in carovane per tutto l’anno, riducendo così la pressione dovuta al sovraffollamento domestico.\nI rattoidi tendono a rapportarsi molto bene con gli umani, e spesso sviluppano delle società che vivono nei sottosuoli, nei vicoli e nell’ombra delle città umane. I rattoidi considerano i nani troppo rigidi e territoriali, e spesso interpretano anche le semplici critiche dei nani come attacchi personali. I rattoidi non hanno opinioni particolari riguardo agli gnomi e ai mezzelfini, anche se nelle aree in cui queste razze devono competere per le risorse, le guerre tra clan possono diventare un problema serio per generazioni. I rattoidi apprezzano la compagnia degli elfi e dei mezzelfi, considerandoli le razze umane più calme e razionali. I rattoidi amano particolarmente la musica e l’arte degli elfi, e molti dei loro rifugi sono decorati con opere d’arte elfiche acquisite attraverso generazioni di scambi amichevoli.\nAlleanza e religione: Gli individui del rattoidi sono motivati dal desiderio di acquistare oggetti interessanti e dal bisogno di manipolare oggetti complessi. I forti legami tra le comunità del rattoidi li portano a apprezzare i vantaggi di una società ordinata, anche se sono disposti a infrangere quelle regole quando sono motivati a raggiungere i propri obiettivi personali.\nAvventurieri: I rattoidi sono spesso motivati dal desiderio di cercare nuove opportunità per il commercio, sia per loro stessi che per i loro insediamenti. Gli avventurieri rattoidi possono cercare mercati potenziali per le merci del loro clan, stare all’erta per trovare nuove fonti di beni, o semplicemente vagare nella speranza di trovare abbastanza tesori per finanziare affari meno pericolosi. Le battaglie tra rattoidi sono spesso decise da trappole ingegnose, assalti o sabotaggi alle posizioni nemiche. Pertanto, i giovani eroi rattoidi spesso sceglgono di intraprendere mestieri come l’alchimista, il pistolero o il ladro.\nNomi maschili: Agiz, Brihz, Djir, Ninnec, Rerdahl, Rikkan, Skivven, Tamoq.\nNomi femminili: Bessel, Fhar, Jix, Kitch, Kubi, Nehm, Rissi, Thikka.",
   "qualities": [
     {
-      "id": "ratfolk.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide rattoide. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "ratfolk.base.2-dexterity-2-intelligence-2-strength",
+      "name": "+2 Destrezza, +2 Intelligenza, -2 Forza",
+      "description": "I rattoidi sono agili e intelligenti, ma fisicamente deboli.",
+      "sourceName": "+2 Dexterity, +2 Intelligence, -2 Strength",
+      "sourceDescription": "Ratfolk are agile and clever, yet physically weak."
     },
     {
-      "id": "ratfolk.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "ratfolk.base.small",
+      "name": "Taglia Piccola",
+      "description": "I rattoidi sono di piccole dimensioni e ricevono un bonus di +1 per le loro dimensioni nel caso delle prove di Furtività, un bonus di +1 per i tiri per colpire, una penalità di -1 nelle prove di Furtività e nella Difesa per le manovre di combattimento, e un bonus di +4 per le prove di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Ratfolk are Small and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "ratfolk.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "ratfolk.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "ratfolk.languages",
+      "id": "ratfolk.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "draconic",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "halfling",
-            "dwarven",
-            "orc",
-            "undercommon"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ratfolk.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "alchemistDiscovery",
-          "type": "favoredClassBonus",
-          "name": "Alchimista — Una nuova Scoperta",
-          "classes": [
-            "alchemist"
-          ],
-          "selectionsPerBenefit": 6,
-          "description": "Una nuova Scoperta. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Una nuova Scoperta. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "summonerEidolonSaves",
-          "type": "favoredClassBonus",
-          "name": "Convocatore — +1 ai TS del proprio eidolon contro veleno",
-          "classes": [
-            "summoner"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 ai TS del proprio eidolon contro veleno. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 ai TS del proprio eidolon contro veleno. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "druidWildEmpathy",
-          "type": "favoredClassBonus",
-          "name": "Druido — +1 Empatia Selvatica su animali/bestie magiche sotterranei",
-          "classes": [
-            "druid"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 Empatia Selvatica su animali/bestie magiche sotterranei. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 Empatia Selvatica su animali/bestie magiche sotterranei. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "witchHexRange",
-          "type": "favoredClassBonus",
-          "name": "Fattucchiere — +1,5 m alla portata di una fattura non a contatto",
-          "classes": [
-            "witch"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1,5 m alla portata di una fattura non a contatto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1,5 m alla portata di una fattura non a contatto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkStealthSpeed",
-          "type": "favoredClassBonus",
-          "name": "Monaco — +1,5 m alla velocità senza penalità di Furtività; non permette Furtività durante Corsa/Carica",
-          "classes": [
-            "monk"
-          ],
-          "selectionsPerBenefit": 5,
-          "description": "+1,5 m alla velocità senza penalità di Furtività; non permette Furtività durante Corsa/Carica. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1,5 m alla velocità senza penalità di Furtività; non permette Furtività durante Corsa/Carica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rangerCompanionDefense",
-          "type": "favoredClassBonus",
-          "name": "Ranger — +1 DMC al compagno animale quando adiacente al ranger, conservato dal sostituto",
-          "classes": [
-            "ranger"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 DMC al compagno animale quando adiacente al ranger, conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 DMC al compagno animale quando adiacente al ranger, conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "barbarianSwarmingAttack",
-          "type": "favoredClassBonus",
-          "name": "Barbaro — Sciamare in Ira",
-          "classes": [
-            "barbarian"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 al bonus di fiancheggiamento da Sciamare durante Ira.",
-          "effects": [
-            {
-              "id": "attack",
-              "type": "modifier",
-              "resource": "attack.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "In Ira e fiancheggiamento concesso da Sciamare"
-            }
-          ]
-        },
-        {
-          "id": "fighterDefense",
-          "type": "favoredClassBonus",
-          "name": "Guerriero — Difesa",
-          "classes": [
-            "fighter"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 DMC contro spingere/lotta.",
-          "effects": [
-            {
-              "id": "bullRush",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.bullRush",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            },
-            {
-              "id": "grapple",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.grapple",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            }
-          ]
-        },
-        {
-          "id": "rogueEscape",
-          "type": "favoredClassBonus",
-          "name": "Ladro — Artista della Fuga",
-          "classes": [
-            "rogue"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 ad Artista della Fuga.",
-          "effects": [
-            {
-              "id": "escape",
-              "type": "modifier",
-              "resource": "skill.escapeArtist",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            }
-          ]
-        },
-        {
-          "id": "gunslingerInitiative",
-          "type": "favoredClassBonus",
-          "name": "Pistolero — Grinta e iniziativa",
-          "classes": [
-            "gunslinger"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 Iniziativa con almeno1 Grinta.",
-          "effects": [
-            {
-              "id": "initiative",
-              "type": "modifier",
-              "resource": "initiative",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Almeno1 punto Grinta"
-            }
-          ]
-        }
-      ]
+      "description": "I rattoidi iniziano il gioco parlando Comune. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Draconico, Nanico, Gnoll, Gnomesco, Goblin, Halfling, Orchesco e Sottocomune.",
+      "sourceName": "Languages",
+      "sourceDescription": "Ratfolk begin play speaking Common. Ratfolk with high Intelligence scores can choose from the following bonus languages: Aklo, Draconic, Dwarven, Gnoll, Gnome, Goblin, Halfling, Orc, and Undercommon."
     }
   ],
   "standardFeatures": [
     {
-      "id": "ratfolk.darkvision",
+      "id": "ratfolk.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo ratfolk.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Ratfolk are humanoids with the ratfolk subtype."
+    },
+    {
+      "id": "ratfolk.base.slow-speed",
+      "name": "Velocità ridotta",
+      "description": "La velocità base sul terreno è di 6 m.",
+      "sourceName": "Slow Speed",
+      "sourceDescription": "Ratfolk have a base speed of 20 feet."
+    },
+    {
+      "id": "ratfolk.base.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Ratfolk can see in the dark up to 60 feet."
     },
     {
-      "id": "ratfolk.swarming",
-      "name": "Sciamare",
-      "description": "Sciamare",
-      "effects": [
-        {
-          "id": "swarm",
-          "type": "reminder",
-          "message": "Due rattoidi possono condividere un quadretto; contro lo stesso nemico contano come fiancheggiatori opposti. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "ratfolk.tinker",
-      "name": "Armeggiatore",
-      "description": "Armeggiatore",
-      "effects": [
-        {
-          "id": "perception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "useMagicDevice",
-          "type": "modifier",
-          "resource": "skill.useMagicDevice",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "craft",
-          "type": "reminder",
-          "message": "+2 razziale ad Artigianato (alchimia); configurare la specializzazione. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "ratfolk.rodentEmpathy",
+      "id": "ratfolk.base.rodent-empathy",
       "name": "Empatia con i Roditori",
-      "description": "Empatia con i Roditori",
-      "effects": [
-        {
-          "id": "handleAnimal",
-          "type": "modifier",
-          "resource": "skill.handleAnimal",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Influenzare roditori"
-        }
-      ]
+      "description": "I rattoidi ottengono un bonus razziale di +4 nelle prove Addestrare Animali utilizzate per influenzare i roditori.",
+      "sourceName": "Rodent Empathy",
+      "sourceDescription": "Ratfolk gain a +4 racial bonus on Handle Animal checks made to influence rodents."
+    },
+    {
+      "id": "ratfolk.base.swarming",
+      "name": "Sciamare",
+      "description": "I rattoidi sono abituati a vivere e combattere in gruppo, e sono esperti nel attaccare i nemici per il proprio vantaggio e per il danno dei loro nemici. Up fino a due rattoidi possono condividere lo stesso spazio contemporaneamente. Se due rattoidi nello stesso spazio attaccano lo stesso nemico, vengono considerati come se si trovassero in due posizioni opposte.",
+      "sourceName": "Swarming",
+      "sourceDescription": "Ratfolk are used to living and fighting communally, and are adept at swarming foes for their own gain and their foes' detriment. Up to two ratfolk can share the same square at the same time. If two ratfolk in the same square attack the same foe, they are considered to be flanking that foe as if they were in two opposite squares."
+    },
+    {
+      "id": "ratfolk.base.tinker",
+      "name": "Armeggiatore",
+      "description": "I rattoidi ottengono un bonus razziale di +2 nelle prove di Artigianato, Percezione e Utilizzare Congegni Magici.",
+      "sourceName": "Tinker",
+      "sourceDescription": "Ratfolk gain a +2 racial bonus on Craft (alchemy), Perception, and Use Magic Device checks."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "ratfolk.skulk",
-      "name": "Agguatista",
-      "description": "Agguatista",
-      "effects": [
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "hide",
-          "type": "reminder",
-          "message": "Nascondersi da chi è stato distratto con Raggirare: penalità−5 anziché−10. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ratfolk.tinker"
-      ]
+      "id": "ratfolk.alternate.surface-sprinter",
+      "name": "Velocista di superficie",
+      "description": "Alcuni rattoidi trascorrono il maggior tempo possibile all’aperto, diventando corridori molto veloci. Questo però comporta un ridotto livello di visione notturna, che diventa meno acuto con il passare degli anni di esposizione alla luce solare. Questi rattoidi acquisiscono una visione crepuscolare migliorata e hanno una velocità base di 9 m.",
+      "sourceName": "Surface Sprinter",
+      "sourceDescription": "Some ratfolk spend as much time as they can aboveground and become very fast runners. This comes at the cost of their night vision, which becomes less acute after years of sunlight. These ratfolk gain low-light vision and have a base speed of 30 feet.",
+      "replacementText": "Scurovisione, Velocità ridotta",
+      "sourceReplacementText": "Darkvision, Slow Speed"
     },
     {
-      "id": "ratfolk.scent",
-      "name": "Fiuto",
-      "description": "Fiuto",
-      "effects": [
-        {
-          "id": "perception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2",
-          "condition": "Percezione basata principalmente su vista o udito"
-        },
-        {
-          "id": "scent",
-          "type": "reminder",
-          "message": "Capacità Fiuto; individuazione olfattiva manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ratfolk.tinker"
-      ]
+      "id": "ratfolk.alternate.cleanliness",
+      "name": "Pulizia",
+      "description": "I rattoidi si tengono scrupolosamente puliti per ostacolare il diffondersi delle malattie. Ottengono +2 ai tiri salvezza contro le malattie. Quando superano di almeno 5 la CD del tiro salvezza per guarire da una malattia, il risultato conta come due tiri salvezza consecutivi superati.",
+      "sourceName": "Cleanliness",
+      "sourceDescription": "Ratfolk strive to keep themselves and each other immaculately clean, to make it difficult for disease to spread. A ratfolk with this racial trait gains a +2 bonus on saving throws against disease, and whenever she exceeds the save DC to recover from a disease effect by 5 or more, she is treated as though she had succeeded at two consecutive saving throws.",
+      "replacementText": "Empatia con i Roditori",
+      "sourceReplacementText": "Rodent Empathy"
     },
     {
-      "id": "ratfolk.corneredFury",
-      "name": "Furia Intrappolata",
-      "description": "Furia Intrappolata",
-      "effects": [
-        {
-          "id": "attack",
-          "type": "modifier",
-          "resource": "attack.melee",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "PF al massimo metà e nessun alleato cosciente entro9 m"
-        },
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "PF al massimo metà e nessun alleato cosciente entro9 m"
-        }
-      ],
-      "replaces": [
-        "ratfolk.swarming"
-      ]
-    },
-    {
-      "id": "ratfolk.unnatural",
+      "id": "ratfolk.alternate.unnatural",
       "name": "Innaturale",
-      "description": "Innaturale",
-      "effects": [
-        {
-          "id": "charisma",
-          "type": "modifier",
-          "resource": "skillCheck.cha",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "4",
-          "condition": "Influenzare creature animali"
-        },
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.reflexive",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "dodge",
-          "expression": "2",
-          "condition": "Contro animali"
-        },
-        {
-          "id": "attitude",
-          "type": "reminder",
-          "message": "Atteggiamento iniziale degli animali peggiore di un grado. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ratfolk.rodentEmpathy"
-      ]
+      "description": "Alcuni rattoidi mettono a disagio gli animali normali e si allenano a difendersi dagli attacchi inevitabili di tali creature. Questi rattoidi subiscono una penalità di -4 in tutti i prove di prove di abilità basate su Carisma per influenzare le creature di tipo animale, e ricevono un bonus di +2 nel bonus di schivare contro gli animali. L’atteggiamento iniziale di un animale nei confronti dei rattoidi è un passo peggiore rispetto a quello degli animali normali.",
+      "sourceName": "Unnatural",
+      "sourceDescription": "Some ratfolk unnerve normal animals, and train to defend themselves against the inevitable attacks from such creatures. These ratfolk take a -4 penalty on all Charisma-based skill checks to affect creatures of the animal type, and receive a +2 dodge bonus to AC against animals. An animal's starting attitude toward ratfolk is one step worse than normal.",
+      "replacementText": "Empatia con i Roditori",
+      "sourceReplacementText": "Rodent Empathy"
+    },
+    {
+      "id": "ratfolk.alternate.cheek-pouches",
+      "name": "Tasche guanciali",
+      "description": "Alcuni rattoidi hanno sviluppato delle guance flessibili che possono essere utilizzate per trasportare oggetti di piccole dimensioni, fino a un volume di 0,3 m cubo e un peso di 10 libbre. Tra questi oggetti vi sono armi leggere, pozioni, rotoli e altri oggetti simili. Un rattoidi può trasferire un oggetto dalle guance flessibili o estrarlo da esse con un’azione veloce. Inoltre, come azione di movimento che provoca un attacco casuale, il rattoidi può anche spalmare tutti gli oggetti presenti nelle sue guance flessibili sul terreno nel quadrato in cui si trova. Finché il rattoidi possiede almeno un oggetto nelle sue guance flessibili, la sua voce è difficile da comprendere, e ha una probabilità del 20% di fallimento quando utilizza incantesimi che richiedono l’uso della parola.",
+      "sourceName": "Cheek Pouches",
+      "sourceDescription": "Some ratfolk have developed stretchy cheek pouches that they can use to hold and carry small loads up to 1 cubic foot in volume and 10 pounds in weight, such as light weapons, potions, scrolls, and similar objects. Such a ratfolk can transfer a held object to his cheek pouches or extract an object from his cheek pouches as a swift action. As a move action that provokes an attack of opportunity, the ratfolk can instead massage all of the items held in the cheek pouches onto the ground in the square it occupies. As long as the ratfolk has at least one object in its cheek pouches, its speech is difficult to understand, and it has a 20% spell failure chance when casting spells with verbal components.",
+      "replacementText": "Sciamare",
+      "sourceReplacementText": "Swarming"
+    },
+    {
+      "id": "ratfolk.alternate.cornered-fury",
+      "name": "Furia Intrappolata",
+      "description": "Un rattoide isolato da amici e alleati combatte con ferocia. Quando è ridotto alla metà o meno dei suoi punti ferita e non ha alleati coscienti entro 9 m, ottiene un bonus razziale di +2 ai tiri per colpire in mischia e alla CA.",
+      "sourceName": "Cornered Fury",
+      "sourceDescription": "Ratfolk can fight viciously when cut off from friends and allies. Whenever a ratfolk with this racial trait is reduced to half or fewer of his hit points, and has no conscious ally within 30 feet, he gains a +2 racial bonus on melee attack rolls and to Armor Class.",
+      "replacementText": "Sciamare",
+      "sourceReplacementText": "Swarming"
+    },
+    {
+      "id": "ratfolk.alternate.lab-rat",
+      "name": "Cavia da laboratorio",
+      "description": "Per ogni inventore rattoidi ingegnoso, c’è sempre qualcun altro che deve inevitabilmente testare l’invenzione. Quelli che sopravvivono abbastanza esperimenti a volte sviluppano strani comportamenti metabolici che gli conferiscono una maggiore resistenza, e talvolta effetti collaterali positivi quando consumano sostanze alchemiche o magiche. Di conseguenza, ottengono un bonus razziale di +1 nei tiri salvezza contro veleni, armi alchemiche e effetti nocivi derivanti dal consumo di pozioni o elisir. Inoltre, una volta al giorno, un rattoidi può aumentare il livello dell’incantatore di una pozione consumata di 1, oppure raddoppiare la durata di un rimedio alchemicamente preparato da lui stesso (fino a un massimo di 4 ore).",
+      "sourceName": "Lab Rat",
+      "sourceDescription": "For every ingenious ratfolk inventor, there is another who must inevitably test the invention. Those who survive enough experiments sometimes develop strange metabolic quirks that grant them heightened resilience and, on occasion, fortunate side effects when consuming alchemical or magical draughts. As a result, they gain a +1 racial bonus on saving throws against poison, alchemical weapons, and harmful effects from drinking potions or elixirs. In addition, once per day such a ratfolk can either increase the caster level of a potion he consumes by 1 or double the duration of an alchemical remedy he consumes or applies to himself (to a maximum of 4 hours).",
+      "replacementText": "Armeggiatore",
+      "sourceReplacementText": "Tinker"
+    },
+    {
+      "id": "ratfolk.alternate.market-dweller",
+      "name": "Abitante del mercato",
+      "description": "Alcuni rattoidi, soprattutto quelli di Deepmarket, sono esperti nel sfruttare i propri nemici. Ottengono un bonus razziale di +2 nelle prove Raggirare, Intuizione e Rapidità di Mano.",
+      "sourceName": "Market Dweller",
+      "sourceDescription": "Some ratfolk, especially those of Deepmarket, are practiced at taking advantage of foes. They gain a +2 racial bonus on Bluff, Sense Motive, and Sleight of Hand checks.",
+      "replacementText": "Armeggiatore",
+      "sourceReplacementText": "Tinker"
+    },
+    {
+      "id": "ratfolk.alternate.scent",
+      "name": "Fiuto",
+      "description": "Alcuni rattoidi possiedono sensi del fiuto molto più sviluppati, invece di occhi ed orecchie acuti. Questi rattoidi hanno la capacità di percepire il fiuto, ma subiscono una penalità di -2 in tutti i test di Percezione, principalmente basati sulla vista o sull’udito.",
+      "sourceName": "Scent",
+      "sourceDescription": "Some ratfolk have much more strongly developed senses of smell, instead of keen eyes and ears. These ratfolk have the scent ability, but take a -2 penalty on all Perception checks based primarily on sight or hearing.",
+      "replacementText": "Armeggiatore",
+      "sourceReplacementText": "Tinker"
+    },
+    {
+      "id": "ratfolk.alternate.skulk",
+      "name": "Agguatista",
+      "description": "Alcuni rattoidi riescono facilmente a mescolarsi con l’ambiente circostante, muovendosi con grazia sorprendente. I rattoidi ottengono un bonus razziale di +2 nelle prove di Furtività, e subiscono solo una penalità di -5 nelle prove di Furtività effettuate per nascondersi da creature che hanno distratto con una prova di Raggirare (anziché la normale penalità di -10).",
+      "sourceName": "Skulk",
+      "sourceDescription": "Some ratfolk can blend easily into their environments, and move with surprising grace. Ratfolk gain a +2 racial bonus on Stealth checks, and take only a -5 penalty on Stealth checks made to hide from creatures they have distracted with a Bluff check (rather than the normal -10 penalty).",
+      "replacementText": "Armeggiatore",
+      "sourceReplacementText": "Tinker"
+    }
+  ],
+  "sourceDescription": "Ratfolk are small, rodent-like humanoids; originally native to subterranean areas in dry deserts and plains, they are now more often found in nomadic trading caravans. Much like the pack rats they resemble, ratfolk are tinkerers and hoarders by nature, and as a whole are masters of commerce, especially when it comes to acquiring and repairing mechanical or magical devices. Though some are shrewd merchants who carefully navigate the shifting alliances of black markets and bazaars, many ratfolk love their stockpiles of interesting items far more than money, and would rather trade for more such prizes to add to their hoards over mere coins. It's common to see a successful crew of ratfolk traders rolling out of town with an even larger bundle than they entered with, the whole mess piled precariously high on a cart drawn by giant rats.\nPhysical Description: Typical ratfolk are average 4 feet tall and weigh 80 pounds. They often wear robes to stay cool in the desert or conceal their forms in cities, as they know other humanoids find their rodent features distasteful. Ratfolk have a strong attraction to shiny jewelry, especially copper, bronze, and gold, and many decorate their ears and tails with small rings made of such metals. They are known to train giant rats (dire rats with the giant creature simple template), which they often use as pack animals and mounts.\nSociety: Ratfolk are extremely communal, and live in large warrens with plenty of hidden crannies in which to stash their hoards or flee in times of danger, gravitating toward subterranean tunnels or tightly packed tenements in city slums. They feel an intense bond with their large families and kin networks, as well as with ordinary rodents of all sorts, living in chaotic harmony and fighting fiercely to defend each other when threatened. They are quick to use their stockpiles of gear in combat, but prefer to work out differences and settle disputes with mutually beneficial trades.\nWhen a specific ratfolk warren grows overcrowded and the surrounding environment won't support a larger community, young ratfolk instinctively seek out new places in which to dwell. If a large enough group of ratfolk immigrants all settle down in a new, fertile area, they may create a new warren, often with strong political ties to their original homeland. Otherwise, individual ratfolk are inclined to simply leave home and take up residence elsewhere, or wander on caravan trips that last most of the year, reducing the pressure of overcrowding at home.\nRelations: Ratfolk tend to get along quite well with humans, and often develop ratfolk societies dwelling in the sewers, alleys, and shadows of human cities. Ratfolk find dwarves too hidebound and territorial, and often mistake even mild criticisms from dwarves as personal attacks. Ratfolk have no particular feelings about gnomes and halflings, although in areas where those races and ratfolk must compete for resources, clan warfare can become dogma for generations. Ratfolk enjoy the company of elves and half-elves, often seeing them as the calmest and most sane of the civilized humanoid races. Ratfolk are particularly fond of elven music and art, and many ratfolk warrens are decorated with elven art pieces acquired through generations of friendly trade.\nAlignment and Religion: Ratfolk individuals are driven by a desire to acquire interesting items and a compulsion to tinker with complex objects. The strong ties of ratfolk communities give them an appreciation for the benefits of an orderly society, even if they are willing to bend those rules when excited about accomplishing their individual goals.\nAdventurers: Ratfolk are often driven by a desire to seek out new opportunities for trade, both for themselves and for their warrens. Ratfolk adventurers may seek potential markets for their clan's goods, keep an eye out for sources of new commodities, or just wander about in hopes of unearthing enough treasure to fund less dangerous business ventures. Ratfolk battles are often decided by cunning traps, ambushes, or sabotage of enemy positions, and accordingly young ratfolk heroes often take up classes such as alchemist, gunslinger, and rogue.\nMale Names: Agiz, Brihz, Djir, Ninnec, Rerdahl, Rikkan, Skivven, Tamoq.\nFemale Names: Bessel, Fhar, Jix, Kitch, Kubi, Nehm, Rissi, Thikka.",
+  "sources": [
+    "Monster Codex",
+    "Advanced Race Guide",
+    "Inner Sea Races",
+    "Blood of the Beast",
+    "Wilderness Origins",
+    "Bestiary 3"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Ottenere 1/6 di un bonus per le scoperte fortunate.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Gain ⅙ of a bonus discovery."
+    },
+    {
+      "name": "Arcanista",
+      "description": "Aggiungi +1/3 al numero di volte al giorno in cui l’arcanista può utilizzare gli oggetti magici per ottenere vantaggi.",
+      "sourceName": "Arcanist",
+      "sourceDescription": "Add +⅓ to the number of times per day the arcanist can use the consume magic items exploit."
+    },
+    {
+      "name": "Bardo",
+      "description": "Aumentare il bonus offerto dalla capacità di ispirare del bardo di 1/6, e aggiungere 1/6 al numero di alleati che il bardo può influenzare con la sua capacità di grandezza.",
+      "sourceName": "Bard",
+      "sourceDescription": "Increase the bonus provided by the bard's inspire competence performance by +⅙, and add ⅙ to the number of allies the bard can affect with his inspire greatness performance."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi +1 al punteggio del guerriero quando resiste a un attacco con l’uso di un attacco a testa o quando tenta di afferrare l’avversario.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +1 to the fighter's CMD when resisting a bull rush or grapple attempt."
+    },
+    {
+      "name": "Cacciatore",
+      "description": "Aggiungi 1 grado di abilità al compagno animale del cacciatore, ovvero il donnolo, il ratto feroce o il ratto da cavalcare.",
+      "sourceName": "Hunter",
+      "sourceDescription": "Add +1 skill rank to the hunter's badger, dire rat, or riding rat animal companion."
+    },
+    {
+      "name": "Inquisitore",
+      "description": "Aggiungi 1/2 ai prove di Intuizione e ai prove di Conoscenza (relativi alla ricerca nelle caverne) per identificare le creature.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Add +½ to Sense Motive checks and Knowledge (dungeoneering) checks to identify creatures."
+    },
+    {
+      "name": "Investigatore",
+      "description": "Aggiungi +1 al bonus fornito a una singola abilità (massimo +2) grazie all’ispirazione. Questa abilità deve essere una delle abilità a cui l’investigatore può già applicare l’ispirazione. L’investigatore può scegliere un’altra abilità a ogni livello.",
+      "sourceName": "Investigator",
+      "sourceDescription": "Add +1 to the bonus provided to a single skill (maximum +2) by inspiration. This skill must be one the investigator can already apply inspiration to. The investigator can select a different skill each level."
+    },
+    {
+      "name": "Occultista",
+      "description": "Ottenere 1/6 della nuova potenza di focalizzazione.",
+      "sourceName": "Occultist",
+      "sourceDescription": "Gain ⅙ of a new focus power."
+    },
+    {
+      "name": "Parapsichico",
+      "description": "Ottieni 1/6 di una nuova amplificazione frenica.",
+      "sourceName": "Psychic",
+      "sourceDescription": "Gain ⅙ of a new phrenic amplification."
+    },
+    {
+      "name": "Spiritista",
+      "description": "Aggiungi 1/2 punto ferita e 1/2 grado di abilità al “fantasma” del spiritista.",
+      "sourceName": "Spiritualist",
+      "sourceDescription": "Add +½ hit point and +½ skill rank to the spiritualist's phantom."
+    },
+    {
+      "name": "Intrepido",
+      "description": "Aggiungi 1/4 al bonus offerto dalla copertura o dalla copertura migliorata.",
+      "sourceName": "Swashbuckler",
+      "sourceDescription": "Add +¼ to the AC bonus provided by cover or improved cover."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi un bonus di +1 alle prove di empatia selvatica per influenzare animali e bestie magiche che vivono sottoterra.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +1 bonus on wild empathy checks to influence animals and magical beasts that live underground."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungi 0,3 m alla velocità con cui il monaco può muoversi durante un’operazione di Furtività, senza subire alcuna penalità. Questa opzione non ha effetto se il monaco non la sceglie per 5 volte (o per un incremento di 5 unità). Questo non permette al monaco di utilizzare la Furtività mentre corre o si muove velocemente.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add 1 foot to the speed the monk can move while making a Stealth check without taking a penalty. This option has no effect unless the monk has selected it 5 times (or another increment of 5). This does not allow the monk to use Stealth while running or charging."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi 1,5 m alla portata di un hex, indipendentemente dal fatto che la portata sia “toccare” o no.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add +5 feet to the range of one hex with a range other than \"touch\"."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi +1 al DMC del compagno animale del ranger, quando questi si trova accanto al ranger. Se il ranger sostituisce il proprio compagno animale, il nuovo compagno animale otterrà questo bonus.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +1 to the ranger's animal companion's CMD when adjacent to the ranger. If the ranger ever replaces his animal companion, the new animal companion gains this bonus."
+    },
+    {
+      "name": "Morfico",
+      "description": "Aggiungi un bonus di +1 alle prove di empatia selvatica per influenzare animali e bestie magiche che vivono sottoterra.",
+      "sourceName": "Shifter",
+      "sourceDescription": "Add a +1 bonus on wild empathy checks to influence animals and magical beasts that live underground."
+    },
+    {
+      "name": "Pistolero",
+      "description": "Quando il pistolero possiede almeno 1 punto di “grit”, si aggiunge un bonus di +1/2 alle prove di iniziativa.",
+      "sourceName": "Gunslinger",
+      "sourceDescription": "Add a +½ bonus on initiative checks when the gunslinger has at least 1 grit point."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Quando il barbaro è in uno stato di rabbia, si aggiunge +1/4 al bonus di fianco legato alla sua capacità di attaccare in gruppo durante i tiri per colpire.",
+      "sourceName": "Barbarian",
+      "sourceDescription": "When raging, add +¼ to the barbarian's swarming trait's flanking bonus on attack rolls."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Aggiungi un bonus +1 ai tiri salvezza contro il veleno causato dal eidolon del convocatore.",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add a +1 bonus on saving throws against poison made by the summoner's eidolon."
+    },
+    {
+      "name": "Mesmerista",
+      "description": "Aggiungi un bonus di +1 ai prove di concentrazione per mantenere lo sguardo ipnotico del mesmerista.",
+      "sourceName": "Mesmerist",
+      "sourceDescription": "Add a +1 bonus on concentration checks to maintain the mesmerist's hypnotic stare."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungere un bonus del 1/2 alle prove dell’Artista della Fuga.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +½ bonus on Escape Artist checks."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 12 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 12 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 20 anni · Vecchiaia 30 anni · Età venerabile 40 anni · Età massima 40 + 1d20 anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 20 years · Old 30 years · Venerable 40 years · Maximum Age 40 + 1d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 3 piedi 7 pollici · Peso base 65 libbre · Modificatore 2d4 · Moltiplicatore del peso ×3 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 3 ft. 7 in. · Base Weight 65 lbs. · Modifier 2d4 · Weight Modifier ×3 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 3 piedi 4 pollici · Peso base 50 libbre · Modificatore 2d4 · Moltiplicatore del peso ×3 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 3 ft. 4 in. · Base Weight 50 lbs. · Modifier 2d4 · Weight Modifier ×3 lbs."
     }
   ]
 }

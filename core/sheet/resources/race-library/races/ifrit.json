@@ -1,589 +1,261 @@
 {
   "id": "ifrit",
   "name": "Ifrit",
+  "description": "Gli esseri umani il cui antenato include creature legate al fuoco, come gli efreet e gli ifrit, sono una razza appassionata e capricciosa. Nessun ifrit è soddisfatto di una vita sedentaria; proprio come un incendio, gli ifrit devono continuare a muoversi, altrimenti si consumano nel nulla. Gli ifrit non solo amano le fiamme, ma le rappresentano anche in tutti i loro aspetti: incarnano sia l’energia dinamica e sempre mutevole del fuoco, sia la sua natura distruttiva e spietata.\nDescrizione fisica: Gli ifriti differiscono tra loro per aspetto, proprio come i loro antenati elementari. La maggior parte di loro ha orecchie appuntite, corna rosse o maculate sulle tempie, e capelli che sembrano ardere. Alcuni hanno la pelle di colore ottone lucido, o le loro braccia e gambe sono ricoperte da scaglie di colore carbone. Gli ifriti preferiscono indossare abiti vivaci, di colore arancio e rosso, preferibilmente abbinati a gioielli vistosi.\nSe ifrits nascono solitamente all’interno di comunità umane, raramente formano società propri. Quelli che crescono in città quasi sempre vengono imprigionati o cacciati prima di raggiungere l’età adulta; la maggior parte di loro è troppo impulsiva e indipendente per adattarsi alla società civile, e la loro tendenza alla pirromania non li rende simpatici alle autorità locali. Quelli che nascono in società nomadi o tribali hanno molte più possibilità di successo: l’istinto di ifrits di esplorare e conquistare il proprio ambiente può facilmente permettergli di ottenere un posto tra i leader del proprio tribù.\nRelazioni: Anche i ifrit più gentili tendono a considerare gli altri individui come strumenti da utilizzare a seconda delle proprie esigenze. Pertanto, riescono a convivere meglio con le razze che riescono a sedurre o a costringere alla sottomissione. Gli elfi mezz’umani e gli gnomi spesso finiscono coinvolti nei piani dei ifrit, mentre i mezz’orchi e i nani di solito si oppongono alla natura dominante dei ifrit. Stranamente, i ifrit a volte stabiliscono legami estremamente stretti con gli elfi, la cui calma e distacco sembrano contrastare l’impulsività dei ifrit. La maggior parte dei ifrit rifiuta di associarsi con le silfi, ma altrimenti mantiene rapporti pacifici con le altre razze toccate dagli elementi.\nSeifrits sono una gente dualistica: da un lato, estremamente indipendenti; dall’altro, arroganti e esigenti. Spesso vengono accusati di essere moralmente poveri, ma il loro comportamento ribelle è raramente motivato da vera malvagità. Seifrits sono generalmente neutrali, o addirittura caotici; solo pochi di loro appartengono a quella categoria di persone che si considerano completamente neutrali. La maggior parte dei Seifrits non ha la mentalità per seguire i insegnamenti di un dio, e disprezza le restrizioni imposte dalla fede organizzata. Quando i Seifrits decidono di adorare qualcosa (solitamente una divinità legata al fuoco), si dimostrano seguaci devoti e appassionati.\nAvventurieri: I ifrit viaggiano per il puro divertimento e per l’opportunità di mettere alla prova le proprie abilità contro nemici degni di rispetto. Ma, soprattutto, viaggiano alla ricerca di potere. Una volta che i ifrit si dedicano a una missione, la perseguono senza esitazione, senza mai fermarsi a considerare i pericoli che li attendono. Quando questa spavalderia finisce per avere la meglio su di loro, i ifrit spesso si affidano alla magia o alla magia bardica per affrontare i problemi che si presentano.\nNomi maschili: Aja, Denat, Efit, Elum, Jalij, Maqej, Urah.\nNomi femminili: Alayi, Etwa, Maqan, Qari, Sami, Zetaya.",
   "qualities": [
     {
-      "id": "ifrit.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Esterno nativo. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "ifrit.base.2-dexterity-2-charisma-2-wisdom",
+      "name": "+2 Destrezza, +2 Carisma, -2 Saggezza",
+      "description": "I ifrit sono appassionati e rapidi, ma anche impetuosi e distruttivi.",
+      "sourceName": "+2 Dexterity, +2 Charisma, -2 Wisdom",
+      "sourceDescription": "Ifrits are passionate and quick, but also impetuous and destructive."
     },
     {
-      "id": "ifrit.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "ifrit.base.native-outsider",
+      "name": "Esterno nativo",
+      "description": "Sono esterni con il sottotipo nativo.",
+      "sourceName": "Native Outsider",
+      "sourceDescription": "Ifrits are outsiders with the native subtype."
     },
     {
-      "id": "ifrit.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "ifrit.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Ifrits are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "ifrit.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
+      "id": "ifrit.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Ifrits have a base speed of 30 feet."
     },
     {
-      "id": "ifrit.languages",
+      "id": "ifrit.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "ignan",
-          "type": "languageGrant",
-          "languageId": "ignan"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aquan",
-            "auran",
-            "elven",
-            "gnome",
-            "halfling",
-            "dwarven",
-            "terran"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ifrit.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "alchemistBombDamage",
-          "type": "favoredClassBonus",
-          "name": "Alchimista — +1 danno delle bombe",
-          "classes": [
-            "alchemist"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 danno delle bombe. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 danno delle bombe. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "bardFascinate",
-          "type": "favoredClassBonus",
-          "name": "Bardo — +1 persona influenzabile con Affascinare",
-          "classes": [
-            "bard"
-          ],
-          "selectionsPerBenefit": 6,
-          "description": "+1 persona influenzabile con Affascinare. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 persona influenzabile con Affascinare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleRevelation",
-          "type": "favoredClassBonus",
-          "name": "Oracolo — +1 livello effettivo per una Rivelazione",
-          "classes": [
-            "oracle"
-          ],
-          "selectionsPerBenefit": 6,
-          "description": "+1 livello effettivo per una Rivelazione. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per una Rivelazione. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererBloodline",
-          "type": "favoredClassBonus",
-          "name": "Stregone — +1 livello effettivo per potere posseduto della stirpe elementale fuoco o efreeti; massimo+2",
-          "classes": [
-            "sorcerer"
-          ],
-          "selectionsPerBenefit": 6,
-          "description": "+1 livello effettivo per potere posseduto della stirpe elementale fuoco o efreeti; massimo+2. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per potere posseduto della stirpe elementale fuoco o efreeti; massimo+2. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "clericPlanes",
-          "type": "favoredClassBonus",
-          "name": "Chierico — Piano del Fuoco",
-          "classes": [
-            "cleric"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Conoscenze(piani) su Piano del Fuoco/creature del fuoco.",
-          "effects": [
-            {
-              "id": "planes",
-              "type": "modifier",
-              "resource": "skill.knowledge.planes",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Piano del Fuoco o creature del fuoco"
-            }
-          ]
-        },
-        {
-          "id": "inquisitorFireLore",
-          "type": "favoredClassBonus",
-          "name": "Inquisitore — Conoscenza del fuoco",
-          "classes": [
-            "inquisitor"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Intimidire creature del fuoco e Conoscenze(piani) sul Piano del Fuoco.",
-          "effects": [
-            {
-              "id": "intimidate",
-              "type": "modifier",
-              "resource": "skill.intimidate",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Contro creature del fuoco"
-            },
-            {
-              "id": "planes",
-              "type": "modifier",
-              "resource": "skill.knowledge.planes",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Piano del Fuoco"
-            }
-          ]
-        },
-        {
-          "id": "rogueSkills",
-          "type": "favoredClassBonus",
-          "name": "Ladro — Salti e minacce",
-          "classes": [
-            "rogue"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a saltare e demoralizzare.",
-          "effects": [
-            {
-              "id": "jump",
-              "type": "modifier",
-              "resource": "skill.acrobatics",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Saltare"
-            },
-            {
-              "id": "intimidate",
-              "type": "modifier",
-              "resource": "skill.intimidate",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Demoralizzare"
-            }
-          ]
-        },
-        {
-          "id": "gunslingerInitiative",
-          "type": "favoredClassBonus",
-          "name": "Pistolero — Iniziativa del Pistolero",
-          "classes": [
-            "gunslinger"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 all'iniziativa usando la relativa gesta.",
-          "effects": [
-            {
-              "id": "initiative",
-              "type": "modifier",
-              "resource": "initiative",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Gesta Iniziativa del Pistolero"
-            }
-          ]
-        }
-      ]
+      "description": "Gli ifrit iniziano il gioco parlando Comune e Ignan. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aquan, Auran, Nanico, Elfico, Gnomesco, Halfling e Terran.",
+      "sourceName": "Languages",
+      "sourceDescription": "Ifrits begin play speaking Common and Ignan. Ifrits with high Intelligence scores can choose from the following bonus languages: Aquan, Auran, Dwarven, Elven, Gnome, Halfling, and Terran."
     }
   ],
   "standardFeatures": [
     {
-      "id": "ifrit.darkvision",
+      "id": "ifrit.base.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Ifrits can see in the dark up to 60 feet."
     },
     {
-      "id": "ifrit.energyResistance",
+      "id": "ifrit.base.spell-like-ability",
+      "name": "Capacità magica",
+      "description": "Una volta al giorno possono usare Mani Brucianti come capacità magica. Il livello dell’incantatore è pari al livello di personaggio.",
+      "sourceName": "Spell-Like Ability",
+      "sourceDescription": "Ifrits can use burning hands 1/day as a spell-like ability (caster level equals the ifrit's character level)."
+    },
+    {
+      "id": "ifrit.base.energy-resistance",
       "name": "Resistenza all'Energia",
-      "description": "Resistenza all'Energia",
-      "effects": [
-        {
-          "id": "fire",
-          "type": "energyResistance",
-          "energy": "fire",
-          "expression": "5"
-        }
-      ]
+      "description": "I ifrit hanno una resistenza al fuoco pari a 5.",
+      "sourceName": "Energy Resistance",
+      "sourceDescription": "Ifrits have fire resistance 5."
     },
     {
-      "id": "ifrit.fireAffinity",
+      "id": "ifrit.base.fire-affinity",
       "name": "Affinità col Fuoco",
-      "description": "Affinità col Fuoco",
-      "effects": [
-        {
-          "id": "affinity",
-          "type": "reminder",
-          "message": "Stregone di stirpe elementale fuoco: Carisma effettivo+2 per magie/capacità. Dominio Fuoco: LI+1 per poteri/incantesimi; nessun aumento generale del Carisma. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "ifrit.spellLikeAbility",
-      "name": "Capacità Magiche",
-      "description": "Capacità Magiche",
-      "effects": [
-        {
-          "id": "spell",
-          "type": "reminder",
-          "message": "Mani Brucianti1/giorno, LI pari al livello, CD11 + Carisma. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "I stregoni ifriti appartenenti alla stirpe elementale (fuoco) considerano il proprio Carisma come 2 punti in più, per quanto riguarda tutti gli incantesimi e le abilità della classe stregone. I stregoni ifriti appartenenti al dominio del Fuoco utilizzano i propri poteri e incantesimi con un livello dell’incantatore pari a +1.",
+      "sourceName": "Fire Affinity",
+      "sourceDescription": "Ifrit sorcerers with the elemental (fire) bloodline treat their Charisma scores as 2 points higher for the purposes of all sorcerer spells and class abilities. Ifrit spellcasters with the Fire domain use their domain powers and spells at +1 caster level."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "ifrit.fireStarter",
-      "name": "Appicca Roghi",
-      "description": "Quando una creatura prende fuoco per causa tua, +1 morale al prossimo singolo tiro per colpire/TS/abilità/caratteristica entro il round seguente. Solo la prima accensione per ciascuna creatura. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Quando una creatura prende fuoco per causa tua, +1 morale al prossimo singolo tiro per colpire/TS/abilità/caratteristica entro il round seguente. Solo la prima accensione per ciascuna creatura. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ifrit.fireAffinity"
-      ]
-    },
-    {
-      "id": "ifrit.wildfireHeart",
+      "id": "ifrit.alternate.wildfire-heart",
       "name": "Cuore Avvampante",
-      "description": "Cuore Avvampante",
-      "effects": [
-        {
-          "id": "initiative",
-          "type": "modifier",
-          "resource": "initiative",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        }
-      ],
-      "replaces": [
-        "ifrit.energyResistance"
-      ]
+      "description": "I ifrit con questa caratteristica sono altrettanto veloci e pericolosi quanto un incendio devastante. Ottengono un bonus razziale di +4 nelle prove di iniziativa.",
+      "sourceName": "Wildfire Heart",
+      "sourceDescription": "Ifrits with this trait are as swift and dangerous as a blazing wildfire. They gain a +4 racial bonus on initiative checks.",
+      "replacementText": "Resistenza all'Energia",
+      "sourceReplacementText": "Energy Resistance"
     },
     {
-      "id": "ifrit.fireInTheBlood",
-      "name": "Fuoco nel Sangue",
-      "description": "Subire fuoco, anche assorbito dalla resistenza, attiva Guarigione Rapida2 per1 round; limite giornaliero2 PF/livello. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Subire fuoco, anche assorbito dalla resistenza, attiva Guarigione Rapida2 per1 round; limite giornaliero2 PF/livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ifrit.fireAffinity"
-      ]
+      "id": "ifrit.alternate.brazen-flame",
+      "name": "Fiamma d’ottone",
+      "description": "Un numero insolito di ifrit provenienti dalla regione dei Picchi di Bronzo, dove si trovano le rovine di Xotani la Fuochista, utilizzano le loro fiamme per arricchire le proprie armi durante i combattimenti mortali, piuttosto che per proteggerle o concedere incantesimi. Un ifrit con questo tratto razziale infligge 1 punto di danno causato da fiamme con gli attacchi ravvicinati.",
+      "sourceName": "Brazen Flame",
+      "sourceDescription": "An unusual number of ifrits hail from the Brazen Peaks area, home to the remains of Xotani the Firebleeder, and their flames infuse their weapons in mortal combat, rather than protect them or grant spells. An ifrit with this racial trait deals 1 point of fire damage with its melee attacks.",
+      "replacementText": "Resistenza all'Energia, Capacità magica",
+      "sourceReplacementText": "Energy Resistance, Spell-Like Ability"
     },
     {
-      "id": "ifrit.fireInsight",
-      "name": "Intuito del Fuoco",
-      "description": "Evoca Mostri/Alleato Naturale durano2 round aggiuntivi evocando creature di fuoco. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Evoca Mostri/Alleato Naturale durano2 round aggiuntivi evocando creature di fuoco. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ifrit.fireAffinity"
-      ]
-    },
-    {
-      "id": "ifrit.hypnotic",
-      "name": "Ipnotico",
-      "description": "+1 CD degli effetti che affascinano; 1/giorno azione immediata prima dell'esito del TS per obbligare un nuovo tiro, conservando il secondo. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+1 CD degli effetti che affascinano; 1/giorno azione immediata prima dell'esito del TS per obbligare un nuovo tiro, conservando il secondo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ifrit.fireAffinity"
-      ]
-    },
-    {
-      "id": "ifrit.efreetiMagic",
-      "name": "Magia degli Efreeti",
-      "description": "1/giorno Ingrandire o Ridurre Persone, scelto al lancio; LI pari al livello, può influenzare ifrit come umanoidi. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno Ingrandire o Ridurre Persone, scelto al lancio; LI pari al livello, può influenzare ifrit come umanoidi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ifrit.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "ifrit.desertMirage",
+      "id": "ifrit.alternate.desert-mirage",
       "name": "Miraggio del Deserto",
-      "description": "Miraggio del Deserto",
-      "effects": [
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Ambiente desertico"
-        },
-        {
-          "id": "saves",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Resistere a fame o sete"
-        }
-      ],
-      "replaces": [
-        "ifrit.fireAffinity"
-      ]
+      "description": "I ifrit prosperano nei deserti del mondo, dove i loro istinti acuti e la resistenza al calore li rendono molto superiori ai loro concorrenti. Coloro che possiedono questa caratteristica ottengono un bonus razziale di +2 nelle prove di Furtività, nonché nei tentativi di resistere alla fame e alla sete in ambienti desertici.",
+      "sourceName": "Desert Mirage",
+      "sourceDescription": "Ifrits thrive in the deserts of the world, where their keen instincts and resistance to heat give them a huge edge over their competitors. Those with this trait gain a +2 racial bonus on Stealth checks in desert environments and on saves to resist starvation and thirst.",
+      "replacementText": "Affinità col Fuoco",
+      "sourceReplacementText": "Fire Affinity"
     },
     {
-      "id": "ifrit.forgeHardened",
+      "id": "ifrit.alternate.fire-in-the-blood",
+      "name": "Fuoco nel Sangue",
+      "description": "L’ifrit ottiene guarigione rapida 2 per 1 round ogni volta che subisce danni da fuoco, anche se vengono assorbiti dalla sua resistenza al fuoco. Può recuperare così fino a 2 punti ferita per livello al giorno, dopodiché la capacità smette di funzionare.",
+      "sourceName": "Fire in the Blood",
+      "sourceDescription": "Ifrits with this racial trait mimic the healing abilities of the mephits, gaining fast healing 2 for 1 round anytime they take fire damage (whether or not this fire damage gets through their fire resistance). The ifrits can heal up to 2 hit points per level per day with this ability, after which it ceases to function.",
+      "replacementText": "Affinità col Fuoco",
+      "sourceReplacementText": "Fire Affinity"
+    },
+    {
+      "id": "ifrit.alternate.fire-insight",
+      "name": "Intuito del Fuoco",
+      "description": "Gli ortografia Ifrit a volte trovano che il loro patrimonio elementare rende creature di fuoco più disposti a servirli. Summon mostro e evoca gli incantesimi alleati della natura che il ifrit lancia dura 2 giri più lunghi del normale quando usato per convocare le creature con il sottotipo di fuoco.",
+      "sourceName": "Fire Insight",
+      "sourceDescription": "Ifrit spellcasters sometimes find that their elemental heritage makes creatures of fire more willing to serve them. Summon monster and summon nature's ally spells that the ifrit casts last 2 rounds longer than normal when used to summon creatures with the fire subtype.",
+      "replacementText": "Affinità col Fuoco",
+      "sourceReplacementText": "Fire Affinity"
+    },
+    {
+      "id": "ifrit.alternate.fire-starter",
+      "name": "Appicca Roghi",
+      "description": "Questi ifrit provano piacere nel vedere bruciare gli altri. La prima volta che danno fuoco a una determinata creatura, ottengono un bonus morale di +1 al primo tiro per colpire, tiro salvezza, prova di abilità o prova di caratteristica che effettuano nel round successivo. Dare nuovamente fuoco alla stessa creatura non conferisce il bonus.",
+      "sourceName": "Fire-Starter",
+      "sourceDescription": "Ifrits with this racial trait derive sadistic satisfaction from watching others burn. Anytime the ifrit causes a creature to catch fire, he gains a +1 morale bonus on the next single attack roll, saving throw, skill check, or ability check that he makes in the next round. The ifrit only gains this bonus the first time he causes a particular creature to catch fire; subsequent times the creature catches fire provide no bonus.",
+      "replacementText": "Affinità col Fuoco",
+      "sourceReplacementText": "Fire Affinity"
+    },
+    {
+      "id": "ifrit.alternate.hypnotic",
+      "name": "Ipnotico",
+      "description": "I ifrit con questo tratto razziale evocano la natura affascinante della fiamma, aggiungendo +1 al valore del tiro salvezza per tutti i tiri salvezza contro i sortilegi o gli effetti che essi lanciano e che causano la condizione di fascinazione. Una volta al giorno, quando una creatura effettua un tiro salvezza contro un tale effetto dell’ifrit, l’ifrit può utilizzare un’azione immediata per costringere quella creatura a effettuare un altro tiro salvezza e a utilizzare il secondo risultato, anche se questo è peggiore. L’ifrit deve annunciare l’uso di questa abilità prima che i risultati del primo tiro vengano rivelati.",
+      "sourceName": "Hypnotic",
+      "sourceDescription": "Ifrits with this racial trait evoke the entrancing nature of flame, adding +1 to the DC for all saving throws against spells or effects they cast that inflict the fascinated condition. Once per day, when a creature rolls a saving throw against such an effect from the ifrit, the ifrit can spend an immediate action to force that creature to reroll the saving throw and use the second result, even if it is worse. The ifrit must announce he is using this ability before the results of the first roll are revealed.",
+      "replacementText": "Affinità col Fuoco",
+      "sourceReplacementText": "Fire Affinity"
+    },
+    {
+      "id": "ifrit.alternate.mostly-human",
+      "name": "Quasi umano",
+      "description": "Alcuni ifrit, oreads, sulis, sylphs e undines hanno un aspetto molto simile a quello dei loro antenati umani; in realtà, potrebbero nemmeno rendersi conto della propria vera natura. Questi geniekin sembrano essere esseri umani, ad eccezione di alcune caratteristiche minori come il colore degli occhi, e vengono considerati sia umanoidi che esterni per tutti gli scopi (come per incantesimi che influenzano l’aspetto umano, come “charm person” o “enlarge person”). Questi geniekin non acquisiscono automaticamente la lingua elementale associata alla loro razza (ma possono sceglierla come lingua bonus se la loro Intelligenza è sufficientemente alta).",
+      "sourceName": "Mostly Human",
+      "sourceDescription": "A few ifrits, oreads, sulis, sylphs, and undines have appearances much closer to those of their human ancestors; in fact, they may not even realize their true race. Such geniekin appear to be human, save perhaps minor features like unusual eye color, and they count as humanoid (human) as well as outsider (native) for all purposes (such as humanoid-affecting spells such as charm person or enlarge person). These geniekin do not automatically gain their associated elemental language (but may select it as a bonus language if their Intelligence is high enough).",
+      "replacementText": "Linguaggi, sottotipo, tipo",
+      "sourceReplacementText": "Languages, Subtype, Type"
+    },
+    {
+      "id": "ifrit.alternate.efreeti-magic",
+      "name": "Magia degli Efreeti",
+      "description": "Alcuni ifrit ereditano la capacità di un antenato efreeti di modificare magicamente le dimensioni di una creatura. Possono utilizzare la capacità “Ingrandire persona” o “Ridurre persona” (l’ifrit sceglie quando utilizzare questa capacità) una volta al giorno, come una capacità magica (livello dell’incantatore è uguale al livello dell’ifrit). L’ifrit può utilizzare questa capacità per influenzare altri ifrit, come se fossero creature umanoidi.",
+      "sourceName": "Efreeti Magic",
+      "sourceDescription": "Some ifrits inherit an efreeti ancestor's ability to magically change a creature's size. They can cast either enlarge person or reduce person (the ifrit chooses when using this ability) once per day as a spell-like ability (caster level equals the ifrit's level). The ifrit can use this ability to affect other ifrits as though they were humanoid creatures.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "ifrit.alternate.forge-hardened",
       "name": "Temprato dalla Forgia",
-      "description": "Temprato dalla Forgia",
-      "effects": [
-        {
-          "id": "saves",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Affaticamento o esaurimento"
-        },
-        {
-          "id": "craft",
-          "type": "reminder",
-          "message": "+2 razziale alle specializzazioni di Artigianato per armi e armature; configurare i modificatori nelle specializzazioni. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "ifrit.spellLikeAbility"
-      ]
+      "description": "Non tutti gli ifriti discendono dagli efreeti; alcuni invece discendono dagli azers o persino dalle salamandre. Tali ifriti ottengono un bonus razziale di +2 nelle prove e nei tentativi di creazione di armature e armi, permettendo loro di resistere alla fatica e all’esaurimento.",
+      "sourceName": "Forge-Hardened",
+      "sourceDescription": "Not all ifrits are descended from efreet - some instead descend from azers or even salamanders. Such ifrits gain a +2 racial bonus on Craft (armor and weapons) checks and saves to resist fatigue and exhaustion.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    }
+  ],
+  "sourceDescription": "Humans whose ancestry includes beings of elemental fire such as efreet, ifrits are a passionate and fickle race. No ifrit is satisfied with a sedentary life; like a wildfire, ifrits must keep moving or burn away into nothingness. Ifrits not only adore flames, but personify multiple aspects of them as well, embodying both fire's dynamic, ever-changing energy and its destructive, pitiless nature.\nPhysical Description: Ifrits vary in appearance as widely as their elemental ancestors do. Most have pointy ears, red or mottled horns on the brow, and hair that flickers and waves as if it were aflame. Some possess skin the color of polished brass or have charcoal-hued scales covering their arms and legs. Ifrits favor revealing and ostentatious clothing in bright oranges and reds, preferably paired with gaudy jewelry.\nSociety: Ifrits are most often born into human communities, and rarely form societies of their own. Those who grow up in a city are almost always imprisoned or driven off before they reach adulthood; most are simply too hot-headed and independent to fit into civilized society, and their predilection toward pyromania doesn't endear them to the local authorities. Those born into nomadic or tribal societies fare much better, since ifrits' instinctive urge to explore and conquer their surroundings can easily earn them a place among their tribe's leadership.\nRelations: Even the best-natured ifrits tend to view other individuals as tools to use as they see fit, and as such they get along best with races they can charm or browbeat into submission. Half-elves and gnomes often find themselves caught up in an ifrit's schemes, while halflings, half-orcs, and dwarves usually bridle at ifrits' controlling nature. Strangely, ifrits sometimes form incredibly close bonds with elves, whose calm, aloof nature seems to counterbalance an ifrit's impulsiveness. Most ifrits refuse to associate with sylphs, but are otherwise on peaceable terms with the other elemental-touched races.\nAlignment and Religion: Ifrits are a dichotomous people-on one hand, fiercely independent, and on the other, imperious and demanding. They are often accused of being morally impoverished, but their troublemaking behavior is rarely motivated by true malice. Ifrits are usually lawful neutral or chaotic neutral, with a few falling into true neutrality. Most ifrits lack the mindset to follow a god's teachings, and resent the strictures placed on them by organized faith. When ifrits do take to worship (usually venerating a fire-related deity), they prove to be zealous and devoted followers.\nAdventurers: Ifrits adventure for the sheer thrill of it and for the chance to test their skill against worthy foes, but most of all they adventure in search of power. Once ifrits dedicate themselves to a task, they pursue it unflinchingly, never stopping to consider the dangers ahead of them. When this brashness finally catches up with them, ifrits often rely on sorcery or bardic magic to combat their resulting troubles.\nMale Names: Aja, Denat, Efit, Elum, Jalij, Maqej, Urah.\nFemale Names: Alayi, Etwa, Maqan, Qari, Sami, Zetaya.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 2",
+    "Advanced Race Guide",
+    "Plane-Hopper's Handbook"
+  ],
+  "heritages": [
+    {
+      "name": "Anima di lava (ifrit del magma)",
+      "description": "Come le fiamme primordiali della creazione, anche i ifrit sono sia fluidi che stabili, alternando tra la stabilità e le violente trasformazioni.\nAllineamento tipico: CN\nModificatori di caratteristica: +2 Cos, +2 Int, -2 Des\nCapacità magica alternativa: Le Lavasouls ottengono “sabbia infuocata” come capacità magica.\nAffinità con il magma: questo tratto razziale funge da complemento del tratto razziale di base dell’ifrit, e può essere sostituito da esso. Tuttavia, questo tratto è vantaggioso per i maghi appartenenti alla stirpe efreeti e per i maghi che utilizzano incantesimi appartenenti al sottodominaio “Ash”.\nLe anime dei lava sono mutevoli e intense; le loro vite colorate evocano il ciclo di creazione e distruzione. Non hanno paura di adottare nuovi modelli di comportamento, quando gli vecchi modelli non più si adattano alle loro esigenze. Molti di loro hanno la pelle scura, ma presentano linee rosseggianti sul viso; queste linee si riflettono talvolta nei capelli o negli occhi. Tendono ad apprezzare le modifiche al proprio corpo: acquistano e eliminano tatuaggi e piercing, quando lo ritengono appropriato.\nI Lavasouls si trovano nei luoghi in cui i cambiamenti sismici sono comuni e la creazione distruttiva non viene considerata una contraddizione; essi sono particolarmente efficaci nei mercati frenetici di Katapesh e nel contesto del continuo flusso di eventi che caratterizza Galt.",
+      "sourceName": "Lavasoul (Magma Ifrit)",
+      "sourceDescription": "Like the primal fires of creation, lavasoul ifrits are both fluid and fixed, alternating between stability and violent alteration.\nTypical Alignment CN\nAbility Modifiers +2 Con, +2 Int, -2 Dex\nAlternate Spell-Like Ability Lavasouls gain burning sands as a spell-like ability.\nMagma Affinity This racial trait functions as and can be replaced as the base ifrit's fire affinity, except it benefits sorcerers with the efreeti bloodline and spellcasters with the Ash subdomain.\nMutable and intense, lavasouls evoke the cycle of creation and destruction in their colorful lives, unafraid to pursue new paradigms when the old ones no longer suit them. Many are dark-skinned but riven with blazing lines, which are sometimes also reflected in bright hair or eye colors. They tend to embrace body modification, acquiring and discarding tattoos and piercings as they feel appropriate.\nLavasouls can be found in places where seismic change is commonplace and destructive creation is not seen as a contradiction; they excel in the fast-paced markets of Katapesh and the constant flux of Galt."
+    },
+    {
+      "name": "Anima del sole (ifrit solare)",
+      "description": "Sebbene segnati da un carattere forte e da una corporatura imponente, gli ifrit sono seviziani ottimisti, capaci di portare avanti i cambiamenti positivi.\nAllineamento tipico: LB\nModificatori di caratteristica: +2 For, +2 Car, -2 Sag\nLa capacità magica “spell-like ability” permette ai Sunsouls di ottenere “sun metal” come capacità magica.\nAffinità solare: questo tratto razziale funge da complemento del tratto razziale di base dell’ifrit, e può essere sostituito da esso. Tuttavia, questo tratto razziale è vantaggioso per i maghi appartenenti alla stirpe celeste e per i maghi che operano nel dominio del Sole.\nCon il fuoco arriva la luce, e la luminosità delle anime solari deriva sia dalla loro affinità con l’energia positiva, sia dal loro atteggiamento luminoso. Lì dove altri si arrendono, loro continuano a lottare, cercando di guidare gli altri con l’esempio. I leader forti e l’ethos appassionato attirano le anime solari, portandole verso religioni potenti o nazioni che lottano per la libertà, come Mendev. Si possono trovare anche in luoghi dove la oscurità si diffonde: sia Taldor che Ustalav hanno delle anime solari che si impegnano a riportare queste nazioni alla luce.\nI Sunsoul non riescono facilmente a nascondere la propria presenza, e la maggior parte di loro non proverà mai a farlo. La maggior parte dei Sunsoul ha i capelli biondi, spesso quasi bianchi, e occhi che brillano con una luce propria. Alcuni sembrano brillare dall’interno, come se fossero illuminati da una luce interna. Non temono di essere visti, e si vestono in modo che loro stessi si sentano a proprio agio… anche quando questo significa che si distinguerebbero tra le persone più audaci o più conservatrici.",
+      "sourceName": "Sunsoul (Solar Ifrit)",
+      "sourceDescription": "Strong in character and in body, sunsoul ifrits are incurably optimistic agents of positive change.\nTypical Alignment LG\nAbility Modifiers +2 Str, +2 Cha, -2 Wis\nAlternate Spell-Like Ability Sunsouls gain sun metal as a spell-like ability.\nSolar Affinity This racial trait functions as and can be replaced as the base ifrit's fire affinity, except it benefits sorcerers with the celestial bloodline and spellcasters with the Sun domain.\nWith fire comes light, and the brightness of the sunsouls comes both from their affinity for positive energy and their own luminous attitudes. Where others despair, they labor on, striving to lead by example. Strong leaders and passionate ethos attract sunsouls, drawing them toward powerful religions or crusading nations such as Mendev. They can also be found in places where darkness is settling in; both Taldor and Ustalav have their share of sunsouls working to return these nations to the light.\nSunsouls cannot easily hide their presence, and most would never try. Most sunsouls tend to have fair hair, often nearly white, and eyes that glow with a twinkle all their own. Some seem to glow from within, as if lit from inside by an inner sunlight. Unafraid to be seen, they dress in whatever styles please them, even when it means they stand out among populations either more daring or more conservative."
+    }
+  ],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Danni delle bombe: +1/2.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add +½ to the alchemist's bomb damage."
+    },
+    {
+      "name": "Bardo",
+      "description": "Aggiungi +1/6 al numero di persone che il bardo può influenzare con l’esibizione bardica.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add +⅙ to the number of people the bard can affect with the fascinate bardic performance."
+    },
+    {
+      "name": "Inquisitore",
+      "description": "Aggiungere un bonus di +1/2 alle prove di Intimidire effettuate contro creature appartenenti al sottotipo “Fuoco” e alle prove di Conoscenze (piani) relative al Piano del Fuoco.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Add a +½ bonus on Intimidate checks made against creatures with the fire subtype and on Knowledge (planes) checks relating to the Plane of Fire."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi +1/6 al livello effettivo dell’oracolo per determinare gli effetti di una rivelazione a scelta.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add +⅙ to the oracle's level for the purpose of determining the effects of one revelation."
+    },
+    {
+      "name": "Stregone",
+      "description": "Scegli una potenza della stirpe elementale (fuoco) o della stirpe degli efreeti che il stregone può utilizzare. Il stregone considera il livello della propria classe come se fosse più alto di 1/6 (massimo +2) quando determina gli effetti di quella potenza.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Choose a bloodline power from the elemental (fire) or efreeti bloodlines that the sorcerer can use. The sorcerer treats her class level as though it were +⅙ higher (to a maximum of +2) when determining the effects of that power."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungere un bonus di +1/2 alle prove Conoscenze (piani) relative al Piano del Fuoco e alle creature appartenenti al sottotipo “Fuoco”.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add a +½ bonus on Knowledge (planes) checks relating to the Plane of Fire and creatures with the fire subtype."
+    },
+    {
+      "name": "Pistolero",
+      "description": "Aggiungi +1/2 al bonus legato alle prove di iniziativa che il pistolero può ottenere utilizzando la sua “dichiarazione di pistolero”.",
+      "sourceName": "Gunslinger",
+      "sourceDescription": "Add +½ to the bonus on initiative checks the gunslinger makes while using her gunslinger initiative deed."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi un bonus del 1/2 alle prove di Acrobazia per migliorare le capacità di salto, e un bonus del 1/2 alle prove di Intimidire per demoralizzare i nemici.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +½ bonus on Acrobatics checks to jump and a +½ bonus on Intimidate checks to demoralize enemies."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 60 anni · Classe intuitiva +4d6 · Classe autodidatta +6d6 · Classe addestrata +8d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 60 years · Intuitive +4d6 · Self-Taught +6d6 · Trained +8d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 150 anni · Vecchiaia 200 anni · Età venerabile 250 anni · Età massima 250 + 6d% anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 150 years · Old 200 years · Venerable 250 years · Maximum Age 250 + 6d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 2 pollici · Peso base 110 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 2 in. · Base Weight 110 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 0 pollici · Peso base 90 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 0 in. · Base Weight 90 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
     }
   ]
 }

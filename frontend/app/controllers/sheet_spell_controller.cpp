@@ -247,7 +247,7 @@ QVariantMap SheetController::grantedSpellSnapshot(const golarion::CharacterSheet
 {
     return {{"granted", list(view.grantedSpells, [](const auto &grant) {
             return QVariantMap{{"id", text(grant.id)}, {"source", text(grant.source)}, {"spellId", text(grant.spellId)},
-                {"usage", number(grant.usage)}, {"capacity", optional(grant.capacity)}, {"remaining", optional(grant.remaining)}, {"cost", grant.cost}};
+                {"casterLevel", grant.casterLevel}, {"usage", number(grant.usage)}, {"capacity", optional(grant.capacity)}, {"remaining", optional(grant.remaining)}, {"cost", grant.cost}};
         })}};
 }
 
@@ -289,6 +289,7 @@ void SheetController::spellCommand(SpellCommand command, const QString &castingI
                 target.removeRepertoireSelection(id, {input.value("quotaId").toString().toStdString(), input.value("spellLevel").toInt(), spellId});
                 break;
             case RemoveFromRepertoire: target.removeSpellFromRepertoire(id, spellId); break;
+            case RefillGranted: target.refillGrantedSpell(id); break;
             case ConsumeGranted: cast = target.consumeGrantedSpell(id); break;
             default: throw std::invalid_argument("unknown spell command");
             }

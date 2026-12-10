@@ -1,262 +1,367 @@
 {
   "id": "gathlain",
   "name": "Gathlain",
+  "description": "Secondo alcune ballate dei folletti, i gathlain furono fra i primi popoli a destarsi nel Primo Mondo, la patria primordiale dei folletti. Nascono dai semi di un enorme albero magico. I semi possono viaggiare per centinaia di miglia prima di dare origine a un giovane gathlain. Il vischio dell’albero cresce nella sua carne e forma le sue strane ali. I gathlain nascono già con qualche conoscenza del mondo, ma la loro curiosità è insaziabile. Sono esploratori esperti e guide preziose per chi sa sopportarne le mille domande e gli scherzi bizzarri.\nDescrizione fisica: Dai corpi di questi folletto spuntano ali fatte di legno e viti. I gathlain preferiscono indossare abiti composti da materiali naturali, come gonne fatte di erba o tuniche tessute, abbinati a elementi di lusso raccolti da varie fonti.\nLa società dei gathlain è basata sull’arte, sulla scoperta, sull’esperimentazione e sulla narrazione. I folletto cercano costantemente nuovi modi per vedere il mondo. I leader dei gathlain sono spesso considerati esploratori popolari, ammirati come modelli da imitare e come fonti di curiose chiacchiere. Anche se i gathlain tendono a intraprendere relazioni romantiche basate su incontri melodrammatici o fantastici, non si riproducono in modo convenzionale grazie a tali relazioni, anche quando i due partner sono di sesso diverso. I gathlain mostrano poco interesse per il genere: trovano strano che altre razze utilizzino il genere come base per assegnare ruoli o scegliere partner.\nRelazioni: I gathlain si relazionano liberamente con vari folletto, così come tra i propri simili. Queste comunità miste di folletto vengono chiamate “corti”, e i membri considerati i più interessanti o i più meritevoli di ammirazione ricevono titoli speciali. Quando un gathlain decide di unirsi a una comunità diversa, questa è solitamente una membership temporanea, che può durare solo per una stagione o per decenni. I gathlain che viaggiano spesso cercano di entrare in contatto con altri gnomi di mentalità simile; tuttavia, gli gnomi spesso trovano i gathlain troppo irrequieti, sciocchi e indisciplinati, per i loro gusti.\nAlleanza e religione: i gathlain sono di temperamento dispettoso e capriccioso. La maggior parte di loro è caotica, e tendono ad essere moralmente neutrali. I gathlain tipici considerano le religioni mortali strane; come molti folletto, scambiano rispetto e offerte simboliche con i folletto simili a dei, in cambio di protezione… ma non vedono molta differenza tra queste offerte e quelle inviate ai re e alle regine minori.\nAvventurieri: I gathlain cercano di divertirsi e soddisfare la propria enorme curiosità riguardo al mondo che li circonda. Coloro che decidono di diventare avventurieri spesso si trasferiscono nel Piano Material per esplorare il mondo circostante. Quelli che rimangono nel Primo Mondo cercano le parti più strane del proprio pianeta natale e cercano di conoscere i suoi abitanti più insoliti. Preferiscono classi legate all’uso delle magie, o classi quali quella del bardo o quella del ladro.\nNomi: I gathlain non hanno nomi specifici per i diversi generi, ma cercano invece di creare nomi unici per ogni individuo. Alcuni esempi sono Agollia, Armath, Arnonwy, Brazial, Dwynnen, Eirgara, Finnath, Gummow, Inirha, Marcanth, Nirialu, Sollowy, Tiltiu e Urhiod.",
   "qualities": [
     {
-      "id": "gathlain.type",
-      "name": "Tipo",
-      "description": "Folletto.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Folletto. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "gathlain.base.2-dexterity-2-charisma-2-constitution",
+      "name": "+2 Destrezza, +2 Carisma, -2 Costituzione",
+      "description": "I gathlain sono molto veloci, dotati di personalità dinamiche e affascinanti, ma sono anche piuttosto fragili.",
+      "sourceName": "+2 Dexterity, +2 Charisma, -2 Constitution",
+      "sourceDescription": "Gathlains are quick, with dynamic and engaging personalities, but are rather fragile."
     },
     {
-      "id": "gathlain.size",
-      "name": "Taglia",
-      "description": "Piccola.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "gathlain.base.small",
+      "name": "Taglia Piccola",
+      "description": "I gathlain sono di piccole dimensioni e ricevono un bonus di +1 per la loro resistenza al fuoco, un bonus di +1 per i tiri per colpire, una penalità di -1 per i controlli di manovra in combattimento e per i DMC, un bonus di +2 per i controlli di Volare, e un bonus di +4 per i controlli di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Gathlains are Small and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to CMD, a +2 bonus on Fly checks, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "gathlain.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "gathlain.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Gathlains have a base speed of 30 feet."
     },
     {
-      "id": "gathlain.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "gathlain.languages",
+      "id": "gathlain.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "sylvan",
-          "type": "languageGrant",
-          "languageId": "sylvan"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "draconic",
-            "elven",
-            "goblin",
-            "halfling",
-            "orc"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I gathlain iniziano il gioco parlando Comune e Silvano. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Draconico, Elfico, Goblin, Halfling e Orchesco.",
+      "sourceName": "Languages",
+      "sourceDescription": "Gathlains begin play speaking Common and Sylvan. Gathlains with high Intelligence scores can choose from the following bonus languages: Draconic, Elven, Goblin, Halfling, and Orc."
     }
   ],
   "standardFeatures": [
     {
-      "id": "gathlain.fly",
-      "name": "Movimento: volo",
-      "description": "Movimento: volo",
-      "effects": [
-        {
-          "id": "fly",
-          "type": "movementGrant",
-          "movementType": "fly",
-          "baseSpeedExpression": "8",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false,
-          "maneuverability": "poor"
-        }
-      ]
+      "id": "gathlain.base.fey",
+      "name": "Folletto",
+      "description": "Gathlain sono folletto.",
+      "sourceName": "Fey",
+      "sourceDescription": "Gathlain are fey."
     },
     {
-      "id": "gathlain.naturalArmor",
-      "name": "Armatura Naturale",
-      "description": "Armatura Naturale",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "1"
-        }
-      ]
+      "id": "gathlain.base.flight",
+      "name": "Volo",
+      "description": "I gathlain hanno una velocità di Volare di 12 m (poco manovrabili).",
+      "sourceName": "Flight",
+      "sourceDescription": "Gathlains have a fly speed of 40 feet (poor maneuverability)."
     },
     {
-      "id": "gathlain.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "gathlain.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Gathlains can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "gathlain.spellLikeAbilities",
-      "name": "Capacità Magiche",
-      "description": "Capacità Magiche",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Intralciare e Passo Morbido, ciascuno 1/giorno; LI pari al livello del personaggio. Incantesimi e utilizzi da gestire manualmente fino al completamento del catalogo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "gathlain.base.natural-armor",
+      "name": "Armatura naturale",
+      "description": "Bonus di armatura naturale di +1 alla CA.",
+      "sourceName": "Natural Armor",
+      "sourceDescription": "Gathlains have a +1 natural armor bonus."
+    },
+    {
+      "id": "gathlain.base.spell-like-abilities",
+      "name": "Capacità magiche",
+      "description": "1/giorno-incantatore, passo delle piume (livello dell’incantatore è uguale al livello del personaggio di gathlain).",
+      "sourceName": "Spell-Like Abilities",
+      "sourceDescription": "1/day-entangle, feather step (caster level equals the gathlain's character level)."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [
+    {
+      "id": "gathlain.alternate.titled",
+      "name": "Titolato",
+      "description": "Alcuni gathlain praticano le arti della Diplomazia, che dominano gran parte della cultura del Primo Mondo, assumendo titoli che altri folletto potrebbero riconoscere o meno. Questi gathlain considerano Raggirare, Diplomazia e Conoscenza (nobiltà) come abilità di classe.",
+      "sourceName": "Titled",
+      "sourceDescription": "Certain gathlains play at the games of courtly intrigue that dominate much of First World culture, assuming titles that other fey may or may not recognize. These gathlains treat Bluff, Diplomacy, and Knowledge (nobility) as class skills.",
+      "replacementText": "Capacità magica Passo Piumato",
+      "sourceReplacementText": "Feather Step Spell-Like Ability"
+    },
+    {
+      "id": "gathlain.alternate.symbiotic-imbalance",
+      "name": "Squilibrio simbiotico",
+      "description": "Ogni tanto, le condizioni favorevoli per la crescita dei semi di gathlain favoriscono notevolmente la parte della pianta del corpo del gathlain, causando che più nutrienti vengano utilizzati per la costruzione delle ali e meno per lo sviluppo delle gambe del gathlain. Questi gathlain hanno ali più grandi del normale. La loro velocità base è di 6 m, mentre la velocità di Volare è di 12 m (media).",
+      "sourceName": "Symbiotic Imbalance",
+      "sourceDescription": "Occasionally the conditions for a gathlain seed's growth heavily favor the plant portion of its body, causing more nutrients to go to the building of its vine wings and fewer to developing the gathlain's legs. These gathlains have larger wings than normal. They have a base speed of 20 feet and a fly speed of 40 feet (average).",
+      "replacementText": "Velocità base",
+      "sourceReplacementText": "Base Speed"
+    },
+    {
+      "id": "gathlain.alternate.tree-born",
+      "name": "Nato dagli alberi",
+      "description": "Alcuni gathlain seguono le orme dei loro antenati, rimanendo fermi e muovendosi lentamente. Non subiscono alcuna penalità legata alla Costituzione, ma hanno una velocità base di 6 m e una velocità di Volare di 9 m (manovrabilità limitata).",
+      "sourceName": "Tree-Born",
+      "sourceDescription": "Some gathlains take after their tree ancestors, standing more firmly but moving more slowly. They have no Constitution penalty but have a base speed of 20 feet and a fly speed of 30 feet (clumsy maneuverability).",
+      "replacementText": "Penalità alla Costituzione, velocità",
+      "sourceReplacementText": "Constitution Penalty, Speed"
+    },
+    {
+      "id": "gathlain.alternate.photosynthetic-vision",
+      "name": "Vista fotosintetica",
+      "description": "Ogni tanto, i rami simbiotici del gathlain avvolgono il viso del gathlain, creando una sorta di maschera fiorita. Questi rami integrano la vista del gathlain, fornendo dei recettori fotosintetici. I gathlain che possiedono questo tratto razziale ottengono un bonus razziale di +2 nelle prove di Percezione.",
+      "sourceName": "Photosynthetic Vision",
+      "sourceDescription": "Occasionally the tendrils of a gathlain's symbiotic vines wrap around the gathlain's face like a leafy mask. The vines supplement the gathlain's vision with photosynthetic receptors. Gathlains with this racial trait gain a +2 racial bonus on Perception checks.",
+      "replacementText": "Visione crepuscolare",
+      "sourceReplacementText": "Low-Light Vision"
+    },
+    {
+      "id": "gathlain.alternate.bower-born",
+      "name": "Nato nel Pergolato",
+      "description": "Alcune gathlain trovano il modo di arrivare nel “Hanging Bower”, il regno della seducente Eldest, conosciuta come la Madre Verde. I gathlain cresciuti nel Hanging Bower producono bellissimi, ma delicati fiori di ibisco sui propri rami, e emettono una sostanza pheromonica seducente. I gathlain dotati di questa caratteristica ottengono un bonus razziale di +2 nelle prove di Diplomazia e Addestrare Animali.",
+      "sourceName": "Bower Born",
+      "sourceDescription": "Some gathlain seeds find their way to the Hanging Bower, the realm of the alluring Eldest known as the Green Mother. Gathlains grown in the Hanging Bower sprout beautiful but delicate hibiscus flowers on their vines and emit a seductive pheromone. Gathlains with this trait gain a +2 racial bonus on Diplomacy and Handle Animal checks.",
+      "replacementText": "Armatura naturale",
+      "sourceReplacementText": "Natural Armor"
+    },
+    {
+      "id": "gathlain.alternate.flighty",
+      "name": "Volubile",
+      "description": "Alcuni gathlain sono troppo facilmente distratti per perdere di vista ciò che accade intorno a loro. Acquisiscono la Percezione come abilità di classe e ricevono un bonus razziale di +2 nei tiri salvezza contro i pattern ed gli effetti che causano la condizione di fascinazione.",
+      "sourceName": "Flighty",
+      "sourceDescription": "Some gathlains are too easily distracted to miss anything going on around them. They gain Perception as a class skill and gain a +2 racial bonus on saving throws against patterns and effects that cause the fascinated condition.",
+      "replacementText": "Armatura naturale",
+      "sourceReplacementText": "Natural Armor"
+    },
+    {
+      "id": "gathlain.alternate.honey-whisperer",
+      "name": "Sussurratore del miele",
+      "description": "Alcuni gathlain allevano api di varie dimensioni, raccogliendo il loro miele e a volte anche viaggiando sui più grandi di loro. Possono utilizzare l’abilità “Addestrare Animali” e l’empatia con gli animali selvatici per influenzare i parassiti, come se fossero animali con un punteggio di Intelligenza pari a 1.",
+      "sourceName": "Honey Whisperer",
+      "sourceDescription": "Some gathlains keep bees of all sizes, collecting their honey and sometimes even riding the largest of them. They can use Handle Animal and wild empathy to influence vermin as if they were animals with an Intelligence score of 1.",
+      "replacementText": "Armatura naturale",
+      "sourceReplacementText": "Natural Armor"
+    },
+    {
+      "id": "gathlain.alternate.soaring-agility",
+      "name": "Agilità in volo",
+      "description": "Un gathlain il cui “seme” rimane sospeso nell’aria per molto tempo prima di posarsi, cresce con una naturale agilità nel volo. I gathlain che possiedono questo tratto razziale ottengono un bonus di schivare +1 per il livello di protezione contro gli attacchi provenienti da almeno 6 m sotto il gathlain.",
+      "sourceName": "Soaring Agility",
+      "sourceDescription": "A gathlain whose seed spends a long time drifting through the air before coming to rest grows with a natural aerial agility. Gathlains with this racial trait gain a +1 dodge bonus to AC against attacks originating from at least 20 feet below the gathlain.",
+      "replacementText": "Armatura naturale",
+      "sourceReplacementText": "Natural Armor"
+    },
+    {
+      "id": "gathlain.alternate.natural-bounty",
+      "name": "Doni della natura",
+      "description": "Alcuni gathlain controllano le piante in modo naturale; il loro potere aumenta man mano che diventano più potenti. Una volta al giorno, un gathlain con questo tratto razziale può utilizzare “goodberry” come capacità magica. Quando il livello del personaggio del gathlain raggiunge il 9°, può utilizzare “plant growth” (solo per il fenomeno dell’overgrowth) come capacità magica, una volta al giorno. A livello 13°, può utilizzare “heroes’ feast” come capacità magica, anch’essa una volta al giorno. Il livello dell’incantatore del gathlain per queste capacità è uguale al suo livello del personaggio.",
+      "sourceName": "Natural Bounty",
+      "sourceDescription": "Some gathlains command natural plants in a different way, with their control increasing as they grow more powerful. Once per day, a gathlain with this racial trait can cast goodberry as a spell-like ability. When the gathlain's character level reaches 9th, he can cast plant growth (overgrowth only) as a spell-like ability once per day, and at 13th level, he can cast heroes' feast as a spell-like ability once per day. The gathlain's caster level for these abilities is equal to his character level.",
+      "replacementText": "Armatura naturale, Capacità magica",
+      "sourceReplacementText": "Natural Armor, Spell-Like Ability"
+    },
+    {
+      "id": "gathlain.alternate.arboreal-vitality",
+      "name": "Vitalità arborea",
+      "description": "Alcuni gathlain traggono nutrimento dagli alberi attraverso le ali, che però sono più delicate. La loro velocità di volo è di soli 6 m, con manovrabilità scarsa. Quando si trovano adiacenti a un albero vivo più grande di loro, ottengono guarigione rapida 2 per 1 round. Possono recuperare così fino a 2 punti ferita per livello al giorno, dopodiché la capacità smette di funzionare.",
+      "sourceName": "Arboreal Vitality",
+      "sourceDescription": "Some gathlains draw exceptional nourishment from any kind of tree through their wings, although their wings are much more delicate. A gathlain with this racial trait has a fly speed of only 20 feet (poor maneuverability) but gains fast healing 2 for 1 round whenever he is adjacent to a living tree larger than he is. The gathlain can heal up to 2 hit points per level per day with this ability, after which it ceases to function.",
+      "replacementText": "Velocità di volo razziale",
+      "sourceReplacementText": "Racial Fly Speed"
+    },
+    {
+      "id": "gathlain.alternate.sticky-tendrils",
+      "name": "Viticci appiccicosi",
+      "description": "Quando un seme di gathlain si trova a radicarsi in un ambiente che le verruche e i cambiamenti erratamente, la gathlain risultante impara ad aggrapparsi tenacemente con le sue viti. L'andalcina può aggrapparsi a pareti e anche soffitti fino a quando la superficie ha le mani, ed è trattato come essere costantemente sotto gli effetti di un incantesimo di arrampicata ragno non magico (ad eccezione che il gathlain non può aggrapparsi a superfici lisce). Le viti del gathlain forniscono solo la capacità di scivolare piuttosto che il vero volo; il gathlain non danneggia la caduta, come se fosse soggetto ad un costante incantesimo di caduta della piuma. Mentre a mezz'aria, un gathlain può muoversi fino a 1,5 m orizzontalmente per ogni 0,3 m cade, ad una velocità di 18 m per giro. La gathlain non può ottenere l'altezza con le sue ali, ma invece le coste in altre direzioni come cade. Se sottoposto a venti forti o qualsiasi altro effetto che lo provoca a salire, il gathlain può approfittare di questo updraft per aumentare la distanza che può scivolare.",
+      "sourceName": "Sticky Tendrils",
+      "sourceDescription": "When a gathlain seed finds itself taking root in an environment that warps and changes erratically, the resulting gathlain learns to cling tenaciously with its vines. The gathlain can cling to walls and even ceilings as long as the surface has handholds, and it is treated as being constantly under the effects of a nonmagical spider climb spell (except that the gathlain may not cling to smooth surfaces). The gathlain's vines provide only the ability to glide rather than true flight; the gathlain takes no damage from falling, as if subject to a constant nonmagical feather fall spell. While in midair, a gathlain can move up to 5 feet horizontally for every 1 foot it falls, at a speed of 60 feet per round. The gathlain cannot gain height with its wings, but instead coasts in other directions as it falls. If subjected to strong winds or any other effect that causes it to rise, the gathlain can take advantage of this updraft to increase the distance it can glide.",
+      "replacementText": "Velocità di volo razziale",
+      "sourceReplacementText": "Racial Fly Speed"
+    },
+    {
+      "id": "gathlain.alternate.body-thorns",
+      "name": "Spine sul corpo",
+      "description": "I gathlain cresciuti in ambienti ostili sviluppano spine sui viticci per difendersi dagli erbivori. Quando non indossano armature o abiti ingombranti, sono considerati equipaggiati con chiodature per armatura perfette, nel cui uso sono competenti. Le spine possono essere spezzate o distrutte come un oggetto indossato (durezza 1, 5 PF) e ricrescono dopo 1 settimana.",
+      "sourceName": "Body Thorns",
+      "sourceDescription": "Gathlains that mature in particularly hostile environments develop thorns on their vines to protect them from overeager herbivores. A gathlain with this racial trait is considered to be wearing masterwork armor spikes when not wearing armor or bulky clothing, and it is proficient with armor spikes. These thorns can be sundered or destroyed as if they were a worn object (hardness 1, 5 hp), but grow back 1 week later.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "gathlain.alternate.fey-resilience",
+      "name": "Resilienza fatata",
+      "description": "Anche i gathlain che lasciano il Primo Mondo possono conservare una certa resistenza soprannaturale, simile a quella dei folletti. Un gathlain che possiede questo tratto razziale ottiene 1 punti di resistenza/calore di ferro freddo. Questo valore di resistenza aumenta di 1 per ogni 5 punti di resistenza che il gathlain possiede.",
+      "sourceName": "Fey Resilience",
+      "sourceDescription": "Even gathlains who leave the First World can retain a bit of the supernatural resilience shared by many fey. A gathlain with this racial trait gains DR 1/cold iron. This DR increases by 1 for every 5 HD the gathlain has.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "gathlain.alternate.intense-curiosity",
+      "name": "Curiosità insaziabile",
+      "description": "Alcuni gathlain tendono abitualmente a concentrarsi su qualcuno o qualcosa che si trova nelle vicinanze, esaminando ogni dettaglio di quell’oggetto. Quando superano con un punteggio di 20 il test, ottengono un bonus razziale di +4 per il test di Percezione e Sopravvivenza, il che permette loro di individuare e seguire le tracce, nonché di prevedere il clima.",
+      "sourceName": "Intense Curiosity",
+      "sourceDescription": "Some gathlains habitually fixate on someone or something nearby and examine its every detail. When taking 20 on the check, they gain a +4 racial bonus on Perception and Survival checks to find and follow tracks and to predict the weather.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "gathlain.alternate.nimbus-of-vitality",
+      "name": "Aura di vitalità",
+      "description": "I gathlains a volte conservano un potente legame con il Primo Mondo, che permette loro di canalizzare l'energia vitale. Come azione standard una volta al giorno, possono circondarsi in un'aura che li colpisce come fuoco faerie e garantisce una guarigione veloce 2. Il nimbus dura per 3 giri più 1 giro aggiuntivo per 2 livelli di carattere che il gathlain possiede.",
+      "sourceName": "Nimbus of Vitality",
+      "sourceDescription": "Gathlains sometimes retain a powerful connection to the First World, which allows them to channel life-giving energy. As a standard action once per day, they can surround themselves in an aura that affects them as faerie fire and grants fast healing 2. The nimbus lasts for 3 rounds plus 1 additional round per 2 character levels the gathlain possesses.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "gathlain.alternate.otherworldly-gossip",
+      "name": "Pettegolezzi ultraterreni",
+      "description": "Molti gathlain con entusiasmo condividono ogni pettegolezzo che riescono a trovare. Questi gathlain ottengono un bonus razziale di +2 nelle prove di Diplomazia per raccogliere informazioni, e anche nelle prove che richiedono una competenza legata alla conoscenza scelta dal gathlain. Una volta scelta la competenza legata alla conoscenza, essa non può essere cambiata.",
+      "sourceName": "Otherworldly Gossip",
+      "sourceDescription": "Many gathlains excitedly share every last bit of gossip they can find. These gathlains gain a +2 racial bonus on Diplomacy checks to gather information and on checks with one Knowledge skill of the gathlain's choice. Once the choice of Knowledge skill is made, it can't be changed.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "gathlain.alternate.tree-dialect",
+      "name": "Dialetto degli alberi",
+      "description": "Raramente, alcuni gathlain nascono con la conoscenza di un antico modo di comunicare, che permette loro di interagire con gli alberi. Una volta al giorno, possono utilizzare la capacità magica “Parlare con le piante” (solo con gli alberi), utilizzando un livello dell’incantatore pari al livello del personaggio del gathlain.",
+      "sourceName": "Tree Dialect",
+      "sourceDescription": "A rare few gathlains are born with the knowledge of an ancient way of speech that allows them to communicate with trees. Once per day, they can cast speak with plants (trees only) as a spell-like ability with a caster level equal to the gathlain's character level.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "gathlain.alternate.whimsical-outlook",
+      "name": "Indole capricciosa",
+      "description": "Alcuni gathlain possono utilizzare la loro strana mentalità come difesa contro i tentativi di controllare la loro mente. Una volta al giorno, quando un gathlain con questa caratteristica tenta un tiro salvezza, può eseguire il tiro due volte e utilizzare il risultato migliore. Deve decidere di utilizzare questa capacità prima di tentare il tiro salvezza.",
+      "sourceName": "Whimsical Outlook",
+      "sourceDescription": "Some gathlains can use their unusual mentality as a defense against efforts to control their minds. Once per day when a gathlain with this trait attempts a Will saving throw, he can roll the saving throw twice and use the better result. He must decide to use this ability before attempting the saving throw.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    }
+  ],
+  "sourceDescription": "According to some fey ballads, gathlains were one of the first peoples awakened in the First World, the primal realm of the fey. Gathlains grow from the seeds of an enormous magical tree-seeds that often drift for hundreds of miles before developing into adolescent gathlains, with the tree's mistletoe grown into their flesh to form their strange wings. Despite being born with a basic understanding of their world, gathlains are inquisitive to a fault. They are known to be invaluable guides and knowledgeable explorers, if one can put up with their numerous questions and strange japes.\nPhysical Description: Wings of wood and vines grow out of the bodies of these lithesome fey. Gathlains prefer to wear a mix of clothing, with a base of natural materials like grass skirts or simply woven tunics combined with bits of finery gathered from a variety of sources.\nSociety: Gathlain society is built around art, discovery, experimentation, and storytelling. These fey constantly seek new ways to look at the world. Gathlain leaders are often popular explorers followed primarily as idols worth emulating and as sources of intriguing gossip. Although gathlains tend to engage in raucous romances born of melodramatic or fanciful encounters, they do not procreate conventionally from such pairings, even when the two happen to be of different physical sexes. Gathlains show little interest in gender, finding it quaint when other races use it as a basis for assigning roles or choosing partners.\nRelations: Gathlains associate with a variety of other fey as freely as among their own kind. These mixed communities of fey are called courts and feature elaborate titles for those members deemed most interesting or most worthy of admiration. When a gathlain chooses to join a different community, it is generally a temporary membership, whether it lasts only a season or persists for decades. Adventuring gathlains frequently seek out and attempt to mingle with like-minded gnomes; however, gnomes often find gathlains too flighty, foolish, and undisciplined for their tastes.\nAlignment and Religion: Mischievous and capricious, gathlains have discordant temperaments. Most are chaotic, and they tend to be morally neutral. The typical gathlain finds mortal religions strange; like many fey, they trade respect and token offerings to god-like fey in exchange for protection, but they see little difference between that and offerings to lesser kings and queens.\nAdventurers: Gathlains strive to entertain themselves and sate their immense curiosity about the world around them, and those who decide to become adventurers often migrate to the Material Plane to explore. Those who remain in the First World seek the strangest parts of their home plane and try to learn about its most unusual inhabitants. They favor spellcasting classes and skilled classes such as bard or rogue.\nNames: Gathlains lack gender-specific names, but instead attempt to create unique names for each individual. Some examples are Agollia, Armath, Arnonwy, Brazial, Dwynnen, Eirgara, Finnath, Gummow, Inirha, Marcanth, Nirialu, Sollowy, Tiltiu, and Urhiod.",
+  "sources": [
+    "Ultimate Wilderness",
+    "Inner Sea Races",
+    "Bestiary 4",
+    "Legacy of the First World",
+    "Wilderness Origins"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Aumenta di 10 minuti la durata dei mutageni.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add +10 minutes to the duration of the alchemist's mutagens."
+    },
+    {
+      "name": "Bardo",
+      "description": "Aggiungi una magia conosciuta dalla lista delle magie dei druido alla lista delle magie conosciute del bardo. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto di magia che il bardo può evocare.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add one spell known from the druid spell list to the bard's spell list and known spells. This spell must be at least one level below the highest spell level the bard can cast."
+    },
+    {
+      "name": "Iracondo di Stirpe",
+      "description": "Aggiungi 1 round giornaliero di ira di stirpe.",
+      "sourceName": "Bloodrager",
+      "sourceDescription": "Increase the bloodrager's total number of bloodrage rounds per day by 1."
+    },
+    {
+      "name": "Cacciatore",
+      "description": "Aggiungi riduzione del danno 1/ferro freddo al compagno animale del cacciatore. Ogni volta che il cacciatore raggiunge un altro livello, questa riduzione del danno aumenta di 1/3 (massimo riduzione del danno 5/ferro freddo). Se il cacciatore sostituisce il suo compagno animale, il nuovo compagno animale ottiene questa riduzione del danno.",
+      "sourceName": "Hunter",
+      "sourceDescription": "Add DR 1/cold iron to the hunter's animal companion. Each time the hunter gains another level, this DR increases by ⅓ (maximum DR 5/cold iron). If the hunter replaces her animal companion, the new animal companion gains this damage reduction."
+    },
+    {
+      "name": "Investigatore",
+      "description": "Aggiungi un bonus del 1/3 alle prove di ispirazione applicate alle prove di Raggirare e di Conoscenza.",
+      "sourceName": "Investigator",
+      "sourceDescription": "Add a +⅓ bonus on inspiration rolls applied to Bluff and Knowledge checks."
+    },
+    {
+      "name": "Cineta",
+      "description": "Aumentare di 1/6 il costo di bruciatura quando si utilizza la capacità di raccolta del cineta (il costo minimo di bruciatura pari a 0 rimane comunque valido).",
+      "sourceName": "Kineticist",
+      "sourceDescription": "Increase the amount of burn cost reduction when using the kineticist's gather power ability by ⅙ point (the minimum burn cost of 0 still applies)."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungere una magia ammaliamento conosciuta nella lista delle magie del stregone/mago. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto che l’oracolo può lanciare. Questa magia viene considerata come se avesse un livello superiore, a meno che non sia presente anche nella lista delle magie dell’oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add one enchantment spell known from the sorcerer/wizard spell list . This spell must be at least one level below the highest spell level the oracle can cast. That spell is treated as one level higher unless it is also on the oracle spell list."
+    },
+    {
+      "name": "Scaldo",
+      "description": "Aggiungi un bonus di +1/2 alle prove di Acrobazia, per evitare attacchi improvvisi e per Intrattenere mentre si esegue una canzone intensa.",
+      "sourceName": "Skald",
+      "sourceDescription": "Add a +½ bonus to Acrobatics checks to avoid attacks of opportunity and to Perform checks while performing a raging song."
+    },
+    {
+      "name": "Stregone",
+      "description": "Scegli una potenza appartenente a una stirpe folletto o a una stirpe verde che il stregone possa utilizzare. Il stregone considera il livello della sua classe come se fosse +1/2 superiore (massimo +4) quando determina gli effetti di quella potenza.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Choose a bloodline power from the fey or verdant bloodlines that the sorcerer can use. The sorcerer treats her class level as though it were +½ higher (to a maximum of +4) when determining the effects of that power."
+    },
+    {
+      "name": "Cavaliere",
+      "description": "Aggiungi un bonus di +1/2 alle prove di “Conoscenza” (natura) e “Conoscenza” (nobiltà) del cavaliere, relative ai cortili dei folletti e ai cortigiani folletto.",
+      "sourceName": "Cavalier",
+      "sourceDescription": "Add a +½ bonus to the cavalier's Knowledge (nature) and Knowledge (nobility) checks relating to fey courts and fey courtiers."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi un bonus del 1/2 alle prove di empatia “selvaggia”.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +½ bonus to wild empathy checks."
+    },
+    {
+      "name": "Samurai",
+      "description": "Aggiungi un bonus di +1/2 alle prove di conoscenza (natura) e alle prove di conoscenza (nobiltà) del samurai, relative ai tribunali dei folletti e ai cortigiani folletto.",
+      "sourceName": "Samurai",
+      "sourceDescription": "Add a +½ bonus to the samurai's Knowledge (nature) and Knowledge (nobility) checks relating to fey courts and fey courtiers."
+    },
+    {
+      "name": "Sciamano",
+      "description": "Aggiungi agli incantesimi conosciuti come sciamano un incantesimo della lista da druido assente dalla lista da sciamano. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come sciamano.",
+      "sourceName": "Shaman",
+      "sourceDescription": "Add one spell from the druid spell list that isn't on the shaman spell list to the list of spells the shaman knows. This spell must be at least one level below the highest spell level the shaman can cast."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi una magia dalla lista delle magie del druido al familiare della fattucchiera. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto che la fattucchiera può lanciare. Se la fattucchiera dovesse sostituire il proprio familiare, il nuovo familiare conoscerà queste magie bonus.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add one spell from the druid spell list to the witch's familiar. This spell must be at least one level below the highest spell level the witch can cast. If the witch is ever replaces her familiar, the new familiar knows these bonus spells."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi +1/4 al danno causato dagli attacchi naturali del compagno animale del ranger.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +¼ to the damage dealt by the ranger's animal companion's natural attacks."
+    },
+    {
+      "name": "Morfico",
+      "description": "Aggiungere un bonus +1 alle prove di conoscenza riguardanti le piante e gli animali volanti.",
+      "sourceName": "Shifter",
+      "sourceDescription": "Add a +1 bonus on Knowledge (nature) checks relating to plants and flying animals."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Aggiungi +1/4 alla riduzione del danno del barbaro. Se il barbaro non avrebbe comunque una riduzione del danno, questa riduzione del danno può essere ometta con l’uso dell’“cold iron”.",
+      "sourceName": "Barbarian",
+      "sourceDescription": "Add +¼ to the barbarian's damage reduction. If the barbarian would not otherwise have damage reduction, this damage reduction can be bypassed by cold iron."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Aggiungi 1/4 punti di evoluzione al pool di evoluzione dell’eidolon. Questi punti di bonus devono essere utilizzati per evoluzioni che conferiscano capacità magiche o che proteggano l’eidolon dalle maledizioni.",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add +¼ evolution point to the eidolon's evolution pool. These bonus evolution points must be spent on evolutions that grant spell-like abilities or protect the eidolon from spells."
+    },
+    {
+      "name": "Mesmerista",
+      "description": "Aumentare il numero di trucchi mesmerista che un mesmerista può utilizzare al giorno di +1/3.",
+      "sourceName": "Mesmerist",
+      "sourceDescription": "Increase the number of mesmerist tricks the mesmerist can use per day by +⅓."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi un bonus del 1/2 alle prove Raggirare per superare i messaggi segreti o creare distrazioni per nascondersi; per le prove Sleight of Hands, utilizza il Raggirare per fare il furto.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +½ bonus to Bluff checks to pass secret messages or create a distraction to hide and on Sleight of Hands checks to pickpocket."
+    }
+  ]
 }

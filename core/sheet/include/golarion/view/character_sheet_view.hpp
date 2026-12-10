@@ -1,4 +1,5 @@
 #pragma once
+#include "golarion/character/creature_classification.hpp"
 #include "golarion/character/senses.hpp"
 #include "golarion/character/feat_definition.hpp"
 #include "golarion/character/spell_definition.hpp"
@@ -43,6 +44,7 @@ namespace golarion
     {
         CharacterIdentityView identity;
         RaceView race;
+        CreatureClassificationView creatureClassification;
         FeatsView feats;
         LanguagesView languages;
         SensesView senses;

@@ -1,573 +1,271 @@
 {
   "id": "oread",
   "name": "Oreade",
+  "description": "Il retaggio delle oreadi risale all’incontro tra un umano e una creatura elementale della terra, spesso un genio shaitan. Stoiche e contemplative, di rado si lasciano smuovere, ma quando decidono di agire è quasi impossibile fermarle. Vivono appartate e per questo pochi le conoscono. Chi ne raggiunge i rifugi montani scopre persone tranquille, affidabili e pronte a proteggere gli amici.\nDescrizione fisica: Le Oreadi sono persone robuste e di corporatura solida. La loro pelle e i loro capelli hanno colori simili a quelli del nero, del marrone, del grigio o del bianco. Sebbene tutte le Oreadi abbiano un aspetto vagamente “terroso”, alcune presentano caratteristiche più evidenti legate alla loro origine elementale: pelle che brilla come l’onice lucidato, sporgenze rocciose che sporgono dalla loro carne, occhi che brillano come gemme, o capelli simili a spighe cristalline. Spesso indossano abiti di tonalità terrose, abiti pratici e adatti alle attività fisiche intense. Preferiscono fiori freschi, gemme semplici e altri elementi naturali rispetto a gioielli complessi e costosi.\nLa società: Come una sottodivisione della razza umana, gli oreadi non possiedono una propria società stabile. La maggior parte degli oreadi cresce in comunità umane, imparando i costumi dei propri genitori. Gli oreadi adulti hanno una reputazione meritata tra le altre razze, per essere considerati solitari e reclusi. Pochi riescono ad accettare la vita frenetica delle città; preferiscono trascorrere i loro giorni in tranquilla contemplazione, su qualche picco montano lontano, o in una caverna nascosta sotto la terra. Gli oreadi che hanno una maggiore tolleranza verso la vita tra gli umani spesso si uniscono alla guardia cittadina, o trovano altri modi per servire la propria comunità in ruoli di responsabilità.\nLe Oreadi si sentono a proprio agio in compagnia dei nani, con cui hanno molti punti in comune. Ritengono gli gnomi troppo strani, e molti mezz’elfi troppo audaci, quindi evitano queste razze in generale. Le Oreadi, invece, sono felici di associarsi con gli mezz’orchi e i mezz’elfi, sentendosi legate da un senso di affinità con le altre razze umane, nonostante i conflitti di personalità inevitabili. Tra le razze legate agli elementi, le Oreadi hanno pochi amici, ma nessun vero nemico.\nAlleanza e religione: Le oreadi, forse più di ogni altra cosa, sono molto rispettose delle proprie abitudini; qualsiasi interruzione della loro routine viene accolta con silenziosa disapprovazione. Le oreadi sono molto protettive nei confronti dei propri amici, ma non sembrano preoccuparsi particolarmente per il benessere delle persone al di fuori del loro piccolo cerchio di conoscenti. Pertanto, la maggior parte delle oreadi è di orientamento legale neutro. La vita religiosa è molto importante per le oreadi; apprezzano la vita tranquilla e contemplativa tipica delle comunità monastiche, e la maggior parte di loro si dedica alla venerazione delle divinità legate alla terra o alla natura.\nAvventurieri: Le Oreadi sono inizialmente avventurieri riluttanti. Non gradiscono lasciare le proprie case e non riescono a sopportare bene lo shock delle nuove esperienze. Di solito è necessario un impulso esterno per spingerle ad agire, spesso attraverso la minaccia della perdita della casa, della vita o degli amici. Tuttavia, una volta che la minaccia viene eliminata, le Oreadi spesso si abitueranno alla vita di avventurieri e continueranno a perseguire questa vita per il resto della loro vita. Le Oreadi sono brave monache e guerriere grazie alla loro straordinaria forza e autodisciplina.\nNomi maschili: Andanan, Jeydavu, Mentys, Oret, Sithundan, Urtar.\nNomi femminili: Besthana, Echane, Ghatiyara, Irice, Nysene, Pashe.",
   "qualities": [
     {
-      "id": "oread.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Esterno nativo. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "oread.base.2-strength-2-wisdom-2-charisma",
+      "name": "+2 Forza, +2 Saggezza, -2 Carisma",
+      "description": "Le Oreadi sono forti, solide, stabili e stoiche.",
+      "sourceName": "+2 Strength, +2 Wisdom, -2 Charisma",
+      "sourceDescription": "Oreads are strong, solid, stable, and stoic."
     },
     {
-      "id": "oread.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "oread.base.native-outsider",
+      "name": "Esterno nativo",
+      "description": "Sono esterni con il sottotipo nativo.",
+      "sourceName": "Native Outsider",
+      "sourceDescription": "Oreads are outsiders with the native subtype."
     },
     {
-      "id": "oread.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "oread.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Oreads are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "oread.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "oread.languages",
+      "id": "oread.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "terran",
-          "type": "languageGrant",
-          "languageId": "terran"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aquan",
-            "auran",
-            "elven",
-            "gnome",
-            "halfling",
-            "ignan",
-            "dwarven",
-            "undercommon"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "oread.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "bardPerformanceRange",
-          "type": "favoredClassBonus",
-          "name": "Bardo — +1,5 m al raggio di una esibizione scelta; massimo+9 m per esibizione",
-          "classes": [
-            "bard"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1,5 m al raggio di una esibizione scelta; massimo+9 m per esibizione. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1,5 m al raggio di una esibizione scelta; massimo+9 m per esibizione. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "summonerEidolonArmor",
-          "type": "favoredClassBonus",
-          "name": "Convocatore — +1 armatura naturale all'eidolon",
-          "classes": [
-            "summoner"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 armatura naturale all'eidolon. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 armatura naturale all'eidolon. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkCritical",
-          "type": "favoredClassBonus",
-          "name": "Monaco — +1 conferma critica senz'armi; massimo+5, non cumulabile con Critico Focalizzato",
-          "classes": [
-            "monk"
-          ],
-          "selectionsPerBenefit": 3,
-          "description": "+1 conferma critica senz'armi; massimo+5, non cumulabile con Critico Focalizzato. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 conferma critica senz'armi; massimo+5, non cumulabile con Critico Focalizzato. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "paladinAura",
-          "type": "favoredClassBonus",
-          "name": "Paladino — +1 al bonus per gli alleati di Aura di Coraggio/Fermezza",
-          "classes": [
-            "paladin"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 al bonus per gli alleati di Aura di Coraggio/Fermezza. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 al bonus per gli alleati di Aura di Coraggio/Fermezza. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rangerCompanionArmor",
-          "type": "favoredClassBonus",
-          "name": "Ranger — +1 armatura naturale al compagno animale, conservata dal sostituto",
-          "classes": [
-            "ranger"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 armatura naturale al compagno animale, conservata dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 armatura naturale al compagno animale, conservata dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "clericPlanes",
-          "type": "favoredClassBonus",
-          "name": "Chierico — Piano della Terra",
-          "classes": [
-            "cleric"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Conoscenze(piani) su Terra e sue creature.",
-          "effects": [
-            {
-              "id": "planes",
-              "type": "modifier",
-              "resource": "skill.knowledge.planes",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Piano della Terra o creature di terra"
-            }
-          ]
-        },
-        {
-          "id": "druidNature",
-          "type": "favoredClassBonus",
-          "name": "Druido — Natura sotterranea",
-          "classes": [
-            "druid"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Conoscenze(natura) su piante/animali scavatori.",
-          "effects": [
-            {
-              "id": "nature",
-              "type": "modifier",
-              "resource": "skill.knowledge.nature",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Piante o animali che scavano nel terreno"
-            }
-          ]
-        },
-        {
-          "id": "fighterDefense",
-          "type": "favoredClassBonus",
-          "name": "Guerriero — Difesa solida",
-          "classes": [
-            "fighter"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 DMC contro spingere/trascinare.",
-          "effects": [
-            {
-              "id": "bullRush",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.bullRush",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            },
-            {
-              "id": "drag",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.drag",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            }
-          ]
-        }
-      ]
+      "description": "Le oreadi iniziano il gioco parlando Comune e Terran. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aquan, Auran, Nanico, Elfico, Gnomesco, Halfling, Ignan e Sottocomune.",
+      "sourceName": "Languages",
+      "sourceDescription": "Oreads begin play speaking Common and Terran. Oreads with high Intelligence scores can choose from the following bonus languages: Aquan, Auran, Dwarven, Elven, Gnome, Halfling, Ignan, and Undercommon."
     }
   ],
   "standardFeatures": [
     {
-      "id": "oread.darkvision",
+      "id": "oread.base.slow-speed",
+      "name": "Velocità ridotta",
+      "description": "La velocità base sul terreno è di 6 m.",
+      "sourceName": "Slow Speed",
+      "sourceDescription": "Oreads have a base speed of 20 feet."
+    },
+    {
+      "id": "oread.base.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Oreads can see in the dark up to 60 feet."
     },
     {
-      "id": "oread.energyResistance",
+      "id": "oread.base.spell-like-ability",
+      "name": "Capacità magica",
+      "description": "Una volta al giorno possono usare Pietra Magica come capacità magica. Il livello dell’incantatore è pari al livello di personaggio.",
+      "sourceName": "Spell-Like Ability",
+      "sourceDescription": "Oreads can use magic stone 1/day as spell-like ability (with a caster level equal to the oread's character level)."
+    },
+    {
+      "id": "oread.base.energy-resistance",
       "name": "Resistenza all'Energia",
-      "description": "Resistenza all'Energia",
-      "effects": [
-        {
-          "id": "acid",
-          "type": "energyResistance",
-          "energy": "acid",
-          "expression": "5"
-        }
-      ]
+      "description": "Le Oreadi hanno resistenza all’acido al livello 5.",
+      "sourceName": "Energy Resistance",
+      "sourceDescription": "Oreads have acid resistance 5."
     },
     {
-      "id": "oread.earthAffinity",
+      "id": "oread.base.earth-affinity",
       "name": "Affinità con la Terra",
-      "description": "Affinità con la Terra",
-      "effects": [
-        {
-          "id": "affinity",
-          "type": "reminder",
-          "message": "Stirpe elementale terra: Carisma effettivo+2 per magie/capacità da stregone. Dominio Terra: LI+1 a poteri/incantesimi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "oread.spellLikeAbility",
-      "name": "Capacità Magiche",
-      "description": "Capacità Magiche",
-      "effects": [
-        {
-          "id": "spell",
-          "type": "reminder",
-          "message": "Pietra Magica1/giorno; LI pari al livello, CD11 + Carisma. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "I stregoni di stirpe elementale (terra) considerano il proprio Carisma come 2 punti in più, per quanto riguarda tutti gli incantesimi e le abilità della classe stregone. I preti di stirpe terra utilizzano i poteri e gli incantesimi del proprio dominio a un livello dell’incantatore pari a +1.",
+      "sourceName": "Earth Affinity",
+      "sourceDescription": "Oread sorcerers with the elemental (earth) bloodline treat their Charisma scores as 2 points higher for the purposes of all sorcerer spells and class abilities. Oread clerics with the Earth domain use their domain powers and spells at +1 caster level."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "oread.ferrousGrowth",
-      "name": "Crescita Ferrosa",
-      "description": "1/giorno toccare ferro/acciaio non magico crea oggetto massimo5 kg per10 minuti, o finché rotto/distrutto; poi torna originale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno toccare ferro/acciaio non magico crea oggetto massimo5 kg per10 minuti, o finché rotto/distrutto; poi torna originale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "oread.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "oread.crystallineForm",
+      "id": "oread.alternate.crystalline-form",
       "name": "Forma Cristallina",
-      "description": "Forma Cristallina",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Contro attacchi a raggio"
-        },
-        {
-          "id": "deflect",
-          "type": "reminder",
-          "message": "1/giorno deviare un raggio come Deviare Frecce; consumo manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "oread.earthAffinity"
-      ]
+      "description": "Con questo talento, le Oreadi ottengono un bonus razziale di +2 sul livello di difesa contro i raggi, grazie alla loro pelle cristallina riflettente. Inoltre, ogni giorno possono deviare un singolo attacco di raggio che viene diretto contro di loro, come se utilizzassero il talento “Deflect Arrows”.",
+      "sourceName": "Crystalline Form",
+      "sourceDescription": "Oreads with this trait gain a +2 racial bonus to AC against rays thanks to their reflective crystalline skin. In addition, once per day, they can deflect a single ray attack targeted at them as if they were using the Deflect Arrows feat.",
+      "replacementText": "Affinità con la Terra",
+      "sourceReplacementText": "Earth Affinity"
     },
     {
-      "id": "oread.earthInsight",
+      "id": "oread.alternate.earth-insight",
       "name": "Intuito della Terra",
-      "description": "Evoca Mostri/Alleato Naturale durano2 round aggiuntivi per creature di terra. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Evoca Mostri/Alleato Naturale durano2 round aggiuntivi per creature di terra. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "oread.earthAffinity"
-      ]
+      "description": "Il retaggio elementale di alcuni incantatori oreadi rende le creature della terra più disposte a servirli. Quando lanciano Evoca Mostri o Evoca Alleato Naturale per evocare creature con il sottotipo terra, la durata dell’incantesimo aumenta di 2 round.",
+      "sourceName": "Earth Insight",
+      "sourceDescription": "Oread spellcasters sometimes find that their elemental heritage makes creatures of earth more willing to serve them. Summon monster and summon nature's ally spells that such oreads cast last 2 rounds longer than normal when used to summon creatures with the earth subtype.",
+      "replacementText": "Affinità con la Terra",
+      "sourceReplacementText": "Earth Affinity"
     },
     {
-      "id": "oread.mountainBorn",
-      "name": "Nato dalla Montagna",
-      "description": "Nato dalla Montagna",
-      "effects": [
-        {
-          "id": "acrobatics",
-          "type": "modifier",
-          "resource": "skill.acrobatics",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Attraversare strette sporgenze"
-        },
-        {
-          "id": "saves",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Fatica o infermità dovute all'altitudine"
-        }
-      ],
-      "replaces": [
-        "oread.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "oread.graniteSkin",
-      "name": "Pelle di Granito",
-      "description": "Pelle di Granito",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "1"
-        }
-      ],
-      "replaces": [
-        "oread.energyResistance"
-      ]
-    },
-    {
-      "id": "oread.stoneInTheBlood",
-      "name": "Pietra nel Sangue",
-      "description": "Subire acido, anche assorbito dalla resistenza, attiva Guarigione Rapida2 per1 round; massimo2 PF/livello al giorno. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Subire acido, anche assorbito dalla resistenza, attiva Guarigione Rapida2 per1 round; massimo2 PF/livello al giorno. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "oread.earthAffinity"
-      ]
-    },
-    {
-      "id": "oread.fertileSoil",
+      "id": "oread.alternate.fertile-soil",
       "name": "Suolo Fertile",
-      "description": "Stregone di stirpe verdeggiante: Carisma effettivo+2 per magie/capacità. Chierico con Dominio Vegetale: LI+1 a poteri/incantesimi. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Stregone di stirpe verdeggiante: Carisma effettivo+2 per magie/capacità. Chierico con Dominio Vegetale: LI+1 a poteri/incantesimi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "oread.earthAffinity"
-      ]
+      "description": "I stregoni di stirpe verde trattano il proprio Carisma come se avessero 2 punti in più per tutte le magie e le abilità della propria classe. I preti di stirpe verde, che utilizzano il dominio delle piante, utilizzano i propri poteri e le magie con un livello dell’incantatore pari a +1.",
+      "sourceName": "Fertile Soil",
+      "sourceDescription": "Oread sorcerers with the verdant bloodline treat their Charisma score as 2 points higher for all sorcerer spells and class abilities. Oread clerics with the Plant domain use their domain powers and spells at +1 caster level.",
+      "replacementText": "Affinità con la Terra",
+      "sourceReplacementText": "Earth Affinity"
     },
     {
-      "id": "oread.treacherousEarth",
+      "id": "oread.alternate.oread-gem-magic",
+      "name": "Magia delle gemme degli oreadi",
+      "description": "La capacità di studiare e concentrarsi a lungo rende gli oreadi particolarmente adatti a diventare maghi, fattucchieri e oracoli. Con questo tratto possono potenziare gli incantesimi e le capacità magiche legati alla terra usando gemme preziose o semipreziose come componenti materiali aggiuntive. Le gemme si consumano. Salvo diversa indicazione, il beneficio si aggiunge agli effetti normali. Ogni incantesimo può ricevere un solo potenziamento: spendere altre gemme non ne cumula gli effetti.\nVincolare alla Terra: +1 ai danni e +1 alla CD delle prove di Forza. Granato da 50 mo.\nVincolare alla Terra di Massa: Come per Vincolare alla Terra, su tutti i bersagli dell’incantesimo. Granati per 250 mo.\nTocco Calcificante: +1 danno alla Destrezza. Acquamarina da 250 mo.\nRocce Cozzanti: +1 danno per dado di danno. Smeraldi per 1.500 mo.\nTerremoto: +2 alla CD del tiro salvezza su Riflessi per qualsiasi uso dell’incantesimo. L’area diventa una propagazione modellabile con raggio di 30 m. Giaietto da 500 mo.\nCorpo Elementale: La durata aumenta a 10 minuti per livello. Ambra da 250 mo per Corpo Elementale I, più 100 mo per livello dell’incantesimo per le versioni superiori.\nSciame Elementale: Gli elementali della terra evocati ottengono l’archetipo semplice avanzato. Il beneficio non si cumula con il talento Aumentare Evocazione. Rubini per 1.200 mo.\nPietra Magica: L’incremento di gittata aumenta di 3 m. Pietra di luna da 25 mo.\nFondersi nella Pietra: Puoi portare con te fino a 200 libbre di equipaggiamento e vedere normalmente fuori dalla pietra. Peridoti per 150 mo.\nPugno Potente della Terra: I danni del colpo senz’armi aumentano di un passo, di solito a 1d4. Sarda o sardonice da 25 mo.\nPietrisco Rotolante: Il pietrisco infligge +1 danno e la CD di distrazione aumenta di 1. Tormalina da 80 mo.\nSabbie Mobili: Come azione di movimento puoi spostare l’area di sabbia fino a 4,5 m. Turchese da 125 mo.\nAmmorbidire Terra e Pietra: Nelle aree di fango e terra smossa le creature possono muoversi solo a un quarto della velocità normale (minimo 1,5 m). Fluorite da 100 mo.\nRocce Aguzze: +1 danno perforante. Le punte infliggono anche 1 danno da sanguinamento. Topazio da 300 mo.\nScolpire Pietra: Le forme con parti mobili hanno solo il 5% di probabilità di non funzionare. Opale da 250 mo.\nScudo di Pietra: Se l’attacco di un avversario colpisce lo scudo di pietra, applica l’intero tiro per i danni anche all’arma che ha colpito. Colpi senz’armi e attacchi naturali non ne risentono. Giada da 75 mo.\nPelle di Pietra: Puoi ridurre o aumentare il costo della componente materiale. Usando diamanti per 150 mo, l’incantesimo concede RD 10/argento anziché RD 10/adamantio. Usando diamanti per 500 mo, assorbe 15 danni per livello dell’incantatore prima di scaricarsi.",
+      "sourceName": "Oread Gem Magic",
+      "sourceDescription": "Oreads' proclivity for long spans of study and concentration makes them natural wizards, witches, and oracles. Oreads with this racial trait can augment their earth-related spells and spell-like abilities through the use of precious and semiprecious gemstones as additional material components. The gems are destroyed in the process, granting the spell the listed effects in addition to its normal effects unless otherwise noted. Only one instance of oread gem magic can be applied to a spell at a time; excess expended gems do not stack.\nBinding Earth: +1 damage; +1 to DC of Strength checks. Cost: Garnet worth 50 gp.\nBinding Earth, Mass: As binding earth augmentation, affecting all targets of the augmented spell. Cost: Garnets worth 250 gp.\nCalcific Touch: +1 Dexterity damage. Cost: Aquamarine worth 250 gp.\nClashing Rocks: +1 damage per damage die. Cost: Emeralds worth 1,500 gp.\nEarthquake: +2 Reflex save DC in whatever application the spell is used; area increases to 100-foot-radius shapeable spread. Cost: Jet worth 500 gp.\nElemental Body: Duration increases to 10 minutes/level. Cost: Amber worth 250 gp for elemental body I, +100 gp per spell level for greater versions.\nElemental Swarm: Earth elementals summoned gain the advanced simple template (this does not stack with the Augment Summoning feat). Cost: Rubies worth 1,200 gp.\nMagic Stone: Range increment increases by 10 feet. Cost: Moonstone worth 25 gp.\nMeld into Stone: Can bring up to 200 pounds of equipment with you; you can see as normal out of the stone. Cost: Peridots worth 150 gp.\nMighty Fist of the Earth: Increase unarmed strike damage by one step (to 1d4 in most instances). Cost: Sard or sardonyx worth 25 gp.\nRaging Rubble: Rubble deals +1 damage; distraction DC increases by 1. Cost: Tourmaline worth 80 gp.\nShifting Sand: Move area of sands up to 15 feet as a move action. Cost: Turquoise worth 125 gp.\nSoften Earth and Stone: Creatures can move only at a quarter their normal speed (minimum 5 feet) in areas of mud and loose dirt. Cost: Fluorite worth 100 gp.\nSpike Stones: +1 piercing damage; spikes deal 1 point of bleed damage. Cost: Topaz worth 300 gp.\nStone Shape: Shapes that include moving parts have only 5% chance of not working. Cost: Opal worth 250 gp.\nStone Shield: If your opponent's attack strikes the stone shield, its full damage roll is also applied to its weapon. Unarmed strikes and natural attacks are not affected. Cost: Jade worth 75 gp.\nStoneskin: The cost of this spell's expensive material component can be reduced or increased to affect the spell's power accordingly. With reduced components, the spell grants DR 10/silver (instead of adamantine); with increased components, the spell absorbs 15 points of damage per caster level before it's discharged. Cost: Diamonds worth 150 gp (reduced); diamonds worth 500 gp (increased).",
+      "replacementText": "Affinità con la Terra",
+      "sourceReplacementText": "Earth Affinity"
+    },
+    {
+      "id": "oread.alternate.stone-in-the-blood",
+      "name": "Pietra nel Sangue",
+      "description": "L’oreade ottiene guarigione rapida 2 per 1 round ogni volta che subisce danni da acido, anche se vengono assorbiti dalle sue resistenze o immunità. Può recuperare così fino a 2 punti ferita per livello al giorno, dopodiché la capacità smette di funzionare.",
+      "sourceName": "Stone in the Blood",
+      "sourceDescription": "Oreads with this racial trait mimic the healing abilities of the mephits, gaining fast healing 2 for 1 round anytime they are subject to acid damage (the acid damage does not need to overcome the oread's resistances or immunities to activate this ability). The oread can heal up to 2 hit points per level per day with this ability, after which it ceases to function.",
+      "replacementText": "Affinità con la Terra",
+      "sourceReplacementText": "Earth Affinity"
+    },
+    {
+      "id": "oread.alternate.granite-skin",
+      "name": "Pelle di Granito",
+      "description": "Questo tratto razziale fa sì che sulla pelle delle oreadi si formino delle protuberanze rocciose. Le oreadi ottengono un bonus razziale di +1 sull’armatura naturale.",
+      "sourceName": "Granite Skin",
+      "sourceDescription": "Rocky growths cover the skin of oreads with this racial trait. They gain a +1 racial bonus to natural armor.",
+      "replacementText": "Resistenza all'Energia",
+      "sourceReplacementText": "Energy Resistance"
+    },
+    {
+      "id": "oread.alternate.isolated",
+      "name": "Isolato",
+      "description": "Molti oreadi sono solitari e crescono le loro famiglie in gruppi isolati, sia nelle caverne profonde che sulle montagne alte. Ottengono un bonus razziale di +2 nelle prove di Percezione e nelle prove di Conoscenza (archeologia). Inoltre, possono utilizzare la conoscenza relativa all’archeologia anche senza alcuna formazione specifica. All’inizio del gioco, parlano soltanto la lingua Terran, e non la lingua Comune o Terran.",
+      "sourceName": "Isolated",
+      "sourceDescription": "Many oreads are loners and raise their families in isolated groups, either in deep caverns or high mountains. They gain a +2 racial bonus on Perception checks and Knowledge (dungeoneering) checks, and they can use Knowledge (dungeoneering) untrained. They begin play speaking only Terran, rather than Common and Terran.",
+      "replacementText": "Resistenza all'Energia, Linguaggi",
+      "sourceReplacementText": "Energy Resistance, Languages"
+    },
+    {
+      "id": "oread.alternate.mostly-human",
+      "name": "Quasi umano",
+      "description": "Qualche ifrit, oreadi, sulis, sylphs e undine ha un aspetto molto simile a quello dei loro antenati umani; in realtà, potrebbero nemmeno rendersi conto della propria vera natura. Questi geniekin sembrano essere esseri umani, ad eccezione di alcune caratteristiche minori come il colore degli occhi, e vengono considerati sia umanoidi che esterni per tutti gli scopi (come per incantesimi che influenzano l’aspetto umano, come “charm person” o “enlarge person”). Questi geniekin non acquisiscono automaticamente la lingua elementale associata alla loro razza (ma possono sceglierla come lingua bonus se la loro Intelligenza è sufficientemente alta).",
+      "sourceName": "Mostly Human",
+      "sourceDescription": "A few ifrits, oreads, sulis, sylphs, and undines have appearances much closer to those of their human ancestors; in fact, they may not even realize their true race. Such geniekin appear to be human, save perhaps minor features like unusual eye color, and they count as humanoid (human) as well as outsider (native) for all purposes (such as humanoid-affecting spells such as charm person or enlarge person). These geniekin do not automatically gain their associated elemental language (but may select it as a bonus language if their Intelligence is high enough).",
+      "replacementText": "Linguaggi, sottotipo, tipo",
+      "sourceReplacementText": "Languages, Subtype, Type"
+    },
+    {
+      "id": "oread.alternate.ferrous-growth",
+      "name": "Crescita Ferrosa",
+      "description": "Le oreadi con questo tratto razziale imparano a imitare la magia dei loro antenati shaitan. Una volta al giorno, una oreade può far sì che un pezzo di ferro o acciaio non magico cresca in un oggetto del peso massimo di 10 libbre, come una spada, un martello o uno scudo di acciaio leggero. Questo oggetto rimane nella sua forma per 10 minuti, oppure fino a quando non viene distrutto; a quel punto, torna alla sua dimensione e forma originale.",
+      "sourceName": "Ferrous Growth",
+      "sourceDescription": "Oreads with this racial trait learn how to mimic the magic of their shaitan ancestors. Once per day, such an oread can cause a touched piece of nonmagical iron or steel to grow into an object up to 10 pounds in weight, such as a sword, crowbar, or light steel shield. This object remains in this form for 10 minutes or until broken or destroyed, at which point it shrinks back to its original size and shape.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "oread.alternate.mountain-born",
+      "name": "Nato dalla Montagna",
+      "description": "Le Oreadi sono attratte dalle montagne e da altri luoghi alti. Dopo molte generazioni, sono diventate perfette per vivere in queste condizioni ambientali. Le Oreadi che possiedono questo tratto razziale ottengono un bonus razziale di +2 nelle prove di Acrobazia, nonché nei tentativi di superare le rive ripide, e anche nei tentativi di superare la fatica e le malattie legate all’alta quota.",
+      "sourceName": "Mountain-Born",
+      "sourceDescription": "Oreads are drawn to mountains and other high places, and after many generations they've grown well suited to their environment. Oreads with this racial trait gain a +2 racial bonus on Acrobatics checks made to cross narrow ledges and on saves against altitude fatigue and sickness.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "oread.alternate.treacherous-earth",
       "name": "Terra Insidiosa",
-      "description": "1/giorno tocco: terreno, sabbia o pietra non lavorata entro3 m diventano terreno difficile per minuti pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno tocco: terreno, sabbia o pietra non lavorata entro3 m diventano terreno difficile per minuti pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "oread.spellLikeAbility"
-      ]
+      "description": "Una volta al giorno, un oreade con questo tratto razziale può far tremare e spostare il terreno, trasformando un’area di circa 3 m di diametro, composta da pietre grezze o sabbia, in un terreno difficile da percorrere. Questo processo dura per alcuni minuti, pari al livello dell’oreade; successivamente il terreno torna alla normalità.",
+      "sourceName": "Treacherous Earth",
+      "sourceDescription": "Once per day, an oread with this racial trait can will the earth to rumble and shift, transforming a 10-foot-radius patch of earth, unworked stone, or sand into an area of difficult terrain, centered on an area the oread touches. This lasts for a number of minutes equal to the oread's level, after which the ground returns to normal.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    }
+  ],
+  "sourceDescription": "Oreads are humans whose ancestry includes the touch of an elemental being of earth somewhere along the line, often that of a shaitan genie. Stoic and contemplative, oreads are a race not easily moved, yet almost unstoppable when spurred to action. They remain a mystery to most of the world thanks to their reclusive nature, but those who seek them out in their secluded mountain hideaways find oreads to be quiet, dependable, and protective of their friends.\nPhysical Description: Oreads are strong and solidly built, with skin and hair colored stony shades of black, brown, gray, or white. While all oreads appear vaguely earthy, a few bear more pronounced signs of their elemental heritage-skin that shines like polished onyx, rocky outcroppings protruding from their flesh, glowing gemstones for eyes, or hair like crystalline spikes. They often dress in earthy tones, wearing practical clothing well suited to vigorous physical activity and preferring fresh flowers, simple gemstones, and other natural accents to complex manufactured jewelry.\nSociety: As a minor offshoot of the human race, oreads have no real established society of their own. Instead, most oreads grow up in human communities learning the customs of their parents. Adult oreads have a well-deserved reputation among other races for being hermits and loners. Few take well to the bustle of city life, preferring instead to spend their days in quiet contemplation atop some remote mountain peak or deep below the earth in a secluded cavern. Oreads with a greater tolerance for life among humans often join the city watch, or find some other way to serve their community in a position of responsibility.\nRelations: Oreads feel comfortable in the company of dwarves, with whom they have much in common. They find gnomes too strange and many halflings far too brash, and so avoid these races in general. Oreads gladly associate with half-orcs and half-elves, feeling a sense of kinship with the other part-human races despite inevitable personality conflicts. Among the elemental-touched races, oreads have few friends but no true enemies.\nAlignment and Religion: Oreads are, perhaps above all else, set in their ways, and any disruption of their routine is met with quiet disapproval. Oreads are fiercely protective of their friends, but don't seem particularly concerned with the well-being of those outside their small circle of acquaintances. As such, most oreads are lawful neutral. Religious life comes easily to the earth-touched. They appreciate the quiet, contemplative life of the monastic order, and most dedicate themselves to the worship of earth- or nature-related deities.\nAdventurers: Oreads are initially hesitant adventurers. They dislike leaving their homes and don't handle the shock of new experiences well. Usually it takes some outside force to rouse oreads into action, often by threatening their homes, lives, or friends. Once the initial threat is dealt with, however, oreads often find they've grown accustomed to the adventuring life, and continue to pursue it through the rest of their days. Oreads make good monks and fighters thanks to their prodigious strength and self-discipline.\nMale Names: Andanan, Jeydavu, Mentys, Oret, Sithundan, Urtar.\nFemale Names: Besthana, Echane, Ghatiyara, Irice, Nysene, Pashe.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 2",
+    "Advanced Race Guide",
+    "Plane-Hopper's Handbook",
+    "Blood of the Elements"
+  ],
+  "heritages": [
+    {
+      "name": "Anima di gemma (oreade di cristallo)",
+      "description": "Con personalità brillanti e un aspetto affascinante, gli oreadi di Gemsool attirano l’attenzione… e preferiscono così essere considerati.\nAllineamento tipico: N\nModificatori di caratteristica: +2 For, +2 Car, -2 Sag\nCapacità magica alternativa: Gemsouls ottiene uno spruzzo di colore come capacità magica.\nCrystal Affinity: Questo tratto razziale funge da base per l’affinità con la terra dell’oreade, e può essere sostituito da essa. Tuttavia, questo tratto è vantaggioso per i maghi che possiedono una stirpe legata alla terra, e per coloro che utilizzano incantesimi legati al dominio del fascino.\nI Gem Souls tendono ad avere un grande ego e sono molto appassionati nelle loro relazioni interpersonali. Preferiscono dedicarsi a attività artistiche, soprattutto di natura performativa; inoltre, hanno una forte tradizione nella composizione di poesie simmetriche. I Gem Souls preferiscono vivere in società lussuose o in luoghi dove possono apportare contributi significativi, così come in nazioni che apprezzano la bellezza raffinata, come Kyonin.\nI Gemsouls hanno solitamente una pelle splendente, composta da diversi strati di colore; inoltre, presentano un insieme di formazioni cristalline al posto dei capelli, e i loro occhi sono privi di pupille, ma di colore vivace. Alcuni di loro preferiscono i tatuaggi a forma geometrica complessa; inoltre, spesso indossano abiti di seta o stoffe colorate per contrastare il colore della loro pelle.",
+      "sourceName": "Gemsoul (Crystal Oread)",
+      "sourceDescription": "With scintillating personalities to match their captivating appearances, gemsoul oreads command attention - and prefer it that way.\nTypical Alignment N\nAbility Modifiers +2 Str, +2 Cha, -2 Wis\nAlternate Spell-Like Ability Gemsouls gain color spray as a spell-like ability.\nCrystal Affinity This racial trait functions as and can be replaced as the base oread's earth affinity, except it benefits sorcerers with the deep earth bloodline and spellcasters with the Charm domain.\nGemsouls tend to have large egos and are flashy in their relationships. They gravitate towards artistic pursuits, most frequently of a performative nature, though they also have a strong tradition of symmetric poetry. Gemsouls prefer to make their homes in flamboyant societies or places where they can make meaningful personal contributions, as well as in nations that appreciate cultivated beauty, like Kyonin.\nGemsouls typically have dazzling, faceted skin, along with a cluster of crystalline formations instead of hair and pupil-less eyes of vivid colors. Some favor tattoos in complex, branching geometric shapes, and they can frequently be seen wearing silks or brightly dyed linen to contrast their complexions."
+    },
+    {
+      "name": "Anima di ferro (oreade di metallo)",
+      "description": "Fermi e indomabili, gli oreadi si impegnano in opere grandi, sia fisiche che concettuali, con una determinazione incondizionata.\nAllineamento tipico: LN\nModificatori di caratteristica: +2 Cos, +2 Sag, -2 Des\nCapacità magica alternativa: Gli Ironsouls ottengono un’arma infallibile come capacità magica.\nTratto razziale: Questo tratto razziale funge da base per l’affinità con la terra dell’oreade, e può essere sostituito da essa. Tuttavia, questo tratto razziale è vantaggioso per i maghi che hanno la stirpe di Shaitan, e per i maghi che utilizzano incantesimi legati al sottodominaio del metallo.\nGli esseri dotati di pazienza e senso di autoconsapevolezza, grazie alle difficoltà che affrontano nel corso della loro vita, riflettono le caratteristiche della loro stirpe nei loro continui e determinati sforzi per migliorarsi. Gli esseri di questo tipo sono particolarmente adatti a ambienti in cui si verifica un percorso di crescita mirato e pianificato; operano al meglio all’interno di strutture formali esistenti.\nI IronSouls portano sul proprio corpo il segno del loro lignaggio elementale; la maggior parte di loro presenta una sorta di lucentezza metallica sulla pelle. Il colore della loro pelle varia: dal dorso dorato e argenteo, fino al verde-cupro e al grigio opaco.",
+      "sourceName": "Ironsoul (Metal Oread)",
+      "sourceDescription": "Stolid and indomitable, ironsoul oreads undertake great works, both physical and conceptual, with unwavering determination.\nTypical Alignment LN\nAbility Modifiers +2 Con, +2 Wis, -2 Dex\nAlternate Spell-Like Ability Ironsouls gain unerring weapon as a spell-like ability.\nMetal Affinity This racial trait functions as and can be replaced as the base oread's earth affinity, except it benefits sorcerers with the shaitan bloodline and spellcasters with the Metal subdomain.\nPossessed of patience and a sense of self-refinement through struggle, ironsouls reflect their ancestry in their continuous and determined efforts towards self-improvement. Ironsouls are most at home in areas that reflect that same sense of directed and intentional growth, and they operate best within existing formal structures.\nIronsouls wear their elemental heritage on their skin, with most having some amount of metallic sheen. Their skin tone varies, with colors ranging from gold and silver to copper-green and dull, oxide gray."
+    }
+  ],
+  "favoredClassDescriptions": [
+    {
+      "name": "Bardo",
+      "description": "Aggiungi 1,5 m alla portata di una esibizione bardica (massimo +9 m per qualsiasi esibizione).",
+      "sourceName": "Bard",
+      "sourceDescription": "Add 5 feet to the range of one bardic performance (max +30 feet to any one performance)."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi +1 al punteggio del guerriero quando resiste a un attacco o a un tentativo di trascinamento.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +1 to the fighter's CMD when resisting a bull rush or drag attempt."
+    },
+    {
+      "name": "Paladino",
+      "description": "Aggiungi un bonus del 1/4 al bonus che il paladino le conferisce ai suoi alleati, grazie all’aura di coraggio e all’aura di determinazione che possiede.",
+      "sourceName": "Paladin",
+      "sourceDescription": "Add a +¼ bonus to the bonus the paladin grants her allies with her aura of courage and aura of resolve special abilities."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungere un bonus di +1/2 alle prove Conoscenze (piani) relative al Piano della Terra e alle creature appartenenti al sottotipo “Terra”.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add a +½ bonus on Knowledge (planes) checks relating to the Plane of Earth and creatures with the earth subtype."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungere un bonus del 1/2 alle prove di “Conoscenza” relative alle piante e agli animali che scavano nel terreno.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +½ bonus on Knowledge (nature) checks related to plants and burrowing animals."
+    },
+    {
+      "name": "Monaco",
+      "description": "Si può aggiungere un bonus di +1/3 ai risultati dei dadi utilizzati per verificare i colpi critici effettuati senza l’uso delle armi (massimo bonus: +5). Questo bonus non può essere sommato a quello offerto da “Critical Focus”.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add +⅓ on critical hit confirmation rolls made with unarmed strikes (maximum bonus of +5). This bonus does not stack with Critical Focus."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi +1/4 al bonus di armatura naturale del compagno animale del ranger. Se il ranger dovesse mai sostituire il suo compagno animale, il nuovo compagno animale otterrà questo bonus.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +¼ to the natural armor bonus of the ranger's animal companion. If the ranger ever replaces his animal companion, the new animal companion gains this bonus."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Aggiungi +1/4 al bonus di armatura naturale del eidolon del convocatore.",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add +¼ to the natural armor bonus of the summoner's eidolon."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 60 anni · Classe intuitiva +4d6 · Classe autodidatta +6d6 · Classe addestrata +8d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 60 years · Intuitive +4d6 · Self-Taught +6d6 · Trained +8d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 150 anni · Vecchiaia 200 anni · Età venerabile 250 anni · Età massima 250 + 6d% anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 150 years · Old 200 years · Venerable 250 years · Maximum Age 250 + 6d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 4 piedi 0 pollici · Peso base 150 libbre · Modificatore 2d6 · Moltiplicatore del peso ×7 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 4 ft. 0 in. · Base Weight 150 lbs. · Modifier 2d6 · Weight Modifier ×7 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 3 piedi 9 pollici · Peso base 120 libbre · Modificatore 2d6 · Moltiplicatore del peso ×7 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 3 ft. 9 in. · Base Weight 120 lbs. · Modifier 2d6 · Weight Modifier ×7 lbs."
     }
   ]
 }

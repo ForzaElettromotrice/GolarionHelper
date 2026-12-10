@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/character/prepared_spellcasting.hpp"
 #include "golarion/character/spontaneous_spellcasting.hpp"
@@ -213,6 +214,7 @@ namespace
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     const auto catalog = golarion::catalog::loadSpellDefinitionCatalog();
     assert(catalog.is_array() && catalog.size() == 2158);
     std::set<std::string> ids;

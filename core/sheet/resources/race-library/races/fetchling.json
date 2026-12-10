@@ -1,585 +1,362 @@
 {
   "id": "fetchling",
   "name": "Ghermito",
+  "description": "I ghermiti discendono dagli esseri umani intrappolati nel Piano delle Ombre. Sono creature di oscurità e luce intrecciate insieme. Le generazioni di contatto con quel strano piano e i suoi abitanti hanno reso i ghermiti una razza separata dall’umanità. Anche se i ghermiti riconoscono le proprie origini, mostrano poche somiglianze fisiche o culturali con i loro antenati nel Piano Material. Spesso vengono insultati quando confrontati con gli umani. Alcuni membri della razza si offendono anche per il nome “germiti”, poiché esso è stato dato loro dagli umani, che li consideravano semplicemente come portatori di materiali rari provenienti dal Piano delle Ombre. La maggior parte dei ghermiti preferisce invece essere chiamata “kayal”, un termine preso in prestito da Aklo, che in pratica significa “persone delle ombre” o “abitanti del crepuscolo”.\nI ghermiti, infuso dell’essenza del Piano delle Ombre e dotati di sangue umano mescolato a quello dei nativi di quel piano, hanno sviluppato caratteristiche e abilità che si adattano al paesaggio desolato e incolore del loro piano di origine. Sebbene la maggior parte dei ghermiti consideri il Piano delle Ombre come casa propria, spesso interagiscono con le creature del Piano Material. Alcuni ghermiti arrivano persino a creare enclavi nel Piano Material, al fine di stabilire alleanze e percorsi commerciali nelle zone in cui il confine tra i due piani è meno evidente. Questi ghermiti spesso svolgono il ruolo di mercanti, intermediari e guide per le razze presenti su entrambi i lati del confine piano.\nDescrizione fisica: superficialmente, i ghermiti assomigliano a esseri umani dall’aspetto fragile e agile, quasi fragile. Il loro ambiente naturale ha prosciugato la loro pelle e i loro capelli, privandoli dei colori vivaci. Il loro colore della pelle varia dal bianco puro al nero profondo, includendo tutti i vari toni di grigio presenti tra questi due estremi. I loro occhi sono privi di pupille e di una forma particolare; di solito brillano di un colore giallo o verde chiaro, anche se raramente possiedono occhi di colore blu-verde. I loro capelli, invece, tendono a essere bianchi puros o grigi pallidi; molti ghermiti, tuttavia, tingono i loro capelli di nero. Alcuni membri di classi sociali più elevate, o coloro che vivono nel Piano Material, tingono i loro capelli con colori più vivaci, spesso preferendo tonalità scure di viola, blu e rosso.\nLa società dei ghermiti è composta da creature adattabili, e per questo motivo non mostrano alcuna preferenza particolare per la filosofia morale o per il governo legale. La maggior parte di loro imita le norme culturali e le strutture governative delle popolazioni in cui vivono, o dei creature a cui servono. Sebbene i ghermiti siano probabilmente la razza più numerosa nel Piano delle Ombre, raramente dominano i propri simili; la maggior parte di loro serve come vassalli o sudditi dei grandi draghi umbrali della loro terra natale, o dei bizzarri nihiloi che abitano nell’oscurità più profonda. In ogni caso, i ghermiti sono creature capaci di sopravvivere. La loro tenacia, versatilità e pragmatismo hanno aiutato loro a sopravvivere alle condizioni ostili del Piano delle Ombre e ai piani dei potenti creature che vi abitano. Nel Piano Material, soprattutto quando non possono tornare liberamente nel proprio piano di origine, i ghermiti tendono a vivere in piccole comunità isolate, imitando le norme culturali e le strutture politiche delle popolazioni con cui commerciano.\nA causa della loro stessa origine, i ghermiti interagiscono facilmente con gli umani. Tuttavia, essi riconoscono anche un legame di parentela con gli gnomi e altre razze che sono state separate dai loro mondi nativi o che non appartengono al Piano Material. Il loro pragmatismo e la loro capacità di adattarsi rendono i ghermiti in conflitto con le razze bellicose o distruttive. Quando devono affrontare orchi, goblinoidi o altre culture selvagge, i ghermiti spesso agiscono come adulanti e servili, una tattica appresa durante il loro servizio ai draghi umbrali; questa è considerata da loro una strategia fondamentale per la sopravvivenza della loro razza. Stranamente, il rapporto tra i ghermiti e i dwarvi e gli elfi è piuttosto teso. I dwarvi considerano i ghermiti doppiogiocati e inquietanti, mentre la tensione con gli elfi è così sottile e inspiegabile che entrambe le razze hanno difficoltà a spiegarla.\nAlleanza e religione: i ghermiti – soprattutto quelli che vivono al di fuori del Piano delle Ombre – venerano una vasta gamma di divinità. Un numero minore di ghermiti malvagi venera i signori del male e della lussuria.\nAvventurieri: I pericoli sempre presenti nello Spazio Oscuro rappresentano un grande pericolo per gli avventurieri ghermiti, ma rappresentano anche un’ottima opportunità. Tuttavia, a causa del loro status servile nello Spazio di Origine, la maggior parte dei ghermiti preferisce intraprendere avventure nello Spazio Materiale, dove spesso si possono trovare maggiori libertà e opportunità per lo scambio tra i due spazi. I ghermiti sono eccellenti ninja, oracoli, ranger, rogue e incantatori.\nNomi maschili: Arim, Drosil, Jegan, Somar, Yetar, Zoka.\nNomi femminili: Acera, Amelisce, Inva, Renza, Zaitherin.",
   "qualities": [
     {
-      "id": "fetchling.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Esterno nativo. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "fetchling.base.2-dexterity-2-charisma-2-wisdom",
+      "name": "+2 Destrezza, +2 Carisma, -2 Saggezza",
+      "description": "I ghermiti sono rapidi e potenti, ma spesso sono anche strani e facilmente distratti da pensieri errati.",
+      "sourceName": "+2 Dexterity, +2 Charisma, -2 Wisdom",
+      "sourceDescription": "Fetchlings are quick and forceful, but often strange and easily distracted by errant thoughts."
     },
     {
-      "id": "fetchling.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "fetchling.base.native-outsider",
+      "name": "Esterno nativo",
+      "description": "Sono esterni con il sottotipo nativo.",
+      "sourceName": "Native Outsider",
+      "sourceDescription": "Fetchlings are outsiders with the native subtype."
     },
     {
-      "id": "fetchling.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "fetchling.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Fetchlings are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "fetchling.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
+      "id": "fetchling.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Fetchlings have a base speed of 30 feet."
     },
     {
-      "id": "fetchling.languages",
+      "id": "fetchling.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "aquan",
-            "auran",
-            "draconic",
-            "ignan",
-            "terran",
-            "dtang",
-            "erutaki",
-            "hallit",
-            "honLa",
-            "hwan",
-            "iobarian",
-            "kelish",
-            "minatan",
-            "minkaian",
-            "osiriani",
-            "polyglot",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "skald",
-            "tien",
-            "varisian",
-            "varki",
-            "vudrani"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "fetchling.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "summonerEidolon",
-          "type": "favoredClassBonus",
-          "name": "Convocatore — +1 resistenza freddo o elettricità all'eidolon, scelta per beneficio; massimo10 ciascuna",
-          "classes": [
-            "summoner"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 resistenza freddo o elettricità all'eidolon, scelta per beneficio; massimo10 ciascuna. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 resistenza freddo o elettricità all'eidolon, scelta per beneficio; massimo10 ciascuna. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "wizardSpell",
-          "type": "favoredClassBonus",
-          "name": "Mago — Aggiungi al libro un incantesimo da mago di illusione(ombra) o descrittore oscurità, livello non superiore al massimo lanciabile",
-          "classes": [
-            "wizard"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "Aggiungi al libro un incantesimo da mago di illusione(ombra) o descrittore oscurità, livello non superiore al massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Aggiungi al libro un incantesimo da mago di illusione(ombra) o descrittore oscurità, livello non superiore al massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleRacialMagic",
-          "type": "favoredClassBonus",
-          "name": "Oracolo — +1 livello effettivo per l'accesso alle capacità magiche razziali",
-          "classes": [
-            "oracle"
-          ],
-          "selectionsPerBenefit": 3,
-          "description": "+1 livello effettivo per l'accesso alle capacità magiche razziali. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per l'accesso alle capacità magiche razziali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererResistance",
-          "type": "favoredClassBonus",
-          "name": "Stregone — +1 resistenza a freddo o elettricità, scelta; massimo10 per tipo",
-          "classes": [
-            "sorcerer"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 resistenza a freddo o elettricità, scelta; massimo10 per tipo. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 resistenza a freddo o elettricità, scelta; massimo10 per tipo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rogueShadowSkills",
-          "type": "favoredClassBonus",
-          "name": "Ladro — Abilità nell'ombra",
-          "classes": [
-            "rogue"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Furtività e Rapidità di Mano in luce fioca/buio.",
-          "effects": [
-            {
-              "id": "stealth",
-              "type": "modifier",
-              "resource": "skill.stealth",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Luce fioca o buio"
-            },
-            {
-              "id": "sleightOfHand",
-              "type": "modifier",
-              "resource": "skill.sleightOfHand",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Luce fioca o buio"
-            }
-          ]
-        },
-        {
-          "id": "rangerShadowPlane",
-          "type": "favoredClassBonus",
-          "name": "Ranger — Piano delle Ombre",
-          "classes": [
-            "ranger"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Percezione e Sopravvivenza sul Piano delle Ombre.",
-          "effects": [
-            {
-              "id": "perception",
-              "type": "modifier",
-              "resource": "skill.perception",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Sul Piano delle Ombre"
-            },
-            {
-              "id": "survival",
-              "type": "modifier",
-              "resource": "skill.survival",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Sul Piano delle Ombre"
-            }
-          ]
-        }
-      ]
+      "description": "I ghermiti iniziano il gioco parlando Comune. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Aquan, Auran, Draconico, D'ziriak (understanding only, cannot speak), Ignan, Terran e any regional human language.",
+      "sourceName": "Languages",
+      "sourceDescription": "Fetchlings begin play speaking Common. Fetchlings with high Intelligence scores can choose from the following bonus languages: Aklo, Aquan, Auran, Draconic, D'ziriak (understanding only, cannot speak), Ignan, Terran, and any regional human language."
     }
   ],
   "standardFeatures": [
     {
-      "id": "fetchling.darkvision",
+      "id": "fetchling.base.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Fetchlings can see in the dark up to 60 feet."
     },
     {
-      "id": "fetchling.lowLightVision",
+      "id": "fetchling.base.low-light-vision",
       "name": "Visione crepuscolare",
-      "description": "Visione crepuscolare",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Distanza visiva raddoppiata in luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Fetchlings can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "fetchling.shadowBlending",
-      "name": "Fondersi con le Ombre",
-      "description": "Fondersi con le Ombre",
-      "effects": [
-        {
-          "id": "shadow",
-          "type": "reminder",
-          "message": "In luce fioca, probabilità di mancare il personaggio50% anziché20%; non concede occultamento totale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "fetchling.shadowResistance",
-      "name": "Resistenze Ombrose",
-      "description": "Resistenze Ombrose",
-      "effects": [
-        {
-          "id": "electricity",
-          "type": "energyResistance",
-          "energy": "electricity",
-          "expression": "5"
-        },
-        {
-          "id": "cold",
-          "type": "energyResistance",
-          "energy": "cold",
-          "expression": "5"
-        }
-      ]
-    },
-    {
-      "id": "fetchling.disguiseSelf",
-      "name": "Capacità Magiche — Camuffare",
-      "description": "Capacità Magiche — Camuffare",
-      "effects": [
-        {
-          "id": "disguise",
-          "type": "reminder",
-          "message": "Camuffare Se Stesso 1/giorno, qualsiasi aspetto umanoide; LI pari ai DV. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "fetchling.shadowWalk",
-      "name": "Capacità Magiche — Camminare",
-      "description": "Capacità Magiche — Camminare",
-      "effects": [
-        {
-          "id": "walk",
-          "type": "reminder",
-          "message": "Dal livello9, Camminare nelle Ombre solo su se stesso 1/giorno; LI pari ai DV. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "fetchling.planeShift",
-      "name": "Capacità Magiche — Spostamento",
-      "description": "Capacità Magiche — Spostamento",
-      "effects": [
-        {
-          "id": "shift",
-          "type": "reminder",
-          "message": "Dal livello13, Spostamento Planare 1/giorno, solo se stesso e fra Materiale/Ombre; LI pari ai DV. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "fetchling.skilled",
+      "id": "fetchling.base.skilled",
       "name": "Abile",
-      "description": "Abile",
-      "effects": [
-        {
-          "id": "planes",
-          "type": "modifier",
-          "resource": "skill.knowledge.planes",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "I ghermiti hanno un bonus razziale di +2 nelle prove di Conoscenze (piani) e nelle prove di Furtività.",
+      "sourceName": "Skilled",
+      "sourceDescription": "Fetchlings have a +2 racial bonus on Knowledge (planes) and Stealth checks."
     },
     {
-      "id": "fetchling.diziriakComprehension",
-      "name": "Comprendere il Diziriak",
-      "description": "Comprendere il Diziriak",
-      "effects": [
-        {
-          "id": "diziriak",
-          "type": "reminder",
-          "message": "Il Diziriak è selezionabile come lingua bonus ma permette solo comprensione, non parlato. La selezione a sola comprensione va gestita manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "fetchling.base.shadow-blending",
+      "name": "Fondersi con le Ombre",
+      "description": "In condizioni di luce fioca, gli attacchi contro un ghermito hanno il 50% di probabilità di mancare il bersaglio anziché il consueto 20%. La capacità aumenta solo tale probabilità e non concede occultamento totale.",
+      "sourceName": "Shadow Blending",
+      "sourceDescription": "Attacks against a fetchling in dim light have a 50% miss chance instead of the normal 20% miss chance. This ability does not grant total concealment; it just increases the miss chance."
+    },
+    {
+      "id": "fetchling.base.shadowy-resistance",
+      "name": "Resistenza alle ombre",
+      "description": "I ghermiti hanno una resistenza fredda pari a 5 e una resistenza all’elettricità pari a 5.",
+      "sourceName": "Shadowy Resistance",
+      "sourceDescription": "Fetchlings have cold resistance 5 and electricity resistance 5."
+    },
+    {
+      "id": "fetchling.base.spell-like-abilities",
+      "name": "Capacità magiche",
+      "description": "Un ghermito può utilizzare la capacità di Camuffare una volta al giorno come capacità magica. È in grado di assumere la forma di qualsiasi creatura umanoide utilizzando questa capacità magica. Quando un ghermito raggiunge il 9° livello di carattere in qualsiasi combinazione di classi, ottiene la capacità di camminare nell’ombra (solo per sé stesso) che può essere utilizzata una volta al giorno. Al 13° livello, ottiene la capacità di spostarsi tra i piani (solo verso il Piano delle Ombre o il Piano Material), che può essere utilizzata una volta al giorno. Il livello dell’incantatore di un ghermito per queste capacità è uguale al suo livello di carattere.",
+      "sourceName": "Spell-Like Abilities",
+      "sourceDescription": "A fetchling can use disguise self once per day as a spell-like ability. He can assume the form of any humanoid creature using this spell-like ability. When a fetchling reaches character 9th level in any combination of classes, he gains shadow walk (self only) as a spell-like ability usable once per day, and at 13th level, he gains plane shift (self only, to the Shadow Plane or the Material Plane only) usable once per day. A fetchling's caster level for these abilities is equal to his character level."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "fetchling.emissary",
+      "id": "fetchling.alternate.umbral-escort",
+      "name": "Scorta d’ombra",
+      "description": "Alcuni ghermiti discendono da viaggiatori talentuosi che vivevano nei luoghi oscuri tra i mondi, e potevano aiutare altri a viaggiare tra i piani. Un ghermito che possiede questo tratto razziale perde la capacità magica di Camuffare, ma le sue capacità magiche legate al camminare nell’ombra e allo spostamento tra i piani non dovrebbero influenzare soltanto lui stesso.",
+      "sourceName": "Umbral Escort",
+      "sourceDescription": "Some fetchlings descend from talented planar travelers who dwelled in the dark places between worlds and could conduct others across the planes. A fetchling with this racial trait loses the disguise self spell-like ability, but his shadow walk and plane shift spell-like abilities need not affect himself only.",
+      "replacementText": "Visione crepuscolare, Capacità magiche",
+      "sourceReplacementText": "Low-Light Vision, Spell-Like Abilities"
+    },
+    {
+      "id": "fetchling.alternate.emissary",
       "name": "Emissario",
-      "description": "1/giorno tira due volte Raggirare o Diplomazia e conserva il migliore. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno tira due volte Raggirare o Diplomazia e conserva il migliore. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "fetchling.shadowBlending"
-      ]
+      "description": "I rari ghermiti eccellono nel ruolo di emissari tra il Piano delle Ombre e il Piano Material. Una volta al giorno, un ghermito può effettuare due tentativi per Raggirare o per il prova di Diplomazia, e scegliere il tentativo più vantaggioso.",
+      "sourceName": "Emissary",
+      "sourceDescription": "Rare fetchlings excel in the role of emissary between the Shadow Plane and the Material Plane. Once per day, such a fetchling can roll twice when making a Bluff or Diplomacy check and take the better roll.",
+      "replacementText": "Fondersi con le Ombre",
+      "sourceReplacementText": "Shadow Blending"
     },
     {
-      "id": "fetchling.worldWalker",
+      "id": "fetchling.alternate.boundary-walker",
+      "name": "Viandante dei confini",
+      "description": "I ghermiti di Absalom e Shadow Absalom si muovono con abilità tra i mondi della luce e dell’ombra. Un ghermito che possiede questo tratto razziale acquisisce una resistenza agli incantesimi pari a 5 + il proprio livello di personaggio, contro incantesimi e capacità magiche che contengono descrizioni legate alla luce o all’ombra, nonché contro incantesimi e capacità magiche appartenenti alla sottoliga “Illusione” (ombra).",
+      "sourceName": "Boundary Walker",
+      "sourceDescription": "Fetchlings of Absalom and Shadow Absalom deftly navigate between the worlds of shadow and light. A fetchling with this racial trait gains spell resistance equal to 5 + his character level against spells and spell-like abilities with the light or shadow descriptors, as well as spells and spell-like abilities of the illusion (shadow) subschool.",
+      "replacementText": "Fondersi con le Ombre, Resistenza alle ombre",
+      "sourceReplacementText": "Shadow Blending, Shadowy Resistance"
+    },
+    {
+      "id": "fetchling.alternate.bound-to-golarion",
+      "name": "Legato a Golarion",
+      "description": "Alcuni ghermiti di Nidale sono provenienti da famiglie che, per paura, hanno sempre evitato il Piano delle Ombre, vivendo per generazioni su Golarion. Di conseguenza, questi ghermiti sono strettamente legati al Piano Materiale. I ghermiti con questo tratto razziale vengono considerati esterni con il sottotipo nativo e umanoidi con il sottotipo umano, per qualsiasi effetto legato alla razza, compresi i requisiti per i talenti e gli incantesimi che influenzano gli umanoidi. Possono sembrare umani senza dover utilizzare l’abilità Camuffare.",
+      "sourceName": "Bound to Golarion",
+      "sourceDescription": "Some Nidalese fetchlings are from families that have fearfully avoided the Shadow Plane, living on Golarion for generations. As a result, these fetchlings are closely tied to the Material Plane. Fetchlings with this racial trait count as outsiders with the native subtype and humanoids with the human subtype for any effect related to race, including feat prerequisites and spells that affect humanoids. They can pass for human without using the Disguise skill.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "fetchling.alternate.deep-shadow-explorer",
+      "name": "Esploratore delle ombre profonde",
+      "description": "I ghermiti che esplorano ampiamente il Piano delle Ombre imparano a affrontare cose spaventose che è meglio non descrivere. I ghermiti dotati di questo tratto razziale ottengono un bonus razziale di +2 in tutti i tiri salvezza contro gli effetti spaventosi.",
+      "sourceName": "Deep Shadow Explorer",
+      "sourceDescription": "Fetchlings who widely explore the Shadow Plane learn to confront fearsome things best left undescribed. Fetchlings with this racial trait gain a +2 racial bonus on all saves against fear effects.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "fetchling.alternate.shadow-agent",
+      "name": "Agente delle ombre",
+      "description": "Le famiglie dei ghermiti in Shadow Absalom e Nidal si guadagnano da vivere lavorando come agenti, diplomatici e spie, intermediari tra gli esseri umani e le forze del Piano dell'Ombra. Ottengono un bonus razziale di +2 nelle prove Raggirare e Diplomazia.",
+      "sourceName": "Shadow Agent",
+      "sourceDescription": "Families of fetchlings in Shadow Absalom and Nidal make their livings serving as agents, diplomats, and spies mediating between humans and the powers of the Plane of Shadow. They gain a +2 racial bonus on Bluff and Diplomacy checks.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "fetchling.alternate.shadow-magic",
+      "name": "Magia delle ombre",
+      "description": "I ghermiti che trascorrono il loro tempo studiando la magia sottile del loro “piano adottivo” ottengono conoscenze arcane sull’uso delle magie oscure. Questi ghermiti ricevono un bonus razziale di +1 sul CD di qualsiasi magia illusione (oscura) che eseguono.",
+      "sourceName": "Shadow Magic",
+      "sourceDescription": "Fetchlings who spend their time studying the subtle magic of their adopted plane gain arcane insights on the use of shadow spells. These fetchlings gain a +1 racial bonus to the DC of any illusion (shadow) spells they cast.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "fetchling.alternate.whispers-from-shadow",
+      "name": "Sussurri dall’ombra",
+      "description": "I ghermiti di Absalom sono noti per le loro abilità nascoste, che si manifestano nelle ombre della città. Un ghermito che possiede questo tratto razziale ottiene un bonus razziale di +4 nelle prove Raggirare, quando racconta una bugia e cerca di convincere l’avversario che ciò che dice è vero.",
+      "sourceName": "Whispers from Shadow",
+      "sourceDescription": "Fetchlings from Absalom are known for wheeling and dealing from the city's shadows. A fetchling with this racial trait gains a +4 racial bonus on Bluff checks when he tells a lie and wants to convince an opponent that what he is saying is true.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
+    },
+    {
+      "id": "fetchling.alternate.world-walker",
       "name": "Giramondo",
-      "description": "Giramondo",
-      "effects": [
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "local",
-          "type": "modifier",
-          "resource": "skill.knowledge.local",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "1"
-        },
-        {
-          "id": "nature",
-          "type": "modifier",
-          "resource": "skill.knowledge.nature",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "1"
-        }
-      ],
-      "replaces": [
-        "fetchling.skilled"
-      ]
+      "description": "I ghermiti che hanno trascorso la maggior parte della loro vita sul Piano Material possono adattarsi meglio ai loro nuovi ambienti. Invece di ottenere un bonus razziale +2 nelle prove di Conoscenze (piani), questi ghermiti ottengono un bonus razziale +1 nelle prove di Conoscenze (natura) e Conoscenze (locali).",
+      "sourceName": "World Walker",
+      "sourceDescription": "Fetchlings who have spent most of their lives on the Material Plane can become more acclimated to their new environments. Instead of gaining a +2 racial bonus on Knowledge (planes) checks, these fetchlings gain a +1 racial bonus on Knowledge (nature) and Knowledge (local) checks.",
+      "replacementText": "Abile",
+      "sourceReplacementText": "Skilled"
     },
     {
-      "id": "fetchling.shadowMagic",
-      "name": "Magia dell'Ombra",
-      "description": "+1 razziale alla CD degli incantesimi di illusione (ombra). Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+1 razziale alla CD degli incantesimi di illusione (ombra). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "fetchling.skilled"
-      ]
-    },
-    {
-      "id": "fetchling.subtleManipulator",
-      "name": "Sottile Manipolatore",
-      "description": "Vuoto di Memoria 1/giorno, LI pari ai DV. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Vuoto di Memoria 1/giorno, LI pari ai DV. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "fetchling.disguiseSelf"
-      ]
-    },
-    {
-      "id": "fetchling.gloomShimmer",
+      "id": "fetchling.alternate.gloom-shimmer",
       "name": "Tenebra Brillante",
-      "description": "Dal livello9, Distorsione 2/giorno; LI pari ai DV. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Dal livello9, Distorsione 2/giorno; LI pari ai DV. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "fetchling.shadowWalk"
-      ]
+      "description": "Alcuni ghermiti possono manipolare l’energia delle ombre per spostarsi da un luogo all’altro, invece di viaggiare tra le ombre. Quando raggiungono il 9° livello, invece di ottenere la capacità magica “Camminare nell’Ombra”, i ghermiti ottengono la capacità magica “Spostamento”, che può essere utilizzata due volte al giorno. Per questa capacità, il livello dell’incantatore del ghermito è uguale al suo totale Dadi Vita.",
+      "sourceName": "Gloom Shimmer",
+      "sourceDescription": "Some fetchlings can manipulate shadowy energy in order to displace their location instead of transporting between shadows. Upon reaching 9th level, instead of gaining shadow walk as a spell-like ability, these fetchlings gain displacement as a spell-like ability usable twice per day. For this ability, a fetchling's caster level is equal to his total Hit Dice.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "fetchling.alternate.nidalese-recluse",
+      "name": "Eremita del Nidal",
+      "description": "Alcuni ghermiti imparano a deviare l’attenzione indesiderata. I ghermiti che possiedono questo tratto razziale possono utilizzare la capacità “Sanctuary” una volta al giorno, come una capacità magica. Quando un ghermito raggiunge il 9° livello in qualsiasi combinazione di classi, ottiene la capacità “Non Detection” (solo per sé stesso), utilizzabile una volta al giorno. Al 13° livello, ottiene la capacità “Veil” (solo per sé stesso), utilizzabile una volta al giorno. Il livello dell’incantatore di un ghermito è pari al suo Dadi Vita totale.",
+      "sourceName": "Nidalese Recluse",
+      "sourceDescription": "Some fetchlings learn how to deflect unwanted attention. Fetchlings with this racial trait can use sanctuary once per day as a spell-like ability. When such a fetchling reaches 9th level in any combination of classes, he gains nondetection (self only) as a spell-like ability usable once per day, and at 13th level, he gains veil (self only) usable once per day. A fetchling's caster level is equal to his total Hit Dice.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "fetchling.alternate.subtle-manipulator",
+      "name": "Sottile Manipolatore",
+      "description": "Al posto di assumere le forme degli altri, alcuni ghermiti sono abili nel distruggere i ricordi delle altre creature. Invece di acquisire la capacità di camuffarsi come una capacità magica, questi ghermiti possono utilizzare la “memoria lacuna” una volta al giorno come capacità magica. Per questa capacità, il livello dell’incantatore del ghermito è uguale al suo totale Dadi Vita.",
+      "sourceName": "Subtle Manipulator",
+      "sourceDescription": "Rather than taking on the forms of others, some fetchling are adept at destroying the memories of other creatures. Instead of gaining disguise self as a spell-like ability, such fetchlings can use memory lapse once per day as a spell-like ability. For this ability, a fetchling's caster level is equal to his total Hit Dice.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "fetchling.alternate.unnerving-gaze",
+      "name": "Sguardo inquietante",
+      "description": "Alcuni ghermiti acquisiscono un attacco visivo inquietante che possono attivare tre volte al giorno, azione standard. Questo attacco influisce su tutte le creature presenti in un raggio di 9 m, che possano vedere. Tutte le creature che incontrano lo sguardo inquietante del ghermito vengono scosse per 1 round (CD = 10 + 1/2 del livello del personaggio del ghermito + il modificatore di Carisma; la volontà può annullare l’effetto). Quando il ghermito raggiunge il 9° livello, il suo sguardo provoca invece lo stordimento delle creature. Quando il ghermito raggiunge il 13° livello, il suo sguardo provoca invece la paralisi delle creature. Lo sguardo inquietante è un effetto mentale che genera paura.",
+      "sourceName": "Unnerving Gaze",
+      "sourceDescription": "Some fetchlings gain an upsetting gaze attack that they can activate three times per day as a standard action, affecting all creatures within a 30-foot cone that can see. All creatures that meet the fetchling's unnerving gaze are shaken for 1 round (DC = 10 + 1/2 the fetchling's character level + her Charisma modifier; Will negates). When the fetchling reaches 9th level, her gaze instead causes creatures to be staggered. When the fetchling reaches 13th level, her gaze instead causes creatures to be stunned. Unnerving gaze is a mind-affecting fear effect.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    }
+  ],
+  "sourceDescription": "Descended from humans trapped on the Shadow Plane, fetchlings are creatures of darkness and light intertwined. Generations of contact with that strange plane and its denizens have made fetchlings a race apart from humanity. While fetchlings acknowledge their origins, they exhibit little physical or cultural resemblance to their ancestors on the Material Plane, and are often insulted when compared to humans. Some members of the race also take offense at the name fetchling, as it was given to them by humans who saw them as little more than fetchers of rare materials from the Shadow Plane. Most fetchlings instead prefer to be called kayal, a word borrowed from Aklo that roughly translates to \"shadow people\" or \"dusk dwellers.\"\nInfused with the essence of the Shadow Plane and possessing human blood commingled with that of the Shadow Plane's natives, fetchlings have developed traits and abilities that complement their native plane's bleak and colorless terrain. Though most fetchlings treat the Shadow Plane as home, they often trade and deal with creatures of the Material Plane. Some fetchlings go so far as to create enclaves on the Material Plane in order to establish alliances and trade routes in areas where the boundary between the two planes is less distinct. These fetchlings often serve as merchants, middlemen, and guides for races on both sides of the planar boundary.\nPhysical Description: Superficially, fetchlings resemble unnaturally lithe-bordering on fragile-humans. Their adopted home has drained their skin and hair of bright colors. Their complexion ranges from stark white to deep black, and includes all the various shades of gray between those two extremes. Their eyes are pupilless and pronounced, and they typically glow a luminescent shade of yellow or greenish yellow, though rare individuals possess blue-green eyes. While their hair tends to be stark white or pale gray, many fetchlings dye their hair black. Some members of higher station or those who dwell on the Material Plane dye their hair with more striking colors, often favoring deep shades of violet, blue, and crimson.\nSociety: Fetchling are adaptable creatures, and as such display no singular preference for moral philosophy or the rule of law. Most mimic the cultural norms and governmental structures of those they live near or the creatures they serve. While fetchlings are arguably the most populous race on the Shadow Plane, they rarely rule over their own kind; most serve as vassals or subjects to the great umbral dragons of their homeland, or the bizarre nihiloi who dwell in the deeper darkness. Above all, fetchlings are survivors. Their tenacity, versatility, and devious pragmatism have helped them survive the harsh environs of the Shadow Plane and plots of the powerful creatures dwelling within it. On the Material Plane, especially if unable to return to their home plane at will, fetchlings tend to cluster in small, insular communities of their own kind, mimicking the cultural norms and political structures of those they trade with.\nRelations: Because of their shared ancestry, fetchlings interact most easily with humans, though they also find kinship with gnomes and other races that were cut off from their home planes or are not native to the Material Plane. Their pragmatism and adaptable nature put them at odds with warlike or destructive races, and when they do have to deal with orcs, goblinoids, or other savage cultures, fetchlings will often play the part of the fawning sycophant, a tactic learned from serving umbral dragons and one they see as key to their race's survival. Strangely, their relationship with dwarves and elves are rather strained. Dwarves find fetchlings duplicitous and creepy, while the tension with elves is so subtle and inexplicable that both races find it difficult to explain.\nAlignment and Religion: Fetchlings - especially those living outside the Shadow Plane - worship a wide variety of gods. A smaller number of evil fetchlings worship demon lords of darkness and lust.\nAdventurers: The Shadow Plane's ever-present hazards pose great danger to fetchling adventurers, but also great opportunity. Because of their servile status on their home plane, however, most fetchlings prefer to adventure on the Material Plane, which often offers more freedom and trading opportunities between the two planes. Fetchlings make excellent ninjas, oracles, rangers, rogues, and summoners.\nMale Names: Arim, Drosil, Jegan, Somar, Yetar, Zoka.\nFemale Names: Acera, Amelisce, Inva, Renza, Zaitherin.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 2",
+    "Advanced Race Guide",
+    "Blood of Shadows",
+    "Agents of Evil"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Aggiungi +1 ai prove per creare Artigianato, al fine di creare veleni; inoltre, aggiungi +1/4 ai punteggi di difficoltà dei veleni creati dall’alchimista.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add +1 to Craft (alchemy) checks to craft poison and +¼ to the DCs of poisons the alchemist creates."
+    },
+    {
+      "name": "Arcanista",
+      "description": "Quando l’arcanista utilizza un incantesimo che crea un’illusione, causando una percentuale del danno o dell’effetto dell’incantesimo contro i non credenti, tale percentuale aumenta di 2% (massimo 100%).",
+      "sourceName": "Arcanist",
+      "sourceDescription": "When the arcanist casts an illusion (shadow) spell that deals a percentage of its damage or effect against nonbelievers, increase this amount by 2% (to a maximum of 100%)."
+    },
+    {
+      "name": "Bardo",
+      "description": "Quando si utilizza il “Disguise Self”, si può ottenere un bonus di +1 per i prove legati al Camuffare.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add a +1 bonus on Disguise checks when using disguise self."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Scegliete un’arma tra le seguenti: qualsiasi arma in grado di tagliare l’avversario. Ogni arma presenta un bonus di +1/2 sui dadi utilizzati per effettuare colpi critici (massimo bonus: +4). Questo bonus non può essere accumulato insieme a “Critical Focus”.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Choose a weapon from the following list: any slashing weapon. Add a +½ bonus on critical hit confirmation rolls with that weapon (maximum bonus +4). This bonus does not stack with Critical Focus."
+    },
+    {
+      "name": "Cacciatore",
+      "description": "Aggiungi il bonus RD 1/magic al compagno animale del cacciatore. Ogni volta che il cacciatore utilizza questo bonus, il valore del RD aumenta di +1/2 (massimo RD 10/magic). Se il cacciatore dovesse sostituire il proprio compagno animale, il nuovo compagno animale otterrà questo bonus RD.",
+      "sourceName": "Hunter",
+      "sourceDescription": "Add DR 1/magic to the hunter's animal companion. Each additional time the hunter selects this benefit, the DR increases by +½ (maximum DR 10/magic). If the hunter ever replaces her animal companion, the new animal companion gains this DR."
+    },
+    {
+      "name": "Inquisitore",
+      "description": "Aggiungere un bonus di +1 alle prove Conoscenze (piani) svolte per identificare le creature.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Add a +1 bonus on Knowledge (planes) checks made to identify creatures."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Per determinare quali delle capacità magiche legate alla razza dell’oracolo possono essere utilizzate, si considera che il livello dell’oracolo sia aumentato di 1/3.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Treat the oracle's level as +⅓ higher for the purposes of determining which of its racial spell-like abilities it can use."
+    },
+    {
+      "name": "Paladino",
+      "description": "Aggiungi un bonus di +1/4 al bonus morale che il paladino conferisce ai compagni durante i tiri salvezza contro gli effetti della paura.",
+      "sourceName": "Paladin",
+      "sourceDescription": "Add a +¼ bonus to the morale bonus the paladin grants on allies' saving throws against fear effects."
+    },
+    {
+      "name": "Predatore",
+      "description": "Aggiungi un bonus di +1/4 per il di schivare al livello di protezione contro il predatore.",
+      "sourceName": "Slayer",
+      "sourceDescription": "Add a +¼ dodge bonus to AC against the slayer's studied target."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiungere +1/2 alla resistenza al freddo o all’elettricità (la resistenza massima per entrambi i tipi è 10).",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add +½ to either cold or electricity resistance (maximum resistance 10 for either type)."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungere 1/2 punto al danno negativo causato dalla canalizzazione dell’energia, nonché dalle magie utilizzate per infliggere danni fisici.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add +½ point to negative energy damage dealt by channeling energy and inflict wounds spells."
+    },
+    {
+      "name": "Druido",
+      "description": "Il compagno animale del druido ottiene una resistenza di 1 contro il freddo o l’elettricità. Ogni volta che questa ricompensa viene scelta, la resistenza del compagno animale a uno di questi tipi di energia aumenta di 1 (massimo 10 per un tipo specifico). Se il druido cambia il proprio compagno animale, il nuovo compagno animale ottiene queste resistenze.",
+      "sourceName": "Druid",
+      "sourceDescription": "The druid's animal companion gains resistance 1 against either cold or electricity. Each time this reward is selected, increase the animal companion's resistance to one of these energy types by 1 (maximum 10 for any one type). If the druid ever replaces her animal companion, the new animal companion gains these resistances."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungere un bonus del 1/2 alle prove di Furtività e Artista della Fuga effettuate in condizioni di scarsa illuminazione o nell’oscurità.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add a +½ bonus on Escape Artist and Stealth checks attempted while in dim light or darkness."
+    },
+    {
+      "name": "Mago",
+      "description": "Aggiungi un incantesimo, proveniente dalla sottodisciplina delle illusioni o con il descriptor “oscurità”, alla libreria degli incantesimi del mago. Questo incantesimo deve avere almeno un livello inferiore rispetto al livello più alto che il mago può lanciare.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Add one spell, either of the illusion (shadow) subschool or with the darkness descriptor, from the wizard spell list to the wizard's spellbook. This spell must be at least one level below the highest spell level the wizard can cast."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungere un bonus di +1/2 ai prove di Percezione e Sopravvivenza svolti nel Piano dell’Ombra.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add a +½ bonus on Perception and Survival checks made on the Plane of Shadow."
+    },
+    {
+      "name": "Magus",
+      "description": "Riserva arcana: +1/4.",
+      "sourceName": "Magus",
+      "sourceDescription": "Add +¼ point to the magus's arcane pool."
+    },
+    {
+      "name": "Pistolero",
+      "description": "Riserva di grinta: +1/4.",
+      "sourceName": "Gunslinger",
+      "sourceDescription": "Add +¼ point to the gunslinger's grit."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Aggiungere +1 alla resistenza sia al freddo che all’elettricità durante lo stato di rabbia (massima resistenza: 15 per entrambi i tipi).",
+      "sourceName": "Barbarian",
+      "sourceDescription": "Add +1 to either cold or electricity resistance while raging (maximum resistance 15 for either type)."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Il convocatore ottiene una resistenza di 1 contro il freddo o l’elettricità. Ogni volta che questa ricompensa viene selezionata, la resistenza del convocatore a uno di questi tipi di energia aumenta di 1 (massimo 10 per un tipo specifico).",
+      "sourceName": "Summoner",
+      "sourceDescription": "The summoner's eidolon gains resistance 1 against either cold or electricity. Each time this reward is selected, increase the eidolon's resistance to one of these energy types by 1 (maximum 10 for any one type)."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi un bonus di +1/2 alle prove di Furtività e Rapidità di Mano svolte in condizioni di scarsa illuminazione o nell’oscurità.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +½ bonus on Stealth and Sleight of Hand checks made while in dim light or darkness."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 20 anni · Classe intuitiva +1d6 · Classe autodidatta +2d6 · Classe addestrata +3d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 20 years · Intuitive +1d6 · Self-Taught +2d6 · Trained +3d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 62 anni · Vecchiaia 93 anni · Età venerabile 125 anni · Età massima 125 + 3d20 anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 62 years · Old 93 years · Venerable 125 years · Maximum Age 125 + 3d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 4 pollici · Peso base 90 libbre · Modificatore 2d6 · Moltiplicatore del peso ×3 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 4 in. · Base Weight 90 lbs. · Modifier 2d6 · Weight Modifier ×3 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 2 pollici · Peso base 80 libbre · Modificatore 2d6 · Moltiplicatore del peso ×3 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 2 in. · Base Weight 80 lbs. · Modifier 2d6 · Weight Modifier ×3 lbs."
     }
   ]
 }

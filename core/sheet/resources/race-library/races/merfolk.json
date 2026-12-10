@@ -1,421 +1,203 @@
 {
   "id": "merfolk",
   "name": "Marinide",
+  "description": "I marinidi sono tra le razze acquatiche più conosciute, ma anche quelle meno comprese. Il folklore è pieno di storie sui marinidi: leggende di bellissimi marinidi che si innamorano degli umani, o di equipaggi di navi salvati da bande amichevoli di questi esseri. Tra gli abitanti della terra, i marinidi sono figure quasi leggendarie, dotati di una bellezza e di una magia impossibili. In realtà, i marinidi sono riservati e propensi a manifestare una forte xenofobia. Valutano la propria privacy molto importante e tendono a reagire con aggressività verso coloro che si avvicinano, piuttosto che con amicizia o affetto. Le comunità dei marinidi proteggono i propri territori con ferocia. Possono allontanare navi e viaggiatori che sembrano non rappresentare una minaccia, ma se i visitatori sembrano ostili, i marinidi attaccano per primi.\nI marinidi hanno il corpo superiore di umanoidi eleganti, con lineamenti delicati e affascinanti. La loro pelle può essere di tonalità scure e calde, come il marrone, tonalità più chiare come il bronzo e l’oro, oppure tonalità molto pallide come il pesca e il bianco. Il corpo inferiore dei marinidi è simile a quello di un grande pesce: presenta una lunga coda dotata di pinne potenti per facilitare la nuotazione. Le scaglie dei marinidi sono iridescenti e di molteplici colori, soprattutto il verde e il blu, tipici del mare. Come molti pesci, i marinidi hanno scaglie più scure sulla schiena e più chiare sul dorso, il che aiuta a nascondere la loro presenza rispetto alle creature presenti nell’acqua sottostante.\nAnche se molti miti riguardo ai marinidi sono falsi, una cosa è certa: la maggior parte dei marinidi sono davvero musicisti eccezionali. I marinidi potrebbero suonare l’arpa o strumenti a fiato, soprattutto quelli trovati su navi distrutte o rubati da comunità costiere… Ma molti marinidi sono anche cantanti esperti. Le loro voci, naturalmente e con facilità, coprono un intervallo che farebbe invidia ai bardi umani… E le loro canzoni si diffondono lontano, sott’acqua o sulla superficie del mare.\nAvventurieri Marinidi: i Marinidi sono una razza isolata e riservata. Anche se a volte collaborano con i non-Marinidi, raramente si fidano completamente di questi alleati. I Marinidi che viaggiano da soli lo fanno spesso perché non hanno più nulla nei loro paesi d’origine.\nI marinidi e i marinidi si scontrano spesso, e si sa che i marinidi riescono a distruggere intere colonie di marinidi, prendendo i pochi sopravvissuti come prigionieri. Un marinidi che riesce a sfuggire a questa sorte può essere lasciato solo nel mondo, con i suoi amici e la sua famiglia morti o catturati. Alcuni di questi sfortunati abbandonano il loro territorio, sopprimendo i dolorosi ricordi, senza curarsi dove i loro viaggi li porteranno. Altri marinidi lasciano le loro case soltanto per proteggere se stessi: per salvare le persone amate catturate dai pirati acquatici, per recuperare oggetti magici per difendere le loro terre, o per cercare una cura per una malattia o una maledizione.\nRaramente, una comunità di marinidi può esiliare un marinidi che ha infranto la fiducia dei suoi vicini. I marinidi esiliati provano una grande vergogna e spesso mentono sui propri origini ai loro compagni di viaggio. Alcuni di questi avventurieri cercano di recuperare il favore della loro comunità, ad esempio compiendo un grande servizio, uccidendo un predatore feroce, o trovando un tesoro perduto da portare con sé.\nSi narrano storie di marinidi esiliati dalla loro comunità, senza alcun motivo, semplicemente a causa della loro mancanza di talento musicale. Alcune tribù di marinidi considerano l’espressione musicale una capacità sacra, un dono degli dèi stessi. Un marinidi che non sa cantare, o che canta male, è considerato maledetto, destinato a portare sfortuna ai propri simili. I marinidi “maledetti” vengono condotti via con gentilezza, ma con fermezza, per permettere loro di trovare la propria strada nel mondo. Molti di loro diventano vagabondi e avventurieri, trascorrendo il loro tempo tra razze che non riconoscono lo stigma che ha causato il loro esilio.",
   "qualities": [
     {
-      "id": "merfolk.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (acquatico). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "merfolk.base.2-dexterity-2-constitution-2-charisma",
+      "name": "+2 Destrezza, +2 Costituzione, +2 Carisma",
+      "description": "I marinidi sono eleganti, robusti e bellissimi.",
+      "sourceName": "+2 Dexterity, +2 Constitution, +2 Charisma",
+      "sourceDescription": "Merfolk are graceful, hale, and beautiful."
     },
     {
-      "id": "merfolk.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
-    },
-    {
-      "id": "merfolk.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "1",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "merfolk.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "merfolk.languages",
+      "id": "merfolk.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "aquan",
-          "type": "languageGrant",
-          "languageId": "aquan"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aboleth",
-            "aklo",
-            "draconic",
-            "elven",
-            "sylvan"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "merfolk.swimSpeed",
-      "name": "Velocità di Nuotare",
-      "description": "Velocità di Nuotare",
-      "effects": [
-        {
-          "id": "swim",
-          "type": "movementGrant",
-          "movementType": "swim",
-          "baseSpeedExpression": "10",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        },
-        {
-          "id": "skillswim",
-          "type": "modifier",
-          "resource": "skill.swim",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Nuoto: prendere 10 anche sotto minaccia; movimento ordinario senza prova; corsa solo in linea retta. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "merfolk.lowLightVision",
-      "name": "Visione Crepuscolare",
-      "description": "Distanza visiva doppia rispetto a un umano con luce scarsa.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Distanza visiva doppia rispetto a un umano con luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "merfolk.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "druidCompanion",
-          "type": "favoredClassBonus",
-          "classes": [
-            "druid"
-          ],
-          "name": "Druido — Compagno",
-          "description": "Druido — Compagno — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 PF al compagno animale; trasferire al sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rangerCompanion",
-          "type": "favoredClassBonus",
-          "classes": [
-            "ranger"
-          ],
-          "name": "Ranger — Compagno",
-          "description": "Ranger — Compagno — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 PF al compagno animale; trasferire al sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererWaterRange",
-          "type": "favoredClassBonus",
-          "classes": [
-            "sorcerer"
-          ],
-          "name": "Stregone — Raggio dell'acqua",
-          "description": "Stregone — Raggio dell'acqua — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 LI soltanto per il raggio degli incantesimi con descrittore acqua. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I marinidi iniziano il gioco parlando Comune e Aquan. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aboleth, Aklo, Draconico, Elfico, Sahuagin e Silvano.",
+      "sourceName": "Languages",
+      "sourceDescription": "Merfolk begin play speaking Common and Aquan. Merfolk with high Intelligence scores can choose from the following bonus languages: Aboleth, Aklo, Draconic, Elven, Sahuagin, and Sylvan."
     }
   ],
   "standardFeatures": [
     {
-      "id": "merfolk.naturalArmor",
-      "name": "Armatura Naturale",
-      "description": "Armatura Naturale",
-      "effects": [
-        {
-          "id": "armorClasssolid",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "2"
-        }
-      ]
+      "id": "merfolk.base.aquatic",
+      "name": "Acquatico",
+      "description": "I marinidi sono creature acquatiche che possono respirare l’acqua. La loro velocità su terraferma è di 1,5 m, ma la velocità di Nuotare è di 15 m. Sono creature anfibie, ma preferiscono non trascorrere lunghi periodi fuori dall’acqua.",
+      "sourceName": "Aquatic",
+      "sourceDescription": "Merfolk are aquatic and can breathe water. Their land speed is 5 feet, but their swim speed is 50 feet. They are amphibious, but prefer not to spend long periods out of the water."
     },
     {
-      "id": "merfolk.amphibious",
-      "name": "Anfibio",
-      "description": "Respira sia in acqua sia nell'aria.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Respira sia in acqua sia nell'aria. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "merfolk.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Merfolk can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "merfolk.legless",
+      "id": "merfolk.base.armor",
+      "name": "Armatura",
+      "description": "Bonus di armatura naturale di +2 alla CA.",
+      "sourceName": "Armor",
+      "sourceDescription": "Merfolk have a +2 natural armor bonus."
+    },
+    {
+      "id": "merfolk.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Merfolk are Medium creatures and have no bonuses or penalties due to their size."
+    },
+    {
+      "id": "merfolk.base.legless",
       "name": "Senza Gambe",
-      "description": "Senza Gambe",
-      "effects": [
-        {
-          "id": "trip",
-          "type": "immunity",
-          "targetId": "trip",
-          "name": "Sbilanciare"
-        }
-      ]
+      "description": "I marinidi non hanno gambe, quindi non possono essere colpiti con degli ostacoli.",
+      "sourceName": "Legless",
+      "sourceDescription": "Merfolk have no legs, and cannot be tripped."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "merfolk.seasinger",
-      "name": "Cantore dei Mari",
-      "description": "Cantore dei Mari",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+2 razziale a Intrattenere (cantare); +1 CD agli incantesimi dipendenti dal linguaggio. Specializzazione e incantesimi da gestire manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "merfolk.lowLightVision"
-      ]
+      "id": "merfolk.alternate.secret-magic",
+      "name": "Magia segreta",
+      "description": "Merfolk a volte manifesta poteri magici che non vogliono spiegare al non-merfolk, conducendo gli studiosi a speculare che la magia proviene dai mecenati eldritch di merfolk. Tali merfolk hanno solo una velocità di nuoto di 12 m, ma aggiungono +1 alla CD di eventuali incantesimi di incantesimo gettano, e se hanno un punteggio di Charisma di 13 o superiore, ottengono la capacità di lanciare le seguenti abilità orto-come: A volontà-speak con gli animali (solo animali acquatici); 1 / giorno-fine a piedi (solo se stessi), spinta idraulica.",
+      "sourceName": "Secret Magic",
+      "sourceDescription": "Merfolk sometimes manifest magical powers they are unwilling to explain to non-merfolk, leading scholars to speculate that the magic originates from the merfolk's rumored eldritch patrons. Such merfolk have only a 40-foot swim speed, but they add +1 to the DC of any enchantment spells they cast, and if they have a Charisma score of 13 or higher, they gain the ability to cast the following spell-like abilities: At will-speak with animals (aquatic animals only); 1/day-fins to feet (self only), hydraulic push.",
+      "replacementText": "Armatura, velocità",
+      "sourceReplacementText": "Armor, Speed"
     },
     {
-      "id": "merfolk.strongtail",
-      "name": "Coda Vigorosa",
-      "description": "Coda Vigorosa",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "3",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        },
-        {
-          "id": "swim",
-          "type": "movementGrant",
-          "movementType": "swim",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        },
-        {
-          "id": "skillswim",
-          "type": "modifier",
-          "resource": "skill.swim",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Nuoto: prendere 10 anche sotto minaccia; movimento ordinario senza prova; corsa solo in linea retta. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "merfolk.baseSpeed",
-        "merfolk.swimSpeed"
-      ]
-    },
-    {
-      "id": "merfolk.darkvision",
+      "id": "merfolk.alternate.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione 18 m; sensibilità alla luce, abbagliato in luce intensa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "merfolk.lowLightVision"
-      ]
+      "description": "Alcuni marinidi preferiscono le profondità al buio rispetto alle acque più poco profonde. I marinidi che possiedono questo tratto razziale acquisiscono la scurovisione, con una portata di 18 m, e anche una sensibilità alla luce.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Some merfolk favor the lightless depths over shallower waters. Merfolk with this racial trait gain darkvision with a range of 60 feet and light sensitivity.",
+      "replacementText": "Visione crepuscolare",
+      "sourceReplacementText": "Low-Light Vision"
+    },
+    {
+      "id": "merfolk.alternate.seasinger",
+      "name": "Cantore dei Mari",
+      "description": "Le bellissime voci dei marinidi sono davvero leggendarie. Uno sciamano ottiene un bonus razziale di +2 per le prove Intrattenere, e un bonus razziale di +1 per le prove legate alla lingua.",
+      "sourceName": "Seasinger",
+      "sourceDescription": "The beautiful voices of the merfolk are legendary. A seasinger gains a +2 racial bonus on Perform (sing) checks and a +1 racial bonus to the save DC of language-dependent spells.",
+      "replacementText": "Visione crepuscolare",
+      "sourceReplacementText": "Low-Light Vision"
+    },
+    {
+      "id": "merfolk.alternate.unexpected-ally",
+      "name": "Alleato inatteso",
+      "description": "I marinidi che possiedono questo tratto razziale ottengono un bonus razziale di +2 nelle prove di Diplomazia, per influenzare l’atteggiamento di un’altra creatura. Inoltre, i marinidi con questo tratto razziale ottengono un bonus razziale di +1 nelle prove per intrattenere un’altra creatura.",
+      "sourceName": "Unexpected Ally",
+      "sourceDescription": "Outsear merfolk have grown to live and cooperate with an ancestral enemy. Merfolk with this racial trait gain a +2 bonus on Diplomacy checks to influence a creature's attitude. In addition, merfolk with this racial trait gain a +1 racial bonus on checks to perform the aid another action.",
+      "replacementText": "Visione crepuscolare",
+      "sourceReplacementText": "Low-Light Vision"
+    },
+    {
+      "id": "merfolk.alternate.strongtail",
+      "name": "Coda Vigorosa",
+      "description": "Alcuni marinidi possiedono code larghe e robuste, che sono più adatte per i viaggi terrestri rispetto alle code tipiche dei marinidi. I marinidi con questo tratto razziale hanno una velocità su terra di 4,5 m e una velocità di Nuotare di 9 m.",
+      "sourceName": "Strongtail",
+      "sourceDescription": "A few merfolk have broad, strong tails that are more suited for land travel than the typical merfolk tail. Merfolk with this racial trait have a land speed of 15 feet and a swim speed of 30 feet.",
+      "replacementText": "Velocità ridotta",
+      "sourceReplacementText": "Slow Speed"
+    }
+  ],
+  "sourceDescription": "Merfolk are among the best known and yet the least understood of the aquatic races. Folklore is filled with stories of merfolk: legends of beautiful merfolk falling in love with humans, or ship crews saved from storms by friendly bands of the creatures. Among land dwellers, merfolk are almostlegendary figures of impossible beauty and magic. In reality, merfolk are secretive and prone to intense xenophobia. They value their privacy and are more likely to react to surfacers with aggression than with friendship or passion. Merfolk communities guard their territories ruthlessly. They may warn away ships and travelers who seem non-threatening or genuinely lost, but if trespassers appear hostile, merfolk attack first.\nMerfolk have the upper bodies of graceful humanoids with fine, delicate features. Their skin can be deep, warm shades of brown, lighter shades of tan and gold, or very pale tones of peach and white. Merfolk have the lower body of a great fish, with a long tail ending in powerful fins to aid with swimming. Merfolk scales are iridescent and grow in many colors, most commonly the green and blue shades of the sea. Like many fish, merfolk have darker scales on their backs and lighter ones on their undersides, which helps mask their presence from creatures below them in the water.\nAlthough many surfacer myths about merfolk are untrue, one bears out: most merfolk are genuinely gifted musicians. Merfolk might experiment with a harp or woodwind, particularly one discovered on a wrecked ship or stolen from a seaside community, but many merfolk are practiced singers. Merfolk voices naturally and lightly span ranges that would make human bards envious, and their songs travel far underwater or across the surface of the sea.\nMerfolk Adventurers: Merfolk are an insular and guarded race. While they might work with non-merfolk on occasion, only rarely do they trust these allies fully. Merfolk who adventure on their own often do so because nothing is left for them in their homes.\nSahuagin and merfolk clash frequently, and sahuagin have been known to destroy entire merfolk colonies, taking the few survivors as prisoners. A merfolk who escapes this fate may be left alone in the world, his friends and family dead or captured. Some of these unfortunates leave their former territory, suppressing their painful memories, and caring little where their travels take them. Other merfolk leave their homes only as a means to protect their own: to rescue loved ones captured by aquatic slavers, to recover powerful magic items to defend their lands, or to seek a cure for a disease or curse.\nOn rare occasions, a merfolk community may exile a merfolk who has broken the trust of his neighbors. Exiled merfolk feel great shame and often lie about their origins to their fellow travelers. Some of these adventurers seek a way to regain the good graces of their community, such as by performing a great service, killing a ferocious predator, or finding a lost treasure to bring home with them.\nRumors exist of merfolk exiled from their community for no reason other than their lack of musical talent. Some merfolk tribes see musical expression as a sacred merfolk ability - a gift from the gods themselves. A merfolk who cannot sing, or one who sings badly, is thought to be cursed, destined to bring ill fortune to their kin. \"Cursed\" merfolk are gently but firmly turned out of their homes and left to make their own way in the world. Many become wanderers and adventurers, spending their time among races who do not recognize the stigma that caused their banishment.",
+  "sources": [
+    "Blood of the Sea",
+    "Inner Sea Races",
+    "Advanced Race Guide",
+    "Pathfinder RPG Bestiary",
+    "Heroes from the Fringe"
+  ],
+  "heritages": [
+    {
+      "name": "Marinidi di Outsea",
+      "description": "La colonia di Outsea è un ambiente davvero bizzarro: un oasi di acqua salata per i marinidi e i sahuagin, situata nei regni delle acque dolci. Secoli fa, una nazione di sahuagin proveniente dal Mar Interno mobilitò una massa d’acqua salata delle dimensioni di una città per attaccare uno stato marinidi situato vicino alla moderna Korvosa. I marinidi vennero a conoscenza di questo piano ambizioso e inviarono un gruppo di soldati per intercettare quella massa d’acqua salata. Le due parti si scontrarono nel Lago Encarthan e alla fine riuscirono a stabilire un accordo, fondando così la colonia di Outsea, che divenne una dimora permanente per entrambi i popoli. In questa battaglia, molti dei maghi che difendevano la fortezza mobile dei sahuagin persero la vita, e le due parti finirono per rimanere isolate, a centinaia di chilometri dal mare. Con riluttanza, i marinidi e i sahuagin collaborarono per evitare la propria estinzione, limitando l’accesso all’acqua dolce con incantesimi e costruendo la colonia di Outsea come luogo permanente di vita. Oggi, Outsea è una città prospera, abitata da ogni tipo di popolo. Secoli di convivenza hanno ridotto l’odio tra marinidi e sahuagin, e ora vivono e lavorano insieme in pace. I marinidi di Outsea possono quindi considerarsi degli alleati inaspettati.",
+      "sourceName": "Outsear Merfolk",
+      "sourceDescription": "The settlement of Outsea is a bizarre environment: a saltwater oasis for merfolk and sahuagin in the freshwater River Kingdoms. Centuries ago, a sahuagin nation from the Inner Sea mobilized a city-sized saltwater bolus for an overland assault on a merfolk state located near modern-day Korvosa. The merfolk learned of this ambitious plan and sent an elite group of soldiers in saltwater tanks to intercept the ocean-bubble. The two sides clashed in Lake Encarthan and eventually worked their way up into what is now the River Kingdoms. In this battle, many of the wizards maintaining the sahuagin's briny mobile fortress perished, and the two sides ended up stranded hundreds of miles from any ocean. Begrudgingly putting aside their grievances, the merfolk and sahuagin worked together to prevent their mutual extinction, holding back the fresh water with spells and building the settlement of Outsea to serve as a permanent home. Now Outsea is a thriving city, home to all kinds of peoples. Centuries of coexistence have worn down the merfolk and sahuagin's hatred for each other, and now they live and work together in peace. Outsear merfolk can take the unexpected ally trait."
+    }
+  ],
+  "favoredClassDescriptions": [
+    {
+      "name": "Bardo",
+      "description": "Il bardo impara 1/6 di una nuova “capolavoro bardico”; il bardo sceglie quel capolavoro soltanto dopo averlo scelto sei volte, e deve soddisfare tutti i requisiti previsti per la sua selezione.",
+      "sourceName": "Bard",
+      "sourceDescription": "The bard learns ⅙ of a new bardic masterpiece; the bard selects the masterpiece once they has made this selection six times and must meet its prerequisites when it is selected."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi agli incantesimi conosciuti un incantesimo della lista da oracolo. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add one spell known from the oracle spell list . This spell must be at least one level below the highest spell level the oracle can cast."
+    },
+    {
+      "name": "Scaldo",
+      "description": "Aggiungi agli incantesimi conosciuti un incantesimo della lista da scaldo. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come scaldo.",
+      "sourceName": "Skald",
+      "sourceDescription": "Add one spell known from the skald spell list . This spell must be at least one level below the highest spell level the skald can cast."
+    },
+    {
+      "name": "Stregone",
+      "description": "Quando si determinano le capacità di qualsiasi incantesimo che contiene la descrizione “acqua”, si aggiunge +1/2 al livello dell’incantatore dello stregone.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add +½ to the sorcerer's caster level when determining the range of any spells with the water descriptor."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi 1 punto ferita al compagno animale. In caso di sostituzione, il bonus passa al nuovo compagno animale.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add +1 hit point to the druid's animal companion. If the druid ever replaces her animal companion, the new animal companion gains these bonus hit points."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungi un bonus del 1/4 alle prove di manovra in combattimento utilizzate per afferrare o far cadere l’avversario.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add a +¼ bonus on combat maneuver checks to grapple or trip."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi +1 al livello dell’incantatore per uno dei suoi incantesimi patronali (con un massimo di +3 per qualsiasi incantesimo).",
+      "sourceName": "Witch",
+      "sourceDescription": "Add +1 to the witch's caster level for one of her patron spells (to a maximum of +3 caster level to any one spell)."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi 1 punto ferita al compagno animale. In caso di sostituzione, il bonus passa al nuovo compagno animale.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +1 hit point to the ranger's animal companion. If the ranger ever replaces his animal companion, the new animal companion gains these bonus hit points."
+    },
+    {
+      "name": "Mesmerista",
+      "description": "Il mesmerista impara 1/4 di un nuovo trucco.",
+      "sourceName": "Mesmerist",
+      "sourceDescription": "The mesmerist learns ¼ of a new trick."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 15 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 15 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 35 anni · Vecchiaia 53 anni · Età venerabile 70 anni · Età massima 70 + 2d20 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 35 years · Old 53 years · Venerable 70 years · Maximum Age 70 + 2d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 10 pollici · Peso base 145 libbre · Modificatore 2d10 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 10 in. · Base Weight 145 lbs. · Modifier 2d10 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 8 pollici · Peso base 135 libbre · Modificatore 2d10 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 8 in. · Base Weight 135 lbs. · Modifier 2d10 · Weight Modifier ×5 lbs."
     }
   ]
 }

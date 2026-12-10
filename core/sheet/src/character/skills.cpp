@@ -183,9 +183,11 @@ namespace golarion
             resourceManager_.registerEnhanceableResource(skillCheckResourceName(abilityType));
         }
         resourceManager_.registerEnhanceableResource(SkillRootResource);
+        resourceManager_.registerEnhanceableResource("untrained.skill.all");
         for (std::string_view category : SkillCategoryResources)
         {
             resourceManager_.registerEnhanceableResource(category, {std::string(SkillRootResource)});
+            resourceManager_.registerEnhanceableResource("untrained." + std::string(category), {"untrained.skill.all"});
         }
         resourceManager_.registerCollectionResource<ArmorCheckPenalty>(ArmorCheckPenaltiesResource, [this](ArmorCheckPenalty penalty)
         {
@@ -590,6 +592,8 @@ namespace golarion
                 throw std::invalid_argument("skill specialization is targeted by class skill grant: " + grantId);
             }
         }
+        resourceManager_.requireRemovableEnhanceableResource(specializationResource);
+        resourceManager_.unregisterEnhanceableResource("untrained." + specializationResource);
         resourceManager_.unregisterEnhanceableResource(specializationResource);
         resourceManager_.unregisterCollectionResource(skillRankGrantsResource(type, normalizedId));
         specializations_.at(type).erase(normalizedId);

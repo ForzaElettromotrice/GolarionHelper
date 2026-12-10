@@ -1,419 +1,175 @@
 {
   "id": "vishkanya",
   "name": "Vishkanya",
+  "description": "I vishkanya sono una razza di umanoidi esotici, dotati di sangue velenoso. Possiedono una bellezza aliena; questi umanoidi graziosi vedono il mondo attraverso occhi di oro lucido, simili a quelli di un serpente. La loro pelle è ricoperta di piccole scaglie, spesso di colore verde chiaro, e talvolta queste scaglie presentano motivi simili a quelli di un serpente. Non è possibile definirli buoni o cattivi, ma poiché parlano con lingue a doppio filo, preferiscono accettare l’oro che gli vengono offerto, lasciando le questioni morali ad altri.\nvishkanya venom\n1d2 danni da Dex} cura1 icon=\"p\">Vishkanya Venom",
   "qualities": [
     {
-      "id": "vishkanya.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (vishkanya). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "vishkanya.base.2-dexterity-2-charisma-2-wisdom",
+      "name": "+2 Destrezza, +2 Carisma, -2 Saggezza",
+      "description": "Vishkanya sono eleganti, ma spesso irrazionali.",
+      "sourceName": "+2 Dexterity, +2 Charisma, -2 Wisdom",
+      "sourceDescription": "Vishkanyas are graceful but often irrational."
     },
     {
-      "id": "vishkanya.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "vishkanya.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Vishkanyas are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "vishkanya.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "vishkanya.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Vishkanyas have a base speed of 30 feet."
     },
     {
-      "id": "vishkanya.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "vishkanya.languages",
+      "id": "vishkanya.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "vishkanya",
-          "type": "languageGrant",
-          "languageId": "vishkanya"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "draconic",
-            "elven",
-            "goblin",
-            "sylvan",
-            "undercommon"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "vishkanya.lowLightVision",
-      "name": "Visione Crepuscolare",
-      "description": "Distanza visiva doppia rispetto a un umano con luce scarsa.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Distanza visiva doppia rispetto a un umano con luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "vishkanya.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "bardPerformance",
-          "type": "favoredClassBonus",
-          "classes": [
-            "bard"
-          ],
-          "name": "Bardo — Esibizione",
-          "description": "Bardo — Esibizione — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 round al giorno di Esibizione Bardica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rogueDefense",
-          "type": "favoredClassBonus",
-          "classes": [
-            "rogue"
-          ],
-          "name": "Ladro — Difesa",
-          "description": "Ladro — Difesa",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "combatManeuverdefensegrapple",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.grapple",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            },
-            {
-              "id": "combatManeuverdefensereposition",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.reposition",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            }
-          ]
-        },
-        {
-          "id": "sorcererBloodline",
-          "type": "favoredClassBonus",
-          "classes": [
-            "sorcerer"
-          ],
-          "name": "Stregone — Stirpe",
-          "description": "Stregone — Stirpe — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un uso/giorno aggiuntivo di un potere di stirpe di 1° livello normalmente utilizzabile 3 + Carisma. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I vishkanya iniziano il gioco parlando Comune e Vishkanya. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Draconico, Elfico, Goblin, Silvano e Sottocomune.",
+      "sourceName": "Languages",
+      "sourceDescription": "Vishkanyas begin play speaking Common and Vishkanya. Vishkanyas with high Intelligence scores can choose from the following bonus languages: Aklo, Draconic, Elven, Goblin, Sylvan, and Undercommon."
     }
   ],
   "standardFeatures": [
     {
-      "id": "vishkanya.weaponFamiliarity",
-      "name": "Familiarità nelle Armi",
-      "description": "Competenza in cerbottana, kukri e shuriken.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Competenza in cerbottana, kukri e shuriken. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "vishkanya.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo vishkanya.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Vishkanyas are humanoids with the vishkanya subtype."
     },
     {
-      "id": "vishkanya.toxic",
-      "name": "Tossico",
-      "description": "Azione veloce su arma, usi/giorno max(1, modificatore Cos); sangue utilizzabile solo se ferito. Veleno: Tempra CD 10 + metà DV + Cos; 1d2 Des/round per 6 round, cura 1 TS.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Azione veloce su arma, usi/giorno max(1, modificatore Cos); sangue utilizzabile solo se ferito. Veleno: Tempra CD 10 + metà DV + Cos; 1d2 Des/round per 6 round, cura 1 TS. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "vishkanya.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Vishkanyas can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "vishkanya.poisonResistance",
-      "name": "Resistenza al Veleno",
-      "description": "Resistenza al Veleno",
-      "effects": [
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "@level",
-          "condition": "Veleno"
-        }
-      ]
-    },
-    {
-      "id": "vishkanya.poisonUse",
-      "name": "Uso dei Veleni",
-      "description": "Nessun rischio di avvelenamento accidentale usando o applicando veleni.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Nessun rischio di avvelenamento accidentale usando o applicando veleni. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "vishkanya.limber",
-      "name": "Flessuoso",
-      "description": "Flessuoso",
-      "effects": [
-        {
-          "id": "skillescapeArtist",
-          "type": "modifier",
-          "resource": "skill.escapeArtist",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "skillstealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "vishkanya.keenSenses",
+      "id": "vishkanya.base.keen-senses",
       "name": "Sensi Acuti",
-      "description": "Sensi Acuti",
-      "effects": [
-        {
-          "id": "skillperception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "Bonus razziale di +2 alle prove di Percezione.",
+      "sourceName": "Keen Senses",
+      "sourceDescription": "Vishkanyas receive a +2 racial bonus on Perception checks."
+    },
+    {
+      "id": "vishkanya.base.limber",
+      "name": "Flessuoso",
+      "description": "Vishkanya riceve un bonus razziale di +2 per le prove di Artista della Fuga e Furtività.",
+      "sourceName": "Limber",
+      "sourceDescription": "Vishkanyas receive a +2 racial bonus on Escape Artist and Stealth checks."
+    },
+    {
+      "id": "vishkanya.base.poison-resistance",
+      "name": "Resistenza al Veleno",
+      "description": "Una vishkanya ha un bonus razziale per i tiri salvezza contro il veleno, pari al numero di Dadi Vita posseduti.",
+      "sourceName": "Poison Resistance",
+      "sourceDescription": "A vishkanya has a racial bonus on saving throws against poison equal to its Hit Dice."
+    },
+    {
+      "id": "vishkanya.base.poison-use",
+      "name": "Uso dei Veleni",
+      "description": "Vishkanya sono esperti nell’uso del veleno e non si avvelenano mai per errore, nemmeno quando utilizzano o applicano il veleno.",
+      "sourceName": "Poison Use",
+      "sourceDescription": "Vishkanyas are skilled in the use of poison and never accidentally poison themselves when using or applying poison."
+    },
+    {
+      "id": "vishkanya.base.toxic",
+      "name": "Tossico",
+      "description": "Ogni giorno, molte volte, pari al modificatore della sua Costituzione (minimo 1/giorno), un vishkanya può avvelenare un’arma che utilizza con la sua saliva o il proprio sangue tossico (l’uso del sangue richiede che il vishkanya si infortuni mentre utilizza questa abilità). L’applicazione del veleno in questo modo è un’azione veloce.",
+      "sourceName": "Toxic",
+      "sourceDescription": "A number of times per day equal to his Constitution modifier (minimum 1/day), a vishkanya can envenom a weapon that he wields with his toxic saliva or blood (using blood requires the vishkanya to be injured when he uses this ability). Applying venom in this way is a swift action."
+    },
+    {
+      "id": "vishkanya.base.weapon-familiarity",
+      "name": "Familiarità nelle Armi",
+      "description": "Vishkanya sono sempre esperti nell’uso di fionde, kukri e shuriken.",
+      "sourceName": "Weapon Familiarity",
+      "sourceDescription": "Vishkanyas are always proficient with blowguns, kukri, and shuriken."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "vishkanya.subtleAppearance",
-      "name": "Aspetto Discreto",
-      "description": "Aspetto Discreto",
-      "effects": [
-        {
-          "id": "skilldisguise",
-          "type": "modifier",
-          "resource": "skill.disguise",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "4",
-          "condition": "Apparire completamente umano"
-        }
-      ],
-      "replaces": [
-        "vishkanya.lowLightVision"
-      ]
+      "id": "vishkanya.alternate.deceptive",
+      "name": "Ingannevole",
+      "description": "I clan di vishkanya, che si guadagnano da vivere rapinando o uccidendo esseri umani, si addestrano a distrarre le loro vittime nei momenti critici. Ottengono un bonus razziale di +2 nelle prove Raggirare.",
+      "sourceName": "Deceptive",
+      "sourceDescription": "Vishkanya clans that make their livings robbing or killing humans train to distract targets at critical moments. They gain a +2 racial bonus on Bluff checks.",
+      "replacementText": "Bonus razziale ad Artista della Fuga",
+      "sourceReplacementText": "Escape Artist Racial Bonus"
     },
     {
-      "id": "vishkanya.sensual",
+      "id": "vishkanya.alternate.sensual",
       "name": "Sensuale",
-      "description": "Sensuale",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+2 a una specializzazione di Intrattenere scelta; scelta aperta e bonus manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "vishkanya.keenSenses"
-      ]
+      "description": "Sei addestrato a attirare l’attenzione su di te. Ottieni un bonus di +2 per qualsiasi abilità legata all’Intrattenere.",
+      "sourceName": "Sensual",
+      "sourceDescription": "You are trained in drawing attention to yourself. You gain a +2 bonus on any one Perform skill.",
+      "replacementText": "Sensi Acuti",
+      "sourceReplacementText": "Keen Senses"
+    },
+    {
+      "id": "vishkanya.alternate.subtle-appearance",
+      "name": "Aspetto Discreto",
+      "description": "Avete occhi normali, simili a quelli degli esseri umani, e la vostra bellezza è più convenzionale. Ottenete un bonus di +4 nel Camuffare per poter apparire completamente umani.",
+      "sourceName": "Subtle Appearance",
+      "sourceDescription": "You have normal (human-like) eyes, and your beauty is more conventional. You gain a +4 bonus on Disguise checks to look fully human.",
+      "replacementText": "Visione crepuscolare",
+      "sourceReplacementText": "Low-Light Vision"
+    }
+  ],
+  "sourceDescription": "Vishkanyas are a race of exotic humanoids with poisonous blood. Possessed of an alien beauty, these graceful humanoids see the world through serpentine eyes of burnished gold. Their supple skin is covered with tiny scales, often of a light green, which are sometimes arrayed in patterns not unlike those of a serpent. They cannot be generalized as good or evil, but since they truly speak with forked tongues, they are content to accept the gold they're offered and leave questions of morality to others.\nVishkanya Venom\n1d2 Dex damage} cure1 icon=\"p\">Vishkanya Venom",
+  "sources": [
+    "Inner Sea Races",
+    "Advanced Race Guide",
+    "Bestiary 3"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Bardo",
+      "description": "Round giornalieri di esibizione bardica: +1.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add +1 to the bard's total number of bardic performance rounds per day."
+    },
+    {
+      "name": "Stregone",
+      "description": "Scegli un potere di stirpe di 1° livello normalmente utilizzabile un numero di volte al giorno pari a 3 + il modificatore di Carisma. Aggiungi +1/2 al numero di usi giornalieri di quel potere.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Select one bloodline power at 1st level that is normally usable a number of times per day equal to 3 + the sorcerer's Charisma modifier. The sorcerer adds +½ to the number of uses per day of that bloodline power."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi +1 al DMC del ladro quando resiste a un tentativo di afferramento o di riposizionamento.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add +1 to the rogue's CMD when resisting a grapple or reposition attempt."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 15 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 15 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 35 anni · Vecchiaia 53 anni · Età venerabile 70 anni · Età massima 70 + 2d20 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 35 years · Old 53 years · Venerable 70 years · Maximum Age 70 + 2d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 3 pollici · Peso base 85 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 3 in. · Base Weight 85 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 1 pollici · Peso base 75 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 1 in. · Base Weight 75 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
     }
   ]
 }

@@ -1,251 +1,101 @@
 {
   "id": "centaur",
   "name": "Centauro",
+  "description": "Il centauro ha il torso abbronzato di un guerriero e il corpo di un cavallo. Profilo razziale del capitolo sulla creazione delle razze dell’Advanced Race Guide (28 PR).",
   "qualities": [
     {
-      "id": "centaur.type",
+      "id": "centaur.base.type",
       "name": "Tipo",
-      "description": "Umanoide mostruoso.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "quadruped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide mostruoso. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Umanoide mostruoso",
+      "sourceName": "Type",
+      "sourceDescription": "Monstrous humanoid"
     },
     {
-      "id": "centaur.size",
+      "id": "centaur.base.size",
       "name": "Taglia",
-      "description": "Grande.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "large"
-        }
-      ]
+      "description": "Taglia Grande",
+      "sourceName": "Size",
+      "sourceDescription": "Large"
     },
     {
-      "id": "centaur.baseSpeed",
-      "name": "Velocità",
-      "description": "15 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "10",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "centaur.base.base-speed",
+      "name": "Velocità base",
+      "description": "Velocità base normale (9 m).",
+      "sourceName": "Base Speed",
+      "sourceDescription": "Normal"
     },
     {
-      "id": "centaur.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "id": "centaur.base.ability-score-modifiers",
+      "name": "Modificatori di caratteristica",
+      "description": "Flessibile (+2 For, +2 Sag)",
+      "sourceName": "Ability Score Modifiers",
+      "sourceDescription": "Flexible (+2 Str, +2 Wis)"
     },
     {
-      "id": "centaur.languages",
+      "id": "centaur.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "elven",
-            "sylvan"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "Linguaggi standard.",
+      "sourceName": "Languages",
+      "sourceDescription": "Standard"
     }
   ],
   "standardFeatures": [
     {
-      "id": "centaur.naturalArmor",
-      "name": "Armatura Naturale",
-      "description": "Armatura Naturale",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "1"
-        }
-      ]
+      "id": "centaur.base.advanced-constitution",
+      "name": "Costituzione avanzata",
+      "description": "Bonus razziale aggiuntivo di +2 alla Costituzione.",
+      "sourceName": "Advanced Constitution",
+      "sourceDescription": "Advanced Constitution (+2)"
     },
     {
-      "id": "centaur.quadruped",
+      "id": "centaur.base.advanced-dexterity",
+      "name": "Destrezza avanzata",
+      "description": "Bonus razziale aggiuntivo di +2 alla Destrezza.",
+      "sourceName": "Advanced Dexterity",
+      "sourceDescription": "Advanced Dexterity (+2)"
+    },
+    {
+      "id": "centaur.base.advanced-strength",
+      "name": "Forza avanzata",
+      "description": "Bonus razziale aggiuntivo di +2 alla Forza.",
+      "sourceName": "Advanced Strength",
+      "sourceDescription": "Advanced Strength (+2)"
+    },
+    {
+      "id": "centaur.base.natural-armor",
+      "name": "Armatura naturale",
+      "description": "Bonus di armatura naturale di +1 alla CA.",
+      "sourceName": "Natural armor",
+      "sourceDescription": "Natural armor. Members of this race gain a +1 natural armor bonus to their Armor Class."
+    },
+    {
+      "id": "centaur.base.fast",
+      "name": "Veloce",
+      "description": "La velocità base aumenta di 3 m.",
+      "sourceName": "Fast",
+      "sourceDescription": "Fast (+10 feet)"
+    },
+    {
+      "id": "centaur.base.darkvision-60-ft",
+      "name": "Scurovisione 18 m",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision 60 ft.",
+      "sourceDescription": "Darkvision 60 ft."
+    },
+    {
+      "id": "centaur.base.quadruped",
       "name": "Quadrupede",
-      "description": "Quadrupede",
-      "effects": [
-        {
-          "id": "trip",
-          "type": "modifier",
-          "resource": "combatManeuver.defense.trip",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        }
-      ]
-    },
-    {
-      "id": "centaur.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Scurovisione 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Quattro zampe e due braccia. Bonus razziale di +4 alla DMC contro i tentativi di sbilanciare e +3 m alla velocità base. Utilizza armi e armature come una creatura di taglia Media.",
+      "sourceName": "Quadruped",
+      "sourceDescription": "Quadruped. Members of this race possess four legs and two arms, granting them a +4 racial bonus to CMD against trip attempts and a +10 foot bonus to their base speed. In addition, members of this race use weapons and armor as if they were Medium (instead of Large)."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "This creature has the sun-bronzed upper body of a seasoned warrior and the lower body of a sleek warhorse. Race Builder: Centaur. 28 RP.",
+  "sources": [
+    "Advanced Race Guide",
+    "Pathfinder RPG Bestiary"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

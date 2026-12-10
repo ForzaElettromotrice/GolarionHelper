@@ -144,7 +144,7 @@ namespace golarion
             for (const Modifier &modifier : modifierSet->modifiers_)
             {
                 if (forSkillRankBudget && modifier.skillRankBudget_ == SkillRankBudgetPolicy::Excluded) continue;
-                if (!modifier.condition().has_value() && modifier.requirementsSatisfied(resourceManager))
+                if (!modifier.condition().has_value() && !resourceManager.bonusExclusionSource(modifier.bonusType()) && modifier.requirementsSatisfied(resourceManager))
                 {
                     permanentModifiers.push_back(ResolvedModifier{
                         .modifier = &modifier,

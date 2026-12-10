@@ -1,595 +1,153 @@
 {
   "id": "samsaran",
   "name": "Samsaran",
+  "description": "I samsaran sono misteriosi umanoidi dalla pelle azzurro pallido e dal sangue limpido come l’acqua di un ruscello. Anche i più giovani portano in sé un’esistenza antica. La loro vita è un ciclo di nascite, morti e rinascite: alla morte ogni samsaran si reincarna in un giovane della propria stirpe. Delle vite precedenti conserva ricordi vaghi. Per carattere e identità, ogni incarnazione è diversa dalla precedente quanto un figlio può esserlo da un genitore.\nI samsaran assomigliano agli esseri umani: hanno capelli scuri e occhi bianchi, privi di pupille o iride. I toni della pelle sono generalmente di colore blu chiaro.",
   "qualities": [
     {
-      "id": "samsaran.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (samsaran). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "samsaran.base.2-intelligence-2-wisdom-2-constitution",
+      "name": "+2 Intelligenza, +2 Saggezza, -2 Costituzione",
+      "description": "I samsaran sono persone perspicaci e determinate, ma hanno corpi fragili.",
+      "sourceName": "+2 Intelligence, +2 Wisdom, -2 Constitution",
+      "sourceDescription": "Samsarans are insightful and strong-minded, but with frail bodies."
     },
     {
-      "id": "samsaran.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "samsaran.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Samsarans are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "samsaran.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "samsaran.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Samsarans have a base speed of 30 feet."
     },
     {
-      "id": "samsaran.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "samsaran.languages",
+      "id": "samsaran.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "samsaran",
-          "type": "languageGrant",
-          "languageId": "samsaran"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "dtang",
-            "erutaki",
-            "hallit",
-            "honLa",
-            "hwan",
-            "iobarian",
-            "kelish",
-            "minatan",
-            "minkaian",
-            "osiriani",
-            "polyglot",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "tien",
-            "varisian",
-            "varki",
-            "vudrani",
-            "common",
-            "abyssal",
-            "aquan",
-            "auran",
-            "celestial",
-            "draconic",
-            "giant",
-            "ignan",
-            "infernal",
-            "nagaji",
-            "tengu",
-            "terran"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "samsaran.lowLightVision",
-      "name": "Visione Crepuscolare",
-      "description": "Distanza visiva doppia rispetto a un umano con luce scarsa.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Distanza visiva doppia rispetto a un umano con luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "samsaran.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "rogueTalent",
-          "type": "favoredClassBonus",
-          "classes": [
-            "rogue"
-          ],
-          "name": "Ladro — Dote",
-          "description": "Ladro — Dote — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 6,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Scegliere una nuova Dote da Ladro. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "wizardSpell",
-          "type": "favoredClassBonus",
-          "classes": [
-            "wizard"
-          ],
-          "name": "Mago — Incantesimo",
-          "description": "Mago — Incantesimo — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un incantesimo da mago al libro, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkDeath",
-          "type": "favoredClassBonus",
-          "classes": [
-            "monk"
-          ],
-          "name": "Monaco — Morte",
-          "description": "Monaco — Morte",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "savingThrowall",
-              "type": "modifier",
-              "resource": "savingThrow.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Resistere ad attacchi mortali"
-            }
-          ]
-        },
-        {
-          "id": "oracleSpell",
-          "type": "favoredClassBonus",
-          "classes": [
-            "oracle"
-          ],
-          "name": "Oracolo — Incantesimo",
-          "description": "Oracolo — Incantesimo — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un incantesimo conosciuto da oracolo, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I samsaran iniziano il gioco parlando Comune e Samsaran. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: any human language, Abissale, Aquan, Auran, Celestiale, Draconico, Gigante, Ignan, Infernale, Nagaji, Tengu e Terran.",
+      "sourceName": "Languages",
+      "sourceDescription": "Samsarans begin play speaking Common and Samsaran. Samsarans with high Intelligence scores can choose from the following bonus languages: any human language, Abyssal, Aquan, Auran, Celestial, Draconic, Giant, Ignan, Infernal, Nagaji, Tengu, and Terran."
     }
   ],
   "standardFeatures": [
     {
-      "id": "samsaran.samsaranMagic",
-      "name": "Magia dei Samsaran",
-      "description": "Con Carisma almeno 11: Comprensione dei Linguaggi, Stabilizzare e Visione della Morte ciascuno 1/giorno, LI pari al livello.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Con Carisma almeno 11: Comprensione dei Linguaggi, Stabilizzare e Visione della Morte ciascuno 1/giorno, LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "samsaran.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo samsaran.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Samsarans are humanoids with the samsaran subtype."
     },
     {
-      "id": "samsaran.shardsOfThePast",
-      "name": "Frammenti del Passato",
-      "description": "Due Conoscenze ricevono +2 e diventano abilità di classe.",
-      "effects": [],
-      "choices": [
-        {
-          "id": "knowledge",
-          "prompt": "Scegli due Conoscenze",
-          "selectionCount": 2,
-          "options": [
-            {
-              "id": "arcana",
-              "name": "Arcane",
-              "effects": [
-                {
-                  "id": "skillknowledgearcana",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.arcana",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgearcanaClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.arcana"
-                }
-              ]
-            },
-            {
-              "id": "dungeoneering",
-              "name": "Dungeon",
-              "effects": [
-                {
-                  "id": "skillknowledgedungeoneering",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.dungeoneering",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgedungeoneeringClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.dungeoneering"
-                }
-              ]
-            },
-            {
-              "id": "engineering",
-              "name": "Ingegneria",
-              "effects": [
-                {
-                  "id": "skillknowledgeengineering",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.engineering",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgeengineeringClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.engineering"
-                }
-              ]
-            },
-            {
-              "id": "geography",
-              "name": "Geografia",
-              "effects": [
-                {
-                  "id": "skillknowledgegeography",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.geography",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgegeographyClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.geography"
-                }
-              ]
-            },
-            {
-              "id": "history",
-              "name": "Storia",
-              "effects": [
-                {
-                  "id": "skillknowledgehistory",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.history",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgehistoryClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.history"
-                }
-              ]
-            },
-            {
-              "id": "local",
-              "name": "Locali",
-              "effects": [
-                {
-                  "id": "skillknowledgelocal",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.local",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgelocalClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.local"
-                }
-              ]
-            },
-            {
-              "id": "nature",
-              "name": "Natura",
-              "effects": [
-                {
-                  "id": "skillknowledgenature",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.nature",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgenatureClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.nature"
-                }
-              ]
-            },
-            {
-              "id": "nobility",
-              "name": "Nobiltà",
-              "effects": [
-                {
-                  "id": "skillknowledgenobility",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.nobility",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgenobilityClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.nobility"
-                }
-              ]
-            },
-            {
-              "id": "planes",
-              "name": "Piani",
-              "effects": [
-                {
-                  "id": "skillknowledgeplanes",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.planes",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgeplanesClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.planes"
-                }
-              ]
-            },
-            {
-              "id": "religion",
-              "name": "Religioni",
-              "effects": [
-                {
-                  "id": "skillknowledgereligion",
-                  "type": "modifier",
-                  "resource": "skill.knowledge.religion",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "racial",
-                  "expression": "2"
-                },
-                {
-                  "id": "skillknowledgereligionClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.knowledge.religion"
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "id": "samsaran.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Samsarans can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "samsaran.lifebound",
+      "id": "samsaran.base.lifebound",
       "name": "Legame Vitale",
-      "description": "Legame Vitale",
-      "effects": [
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Effetti di morte o energia negativa, oppure Tempra per rimuovere livelli negativi"
-        },
-        {
-          "id": "abilityCheckcon",
-          "type": "modifier",
-          "resource": "abilityCheck.con",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Stabilizzarsi con PF negativi"
-        }
-      ]
+      "description": "I samsaran ottengono un bonus razziale di +2 in tutti i tiri salvezza per resistere agli effetti della morte, nei prove contro gli effetti negativi, nelle prove di Tempra per eliminare i livelli negativi, e nelle prove di Costituzione per stabilizzarsi qualora i punti ferita venissero ridotti a livelli negativi.",
+      "sourceName": "Lifebound",
+      "sourceDescription": "Samsarans gain a +2 racial bonus on all saving throws to resist death effects, saving throws against negative energy effects, Fortitude saves to remove negative levels, and Constitution checks to stabilize if reduced to negative hit points."
+    },
+    {
+      "id": "samsaran.base.samsaran-magic",
+      "name": "Magia dei Samsaran",
+      "description": "I samsaran con un Carisma pari o superiore a 11 acquisiscono le seguenti capacità magiche: comprendere lingue 1/ giorno, Deathwatch e Stabilize. Il livello dell’incantatore per questi effetti è uguale al livello caratteriale del samsaran.",
+      "sourceName": "Samsaran Magic",
+      "sourceDescription": "Samsarans with a Charisma score of 11 or higher gain the following spell-like abilities: 1/day-comprehend languages, deathwatch, and stabilize. The caster level for these effects equals the samsaran's character level."
+    },
+    {
+      "id": "samsaran.base.shards-of-the-past",
+      "name": "Frammenti del Passato",
+      "description": "Il samsaran, grazie alle sue vite passate, ottiene bonus razziali su due abilità. Il samsaran sceglie due abilità: ottiene un bonus razziale +2 per entrambe, e queste abilità sono sempre abilità di classe per lei. Una volta effettuata questa scelta, non può essere modificata.",
+      "sourceName": "Shards of the Past",
+      "sourceDescription": "A samsaran's past lives grant her bonuses on two skills. The samsaran chooses two skills - she gains a +2 racial bonus on both, and they are always class skills for her. Once made, this choice can't be altered."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "samsaran.mysticPastLife",
-      "name": "Vita Passata Mistica",
-      "description": "Vita Passata Mistica",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Al 1° livello scegliere 1 + bonus della caratteristica chiave incantesimi dalla lista di un'altra classe dello stesso tipo arcano/divino, aggiungendoli alla propria lista. Quantità fissata al 1° livello; scelte e liste manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "samsaran.shardsOfThePast"
-      ]
+      "id": "samsaran.alternate.mountaineer",
+      "name": "Montanaro",
+      "description": "I samsaran, spesso provenienti da Zi Ha, che vivono nelle montagne, sono immuni alla malattia dovuta all’alta quota. Inoltre, non perdono il bonus di Destrezza quando effettuano prove di Scalare o Acrobazia per attraversare superfici strette o scivolose.",
+      "sourceName": "Mountaineer",
+      "sourceDescription": "Samsarans, often from Zi Ha, who live their lives in the mountains are immune to altitude sickness and do not lose their Dexterity bonus to AC when making Climb checks or Acrobatics checks to cross narrow or slippery surfaces.",
+      "replacementText": "Legame Vitale",
+      "sourceReplacementText": "Lifebound"
+    },
+    {
+      "id": "samsaran.alternate.mystic-past-life-su",
+      "name": "Vita passata mistica (Sop)",
+      "description": "È possibile aggiungere incantesimi appartenenti a un’altra classe di incantazione alla lista degli incantesimi della propria classe attuale. Il numero di incantesimi aggiunti è pari a 1 + il bonus legato alla punteggio di caratteristica della propria classe di incantazione (Saggezza per i preti, ecc.). Gli incantesimi devono appartenere allo stesso tipo (arcano o divino) della classe di incantazione a cui vengono aggiunti. Ad esempio, è possibile aggiungere l’incantesimo “Potenza Divina” alla lista degli incantesimi della propria classe druido, ma non alla lista degli incantesimi della propria classe mago, poiché “Potenza Divina” è un incantesimo divino. Questi incantesimi non devono necessariamente essere incantesimi che si possono lanciare come personaggio di livello 1. Il numero di incantesimi ottenibili grazie a questa abilità è fissato al livello 1. Modifiche alla propria punteggio di caratteristica non influenzano il numero di incantesimi ottenibili.",
+      "sourceName": "Mystic Past Life (Su)",
+      "sourceDescription": "You can add spells from another spellcasting class to the spell list of your current spellcasting class. You add a number of spells equal to 1 + your spellcasting class's key ability score bonus (Wisdom for clerics, and so on). The spells must be the same type (arcane or divine) as the spellcasting class you're adding them to. For example, you could add divine power to your druid class spell list, but not to your wizard class spell list because divine power is a divine spell. These spells do not have to be spells you can cast as a 1st-level character. The number of spells granted by this ability is set at 1st level. Changes to your ability score do not change the number of spells gained.",
+      "replacementText": "Frammenti del Passato",
+      "sourceReplacementText": "Shards of the Past"
+    }
+  ],
+  "sourceDescription": "Mysterious humanoids with pale blue flesh and transparent blood like the waters of a trickling brook, samsarans are ancient creatures even in their youth. A samsaran's life is not a linear progression from birth to death, but rather a circle of birth to death to rebirth. Whenever a samsaran dies, it reincarnates anew as a young samsaran to live a new life. Her past memories remain vague and indistinct - and each new incarnation is as different a creature and personality as a child is to a parent.\nSamsarans appear similar to humans, with dark hair and solid white eyes with no pupils or irises. Skin tones are generally shades of light blue.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 4",
+    "Advanced Race Guide",
+    "Dragon Empires Gazetteer",
+    "Dragon Empires Primer"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi agli incantesimi conosciuti un incantesimo della lista da oracolo. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add one spell known from the oracle spell list . This spell must be at least one level below the highest spell level the oracle can cast."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungi un bonus di +1/2 ai tiri salvezza del monaco per resistere agli attacchi mortali.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add a +½ bonus on the monk's saving throws to resist death attacks."
+    },
+    {
+      "name": "Mago",
+      "description": "Aggiungi al libro degli incantesimi un incantesimo della lista da mago. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come mago.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Add one spell from the wizard spell list to the wizard's spellbook. This spell must be at least one level below the highest spell level the wizard can cast."
+    },
+    {
+      "name": "Ladro",
+      "description": "Ottieni 1/6 di una nuova dote da ladro.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Gain ⅙ of a new rogue talent."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 60 anni · Classe intuitiva +4d6 · Classe autodidatta +6d6 · Classe addestrata +8d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 60 years · Intuitive +4d6 · Self-Taught +6d6 · Trained +8d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 150 anni · Vecchiaia 200 anni · Età venerabile 250 anni · Età massima 250 + 6d% anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 150 years · Old 200 years · Venerable 250 years · Maximum Age 250 + 6d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 4 pollici · Peso base 110 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 4 in. · Base Weight 110 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 6 pollici · Peso base 110 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 6 in. · Base Weight 110 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
     }
   ]
 }

@@ -1,319 +1,72 @@
 {
   "id": "deepOneHybrid",
   "name": "Ibrido Abitatore del Profondo",
+  "description": "Gli ibridi abitatori del profondo nascono dall’unione fra umani e abitatori del profondo. Prediligono la compagnia dei loro simili e si raccolgono in piccoli insediamenti isolati, dove assumono posizioni di comando. Tengono gli umani in soggezione, scoraggiando ogni violazione delle leggi locali. Gli abitatori del profondo sono profondamente religiosi ma celano il loro credo dietro culti più convenzionali, per non destare sospetti tra i visitatori e le comunità vicine.\nGli ibridi abitatori del profondo sono definiti in base ai loro livelli di classe – non possiedono Dadi Vita legati alla razza. Tutti gli ibridi abitatori del profondo possiedono i seguenti tratti razziali.",
   "qualities": [
     {
-      "id": "deepOneHybrid.type",
-      "name": "Tipo",
-      "description": "Umanoide (umano, abitatore del profondo).",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide (umano, abitatore del profondo). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "deepOneHybrid.base.2-constitution-2-wisdom-2-dexterity",
+      "name": "+2 Costituzione, +2 Saggezza, -2 Destrezza",
+      "description": "Gli ibridi abitatori del profondo sono persone robuste e devote, ma tendono ad essere un po’ lenti e goffi nei movimenti.",
+      "sourceName": "+2 Constitution, +2 Wisdom, -2 Dexterity",
+      "sourceDescription": "Deep one hybrids are hearty and devout, but tend to be somewhat slow and awkward in their movements."
     },
     {
-      "id": "deepOneHybrid.size",
-      "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
-    },
-    {
-      "id": "deepOneHybrid.baseSpeed",
-      "name": "Velocità",
-      "description": "6 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "deepOneHybrid.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "deepOneHybrid.languages",
+      "id": "deepOneHybrid.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "aklo",
-          "type": "languageGrant",
-          "languageId": "aklo"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "abyssal",
-            "aquan",
-            "elven",
-            "giant",
-            "gnome",
-            "goblin",
-            "halfling",
-            "dwarven",
-            "orc",
-            "undercommon"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "Gli ibridi abitatori del profondo iniziano il gioco parlando Aklo e Comune. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Abissale, Aquan, Nanico, Elfico, Gigante, Gnomesco, Goblin, Halfling, Orchesco e Sottocomune.",
+      "sourceName": "Languages",
+      "sourceDescription": "Deep One Hybrids begin play speaking Aklo and Common. Deep One Hybrids with high Intelligence scores can choose from the following bonus languages: Abyssal, Aquan, Dwarven, Elven, Giant, Gnome, Goblin, Halfling, Orc, and Undercommon."
     }
   ],
   "standardFeatures": [
     {
-      "id": "deepOneHybrid.naturalArmor",
-      "name": "Armatura Naturale",
-      "description": "Armatura Naturale",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "1"
-        }
-      ]
+      "id": "deepOneHybrid.base.slow",
+      "name": "Lento",
+      "description": "L’ibrido abitatore del profondo ha una velocità base di 6 m, poiché cammina con un passo incerto.",
+      "sourceName": "Slow",
+      "sourceDescription": "A deep one hybrid's base speed is 20 feet, as it walks with a shuffling gait."
     },
     {
-      "id": "deepOneHybrid.swim",
-      "name": "Movimento: nuoto",
-      "description": "Movimento: nuoto",
-      "effects": [
-        {
-          "id": "swim",
-          "type": "movementGrant",
-          "movementType": "swim",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false
-        }
-      ]
+      "id": "deepOneHybrid.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Deep One Hybrids can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "deepOneHybrid.takeToTheWater",
-      "name": "Affinità con l'Acqua",
-      "description": "Affinità con l'Acqua",
-      "effects": [
-        {
-          "id": "swim",
-          "type": "modifier",
-          "resource": "skill.swim",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        },
-        {
-          "id": "initiative",
-          "type": "modifier",
-          "resource": "initiative",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "2",
-          "condition": "Mentre nuota"
-        },
-        {
-          "id": "reflex",
-          "type": "modifier",
-          "resource": "savingThrow.reflex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "2",
-          "condition": "Mentre nuota"
-        },
-        {
-          "id": "breath",
-          "type": "reminder",
-          "message": "Trattiene il respiro dieci volte più a lungo di un umano; applicare manualmente le facoltà del movimento di nuotare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "deepOneHybrid.base.natural-armor",
+      "name": "Armatura naturale",
+      "description": "L’ibrido abitatore del profondo, grazie alla sua pelle spessa e ai tessuti adiposi densi, ottiene un bonus di armatura naturale pari a +1 per il livello di protezione.",
+      "sourceName": "Natural Armor",
+      "sourceDescription": "A deep one hybrid's thick skin and dense fatty tissues grant it a +1 natural armor bonus to AC."
     },
     {
-      "id": "deepOneHybrid.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "deepOneHybrid.base.final-change-su",
+      "name": "Ultima metamorfosi (Sop)",
+      "description": "Un ibrido abitatore del profondo invecchia allo stesso ritmo di un half-orc. Appena 1d12 mesi dopo aver raggiunto l’età matura (60 anni), l’ibrido abitatore del profondo muore in modo doloroso e agónico, per poi trasformarsi nel corpo di un ibrido abitatore del profondo maturo. Questa trasformazione funge da incantesimo di reincarnazione: il nuovo ibrido abitatore del profondo ottiene le seguenti modifiche nei punteggi di caratteristica: +6 Forza, -2 Destrezza, +6 Costituzione.",
+      "sourceName": "Final Change (Su)",
+      "sourceDescription": "A deep one hybrid ages at the same rate as a half-orc. A mere 1d12 months after a deep one hybrid reaches venerable age (at 60 years old), it dies a painful, agonizing death, only to have its body transform into that of a mature deep one. This transformation functions as the reincarnate spell, with the newly formed deep one gaining the following modifications to its physical ability scores: +6 Strength, -2 Dexterity, and +6 Constitution."
     },
     {
-      "id": "deepOneHybrid.finalChange",
-      "name": "Cambiamento Finale",
-      "description": "Cambiamento Finale",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Dopo 1d12 mesi dall'età venerabile (60 anni), morte e trasformazione come Reincarnazione in abitatore del profondo: +6 Forza, −2 Destrezza, +6 Costituzione. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "deepOneHybrid.base.sea-longing-ex",
+      "name": "Richiamo del mare (Str)",
+      "description": "Per ogni 24 ore trascorse a più di 10 miglia dal mare, l’ibrido abitatore del profondo deve superare un tiro salvezza su Volontà con CD 20 o subire 1 punto di risucchio di Saggezza.",
+      "sourceName": "Sea Longing (Ex)",
+      "sourceDescription": "Every 24 hours a deep one hybrid spends in an area more than 10 miles from the sea, it must succeed at a DC 20 Will save or take 1 point of Wisdom drain."
     },
     {
-      "id": "deepOneHybrid.seaLonging",
-      "name": "Richiamo del Mare",
-      "description": "Richiamo del Mare",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Ogni 24 ore trascorse oltre 12 km dal mare: Volontà CD 20 o risucchio di 1 Saggezza. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "deepOneHybrid.base.take-to-the-water-ex",
+      "name": "A proprio agio in acqua (Str)",
+      "description": "Un ibrido abitatore del profondo può trattenere il respiro per 10 volte più a lungo di un essere umano, e guadagna un bonus razziale di +2 nelle prove di Iniziativa e nei Riflessi salvezza mentre Nuotare. Inoltre, ha una velocità di Nuotare di 9 m, e guadagna un bonus razziale di +8 in tutte le prove di Nuotare.",
+      "sourceName": "Take to the Water (Ex)",
+      "sourceDescription": "A deep one hybrid can hold its breath 10 times longer than a human can, and gains a +2 bonus on Initiative checks and Reflex saving throws while swimming. A deep one hybrid has a swim speed of 30 feet, and gains a +8 racial bonus on all Swim checks."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "Deep one hybrids are the spawn of humans and deep ones. They are most comfortable with others of their kind, and typically cluster in small, insular settlements where they can assume positions of authority. They keep any humans within their towns subservient and cowed, making sure those other residents know better than to act against local laws. Though deep ones are devoutly religious, they usually cloak their true beliefs under a facade of more conventional worship, believing that by doing so they can avoid suspicion from visitors and nearby societies.\nDeep one hybrids are defined by their class levels - they don't possess racial Hit Dice. All deep one hybrids have the following racial traits.",
+  "sources": [
+    "Bestiary 5"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

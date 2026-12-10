@@ -156,16 +156,22 @@ int main()
     assert(converted.maxTargets == -1 && converted.effects.size() == 3 && converted.metamagic->spellId == unlimited.id);
 
     GrantedSpells grants(resources, &catalog);
-    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"limited", "Test", definition.id, GrantedSpellUsage::Limited, 2});
+    nested.id = "custom.grantedCasterLevel";
+    catalog.add(nested);
+    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"scaled", "Test", nested.id, "@level + 1", GrantedSpellUsage::AtWill});
+    assert(grants.consume("scaled").maxTargets == level + 1);
+    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"limited", "Test", definition.id, "5", GrantedSpellUsage::Limited, 2});
     assert(grants.consume("limited").maxTargets == 6);
     assert(grants.toView()[0].remaining == 1);
     const auto pool = std::make_shared<UsagePool>(3);
-    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"shared", "Test", broken.id, GrantedSpellUsage::SharedPool, 0, pool, 2});
+    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"shared", "Test", broken.id, "5", GrantedSpellUsage::SharedPool, 0, pool, 2});
     rejects<SpellCastExportError>([&] { grants.consume("shared"); });
     assert(pool->remaining() == 1);
-    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"unlimited", "Test", unlimited.id, GrantedSpellUsage::AtWill});
-    assert(!grants.consume("unlimited").metamagic);
+    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"unlimited", "Test", unlimited.id, "5", GrantedSpellUsage::AtWill});
+    const auto grantCast = grants.consume("unlimited");
+    assert(!grantCast.metamagic && grantCast.casterLevel == 5);
+    assert(spellCastResultToJson(grantCast).at("casterLevel") == 5);
     assert(grants.consume("unlimited").maxTargets == -1);
-    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"constant", "Test", definition.id, GrantedSpellUsage::Constant});
+    resources.addToCollection(GrantedSpells::Resource, GrantedSpellDefinition{"constant", "Test", definition.id, "5", GrantedSpellUsage::Constant});
     rejects([&] { grants.consume("constant"); });
 }

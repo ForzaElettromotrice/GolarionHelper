@@ -218,6 +218,16 @@
               "id": "manual1",
               "type": "reminder",
               "message": "Livello 1 di Cavaliere: verificare e applicare Sfida 1/giorno. https://golarion.altervista.org/wiki/Cavaliere#Sfida_(Str) Ehi, appena hai tempo vedi di correggermi se necessario!"
+            },
+            {
+              "id": "challengeDamage",
+              "type": "modifier",
+              "resource": "damage.melee",
+              "description": "Danni della Sfida",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "@param.bonusDamage",
+              "condition": "Contro il bersaglio della propria Sfida"
             }
           ],
           "choices": [],
@@ -231,6 +241,16 @@
               "id": "manual1",
               "type": "reminder",
               "message": "Livello 4 di Cavaliere: verificare e applicare Sfida 2/giorno. https://golarion.altervista.org/wiki/Cavaliere#Sfida_(Str) Ehi, appena hai tempo vedi di correggermi se necessario!"
+            },
+            {
+              "id": "challengeDamage",
+              "type": "modifier",
+              "resource": "damage.melee",
+              "description": "Danni della Sfida",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "@param.bonusDamage",
+              "condition": "Contro il bersaglio della propria Sfida"
             }
           ],
           "choices": [],
@@ -246,6 +266,16 @@
               "id": "manual1",
               "type": "reminder",
               "message": "Livello 7 di Cavaliere: verificare e applicare Sfida 3/giorno. https://golarion.altervista.org/wiki/Cavaliere#Sfida_(Str) Ehi, appena hai tempo vedi di correggermi se necessario!"
+            },
+            {
+              "id": "challengeDamage",
+              "type": "modifier",
+              "resource": "damage.melee",
+              "description": "Danni della Sfida",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "@param.bonusDamage",
+              "condition": "Contro il bersaglio della propria Sfida"
             }
           ],
           "choices": [],
@@ -261,6 +291,16 @@
               "id": "manual1",
               "type": "reminder",
               "message": "Livello 10 di Cavaliere: verificare e applicare Sfida 4/giorno. https://golarion.altervista.org/wiki/Cavaliere#Sfida_(Str) Ehi, appena hai tempo vedi di correggermi se necessario!"
+            },
+            {
+              "id": "challengeDamage",
+              "type": "modifier",
+              "resource": "damage.melee",
+              "description": "Danni della Sfida",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "@param.bonusDamage",
+              "condition": "Contro il bersaglio della propria Sfida"
             }
           ],
           "choices": [],
@@ -276,6 +316,16 @@
               "id": "manual1",
               "type": "reminder",
               "message": "Livello 13 di Cavaliere: verificare e applicare Sfida 5/giorno. https://golarion.altervista.org/wiki/Cavaliere#Sfida_(Str) Ehi, appena hai tempo vedi di correggermi se necessario!"
+            },
+            {
+              "id": "challengeDamage",
+              "type": "modifier",
+              "resource": "damage.melee",
+              "description": "Danni della Sfida",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "@param.bonusDamage",
+              "condition": "Contro il bersaglio della propria Sfida"
             }
           ],
           "choices": [],
@@ -291,6 +341,16 @@
               "id": "manual1",
               "type": "reminder",
               "message": "Livello 16 di Cavaliere: verificare e applicare Sfida 6/giorno. https://golarion.altervista.org/wiki/Cavaliere#Sfida_(Str) Ehi, appena hai tempo vedi di correggermi se necessario!"
+            },
+            {
+              "id": "challengeDamage",
+              "type": "modifier",
+              "resource": "damage.melee",
+              "description": "Danni della Sfida",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "@param.bonusDamage",
+              "condition": "Contro il bersaglio della propria Sfida"
             }
           ],
           "choices": [],
@@ -306,12 +366,29 @@
               "id": "manual1",
               "type": "reminder",
               "message": "Livello 19 di Cavaliere: verificare e applicare Sfida 7/giorno. https://golarion.altervista.org/wiki/Cavaliere#Sfida_(Str) Ehi, appena hai tempo vedi di correggermi se necessario!"
+            },
+            {
+              "id": "challengeDamage",
+              "type": "modifier",
+              "resource": "damage.melee",
+              "description": "Danni della Sfida",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "@param.bonusDamage",
+              "condition": "Contro il bersaglio della propria Sfida"
             }
           ],
           "choices": [],
           "replaces": [
             "cavalier.feature.067ea5831062.level16"
           ]
+        }
+      ],
+      "parameters": [
+        {
+          "id": "bonusDamage",
+          "name": "Danni della Sfida",
+          "baseExpression": "@classLevel"
         }
       ]
     },

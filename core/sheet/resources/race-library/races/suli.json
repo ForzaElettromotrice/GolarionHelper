@@ -1,515 +1,155 @@
 {
   "id": "suli",
   "name": "Suli",
+  "description": "Suli o suli-jann sono i discendenti di mortali e jann. Manifestano il proprio patrimonio ultraterreno durante l’adolescenza, o quando vengono risvegliati da un incontro con un genio. Forti e attraenti, questi individui dinamici possono attivare energie elementari per migliorare le proprie capacità di combattimento. Né geni né completamente umani, i suli-jann si trovano in due mondi diversi e spesso si sentono come se non appartenessero a nessuno dei due mondi.",
   "qualities": [
     {
-      "id": "suli.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Esterno (nativo). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "suli.base.2-strength-2-charisma-2-intelligence",
+      "name": "+2 Forza, +2 Carisma, -2 Intelligenza",
+      "description": "I suli sono uomini robusti e affascinanti, ma anche piuttosto stupidi.",
+      "sourceName": "+2 Strength, +2 Charisma, -2 Intelligence",
+      "sourceDescription": "Sulis are brawny and charming, but slow-witted."
     },
     {
-      "id": "suli.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "suli.base.native-outsider",
+      "name": "Esterno nativo",
+      "description": "Sono esterni con il sottotipo nativo.",
+      "sourceName": "Native Outsider",
+      "sourceDescription": "Sulis are outsiders with the native subtype."
     },
     {
-      "id": "suli.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "suli.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Sulis are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "suli.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "id": "suli.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Sulis have a base speed of 30 feet."
     },
     {
-      "id": "suli.languages",
+      "id": "suli.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aquan",
-            "auran",
-            "draconic",
-            "ignan",
-            "terran"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ],
-      "choices": [
-        {
-          "id": "elemental",
-          "prompt": "Scegli la lingua elementale iniziale",
-          "selectionCount": 1,
-          "options": [
-            {
-              "id": "aquan",
-              "name": "Aquan",
-              "effects": [
-                {
-                  "id": "language",
-                  "type": "languageGrant",
-                  "languageId": "aquan"
-                }
-              ]
-            },
-            {
-              "id": "auran",
-              "name": "Auran",
-              "effects": [
-                {
-                  "id": "language",
-                  "type": "languageGrant",
-                  "languageId": "auran"
-                }
-              ]
-            },
-            {
-              "id": "ignan",
-              "name": "Ignan",
-              "effects": [
-                {
-                  "id": "language",
-                  "type": "languageGrant",
-                  "languageId": "ignan"
-                }
-              ]
-            },
-            {
-              "id": "terran",
-              "name": "Terran",
-              "effects": [
-                {
-                  "id": "language",
-                  "type": "languageGrant",
-                  "languageId": "terran"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "suli.darkvision",
-      "name": "Scurovisione",
-      "description": "Scurovisione 18 m.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "suli.lowLightVision",
-      "name": "Visione Crepuscolare",
-      "description": "Distanza visiva doppia rispetto a un umano con luce scarsa.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Distanza visiva doppia rispetto a un umano con luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "suli.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "magusPool",
-          "type": "favoredClassBonus",
-          "classes": [
-            "magus"
-          ],
-          "name": "Magus — Riserva Arcana",
-          "description": "Magus — Riserva Arcana — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 punto alla riserva arcana. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkAssault",
-          "type": "favoredClassBonus",
-          "classes": [
-            "monk"
-          ],
-          "name": "Monaco — Assalto Elementale",
-          "description": "Monaco — Assalto Elementale — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 danno con Assalto Elementale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rangerResistance",
-          "type": "favoredClassBonus",
-          "classes": [
-            "ranger"
-          ],
-          "name": "Ranger — Resistenza",
-          "description": "Ranger — Resistenza — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Scegli acido, elettricità, freddo o fuoco e aumenta di 1 la resistenza: scelta per livello e applicazione manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I suli iniziano il gioco parlando Comune e one elemental language (Aquan, Auran, Ignan, o Terran). Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aquan, Auran, Draconico, Ignan e Terran.",
+      "sourceName": "Languages",
+      "sourceDescription": "Sulis begin play speaking Common and one elemental language (Aquan, Auran, Ignan, or Terran). Sulis with high Intelligence scores can choose from the following bonus languages: Aquan, Auran, Draconic, Ignan, and Terran."
     }
   ],
   "standardFeatures": [
     {
-      "id": "suli.elementalAssault",
-      "name": "Assalto Elementale",
-      "description": "1/giorno, azione veloce: +1d6 acido/elettricità/freddo/fuoco a colpi di braccia/mani o armi impugnate per livello round. Terminabile con azione gratuita; attivazione e danni manuali.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno, azione veloce: +1d6 acido/elettricità/freddo/fuoco a colpi di braccia/mani o armi impugnate per livello round. Terminabile con azione gratuita; attivazione e danni manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "suli.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Sulis can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "suli.energyResistance",
-      "name": "Resistenza all'Energia",
-      "description": "Resistenza all'Energia",
-      "effects": [
-        {
-          "id": "acid",
-          "type": "energyResistance",
-          "energy": "acid",
-          "expression": "5",
-          "tags": [
-            "racial"
-          ]
-        },
-        {
-          "id": "electricity",
-          "type": "energyResistance",
-          "energy": "electricity",
-          "expression": "5",
-          "tags": [
-            "racial"
-          ]
-        },
-        {
-          "id": "cold",
-          "type": "energyResistance",
-          "energy": "cold",
-          "expression": "5",
-          "tags": [
-            "racial"
-          ]
-        },
-        {
-          "id": "fire",
-          "type": "energyResistance",
-          "energy": "fire",
-          "expression": "5",
-          "tags": [
-            "racial"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "suli.negotiator",
+      "id": "suli.base.negotiator",
       "name": "Negoziatore",
-      "description": "Negoziatore",
-      "effects": [
-        {
-          "id": "skilldiplomacy",
-          "type": "modifier",
-          "resource": "skill.diplomacy",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "skillsenseMotive",
-          "type": "modifier",
-          "resource": "skill.senseMotive",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "I suli sono negoziatori molto abili, e ottengono un bonus razziale di +2 nelle prove di Diplomazia e Intuizione.",
+      "sourceName": "Negotiator",
+      "sourceDescription": "Sulis are keen negotiators, and gain a +2 racial bonus on Diplomacy and Sense Motive checks."
+    },
+    {
+      "id": "suli.base.elemental-assault",
+      "name": "Assalto Elementale",
+      "description": "Una volta al giorno, come azione veloce, la suli può avvolgere le proprie braccia in acido, freddo, elettricità o fuoco. Questo effetto dura per 1 turno per ogni livello e può essere disattivato come azione gratuita. I colpi non armati con le braccia o le mani (o gli attacchi con le armi tenute in quelle mani) causano danni pari a +1d6 punti, di tipo energetico appropriato.",
+      "sourceName": "Elemental Assault",
+      "sourceDescription": "Once per day as a swift action, a suli can shroud her arms in acid, cold, electricity, or fire. This effect lasts for 1 round per level and can be dismissed as a free action. Unarmed strikes with her arms or hands (or attacks with weapons held in those hands) deal +1d6 points of damage of the appropriate energy type."
+    },
+    {
+      "id": "suli.base.energy-resistance",
+      "name": "Resistenza all'Energia",
+      "description": "Sulis hanno resistenza all'acido 5, freddo 5, elettricità 5, e fuoco 5.",
+      "sourceName": "Energy Resistance",
+      "sourceDescription": "Sulis have resistance to acid 5, cold 5, electricity 5, and fire 5."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "suli.energyStrike",
-      "name": "Colpo Energetico",
-      "description": "Colpo Energetico",
-      "effects": [],
-      "replaces": [
-        "suli.elementalAssault",
-        "suli.energyResistance"
-      ],
-      "choices": [
-        {
-          "id": "energy",
-          "prompt": "Scegli l'energia",
-          "selectionCount": 1,
-          "options": [
-            {
-              "id": "acid",
-              "name": "Acido",
-              "effects": [
-                {
-                  "id": "acid",
-                  "type": "energyResistance",
-                  "energy": "acid",
-                  "expression": "5",
-                  "tags": [
-                    "racial"
-                  ]
-                },
-                {
-                  "id": "manual",
-                  "type": "reminder",
-                  "message": "Assalto Elementale soltanto di questa energia: 1/giorno, veloce, livello round. Durante Assalto Elementale, 1,5 m/round di terreno difficile di terra/pietra contano normali, anche per il passo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-                }
-              ]
-            },
-            {
-              "id": "electricity",
-              "name": "Elettricità",
-              "effects": [
-                {
-                  "id": "electricity",
-                  "type": "energyResistance",
-                  "energy": "electricity",
-                  "expression": "5",
-                  "tags": [
-                    "racial"
-                  ]
-                },
-                {
-                  "id": "manual",
-                  "type": "reminder",
-                  "message": "Assalto Elementale soltanto di questa energia: 1/giorno, veloce, livello round. Durante Assalto Elementale, 1/round come immediata infliggi 1d6 elettricità a chi tocchi o colpisce con naturale, senz'armi o arma metallica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-                }
-              ]
-            },
-            {
-              "id": "cold",
-              "name": "Freddo",
-              "effects": [
-                {
-                  "id": "cold",
-                  "type": "energyResistance",
-                  "energy": "cold",
-                  "expression": "5",
-                  "tags": [
-                    "racial"
-                  ]
-                },
-                {
-                  "id": "manual",
-                  "type": "reminder",
-                  "message": "Assalto Elementale soltanto di questa energia: 1/giorno, veloce, livello round. Durante Assalto Elementale cammini sui liquidi acquosi su ghiaccio temporaneo che sostiene solo te e ciò che trasporti. Ehi, appena hai tempo vedi di correggermi se necessario!"
-                }
-              ]
-            },
-            {
-              "id": "fire",
-              "name": "Fuoco",
-              "effects": [
-                {
-                  "id": "fire",
-                  "type": "energyResistance",
-                  "energy": "fire",
-                  "expression": "5",
-                  "tags": [
-                    "racial"
-                  ]
-                },
-                {
-                  "id": "manual",
-                  "type": "reminder",
-                  "message": "Assalto Elementale soltanto di questa energia: 1/giorno, veloce, livello round. Durante Assalto Elementale puoi sostituire il danno in mischia con contatto a distanza da 1d6 fuoco, incremento 3 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "id": "suli.alternate.energy-strike-su",
+      "name": "Colpo energetico (Sop)",
+      "description": "Il suli con questo tratto razziale ha un legame più stretto con uno tipo di energia rispetto ai tre tipi di energia utilizzati dagli altri suli. È necessario scegliere uno tipo di energia: acido, freddo, elettricità o fuoco. La capacità di attacco elementale del suli può causare danni solo di questo tipo di energia. Il suli presenta una resistenza pari a 5 rispetto a questo tipo di energia, e nessuna resistenza razziale rispetto agli altri tre tipi di energia. Durante l’attività di attacco elementale, il suli acquisisce una capacità aggiuntiva basata sul tipo di energia scelto.\nEarthfoot (acido): Ogni volta che la suli si muove attraverso terreni difficili costituiti da terra e pietre (macerie, fango, sabbia, ecc.), può attraversare 1,5 m di quel terreno difficile in ogni round, come se fosse un terreno normale. Questo permette alla suli di compiere un passo di 1,5 m in quel terreno difficile. Altri tipi di terreni difficili (ghiaccio, ostacoli, vegetazione, ecc.) influenzano normalmente la suli.\nFirehand (fuoco): invece di causare danni a un attacco ravvicinato, la suli può lanciare un pezzo delle fiamme prodotte dal suo braccio, come se si trattasse di un’arma lanciata. La suli effettua un attacco a distanza; se l’attacco colpisce il bersaglio, quest’ultimo subisce 1d6 di danno da fuoco. Le fiamme hanno un raggio di azione di 3 m.\nIcewalk (freddo): La suli può camminare su liquidi basati sul ghiaccio, proprio come se utilizzasse l’equilibrio sul ghiaccio. Tuttavia, invece di fluttuare sopra la superficie, crea uno strato temporaneo di ghiaccio che la sostiene; questo strato si scioglie immediatamente non appena la suli si allontana. Questo ghiaccio non è scivoloso per la suli e non influisce sul suo equilibrio o sulla sua velocità. Tuttavia, altri esseri viventi non possono viaggiare su questo ghiaccio. La suli, invece, può trasportare un essere vivente mentre si muove.\nShockshield (elettricità): Una volta al turno, attraverso un’azione immediata, suli può colpire una creatura che la tocca o la attacca con un attacco naturale, un colpo disarmato o un’arma da combattimento a distanza, causando al nemico 1d6 di danno dovuto all’elettricità.\nQuesto tratto razziale, in altre circostanze, funziona in modo simile all’attacco elementare.",
+      "sourceName": "Energy Strike (Su)",
+      "sourceDescription": "A suli with this racial trait has a stronger connection to one energy type than to the other three used by sulis. Choose one energy type: acid, cold, electricity, or fire. The suli's elemental assault ability can only deal energy damage of this type. The suli has resistance 5 to this energy type and no racial resistance to the other three types. While her elemental assault is active, the suli gains an additional ability based on the chosen energy type.\nEarthfoot (acid): Whenever the suli moves through difficult terrain related to earth and stone (rubble, mud, sand, and so on), she may move through 5 feet of that difficult terrain each round as if it were normal terrain. This allows the suli to take a 5-foot step into that difficult terrain. Other kinds of difficult terrain (ice, caltrops, foliage, and so on) affect the suli normally.\nFirehand (fire): Instead of adding damage to a melee attack, the suli may hurl a piece of her arm-flames as if it were a thrown weapon. The suli makes a ranged touch attack; if the attack hits, the target takes 1d6 points of fire damage. The flames have a range increment of 10 feet.\nIcewalk (cold): The suli can walk on water-based liquids as if using water walk, except instead of hovering above the surface, she creates a temporary layer of ice that supports her and immediately melts once she moves away from it. This ice is not slippery to the suli and does not affect her balance or speed, though other ice affects her normally. Other creatures cannot travel on this ice, but the suli may carry a creature while moving.\nShockshield (electricity): Once per round as an immediate action, the suli can shock a creature that touches or attacks her with a natural attack, unarmed strike, or metal melee weapon, dealing 1d6 points of electricity damage to the creature.\nThis racial trait otherwise works like and replaces elemental assault.",
+      "replacementText": "Assalto Elementale",
+      "sourceReplacementText": "Elemental Assault"
+    },
+    {
+      "id": "suli.alternate.trusted-mediator",
+      "name": "Mediatore fidato",
+      "description": "I suli sono famosi a Thuvia e in tutto il mondo per essere mediatori imparziali. Imparano anche a nascondere la loro mente, per evitare che la magia possa influenzare le loro decisioni. Ottengono un bonus razziale di +2 nei tiri salvezza contro gli effetti che influenzano la mente.",
+      "sourceName": "Trusted Mediator",
+      "sourceDescription": "Sulis are renowned in Thuvia and beyond as impartial mediators, and they learn to shroud their minds to prevent magic from tampering with their judgments. They gain a +2 racial bonus on saving throws against mind-affecting effects.",
+      "replacementText": "Resistenza all'Energia, Visione crepuscolare",
+      "sourceReplacementText": "Energy Resistance, Low-Light Vision"
+    },
+    {
+      "id": "suli.alternate.mostly-human",
+      "name": "Quasi umano",
+      "description": "Qualche ifrit, oreada, suli, silfi e undina ha un aspetto molto simile a quello dei loro antenati umani; in realtà, potrebbero nemmeno rendersi conto della propria vera natura. Questi geniekin sembrano essere esseri umani, ad eccezione di alcune caratteristiche minori come il colore degli occhi, e vengono considerati umanoidi sia per gli scopi legati all’aspetto fisico che per quelli legati all’appartenenza a una razza esterna (come nei casi in cui vengono utilizzati incantesimi che influenzano l’aspetto fisico degli umanoidi, come “charm person” o “enlarge person”). Questi geniekin non acquisiscono automaticamente la lingua elementale associata alla loro razza (ma possono scegliere quella come lingua bonus se la loro Intelligenza è sufficientemente alta).",
+      "sourceName": "Mostly Human",
+      "sourceDescription": "A few ifrits, oreads, sulis, sylphs, and undines have appearances much closer to those of their human ancestors; in fact, they may not even realize their true race. Such geniekin appear to be human, save perhaps minor features like unusual eye color, and they count as humanoid (human) as well as outsider (native) for all purposes (such as humanoid-affecting spells such as charm person or enlarge person). These geniekin do not automatically gain their associated elemental language (but may select it as a bonus language if their Intelligence is high enough).",
+      "replacementText": "Linguaggi, sottotipo, tipo",
+      "sourceReplacementText": "Languages, Subtype, Type"
+    }
+  ],
+  "sourceDescription": "Sulis, or suli-jann, are the descendents of mortals and jann. They manifest their otherworldly heritage in adolescence, or when awakened by an encounter with a genie. Strong and attractive, these dynamic individuals can call forth elemental energies to augment their prowess in combat. Neither genie nor quite human, sulis stand in two worlds and often feel as if they don't belong to either.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 3",
+    "Qadira, Gateway to the East",
+    "Advanced Race Guide"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Monaco",
+      "description": "Aggiunge 1/2 punto di danno all’attacco elementare.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add +½ point of damage to elemental assault."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungere +1 alla resistenza all’acido, al freddo, all’elettricità o al fuoco.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +1 to acid, cold, electricity, or fire resistance."
+    },
+    {
+      "name": "Magus",
+      "description": "Riserva arcana: +1/4.",
+      "sourceName": "Magus",
+      "sourceDescription": "Add +¼ point to the magus's arcane pool."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 15 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 15 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 35 anni · Vecchiaia 53 anni · Età venerabile 70 anni · Età massima 70 + 2d20 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 35 years · Old 53 years · Venerable 70 years · Maximum Age 70 + 2d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 4 piedi 10 pollici · Peso base 120 libbre · Modificatore 2d10 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 4 ft. 10 in. · Base Weight 120 lbs. · Modifier 2d10 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 4 piedi 5 pollici · Peso base 85 libbre · Modificatore 2d10 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 4 ft. 5 in. · Base Weight 85 lbs. · Modifier 2d10 · Weight Modifier ×5 lbs."
     }
   ]
 }

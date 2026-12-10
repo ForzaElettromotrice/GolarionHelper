@@ -1,225 +1,156 @@
 {
   "id": "wyrwood",
   "name": "Wyrwood",
+  "description": "Anche se è chiaramente una creatura fatta di legno, questa piccola e agile creatura si muove con fluidità e intenzionalità.\nQuesta razza relativamente giovane fu creata da una cospirazione di maghi che avevano bisogno di servitori abili e veloci per svolgere i loro compiti sporchi. Questa cospirazione era interessata alla creazione di macchine magiche, quindi costruirono strumenti piccoli, agili e intelligenti. Col tempo, la cospirazione andò troppo oltre e creò dei servitori con libero arbitrio… I primi wyrwood iniziarono a chiedersi perché fossero coinvolti nelle piccole intrighe dei loro padroni. Quando i maghi costrinsero i wyrwood a combattere tra loro, in sostituzione dei maghi stessi, i servitori uccisero i loro creatori e rubarono i documenti riguardanti la creazione di altri servitori, permettendo così alla loro razza di continuare a esistere.\nI wyrwood sono segretisti e in qualche modo xenofobi; possono sembrare freddi e calcolatori agli occhi degli altri – una caratteristica che può portare rispetto o ostilità, a seconda del pubblico. Essendo puramente razionali e privi di emozioni, i wyrwood considerano la sopravvivenza della propria razza come il loro principale obiettivo. Anche i rari wyrwood che comprendono il significato dell’empatia e dell’altruismo considerano tali concetti semplicemente strumenti per garantire la propria sopravvivenza o quella del proprio popolo. Tutti i wyrwood sanno come creare più membri della loro specie, e mantengono i dettagli del loro processo di creazione segreti rispetto alle altre creature, per assicurarsi che la loro razza non venga mai più sottomessa.\nLa maggior parte dei wyrwood sono stregoni o malvagi. Quelli che tendono a venerare le divinità legittime, invece, seguono rigorosamente i codici di comportamento stabiliti dalle divinità, senza mai tradire il loro spirito.",
   "qualities": [
     {
-      "id": "wyrwood.type",
-      "name": "Tipo",
-      "description": "Costrutto.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Costrutto. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "wyrwood.base.2-dexterity-2-intelligence-2-charisma",
+      "name": "+2 Destrezza, +2 Intelligenza, -2 Carisma",
+      "description": "I wyrwood sono rapidi e astuti. In quanto costrutti, i wyrwood non hanno un punteggio relativo alla Costituzione.",
+      "sourceName": "+2 Dexterity, +2 Intelligence, -2 Charisma",
+      "sourceDescription": "Wyrwoods are quick and calculating. As constructs, wyrwoods do not have a Constitution score."
     },
     {
-      "id": "wyrwood.size",
-      "name": "Taglia",
-      "description": "Piccola.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "wyrwood.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Wyrwoods have a base speed of 30 feet."
     },
     {
-      "id": "wyrwood.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "wyrwood.base.small",
+      "name": "Taglia Piccola",
+      "description": "I wyrwood sono creature piccole. Ottenono un bonus di +1 nei tiri per colpire, una penalità di -1 nei controlli di Furtività, un bonus di +2 nei controlli di Volare, e un bonus di +4 nella dimensione dei controlli di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Wyrwoods are Small creatures and gain a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, a +2 bonus on Fly checks, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "wyrwood.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "wyrwood.languages",
+      "id": "wyrwood.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "draconic",
-            "elven",
-            "gnome",
-            "goblin",
-            "dwarven",
-            "orc"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I wyrwood iniziano il gioco parlando Comune. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Draconico, Nanico, Elfico, Gnomesco, Goblin e Orchesco.",
+      "sourceName": "Languages",
+      "sourceDescription": "Wyrwoods begin play speaking Common. Wyrwoods with high Intelligence scores can choose from the following bonus languages: Draconic, Dwarven, Elven, Gnome, Goblin, and Orc."
     }
   ],
   "standardFeatures": [
     {
-      "id": "wyrwood.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Scurovisione 18 m e visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "wyrwood.base.construct",
+      "name": "Costrutto",
+      "description": "I wyrwood possiedono quel tipo di costruzione.",
+      "sourceName": "Construct",
+      "sourceDescription": "Wyrwoods have the construct type."
     },
     {
-      "id": "wyrwood.absentConstitution",
-      "name": "Costituzione Assente",
-      "description": "Costituzione Assente",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Non possiede Costituzione. Il modello richiede ancora un valore numerico: non considerare validi i calcoli dipendenti da Costituzione senza correzione manuale, incluse le regole dei costrutti su PF e Tempra. Zero non equivale ad assenza di caratteristica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "wyrwood.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Wyrwoods can see in the dark up to 60 feet."
+    },
+    {
+      "id": "wyrwood.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Wyrwoods can see twice as far as humans in conditions of dim light."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [
+    {
+      "id": "wyrwood.alternate.repair-magic",
+      "name": "Magia riparatrice",
+      "description": "Alcuni wyrwood hanno sviluppato la capacità magica per diventare più autosufficienti. Possono utilizzare la capacità “make whole” come capacità magica, una volta al giorno.",
+      "sourceName": "Repair Magic",
+      "sourceDescription": "Some wyrwoods have developed magic to keep them more self-sufficient. They can use make whole as a spell-like ability once per day.",
+      "replacementText": "Scurovisione",
+      "sourceReplacementText": "Darkvision"
+    },
+    {
+      "id": "wyrwood.alternate.experimental-body",
+      "name": "Corpo sperimentale",
+      "description": "Alcuni wyrwood sono stati costruiti con materiali rari, al fine di conferire loro proprietà speciali. Scegli una delle seguenti abilità.\nBenedetto: Questi wyrwood contengono reliquie divine. I wyrwood che possiedono questa caratteristica possono utilizzare il “favore divino” una volta al giorno, come una capacità magica, con un livello dell’incantatore pari al loro Dadi Vita.\nIntelligenza: Realizzati dai resti di bastoni rotti, bastoni magici e altri oggetti, questi wyrwood possiedono una naturale capacità di sintonizzarsi con l’arcano. I wyrwood con questa caratteristica considerano il proprio punteggio di Intelligenza come 2 più alto, al fine di ottenere bonus per gli incantesimi o gli estratti giornalieri.\nFolletto-toccati: Questi wyrwood possiedono componenti che creano un legame potente con il Primo Mondo. I wyrwood con questa caratteristica possono utilizzare l’animale incantato una volta al giorno come capacità magica, con un livello dell’incantatore pari al loro Dadi Vita.\nScorched: Questi wyrwood sono costruiti con i resti di città e strutture distrutte a causa dei conflitti. Una volta al giorno, dopo un attacco ravvicinato riuscito contro un nemico, i wyrwood dotati di questa caratteristica possono infliggere ulteriori punti di danno, pari al loro modificatore di Saggezza, come azione gratuita.",
+      "sourceName": "Experimental Body",
+      "sourceDescription": "Some wyrwoods have been built from rare materials in an effort to imbue them with special properties. Choose one of the following abilities.\nBlessed: These wyrwoods contain divine relics. Wyrwoods with this trait can use divine favor once per day as a spell-like ability with a caster level equal to their Hit Dice.\nEnchanted: Crafted from the remnants of broken staves, wands and other items, these wyrwoods have a natural attunement to the arcane. Wyrwoods with this trait treat their Intelligence score as 2 higher for the purpose of determining bonus spells or extracts per day.\nFey-Touched: These wyrwoods have components that create a powerful link to the First World. Wyrwoods with this trait can use charm animal once per day as a spell-like ability with a caster level equal to their Hit Dice.\nScorched: These wyrwoods are built from the ruins of cities and structures destroyed by conflict. Once per day, after a successful melee attack against an enemy, wyrwoods with this trait can deal an additional number of points of damage equal to their Wisdom modifier as a free action.",
+      "replacementText": "Scurovisione, visione crepuscolare",
+      "sourceReplacementText": "Darkvision; Low-Light Vision"
+    },
+    {
+      "id": "wyrwood.alternate.living-machine",
+      "name": "Macchina vivente",
+      "description": "Dopo generazioni di perfezionamenti, molti giovani wyrwood sono più simili agli organismi viventi che agli altri costrutti. Sono costrutti con il sottotipo macchina vivente e possiedono un punteggio di Costituzione. Possono essere bersaglio di incantesimi ed effetti rivolti alle creature viventi o ai costrutti, compresi quelli che richiedono un tiro salvezza su Tempra. Perdono l’immunità ai danni e al risucchio di caratteristica, al risucchio di energia, all’esaurimento e all’affaticamento. Hanno bisogno di dormire, ma non di respirare né di mangiare. A 0 punti ferita sono stabili e privi di sensi. Vengono distrutti quando i loro punti ferita negativi eguagliano il punteggio di Costituzione. Dopo la distruzione possono essere riportati in vita o resuscitati.",
+      "sourceName": "Living Machine",
+      "sourceDescription": "Through generations of refining the techniques of creation, many young wyrwoods have become closer to organic beings than constructs. These wyrwoods are constructs with the living machine subtype. They gain a Constitution score and can be targeted by spells and effects that target living creatures or constructs, as well as those that require a Fortitude save. They are no longer immune to ability damage, ability drain, energy drain, exhaustion, or fatigue. Wyrwoods with this trait require sleep, but they do not need to breathe or eat. They are not destroyed when reduced to 0 hit points, instead becoming unconscious and stable. They are destroyed when reduced to a negative number of hit points equal to their Constitution score. They can be raised or resurrected when destroyed.",
+      "replacementText": "Tipo",
+      "sourceReplacementText": "Type"
+    }
+  ],
+  "sourceDescription": "Though obviously a wooden construct, this small, nimble creature moves fluidly and purposefully.\nThis relatively young race was created by a cabal of wizards who needed nimble and skilled construct servants to do their dirty work. This cabal was interested in creating magical machines, so they built their tools to be small, agile, and clever. Over time, the cabal pushed the limits too far and created minions with free will, and these first wyrwoods began to question why they were involved in their masters' petty intrigues. When the wizards forced the wyrwoods to fight each other as proxies for the wizards themselves, the constructs instead killed their creators and stole the notes on how to create more of their kind, allowing them to perpetuate their race.\nWyrwoods are secretive and somewhat xenophobic, and can seem cold and calculating to others - a trait that could earn respect or enmity, depending on the audience. Purely rational and unemotional, wyrwoods see the survival of their race as their primary goal. Even the rare wyrwood who understands the point of empathy and altruism sees such concepts as mere tools to help ensure its own survival or that of its people. All wyrwoods know how to create more of their kind, and they keep the details of their construction process secret from other creatures to make sure their race is never again enslaved.\nMost wyrwoods are wizards or rogues. The few who are inclined to worship tend to revere lawful deities with strict codes of behavior, which they follow to the letter rather than the spirit.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 4",
+    "Heroes of Golarion"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Riduce della ⅕ la penalità legata al punteggio di caratteristica degli agenti mutageni dell’alchimista (minimo 0).",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Reduce the mental ability score penalty of the alchemist's mutagens by ⅕ (minimum 0)."
+    },
+    {
+      "name": "Arcanista",
+      "description": "Aggiungi +1/4 al livello dell’arcanista per sfruttare il vantaggio offerto dalla resistenza agli incantesimi.",
+      "sourceName": "Arcanist",
+      "sourceDescription": "Add +¼ to the arcanist's level for the spell resistance exploit."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi un incantesimo di evocazione conosciuto dalla lista degli incantesimi della procedura guidata . Questo incantesimo deve essere almeno un livello inferiore al livello di incantesimo più alto che l'oracolo può lanciare. Questo incantesimo è trattato come 1 livello più alto a meno che non sia anche nella lista ortografica orcle.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add one evocation spell known from the wizard spell list . This spell must be at least one level below the highest spell level the oracle can cast. That spell is treated as 1 level higher unless it is also on the oracle spell list."
+    },
+    {
+      "name": "Paladino",
+      "description": "Il paladino ottiene 1/4 di un incantesimo bonus ogni giorno, per ogni incantesimo di livello più alto che può lanciare.",
+      "sourceName": "Paladin",
+      "sourceDescription": "The paladin gains ¼ of a bonus spell per day of the highest-level spell that the paladin can cast."
+    },
+    {
+      "name": "Parapsichico",
+      "description": "Ottieni 1/6 di una nuova amplificazione frenica.",
+      "sourceName": "Psychic",
+      "sourceDescription": "Gain ⅙ of a new phrenic amplification."
+    },
+    {
+      "name": "Predatore",
+      "description": "Ottieni 1/6 di una nuova dote da predatore.",
+      "sourceName": "Slayer",
+      "sourceDescription": "Gain ⅙ of a new slayer talent."
+    },
+    {
+      "name": "Chierico",
+      "description": "Quando lancia incantesimi o utilizza abilità appartenenti al dominio della Legge o a uno dei suoi sottodomini, oppure quando lancia incantesimi con il desideriatore “laicale”, il livello dell’incantatore del chierico aumenta di 1/4.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add +¼ to the cleric's caster level when casting spells or using abilities from the Law domain or one of its subdomains, or when casting spells with the lawful descriptor."
+    },
+    {
+      "name": "Mago",
+      "description": "Il mago ottiene 1/6 di possibilità per creare oggetti bonus, utilizzare metagami o acquisire maestria nelle incantazioni.",
+      "sourceName": "Wizard",
+      "sourceDescription": "The wizard gains ⅙ of a bonus item creation, metamagic, or spell mastery feat."
+    },
+    {
+      "name": "Magus",
+      "description": "Aggiungi 2 round alla durata degli effetti migliorativi del riserva arcana del magus.",
+      "sourceName": "Magus",
+      "sourceDescription": "Add 2 rounds to the duration of the magus's arcane pool enhancements."
+    },
+    {
+      "name": "Ladro",
+      "description": "Ottieni 1/6 di una nuova dote da ladro.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Gain ⅙ of a new rogue talent."
+    }
+  ]
 }

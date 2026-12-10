@@ -1,289 +1,88 @@
 {
   "id": "munavri",
   "name": "Munavri",
+  "description": "Questi pallidi umanoidi, provenienti dalle lontane coste di strani oceani sotterranei, hanno da tempo combattuto contro gli urdefhani che cercavano di invadere i loro territori. I munavrii pilotano navi di avorio, finemente scolpite, attraverso le profondità nere degli oceani sotterranei; sono esperti in battaglie navali senza luce. A volte trovano alleati tra le genti oscure, ma tali alleanze sono rare e caratterizzate da una forte diffidenza tra le parti.\nUn munavri è definito in base ai suoi livelli di classe: non possiede Dadi Vita legati alla razza. Nonostante non possieda Dadi Vita legati alla razza, un munavri è una creatura potente, e il suo CR è inferiore di 1 rispetto a quello di un essere umano dello stesso livello. Un munavri possiede i seguenti tratti razziali.",
   "qualities": [
     {
-      "id": "munavri.type",
-      "name": "Tipo",
-      "description": "Umanoide.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "munavri.base.2-str-4-dex-2-con-2-int-2-wis-2-cha",
+      "name": "-2 Str, +4 Dex, +2 Con, +2 Int, +2 Wis, +2 Cha",
+      "description": "I munavri discendono da esseri umani che sono stati modificati dalle condizioni ostili delle terre profonde della terra. I munavri possiedono capacità eccezionali.",
+      "sourceName": "-2 Str, +4 Dex, +2 Con, +2 Int, +2 Wis, +2 Cha",
+      "sourceDescription": "Descended from humans who were changed by the harsh lands in the depths of the earth, munavris have exceptional abilities."
     },
     {
-      "id": "munavri.size",
-      "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "munavri.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Munavris are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "munavri.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "munavri.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Munavris have a base speed of 30 feet."
     },
     {
-      "id": "munavri.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "munavri.languages",
+      "id": "munavri.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "munavri",
-          "type": "languageGrant",
-          "languageId": "munavri"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "aboleth",
-            "aquan",
-            "darkFolk",
-            "draconic",
-            "terran",
-            "undercommon"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I munavri iniziano il gioco parlando Munavri. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Aboleth, Aquan, Linguaggio dei popoli oscuri, Draconico, Terran e Sottocomune.",
+      "sourceName": "Languages",
+      "sourceDescription": "Munavris begin play speaking Munavri. Munavris with high Intelligence scores can choose from the following bonus languages: Aklo, Aboleth, Aquan, Dark Folk, Draconic, Terran, and Undercommon."
     }
   ],
   "standardFeatures": [
     {
-      "id": "munavri.spellResistance",
+      "id": "munavri.base.superior-darkvision",
+      "name": "Scurovisione superiore",
+      "description": "Scurovisione fino a 36 m.",
+      "sourceName": "Superior Darkvision",
+      "sourceDescription": "Munavris can see in the dark up to 120 feet."
+    },
+    {
+      "id": "munavri.base.light-blindness",
+      "name": "Cecità alla Luce",
+      "description": "Munavri possiede la capacità speciale “cecità luminosa” presente in tutti i mostri.",
+      "sourceName": "Light Blindness",
+      "sourceDescription": "Munavris have the light blindness universal monster ability."
+    },
+    {
+      "id": "munavri.base.advanced-object-reading-su",
+      "name": "Lettura degli oggetti avanzata (Sop)",
+      "description": "Il munavri può imparare in modo istantaneo come utilizzare quasi qualsiasi dispositivo. Ogni giorno, può scegliere un’arma, un insieme di armature o un oggetto che permette l’attivazione di incantesimi, su cui ha eseguito l’abilitazione “lettura degli oggetti”. Per un numero di minuti pari al proprio livello di personaggio, il munavri è considerato abile nell’uso di quell’oggetto o può utilizzare il dispositivo di attivazione degli incantesimi come se fosse un mago della classe appropriata.",
+      "sourceName": "Advanced Object Reading (Su)",
+      "sourceDescription": "A munavri can instantly learn how to use almost any device. Once per day, she can select one weapon, suit of armor, or spell trigger item on which she has cast object reading. For a number of minutes equal to her character level, she is considered proficient with that item or can make use of the spell trigger device as if she were a spellcaster of the appropriate class."
+    },
+    {
+      "id": "munavri.base.spell-resistance",
       "name": "Resistenza agli Incantesimi",
-      "description": "Resistenza agli Incantesimi",
-      "effects": [
-        {
-          "id": "resistance",
-          "type": "spellResistance",
-          "expression": "8+@level"
-        }
-      ]
+      "description": "Un munavri possiede una resistenza agli incantesimi pari a 8 più il numero totale dei suoi livelli di classe.",
+      "sourceName": "Spell Resistance",
+      "sourceDescription": "A munavri has an amount of spell resistance equal to 8 + her total number of class levels."
     },
     {
-      "id": "munavri.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Scurovisione 36 m. Luce intensa: accecato per il primo round, poi abbagliato finché esposto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "munavri.base.spell-like-ability",
+      "name": "Capacità magica",
+      "description": "Un munavri può lanciare incantesimi di lettura degli oggetti a piacimento (il livello dell’incantatore è uguale al livello del suo personaggio).",
+      "sourceName": "Spell-Like Ability",
+      "sourceDescription": "A munavri can cast object reading at will (the caster level is equal to her character level)."
     },
     {
-      "id": "munavri.telepathy",
-      "name": "Telepatia",
-      "description": "Telepatia",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Comunica mentalmente soltanto con altri munavri, entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "munavri.advancedObjectReading",
-      "name": "Lettura Avanzata",
-      "description": "Lettura Avanzata",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Lettura dell'Oggetto a volontà. 1/giorno, un oggetto già esaminato concede competenza temporanea (arma/armatura) o uso come incantatore appropriato (attivazione di incantesimi) per minuti pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "munavri.powerfulRace",
-      "name": "Razza Potente",
-      "description": "Razza Potente",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Il GS è superiore di 1 rispetto a un umano della stessa classe; nessun livello di classe viene aggiunto alla scheda. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "munavri.base.telepathy-su",
+      "name": "Telepatia (Sop)",
+      "description": "Il munavri è in grado di comunicare mentalmente con altri munavri entro una distanza di 18 m.",
+      "sourceName": "Telepathy (Su)",
+      "sourceDescription": "A munavri is able to mentally communicate with other munavris within 60 feet."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "These pale humanoids, who hail from the distant shores of strange subterranean oceans, have long warred against the encroaching urdefhans. Munavris pilot violet-sailed, intricately carved ivory ships across the inky black depths of underground oceans and are adept at lightless naval battles. They sometimes find allies among the dark folk, but such pacts are far from universal and are marked by distrust.\nA munavri is defined by her class levels - she doesn't have racial Hit Dice. Despite having no racial Hit Dice, a munavri is a powerful creature, and her CR is 1 higher than a human of the same level. A munavri has the following racial traits.",
+  "sources": [
+    "Bestiary 6",
+    "Occult Bestiary",
+    "Darklands Revisited"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

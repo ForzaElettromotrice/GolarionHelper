@@ -118,6 +118,7 @@ namespace golarion
     {
         std::string id;
         std::string spellId;
+        std::string casterLevelExpression;
         GrantedSpellUsage usage;
         int capacity = 0;
         std::optional<std::string> poolId = std::nullopt;
@@ -207,6 +208,8 @@ namespace golarion
         std::vector<FavoredClassBenefitEffect> effects{};
         std::set<FavoredClassBaseBonus> replaces{};
         int selectionsPerBenefit = 1;
+        std::string choiceGroup{};
+        std::string effectiveLevelChoice{};
     };
 
     using EffectDefinition = std::variant<

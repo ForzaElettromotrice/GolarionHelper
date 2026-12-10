@@ -1,578 +1,261 @@
 {
   "id": "sylph",
   "name": "Silfide",
+  "description": "I silfidi, discendenti degli esseri umani e di creature legate all’elemento aria, come i djinn, sono una razza timida e reclusa, dominata da una curiosità intensa. Trascorrono la loro vita integrandosi nella folla, rimanendo invisibili mentre spiavano e origliavano le persone intorno a loro. Questo hobby lo chiamano “ascoltare il vento”, e per molti silfidi diventa una vera e propria ossessione. I silfidi si affidano alla loro intelligenza capace e calcolatrice, nonché alle informazioni ottenute attraverso le indagini, per proteggersi dal pericolo.\nDescrizione fisica: I silfidi tendono ad essere pallidi e snelli, tanto da sembrare delicati, ma i loro corpi sottili sono spesso più resistenti di quanto sembrino. Molti silfidi possono facilmente assomigliare agli esseri umani, se si fa uno sforzo per adattarsi alle loro abitudini. Tuttavia, le complesse macchie blu presenti sulla loro pelle rivelano la loro origine elementale. I silfidi presentano anche segni più sottili del loro “patrimonio” ancestrale: ad esempio, una leggera brezza che li segue ovunque vadano. Questi segni diventano ancora più evidenti quando i silfidi provano emozioni intense, come passione o rabbia; inoltre, i venti spontanei che scuotono i loro capelli o i colpi improvvisi che facendo cadere piccoli oggetti dai ripiani, rivelano ulteriormente la loro origine elementale.\nLe silfidi nascono solitamente da genitori umani e vengono cresciute secondo le usanze umane. La maggior parte delle silfidi detesta l’attenzione che ricevono nella società umana, quindi è comune che lasciino la casa non appena raggiungano la maturità. Tuttavia, raramente abbandonano completamente la civiltà, preferendo invece trovare una nuova città o insediamento dove possano rimanere nascoste tra la massa. Una silfide che incontra un’altra silfide senza essere notata diventa immediatamente ossessionata da lei, cercando di scoprire tutto possibile su quella silfide. Solo dopo aver valutato tutti i pro e i contro e formulato dei piani per ogni possibile scenario, la silfide si presenta all’altra. Raramente due silfidi scoprono la presenza dell’altra nello stesso momento. Quello che segue è una sorta di gioco d’appuntamenti, un duello complicato in cui entrambe le silfidi cercano di avere la meglio. Le silfidi che si incontrano in questo modo diventano sempre o amiche inseparabili o nemici irriducibili.\nLe silfidi amano indagare negli affari delle altre razze, ma non hanno alcun interesse a relazionarsi con la maggior parte di esse. A un certo livello, le silfidi possono stabilire legami con gli elfi, che condividono la loro tendenza all’isolamento… ma spesso rovinano qualsiasi possibile relazione violando il senso di privacy degli elfi. I nani, invece, non hanno fiducia nelle silfidi: le considerano instabili e poco affidabili. Le silfidi, invece, riescono a stabilire ottime relazioni con i mezzumani, affidandosi al coraggio e alle capacità sociali dei mezzumani per compensare le proprie mancanze. Le silfidi trovano divertenti le reazioni irritate che provocano negli ifriti… e trovano le oread troppo noiosi per prestare loro molta attenzione.\nL’allineamento e la religione: i silfidi non tengono molto a leggi e tradizioni; tali regole spesso impediscono proprio ciò che i silfidi amano: la menzogna e il segreto. Questo non significa che i silfidi si oppongano alla legge, ma semplicemente che utilizzano i mezzi più efficaci per raggiungere i propri obiettivi, legali o meno. La maggior parte dei silfidi è quindi di orientamento neutrale. I silfidi sono naturalmente attratti dai culti misteriosi e dalle divinità che si concentrano sui segreti, sui viaggi e sulla conoscenza.\nAvventurieri: Un istinto innato a comprendere appieno le cose spinge molte silfidi a intraprendere la vita dell’avventura. Una silfide che segue le tracce di un mistero non si sentirà mai soddisfatta finché non avrà scoperto ogni indizio, non avrà seguito ogni pista e non avrà trovato il vero motivo del problema. Tali silfidi creano molti nemici per aver investigato negli affari altrui; di solito ricorrono ai loro talenti o alle loro abilità magiche per difendersi.\nNomi maschili: Akaash, Eydan, Hanuun, Siival, Vasaam.\nNomi femminili: Inam, Keeya, Lissi, Nava, Radaya, Tena.",
   "qualities": [
     {
-      "id": "sylph.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Esterno nativo. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "sylph.base.2-dexterity-2-intelligence-2-constitution",
+      "name": "+2 Destrezza, +2 Intelligenza, -2 Costituzione",
+      "description": "I silfidi sono rapidi e perspicaci, ma anche delicati e sensibili.",
+      "sourceName": "+2 Dexterity, +2 Intelligence, -2 Constitution",
+      "sourceDescription": "Sylphs are quick and insightful, but slight and delicate."
     },
     {
-      "id": "sylph.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "sylph.base.native-outsider",
+      "name": "Esterno nativo",
+      "description": "Sono esterni con il sottotipo nativo.",
+      "sourceName": "Native Outsider",
+      "sourceDescription": "Sylphs are outsiders with the native subtype."
     },
     {
-      "id": "sylph.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "sylph.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Sylphs are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "sylph.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
+      "id": "sylph.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Sylphs have a base speed of 30 feet."
     },
     {
-      "id": "sylph.languages",
+      "id": "sylph.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "auran",
-          "type": "languageGrant",
-          "languageId": "auran"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aquan",
-            "elven",
-            "gnome",
-            "halfling",
-            "ignan",
-            "dwarven",
-            "terran"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sylph.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "witchFamiliarSkills",
-          "type": "favoredClassBonus",
-          "name": "Fattucchiere — +1 a Furtività e Percezione del famiglio, mantenuto dal sostituto",
-          "classes": [
-            "witch"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Furtività e Percezione del famiglio, mantenuto dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 a Furtività e Percezione del famiglio, mantenuto dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "wizardSchool",
-          "type": "favoredClassBonus",
-          "name": "Mago — +1 livello effettivo per un potere di scuola elementale aria/legno; massimo+2",
-          "classes": [
-            "wizard"
-          ],
-          "selectionsPerBenefit": 6,
-          "description": "+1 livello effettivo per un potere di scuola elementale aria/legno; massimo+2. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per un potere di scuola elementale aria/legno; massimo+2. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleRevelation",
-          "type": "favoredClassBonus",
-          "name": "Oracolo — +1 livello effettivo per una Rivelazione",
-          "classes": [
-            "oracle"
-          ],
-          "selectionsPerBenefit": 6,
-          "description": "+1 livello effettivo per una Rivelazione. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per una Rivelazione. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererBloodline",
-          "type": "favoredClassBonus",
-          "name": "Stregone — +1 livello effettivo per potere posseduto di stirpe elementale aria/djinni; massimo+2",
-          "classes": [
-            "sorcerer"
-          ],
-          "selectionsPerBenefit": 6,
-          "description": "+1 livello effettivo per potere posseduto di stirpe elementale aria/djinni; massimo+2. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per potere posseduto di stirpe elementale aria/djinni; massimo+2. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "clericPlanes",
-          "type": "favoredClassBonus",
-          "name": "Chierico — Piano dell'Aria",
-          "classes": [
-            "cleric"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 Conoscenze(piani) su aria/creature dell'aria.",
-          "effects": [
-            {
-              "id": "planes",
-              "type": "modifier",
-              "resource": "skill.knowledge.planes",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Piano dell'Aria o creature di aria"
-            }
-          ]
-        },
-        {
-          "id": "druidNature",
-          "type": "favoredClassBonus",
-          "name": "Druido — Clima e volo",
-          "classes": [
-            "druid"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 Conoscenze(natura) su clima/animali volanti.",
-          "effects": [
-            {
-              "id": "nature",
-              "type": "modifier",
-              "resource": "skill.knowledge.nature",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Clima o animali volanti"
-            }
-          ]
-        },
-        {
-          "id": "inquisitorSkills",
-          "type": "favoredClassBonus",
-          "name": "Inquisitore — Osservazione e immobilità",
-          "classes": [
-            "inquisitor"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 Furtività immobili e Percezione contrapposta.",
-          "effects": [
-            {
-              "id": "stealth",
-              "type": "modifier",
-              "resource": "skill.stealth",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Da immobile"
-            },
-            {
-              "id": "perception",
-              "type": "modifier",
-              "resource": "skill.perception",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Prova contrapposta"
-            }
-          ]
-        },
-        {
-          "id": "rogueSkills",
-          "type": "favoredClassBonus",
-          "name": "Ladro — Salti e Percezione",
-          "classes": [
-            "rogue"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 Acrobazia per saltare e Percezione.",
-          "effects": [
-            {
-              "id": "acrobatics",
-              "type": "modifier",
-              "resource": "skill.acrobatics",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Saltare"
-            },
-            {
-              "id": "perception",
-              "type": "modifier",
-              "resource": "skill.perception",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            }
-          ]
-        }
-      ]
+      "description": "Le silfidi iniziano il gioco parlando Comune e Auran. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aquan, Nanico, Elfico, Gnomesco, Halfling, Ignan e Terran.",
+      "sourceName": "Languages",
+      "sourceDescription": "Sylphs begin play speaking Common and Auran. Sylphs with high Intelligence scores can choose from the following bonus languages: Aquan, Dwarven, Elven, Gnome, Halfling, Ignan, and Terran."
     }
   ],
   "standardFeatures": [
     {
-      "id": "sylph.darkvision",
+      "id": "sylph.base.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Sylphs can see in the dark up to 60 feet."
     },
     {
-      "id": "sylph.energyResistance",
+      "id": "sylph.base.spell-like-ability",
+      "name": "Capacità magica",
+      "description": "Una volta al giorno possono usare Caduta Morbida come capacità magica. Il livello dell’incantatore è pari al livello di personaggio.",
+      "sourceName": "Spell-Like Ability",
+      "sourceDescription": "Sylphs can use feather fall 1/day as a spell-like ability (with a caster level equal to the sylph's character level)."
+    },
+    {
+      "id": "sylph.base.energy-resistance",
       "name": "Resistenza all'Energia",
-      "description": "Resistenza all'Energia",
-      "effects": [
-        {
-          "id": "electricity",
-          "type": "energyResistance",
-          "energy": "electricity",
-          "expression": "5"
-        }
-      ]
+      "description": "I silfidi presentano una resistenza elettrica pari a 5.",
+      "sourceName": "Energy Resistance",
+      "sourceDescription": "Sylphs have electricity resistance 5."
     },
     {
-      "id": "sylph.airAffinity",
+      "id": "sylph.base.air-affinity",
       "name": "Affinità all'Aria",
-      "description": "Affinità all'Aria",
-      "effects": [
-        {
-          "id": "affinity",
-          "type": "reminder",
-          "message": "Stirpe elementale aria: Carisma effettivo+2 per magie/capacità da stregone. Dominio Aria: LI+1 a poteri/incantesimi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "sylph.spellLikeAbility",
-      "name": "Capacità Magiche",
-      "description": "Capacità Magiche",
-      "effects": [
-        {
-          "id": "spell",
-          "type": "reminder",
-          "message": "Caduta Morbida1/giorno, LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "I stregoni silfide della stirpe elementale (aria) considerano il proprio Carisma come 2 punti in più, per l’uso di tutti i sortilegi e abilità della propria classe. I stregoni silfide che utilizzano il dominio dell’aria possono utilizzare i propri poteri e sortilegi con un livello dell’incantatore pari a +1.",
+      "sourceName": "Air Affinity",
+      "sourceDescription": "Sylph sorcerers with the elemental (air) bloodline treat their Charisma scores as 2 points higher for the purposes of all sorcerer spells and class abilities. Sylph spellcasters with the Air domain use their domain powers and spells at +1 caster level."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "sylph.weatherSavvy",
-      "name": "Acume Meteorologico",
-      "description": "Azione di round completo per prevedere con precisione il meteo locale per24 ore; esclude cambiamenti magici/soprannaturali. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Azione di round completo per prevedere con precisione il meteo locale per24 ore; esclude cambiamenti magici/soprannaturali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "sylph.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "sylph.breezeKissed",
-      "name": "Baciato dalla Brezza",
-      "description": "Baciato dalla Brezza",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Venti attivi, contro attacchi a distanza non magici"
-        },
-        {
-          "id": "wind",
-          "type": "reminder",
-          "message": "Attivare/calmare i venti con azione veloce.1/giorno Spingere o Sbilanciare entro9 m esaurisce il vento e il bonus CA per24 ore, anche se fallisce. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "sylph.airAffinity"
-      ]
-    },
-    {
-      "id": "sylph.likeTheWind",
-      "name": "Come il Vento",
-      "description": "Come il Vento",
-      "effects": [
-        {
-          "id": "speed",
-          "type": "modifier",
-          "resource": "speed.land",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "1"
-        }
-      ],
-      "replaces": [
-        "sylph.energyResistance"
-      ]
-    },
-    {
-      "id": "sylph.airInsight",
+      "id": "sylph.alternate.air-insight",
       "name": "Intuito dell'Aria",
-      "description": "Evoca Mostri/Alleato Naturale durano2 round aggiuntivi per creature di aria. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Evoca Mostri/Alleato Naturale durano2 round aggiuntivi per creature di aria. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "sylph.airAffinity"
-      ]
+      "description": "Gli incantesori di Sylph a volte trovano che il loro patrimonio elementare rende creature d'aria più disposti a servirli. Summon mostro e evoca gli incantesimi alleati della natura che il sylph lancia dura 2 giri più lunghi del normale quando usato per convocare le creature con il sottotipo dell'aria.",
+      "sourceName": "Air Insight",
+      "sourceDescription": "Sylph spellcasters sometimes find that their elemental heritage makes creatures of air more willing to serve them. Summon monster and summon nature's ally spells that the sylph casts last 2 rounds longer than normal when used to summon creatures with the air subtype.",
+      "replacementText": "Affinità all'Aria",
+      "sourceReplacementText": "Air Affinity"
     },
     {
-      "id": "sylph.skySpeaker",
-      "name": "Oratore del Cielo",
-      "description": "Parlare con gli Animali1/giorno, solo uccelli/animali volanti; LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Parlare con gli Animali1/giorno, solo uccelli/animali volanti; LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "sylph.spellLikeAbility"
-      ]
+      "id": "sylph.alternate.breeze-kissed",
+      "name": "Baciato dalla Brezza",
+      "description": "Sembra che i venti seguano quasi tutte le silfidi ovunque vadano, ma alcune silfidi sono in grado di controllare questi venti meglio degli altri. Una silfide con questo tratto razziale circonda se stessa con venti turbinanti, ottenendo così un bonus razziale di +2 per la resistenza agli attacchi non magici a distanza. La silfide può calmare o rinnovare questi venti con un’azione veloce. Una volta al giorno, la silfide può canalizzare questo vento in un singolo colpo, utilizzandolo per compiere una manovra di combattimento contro una creatura situata entro 9 m. Indipendentemente dal successo di questa manovra, i venti si esauriscono e per 24 ore la silfide non riceve più alcun bonus alla propria resistenza. Questa è una capacità soprannaturale.",
+      "sourceName": "Breeze-Kissed",
+      "sourceDescription": "Breezes seem to follow most sylphs wherever they go, but some sylphs are better able to control these winds than others. A sylph with this racial trait surrounds herself with swirling winds, gaining a +2 racial bonus to AC against nonmagical ranged attacks. The sylph can calm or renew these winds as a swift action. Once per day, the sylph can channel this wind into a single gust, making a bull rush or trip combat maneuver attempt against one creature within 30 feet. Whether or not the attempt succeeds, the winds are exhausted and no longer provide a bonus to the sylph's AC for 24 hours. This is a supernatural ability.",
+      "replacementText": "Affinità all'Aria",
+      "sourceReplacementText": "Air Affinity"
     },
     {
-      "id": "sylph.thunderousResilience",
-      "name": "Resistenza Tonante",
-      "description": "Resistenza Tonante",
-      "effects": [
-        {
-          "id": "sonic",
-          "type": "energyResistance",
-          "energy": "sonic",
-          "expression": "5"
-        }
-      ],
-      "replaces": [
-        "sylph.energyResistance"
-      ]
-    },
-    {
-      "id": "sylph.stormInTheBlood",
+      "id": "sylph.alternate.storm-in-the-blood",
       "name": "Tempesta nel Sangue",
-      "description": "Subire elettricità, anche assorbita dalla resistenza, attiva Guarigione Rapida2 per1 round; massimo2 PF/livello al giorno. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Subire elettricità, anche assorbita dalla resistenza, attiva Guarigione Rapida2 per1 round; massimo2 PF/livello al giorno. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "sylph.airAffinity"
-      ]
+      "description": "La silfide ottiene guarigione rapida 2 per 1 round ogni volta che subisce danni da elettricità, anche se vengono assorbiti dalla sua resistenza all’elettricità. Può recuperare così fino a 2 punti ferita per livello al giorno, dopodiché la capacità smette di funzionare.",
+      "sourceName": "Storm in the Blood",
+      "sourceDescription": "A sylph with this racial trait gains fast healing 2 for 1 round anytime she takes electricity damage (whether or not this electricity damage gets through her electricity resistance). The sylph can heal up to 2 hit points per level per day with this ability, after which it ceases to function.",
+      "replacementText": "Affinità all'Aria",
+      "sourceReplacementText": "Air Affinity"
     },
     {
-      "id": "sylph.whisperingWind",
+      "id": "sylph.alternate.like-the-wind",
+      "name": "Come il Vento",
+      "description": "Un silfide con questo tratto razziale ottiene un bonus di +5 alla sua velocità base.",
+      "sourceName": "Like the Wind",
+      "sourceDescription": "A sylph with this racial trait gains a +5 foot bonus to her base speed.",
+      "replacementText": "Resistenza all'Energia",
+      "sourceReplacementText": "Energy Resistance"
+    },
+    {
+      "id": "sylph.alternate.thunderous-resilience",
+      "name": "Resistenza Tonante",
+      "description": "I silfidi che possiedono questo tratto razziale acquisiscono una resistenza al suono del 5%.",
+      "sourceName": "Thunderous Resilience",
+      "sourceDescription": "Sylphs with this racial trait gain sonic resistance 5.",
+      "replacementText": "Resistenza all'Energia",
+      "sourceReplacementText": "Energy Resistance"
+    },
+    {
+      "id": "sylph.alternate.secretive",
+      "name": "Riservato",
+      "description": "I silfidi ottengono un bonus razziale di +2 nei tiri salvezza contro gli ammaliamenti e le pozioni e gli effetti legati alla divinazione.",
+      "sourceName": "Secretive",
+      "sourceDescription": "Sylphs gain a +2 racial bonus on saving throws against enchantment and divination spells and effects.",
+      "replacementText": "Resistenza all'Energia, Capacità magica",
+      "sourceReplacementText": "Energy Resistance, Spell-Like Ability"
+    },
+    {
+      "id": "sylph.alternate.mostly-human",
+      "name": "Quasi umano",
+      "description": "Qualche ifrit, oread, sulis, silfidi e undine ha un aspetto molto simile a quello dei loro antenati umani; in realtà, potrebbero nemmeno rendersi conto della propria vera natura. Questi geniekin sembrano essere esseri umani, ad eccezione di alcune caratteristiche minori come il colore degli occhi, e vengono considerati sia umanoidi che esterni per tutti gli scopi (come per incantesimi che influenzano l’aspetto umano, come “charm person” o “enlarge person”). Questi geniekin non acquisiscono automaticamente la lingua elementale associata alla loro razza (ma possono sceglierla come lingua bonus se la loro Intelligenza è sufficientemente alta).",
+      "sourceName": "Mostly Human",
+      "sourceDescription": "A few ifrits, oreads, sulis, sylphs, and undines have appearances much closer to those of their human ancestors; in fact, they may not even realize their true race. Such geniekin appear to be human, save perhaps minor features like unusual eye color, and they count as humanoid (human) as well as outsider (native) for all purposes (such as humanoid-affecting spells such as charm person or enlarge person). These geniekin do not automatically gain their associated elemental language (but may select it as a bonus language if their Intelligence is high enough).",
+      "replacementText": "Linguaggi, sottotipo, tipo",
+      "sourceReplacementText": "Languages, Subtype, Type"
+    },
+    {
+      "id": "sylph.alternate.sky-speaker",
+      "name": "Oratore del Cielo",
+      "description": "Le silfidi con questo tratto razziale provano un legame speciale con le creature dell’aria, e possono utilizzare il potere di comunicare con gli animali una volta al giorno, per parlare con uccelli o altre creature volanti. Il livello dell’incantatore di queste effetti è uguale al proprio livello.",
+      "sourceName": "Sky Speaker",
+      "sourceDescription": "Sylphs with this racial trait feel kinship toward the creatures of the air, and can use speak with animals once per day to speak to birds or other flying animals. Her caster level for these effects is equal to her level.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "sylph.alternate.weather-savvy",
+      "name": "Acume Meteorologico",
+      "description": "Alcune silfidi sono talmente in sintonia con l’aria e il cielo che riescono a percepire la minima variazione nelle condizioni atmosferiche. Le silfidi dotate di questo talento possono impiegare un azione di round completo per prevedere il tempo nelle prossime 24 ore. Le previsioni delle silfidi sono sempre accurate, ma non tengono conto di incantesimi o effetti soprannaturali che potrebbero alterare le previsioni.",
+      "sourceName": "Weather Savvy",
+      "sourceDescription": "Some sylphs are so in tune with the air and sky that they can sense the slightest change in atmospheric conditions. Sylphs with this trait can spend a full-round action to predict the weather in an area for the next 24 hours. The sylph's prediction is always accurate, but cannot account for spells or supernatural effects that might alter the forecast.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "sylph.alternate.whispering-wind",
       "name": "Vento Sussurrante",
-      "description": "Vento Sussurrante",
-      "effects": [
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        }
-      ],
-      "replaces": [
-        "sylph.spellLikeAbility"
-      ]
+      "description": "Alcune silfidi sono particolarmente sottili e effimere, come se fossero composte principalmente d’aria piuttosto che di carne. Le silfidi che possiedono questo tratto razziale ottengono un bonus razziale di +4 nelle prove di Furtività.",
+      "sourceName": "Whispering Wind",
+      "sourceDescription": "Some sylphs are especially thin and wispy, as though they were made more of air than flesh. Sylphs with this racial trait gain a +4 racial bonus on Stealth checks.",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability"
+    }
+  ],
+  "sourceDescription": "Born from the descendants of humans and beings of elemental air such as djinn, sylphs are a shy and reclusive race consumed by intense curiosity. Sylphs spend their lives blending into the crowd, remaining unnoticed as they spy and eavesdrop on the people around them. They call this hobby \"listening to the wind,\" and for many sylphs it becomes an obsession. Sylphs rely on their capable, calculating intellects and on knowledge gleaned from eavesdropping to deliver them from danger.\nPhysical Description: Sylphs tend to be pale and thin to the point of appearing delicate, but their skinny bodies are often more resilient than they look. Many sylphs can easily pass for humans with some effort, though the complex blue markings that swirl across their skin reveal their elemental ancestry. Sylphs also bear more subtle signs of their heritage, such as a slight breeze following them wherever they go. These signs become more pronounced as a sylph experiences intense passion or anger, spontaneous gusts of wind tousling the sylph's hair or hot blusters knocking small items off of shelves.\nSociety: Sylphs are usually born to human parents, and so are raised according to human customs. Most sylphs dislike the attention they receive growing up in human society, so it's common for them to leave home soon after coming of age. They rarely abandon civilization altogether, however, preferring instead to find some new city or settlement where they can go unnoticed among (and spy upon) the masses. A sylph who happens upon another sylph unnoticed instantly becomes obsessed with her kin, spying on and learning as much about the other as she possibly can. Only after weighing all the pros and cons and formulating plans for every potential outcome will the sylph introduce herself to the other. Rarely, two sylphs will discover each other's presence in a community at the same time. What ensues thereafter is a sort of cat-and-mouse game, a convoluted dance in which each sylph spies on the other as both attempt to gain the upper hand. Sylphs who meet this way always become either inseparable friends or intractable enemies.\nRelations: Sylphs enjoy prying into the affairs of most other races, but have little taste for actually associating with most of them. Sylphs can relate on some level with elves, who share their tendency toward aloofness, but often spoil any possible relationship by violating the elven sense of privacy. Dwarves distrust sylphs intensely, considering them flighty and unreliable. They form excellent partnerships with halflings, relying on the short folk's courage and people skills to cover their own shortcomings. Sylphs are amused by the annoyed reactions they provoke in ifrits, and find oreads too boring to give them much attention.\nAlignment and Religion: Sylphs have little regard for laws and traditions, for such strictures often prohibit the very things sylphs love-subterfuge and secrecy. This doesn't mean sylphs are opposed to law, merely that they use the most expedient means available to accomplish their goals, legal or not. Most sylphs are thus neutrally aligned. Sylphs are naturally drawn to mystery cults, and to deities who focus on secrets, travel, or knowledge.\nAdventurers: An inborn urge to get to the bottom of things drives many sylphs to the adventuring life. A sylph who runs across the trail of a mystery will never be satisfied until she has uncovered every thread of evidence, followed up on every lead, and found the very heart of the trouble. Such sylphs make plenty of enemies by poking around into other peoples' affairs, and usually turn to their roguish talents or wizardry to defend themselves.\nMale Names: Akaash, Eydan, Hanuun, Siival, Vasaam.\nFemale Names: Inam, Keeya, Lissi, Nava, Radaya, Tena.",
+  "sources": [
+    "Plane-Hopper's Handbook",
+    "Advanced Race Guide",
+    "Inner Sea Races",
+    "Bestiary 2"
+  ],
+  "heritages": [
+    {
+      "name": "Anima di fumo (silfide del fumo)",
+      "description": "Nascosti e furtivi, i silfidi sono inganni naturali; sempre nascosto il loro vero intento.\nAllineamento tipico: CM\nModificatori di caratteristica: +2 Des, +2 Car, -2 Cos\nLa capacità magica “Spokesouls” conferisce un movimento incerto, come parte della capacità magica stessa.\nTratto razziale: questo tratto razziale funge da base per l’affinità con l’aria del silfide, e può essere sostituito da essa. Tuttavia, questo tratto razziale è vantaggioso per i maghi appartenenti alla stirpe dell’ombra e per i maghi che utilizzano incantesimi legati al dominio “Fumo”.\nIl mistero, il segreto, e l’abilità di rendere qualcosa “visibile” anche quando in realtà non lo è… Tutti questi sono aspetti naturali dei “Smokesouls”. Sono esperti nel nascondere sia i propri corpi che le proprie motivazioni, e nel far sembrare qualcosa “reale” anche se in realtà non lo è. I Smokesouls tendono ad interessarsi alle aree piene di pericoli e intrighi politici… Molti di loro si trovano a Nidal e Brevoy, impegnati nel perseguimento di qualsiasi intrigo possa divertirli.\nCon poche caratteristiche distintive, se non quella della pelle scura e dei capelli neri, i Smoke Souls possono essere confusi con qualsiasi altra razza. Spesso i Smoke Souls cambiano abiti, cosmetici o stile per mantenere il proprio aspetto sempre in uno stato di continua mutazione.",
+      "sourceName": "Smokesoul (Fume Sylph)",
+      "sourceDescription": "Veiled and surreptitious, smokesoul sylphs are natural deceivers, always concealing their true intentions.\nTypical Alignment CE\nAbility Modifiers +2 Dex, +2 Cha, -2 Con\nAlternate Spell-Like Ability Smokesouls gain blurred movement as a spell-like ability.\nSmoke Affinity This racial trait functions as and can be replaced as the base sylph's air affinity, except it benefits sorcerers with the shadow bloodline and spellcasters with the Smoke subdomain.\nObfuscation, secrecy, and the shape of things not there: all these are the natural realms of smokesouls. They are experts at concealing both their bodies and motivations, and at making the insubstantial seem as real as any physical object. Smokesouls are drawn to areas of dangerous politics and intrigue, and many can be found in Nidal and Brevoy pursuing whatever machinations amuse them.\nWith few distinguishing features save ashen skin and dark hair, smokesouls can be mistaken for any number of other races. Smokesouls often change their clothing, cosmetics, or style to keep their appearance in a constant state of flux."
+    },
+    {
+      "name": "Anima di tempesta (silfide del fulmine)",
+      "description": "Con una grande fiducia in sé e una mancanza di pazienza, le silfidi sono persone che non possono essere ignorate.\nAllineamento tipico: CN\nModificatori di caratteristica: +2 Des, +2 Car, -2 Sag\nCapacità magica alternativa: Stormsouls acquisisce una capacità magica sorprendente.\nAffinità con il fulmine: questo tratto razziale funge da base per l’affinità con l’aria del silfide, e può essere sostituito da essa. Tuttavia, questo tratto è vantaggioso per i maghi che possiedono la stirpe dei nascitori della tempesta, e per i maghi che utilizzano incantesimi legati al dominio del tempo.\nQuando una “Storm Souls” si muove, sia con le parole che con le azioni, il mondo se ne accorge. Non hanno paura di esprimere i propri pensieri; sono diretti e schietti, e diventano alleati fedeli. Quando gli amici sono in difficoltà, le Storm Souls agiscono senza pensarci due volte, e sono sempre i primi ad intervenire per aiutarli.\nLe silfide, essendo esseri tormentati, hanno capelli che sembrano sempre in movimento, anche quando non c’è alcuna brezza. Il loro comportamento è improvviso e potente, tanto da sembrare fuori controllo. I loro occhi hanno il colore dell’acqua tempestosa o del cielo illuminato dalla luce del fulmine. Anche un semplice sguardo delle silfide può sembrare minaccioso.",
+      "sourceName": "Stormsoul (Lightning Sylph)",
+      "sourceDescription": "With an abundance of confidence and a shortage of patience, stormsoul sylphs are personalities who cannot be ignored.\nTypical Alignment CN\nAbility Modifiers +2 Dex, +2 Cha, -2 Wis\nAlternate Spell-Like Ability Stormsouls gain shocking grasp as a spell-like ability.\nLightning Affinity This racial trait functions as and can be replaced as the base sylph's air affinity, except it benefits sorcerers with the stormborn bloodline and spellcasters with the Weather domain.\nWhen a stormsoul moves, either in word or in action, the world notices. Unafraid to speak their minds, they are both direct and unsubtle, and they make fierce allies. When friends are in need, stormsouls act without thinking and are always the first to leap to their aid.\nA stormsoul sylph has hair that always seems to move, even when there is no breeze, and acts with a sudden intensity that can seem out of control. Their eyes are the color of stormy water or lightning-lit skies, and even a casual glance from a stormsoul can seem severe."
+    }
+  ],
+  "favoredClassDescriptions": [
+    {
+      "name": "Inquisitore",
+      "description": "Aggiungere un bonus di +1/2 ai prove di Furtività quando si è immobili e durante i test di Percezione contro di loro.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Add a +½ bonus on Stealth checks while motionless and on opposed Perception checks."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi +1/6 al livello effettivo dell’oracolo per determinare gli effetti di una rivelazione a scelta.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add +⅙ to the oracle's level for the purpose of determining the effects of one revelation."
+    },
+    {
+      "name": "Stregone",
+      "description": "Scegli una potenza della stirpe elementale (aria) o della stirpe dei djinni che il stregone possa utilizzare. Il stregone considera il livello della propria classe come se fosse +1/6 superiore (massimo +2) quando determina gli effetti di quella potenza.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Choose a bloodline power from the elemental (air) or djinni bloodlines that the sorcerer can use. The sorcerer treats her class level as though it were +⅙ higher (to a maximum of +2) when determining the effects of that power."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungere un bonus di +1/2 alle prove Conoscenze (piani) relative al Piano dell’Aria e alle creature appartenenti al sottotipo “Aria”.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add a +½ bonus on Knowledge (planes) checks relating to the Plane of Air and creatures with the air subtype."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungere un bonus del 1/2 alle prove di “Conoscenza” relative al clima e agli animali volanti.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +½ bonus on Knowledge (nature) checks related to weather and flying animals."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi un bonus di +1/2 alle prove di Furtività e Percezione svolte dal familiare del fattucchiere. Se la fattucchiere sostituisce il suo familiare, il nuovo familiare ottiene questi gradi di abilità bonus.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add a +½ bonus on Stealth checks and Perception checks made by the witch's familiar. If the witch ever replaces her familiar, the new familiar gains these bonus skill ranks."
+    },
+    {
+      "name": "Mago",
+      "description": "Scegli una potenza appartenente a una delle scuole arcane, tra quelle legate all’aria o al legno, che il mago può utilizzare attualmente. Il mago considera il livello della propria classe come se fosse +1/6 più alto (massimo +2) quando determina gli effetti di quella potenza.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Select one arcane school power from the air or wood elemental schools that the wizard can currently use. The wizard treats her class level as though it were +⅙ higher (to a maximum of +2) when determining the effects of that power."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi un bonus del 1/2 alle prove di Acrobazia per il salto, e un bonus del 1/2 alle prove di Intuizione.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +½ bonus on Acrobatics checks to jump and a +½ bonus on Sense Motive checks."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 60 anni · Classe intuitiva +4d6 · Classe autodidatta +6d6 · Classe addestrata +8d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 60 years · Intuitive +4d6 · Self-Taught +6d6 · Trained +8d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 150 anni · Vecchiaia 200 anni · Età venerabile 250 anni · Età massima 250 + 6d% anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 150 years · Old 200 years · Venerable 250 years · Maximum Age 250 + 6d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 2 pollici · Peso base 110 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 2 in. · Base Weight 110 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 0 pollici · Peso base 90 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 0 in. · Base Weight 90 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
     }
   ]
 }

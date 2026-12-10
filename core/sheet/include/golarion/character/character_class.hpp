@@ -53,7 +53,9 @@ namespace golarion
             std::vector<std::string> effectIds;
         };
 
-        void index(const std::vector<ClassFeatureProgressionDefinition> &progression, const std::string &parent, const std::string &choice, const std::string &option);
+        void index(const std::vector<ClassFeatureProgressionDefinition> &progression, const std::string &parent, const std::string &choice, const std::string &option, const std::map<std::string, std::string> &parameterTargets);
+        void indexFeature(const ClassFeatureDefinition &feature);
+        void releaseFeatureParameter(const ClassFeatureDefinition &feature);
         std::set<std::string> activeAcquisitions(int level, const Selections &selections) const;
         void update(int level, Selections selections);
         void changeOption(const std::string &acquisitionId, const std::string &choiceId, const std::string &optionId, bool selected);
@@ -76,5 +78,6 @@ namespace golarion
         std::vector<std::string> appliedIds_;
         std::map<std::string, EffectCleanup> cleanups_;
         std::vector<std::string> targets_;
+        std::set<std::string> parameterTargets_;
     };
 }

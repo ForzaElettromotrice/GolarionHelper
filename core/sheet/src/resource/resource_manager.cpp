@@ -1,6 +1,7 @@
 #include "golarion/resource/resource_manager.hpp"
 
 #include "golarion/resource/expression_parser.hpp"
+#include "golarion/character/class_feature_parameter.hpp"
 #include "golarion/util/string_utils.hpp"
 
 #include <algorithm>
@@ -34,6 +35,24 @@ namespace
 
 namespace golarion
 {
+    ResourceManager::ResourceManager()
+    {
+        registerCollectionResource<BonusTypeExclusion>(BonusTypeExclusionsResource, [this](BonusTypeExclusion exclusion) {
+            const auto id = normalize(exclusion.id);
+            exclusion.source = normalize(exclusion.source);
+            if (!bonusExclusions_.emplace(id, std::move(exclusion)).second)
+                throw std::invalid_argument("duplicate bonus type exclusion: " + id);
+        }, [this](std::string_view id) { bonusExclusions_.erase(normalize(id)); });
+    }
+
+    const std::string *ResourceManager::bonusExclusionSource(std::optional<BonusType> type) const
+    {
+        if (type)
+            for (const auto &[id, exclusion] : bonusExclusions_)
+                if (exclusion.bonusType == *type) return &exclusion.source;
+        return nullptr;
+    }
+
     ModifierSetView ResourceManager::modifierSetViewWithAdditional(std::string_view resourceName, const std::vector<Modifier> &additional)
     {
         ModifierSet extra;
@@ -128,7 +147,7 @@ namespace golarion
         }
     }
 
-    void ResourceManager::unregisterEnhanceableResource(std::string_view name)
+    void ResourceManager::requireRemovableEnhanceableResource(std::string_view name) const
     {
         const std::string normalizedName = normalize(name);
         if (!enhanceableResources_.contains(normalizedName))
@@ -152,7 +171,12 @@ namespace golarion
             throw std::invalid_argument("resource still contains modifiers: " + normalizedName);
         }
 
-        enhanceableResources_.erase(normalizedName);
+    }
+
+    void ResourceManager::unregisterEnhanceableResource(std::string_view name)
+    {
+        requireRemovableEnhanceableResource(name);
+        enhanceableResources_.erase(normalize(name));
     }
 
     void ResourceManager::unregisterCollectionResource(std::string_view name)
@@ -389,7 +413,17 @@ namespace golarion
 
     void ResourceManager::addModifier(std::string_view resourceName, Modifier modifier)
     {
-        auto &resource = enhanceableResource(resourceName);
+        const std::string key = normalize(resourceName);
+        // A feat or racial source can arrive before the class (including during load).
+        if (isFeatureParameterResource(key))
+        {
+            const auto [it, inserted] = enhanceableResources_.try_emplace(key);
+            if (inserted) it->second.lifetime = EnhanceableResource::Lifetime::Detached;
+            try { it->second.modifierSet.addModifier(std::move(modifier)); }
+            catch (...) { if (inserted) enhanceableResources_.erase(it); throw; }
+            return;
+        }
+        auto &resource = enhanceableResource(key);
         if (resource.lifetime == EnhanceableResource::Lifetime::Detached)
             throw std::invalid_argument("modifier resource is inactive");
         resource.modifierSet.addModifier(std::move(modifier));

@@ -100,6 +100,7 @@ ApplicationWindow {
                     visible: navigation.depth > 1 &&
                              (!window.inSession || (window.sessionController.hostedCampaignOpen && !window.hosting))
                     enabled: !window.sessionController.busy && !window.sheetController.opening
+                    objectName: "navigateBack"
                     text: qsTr("Indietro")
                     onClicked: {
                         window.sessionController.clearError()
@@ -220,6 +221,14 @@ ApplicationWindow {
                 }
             }
             HomeTile {
+                objectName: "openWiki"
+                enabled: !!window.catalogEditor
+                Layout.fillHeight: false
+                Layout.preferredHeight: 72
+                text: qsTr("Wiki")
+                onClicked: navigation.push(wikiPage, StackView.Immediate)
+            }
+            HomeTile {
                 objectName: "openCatalogEditor"
                 enabled: !!window.catalogEditor
                 Layout.fillHeight: false
@@ -228,6 +237,116 @@ ApplicationWindow {
                 onClicked: navigation.push(catalogPage, StackView.Immediate)
             }
         }
+    }
+
+    Component {
+        id: wikiPage
+        Page {
+            padding: width < 500 ? 12 : 24
+            ColumnLayout {
+                anchors.fill: parent
+                Label { text: qsTr("Wiki"); font.pixelSize: 24; font.bold: true }
+                HomeTile {
+                    objectName: "openWikiRaces"
+                    text: qsTr("Razze")
+                    Layout.fillHeight: false
+                    Layout.preferredHeight: 72
+                    onClicked: navigation.push(wikiRacesPage, StackView.Immediate)
+                }
+                Item { Layout.fillHeight: true }
+            }
+        }
+    }
+
+    Component {
+        id: wikiRacesPage
+        Page {
+            id: raceIndex
+            readonly property var catalog: window.catalogEditor.entries("race")
+            readonly property var races: catalog.entries ?? []
+            readonly property string query: search.text.trim().toLocaleLowerCase()
+            readonly property var matches: query.length
+                ? races.filter(race => race.name.toLocaleLowerCase().includes(query)) : races
+            padding: width < 500 ? 16 : 32
+            ColumnLayout {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: Math.min(parent.width, 760)
+                height: parent.height
+                spacing: 12
+                Label { text: qsTr("Razze"); font.pixelSize: 28; font.weight: Font.DemiBold }
+                TextField {
+                    id: search
+                    objectName: "wikiRaceSearch"
+                    Layout.fillWidth: true
+                    visible: raceIndex.races.length > 0
+                    placeholderText: qsTr("Cerca una razza…")
+                    Accessible.name: placeholderText
+                }
+                Label {
+                    Layout.fillWidth: true
+                    text: raceIndex.catalog.error || raceIndex.catalog.warning || ""
+                    visible: text.length > 0
+                    wrapMode: Text.Wrap
+                    textFormat: Text.PlainText
+                }
+                Label {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    objectName: "wikiRaceEmpty"
+                    visible: !raceList.count && !raceIndex.catalog.error
+                    text: raceIndex.races.length ? qsTr("Nessuna razza corrisponde alla ricerca.")
+                                                : qsTr("Nessuna razza nel catalogo.")
+                }
+                ListView {
+                    id: raceList
+                    objectName: "wikiRaceList"
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    visible: count > 0
+                    clip: true
+                    spacing: 2
+                    model: raceIndex.matches
+                    ScrollBar.vertical: ScrollBar {}
+                    delegate: Column {
+                        required property int index
+                        required property var modelData
+                        readonly property string initial: modelData.name.charAt(0).toLocaleUpperCase()
+                        width: raceList.width - 12
+                        Label {
+                            visible: index === 0 || initial !== raceIndex.matches[index - 1]?.name.charAt(0).toLocaleUpperCase()
+                            text: initial
+                            color: "#315b83"
+                            font.weight: Font.Bold
+                            padding: 6
+                        }
+                        ItemDelegate {
+                            objectName: "wikiRace_" + modelData.id
+                            width: parent.width
+                            padding: 12
+                            text: modelData.name
+                            onClicked: navigation.push(wikiRaceDetail, {raceId: modelData.id}, StackView.Immediate)
+                            contentItem: Label {
+                                text: parent.text
+                                textFormat: Text.PlainText
+                                wrapMode: Text.Wrap
+                            }
+                            background: Rectangle {
+                                radius: 5
+                                color: parent.hovered || parent.visualFocus ? "#e7edf4" : "#ffffff"
+                                border.color: "#e1e5ea"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: wikiRaceDetail
+        WikiRacePage { editor: window.catalogEditor }
     }
 
     Component {

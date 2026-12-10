@@ -1,0 +1,72 @@
+{
+  "id": "primitiveHuman",
+  "name": "Umano primitivo",
+  "description": "I primi umani sapevano creare opere d’arte e risolvere problemi complessi, ma per la maggior parte di loro la sopravvivenza era una lotta quotidiana. Dovevano dedicare gran parte del tempo a procurarsi cibo ed evitare i predatori. Ebbero così poche occasioni di coltivare interessi diversi e non svilupparono la versatilità dei loro discendenti.\nDescrizione fisica: Sebbene le caratteristiche fisiche siano molto variabili in termini di altezza, colore della pelle e tipo di corporatura, la maggior parte degli umani primitivi è circa 6 pollici più bassa rispetto ai loro discendenti moderni. Inoltre, la maggior parte di loro presenta una notevole quantità di peli sul corpo e, in generale, non presenta un aspetto ordinato. La maggior parte di loro ha una pelle abbronzata, a causa del tempo trascorso all’aperto, dedicato alla raccolta di cibo e alla caccia.\nLa società umani primitivi viveva in piccoli clan, governati da gli anziani del clan o dai membri più brutali e guerrieri del gruppo. Tali clan spesso duravano solo poche generazioni, e i membri di un clan si mescolavano spesso con i membri di altri clan vicini. Occasionalmente, alcuni clan si univano per formare gruppi più grandi, ma tali unificazioni erano di breve durata, a meno che non fossero guidate da un leader particolarmente potente o carismatico.\nEsterni: Gli umani primitivi hanno paura della maggior parte delle altre razze, e questa paura spesso li spinge alla violenza quando entrano in contatto con questi esterni. Per loro, non c’è molta differenza tra un elfo e un goblin: entrambi rappresentano una minaccia per il clan. Considerano i mezz’orchi e i mezz’elfi con diffidenza, ma alcuni hanno accettato questi “kins esotici” nel proprio gruppo, talvolta addirittura considerandoli superiori, posizionandoli quindi in una posizione importante.\nL’allineamento e la religione: gli umani primitivi raramente seguono alcune leggi precise, se non quelle della propria tribù; anche queste leggi sono spesso piuttosto flessibili. Allo stesso modo, i concetti codificati di bene e male sono piuttosto estremi per queste persone semplici, che spesso trascorrono la maggior parte del loro tempo cercando di sopravvivere in un mondo ostile e spietato. Naturalmente ci sono delle eccezioni: alcuni umani primitivi cercano di aiutare i propri simili, mentre altri adottano uno stile di vita completamente barbarico e praticano la distruzione indiscriminata. La maggior parte degli umani primitivi ha una comprensione molto semplice della religione: venerano le forze della natura e gli spiriti del mondo che li circonda. È noto che offrano offerte e sacrifici per placare le divinità e ottenere il loro favore.\nAvventurieri: Mentre la maggior parte degli umani primitivi rimane nel proprio clan, alcuni decidono di partire da soli per esplorare il mondo. Altri, invece, vengono costretti ad abbandonare il proprio clan a causa di conflitti o azioni sbagliate. Questi “abbandonati” a volte si uniscono ad altri per aumentare le loro possibilità di sopravvivenza, oppure per formare un gruppo più capace di affrontare le sfide pericolose.\nNomi maschili: Arn, Bak, Farg, Gon, Merd, Oog, Tral, Ugg.\nNomi femminili: Ala, Desa, Fola, Ili, Hoda, Marg, Sus, Ula.",
+  "qualities": [
+    {
+      "id": "primitiveHuman.base.2-to-strength-dexterity-or-constitution",
+      "name": "+2 a Forza, Destrezza o Costituzione",
+      "description": "Umani primitivi, per quanto riguarda le loro capacità fisiche, sono altrettanto vari come gli esseri umani moderni; tuttavia, mancano della stessa flessibilità mentale.",
+      "sourceName": "+2 to Strength, Dexterity, or Constitution",
+      "sourceDescription": "Primitive humans are as varied in their physical abilities as modern humans, though the lack the same mental flexibility."
+    },
+    {
+      "id": "primitiveHuman.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Primitive Humans are Medium creatures and have no bonuses or penalties due to their size."
+    },
+    {
+      "id": "primitiveHuman.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Primitive Humans have a base speed of 30 feet."
+    },
+    {
+      "id": "primitiveHuman.base.languages",
+      "name": "Linguaggi",
+      "description": "Gli umani primitivi iniziano il gioco parlando Comune. Con un alto punteggio di Intelligenza possono scegliere qualsiasi linguaggio tranne quelli segreti, come il Druidico.",
+      "sourceName": "Languages",
+      "sourceDescription": "Primitive Humans begin play speaking Common. Primitive Humans with high Intelligence scores can choose any languages they want (except secret languages, such as Druidic)."
+    }
+  ],
+  "standardFeatures": [
+    {
+      "id": "primitiveHuman.base.frightened-by-magic",
+      "name": "Timore della magia",
+      "description": "Gli umani primitivi sono diffidenti riguardo alla magia, soprattutto riguardo ai sortilegi che hanno effetti evidenti e impressionanti. Ogni volta che un umano primitivo viene danneggiato o influenzato da un sortilegio o da una capacità soprannaturale che presenta effetti visibili, l’umano rimane scosso per 1 turno (a discrezione del GM). Un umano primitivo che acquisisce la capacità di utilizzare sortilegi tramite una caratteristica della propria classe non è influenzato da questo tratto razziale.",
+      "sourceName": "Frightened by Magic",
+      "sourceDescription": "Primitive humans are uneasy around magic, especially spells that have large, impressive effects. Whenever a primitive human is damaged or affected by a spell or supernatural ability that has an obvious visual component, the human is shaken for 1 round (subject to GM discretion). A primitive human that gains the ability to cast spells from a class feature is unaffected by this racial trait."
+    },
+    {
+      "id": "primitiveHuman.base.primitive-feat",
+      "name": "Talento primitivo",
+      "description": "Al 1° livello gli umani primitivi ottengono un talento bonus a scelta tra Resistenza Fisica, Agile, Tempra Possente, Volontà di Ferro, Riflessi Fulminei e Robustezza.",
+      "sourceName": "Primitive Feat",
+      "sourceDescription": "Primitive humans receive Endurance, Fleet, Great Fortitude, Iron Will, Lightning Reflexes, or Toughness as a bonus feat at 1st level."
+    },
+    {
+      "id": "primitiveHuman.base.savage-skills",
+      "name": "Abilità selvagge",
+      "description": "Gli umani primitivi ricevono un bonus razziale di +2 nelle prove di abilità per le abilità Scalare, Sopravvivenza e Nuotare.",
+      "sourceName": "Savage Skills",
+      "sourceDescription": "Primitive humans receive a +2 racial bonus on Climb, Survival, and Swim skill checks."
+    },
+    {
+      "id": "primitiveHuman.base.savage-surge",
+      "name": "Impeto selvaggio",
+      "description": "Una volta al giorno, un umano primitivo può richiamare una fonte di selvaggia forza interiore. Questo conferisce un bonus di +2 a qualsiasi tiro di prova legato alla Forza, o a qualsiasi tiro per il danno causato da un’arma. L’uso di questa abilità è un’azione gratuita, ma deve essere effettuato prima che venga effettuato il tiro di prova o il tiro per l’attacco.",
+      "sourceName": "Savage Surge",
+      "sourceDescription": "Once per day, a primitive human can call upon a well of inner savagery. This grants a +2 bonus to any one Strength-based skill check, Strength check, or weapon damage roll. Using this ability is a free action, but it must be used before the check or attack roll is made."
+    }
+  ],
+  "alternateFeatures": [],
+  "sourceDescription": "Early humans were far more primitive than their modern descendants. While they still had the capacity to create great works of art and solve complex problems, the reality of their existence meant that most had to fight for survival on a daily basis. As a result, primitive humans devoted more of their time to honing the basic skills of to avoid predators and gather food than to higher-minded pursuits. This prevented them from becoming as versatile as modern humans.\nPhysical Description: While quite varied in terms of height, skin tone, and body types, most primitive humans stand about 6 inches shorter than their modern descendants. In addition, most have a great deal of body hair and are generally unkempt. Most have a tan skin complexion due to an excessive amount of time spent outdoors, gathering food and hunting prey.\nSociety: Primitive humans live in small clans ruled over either by the clan's elders or its most brutal and warlike members. Such clans usually span only a few generations with members frequently mixing with those from other nearby clans. Occasionally a number of clans will band together or gather for a large moot, but such unifications are short-lived unless held together by a particularly powerful or charismatic leader.\nRelations: Primitive humans are fearful of most other races, and this fear often drives them to violence when they come in contact with such outsiders. To them, there is little difference between an elf and a goblin; both are a threat to the clan. They view half-orcs and half-elves with distrust, but some have been known to accept such exotic kin into their fold, occasionally even viewing them as superior, thus placing them in a position of importance.\nAlignment and Religion: Primitive humans rarely follow any set of laws other than those of the tribe, and even these are often quite flexible. Likewise, codified concepts of good and evil are somewhat extreme for these simple folk, who often spend most of their time just trying to survive in a harsh and unforgiving world. There are exceptions of course - some primitive humans strive to help their fellows, and others embrace total barbarism and wanton destruction. Most primitive humans have only a simple understanding of religion, worshiping the forces of nature and spirits of the world around them. They are known to make offerings and sacrifices to placate their deities and garner their favor.\nAdventurers: While most primitive humans stay with their clans, some set out on their own to explore the world, and still others are forced out due to some conflict or misdeed. These outcasts sometimes join up with others to improve their chances of survival or to form a group more capable of taking on dangerous challenges.\nMale Names: Arn, Bak, Farg, Gon, Merd, Oog, Tral, Ugg.\nFemale Names: Ala, Desa, Fola, Ili, Hoda, Marg, Sus, Ula.",
+  "sources": [
+    "Paizo Blog - The Gauntlet Will Be Ours!"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
+}

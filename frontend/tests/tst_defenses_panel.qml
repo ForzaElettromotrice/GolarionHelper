@@ -57,6 +57,13 @@ TestCase {
         compare(panel.sections[0].entries, ["10/argento", "5/—", "5/magia"]);
         compare(reductions.map(entry => entry.effectiveValue), [5, 10, 5]);
     }
+    function test_spellResistanceContexts() {
+        const panel = createTemporaryObject(component, testCase, {presentation: DefensesPanel.Shields,
+            defenses: {spellResistances: [{effectiveValue: 9}, {effectiveValue: 12, applicability: "Contro il male"}]}});
+        compare(panel.badges.map(badge => badge.text), ["RI 9", "RI 12 · Contro il male"]);
+        panel.presentation = DefensesPanel.Tags;
+        compare(panel.badges.length, 0);
+    }
     function test_conditionsAndBypass() {
         const panel = createTemporaryObject(component, testCase, {width: 260, defenses: {
             immunities: [{name: "Veleno", grants: [{applicability: "Solo a contatto"}]}],

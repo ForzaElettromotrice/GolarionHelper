@@ -1,0 +1,492 @@
+{
+  "id": "adaro",
+  "name": "Adaro",
+  "description": "Gli adaro sono creature spaventose. Hanno il torso muscoloso di un umanoide, la parte inferiore del corpo affusolata come quella di uno squalo e fauci enormi, irte di denti affilati. Predatori nomadi degli abissi, si spostano in branco nelle acque tropicali. Cacciano con lance avvelenate e divorano crude le loro prede, compresi umani, marinidi e altre creature senzienti.\n\nI rari adaro che diventano avventurieri hanno imparato a dominare la propria sete di sangue per perseguire un obiettivo a lungo termine. Alcuni intendono conquistare un vasto territorio o saccheggiare una città sommersa, altri collaborano con creature diverse per fermare una minaccia più grande.",
+  "qualities": [
+    {
+      "id": "adaro.base.2-strength-2-dexterity-2-constitution-2-intelligence",
+      "name": "+2 Forza, +2 Destrezza, +2 Costituzione, −2 Intelligenza",
+      "description": "Gli adaro incutono timore per il loro fisico, ma la loro sete di sangue ne offusca l’intelletto.",
+      "sourceName": "+2 Strength, +2 Dexterity, +2 Constitution, -2 Intelligence",
+      "sourceDescription": "Adaros are terrifying physically, but their rampant bloodlust hampers their intellect.",
+      "effects": [
+        {
+          "id": "str",
+          "type": "modifier",
+          "resource": "str",
+          "description": "Caratteristiche degli adaro",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "racial"
+        },
+        {
+          "id": "dex",
+          "type": "modifier",
+          "resource": "dex",
+          "description": "Caratteristiche degli adaro",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "racial"
+        },
+        {
+          "id": "con",
+          "type": "modifier",
+          "resource": "con",
+          "description": "Caratteristiche degli adaro",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "racial"
+        },
+        {
+          "id": "int",
+          "type": "modifier",
+          "resource": "int",
+          "description": "Caratteristiche degli adaro",
+          "modifierType": "penalty",
+          "expression": "2"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.medium",
+      "name": "Taglia Media",
+      "description": "Gli adaro sono creature di taglia Media. La taglia non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Adaros are Medium creatures and have no bonuses or penalties due to their size.",
+      "effects": [
+        {
+          "id": "size",
+          "type": "sizeBase",
+          "category": "medium"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.languages",
+      "name": "Linguaggi",
+      "description": "Gli adaro iniziano il gioco parlando Aquan e Comune. Quelli con un alto punteggio di Intelligenza possono scegliere Abissale, Aklo, Draconico, Gigante, Infernale e Sottocomune come linguaggi bonus.",
+      "sourceName": "Languages",
+      "sourceDescription": "Adaros begin play speaking Aquan and Common. Adaros with high Intelligence scores can choose from the following bonus languages: Abyssal, Aklo, Draconic, Giant, Infernal, and Undercommon.",
+      "effects": [
+        {
+          "id": "aquan",
+          "type": "languageGrant",
+          "languageId": "aquan"
+        },
+        {
+          "id": "common",
+          "type": "languageGrant",
+          "languageId": "common"
+        },
+        {
+          "id": "intelligence",
+          "type": "languageOptions",
+          "origin": "intelligence",
+          "languageIds": [
+            "abyssal",
+            "aklo",
+            "draconic",
+            "giant",
+            "infernal",
+            "undercommon"
+          ]
+        },
+        {
+          "id": "linguistics",
+          "type": "languageOptions",
+          "origin": "linguistics",
+          "languageIds": [
+            "aboleth",
+            "abyssal",
+            "adlet",
+            "aklo",
+            "ancientOsiriani",
+            "aquan",
+            "auran",
+            "azlanti",
+            "boggard",
+            "canto",
+            "catfolk",
+            "celestial",
+            "ceratioidi",
+            "common",
+            "cyclops",
+            "draconic",
+            "dtang",
+            "dwarven",
+            "elven",
+            "erutaki",
+            "flailSnail",
+            "garuda",
+            "giant",
+            "girtablilu",
+            "gnoll",
+            "gnome",
+            "goblin",
+            "grippli",
+            "gug",
+            "halfling",
+            "hallit",
+            "honLa",
+            "hwan",
+            "ignan",
+            "infernal",
+            "iobarian",
+            "jistkan",
+            "kasatha",
+            "kech",
+            "kelish",
+            "kuru",
+            "minatan",
+            "minkaian",
+            "munavri",
+            "nagaji",
+            "necril",
+            "orc",
+            "orvian",
+            "osiriani",
+            "polyglot",
+            "sahuagin",
+            "samsaran",
+            "sasquatch",
+            "senzar",
+            "shadowtongue",
+            "shoanti",
+            "shory",
+            "pathfinderSignLanguage",
+            "varisianSignLanguage",
+            "skald",
+            "sphinx",
+            "strix",
+            "sylvan",
+            "syrinx",
+            "tekritanin",
+            "tengu",
+            "terran",
+            "thassilonian",
+            "thriae",
+            "tien",
+            "treant",
+            "undercommon",
+            "vanaran",
+            "varisian",
+            "varki",
+            "vegepygmy",
+            "vishkanya",
+            "vudrani",
+            "wayang",
+            "reptoid",
+            "rougarou",
+            "yaddithian"
+          ]
+        }
+      ]
+    }
+  ],
+  "standardFeatures": [
+    {
+      "id": "adaro.base.monstrous-humanoid",
+      "name": "Umanoide mostruoso",
+      "description": "Gli adaro sono umanoidi mostruosi con il sottotipo acquatico.",
+      "sourceName": "Monstrous Humanoid",
+      "sourceDescription": "Adaros are monstrous humanoids with the aquatic subtype.",
+      "effects": [
+        {
+          "id": "type",
+          "type": "creatureTypeGrant",
+          "creatureType": "monstrousHumanoid"
+        },
+        {
+          "id": "aquatic",
+          "type": "creatureSubtypeGrant",
+          "creatureSubtype": "aquatic",
+          "creatureType": "monstrousHumanoid"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.blindsense",
+      "name": "Percezione cieca",
+      "description": "Gli adaro hanno percezione cieca entro 9 metri.",
+      "sourceName": "Blindsense",
+      "sourceDescription": "Adaros have blindsense with a range of 30 feet.",
+      "effects": [
+        {
+          "id": "blindsense",
+          "type": "senseGrant",
+          "sense": "blindsense",
+          "rangeUnits": 6
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Gli adaro vedono al buio fino a 18 metri.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Adaros can see in the dark up to 60 feet.",
+      "effects": [
+        {
+          "id": "darkvision",
+          "type": "senseGrant",
+          "sense": "darkvision",
+          "rangeUnits": 12
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.keen-scent",
+      "name": "Fiuto acuto",
+      "description": "Sott’acqua, gli adaro possono fiutare le creature entro un raggio di 54 metri e percepire l’odore del sangue fino a un miglio di distanza.",
+      "sourceName": "Keen Scent",
+      "sourceDescription": "Adaros can detect creatures by scent in a 180-foot radius underwater and can detect blood in the water at ranges of up to a mile.",
+      "effects": [
+        {
+          "id": "creatures",
+          "type": "senseGrant",
+          "sense": "scent",
+          "rangeUnits": 36,
+          "condition": "Per individuare creature sott’acqua"
+        },
+        {
+          "id": "blood",
+          "type": "senseGrant",
+          "sense": "scent",
+          "rangeUnits": 1056,
+          "condition": "Solo per rilevare sangue nell’acqua (1 miglio)"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, gli adaro vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Adaros can see twice as far as humans in conditions of dim light.",
+      "effects": [
+        {
+          "id": "vision",
+          "type": "senseGrant",
+          "sense": "lowLightVision"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.natural-armor",
+      "name": "Armatura naturale",
+      "description": "Gli adaro hanno un bonus di armatura naturale di +2.",
+      "sourceName": "Natural Armor",
+      "sourceDescription": "Adaros have a +2 natural armor bonus.",
+      "effects": [
+        {
+          "id": "scales",
+          "type": "modifier",
+          "resource": "armorClass.solid",
+          "description": "Armatura naturale degli adaro",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "naturalArmor"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.slow-speed",
+      "name": "Velocità ridotta",
+      "description": "La velocità base sul terreno è di 3 metri.",
+      "sourceName": "Slow Speed",
+      "sourceDescription": "Adaros have a base speed of 10 feet.",
+      "effects": [
+        {
+          "id": "land",
+          "type": "movementGrant",
+          "movementType": "land",
+          "baseSpeedExpression": "2",
+          "affectedByArmor": true,
+          "affectedByLoad": true,
+          "supportsRunning": true
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.swim-speed",
+      "name": "Velocità di nuoto",
+      "description": "Gli adaro hanno una velocità di nuoto di 15 metri.",
+      "sourceName": "Swim Speed",
+      "sourceDescription": "Adaros have a swim speed of 50 feet.",
+      "effects": [
+        {
+          "id": "swim",
+          "type": "movementGrant",
+          "movementType": "swim",
+          "baseSpeedExpression": "10",
+          "affectedByArmor": true,
+          "affectedByLoad": true,
+          "supportsRunning": true
+        },
+        {
+          "id": "swimSkill",
+          "type": "modifier",
+          "resource": "skill.swim",
+          "description": "Velocità di nuoto",
+          "modifierType": "bonus",
+          "expression": "8",
+          "bonusType": "racial",
+          "condition": "Per compiere un’azione speciale o evitare un pericolo in acqua"
+        },
+        {
+          "id": "swimming",
+          "type": "reminder",
+          "message": "Può prendere 10 alle prove di Nuotare anche se distratto o in pericolo e correre nuotando in linea retta. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.powerful-bite",
+      "name": "Morso possente",
+      "description": "Il morso di un adaro è un attacco naturale primario che infligge 1d6 danni. Diventa un attacco secondario quando l’adaro impugna armi manufatte.",
+      "sourceName": "Powerful Bite",
+      "sourceDescription": "Adaros have a natural bite attack that deals 1d6 points of damage. This bite is a primary attack, or a secondary attack if the creature is wielding manufactured weapons.",
+      "effects": [
+        {
+          "id": "bite",
+          "type": "strikeGrant",
+          "name": "Morso",
+          "mode": "melee",
+          "tags": [
+            "natural"
+          ],
+          "naturalAttackClassification": "primary",
+          "usageChannels": [
+            "bite"
+          ],
+          "ability": "str",
+          "damageAbilityRule": "full",
+          "reach": {
+            "maximumUnits": 1
+          },
+          "damageComponents": [
+            {
+              "id": "base",
+              "role": "base",
+              "dice": {
+                "diceCount": 1,
+                "dieSize": 6
+              },
+              "types": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ],
+              "typeMode": "all",
+              "criticalRule": "multiplied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.rain-frenzy",
+      "name": "Frenesia della pioggia",
+      "description": "Gli adaro venerano le tempeste e la pioggia accresce la loro sete di sangue. Quando combattono sotto la pioggia o durante una tempesta, beneficiano degli effetti dell’incantesimo Ira. Il beneficio si applica anche sott’acqua, purché la distanza dell’adaro dalla superficie non superi la sua velocità di nuoto.",
+      "sourceName": "Rain Frenzy",
+      "sourceDescription": "Adaros revere storms, and their lust for blood is amplified exponentially while it is raining. While fighting in the rain or during other stormy weather, adaros act as though affected by the rage spell. An adaro gains this benefit even if it is underwater, but only as long as it remains within its swim speed of the water's surface.",
+      "enhancement": {
+        "name": "Frenesia della pioggia",
+        "startsInactive": true,
+        "effects": [
+          {
+            "id": "strength",
+            "type": "modifier",
+            "resource": "str",
+            "description": "Frenesia della pioggia",
+            "modifierType": "bonus",
+            "bonusType": "morale",
+            "expression": "2"
+          },
+          {
+            "id": "constitution",
+            "type": "modifier",
+            "resource": "con",
+            "description": "Frenesia della pioggia",
+            "modifierType": "bonus",
+            "bonusType": "morale",
+            "expression": "2"
+          },
+          {
+            "id": "will",
+            "type": "modifier",
+            "resource": "savingThrow.will",
+            "description": "Frenesia della pioggia",
+            "modifierType": "bonus",
+            "bonusType": "morale",
+            "expression": "1"
+          },
+          {
+            "id": "armor",
+            "type": "modifier",
+            "resource": "armorClass.all",
+            "description": "Frenesia della pioggia",
+            "modifierType": "penalty",
+            "expression": "2"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "weather",
+          "type": "reminder",
+          "message": "Attiva Frenesia della pioggia durante un combattimento sotto la pioggia o la tempesta. Sott’acqua, la distanza dalla superficie non può superare la velocità di nuoto attuale. Applica anche le limitazioni dell’ira. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.amphibious",
+      "name": "Anfibio",
+      "description": "Gli adaro hanno il sottotipo acquatico e possono respirare sia in acqua sia all’aria.",
+      "sourceName": "Amphibious",
+      "sourceDescription": "Adaros have the aquatic subtype, but they can breathe both water and air.",
+      "effects": [
+        {
+          "id": "breathing",
+          "type": "reminder",
+          "message": "Può respirare sia in acqua sia all’aria. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.poison-use",
+      "name": "Uso dei veleni",
+      "description": "Gli adaro sanno maneggiare i veleni e non rischiano di avvelenarsi accidentalmente quando li applicano alle armi.",
+      "sourceName": "Poison Use",
+      "sourceDescription": "Adaros are skilled with poison and never risk accidentally poisoning themselves when applying poison to weapons.",
+      "effects": [
+        {
+          "id": "poison",
+          "type": "reminder",
+          "message": "Quando applica veleno a un’arma, l’adaro non rischia di avvelenarsi accidentalmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    },
+    {
+      "id": "adaro.base.speak-with-sharks",
+      "name": "Parlare con gli squali",
+      "description": "Gli adaro possono comunicare telepaticamente con gli squali entro 30 metri. Possono trasmettere soltanto concetti semplici, come «attacca» o «vieni».",
+      "sourceName": "Speak with Sharks",
+      "sourceDescription": "Adaros can communicate telepathically with sharks to a distance of 100 feet. This communication is limited to simple concepts, such as \"attack,\" \"come,\" and \"attack,\"",
+      "effects": [
+        {
+          "id": "telepathy",
+          "type": "reminder",
+          "message": "Può comunicare telepaticamente con gli squali entro 30 m, limitandosi a concetti semplici. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    }
+  ],
+  "alternateFeatures": [],
+  "sourceDescription": "Adaros are frightful creatures with the upper bodies of muscular humanoids, the lower bodies of sleek sharks, and enormous jaws filled with razor-sharp teeth. Nomadic predators of the deep, adaros travel in packs through tropical waters, hunting their prey with poisoned spears and then devouring the victims raw. Adaros willingly feed on humans, merfolk, and other sentient creatures.\nAdaro adventurers are the rare shark-people who have learned to control their bloodlust to achieve a long-term goal, such as conquering a large territory, plundering a submerged city, or working alongside other creatures to stop a greater threat.\nPlayer character adaros have the following racial traits.",
+  "sources": [
+    "Blood of the Sea"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
+}

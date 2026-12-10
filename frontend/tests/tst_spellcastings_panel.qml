@@ -16,6 +16,19 @@ TestCase {
     SignalSpy { id: resetSpy; signalName: "resetSpellSlotsRequested" }
     SignalSpy { id: spontaneousSpy; signalName: "castSpontaneousSpellRequested" }
     SignalSpy { id: forgetSpy; signalName: "forgetSpellRequested" }
+    Component { id: grantsComponent; GrantedSpellsPanel {} }
+    SignalSpy { id: refillSpy; signalName: "refillRequested" }
+    function test_grantedSpellLevelAndRefill() {
+        const grant = {id: "racial.daylight", spellId: "daylight", source: "Aasimar",
+            usage: GrantedSpellsPanel.Limited, capacity: 1, remaining: 0, cost: 1, casterLevel: 5};
+        const panel = createTemporaryObject(grantsComponent, testCase, {width: 450, grantedSpells: [grant]});
+        refillSpy.target = panel;
+        refillSpy.clear();
+        compare(findChild(panel, "grantedSpellCasterLevel").text, "LI 5");
+        verify(!findChild(panel, "castGrantedSpellButton").enabled);
+        mouseClick(findChild(panel, "refillGrantedSpellButton"));
+        compare(refillSpy.signalArguments[0][0], grant.id);
+    }
     function test_castingHeaderFollowsSelection() {
         const caster = {id: "sorcerer", source: "Stregone", mode: SpellcastingsPanel.Spontaneous,
             casterLevel: 3, castingAbilityName: "Carisma", castingAbilityModifier: 2,

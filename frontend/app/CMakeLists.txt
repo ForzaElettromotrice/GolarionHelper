@@ -6,6 +6,7 @@ set(app_qml_files
     pages/SessionPage.qml
     pages/SavedSheetsPage.qml
     pages/CatalogPage.qml
+    pages/WikiRacePage.qml
     catalog/CatalogForm.qml
     catalog/CatalogPicker.qml
     catalog/CatalogSchema.js
@@ -90,13 +91,13 @@ if(BUILD_TESTING)
     if(MSVC)
         target_compile_options(golarion_catalog_editor_test PRIVATE /utf-8)
     endif()
-    target_link_libraries(golarion_catalog_editor_test PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::Concurrent Qt6::Test golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(golarion_catalog_editor_test PRIVATE race_test_fixtures Qt6::Quick Qt6::QuickControls2 Qt6::Concurrent Qt6::Test golarion_model nlohmann_json::nlohmann_json)
     qt_add_resources(golarion_catalog_editor_test catalog_editor_test_qml
         PREFIX "/catalog-editor-test" FILES pages/CatalogPage.qml catalog/CatalogForm.qml catalog/CatalogPicker.qml catalog/CatalogSchema.js catalog/CatalogDefinitions.js)
     add_test(NAME golarion_catalog_editor_test COMMAND golarion_catalog_editor_test)
     set_tests_properties(golarion_catalog_editor_test PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     qt_add_executable(golarion_sheet_controller_test tests/sheet_controller_test.cpp ${sheet_controller_sources})
-    target_link_libraries(golarion_sheet_controller_test PRIVATE Qt6::Qml Qt6::Test Qt6::Concurrent golarion_play golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(golarion_sheet_controller_test PRIVATE race_test_fixtures Qt6::Qml Qt6::Test Qt6::Concurrent golarion_play golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME golarion_sheet_controller_test COMMAND golarion_sheet_controller_test)
     qt_add_executable(golarion_session_controller_test
         tests/session_controller_test.cpp ${session_controller_sources} ${sheet_controller_sources} ${catalog_editor_sources} ${profile_controller_sources}
@@ -107,7 +108,7 @@ if(BUILD_TESTING)
         PREFIX "/qt/qml/Golarion/App"
         FILES ${app_qml_files} "${app_qmldir}"
     )
-    target_link_libraries(golarion_session_controller_test PRIVATE
+    target_link_libraries(golarion_session_controller_test PRIVATE race_test_fixtures
         Qt6::Quick Qt6::QuickControls2 Qt6::Test Qt6::Network Qt6::Concurrent Qt6::Multimedia
         golarion_play golarion_model golarion_sheet_ui golarion_sheet_uiplugin nlohmann_json::nlohmann_json)
     if(MSVC)

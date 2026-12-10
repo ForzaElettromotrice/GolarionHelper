@@ -1,0 +1,70 @@
+{
+  "id": "triaxian",
+  "name": "Triaxian",
+  "description": "I triaxian, umanoidi originari di Triaxus, si sono adattati alle stagioni secolari del loro pianeta. Vivono in media 80 anni: intere generazioni conoscono solo l’estate o solo l’inverno. I nati durante la rigogliosa estate hanno in genere pelle scura, pochi peli e occhi grandi ed espressivi. I nati d’inverno vengono al mondo tra nevi che sembrano non avere fine. Il fine mantello bianco li protegge dal gelo e gli occhi stretti dalla cecità da neve.\nNel periodo relativamente breve che va da estate a inverno, la nascita dei triaxiani segna l’arrivo della primavera o dell’autunno. Questa nascita può essere motivo di celebrazione, se si considera che rappresenta un segno di vita facile, oppure può essere indicatore di tempi difficili, a seconda delle circostanze. Per ogni transizione, nasciono soltanto una singola generazione di bambini di questo tipo. I triaxiani, infatti, sono privi di tutti i vantaggi legati all’adattamento all’ambiente in cui vivono i loro simili. Curiosamente, i triaxiani nati in altri mondi presentano caratteristiche simili a quelle dei nati in estate, in inverno o durante le transizioni, il che indica che le loro adattazioni fisiologiche all’ambiente triaxian si basano su un “orologio biologico” interno, piuttosto che su stimoli esterni.\nLa cultura esterni cambia anche in base alle stagioni. I nativi invernali attribuiscono grande valore all’impegno, all’onore e all’onestà. L’amicizia non viene concessa facilmente, ma non viene nemmeno facilmente abbandonata. I nativi estivi sono persone nomadi, con uno spirito libero; sono pronti ad accettare gli esterni, ma allo stesso tempo sono anche pronti a rinunciare ai legami con il clan o alle tradizioni. In circostanze normali, nativi estivi e invernali raramente si incontrano, quindi per lo più devono comprendersi a vicenda attraverso la storia.",
+  "qualities": [
+    {
+      "id": "triaxian.base.2-constitution-2-wisdom-2-strength",
+      "name": "+2 Costituzione, +2 Saggezza, -2 Forza",
+      "description": "I triaxian sono individui robusti e astuti, ma allo stesso tempo un po’ deboli.",
+      "sourceName": "+2 Constitution, +2 Wisdom, -2 Strength",
+      "sourceDescription": "Triaxians are a hardy and wily, but also somewhat weak."
+    },
+    {
+      "id": "triaxian.base.languages",
+      "name": "Linguaggi",
+      "description": "I triaxian iniziano il gioco parlando Triaxian. Con un alto punteggio di Intelligenza possono scegliere qualsiasi linguaggio tranne quelli segreti, come il Druidico.",
+      "sourceName": "Languages",
+      "sourceDescription": "Triaxians begin play speaking Triaxian. Triaxians with high Intelligence scores can choose any languages they want (except secret languages, such as Druidic)."
+    }
+  ],
+  "standardFeatures": [
+    {
+      "id": "triaxian.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Triaxians can see twice as far as humans in conditions of dim light."
+    },
+    {
+      "id": "triaxian.base.keen-senses",
+      "name": "Sensi Acuti",
+      "description": "La struttura unica dell’orecchio dei triaxiani garantisce loro un bonus di +2 nei tentativi di Percezione.",
+      "sourceName": "Keen Senses",
+      "sourceDescription": "Triaxians' unique ear construction grants them a +2 bonus on Perception checks."
+    },
+    {
+      "id": "triaxian.base.bonus-feat",
+      "name": "Talento Bonus",
+      "description": "Il triaxian sceglie un altro talento al primo livello.",
+      "sourceName": "Bonus Feat",
+      "sourceDescription": "Triaxians select one extra feat at 1st level."
+    },
+    {
+      "id": "triaxian.base.seasoned",
+      "name": "Esperto",
+      "description": "I triaxiani nativi di estate possono vivere comodamente in condizioni di temperatura comprese tra 90 e 140 gradi Fahrenheit, senza dover effettuare tentativi per mantenere la propria Tempra. I triaxiani nativi di inverno, invece, possono vivere comodamente in condizioni di temperatura comprese tra 40 e -20 gradi Fahrenheit, senza dover effettuare tentativi per mantenere la propria Tempra. In condizioni di freddo o caldo estremo, i triaxiani devono effettuare tentativi per mantenere la propria Tempra soltanto una volta all’ora, invece di ogni 10 minuti. I triaxiani nativi di periodi di transizione, invece, non possiedono questa capacità.",
+      "sourceName": "Seasoned",
+      "sourceDescription": "Summerborn Triaxians can exist comfortably in conditions between 90 and 140 degrees Fahrenheit without having to attempt Fortitude saves. Winterborn Triaxians can exist comfortably in conditions between 40 and -20 degrees Fahrenheit without having to attempt Fortitude saves. When in conditions of severe cold or heat, Triaxians have to attempt Fortitude saves only once per hour instead of once every 10 minutes. Transitional Triaxians do not have this ability."
+    }
+  ],
+  "alternateFeatures": [
+    {
+      "id": "triaxian.alternate.transitional-lore",
+      "name": "Sapere della transizione",
+      "description": "I triaxiani transitori vengono spesso inculcati fin da piccoli le conoscenze necessarie per prepararsi al prossimo inverno o estate; ottengono un bonus razziale di +1 nelle prove di Sopravvivenza e di Conoscenza (natura). Questo tratto razziale sostituisce quello “esperimentato”.",
+      "sourceName": "Transitional Lore",
+      "sourceDescription": "Transitional Triaxians are often instilled from a young age with the lore they need to prepare for the next winter or summer; they gain a +1 racial bonus on Knowledge (nature) and Survival checks. This racial trait replaces seasoned.",
+      "replacementText": "Esperto",
+      "sourceReplacementText": "Seasoned"
+    }
+  ],
+  "sourceDescription": "Triaxians, the race of humanoids native to Triaxus, have developed an amazing physiological adaptation to their planet's centuries-long seasons. The average Triaxian lives for only 80 years, so entire generations experience nothing but endless summer or winter throughout their lifetimes. Those born in the lush, verdant summer season, called Summerborn, typically have dark skin, little body hair, and wide, expressive eyes. Winterborn, on the other hand, come into being on a world dominated by the snows of an endless winter, and sport fine, white fur coats and narrow eyes that help protect them from frigid temperatures and snow blindness.\nIn the relatively short period between summer and winter, the birth of Transitional Triaxians heralds the arrival of either spring or autumn, and is a cause for celebration of impending easy living or a sign of hard times to come, respectively. No more than a single generation of such children are born for each transition in each orbital year. Transitional Triaxians are bereft of any of the environmentally adaptive benefits of their kin. Curiously, Triaxians born on other worlds exhibit Summerborn, Winterborn, or Transitional traits that follow the same pattern as their home world, indicating that their physiological adaptations to the Triaxian environment function according to an internal biological clock rather than in response to external stimuli.\nTriaxian culture also transforms with the seasons. Winterborn place a strong value on commitment, honor, and the honesty. Friendship is not readily granted, but neither is it lightly forsaken. Summerborn are nomadic, free-spirited people who are quick to accept outsiders and just as quick to break with clan or tradition. Summerborn and Winterborn rarely meet under normal circumstances, so for the most part they must understand each other through history.",
+  "sources": [
+    "Inner Sea Races",
+    "Pathfinder #70: The Frozen Stars",
+    "People of the Stars"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
+}

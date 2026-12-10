@@ -16,7 +16,7 @@ Prepara una scheda con il privilegio appena ottenuto, una subito prima del salto
 
 ## Ricetta B: incantesimo singolo alimentato da un oggetto
 
-Nella definizione crea un pool, per esempio `id: "charges"`, `capacity: 3`. Nell’effetto dell’oggetto scegli `spellGrant`, uno `spellId` realmente esistente, l’attivazione appropriata e `usage: {"type":"sharedPool","poolId":"charges","cost":1}`. L’ID del pool è locale alla fonte. Non scrivere `remaining: 3`, non duplicare il saldo nell’incantesimo e non mettere `capacity` dentro uno sharedPool. La politica di ricarica vive nella descrizione.
+Nella definizione crea un pool, per esempio `id: "charges"`, `capacity: 3`. Nell’effetto dell’oggetto scegli `spellGrant`, uno `spellId` realmente esistente, un LI in `casterLevelExpression`, l’attivazione appropriata e `usage: {"type":"sharedPool","poolId":"charges","cost":1}`. L’ID del pool è locale alla fonte. Non scrivere `remaining: 3`, non duplicare il saldo nell’incantesimo e non mettere `capacity` dentro uno sharedPool. La politica di ricarica vive nella descrizione.
 
 Verifica due istanze distinte: una al massimo e una dopo un lancio. La seconda deve scendere 3 → 2 e la prima restare a 3. Togli e rimetti l’oggetto nella posizione che attiva il potere e controlla che non si ricarichi gratis. Esaurisci il pool, tenta un altro lancio, ripristina una carica, riapri la scheda. Per un potere costante non aspettarti invece un pulsante che consumi usi.
 

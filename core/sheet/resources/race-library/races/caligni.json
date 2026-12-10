@@ -1,222 +1,51 @@
 {
   "id": "caligni",
   "name": "Caligni",
+  "description": "«Caligni» è l’antico nome dei popoli oggi noti come popoli oscuri. Alcune comunità lo usano ancora per indicare sé stesse. Generazioni fa questi abitatori del sottosuolo aspiravano a grandi imprese, prima che i loro dominatori, gli owb, ne provocassero deliberatamente la degenerazione. Ancora oggi, in qualunque stirpe dei popoli oscuri può nascere un individuo che somiglia agli antichi, gli stessi che i predatori oscuri prendono a modello. Questi individui, chiamati semplicemente «caligni», ricordano al loro popolo le aspirazioni che nutriva prima dell’intervento degli owb.\nLa nascita di un caligni è un evento importante, celebrato da molti membri della società oscura. Tuttavia, non è raro che un caligni maturo minaccii i clan della società oscura o offendesse un sovrano oscuro; di conseguenza, la maggior parte dei caligni non riesce a sopravvivere fino all’età adulta, diventando vittime di incidenti misteriosi o omicidi. I caligni più astuti prevedono le tradizioni del proprio popolo e se ne vanno, cercando rifugio altrove nelle Terre Oscure. I talenti che hanno appreso li vengono utilizzati per il proprio beneficio, o per quello di alleati meno traditori. I caligni sono alta circa 1,8 m, ma pesano appena 125 libbre. Spesso vengono confusi con i dark stalkers, anche se i loro tratti sono più definiti e distinti sotto la loro pelle spessa. La loro pelle è di colore grigio pallido, che diventa nero ossidiano nelle zone più esterne del corpo. I caligni invecchiano alla stessa velocità degli half-elfi, e di solito non hanno figli con caratteristiche identiche; invece, danno vita a tipi di oscuri più comuni, come i dark creepers.\nLa maggior parte degli avventurieri caligni diventa dei malvagi e degli assassini, adottando le tecniche di combattimento dei loro fratelli dark creeper e dark stalker. Alcuni diventano alchimisti, mentre i più perversi si uniscono agli owbs, assumendo il ruolo di incantatori e evocatori.\nI caligni sono definiti in base ai loro livelli di classe – non hanno Dadi Vita legati alla razza. Tutti i caligni possiedono i seguenti tratti razziali.",
   "qualities": [
     {
-      "id": "caligni.type",
-      "name": "Tipo",
-      "description": "Umanoide (oscuro).",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide (oscuro). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "caligni.base.2-dexterity-2-constitution-2-intelligence",
+      "name": "+2 Destrezza, +2 Costituzione, -2 Intelligenza",
+      "description": "I caligni sono rapidi e resistenti, ma generazioni di isolamento e oppressione li hanno resi riluttanti ad accettare nuove idee.",
+      "sourceName": "+2 Dexterity, +2 Constitution, -2 Intelligence",
+      "sourceDescription": "Caligni are quick and resilient, but generations of isolation and oppression have made them slow to accept new ideas."
     },
     {
-      "id": "caligni.size",
-      "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
-    },
-    {
-      "id": "caligni.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "caligni.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "caligni.languages",
-      "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "darkFolk",
-          "type": "languageGrant",
-          "languageId": "darkFolk"
-        },
-        {
-          "id": "intelligence",
-          "type": "reminder",
-          "message": "La pagina non specifica lingue aggiuntive per Intelligenza: concordare eventuali opzioni con il GM. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "id": "caligni.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Caligni have a base speed of 30 feet."
     }
   ],
   "standardFeatures": [
     {
-      "id": "caligni.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Vede in qualsiasi oscurità, anche magica. Luce intensa: abbagliato. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "caligni.base.see-in-darkness",
+      "name": "Vedere nell’oscurità",
+      "description": "I caligni riescono a vedere perfettamente in qualsiasi tipo di oscurità, compresa quella creata dall’oscurità più profonda.",
+      "sourceName": "See in Darkness",
+      "sourceDescription": "Caligni can see perfectly in darkness of any kind, including that created by deeper darkness."
     },
     {
-      "id": "caligni.deathThroes",
+      "id": "caligni.base.light-sensitivity",
+      "name": "Sensibilità alla Luce",
+      "description": "Sono abbagliati nelle aree di luce intensa.",
+      "sourceName": "Light Sensitivity",
+      "sourceDescription": "Caligni are dazzled in areas of bright light."
+    },
+    {
+      "id": "caligni.base.death-throes",
       "name": "Spasmo Mortale",
-      "description": "Spasmo Mortale",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Alla morte: lampo entro 1,5 m; Tempra CD 10 + metà DV + mod. Costituzione oppure abbagliamento 1d4 round. Resti ridotti a un terzo, comunque validi per riportarlo in vita. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Quando un caligni viene ucciso, il suo corpo brucia in un lampo di luce abbagliante. Tutte le creature presenti in un raggio di 1,5 m devono superare un test di Tempra (CD = 10 + 1/2 il numero di Dadi Vita del caligni + il bonus di Costituzione del caligni) oppure saranno accecate per 1d4 round. Il corpo rimasto è un terzo delle dimensioni del caligni originale, secco e irriconoscibile. Incantesimi come “Ricostituire un caligni” possono ripristinare il caligni come se nulla fosse successo.",
+      "sourceName": "Death Throes",
+      "sourceDescription": "When a caligni is slain, its body combusts in a flash of searing light. All creatures within a 5-foot burst must succeed at a Fortitude save (DC = 10 + 1/2 the caligni's Hit Dice + the caligni's Constitution bonus) or be dazzled for 1d4 rounds. The corpse left behind is a third of the caligni's size, withered and unrecognizable as the individual. Raise dead and similar spells cast upon these remains restore a caligni as normal."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "The name \"caligni\" is an ancient term for the races now collectively known as dark folk, sometimes still used by dark folk communities to refer to themselves. Untold generations ago, these subterranean dwellers aspired to grand destinies, and might have achieved them if not for the planned degeneration meted out by their controllers, the owbs. Yet even today, dark folk are sometimes born bearing an uncanny likeness to the ancients that dark stalkers still imitate. Throwbacks to the time before owb tampering, these individuals-called simply \"caligni\"-might be born from any dark folk race, reminders of their people's half-remembered dreams.\nThe birth of a caligni is a momentous sign, celebrated by many dark folk. Yet it's not uncommon for a maturing caligni to threaten the caste-clans of dark folk society or offend an owb overlord; as a result, most caligni don't survive to adulthood in dark folk society, falling victim to suspicious accidents or mysterious murders. The canniest caligni foresee their people's treachery and leave, seeking homes elsewhere in the Darklands, and putting the talents they have learned among other dark folk to use in their own service, or in that of less treacherous allies. Caligni measure close to 6 feet tall but weigh as little as 125 pounds. They're often mistaken for dark stalkers, though their features are more defined and individually distinctive beneath their thick wrappings. Their skin is bleached gray, deepening to obsidian at the extremities. Caligni age at the same rate as half-elves, and don't typically breed true, instead giving birth to more common dark folk types - typically dark creepers.\nMost caligni adventurers become rogues and slayers, adopting the training of their dark creeper and dark stalker brethren. Some become alchemists, and the most depraved commune with the owbs as conjurers and summoners.\nCaligni are defined by their class levels - they don't have racial Hit Dice. All caligni have the following racial traits.",
+  "sources": [
+    "Bestiary 5"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

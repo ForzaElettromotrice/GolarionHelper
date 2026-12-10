@@ -1,343 +1,79 @@
 {
   "id": "orangPendak",
   "name": "Orang-Pendak",
+  "description": "Gli orang-pendak sono una rara specie derivata dal sasquatch, che vive nelle remote giungle montane. Sono difficili da trovare e timidi, quindi sono raramente visti da altre specie. Grazie alla loro amicizia con gli scimpanzé (in particolare i gibboni e gli orangutan), nonché alla loro postura curva e il loro pelo folto – che varia dal giallo o rosso al marrone scuro o nero – spesso vengono confusi con quei mostri da lontano. Gli orang-pendak addestrano gli scimpanzé e i scoiattoli a cacciare e combattere per loro. Tuttavia, nonostante questa amicizia e l’aspetto simile, le due specie non sono strettamente imparentate. Nei loro territori remoti, gli orang-pendak formano tribù semi-nomadi, che cacciano e raccolgono cibo in una determinata area, fino a quando il cibo e la selvaggina diventano scarsi; poi si spostano in un’altra area. Molte tribù seguono questo modello di migrazione, permettendo alle parti della giungla di ripopolarsi e raccogliendo solo abbastanza cibo da non danneggiare la capacità del territorio di recuperare le perdite. Gli orang-pendak hanno un’altezza compresa tra 3 e 1,5 m, un peso fino a 150 libbre, e sono molto forti per la loro dimensione. Gli orang-pendak sono principalmente erbivori, ma a volte cacciano anche con lance, bastoni e bolas.",
   "qualities": [
     {
-      "id": "orangPendak.type",
-      "name": "Tipo",
-      "description": "Umanoide (sasquatch).",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide (sasquatch). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "orangPendak.base.2-strength-2-wisdom-2-intelligence",
+      "name": "+2 Forza, +2 Saggezza, -2 Intelligenza",
+      "description": "Orang-pendak sono forti e intuitive, ma non particolarmente intelligenti.",
+      "sourceName": "+2 Strength, +2 Wisdom, -2 Intelligence",
+      "sourceDescription": "Orang-pendaks are strong and intuitive, but not particularly clever."
     },
     {
-      "id": "orangPendak.size",
-      "name": "Taglia",
-      "description": "Piccola.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "orangPendak.base.small",
+      "name": "Taglia Piccola",
+      "description": "La taglia Piccola conferisce un bonus di taglia di +1 alla CA e ai tiri per colpire, una penalità di −1 alle prove di manovra in combattimento e alla DMC e un bonus di taglia di +4 alle prove di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Orang-Pendaks are Small creatures and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "orangPendak.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "orangPendak.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "orangPendak.languages",
+      "id": "orangPendak.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "sasquatch",
-          "type": "languageGrant",
-          "languageId": "sasquatch"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "common",
-            "draconic",
-            "goblin",
-            "grippli",
-            "sylvan",
-            "vanaran",
-            "vishkanya"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "Gli orang-pendak iniziano il gioco parlando Sasquatch. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Comune, Draconico, Goblin, Grippli, Silvano, Vanaran e Vishkanya.",
+      "sourceName": "Languages",
+      "sourceDescription": "Orang-Pendaks begin play speaking Sasquatch. Orang-Pendaks with high Intelligence scores can choose from the following bonus languages: Aklo, Common, Draconic, Goblin, Grippli, Sylvan, Vanaran, and Vishkanya."
     }
   ],
   "standardFeatures": [
     {
-      "id": "orangPendak.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "orangPendak.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo sasquatch.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Orang-Pendaks are humanoids with the sasquatch subtype."
     },
     {
-      "id": "orangPendak.onFoot",
-      "name": "A Piedi",
-      "description": "A Piedi",
-      "effects": [
-        {
-          "id": "penalty0",
-          "type": "modifier",
-          "resource": "abilityCheck.all",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2",
-          "condition": "A bordo di una creatura o di un veicolo"
-        },
-        {
-          "id": "penalty1",
-          "type": "modifier",
-          "resource": "attack.all",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2",
-          "condition": "A bordo di una creatura o di un veicolo"
-        },
-        {
-          "id": "penalty2",
-          "type": "modifier",
-          "resource": "damage.all",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2",
-          "condition": "A bordo di una creatura o di un veicolo"
-        },
-        {
-          "id": "penalty3",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2",
-          "condition": "A bordo di una creatura o di un veicolo"
-        },
-        {
-          "id": "penalty4",
-          "type": "modifier",
-          "resource": "skill.all",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2",
-          "condition": "A bordo di una creatura o di un veicolo"
-        }
-      ]
+      "id": "orangPendak.base.forest-walker",
+      "name": "Viandante delle foreste",
+      "description": "Orang-pendak ottiene un bonus di +4 nelle prove di Scalare e Furtività nei boschi e nelle giungle.",
+      "sourceName": "Forest Walker",
+      "sourceDescription": "Orang-pendaks gain a +4 bonus on Climb and Stealth checks in forests and jungles."
     },
     {
-      "id": "orangPendak.forestWalker",
-      "name": "Camminatore delle Foreste",
-      "description": "Camminatore delle Foreste",
-      "effects": [
-        {
-          "id": "climb",
-          "type": "modifier",
-          "resource": "skill.climb",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "4",
-          "condition": "Foresta o giungla"
-        },
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "4",
-          "condition": "Foresta o giungla"
-        }
-      ]
+      "id": "orangPendak.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Orang-Pendaks can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "orangPendak.simianEmpathy",
+      "id": "orangPendak.base.own-two-feet",
+      "name": "Sulle proprie gambe",
+      "description": "Gli orang-pendak sono a disagio quando cavalcano un’altra creatura o viaggiano su un veicolo. In queste condizioni subiscono una penalità di −2 alle prove di caratteristica, ai tiri per colpire, ai tiri per i danni, ai tiri salvezza e alle prove di abilità.",
+      "sourceName": "Own Two Feet",
+      "sourceDescription": "Orang-pendaks are extremely unnerved whenever they are riding another creature or on a vehicle, and they take a - 2 penalty on ability checks, attack rolls, damage rolls, saving throws, and skill checks when doing so."
+    },
+    {
+      "id": "orangPendak.base.simian-empathy",
       "name": "Empatia Scimmiesca",
-      "description": "Empatia Scimmiesca",
-      "effects": [
-        {
-          "id": "handleAnimal",
-          "type": "modifier",
-          "resource": "skill.handleAnimal",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Con le scimmie"
-        },
-        {
-          "id": "empathy",
-          "type": "reminder",
-          "message": "+4 razziale alle prove di Empatia Selvatica con le scimmie. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Orang-pendak ottiene un bonus razziale di +4 nelle prove per Addestrare Animali e nelle prove di empatia con scimmie.",
+      "sourceName": "Simian Empathy",
+      "sourceDescription": "Orang-pendaks gain a +4 racial bonus on Handle Animal and wild empathy checks with apes and monkeys."
     },
     {
-      "id": "orangPendak.rend",
-      "name": "Smembrare",
-      "description": "Smembrare",
-      "effects": [
-        {
-          "id": "strength",
-          "type": "modifier",
-          "resource": "abilityCheck.str",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Rompere o far scoppiare un oggetto"
-        },
-        {
-          "id": "sunder",
-          "type": "modifier",
-          "resource": "combatManeuver.bonus.sunder",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Spezzare con attacchi senz'armi"
-        }
-      ]
+      "id": "orangPendak.base.tear-apart",
+      "name": "Fare a pezzi",
+      "description": "Orang-pendak possiedono corpi superiori molto potenti e ottengono un bonus razziale di +2 nelle prove di Forza per rompere o distruggere degli oggetti. Questo bonus è applicato anche nelle prove di manovra in combattimento, per distruggere gli oggetti con i propri attacchi non armati.",
+      "sourceName": "Tear Apart",
+      "sourceDescription": "Orang-pendaks have powerful upper bodies and gain a +2 racial bonus on Strength checks to break or burst an object. This bonus also applies on combat maneuver checks to sunder with their unarmed attacks."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "Orang-pendaks are a rare offshoot of the sasquatch species that dwells in remote mountainous jungles. Elusive and shy, they are rarely seen by other races. Given their friendship with apes (gibbons and orangutans in particular) and their hunched posture and shaggy fur - ranging from tawny or reddish to dark brown or black - they are often mistaken for those beasts at a distance. Orang-pendaks train apes and monkeys to hunt and fight for them, but despite the friendship and similar appearance, the species are not closely related. Within their remote holds, Orang-pendaks cluster together into semi-nomadic tribes, hunting and gathering in a region until food and game becomes scarce, then moving on to the next area. Many tribes follow a regional pattern to this migration, allowing parts of the jungle to repopulate and gathering only enough substance so as not to disrupt the land's ability to recoup the losses. Orang-pendaks range from 3 to 5 feet tall as adults, weighing up to 150 pounds, and they are quite strong for their size. Orang-pendaks are largely herbivorous, but sometimes hunt with spears, clubs, and bolas.",
+  "sources": [
+    "Bestiary 5"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

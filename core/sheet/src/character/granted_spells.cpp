@@ -14,6 +14,7 @@ namespace golarion
         d.id = normalize(d.id);
         d.source = normalize(d.source);
         d.spellId = normalize(d.spellId);
+        d.casterLevelExpression = normalize(d.casterLevelExpression);
         if (catalog) catalog->get(d.spellId);
         else SpellDefinitionManager::instance().get(d.spellId);
         switch (d.usage)
@@ -48,12 +49,12 @@ namespace golarion
         if (definition_.usage != GrantedSpellUsage::Limited) throw std::invalid_argument("spell does not own a usage pool");
         definition_.pool->restore(amount);
     }
-    GrantedSpellView GrantedSpell::toView() const
+    GrantedSpellView GrantedSpell::toView(ResourceManager &resources) const
     {
         const auto &d = definition_;
         return {d.id, d.source, d.spellId, d.usage,
             d.pool ? std::optional<int>(d.pool->capacity()) : std::nullopt,
-            d.pool ? std::optional<int>(d.pool->remaining()) : std::nullopt, d.pool ? d.cost : 0};
+            d.pool ? std::optional<int>(d.pool->remaining()) : std::nullopt, d.pool ? d.cost : 0, resources.evaluateExpression(d.casterLevelExpression)};
     }
 
     GrantedSpells::GrantedSpells(ResourceManager &resources, const SpellCatalog *catalog) : catalog_(catalog), resources_(resources)
@@ -80,16 +81,17 @@ namespace golarion
     SpellCastResult GrantedSpells::consume(std::string_view id)
     {
         auto &grant = get(id);
+        const auto level = resources_.evaluateExpression(grant.definition_.casterLevelExpression);
         grant.consume();
         const auto &spell = catalog_ ? catalog_->get(grant.definition_.spellId) : SpellDefinitionManager::instance().get(grant.definition_.spellId);
-        return exportSpellCast(spell, resources_);
+        return exportSpellCast(spell, resources_, std::nullopt, level);
     }
     void GrantedSpells::refill(std::string_view id) { get(id).refill(); }
     void GrantedSpells::restore(std::string_view id, int amount) { get(id).restore(amount); }
     std::vector<GrantedSpellView> GrantedSpells::toView() const
     {
         std::vector<GrantedSpellView> view;
-        for (const auto &[id, spell] : spells_) view.push_back(spell.toView());
+        for (const auto &[id, spell] : spells_) view.push_back(spell.toView(resources_));
         return view;
     }
     GrantedSpellsData GrantedSpells::toData() const
@@ -99,7 +101,7 @@ namespace golarion
             if (spell.definition_.usage == GrantedSpellUsage::Limited) data.spells.push_back({id, spell.definition_.pool->remaining()});
         return data;
     }
-    void GrantedSpells::load(const GrantedSpellsData &data)
+    void GrantedSpells::load(const GrantedSpellsData &data, MissingUsage missing)
     {
         std::map<std::string, std::shared_ptr<UsagePool>> loaded;
         for (const auto &state : data.spells)
@@ -109,8 +111,10 @@ namespace golarion
             if (definition.usage != GrantedSpellUsage::Limited) throw std::invalid_argument("only owned spell uses may be restored here");
             if (!loaded.emplace(id, std::make_shared<UsagePool>(definition.capacity, state.remaining)).second) throw std::invalid_argument("duplicate spell usage state");
         }
-        for (const auto &[id, spell] : spells_)
-            if (spell.definition_.usage == GrantedSpellUsage::Limited && !loaded.contains(id)) throw std::invalid_argument("missing spell usage state");
+        if (missing == MissingUsage::Reject)
+            for (const auto &[id, spell] : spells_)
+                if (spell.definition_.usage == GrantedSpellUsage::Limited && !loaded.contains(id))
+                    throw std::invalid_argument("missing spell usage state");
         for (auto &[id, pool] : loaded) spells_.at(id).definition_.pool.swap(pool);
     }
 }

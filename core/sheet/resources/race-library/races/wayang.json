@@ -1,387 +1,287 @@
 {
   "id": "wayang",
   "name": "Wayang",
+  "description": "I wayang sono piccoli umanoidi soprannaturali originari del Piano delle Ombre. Hanno corporatura esile, statura simile a quella di un pixie e pelle scura come un’ombra profonda. Seguono una filosofia spirituale chiamata Dissoluzione, secondo cui dopo la morte potranno fondersi nuovamente con l’ombra. Esprimono la loro fede attraverso scarificazioni rituali e sbiancamenti della pelle: piccoli punti bianchi in rilievo disegnano spirali e motivi geometrici. Timidi e schivi, vivono in piccole tribù che dipendono l’una dall’altra e frequentano di rado gli estranei.",
   "qualities": [
     {
-      "id": "wayang.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (wayang). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "wayang.base.2-dexterity-2-intelligence-2-wisdom",
+      "name": "+2 Destrezza, +2 Intelligenza, -2 Saggezza",
+      "description": "I wayang sono agili e furtivi, ma la loro Percezione del mondo è oscurata da ombre.",
+      "sourceName": "+2 Dexterity, +2 Intelligence, -2 Wisdom",
+      "sourceDescription": "Wayangs are nimble and cagey, but their perception of the world is clouded by shadows."
     },
     {
-      "id": "wayang.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "wayang.base.small",
+      "name": "Taglia Piccola",
+      "description": "La taglia Piccola conferisce un bonus di taglia di +1 alla CA e ai tiri per colpire, una penalità di −1 alle prove di manovra in combattimento e alla DMC e un bonus di taglia di +4 alle prove di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Wayangs are Small creatures and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "wayang.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "wayang.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "wayang.languages",
+      "id": "wayang.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "tien",
-          "type": "languageGrant",
-          "languageId": "tien"
-        },
-        {
-          "id": "wayang",
-          "type": "languageGrant",
-          "languageId": "wayang"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "dtang",
-            "erutaki",
-            "hallit",
-            "honLa",
-            "hwan",
-            "iobarian",
-            "kelish",
-            "minatan",
-            "minkaian",
-            "osiriani",
-            "polyglot",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "tien",
-            "varisian",
-            "varki",
-            "vudrani",
-            "common",
-            "abyssal",
-            "aklo",
-            "draconic",
-            "goblin",
-            "infernal",
-            "nagaji",
-            "samsaran",
-            "tengu"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "wayang.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "bardIllusion",
-          "type": "favoredClassBonus",
-          "classes": [
-            "bard"
-          ],
-          "name": "Bardo — Illusione",
-          "description": "Bardo — Illusione — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un'illusione della lista mago, almeno un livello sotto il massimo da bardo; considerala di un livello maggiore salvo che sia già nella lista bardo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "summonerEidolon",
-          "type": "favoredClassBonus",
-          "classes": [
-            "summoner"
-          ],
-          "name": "Convocatore — Eidolon",
-          "description": "Convocatore — Eidolon — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 grado di abilità all'eidolon. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleIllusion",
-          "type": "favoredClassBonus",
-          "classes": [
-            "oracle"
-          ],
-          "name": "Oracolo — Illusione",
-          "description": "Oracolo — Illusione — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un'illusione della lista mago, almeno un livello sotto il massimo da oracolo; considerala di un livello maggiore salvo che sia già nella lista oracolo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererShadowDamage",
-          "type": "favoredClassBonus",
-          "classes": [
-            "sorcerer"
-          ],
-          "name": "Stregone — Ombra",
-          "description": "Stregone — Ombra — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 danno agli incantesimi di illusione, sottoscuola ombra. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I wayang iniziano il gioco parlando Comune e Wayang. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: any human language, Abissale, Aklo, Draconico, Goblin, Infernale, Nagaji, Samsaran e Tengu.",
+      "sourceName": "Languages",
+      "sourceDescription": "Wayangs begin play speaking Common and Wayang. Wayangs with high Intelligence scores can choose from the following bonus languages: any human language, Abyssal, Aklo, Draconic, Goblin, Infernal, Nagaji, Samsaran, and Tengu."
     }
   ],
   "standardFeatures": [
     {
-      "id": "wayang.lightAndDark",
+      "id": "wayang.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo wayang.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Wayangs are humanoids with the wayang subtype."
+    },
+    {
+      "id": "wayang.base.slow-speed",
+      "name": "Velocità ridotta",
+      "description": "La velocità base sul terreno è di 6 m.",
+      "sourceName": "Slow Speed",
+      "sourceDescription": "Wayangs have a base speed of 20 feet."
+    },
+    {
+      "id": "wayang.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Wayangs can see in the dark up to 60 feet."
+    },
+    {
+      "id": "wayang.base.light-and-dark",
       "name": "Luce e Oscurità",
-      "description": "1/giorno, azione immediata per 1 minuto: considera energia positiva e negativa come un non morto, subendo la prima e guarendo con la seconda.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno, azione immediata per 1 minuto: considera energia positiva e negativa come un non morto, subendo la prima e guarendo con la seconda. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Ogni giorno, in azione immediata, il wayang può trattare gli effetti positivi e negativi dell’energia, come se fosse una non morta: subisce danni causati dall’energia positiva e viene curato dai danni causati dall’energia negativa. Questa abilità dura per 1 minuto, una volta attivata.",
+      "sourceName": "Light and Dark",
+      "sourceDescription": "Once per day as an immediate action, a wayang can treat positive and negative energy effects as if she were an undead creature, taking damage from positive energy and being healed of damage by negative energy. This ability lasts for 1 minute once activated."
     },
     {
-      "id": "wayang.shadowMagic",
-      "name": "Magia delle Ombre",
-      "description": "+1 CD incantesimi della sottoscuola ombra; con Carisma almeno 11, Passare Senza Tracce, Suono Fantasma, Ventriloquio ciascuno 1/giorno; LI pari al livello, CD 10 + livello incantesimo + Carisma.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+1 CD incantesimi della sottoscuola ombra; con Carisma almeno 11, Passare Senza Tracce, Suono Fantasma, Ventriloquio ciascuno 1/giorno; LI pari al livello, CD 10 + livello incantesimo + Carisma. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "wayang.shadowResistance",
-      "name": "Resistenza alle Ombre",
-      "description": "Resistenza alle Ombre",
-      "effects": [
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Incantesimi della sottoscuola ombra"
-        }
-      ]
-    },
-    {
-      "id": "wayang.lurker",
+      "id": "wayang.base.lurker",
       "name": "Appostato",
-      "description": "Appostato",
-      "effects": [
-        {
-          "id": "skillstealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "skillperception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "I wayang ricevono un bonus razziale di +2 nelle prove di Percezione e Furtività.",
+      "sourceName": "Lurker",
+      "sourceDescription": "Wayangs gain a +2 racial bonus on Perception and Stealth checks."
+    },
+    {
+      "id": "wayang.base.shadow-magic",
+      "name": "Magia delle ombre",
+      "description": "I wayang aumentano di 1 la CD di qualsiasi tiri salvezza per resistere ai sortilezi della scuola delle ombre che essi incarnano. I wayang con un Carisma pari o superiore a 11 ottengono anche le seguenti capacità magiche: “Suono fantasma ogni 1 giorno”, “Passare senza lasciare traccia” e “Ventriloquismo”. Il livello dell’incantatore per questi effetti è uguale al livello del personaggio del wayang. La CD di questi sortilezi è pari a 10 + il livello del sortilegio + il modificatore di Carisma del wayang.",
+      "sourceName": "Shadow Magic",
+      "sourceDescription": "Wayangs add 1 to the DC of any saving throws to resist spells of the shadow subschool that they cast. Wayangs with a Charisma score of 11 or higher also gain the following spell-like abilities: 1/day-ghost sound, pass without trace, and ventriloquism. The caster level for these effects is equal to the wayang's character level. The DCs of these spells are equal to 10 + the spell's level + the wayang's Charisma modifier."
+    },
+    {
+      "id": "wayang.base.shadow-resistance",
+      "name": "Resistenza all’ombra",
+      "description": "I wayang ricevono un bonus razziale di +2 nei tiri salvezza contro i sortilegi della scuola dei fantasmi.",
+      "sourceName": "Shadow Resistance",
+      "sourceDescription": "Wayangs get a +2 racial bonus on saving throws against spells of the shadow subschool."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "wayang.dissolutionChild",
-      "name": "Figlio della Dissoluzione",
-      "description": "Figlio della Dissoluzione",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "1/giorno diventa una chiazza d'ombra come Invisibilità per 1 round/livello, massimo 8; rimane corporeo. Capacità soprannaturale, gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "wayang.shadowMagic"
-      ]
+      "id": "wayang.alternate.poison-minion",
+      "name": "Servitore velenoso",
+      "description": "A volte i drow rendono tossici gli schiavi e i guerrieri di prima linea inducendo il loro corpo a produrre un veleno che scoraggia i mostri. Chi colpisce il personaggio con un morso è immediatamente esposto al veleno.\nVeleno delle fauci: ingestione. Tiro salvezza su Tempra con CD pari a 10 + metà dei Dadi Vita del personaggio + il suo modificatore di Costituzione. Insorgenza immediata. Frequenza: una volta per round per 4 round. Effetto: 1d2 danni alla Costituzione. Cura: 1 tiro salvezza superato.",
+      "sourceName": "Poison Minion",
+      "sourceDescription": "Drow sometimes augment their slaves and frontline warriors by making them toxic, causing their bodies to internally produce mawbane poison (see below). The resulting poisonous creature makes a potent weapon in the effort to discourage neighboring monsters. Any creature that hits such a character with a bite attack is immediately exposed to its poison.\nMawbane Poison\nType Ingested\nSave DC Fort 10 + 1/2 the character's HD + their Con modifier\nOnset immediate\nFrequency 1/round for 4 rounds\nEffect 1d2 Con damage\nCure 1 save",
+      "replacementText": "Luce e Oscurità, Appostato, Resistenza all’ombra",
+      "sourceReplacementText": "Light and Dark, Lurker, Shadow Resistance"
+    },
+    {
+      "id": "wayang.alternate.scion-of-shadows",
+      "name": "Discendente delle ombre",
+      "description": "Questi wayang conservano un legame particolarmente forte con il Piano delle Ombre. Ai fini di tutti gli effetti legati alla razza, compresi i prerequisiti dei talenti e gli incantesimi che influenzano gli umanoidi, sono sia esterni nativi sia umanoidi con il sottotipo wayang. In condizioni di luce fioca, gli attacchi contro di loro hanno il 50% di probabilità di mancare il bersaglio anziché il consueto 20%. La capacità aumenta solo tale probabilità e non concede occultamento totale.",
+      "sourceName": "Scion of Shadows",
+      "sourceDescription": "Some wayangs retain an uncommonly powerful connection to the Plane of Shadow. A wayang with this racial trait counts as an outsider (native) and a humanoid (wayang) for any effect related to race, including feat prerequisites and spells that affect humanoids. In addition, attacks made against such a wayang in dim light have a 50% miss chance instead of the normal 20% miss chance. This ability doesn't grant total concealment; it only increases the miss chance.",
+      "replacementText": "Luce e Oscurità, Resistenza all’ombra",
+      "sourceReplacementText": "Light and Dark, Shadow Resistance"
+    },
+    {
+      "id": "wayang.alternate.in-the-shadows",
+      "name": "Tra le ombre",
+      "description": "Molti wayang interpreti svolgono una varietà di ruoli e compiti insoliti nella società dei wayang. Ottenono un bonus razziale di +2 per due delle seguenti Professioni: Valutare, Raggirare, Artigianato, Intrattenere e Rapidità di Mano.",
+      "sourceName": "In the Shadows",
+      "sourceDescription": "Many wayangs perform a variety of unusual roles and tasks in wayang society. They gain a +2 racial bonus on their choice of two of the following skills: Appraise, Bluff, Craft, Profession, and Sleight of Hand.",
+      "replacementText": "Appostato",
+      "sourceReplacementText": "Lurker"
+    },
+    {
+      "id": "wayang.alternate.dissolution-s-child",
+      "name": "Figlio della dissoluzione",
+      "description": "Una volta al giorno, è possibile cambiare il proprio aspetto, assumendo l’aspetto di una sorta di “ombra” alta circa 1,2 m. La propria forma fisica rimane comunque presente; non si tratta di una forma incorporea, ma soltanto dell’aspetto esteriore che cambia. Questo effetto funziona come l’invisibilità, ma dura soltanto 1 round a livello (massimo 5 round). Si tratta di una capacità soprannaturale.",
+      "sourceName": "Dissolution's Child",
+      "sourceDescription": "Once per day, you may change your appearance to look as if you were little more than a 4-foot-tall area of shadow. Your physical form still exists and you are not incorporeal-only your appearance changes. This works like invisibility, except it only lasts 1 round per level (maximum 5 rounds). This is a supernatural ability.",
+      "replacementText": "Magia delle ombre",
+      "sourceReplacementText": "Shadow Magic"
+    },
+    {
+      "id": "wayang.alternate.shadow-inheritor-su",
+      "name": "Erede delle ombre (Sop)",
+      "description": "I Wayangs con legami eccezionali per il loro patrimonio ombra hanno grande abilità nella manipolazione delle ombre. Un wayang con questo tratto tratta il suo livello dell’incantatore come 1 più alto per tutti i calcoli basati sul livello di incantesimi illusioni getta con l'oscurità o il descrittore ombra, poteri del dominio Oscurità, poteri di linea di sangue della linea di sangue ombra, e rivelazioni del mistero di ombra dell'oracolo. Questo tratto non dà ai wayang l'accesso anticipato ai poteri basati sul livello; influisce sul loro livello effettivo solo per i poteri che potrebbero già utilizzare senza questo tratto.",
+      "sourceName": "Shadow Inheritor (Su)",
+      "sourceDescription": "Wayangs with exceptional ties to their shadowy heritage have great skill at manipulating shadows. A wayang with this trait treats his caster level as being 1 higher for all level-based calculations of illusion spells he casts with the darkness or shadow descriptor, powers of the Darkness domain, bloodline powers of the shadow bloodline, and revelations of the oracle's shadow mystery. This trait doesn't give wayangs early access to level-based powers; it affects their effective level only for powers they could already use without this trait.",
+      "replacementText": "Magia delle ombre",
+      "sourceReplacementText": "Shadow Magic"
+    },
+    {
+      "id": "wayang.alternate.shadow-speaker-su",
+      "name": "Portavoce delle ombre (Sop)",
+      "description": "Innumerevoli sussurri di esseri potenti provenienti dal Piano dell’Ombra – ormai morti da tempo o profondamente addormentati – risuonano nella mente dei wayang che hanno forti legami spirituali con l’oscurità. Queste voci flebili suggeriscono informazioni su cose future e indicano azioni da intraprendere da parte di chi è in grado di ascoltarle. Tre volte al giorno, come azione gratuita, ma non più di una volta per ogni turno, un wayang con questo tratto razziale può ascoltare questi sussurri strani per ottenere un bonus di +2 nel tiro per colpire, nel livello dell’incantatore, nel tiro per concentrazione, nel tiro salvezza o in qualsiasi altro tiro di prova. Il wayang deve scegliere di utilizzare questa abilità prima di effettuare il tiro appropriato.",
+      "sourceName": "Shadow Speaker (Su)",
+      "sourceDescription": "Countless whispers of powerful beings from the Shadow Plane-long since dead or deeply dreaming-echo in the minds of wayangs with strong spiritual connections to the darkness. These faint voices hint at revelations of things to come and suggest actions for receptive listeners to undertake. Three times per day as a free action, but no more than once per turn, a wayang with this racial trait can heed these uncanny whispers to gain a +2 insight bonus on an ability check, attack roll, caster level check, concentration check, saving throw, or skill check. The wayang must choose to use this ability before making the appropriate die roll.",
+      "replacementText": "Magia delle ombre",
+      "sourceReplacementText": "Shadow Magic"
+    }
+  ],
+  "sourceDescription": "The wayangs are a race of small supernatural humanoids who trace their ancestry to the Plane of Shadows. They are extremely gaunt, with pixie-like stature and skin the color of deep shadow. Deeply spiritual, they follow a philosophy known as \"The Dissolution,\" which teaches that in passing they may again merge into the shadow. They readily express their beliefs through ritual scarification and skin bleaching, marking their bodies with raised white dots in ornate spirals and geometric patterns. Shy and elusive, they live in small, interdependent tribes. Wayangs rarely associate with outsiders.",
+  "sources": [
+    "Inner Sea Races",
+    "Advanced Race Guide",
+    "Dragon Empires Primer",
+    "Dragon Empires Gazetteer",
+    "Bestiary 4",
+    "Blood of Shadows"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Bardo",
+      "description": "Aggiungere una magia illusione presente nella lista delle magie del bardo e nella lista delle magie note. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto che il bardo può evocare. La magia viene considerata come avendo un livello superiore, a meno che non sia anche presente nella lista delle magie del bardo.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add one illusion spell known from the wizard spell list to the bard's spell list and known spells. This spell must be at least one level below the highest spell level the bard can cast. The spell is treated as being one level higher, unless it is also on the bard spell list."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi un bonus di +1/4 ai prove di Furtività e ai tiri per i danni con le armi contro avversari con piedi piatti.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add a +¼ bonus on Stealth checks and on weapon damage rolls against flat-footed opponents."
+    },
+    {
+      "name": "Cineta",
+      "description": "Aggiungi +1/4 al valore di salvezza legato alle infusioni di vuoto e ai talenti “selvaggi” del cineta.",
+      "sourceName": "Kineticist",
+      "sourceDescription": "Add +¼ to the save DC of the kineticist's void infusions and wild talents."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungere un incantesimo illusione presente nella lista degli incantesimi del mago. Questo incantesimo deve avere almeno un livello inferiore rispetto al livello più alto che l’oracolo può lanciare. Questo incantesimo viene considerato come se avesse un livello superiore, a meno che non sia presente anche nella lista degli incantesimi dell’oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add one illusion spell known from the wizard spell list . This spell must be at least one level below the highest spell level the oracle can cast. That spell is treated as one level higher unless it is also on the oracle spell list."
+    },
+    {
+      "name": "Paladino",
+      "description": "Aggiungi 1/3 del punto ferita all’incanalare energia del paladino, e utilizza le abilità legate alle mani (sia per Guarire che per danneggiare).",
+      "sourceName": "Paladin",
+      "sourceDescription": "Add +⅓ hit point to the paladin's channel energy and lay on hands abilities (whether using it to heal or harm)."
+    },
+    {
+      "name": "Predatore",
+      "description": "Aggiungi +1/4 al bonus di Percezione e alle prove di Raggirare del bersaglio studiato. Quando il predatore acquista la caratteristica di classe “Stalker”, questa quantità viene aggiunta anche al bonus di Furtività del bersaglio studiato.",
+      "sourceName": "Slayer",
+      "sourceDescription": "Add +¼ to the studied target bonus on Perception and Bluff checks. When the slayer gains the stalker class feature, he also adds this amount to the studied target bonus on Stealth checks."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiunge 1/2 punto di danno a tutti gli incantesimi illusionistici della scuola delle ombre, lanciati dal stregone.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add +½ point of damage to any illusion spells of the shadow subschool cast by the sorcerer."
+    },
+    {
+      "name": "Spiritista",
+      "description": "Aggiungere +1/4 al numero di round in cui il fantasma incorporeo del spiritista può rimanere fuori dalla vista e dalla linea di azione, prima di essere riportato nel Piano Etereo.",
+      "sourceName": "Spiritualist",
+      "sourceDescription": "Add +¼ to the number of rounds that the spiritualist's incorporeal phantom can be out of sight and line of effect before being sent back to the Ethereal Plane."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungi un bonus di +1/2 ai tiri per i danni effettuati dal chierico quando utilizza l’incanalare energia e lancia incantesimi che causano danni negativi o positivi, compresi gli incantesimi per la guarigione e quelli per l’infliggere danni. Questo bonus non si applica alle guarigioni causate da effetti negativi o positivi dell’energia.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add a +½ bonus to damage rolls the cleric makes when using channel energy and casting spells that deal negative energy damage or positive energy damage, including cure and inflict spells. This bonus does not apply to healing via negative energy effects or positive energy effects."
+    },
+    {
+      "name": "Druido",
+      "description": "Selezionare un potere del dominio concesso al primo livello, che può essere utilizzato normalmente una numero di volte al giorno pari a 3 + il modificatore di Saggezza del druido. Il druido aggiunge +1/2 al numero di utilizzi giornalieri di quel potere del dominio. Inoltre, un druido che seleziona questo bonus al primo livello può utilizzare il dominio Oscurità grazie alla sua capacità di legame naturale.",
+      "sourceName": "Druid",
+      "sourceDescription": "Select one domain power granted at 1st level that is normally usable a number of times per day equal to 3 + the druid's Wisdom modifier. The druid adds +½ to the number of uses per day of that domain power. In addition, a druid that selects this bonus at 1st level can choose the Darkness domain with her natural bond ability."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungi +1/6 al bonus di resistenza dell’monaco.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add +⅙ to the monk's AC bonus."
+    },
+    {
+      "name": "Medium",
+      "description": "Quando si ottiene un “tabù”, il medium può utilizzare l’“energia spirituale” senza incorrere in un aumento dell’influenza di 1/4 al giorno.",
+      "sourceName": "Medium",
+      "sourceDescription": "When gaining a taboo, the medium can use spirit surge without incurring influence an additional ¼ time per day."
+    },
+    {
+      "name": "Sciamano",
+      "description": "Aggiungi a quella lista di incantesimi che il sciamano conosce un incantesimo appartenente alla lista degli incantesimi del mago/stregone, ma che non è presente nella lista degli incantesimi del sciamano. Questo incantesimo deve avere almeno un livello inferiore rispetto al livello più alto che il sciamano può lanciare, e deve appartenere alla sottodisciplina delle illusioni o deve avere la descrizione “oscurità”.",
+      "sourceName": "Shaman",
+      "sourceDescription": "Add one spell from the sorcerer/wizard spell list that isn't on the shaman spell list to the list of spells the shaman knows. This spell must be at least one level below the highest spell level the shaman can cast and be of the illusion (shadow) subschool or have the darkness descriptor."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungete una magia appartenente alla lista delle magie del mago/mago che non è presente nella lista delle magie della fattucchiera al familiare della fattucchiera. Questa magia deve avere almeno un livello inferiore rispetto al livello più alto che la fattucchiera può lanciare, e deve appartenere alla sottodisciplina delle illusioni o deve avere la descrizione “oscurità”. Se la fattucchiera dovesse sostituire il proprio familiare, il nuovo familiare conoscerà queste magie bonus.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add one spell from the sorcerer/wizard spell list that isn't on the witch spell list to the witch's familiar. This spell must be at least one level below the highest spell level the witch can cast and be of the illusion (shadow) subschool or have the darkness descriptor. If the witch ever replaces her familiar, the new familiar knows these bonus spells."
+    },
+    {
+      "name": "Mago",
+      "description": "Aggiungi un incantesimo dalla lista degli incantesimi del mago alla sua banca degli incantesimi. L’incantesimo deve essere un incantesimo di illusione appartenente alla scuola delle ombre, oppure deve avere la descrizione “oscurità”.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Add one spell from the wizard spell list to the wizard's spellbook. The spell must be an illusion spell of the shadow subschool or have the darkness descriptor."
+    },
+    {
+      "name": "Ranger",
+      "description": "Ottenere 1/6 di un ambiente prescelto in più. Ottenendo un ambiente prescelto in questo modo, i bonus offerti dagli altri ambienti prescelti non aumentano.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Gain ⅙ of an additional favored terrain. Gaining a favored terrain in this manner does not increase the bonuses provided by his other favored terrains."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Aggiungi un bonus di +1/4 ai tiri per i danni con le armi che il barbaro effettua contro avversari che si trovano all’interno di luoghi bui o oscuri.",
+      "sourceName": "Barbarian",
+      "sourceDescription": "Add a +¼ bonus to weapon damage rolls that the barbarian makes against opponents that are within dim light or darkness."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Aggiungi 1 grado di abilità al eidolon del convocatore.",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add +1 skill rank to the summoner's eidolon."
+    },
+    {
+      "name": "Ladro",
+      "description": "Ottieni 1/6 di una nuova dote da ladro.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Gain ⅙ of a new rogue talent."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 40 anni · Classe intuitiva +4d6 · Classe autodidatta +5d6 · Classe addestrata +6d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 40 years · Intuitive +4d6 · Self-Taught +5d6 · Trained +6d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 100 anni · Vecchiaia 150 anni · Età venerabile 200 anni · Età massima 200 + 1d% anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 100 years · Old 150 years · Venerable 200 years · Maximum Age 200 + 1d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 3 piedi 0 pollici · Peso base 35 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 3 ft. 0 in. · Base Weight 35 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 2 piedi 10 pollici · Peso base 30 libbre · Modificatore 2d4 · Moltiplicatore del peso ×1 libbra\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 2 ft. 10 in. · Base Weight 30 lbs. · Modifier 2d4 · Weight Modifier ×1 lb."
     }
   ]
 }

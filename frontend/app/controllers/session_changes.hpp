@@ -57,6 +57,7 @@ namespace sheet_ui
         void clearSpellSlot(std::string_view castingId, const golarion::SpellSlotId &slot);
         void clearFlexiblePreparation(std::string_view castingId, const golarion::SpellSlotId &preparation);
         void resetSpellSlots(std::string_view castingId);
+        void refillGrantedSpell(std::string_view id);
         std::optional<golarion::SpellCastResult> consumeGrantedSpell(std::string_view id);
         void refillItemUsagePool(std::string_view itemId, std::string_view poolId);
         void restoreItemUsagePool(std::string_view itemId, std::string_view poolId, int amount);

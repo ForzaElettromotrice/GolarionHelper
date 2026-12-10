@@ -15,6 +15,7 @@ namespace golarion
         int selections;
         int benefits;
         std::vector<FavoredClassBenefitType> benefitTypes{};
+        std::string choiceGroup{};
     };
 
     struct FavoredClassBonusSelectionView

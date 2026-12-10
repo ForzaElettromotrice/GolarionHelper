@@ -6,6 +6,7 @@
 #include "golarion/util/string_utils.hpp"
 
 #include <algorithm>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
@@ -25,10 +26,17 @@ namespace golarion
                 [this](std::string_view id) { revokeOptions(id); });
         }
         catch (...) { resources_.unregisterCollectionResource(SpokenLanguagesResource); throw; }
+        try { resources_.registerEnhanceableResource("languages.linguistics.extraPerRank"); }
+        catch (...) {
+            resources_.unregisterCollectionResource(LanguageOptionsResource);
+            resources_.unregisterCollectionResource(SpokenLanguagesResource);
+            throw;
+        }
     }
 
     Languages::~Languages()
     {
+        resources_.unregisterEnhanceableResource("languages.linguistics.extraPerRank");
         resources_.unregisterCollectionResource(SpokenLanguagesResource);
         resources_.unregisterCollectionResource(LanguageOptionsResource);
     }
@@ -39,7 +47,10 @@ namespace golarion
         if (origin != LanguageOrigin::Linguistics) throw std::invalid_argument("unknown language origin");
         const int ranks = linguisticsRanks_();
         if (ranks < 0) throw std::invalid_argument("linguistics ranks must not be negative");
-        return ranks;
+        const auto perRank = 1LL + std::max(0, resources_.modifierTotal("languages.linguistics.extraPerRank"));
+        const auto capacity = ranks * perRank;
+        if (capacity > std::numeric_limits<int>::max()) throw std::overflow_error("linguistics language capacity exceeds supported range");
+        return static_cast<int>(capacity);
     }
 
     std::size_t Languages::used(LanguageOrigin origin) const

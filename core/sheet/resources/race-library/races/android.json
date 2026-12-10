@@ -1,56 +1,14 @@
 {
   "id": "android",
   "name": "Androide",
+  "description": "Gli androidi sono umanoidi costruiti artificialmente: la loro esistenza testimonia tanto il prodigio della tecnologia quanto la forza del multiverso. Su Golarion provengono dalla Numeria. Da millenni le tribù kellidi del luogo raccontano dei «figli tatuati delle stelle» che di tanto in tanto emergono dai rottami di una nave interstellare precipitata sul loro suolo in un passato remotissimo.\nGli androidi, per molti aspetti, sono identici agli esseri umani. Per chi non ne sa nulla, può essere difficile distinguere i due tipi di esseri viventi. Tuttavia, alla luce giusta, la natura “aliena” degli androidi diventa evidente: lo si può notare dal riflesso metallico nei loro occhi e dalle strutture biologiche presenti sulla loro pelle, simili a tatuaggi. I loro corpi sono completamente artificiali, ma sono realizzati con materiali che imitano la flessibilità, la forma e la densità della carne e dei ossa umani. I loro organi sono così simili a quelli degli esseri umani, che solo analizzando i materiali e la struttura di questi organi – che utilizzano oli metallici e leghe polimeriche, invece di sangue e midollo – si può capire che la loro fisiologia è “aliena”. Gli androidi hanno dimensioni approssimativamente uguali a quelle degli esseri umani: in media, sono alti circa 1,8 m e pesano circa 200 libbre.\nI shaman androidi parlano di grandi fornaci da cui gli androidi “nascono”, da cuori di metallo e da cordoni umbilicali elettrificati. Nemmeno gli androidi possono confutare o verificare tali storie, poiché la maggior parte di quelli che emergono dalle rovine di Numerian nascono nudi, senza alcun ricordo di ciò che hanno vissuto prima dell’uscita nel vasto e sconosciuto mondo. Il loro design complesso è diverso da quello di qualsiasi altra razza conosciuta nel sistema solare di Golarion, il che fa sospettare che essi (e la nave spaziale aliena su cui sono atterrati su Golarion) provengano da un sistema stellare lontano, o addirittura da un’altra galassia.\nQuello che distingue gli androidi dagli golem e dalle altre creature senza mente è che gli androidi sono esseri viventi e, di conseguenza, possiedono anime. Allo stesso modo, gli androidi non vivono per sempre; tuttavia, a meno che non accadano violenze o tragedie, i loro corpi non si deteriorano mai. Piuttosto, la mente cibernetica di un androidi si spegne e si riattiva dopo circa un secolo, lasciando il corpo vuoto per alcune settimane, mentre l’anima vecchia si dirige verso la sua ricompensa finale nel Grande Oltre, e una nuova anima entra nel corpo dell’androidi.\nGli androidi sono definiti in base ai loro livelli di classe – non possiedono Dadi Vita legati alla razza. Il grado di sfida di un androidi è uguale al suo livello di classe. Gli androidi presentano i seguenti tratti razziali.",
   "qualities": [
     {
-      "id": "android.type",
-      "name": "Tipo",
-      "description": "Umanoide (androide).",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Per gli effetti legati al tipo, considera sia umanoide sia costrutto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "android.size",
-      "name": "Taglia Media",
-      "description": "Taglia Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
-    },
-    {
-      "id": "android.baseSpeed",
-      "name": "Velocità",
-      "description": "Movimento terrestre: 9 m.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "android.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Destrezza e Intelligenza +2; Carisma −2.",
+      "id": "android.base.2-dexterity-2-intelligence-2-charisma",
+      "name": "+2 Destrezza, +2 Intelligenza, -2 Carisma",
+      "description": "Gli androidi hanno riflessi rapidi e sono molto intelligenti, ma spesso hanno difficoltà a relazionarsi con gli altri.",
+      "sourceName": "+2 Dexterity, +2 Intelligence, -2 Charisma",
+      "sourceDescription": "Androids have swift reflexes and are very intelligent, but often have difficulty relating to others.",
       "effects": [
         {
           "id": "dex",
@@ -81,9 +39,11 @@
       ]
     },
     {
-      "id": "android.languages",
+      "id": "android.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue iniziali e opzioni di apprendimento.",
+      "description": "Gli androidi iniziano il gioco parlando Comune. Con un alto punteggio di Intelligenza possono scegliere qualsiasi linguaggio tranne quelli segreti, come il Druidico.",
+      "sourceName": "Languages",
+      "sourceDescription": "Androids begin play speaking Common. Androids with high Intelligence scores can choose any languages they want (except secret languages, such as Druidic).",
       "effects": [
         {
           "id": "common",
@@ -269,35 +229,165 @@
           ]
         }
       ]
+    },
+    {
+      "id": "android.base.type",
+      "name": "Tipo",
+      "description": "Gli androidi sono umanoidi con il sottotipo androide. Per gli effetti che dipendono dal tipo di creatura contano anche come costrutti.",
+      "sourceName": "Type",
+      "sourceDescription": "Humanoid (android).",
+      "effects": [
+        {
+          "id": "type",
+          "type": "creatureTypeGrant",
+          "creatureType": "humanoid"
+        },
+        {
+          "id": "subtype",
+          "type": "creatureSubtypeGrant",
+          "creatureType": "humanoid",
+          "creatureSubtype": "android"
+        }
+      ]
+    },
+    {
+      "id": "android.base.medium",
+      "name": "Taglia Media",
+      "description": "Gli androidi sono creature di taglia Media.",
+      "sourceName": "Size",
+      "sourceDescription": "Medium.",
+      "effects": [
+        {
+          "id": "size",
+          "type": "sizeBase",
+          "category": "medium"
+        }
+      ]
+    },
+    {
+      "id": "android.base.speed",
+      "name": "Velocità",
+      "description": "La velocità base sul terreno è di 9 metri.",
+      "sourceName": "Speed",
+      "sourceDescription": "30 ft.",
+      "effects": [
+        {
+          "id": "land",
+          "type": "movementGrant",
+          "movementType": "land",
+          "baseSpeedExpression": "6",
+          "affectedByArmor": true,
+          "affectedByLoad": true,
+          "supportsRunning": true
+        }
+      ]
     }
   ],
   "standardFeatures": [
     {
-      "id": "android.constructed",
-      "name": "Costruito",
-      "description": "Resistenza agli effetti biologici e mentali.",
+      "id": "android.base.exceptional-senses-ex",
+      "name": "Sensi eccezionali (Str)",
+      "description": "Gli androidi hanno scurovisione fino a 18 m e visione crepuscolare. Ottengono inoltre un bonus razziale di +2 alle prove di Percezione.",
+      "sourceName": "Exceptional Senses (Ex)",
+      "sourceDescription": "Androids have darkvision to a range of 60 feet and low-light vision. They also gain a +2 racial bonus on Perception checks.",
       "effects": [
         {
-          "id": "saves",
+          "id": "perception",
           "type": "modifier",
-          "resource": "savingThrow.all",
+          "resource": "skill.perception",
           "description": "Tratto razziale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "2"
+        },
+        {
+          "id": "darkvision",
+          "type": "senseGrant",
+          "sense": "darkvision",
+          "rangeUnits": 12
+        },
+        {
+          "id": "lowLight",
+          "type": "senseGrant",
+          "sense": "lowLightVision"
+        }
+      ]
+    },
+    {
+      "id": "android.base.constructed-ex",
+      "name": "Corpo artificiale (Str)",
+      "description": "Per gli effetti che dipendono dal tipo di creatura, come nemico prescelto e le armi anatema, gli androidi contano sia come umanoidi sia come costrutti. Ottengono un bonus razziale di +4 ai tiri salvezza contro influenza mentale, paralisi, veleno e stordimento. Sono immuni ad affaticamento, esaurimento, malattie ed effetti di sonno.",
+      "sourceName": "Constructed (Ex)",
+      "sourceDescription": "For the purposes of effects targeting creatures by type (such as a ranger's favored enemy and bane weapons), androids count both as humanoids and as constructs. Androids gain a +4 racial bonus on all saving throws against mind-affecting effects, paralysis, poison, and stun effects. They are not subject to fatigue or exhaustion, and are immune to disease and sleep effects.",
+      "effects": [
+        {
+          "id": "construct",
+          "type": "creatureTypeGrant",
+          "creatureType": "construct",
+          "classificationScope": "countsAs"
+        },
+        {
+          "id": "fortitude",
+          "type": "modifier",
+          "resource": "savingThrow.fortitude",
+          "description": "Corpo artificiale",
           "modifierType": "bonus",
           "bonusType": "racial",
           "expression": "4",
           "condition": "Influenza mentale, paralisi, stordimento o veleno"
         },
         {
-          "id": "biology",
-          "type": "reminder",
-          "message": "La descrizione biologica della pagina contiene indicazioni contraddittorie su malattie e vulnerabilità: verificare con il GM prima di applicare immunità ulteriori. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "id": "reflex",
+          "type": "modifier",
+          "resource": "savingThrow.reflex",
+          "description": "Corpo artificiale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "4",
+          "condition": "Influenza mentale, paralisi, stordimento o veleno"
+        },
+        {
+          "id": "will",
+          "type": "modifier",
+          "resource": "savingThrow.will",
+          "description": "Corpo artificiale",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "4",
+          "condition": "Influenza mentale, paralisi, stordimento o veleno"
+        },
+        {
+          "id": "fatigued",
+          "type": "immunity",
+          "targetId": "fatigued",
+          "name": "Affaticamento"
+        },
+        {
+          "id": "exhausted",
+          "type": "immunity",
+          "targetId": "exhausted",
+          "name": "Esaurimento"
+        },
+        {
+          "id": "disease",
+          "type": "immunity",
+          "targetId": "disease",
+          "name": "Malattie"
+        },
+        {
+          "id": "sleep",
+          "type": "immunity",
+          "targetId": "sleep",
+          "name": "Sonno"
         }
       ]
     },
     {
-      "id": "android.emotionless",
+      "id": "android.base.emotionless",
       "name": "Privo di Emozioni",
-      "description": "Immunità emotive; Intuizione −4.",
+      "description": "Gli androidi sono immuni agli effetti di paura e di emozione. Non possono ricevere bonus di morale e subiscono una penalità di −4 alle prove di Intuizione.",
+      "sourceName": "Emotionless",
+      "sourceDescription": "Androids can never gain morale bonuses and are immune to fear effects and emotion effects. They have problems processing emotions properly, and thus take a -4 penalty on Sense Motive checks.",
       "effects": [
         {
           "id": "senseMotive",
@@ -321,44 +411,62 @@
         },
         {
           "id": "morale",
-          "type": "reminder",
-          "message": "Non applicare bonus di morale: il filtro automatico non è implementato. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "type": "bonusTypeExclusion",
+          "bonusType": "morale"
         }
       ]
     },
     {
-      "id": "android.naniteSurge",
-      "name": "Impulso dei Naniti",
-      "description": "Attivazione giornaliera dei naniti.",
+      "id": "android.base.nanite-surge-ex",
+      "name": "Impulso di naniti (Str)",
+      "description": "Una volta al giorno, prima di un singolo tiro di d20, un androide può attivare i suoi naniti come azione immediata. Ottiene un bonus al tiro pari a 3 + il suo livello del personaggio. I circuiti simili a tatuaggi brillano come una torcia per 1 round.",
+      "sourceName": "Nanite Surge (Ex)",
+      "sourceDescription": "An android's body is infused with nanites. Once per day as an immediate action, an android can cause her nanites to surge, granting her a bonus equal to 3 + the android's character level on any one d20 roll; this ability must be activated before the roll is made. When an android uses this power, her circuitry-tattoos glow with light equivalent to that of a torch for 1 round.",
       "effects": [
         {
-          "id": "nanites",
-          "type": "reminder",
-          "message": "1/giorno, azione immediata prima del tiro: +3 + livello del personaggio a un singolo d20. I circuiti illuminano come una torcia per 1 round; utilizzo e tiro sono manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "android.exceptionalSenses",
-      "name": "Sensi Eccezionali",
-      "description": "Percezione +2; vista potenziata.",
-      "effects": [
-        {
-          "id": "perception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Scurovisione 18 m e visione crepuscolare; applicazione ambientale manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "id": "surge",
+          "type": "actionGrant",
+          "categoryId": "race.android",
+          "categoryName": "Androide",
+          "name": "Impulso di naniti (Str)",
+          "description": "Una volta al giorno, prima di un singolo tiro di d20, un androide può attivare i suoi naniti come azione immediata. Ottiene un bonus al tiro pari a 3 + il suo livello del personaggio. I circuiti simili a tatuaggi brillano come una torcia per 1 round.",
+          "cost": "immediate",
+          "tags": [
+            "extraordinary"
+          ]
         }
       ]
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [
+    {
+      "id": "android.alternate.repairing-nanites",
+      "name": "Naniti riparatori",
+      "description": "I naniti di questi androidi riparano le ferite. La prima volta ogni giorno che un androide con questo tratto ha subito danni pari o superiori al doppio dei suoi Dadi Vita, i naniti si attivano automaticamente, senza richiedere un’azione. Per 1 round i tatuaggi dei suoi circuiti fanno luce come una torcia. L’androide recupera un numero di punti ferita pari al doppio dei suoi Dadi Vita. Questo tratto sostituisce impulso di naniti.",
+      "sourceName": "Repairing Nanites",
+      "sourceDescription": "Some androids cannot prompt their nanites to aid them in any endeavor, but instead find that their nanites stitch their wounds together. The first time each day that such an android has taken an amount of damage greater than or equal to twice her Hit Dice, the nanites automatically activate, without an action. Her circuitry-tattoos glow with light equivalent to that of a torch for 1 round and she heals a number of hit points equal to twice her Hit Dice. This racial trait replaces nanite surge.",
+      "replacementText": "Impulso di naniti",
+      "sourceReplacementText": "Nanite Surge",
+      "replaces": [
+        "android.base.nanite-surge-ex"
+      ],
+      "effects": [
+        {
+          "id": "repair",
+          "type": "reminder",
+          "message": "La prima volta al giorno che i danni subiti raggiungono il doppio dei DV, recupera PF pari al doppio dei DV senza spendere azioni. I circuiti brillano come una torcia per 1 round. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    }
+  ],
+  "sourceDescription": "The artificially constructed humanoids known as androids are as much a miracle of technological achievement as they are an example of the sheer will of the multiverse. On Golarion, they're endemic to Numeria, and for millennia, the native Kellid tribespeople have spoken of \"the tattooed children of the stars\" who occasionally rise from the technological rubble and ruins of whatever interstellar vessel crashed into that nation's soil eons ago.\nAndroids are superficially identical to humans in many ways, and to the uninformed it can be difficult to differentiate the two. In the right light, though, androids' alien nature is revealed by the metallic sheen in their eyes and the biological, tattoo-like circuitry that riddles their skin. Their bodies are completely artificial, though made of materials that mimic the flexibility, shape, and density of human flesh and bone. Their organs mirror those of humans so well that only by examining the materials and makeup of these systems - which use sheeny oils and polymer alloys rather than blood and marrow-could one guess that their physiology is alien. Androids are roughly the same size as humans; on average, they are 6 feet tall and weigh 200 pounds.\nKellid shamans speak of great forges where androids are \"born\" from metal wombs and are cut from electrified umbilical cords. Even androids can't refute or verify such stories, since most who emerge from Numerian ruins do so naked and without any memories beyond their initial egress into the wide, unfamiliar world. Their complex design is unlike that of any race known to Golarion's solar system, leading many to suspect that they (and the alien spaceship on which they crashed onto Golarion) originated from a distant star system or even another galaxy.\nWhat separates androids from golems and other mindless constructs is that androids are living beings and as such possess souls. Similarly, androids don't live forever, though barring violence or tragedy their bodies never deteriorate. Rather, an android's cybernetic mind eventually shuts down and self-restarts after about a century, leaving its body vacant for several weeks as the old soul departs for its final reward in the Great Beyond and a fresh, new soul finds its way into the shell.\nAndroids are defined by their class levels - they do not possess racial Hit Dice. An android's challenge rating is equal to her class level. Androids have the following racial traits.",
+  "sources": [
+    "Bestiary 5",
+    "Inner Sea Races",
+    "Iron Gods Player's Guide",
+    "People of the Stars",
+    "Inner Sea Bestiary"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

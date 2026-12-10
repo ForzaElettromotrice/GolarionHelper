@@ -1,660 +1,266 @@
 {
   "id": "tengu",
   "name": "Tengu",
+  "description": "I tengu sono una razza di umanoidi aviari senza ali, dotati di mani umanoidi, piedi con artigli e un becco simile a quello di un corvo o di un corvo nero. Le piume della maggior parte dei tengu sono di colore nero lucido; tuttavia, alcuni di loro presentano piume di colore marrone o blu-nero.\nDappertutto, nei quasi tutti imperi dei draghi, i tengu hanno sempre sofferto dell’ostracismo e dell’abiezione da parte degli umani, che li consideravano una razza inferiore e li relegavano alla classe inferiore. La recente caduta di Lung Wa ha permesso ai tengu di liberarsi dalla tirannia delle altre razze, e la nazione dei tengu di Kwanlai è la prova di questo successo. Tuttavia, secoli di povertà e conflitti hanno reso molti tengu desiderosi di possedere le ricchezze delle altre razze. La reputazione dei tengu per il furto, la frode e la segretezza li accompagna ovunque vadano. Mentre alcuni tengu cercano di eliminare questi stereotipi ingiusti, altri lo fanno volontariamente, pensando che sia meglio commettere i crimini di cui sono spesso accusati.\nI tengu possiedono una cultura ricca, che combina elementi provenienti dalle numerose società di cui i loro membri sono stati parte. Tuttavia, rifiutano di condividere le parti più uniche della propria cultura con gli esterni, poiché sono generalmente scettici e disprezzanti nei confronti degli altri.",
   "qualities": [
     {
-      "id": "tengu.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide tengu. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "tengu.base.2-dexterity-2-wisdom-2-constitution",
+      "name": "+2 Destrezza, +2 Saggezza, -2 Costituzione",
+      "description": "Tengu sono veloci e attenti, ma relativamente fragili.",
+      "sourceName": "+2 Dexterity, +2 Wisdom, -2 Constitution",
+      "sourceDescription": "Tengus are fast and observant, but relatively fragile."
     },
     {
-      "id": "tengu.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "tengu.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Tengus are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "tengu.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "tengu.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Tengus have a base speed of 30 feet."
     },
     {
-      "id": "tengu.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "tengu.languages",
+      "id": "tengu.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "tengu",
-          "type": "languageGrant",
-          "languageId": "tengu"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tengu.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "barbarianSuperstition",
-          "type": "favoredClassBonus",
-          "name": "Barbaro — +1 al bonus di Superstizione",
-          "classes": [
-            "barbarian"
-          ],
-          "selectionsPerBenefit": 3,
-          "description": "+1 al bonus di Superstizione. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 al bonus di Superstizione. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "witchSpell",
-          "type": "favoredClassBonus",
-          "name": "Fattucchiere — Un incantesimo da fattucchiere al famiglio, almeno un livello sotto il massimo lanciabile; conservato dal sostituto",
-          "classes": [
-            "witch"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "Un incantesimo da fattucchiere al famiglio, almeno un livello sotto il massimo lanciabile; conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Un incantesimo da fattucchiere al famiglio, almeno un livello sotto il massimo lanciabile; conservato dal sostituto. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rogueCritical",
-          "type": "favoredClassBonus",
-          "name": "Ladro — +1 conferma critica con arma scelta dall'elenco Spadaccino; massimo+4, non cumulabile con Critico Focalizzato",
-          "classes": [
-            "rogue"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 conferma critica con arma scelta dall'elenco Spadaccino; massimo+4, non cumulabile con Critico Focalizzato. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 conferma critica con arma scelta dall'elenco Spadaccino; massimo+4, non cumulabile con Critico Focalizzato. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkKi",
-          "type": "favoredClassBonus",
-          "name": "Monaco — +1 punto Ki",
-          "classes": [
-            "monk"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "+1 punto Ki. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 punto Ki. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "oracleCurse",
-          "type": "favoredClassBonus",
-          "name": "Oracolo — +1 livello effettivo per la Maledizione dell'Oracolo",
-          "classes": [
-            "oracle"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 livello effettivo per la Maledizione dell'Oracolo. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per la Maledizione dell'Oracolo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererBloodline",
-          "type": "favoredClassBonus",
-          "name": "Stregone — +1 uso/giorno di potere di stirpe del1° livello normalmente usabile3 + Carisma",
-          "classes": [
-            "sorcerer"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 uso/giorno di potere di stirpe del1° livello normalmente usabile3 + Carisma. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 uso/giorno di potere di stirpe del1° livello normalmente usabile3 + Carisma. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "fighterDefense",
-          "type": "favoredClassBonus",
-          "name": "Guerriero — Difesa",
-          "classes": [
-            "fighter"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+1 DMC contro lotta/sbilanciare.",
-          "effects": [
-            {
-              "id": "grapple",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.grapple",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            },
-            {
-              "id": "trip",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.trip",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            }
-          ]
-        }
-      ]
+      "description": "I tengu iniziano il gioco parlando Comune e Tengu. Con un alto punteggio di Intelligenza possono scegliere qualsiasi linguaggio tranne quelli segreti, come il Druidico.",
+      "sourceName": "Languages",
+      "sourceDescription": "Tengus begin play speaking Common and Tengu. Tengus with high Intelligence scores can choose any languages they want (except secret languages, such as Druidic)."
     }
   ],
   "standardFeatures": [
     {
-      "id": "tengu.lowLightVision",
-      "name": "Visione crepuscolare",
-      "description": "Visione crepuscolare",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Distanza visiva raddoppiata in luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "tengu.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo tengu.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Tengus are humanoids with the tengu subtype."
     },
     {
-      "id": "tengu.naturalWeapon",
-      "name": "Arma Naturale",
-      "description": "Arma Naturale",
-      "effects": [
-        {
-          "id": "bite",
-          "type": "strikeGrant",
-          "name": "Morso",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "mouth"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 3
-              },
-              "types": [
-                "bludgeoning",
-                "piercing",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        }
-      ]
+      "id": "tengu.base.senses",
+      "name": "Sensi",
+      "description": "I tengu hanno una visione crepuscolare molto acuta.",
+      "sourceName": "Senses",
+      "sourceDescription": "Tengus have low-light vision."
     },
     {
-      "id": "tengu.swordtrained",
-      "name": "Spadaccino",
-      "description": "Spadaccino",
-      "effects": [
-        {
-          "id": "swords",
-          "type": "reminder",
-          "message": "Competenza nelle lame: falchion, kukri, pugnali, pugnali da mischia, sciabole elfiche, scimitarre, spade a doppia lama, bastarde, corte, lunghe, spadoni e stocchi. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "tengu.sneaky",
+      "id": "tengu.base.sneaky",
       "name": "Furtivo",
-      "description": "Furtivo",
-      "effects": [
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "perception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "Il tengu ottiene un bonus razziale di +2 nelle prove di Percezione e Furtività.",
+      "sourceName": "Sneaky",
+      "sourceDescription": "Tengus gain a +2 racial bonus on Perception and Stealth checks."
     },
     {
-      "id": "tengu.giftedLinguist",
+      "id": "tengu.base.gifted-linguist",
       "name": "Linguista Dotato",
-      "description": "Linguista Dotato",
-      "effects": [
-        {
-          "id": "linguistics",
-          "type": "modifier",
-          "resource": "skill.linguistics",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "languages",
-          "type": "reminder",
-          "message": "Ogni grado di Linguistica concede due lingue anziché una; gestire manualmente la lingua aggiuntiva. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "I tengu ottengono un bonus razziale di +4 nelle prove di Linguistica, e imparano due lingue ogni volta che raggiungono un nuovo livello in Linguistica, invece di una sola lingua.",
+      "sourceName": "Gifted Linguist",
+      "sourceDescription": "Tengus gain a +4 racial bonus on Linguistics checks, and learn two languages each time they gain a rank in Linguistics rather than one language."
+    },
+    {
+      "id": "tengu.base.swordtrained",
+      "name": "Spadaccino",
+      "description": "Tengu sono automaticamente esperti nell’uso di armi simili a spade (tra cui spade basate su principi particolari, coltelli, lame elfe, grandi spade, kukris, spade lunghe, coltelli da pugna, rapier, scimitarre, spade corte e spade a due lame).",
+      "sourceName": "Swordtrained",
+      "sourceDescription": "Tengus are automatically proficient with sword-like weapons (including bastard swords, daggers, elven curve blades, falchions, greatswords, kukris, longswords, punching daggers, rapiers, scimitars, short swords, and two-bladed swords)."
+    },
+    {
+      "id": "tengu.base.natural-weapon",
+      "name": "Arma naturale",
+      "description": "Il tengu possiede un attacco basato su morsi, che infligge 1d3 punti di danno.",
+      "sourceName": "Natural Weapon",
+      "sourceDescription": "A tengu has a bite attack that deals 1d3 points of damage."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "tengu.exoticWeaponTraining",
-      "name": "Addestramento nelle Armi Esotiche",
-      "description": "Scegli3 + bonus di Intelligenza armi orientali e ottienine competenza; selezione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scegli3 + bonus di Intelligenza armi orientali e ottienine competenza; selezione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "tengu.swordtrained"
-      ]
-    },
-    {
-      "id": "tengu.clawAttack",
-      "name": "Attacco con gli Artigli",
-      "description": "Attacco con gli Artigli",
-      "effects": [
-        {
-          "id": "leftClaw",
-          "type": "strikeGrant",
-          "name": "Artiglio sinistro",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "hand"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 3
-              },
-              "types": [
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "rightClaw",
-          "type": "strikeGrant",
-          "name": "Artiglio destro",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "hand"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 3
-              },
-              "types": [
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "prerequisite",
-          "type": "reminder",
-          "message": "Conta come Colpo Senz'Armi Migliorato per qualificarsi ai talenti; equivalenza da verificare manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "tengu.swordtrained"
-      ]
-    },
-    {
-      "id": "tengu.carrionSense",
+      "id": "tengu.alternate.carrion-sense",
       "name": "Percepire Carcasse",
-      "description": "Fiuto limitato a cadaveri e creature con metà PF o meno. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Fiuto limitato a cadaveri e creature con metà PF o meno. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "tengu.giftedLinguist"
-      ]
+      "description": "Molti tengu possiedono una capacità naturale di individuare i cadaveri attraverso il fiuto. Anche se il loro senso dell’olfatto non è altrettanto acuto rispetto ad altri animali, è particolarmente sensibile al profumo delle ferite o della morte. I tengu che possiedono questo tratto razziale hanno una capacità olfattiva limitata, che funziona soltanto per cadaveri e creature gravemente ferite (con 50% o meno di punti ferita).",
+      "sourceName": "Carrion Sense",
+      "sourceDescription": "Many tengus have a natural ability to sniff out carrion. While their sense of smell isn't as keen as that of other species, it is particularly attuned to the scent of injuries or death. Tengus with this racial trait have a limited scent ability, which only functions for corpses and badly wounded creatures (50% or fewer hit points).",
+      "replacementText": "Linguista Dotato",
+      "sourceReplacementText": "Gifted Linguist"
     },
     {
-      "id": "tengu.glide",
+      "id": "tengu.alternate.glide",
       "name": "Planare",
-      "description": "Volare CD15 per evitare danni da caduta; seconda prova CD15 consente1,5 m orizzontali per6 m di discesa. Non concede volo. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Volare CD15 per evitare danni da caduta; seconda prova CD15 consente1,5 m orizzontali per6 m di discesa. Non concede volo. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "tengu.giftedLinguist"
-      ]
+      "description": "Alcuni tengu possono utilizzare le loro braccia e gambe piumate per planare. I tengu che possiedono questo tratto razziale possono effettuare una prova Volare con valore CD 15, per poter cadere da qualsiasi altezza senza subire danni, proprio come se utilizzassero il meccanismo di caduta “feather fall”. Quando cadono in modo sicuro, un tengu può effettuare un’ulteriore prova Volare con valore CD 15, per planare; in questo caso, si muoverà di 1,5 m lateralmente per ogni 6 m che cade.",
+      "sourceName": "Glide",
+      "sourceDescription": "Some tengus can use their feathered arms and legs to glide. Tengus with this racial trait can make a DC 15 Fly check to fall safely from any height without taking falling damage, as if using feather fall. When falling safely, a tengu may make an additional DC 15 Fly check to glide, moving 5 feet laterally for every 20 feet he falls.",
+      "replacementText": "Linguista Dotato",
+      "sourceReplacementText": "Gifted Linguist"
+    },
+    {
+      "id": "tengu.alternate.deft-swords",
+      "name": "Abilità con le spade",
+      "description": "Alcuni tengu imparano tecniche di combattimento che permettono loro di utilizzare le proprie armi per proteggersi dalle manovre nemiche. Quando utilizzano un’arma simile a una spada, ottengono un bonus di +2 nel caso di DMC.",
+      "sourceName": "Deft Swords",
+      "sourceDescription": "Some tengu learn dazzling blade techniques that allow them to use their weapons to protect against combat maneuvers. They gain a +2 dodge bonus to CMD while wielding a sword-like weapon.",
+      "replacementText": "Arma naturale, Furtivo",
+      "sourceReplacementText": "Natural Weapon, Sneaky"
+    },
+    {
+      "id": "tengu.alternate.claw-attack",
+      "name": "Attacco con gli Artigli",
+      "description": "I tengu con questo tratto razziale hanno imparato a utilizzare le loro artigli come armi naturali. Ogni tengu possiede due attacchi basati sugli artigli, che causano danni pari a 1d3 punti di danno. Inoltre, questi tengu sono considerati dotati del talento “Improved Unarmed Strike”, il che li permette di partecipare ad altri talenti.",
+      "sourceName": "Claw Attack",
+      "sourceDescription": "Tengus with this racial trait have learned to use their claws as natural weapons. They gain two claw attacks as primary natural attacks that deal 1d3 points of damage, and are treated as having the Improved Unarmed Strike feat for the purpose of qualifying for other feats.",
+      "replacementText": "Spadaccino",
+      "sourceReplacementText": "Swordtrained"
+    },
+    {
+      "id": "tengu.alternate.exotic-weapon-training",
+      "name": "Addestramento nelle Armi Esotiche",
+      "description": "Invece di spade, alcuni tengu sono addestrati nell’uso di armi esotiche. Questi tengu scelgono un numero di armi orientali pari a 3 più il loro bonus di Intelligenza, e acquisiscono padronanza in queste armi.",
+      "sourceName": "Exotic Weapon Training",
+      "sourceDescription": "Instead of swords, some tengus are trained in exotic weaponry. Such tengus choose a number of eastern weapons equal to 3 + their Intelligence bonus, and gain proficiency with these weapons.",
+      "replacementText": "Spadaccino",
+      "sourceReplacementText": "Swordtrained"
+    }
+  ],
+  "sourceDescription": "Tengus are a race of wingless avian humanoids with humanoid hands, clawed feet, and a beak that resembles that of a crow or raven. Matching the colors of these birds, most tengus' feathers are jet black; however, a few possess brown or blue-black coloration instead.\nRanging throughout almost all of the Dragon Empires, tengus have long suffered the scorn and abuse of the ruling humans, treated as a lesser race and relegated to the underclass. The recent fall of Lung Wa has allowed tengus to break free from the tyranny of other races, and the tengu nation of Kwanlai is testament to this achievement. Nonetheless, centuries of poverty and strife have made many tengus covetous of the wealth of other races, and tengus' reputation for thievery, deceit, and secrecy often precedes them wherever they go. While some tengus seek to dismantle such unfair stereotypes, others fit the bill by choice, thinking they may as well commit the crimes they are already so often accused of.\nTengus possess a rich culture that combines aspects from the numerous societies their people have been a part of, though they are loath to share the more unique parts of their own culture with outsiders, as they are largely distrustful and scornful of others.",
+  "sources": [
+    "Inner Sea Races",
+    "Dragon Empires Primer",
+    "Dragon Empires Gazetteer",
+    "Advanced Race Guide",
+    "Pathfinder RPG Bestiary",
+    "Blood of the Beast"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Bardo",
+      "description": "Aggiungi un bonus del 1/3 alle prove Intrattenere effettuate come parte delle performance di tipo “Contralsong” e “Distraction Bardic”.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add a +⅓ bonus on Perform checks attempted as part of countersong and distraction bardic performances."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi +1 al punteggio del guerriero quando resiste a un tentativo di afferramento o di rovesciamento.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +1 to the fighter's CMD when resisting a grapple or trip attempt."
+    },
+    {
+      "name": "Cacciatore",
+      "description": "Aggiungi 1 grado di abilità al compagno animale. In caso di sostituzione, il bonus passa al nuovo compagno animale.",
+      "sourceName": "Hunter",
+      "sourceDescription": "Add +1 skill rank to the hunter's animal companion. If the hunter ever replaces her animal companion, the new animal companion gains these bonus skill ranks."
+    },
+    {
+      "name": "Cineta",
+      "description": "Ottenere 1/6 di un talento extra “Wild”.",
+      "sourceName": "Kineticist",
+      "sourceDescription": "Gain ⅙ of an Extra Wild Talent feat."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungere +1/2 al livello dell’oracolo, al fine di determinare gli effetti della capacità maledetta dell’oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add +½ to the oracle's level for the purpose of determining the effects of the oracle's curse ability."
+    },
+    {
+      "name": "Predatore",
+      "description": "Aggiungi un bonus di +1/4 ai prove di Camuffare, Conoscenza (locale) e Percezione.",
+      "sourceName": "Slayer",
+      "sourceDescription": "Add a +¼ bonus on Disguise, Knowledge (local), and Perception checks."
+    },
+    {
+      "name": "Stregone",
+      "description": "Scegli un potere di stirpe di 1° livello normalmente utilizzabile un numero di volte al giorno pari a 3 + il modificatore di Carisma. Aggiungi +1/2 al numero di usi giornalieri di quel potere.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Select one bloodline power at 1st level that is normally usable a number of times per day equal to 3 + the sorcerer's Charisma modifier. The sorcerer adds +½ to the number of uses per day of that bloodline power."
+    },
+    {
+      "name": "Spiritista",
+      "description": "Il spiritista ottiene 1/6 di bonus per ogni talento. Il fantasma deve soddisfare tutti i requisiti necessari per il talento selezionato.",
+      "sourceName": "Spiritualist",
+      "sourceDescription": "The spiritualist's phantom gains ⅙ of a bonus feat. The phantom must meet all prerequisites of the selected feat."
+    },
+    {
+      "name": "Intrepido",
+      "description": "Quando si utilizza il “derring-do deed”, si aggiunge +1/2 ai prove di intrepido Acrobazia, Scalare, Artista della Fuga, Volare, Montare e Nuotare dell’intrepido.",
+      "sourceName": "Swashbuckler",
+      "sourceDescription": "Add +½ to the swashbuckler's Acrobatics, Climb, Escape Artist, Fly, Ride, and Swim checks when using the derring-do deed."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungere un bonus del 1/2 ai prove di Diplomazia per raccogliere informazioni, e ai prove di Conoscenza (locali e religiose) per conoscere le pratiche religiose e le superstizioni locali.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add a +½ bonus on Diplomacy checks to gather information and on Knowledge (local and religion) checks to know local religious practices and superstitions."
+    },
+    {
+      "name": "Monaco",
+      "description": "Riserva ki: +1/4.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add +¼ point to the monk's ki pool."
+    },
+    {
+      "name": "Medium",
+      "description": "Aggiungi +1/4 al bonus legato ai prove, quando il medium utilizza la capacità di “Spirit Surge”.",
+      "sourceName": "Medium",
+      "sourceDescription": "Add +¼ to the bonus on checks when the medium uses the spirit surge ability."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Aggiungi agli incantesimi conosciuti dal famiglio un incantesimo della lista da fattucchiere. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come fattucchiere. Se il famiglio viene sostituito, il nuovo famiglio conosce questi incantesimi bonus.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add one spell from the witch spell list to the witch's familiar. This spell must be at least one level below the highest spell level the witch can cast. If the witch ever replaces her familiar, the new familiar knows these bonus spells."
+    },
+    {
+      "name": "Barbaro",
+      "description": "Aggiungi +1/3 al bonus derivante dal potere d’ira superstizioso.",
+      "sourceName": "Barbarian",
+      "sourceDescription": "Add +⅓ to the bonus from the superstitious rage power."
+    },
+    {
+      "name": "Attaccabrighe",
+      "description": "Aggiungi un bonus di +1/2 per le tiri per colpire effettuati con il becco, come attacco naturale secondario (massimo +3); l’attaccabrighe deve avere un attacco naturale basato sul becco per poter scegliere questa opzione.",
+      "sourceName": "Brawler",
+      "sourceDescription": "Add a +½ insight bonus on attack rolls made with the beak as a secondary natural attack (to a maximum of +3); the brawler must have a beak natural attack to select this option."
+    },
+    {
+      "name": "Mesmerista",
+      "description": "Aggiungi +1/4 al bonus legato all’aspetto “pacifico” del mesmerista.",
+      "sourceName": "Mesmerist",
+      "sourceDescription": "Add +¼ to the AC bonus provided by the meek facade mesmerist trick."
+    },
+    {
+      "name": "Ladro",
+      "description": "Scegli un’arma dalla lista seguente: quelle elencate sotto l’abilità “spada” del tengu. Aggiungi un bonus di +1/2 alle prove di colpo critico con quella arma (massimo bonus: +4). Questo bonus non può essere accumulato insieme a “Critical Focus”.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Choose a weapon from the following list: those listed under the tengu's swordtrained ability. Add a +½ bonus on critical hit confirmation rolls with that weapon (maximum bonus +4). This bonus does not stack with Critical Focus."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 15 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 15 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 35 year · Vecchiaia 53 anni · Età venerabile 70 anni · Età massima 70 + 2d20 anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 35 year · Old 53 years · Venerable 70 years · Maximum Age 70 + 2d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 4 piedi 0 pollici · Peso base 65 libbre · Modificatore 2d6 · Moltiplicatore del peso ×3 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 4 ft. 0 in. · Base Weight 65 lbs. · Modifier 2d6 · Weight Modifier ×3 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 3 piedi 10 pollici · Peso base 55 libbre · Modificatore 2d6 · Moltiplicatore del peso ×3 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 3 ft. 10 in. · Base Weight 55 lbs. · Modifier 2d6 · Weight Modifier ×3 lbs."
     }
   ]
 }

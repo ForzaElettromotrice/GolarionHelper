@@ -56,6 +56,14 @@ namespace golarion
     std::string_view displayName(BonusType type);
     StackingRule stackingRule(BonusType type);
 
+    struct BonusTypeExclusion
+    {
+        std::string id;
+        std::string source;
+        BonusType bonusType;
+    };
+    inline constexpr std::string_view BonusTypeExclusionsResource = "modifiers.bonusTypeExclusions";
+
     struct ModifierDefinition
     {
         ModifierType type;

@@ -1,304 +1,88 @@
 {
   "id": "monkeyGoblin",
   "name": "Goblin Scimmia",
+  "description": "I goblin scimmia sono un ramo derivato della razza goblin, adattata per vivere nelle alte foreste tropicali di Golarion. Dotati di code prensili simili a quelle dei ratti, i goblin scimmia si trovano altrettanto bene sugli alberi quanto a terra.\nI goblin scimmia conducono uno stile di vita selvaggio, e molti di loro raggiungono livelli elevati nella classe barbaro. Tuttavia, i guerrieri e i combattenti sono anch’essi comuni tra questa razza. Mentre le classi legate all’uso delle magie sono quasi sconosciute tra loro, i shaman goblin, al servizio dei signori demoni o di altri dei oscuri, godono di un rispetto quasi reverenziale da parte degli altri goblin scimmia… un rispetto che tocca persino il livello della paura.",
   "qualities": [
     {
-      "id": "monkeyGoblin.type",
-      "name": "Tipo",
-      "description": "Umanoide (goblinoide).",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide (goblinoide). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "monkeyGoblin.base.4-dexterity-2-wisdom-2-charisma",
+      "name": "+4 Destrezza, -2 Saggezza, -2 Carisma",
+      "description": "I goblin scimmia sono veloci, ma impulsivi e sgradevoli.",
+      "sourceName": "+4 Dexterity, -2 Wisdom, -2 Charisma",
+      "sourceDescription": "Monkey goblins are fast, but foolishly impulsive and disagreeable."
     },
     {
-      "id": "monkeyGoblin.size",
-      "name": "Taglia",
-      "description": "Piccola.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "small"
-        }
-      ]
+      "id": "monkeyGoblin.base.small",
+      "name": "Taglia Piccola",
+      "description": "La taglia Piccola conferisce un bonus di taglia di +1 alla CA e ai tiri per colpire, una penalità di −1 alle prove di manovra in combattimento e alla DMC e un bonus di taglia di +4 alle prove di Furtività.",
+      "sourceName": "Small",
+      "sourceDescription": "Monkey Goblins are Small creatures and gain a +1 size bonus to their AC, a +1 size bonus on attack rolls, a -1 penalty on combat maneuver checks and to their Combat Maneuver Defense, and a +4 size bonus on Stealth checks."
     },
     {
-      "id": "monkeyGoblin.baseSpeed",
-      "name": "Velocità",
-      "description": "6 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "monkeyGoblin.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "monkeyGoblin.languages",
+      "id": "monkeyGoblin.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "goblin",
-          "type": "languageGrant",
-          "languageId": "goblin"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "common",
-            "draconic",
-            "gnoll",
-            "gnome",
-            "halfling",
-            "dwarven",
-            "orc"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I goblin scimmia iniziano il gioco parlando Goblin. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Comune, Draconico, Nanico, Gnoll, Gnomesco, Halfling e Orchesco.",
+      "sourceName": "Languages",
+      "sourceDescription": "Monkey Goblins begin play speaking Goblin. Monkey Goblins with high Intelligence scores can choose from the following bonus languages: Common, Draconic, Dwarven, Gnoll, Gnome, Halfling, and Orc."
     }
   ],
   "standardFeatures": [
     {
-      "id": "monkeyGoblin.climb",
-      "name": "Movimento: scalare",
-      "description": "Movimento: scalare",
-      "effects": [
-        {
-          "id": "climb",
-          "type": "movementGrant",
-          "movementType": "climb",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false
-        }
-      ]
+      "id": "monkeyGoblin.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo goblinoide.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Monkey Goblins are humanoids with the goblinoid subtype."
     },
     {
-      "id": "monkeyGoblin.naturalClimber",
-      "name": "Scalatore Naturale",
-      "description": "Scalatore Naturale",
-      "effects": [
-        {
-          "id": "climb",
-          "type": "modifier",
-          "resource": "skill.climb",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        },
-        {
-          "id": "climbing",
-          "type": "reminder",
-          "message": "Movimento di scalare: prendere 10 consentito anche sotto minaccia; le condizioni ambientali si valutano manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "monkeyGoblin.base.slow-speed",
+      "name": "Velocità ridotta",
+      "description": "La velocità base sul terreno è di 6 m.",
+      "sourceName": "Slow Speed",
+      "sourceDescription": "Monkey Goblins have a base speed of 20 feet."
     },
     {
-      "id": "monkeyGoblin.acrobatics",
+      "id": "monkeyGoblin.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Monkey Goblins can see twice as far as humans in conditions of dim light."
+    },
+    {
+      "id": "monkeyGoblin.base.acrobatic",
       "name": "Acrobatico",
-      "description": "Acrobatico",
-      "effects": [
-        {
-          "id": "acrobatics",
-          "type": "modifier",
-          "resource": "skill.acrobatics",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "I goblin scimmia ottengono un bonus razziale di +2 nelle prove di Acrobazia e Furtività.",
+      "sourceName": "Acrobatic",
+      "sourceDescription": "Monkey goblins gain a +2 racial bonus on Acrobatics and Stealth checks."
     },
     {
-      "id": "monkeyGoblin.fearless",
+      "id": "monkeyGoblin.base.fearless",
       "name": "Temerarietà",
-      "description": "Temerarietà",
-      "effects": [
-        {
-          "id": "fear",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Paura"
-        }
-      ]
+      "description": "Goblin scimmia ottiene un bonus razziale di +2 per tutti i tiri salvezza contro la paura.",
+      "sourceName": "Fearless",
+      "sourceDescription": "Monkey goblins gain a +2 racial bonus on all saving throws against fear."
     },
     {
-      "id": "monkeyGoblin.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "monkeyGoblin.base.natural-climber",
+      "name": "Scalatore Naturale",
+      "description": "La velocità di scalare è di 9 m.",
+      "sourceName": "Natural Climber",
+      "sourceDescription": "Monkey Goblins have a climb speed of 30 feet."
     },
     {
-      "id": "monkeyGoblin.prehensileTail",
-      "name": "Coda Prensile",
-      "description": "Coda Prensile",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Trasporta oggetti ma non brandisce armi; recuperare un piccolo oggetto riposto su di sé richiede un'azione veloce. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "monkeyGoblin.base.prehensile-tail-ex",
+      "name": "Coda prensile (Str)",
+      "description": "Tutti i goblin scimmia hanno code lunghe e flessibili, che possono utilizzare per trasportare oggetti. Non possono utilizzare le code per impugnare armi, ma le code permettono loro di recuperare oggetti piccoli che si trovano addosso, in modo azione veloce.",
+      "sourceName": "Prehensile Tail (Ex)",
+      "sourceDescription": "All monkey goblins have long, flexible tails that they can use to carry objects. They cannot wield weapons with their tails, but the tails do allow them to retrieve small objects stowed on their persons as a swift action."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "Monkey goblins are an offshoot of the goblin race adapted for life in the high leafy canopies of Golarion's tropical forests. Equipped with rat-like prehensile tails, monkey goblins are as at home in the trees as they are on the ground.\nMonkey goblins lead a savage lifestyle, and many take levels in the barbarian class, though warriors and fighters are also common among the race. While spellcasting classes are almost unheard of among them, monkey goblin shamans in the service of demon lords or other dark gods are given a respect by other monkey goblins that borders on fear.",
+  "sources": [
+    "Bestiary 6",
+    "Inner Sea Bestiary",
+    "Inner Sea Races"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

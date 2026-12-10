@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/persistence/json.hpp"
 #include "../fixtures/class_definition.hpp"
@@ -32,6 +33,7 @@ namespace
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     using namespace golarion;
     auto fighter = test::classDefinition(CharacterClassType::Fighter);
     fighter.features = {{"training", "Addestramento", "Prova", {

@@ -23,7 +23,7 @@ namespace
             "usagePools":[{"id":"charges","capacity":3}],
             "effects":[
                 {"id":"power","activation":"equipped","type":"modifier","resource":"str","description":"Forza","modifierType":"bonus","bonusType":"enhancement","expression":"2"},
-                {"id":"spell","activation":"equipped","type":"spellGrant","spellId":"fireball","usage":{"type":"sharedPool","poolId":"charges","cost":1}}
+                {"id":"spell","activation":"equipped","type":"spellGrant","casterLevelExpression":"5","spellId":"fireball","usage":{"type":"sharedPool","poolId":"charges","cost":1}}
             ],
             "choices":[{"id":"gift","prompt":"Scegli un dono","selectionCount":1,"options":[
                 {"id":"health","name":"Vigore","effects":[{"id":"hp","activation":"possessed","type":"contribution","resource":"hp.max","expression":"5"}]},

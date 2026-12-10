@@ -1,423 +1,231 @@
 {
   "id": "gillman",
   "name": "Uomo Pesce",
+  "description": "Gli uomini pesce discendono dagli umani che precipitarono in mare quando il Cataclisma distrusse Azlant. Gli aboleth ne catturarono alcuni e ne alterarono i corpi perché sopravvivessero sott’acqua. Gli antenati degli uomini pesce sfuggirono così all’estinzione, ma per secoli servirono gli aboleth, piegati nel corpo e nella mente a essere strumenti perfetti di quell’antica razza.\nCon il passare del tempo, gli aboleth abbandonarono i loro servi parapsichici. Nonostante la loro libertà, gli uomini pesce continuano a portare le cicatrici psichiche legate al periodo in cui erano prigionieri. Sono diffidenti nei confronti degli altri, che spesso sospettano che gli uomini pesce abbiano dei piani segreti. Considerano i loro alleati con sospetto, chiedendosi se anche loro vogliano utilizzare gli uomini pesce per i propri scopi. Oggi, gli uomini pesce sono diffidenti verso tutti – persino verso i propri simili.\nA volte chiamati Low Azlanti, gli uomini pesce sembrano umani a prima vista, ma le branchie sul collo e il colore viola intenso degli occhi li tradiscono. Gli uomini pesce hanno una pelle morbida e delicata, di colore bianco perlato, pesca, salmonato o marrone sabbioso. I loro capelli sono spesso di colore marrone scuro o nero, ma per alcuni assume il colore del mare. Hanno sopracciglia spesse e espressive. Gli uomini pesce sono fisicamente legati al mare: devono immergersi nell’acqua almeno una volta al giorno, altrimenti la loro pelle si secca e si screpola, i loro organi iniziano a funzionare male e alla fine muoiono.\nQuando si relazionano con gli altri, gli uomini pesce preferiscono stare in compagnia dei propri simili. Tuttavia, a volte si alleano con gli umani o i merfolk, solitamente come commercianti o messaggeri. Si narrano storie secondo cui alcuni uomini pesce continuano a servire volontariamente i padroni di Aboleth, muovendosi tra le regioni costiere come spie e sabotatori. La presenza di questi agenti alimenta la convinzione diffusa che tutti gli uomini pesce, consapevolmente o inconsciamente, siano schiavi dei padroni di Aboleth.\nUomini pesce avventurieri: Anche se esistono piccole comunità di uomini pesce sott’acqua, la maggior parte di loro agisce in modo indipendente o in piccoli gruppi familiari. Non condividono obiettivi o desideri razziali ambiziosi, ma si uniscono soltanto per sopravvivere. Ogni uomo pesce possiede esperienze e motivazioni uniche, che possono portarlo a vivere una vita di avventura. Anche se gli uomini pesce sono lenti a fare amicizia con altre razze, rappresentano comunque un elemento stabile in qualsiasi gruppo di avventurieri.\nAlcuni uomini pesce non riescono a lasciare da parte il passato della loro razza. Questi avventurieri seguono le voci riguardanti le attività degli aboleth e cercano i criminali che servono i signori dei mari profondi. Inoltre, cercano alleati potenti e oggetti sacri per aiutarli a combattere la minaccia degli aboleth. Gli uomini pesce cercano informazioni su perché gli aboleth abbiano creato i uomini pesce, quale scopo fossero stati destinati a svolgere i loro ruoli, e perché abbiano rinunciato ai loro schiavi. Questi uomini pesce sperano di scoprire la loro storia, in modo che possa essere dimenticata, e così il loro popolo possa iniziare a costruire un futuro unito.",
   "qualities": [
     {
-      "id": "gillman.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (acquatico). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "gillman.base.2-constitution-2-charisma-2-wisdom",
+      "name": "+2 Costituzione, +2 Carisma, -2 Saggezza",
+      "description": "Gli uomini pesce sono vigorosi e belli, ma il dominio degli aboleth li ha resi deboli e volubili.",
+      "sourceName": "+2 Constitution, +2 Charisma, -2 Wisdom",
+      "sourceDescription": "Gillmen are vigorous and beautiful, but their domination by the aboleths has made them weak-willed."
     },
     {
-      "id": "gillman.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "gillman.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Gillmen are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "gillman.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "gillman.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Gillmen have a base speed of 30 feet on land."
     },
     {
-      "id": "gillman.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "gillman.languages",
+      "id": "gillman.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "aboleth",
-          "type": "languageGrant",
-          "languageId": "aboleth"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "aquan",
-            "draconic",
-            "elven"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "gillman.swimSpeed",
-      "name": "Velocità di Nuotare",
-      "description": "Velocità di Nuotare",
-      "effects": [
-        {
-          "id": "swim",
-          "type": "movementGrant",
-          "movementType": "swim",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        },
-        {
-          "id": "skillswim",
-          "type": "modifier",
-          "resource": "skill.swim",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Nuoto: prendere 10 anche sotto minaccia; movimento ordinario senza prova; corsa solo in linea retta. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        },
-        {
-          "id": "skillswimClass",
-          "type": "classSkillGrant",
-          "resource": "skill.swim"
-        }
-      ]
-    },
-    {
-      "id": "gillman.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "fighterDefense",
-          "type": "favoredClassBonus",
-          "classes": [
-            "fighter"
-          ],
-          "name": "Guerriero — Difesa",
-          "description": "Guerriero — Difesa — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 DMC contro due manovre a scelta; scelta e applicazione manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rogueTalent",
-          "type": "favoredClassBonus",
-          "classes": [
-            "rogue"
-          ],
-          "name": "Ladro — Dote",
-          "description": "Ladro — Dote — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 6,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Una nuova Dote da Ladro. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "wizardSpell",
-          "type": "favoredClassBonus",
-          "classes": [
-            "wizard"
-          ],
-          "name": "Mago — Incantesimo",
-          "description": "Mago — Incantesimo — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un incantesimo da mago al libro, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererSpell",
-          "type": "favoredClassBonus",
-          "classes": [
-            "sorcerer"
-          ],
-          "name": "Stregone — Incantesimo",
-          "description": "Stregone — Incantesimo — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un incantesimo conosciuto da stregone, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "Gli uomini pesce iniziano il gioco parlando Comune e Aboleth. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Aquan, Draconico e Elfico.",
+      "sourceName": "Languages",
+      "sourceDescription": "Gillmen begin play speaking Common and Aboleth. Gillmen with high Intelligence scores can choose from the following bonus languages: Aklo, Aquan, Draconic, and Elven."
     }
   ],
   "standardFeatures": [
     {
-      "id": "gillman.amphibious",
+      "id": "gillman.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo acquatico.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Gillmen are humanoids with the aquatic subtype."
+    },
+    {
+      "id": "gillman.base.swim-speed",
+      "name": "Velocità di nuoto",
+      "description": "La velocità di nuoto è di 9 m. Possono muoversi in acqua senza effettuare prove di Nuotare e per loro Nuotare è sempre un’abilità di classe.",
+      "sourceName": "Swim Speed",
+      "sourceDescription": "Gillmen have a swim speed of 30 feet, can move in water without making Swim checks, and always treat Swim as a class skill."
+    },
+    {
+      "id": "gillman.base.amphibious",
       "name": "Anfibio",
-      "description": "Respira sia nell'acqua sia nell'aria.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Respira sia nell'acqua sia nell'aria. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Gli uomini pesce possiedono il sottotipo acquatico, ma possono respirare sia l’acqua che l’aria.",
+      "sourceName": "Amphibious",
+      "sourceDescription": "Gillmen have the aquatic subtype, but can breathe both water and air."
     },
     {
-      "id": "gillman.waterDependent",
-      "name": "Dipendenza dall'Acqua",
-      "description": "Dopo un giorno senza immersione in acqua dolce o salata, morte entro 4d6 ore. Tempo e conseguenze manuali.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Dopo un giorno senza immersione in acqua dolce o salata, morte entro 4d6 ore. Tempo e conseguenze manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "gillman.enchantmentResistance",
+      "id": "gillman.base.enchantment-resistance",
       "name": "Resistenza agli Ammaliamenti",
-      "description": "Resistenza agli Ammaliamenti",
-      "effects": [
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Ammaliamento non proveniente da aboleth"
-        },
-        {
-          "id": "abolethPenalty",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2",
-          "condition": "Ammaliamento proveniente da aboleth"
-        }
-      ]
+      "description": "Gli uomini pesce ottengono un bonus di +2 nei tiri salvezza contro gli ammaliamento non legati ad Aboleth, ma subiscono una penalità di -2 nei tiri salvezza contro gli effetti legati ad Aboleth.",
+      "sourceName": "Enchantment Resistance",
+      "sourceDescription": "Gillmen gain a +2 racial saving throw bonus against non-aboleth enchantment spells and effects, but take a -2 penalty on such saving throws against aboleth sources."
+    },
+    {
+      "id": "gillman.base.water-dependent",
+      "name": "Dipendenza dall'Acqua",
+      "description": "Il corpo di un gillman richiede una costante sommersione in acqua dolce o salata. Gillmen che spendono più di 1 giorno senza immergersi completamente in acqua rischiano l'insufficienza di organi interni, dolorosa cracking della pelle, e la morte entro 4d6 ore.",
+      "sourceName": "Water Dependent",
+      "sourceDescription": "A gillman's body requires constant submersion in fresh or salt water. Gillmen who spend more than 1 day without fully submerging themselves in water risk internal organ failure, painful cracking of the skin, and death within 4d6 hours."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "gillman.abolethHunter",
-      "name": "Cacciatore di Aboleth",
-      "description": "Cacciatore di Aboleth",
-      "effects": [
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Incantesimi, capacità magiche o soprannaturali di aboleth"
-        }
-      ],
-      "replaces": [
-        "gillman.enchantmentResistance"
-      ]
+      "id": "gillman.alternate.deep-gillman",
+      "name": "Uomo pesce degli abissi",
+      "description": "Alcuni uomini pesce vivono nelle profondità oceaniche e raramente raggiungono la terraferma. Per sopravvivere negli abissi bui, hanno scurovisione fino a 18 m e resistenza al freddo 5.",
+      "sourceName": "Deep Gillman",
+      "sourceDescription": "Some gillmen live in the deeper ocean and almost never visit the land above the sea. Such gillmen gain darkvision to a range of 60 feet and resist cold 5, in order to survive the lightless depths.",
+      "replacementText": "Anfibio, Resistenza agli Ammaliamenti",
+      "sourceReplacementText": "Amphibious, Enchantment Resistance"
     },
     {
-      "id": "gillman.riverfolk",
+      "id": "gillman.alternate.slimehunter",
+      "name": "Cacciatore di aboleth",
+      "description": "Gli uomini pesce con questa caratteristica provengono da lignaggi che hanno combattuto contro gli aboleth fin dai tempi in cui gli aberrazioni hanno salvato i loro antenati umani. Questi uomini ricevono un bonus razziale di +2 nei tiri salvezza contro le capacità magiche degli aboleth, le capacità magiche in generale e le abilità soprannaturali.",
+      "sourceName": "Slimehunter",
+      "sourceDescription": "Gillmen with this trait are from lineages that have fought against aboleths since the aberrations rescued their human ancestors. They receive a +2 racial bonus on saving throws against aboleth spells, spell-like abilities, and supernatural abilities.",
+      "replacementText": "Resistenza agli Ammaliamenti",
+      "sourceReplacementText": "Enchantment Resistance"
+    },
+    {
+      "id": "gillman.alternate.taskmaster",
+      "name": "Sorvegliante",
+      "description": "I creatori di aboleth hanno creato alcuni uomini pesce come supervisori tra i propri simili, in modo che potessero rilasciare feromoni nell’aria o nell’acqua. Dopo molte generazioni, i discendenti di questi uomini pesce conservano ancora la capacità di influenzare gli altri. Gli uomini pesce che possiedono questa caratteristica ottengono un bonus razziale di +2 nelle prove di Diplomazia.",
+      "sourceName": "Taskmaster",
+      "sourceDescription": "The aboleth fleshcrafters created some gillmen as overseers among their kin, allowing them to exude pheromones into the air or water. Generations later, the descendants of these taskmaster gillmen retain the ability to influence others. Gillmen with this trait gain a +2 racial bonus on Diplomacy checks.",
+      "replacementText": "Resistenza agli Ammaliamenti",
+      "sourceReplacementText": "Enchantment Resistance"
+    },
+    {
+      "id": "gillman.alternate.truthseer",
+      "name": "Veggente del vero",
+      "description": "Gli uomini pesce con questo tratto razziale ottengono un bonus razziale di +2 nei tiri salvezza contro incantesimi o effetti illusionistici non prodotti da Aboleth. Tuttavia, subiscono una penalità di -2 nei tiri salvezza contro incantesimi prodotti da Aboleth.",
+      "sourceName": "Truthseer",
+      "sourceDescription": "Gillmen with this racial trait gain a +2 racial bonus on saving throws against non-aboleth illusion spells or effects, but they take a -2 penalty on such saving throws against aboleth sources.",
+      "replacementText": "Resistenza agli Ammaliamenti",
+      "sourceReplacementText": "Enchantment Resistance"
+    },
+    {
+      "id": "gillman.alternate.venomkissed",
+      "name": "Baciato dal veleno",
+      "description": "Alcuni uomini pesce presentano una resistenza innata contro le creature tossiche che vivono nelle profondità marine. Nelle comunità degli uomini pesce, questi individui assumono il pericoloso compito di addomesticare meduse, oopsoidi, serpenti marini e altre creature velenose. Gli uomini pesce solitari stabiliscono le loro abitazioni vicino a banchi di coralli velenosi e anemoni, utilizzando queste creature come difesa naturale. Gli uomini pesce che possiedono questo tratto razziale ottengono un bonus di +2 nel tiro salvezza contro il veleno.",
+      "sourceName": "Venomkissed",
+      "sourceDescription": "Some gillmen display an innate resistance to the toxic creatures of the deep. In gillman communities, venomkissed gillmen take on the dangerous task of domesticating jellyfish, octopuses, sea snakes, and other venomous creatures. Solitary venomkissed gillmen make their homes near beds of poisonous coral and anemones, using the creatures as natural defense. Gillmen with this racial trait gain a +2 racial saving throw bonus against poison.",
+      "replacementText": "Resistenza agli Ammaliamenti",
+      "sourceReplacementText": "Enchantment Resistance"
+    },
+    {
+      "id": "gillman.alternate.riverfolk",
       "name": "Gente di Fiume",
-      "description": "Gente di Fiume",
-      "effects": [
-        {
-          "id": "fire",
-          "type": "energyVulnerability",
-          "energy": "fire"
-        }
-      ],
-      "replaces": [
-        "gillman.waterDependent"
-      ]
+      "description": "Alcuni gruppi di uomini pesce vivono in colonie lungo i grandi fiumi, e si sono adattati a vivere sulla terraferma per lunghi periodi. Gli uomini pesce che possiedono questa caratteristica hanno una sottile copertura di olio naturale che impedisce alla loro pelle di rompersi, anche senza acqua. Tuttavia, questo olio naturale rende questi uomini particolarmente sensibili alle fiamme, e quindi più vulnerabili al fuoco.",
+      "sourceName": "Riverfolk",
+      "sourceDescription": "Some gillmen groups live in colonies along vast riverways, and have adapted to living on land for much longer periods. Gillmen with this trait have a thin coating of natural oil that keeps their skin from cracking even without water. However, this natural oil also makes such gillmen particularly susceptible to flames, and they gain vulnerability to fire.",
+      "replacementText": "Dipendenza dall'Acqua",
+      "sourceReplacementText": "Water Dependent"
     },
     {
-      "id": "gillman.throwback",
+      "id": "gillman.alternate.submerged",
+      "name": "Sommerso",
+      "description": "Gli uomini pesce che vivono nelle profondità dell’oceano sono abituati alla penombra dei abissi. Anche se possono avventurarsi sulla terraferma, si sentono a disagio e devono tornare in mare prima degli altri uomini pesce. Gli uomini pesce con questo tratto razziale possiedono una visione crepuscolare, ma devono immergersi nell’acqua ogni 12 ore, altrimenti muoiono entro 2d4 ore.",
+      "sourceName": "Submerged",
+      "sourceDescription": "Gillmen who live in deep water are accustomed to the gloom of the depths. Though these gillmen can venture onto land, they are uncomfortable doing so and must return to the ocean sooner than other gillmen. Gillmen with this racial trait gain low-light vision but must submerge themselves in water every 12 hours or die within 2d4 hours.",
+      "replacementText": "Dipendenza dall'Acqua",
+      "sourceReplacementText": "Water Dependent"
+    },
+    {
+      "id": "gillman.alternate.throwback",
       "name": "Regredito",
-      "description": "Regredito",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (umano), non acquatico; non respira in acqua e non ha dipendenza dall'acqua. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "gillman.type",
-        "gillman.swimSpeed",
-        "gillman.amphibious",
-        "gillman.waterDependent"
-      ]
+      "description": "Alcuni uomini pesce conservano tratti legati ai loro antenati umani che vivevano sulla terraferma. Gli uomini pesce che possiedono questo tratto razziale non hanno le caratteristiche legate all’abilità di Nuotare; invece, possiedono il sottotipo umano, non quello acquatico. Non hanno velocità di Nuotare né vantaggi legati all’abilità Nuotare. Inoltre, non riescono a respirare l’acqua, e non possiedono quel tratto razziale che dipende dall’acqua.",
+      "sourceName": "Throwback",
+      "sourceDescription": "Some gillmen are throwbacks to their land-dwelling human ancestors. Gillmen with this racial trait do not have the amphibious trait, have the human subtype instead of the aquatic subtype, have no swim speed or bonuses to the Swim skill, cannot breathe water, and do not have the water dependent racial trait.",
+      "replacementText": "Dipendenza dall'Acqua",
+      "sourceReplacementText": "Water Dependent"
+    }
+  ],
+  "sourceDescription": "Gillmen descended from humans hurled into the sea when Earthfall shattered Azlant. Aboleths captured several of these humans and mutated them to survive underwater. The gillmen's ancestors were thus saved from extinction, but at a terrible cost: for centuries, they served the aboleths, physically and mentally twisted into the perfect tools of that ancient race.\nIn time, the aboleths abandoned their fleshwarped servants. Despite their freedom, gillmen still bear the psychic scars of their race's captivity. They face the distrust of others, who often suspect gillmen of ulterior agendas. They view allies warily, wondering if they, too, want only to use the gillmen for their own purposes. Gillmen today are leery of everyone - even of their own kind.\nSometimes called Low Azlanti, gillmen appear human at first glance, but the gills on their neck and their vibrant purple eye color give them away. Gillmen have soft, delicate skin in shades of pearly white, peach, salmon, or sandy brown. Their hair is often dark brown or black, but for some it takes on the colors of the sea, and they have thick, expressive eyebrows. Gillmen are physically bound to the sea; they must submerge themselves in water at least once a day or their skin dries and cracks, their organs begin to fail, and they eventually die.\nWhen associating with others, gillmen prefer the company of their own kind, though they sometimes consort with humans or merfolk, usually as traders or messengers. Rumors persist that some gillmen still serve aboleth masters willingly, moving among coastal regions as spies and saboteurs. The discovery of these agents perpetuates the pervasive belief that all gillmen are-knowingly or unknowingly-thralls to aboleth masters.\nGillman Adventurers: Though small gillman communities exist underwater, most gillmen operate independently or in small family groups. They share no overreaching racial goals or desires, banding together solely for survival. Each gillman has unique experiences and motivations that may lead to an adventuring life. Although gillmen are slow to make friends with other races, they are nonetheless a stable addition to any group of adventurers.\nSome gillmen are unable to let go of their race's past. These adventurers follow rumors of aboleth activity and seek out villains that serve the deep-sea masters. They also pursue powerful allies and artifacts to aid them against the aboleth menace. Gillman adventurers quest for information on why the aboleths first created the gillmen, what purpose the gillmen were intended to fulfill, and why the aboleths gave up their thralls. These gillmen hope to ascertain their history so that it can be put to rest, allowing their people to begin building a unified future.",
+  "sources": [
+    "Blood of the Sea",
+    "Advanced Race Guide",
+    "Inner Sea World Guide",
+    "Pathfinder Campaign Setting",
+    "Inner Sea Races"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Bardo",
+      "description": "Aggiungi 1/2 ai prove di Raggirare del bardo per ingannare qualcuno, e ottenere un bonus di 1/2 nei prove di Intuizione del bardo per percepire gli incantesimi.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add +½ to the bard's Bluff checks to fool someone and gain a +½ bonus on the bard's Sense Motive checks to sense enchantments."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi +1 al punteggio del guerriero quando resiste a due manovre di combattimento scelte dal personaggio.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +1 to the fighter's CMD when resisting two combat maneuvers of the character's choice."
+    },
+    {
+      "name": "Investigatore",
+      "description": "Aggiungi 1/3 di punto alla riserva di ispirazione.",
+      "sourceName": "Investigator",
+      "sourceDescription": "Increase the total number of points in the investigator's inspiration pool by ⅓."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiungi agli incantesimi conosciuti un incantesimo della lista da stregone. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come stregone.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add one spell known from the sorcerer spell list . This spell must be at least one level below the highest spell level the sorcerer can cast."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungi 0,3 m alla velocità di Nuotare del monaco. Questo non ha alcun effetto in combattimento, a meno che il monaco non abbia selezionato questa ricompensa per 5 volte (o per un altro incremento di 5).",
+      "sourceName": "Monk",
+      "sourceDescription": "Add 1 foot to the monk's swim speed. This has no effect in combat unless the monk has selected this reward 5 times (or another increment of 5)."
+    },
+    {
+      "name": "Medium",
+      "description": "Aumentare il bonus spirituale del medium di 1/6.",
+      "sourceName": "Medium",
+      "sourceDescription": "Increase the medium's spirit bonus by +⅙."
+    },
+    {
+      "name": "Mago",
+      "description": "Aggiungi al libro degli incantesimi un incantesimo della lista da mago. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come mago.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Add one spell from the wizard spell list to the wizard's spellbook. This spell must be at least one level below the highest spell level the wizard can cast."
+    },
+    {
+      "name": "Ladro",
+      "description": "Ottieni 1/6 di una nuova dote da ladro.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Gain ⅙ of a new rogue talent."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 20 anni · Classe intuitiva +1d6 · Classe autodidatta +2d6 · Classe addestrata +3d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 20 years · Intuitive +1d6 · Self-Taught +2d6 · Trained +3d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 62 anni · Vecchiaia 93 anni · Età venerabile 125 anni · Età massima 125 + 3d20 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 62 years · Old 93 years · Venerable 125 years · Maximum Age 125 + 3d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 4 piedi 10 pollici · Peso base 120 libbre · Modificatore 2d10 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 4 ft. 10 in. · Base Weight 120 lbs. · Modifier 2d10 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 4 piedi 5 pollici · Peso base 85 libbre · Modificatore 2d10 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 4 ft. 5 in. · Base Weight 85 lbs. · Modifier 2d10 · Weight Modifier ×5 lbs."
     }
   ]
 }

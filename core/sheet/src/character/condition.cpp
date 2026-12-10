@@ -169,13 +169,28 @@ namespace golarion
 
     ConditionManager::ConditionManager(ResourceManager &resourceManager) : resourceManager_(resourceManager)
     {
-        resourceManager.registerCollectionResource<ConditionEntry>(ConditionEntriesResource, [this](ConditionEntry entry)
-        {
-            addSourceControlledEntry(std::move(entry));
-        }, [this](std::string_view entryId)
-        {
-            removeSourceControlledEntry(entryId);
-        });
+        resourceManager.registerAccumulatedResource("condition.negativeLevels.preventHitPointLoss");
+        try {
+            resourceManager.registerTarget("negativeLevelHitPointChange", [this] {
+                return resourceManager_.contributionTotal("condition.negativeLevels.preventHitPointLoss") > 0 ? 0 : -5;
+            });
+        } catch (...) {
+            resourceManager.unregisterAccumulatedResource("condition.negativeLevels.preventHitPointLoss");
+            throw;
+        }
+        try {
+            resourceManager.registerCollectionResource<ConditionEntry>(ConditionEntriesResource, [this](ConditionEntry entry)
+            {
+                addSourceControlledEntry(std::move(entry));
+            }, [this](std::string_view entryId)
+            {
+                removeSourceControlledEntry(entryId);
+            });
+        } catch (...) {
+            resourceManager.unregisterTarget("negativeLevelHitPointChange");
+            resourceManager.unregisterAccumulatedResource("condition.negativeLevels.preventHitPointLoss");
+            throw;
+        }
     }
 
     ConditionManager::~ConditionManager()
@@ -185,6 +200,8 @@ namespace golarion
             iterator->second.cleanup();
         }
         resourceManager_.unregisterCollectionResource(ConditionEntriesResource);
+        resourceManager_.unregisterTarget("negativeLevelHitPointChange");
+        resourceManager_.unregisterAccumulatedResource("condition.negativeLevels.preventHitPointLoss");
     }
 
     void ConditionManager::registerDefinition(Condition condition)

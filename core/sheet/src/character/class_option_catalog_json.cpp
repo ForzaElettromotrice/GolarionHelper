@@ -53,7 +53,7 @@ namespace
 
     void expandChoice(Json &choice, const std::map<std::string, Json> &sets, std::set<std::string> &visiting)
     {
-        keys(choice, {"id", "prompt", "selectionCount", "blocksAdvancement", "optionSet", "options"});
+        keys(choice, {"id", "prompt", "selectionCount", "blocksAdvancement", "trackOptionLevel", "optionSet", "options"});
         std::optional<std::string> referenced;
         if (choice.contains("optionSet"))
         {

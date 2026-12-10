@@ -77,7 +77,7 @@ int main()
         effects.push_back(SpellSlotGrantEffectDefinition{std::string(id) + "slots", key(id), SpellSlotPoolType::Casting, {{3, 2}}});
     }
     effects.push_back(SpellSlotGrantEffectDefinition{"preparations", key("f"), SpellSlotPoolType::Preparation, {{3, 1}}});
-    effects.push_back(effectDefinitionFromJson(Json::parse(R"({"id":"gift","type":"spellGrant","spellId":"custom.flame","usage":{"type":"limited","capacity":2}})")));
+    effects.push_back(effectDefinitionFromJson(Json::parse(R"({"id":"gift","type":"spellGrant","casterLevelExpression":"5","spellId":"custom.flame","usage":{"type":"limited","capacity":2}})")));
     effects.push_back(effectDefinitionFromJson(Json{
         {"id", "conversion"}, {"type", "spontaneousConversion"}, {"castingId", key("p")},
         {"groupIds", Json::array({key("pslots")})},
@@ -97,7 +97,7 @@ int main()
     sheet.addCustomItemDefinition(itemDefinitionFromJson(Json::parse(R"({
         "id":"custom.ring","name":"Anello","weightGrams":10,"volumeMilliliters":1,"tags":["magic"],"slot":"ring",
         "usagePools":[{"id":"charges","capacity":3}],
-        "effects":[{"id":"spell","activation":"equipped","type":"spellGrant","spellId":"custom.flame","usage":{"type":"sharedPool","poolId":"charges","cost":1}}]
+        "effects":[{"id":"spell","activation":"equipped","type":"spellGrant","casterLevelExpression":"5","spellId":"custom.flame","usage":{"type":"sharedPool","poolId":"charges","cost":1}}]
     })")));
     sheet.addItem({"ring", "custom.ring"});
     sheet.equipItem("ring");

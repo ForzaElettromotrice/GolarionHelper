@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "golarion/character/ability.hpp"
 #include "golarion/character/feats.hpp"
 #include "golarion/character/favored_classes.hpp"
@@ -57,6 +58,7 @@ namespace
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     using namespace golarion;
 
     ResourceManager resourceManager;

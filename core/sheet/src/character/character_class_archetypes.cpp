@@ -55,6 +55,7 @@ namespace golarion
             disabledAcquisitions_.swap(previousDisabled);
             throw;
         }
+        for (const auto &feature : entry->second.addedFeatures) releaseFeatureParameter(feature);
         // Keep the definitions alive until all old callbacks have been cleaned up.
         archetypes_.erase(entry);
     }
@@ -126,6 +127,7 @@ namespace golarion
         for (const auto &feature : archetype.addedFeatures)
         {
             if (feature.id.empty() || !featureIds.insert(feature.id).second) throw std::invalid_argument("archetype feature ID collides");
+            for (const auto &parameter : feature.parameters) (void)featureParameterResource(id_, feature.id, parameter.id);
             validateAdded(feature.progression);
         }
         for (const auto &id : replacementTargets) if (!newIds.contains(id)) throw std::invalid_argument("archetype progression replaces an external acquisition");
@@ -139,7 +141,7 @@ namespace golarion
         const auto entry = archetypes_.emplace(id, std::move(archetype)).first;
         try
         {
-            for (const auto &feature : entry->second.addedFeatures) index(feature.progression, {}, {}, {});
+            for (const auto &feature : entry->second.addedFeatures) indexFeature(feature);
             disabledAcquisitions_.insert(removedAcquisitions.begin(), removedAcquisitions.end());
             rebuildReplacers();
             update(level_, selections_);
@@ -151,6 +153,7 @@ namespace golarion
             replacers_.swap(previousReplacers);
             effects_.swap(previousEffects);
             disabledAcquisitions_.swap(previousDisabled);
+            for (const auto &feature : entry->second.addedFeatures) releaseFeatureParameter(feature);
             archetypes_.erase(entry);
             throw;
         }

@@ -1,8 +1,10 @@
 #pragma once
 
 #include "golarion/character/enhancement_definition.hpp"
+#include "golarion/character/class_feature_parameter.hpp"
 
 #include <cstddef>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -26,6 +28,7 @@ namespace golarion
         std::size_t selectionCount;
         std::vector<ClassChoiceOptionDefinition> options;
         bool blocksAdvancement = true;
+        bool trackOptionLevel = false;
     };
 
     struct ClassFeatureProgressionDefinition
@@ -47,5 +50,6 @@ namespace golarion
         std::string name;
         std::string description;
         std::vector<ClassFeatureProgressionDefinition> progression{};
+        std::vector<ClassFeatureParameter> parameters{};
     };
 }

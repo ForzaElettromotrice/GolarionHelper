@@ -10,28 +10,31 @@ var categories = [
     {kind:"optionSet", name:"Gruppo di opzioni di classe", plural:"Gruppi di opzioni di classe", create:"Nuovo gruppo", edit:"Modifica gruppo"}
 ];
 
-var racialFields = "name id description effects:list.effect choices:list.racialChoice enhancement:abilityEnhancement";
+var racialFields = "name id description sourceName sourceDescription effects:list.effect choices:list.racialChoice enhancement:racialEnhancement";
 var acquisitionFields = "id level replaces:list.text effects:list.effect enhancement:abilityEnhancement";
 var choiceFields = "id prompt selectionCount blocksAdvancement:boolean";
 var forms = {
-    race: "name id qualities:list.racialElement standardFeatures:list.racialElement alternateFeatures:list.alternateElement",
+    race: "name id description sourceDescription sources:list.text raceDetails:list.raceArticleEntry heritages:list.raceArticleEntry favoredClassDescriptions:list.raceArticleEntry qualities:list.racialElement standardFeatures:list.racialElement alternateFeatures:list.alternateElement",
+    raceArticleEntry: "name description sourceName sourceDescription",
     racialElement: racialFields,
-    alternateElement: racialFields + " replaces:list.baselineId",
+    alternateElement: racialFields + " replaces:list.baselineId replacementText sourceReplacementText",
     racialChoice: choiceFields + " options:list.racialOption",
     racialOption: "name id effects:list.effect",
     abilityEnhancement: "name effects:list.effect",
+    racialEnhancement: "name startsInactive:boolean effects:list.effect",
     "class": "name type:text description hitDie:integer skillRanksPerLevel:integer classSkills:list.skill progression:list.classLevel features:list.classFeature bindings:list.binding",
     classLevel: "level baseAttackBonus:integer baseSavingThrows:baseSaves",
     baseSaves: "fortitude:integer reflex:integer will:integer",
-    classFeature: "name id description progression:list.acquisition",
+    featureParameter: "name id baseExpression minimum:integer",
+    classFeature: "name id description parameters:list.featureParameter progression:list.acquisition",
     acquisition: acquisitionFields + " choices:list.classChoice",
-    classChoice: choiceFields + " options:list.classOption",
+    classChoice: choiceFields + " trackOptionLevel:boolean options:list.classOption",
     classOption: "name id description progression:list.acquisition",
     archetype: "name id classType:ownerClass description affectedFeatures:list.featureChange removedFeatureIds:list.featureId removedAcquisitionIds:list.acquisitionId addedFeatures:list.classFeature",
     featureChange: "featureId:featureId type:featureChangeType",
     binding: "id classType:ownerClass featureId:featureId acquisitionIds:list.acquisitionId retainEarlierAcquisitions:boolean choice:sharedChoice",
     optionSet: "name id description options:list.sharedOption",
-    sharedChoice: choiceFields + " optionSet:optionSetId options:list.sharedOption",
+    sharedChoice: choiceFields + " trackOptionLevel:boolean optionSet:optionSetId options:list.sharedOption",
     sharedOption: "name id description progression:list.sharedAcquisition",
     sharedAcquisition: acquisitionFields + " choices:list.sharedChoice",
     spell: "name id description school:spellSchool subschool:spellSubschool descriptors:list.spellDescriptor spellLevelByClass:map.integer " +
@@ -76,12 +79,13 @@ var enumValues = {
 var mapKeys = {spellLevelByClass:"spellClass", spellLevelByBloodline:"spellBloodline", domain:"spellDomain", subdomain:"spellSubdomain"};
 
 var fieldLabels = {
+    sourceName:"Nome originale", sourceDescription:"Descrizione originale", sources:"Fonti", raceDetails:"Approfondimenti", heritages:"Varianti e retaggi", favoredClassDescriptions:"Opzioni di classe preferita (testo)", replacementText:"Tratti sostituiti (testo)", sourceReplacementText:"Tratti sostituiti (originale)",
     qualities:"Qualità razziali", standardFeatures:"Tratti razziali standard", alternateFeatures:"Tratti razziali alternativi",
-    enhancement:"Potenziamento attivabile", blocksAdvancement:"Richiede una scelta per avanzare",
+    startsInactive:"Inizialmente disattivato", enhancement:"Potenziamento attivabile", blocksAdvancement:"Richiede una scelta per avanzare",
     hitDie:"Dado Vita", skillRanksPerLevel:"Gradi di abilità per livello", classSkills:"Abilità di classe",
     baseAttackBonus:"Bonus di attacco base", baseSavingThrows:"Tiri salvezza base", fortitude:"Tempra", reflex:"Riflessi", will:"Volontà",
     features:"Privilegi di classe", bindings:"Scelte assegnate ai privilegi", classType:"Classe di appartenenza",
-    featureId:"Privilegio di classe", acquisitionIds:"Acquisizioni interessate", retainEarlierAcquisitions:"Mantieni le acquisizioni precedenti",
+    trackOptionLevel:"Livello effettivo per opzione", effectiveLevelChoice:"ID della scelta di classe da potenziare", baseExpression:"Formula di base", minimum:"Valore minimo", parameters:"Parametri del privilegio", featureId:"Privilegio di classe", acquisitionIds:"Acquisizioni interessate", retainEarlierAcquisitions:"Mantieni le acquisizioni precedenti",
     choice:"Scelta", optionSet:"Gruppo di opzioni condivise", affectedFeatures:"Privilegi modificati",
     removedFeatureIds:"Privilegi rimossi", removedAcquisitionIds:"Acquisizioni rimosse", addedFeatures:"Privilegi aggiunti",
     subschool:"Sottoscuola", descriptors:"Descrittori", spellLevelByClass:"Livelli per classe", spellLevelByDomain:"Livelli per dominio e sottodominio",
@@ -100,6 +104,7 @@ var fieldLabels = {
 };
 
 var valueLabels = {
+    effectiveLevel:"Livello effettivo",
     alter:"Modifica", replace:"Sostituisce", possessed:"In possesso", equipped:"Equipaggiato",
     copper:"Rame", gold:"Oro", platinum:"Platino", ring:"Anello", belt:"Cintura", neck:"Collo", body:"Corpo",
     headband:"Fascia", hands:"Mani", eyes:"Occhi", feet:"Piedi", wrists:"Polsi", shoulders:"Spalle", head:"Testa", chest:"Torace",
@@ -139,7 +144,8 @@ var valueLabels = {
 
 function blank(kind, index) {
     switch (kind) {
-    case "race": return {id:"", name:"", qualities:[], standardFeatures:[], alternateFeatures:[]};
+    case "raceArticleEntry": return {name:"", description:""};
+    case "race": return {id:"", name:"", description:"", qualities:[], standardFeatures:[], alternateFeatures:[]};
     case "spell": return {id:"", name:"", school:"ABJURATION", castingTimeCategory:"STANDARD_ACTION", castingTimeDescription:"",
         rangeType:"PERSONAL", rangeDescription:"", durationType:"INSTANTANEOUS", durationDescription:"",
         spellResistanceType:"NO", spellResistanceDescription:"", description:""};
@@ -149,6 +155,7 @@ function blank(kind, index) {
     case "classLevel": return {level:index, baseAttackBonus:0, baseSavingThrows:{fortitude:0, reflex:0, will:0}};
     case "baseSaves": return {fortitude:0, reflex:0, will:0};
     case "racialElement": case "alternateElement": return {id:"feature" + index, name:"", description:""};
+    case "featureParameter": return {id:"parameter" + index, name:"", baseExpression:"0"};
     case "classFeature": return {id:"feature" + index, name:"", description:"", progression:[]};
     case "acquisition": case "sharedAcquisition": return {id:"acquisition" + index, level:1};
     case "classChoice": case "racialChoice": case "itemChoice": return {id:"choice" + index, prompt:"", selectionCount:1, options:[]};
@@ -159,6 +166,6 @@ function blank(kind, index) {
     case "usagePool": return {id:"pool" + index, capacity:1};
     case "featureChange": return {featureId:"", type:"alter"};
     case "spellSave": return {savingThrowType:"WILL", effect:"NEGATES", description:""};
-    case "abilityEnhancement": return {name:"", effects:[]};
+    case "racialEnhancement": case "abilityEnhancement": return {name:"", effects:[]};
     }
 }

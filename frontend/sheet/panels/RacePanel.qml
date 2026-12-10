@@ -6,6 +6,7 @@ import QtQuick.Layouts
 Item {
     id: root
     required property var race
+    property var classificationLabels: ({})
     property var catalog: []
     property var alternateFeatures: []
     signal setRaceRequested(string raceId)
@@ -283,6 +284,27 @@ Item {
                             enabled: !!root.race?.race
                             onClicked: alternatePicker.open()
                         }
+                    }
+                }
+                Repeater {
+                    model: root.race?.classification ?? []
+                    delegate: Label {
+                        required property var modelData
+                        width: hero.width
+                        objectName: "classification_" + modelData.scope + "_" + modelData.creatureType
+                        readonly property string typeName: root.classificationLabels[modelData.creatureType] ?? modelData.creatureType
+                        readonly property string subtypeNames: modelData.subtypes.map(id =>
+                            (root.classificationLabels[id] ?? id).toLocaleLowerCase()).join(", ")
+                        readonly property string classification: modelData.hasType
+                            ? (subtypeNames ? qsTr("%1 (%2)").arg(typeName).arg(subtypeNames) : typeName)
+                            : qsTr("Sottotipo di %1: %2").arg(typeName.toLocaleLowerCase()).arg(subtypeNames)
+                        text: modelData.scope === "countsAs"
+                            ? qsTr("Per effetti e prerequisiti: %1").arg(classification)
+                            : classification
+                        textFormat: Text.PlainText
+                        wrapMode: Text.Wrap
+                        font.weight: Font.DemiBold
+                        color: "#354f5e"
                     }
                 }
                 Label {

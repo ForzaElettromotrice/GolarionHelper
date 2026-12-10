@@ -10,6 +10,7 @@ inline QVariantMap modifierSnapshot(const golarion::ModifierSetView &set)
         modifiers.push_back(QVariantMap{{"type", static_cast<int>(entry.type)},
             {"source", QString::fromStdString(entry.source)}, {"condition", entry.condition ? QVariant{QString::fromStdString(*entry.condition)} : QVariant{}},
             {"bonusType", entry.bonusType ? QVariant{static_cast<int>(*entry.bonusType)} : QVariant{}},
+            {"excludedBy", entry.excludedBy ? QString::fromStdString(*entry.excludedBy) : QString{}},
             {"resolvedValue", entry.resolvedValue}, {"active", entry.active}});
     QVariantList conditionalTotals;
     for (const auto &entry : set.conditionalTotals)

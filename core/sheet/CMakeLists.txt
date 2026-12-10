@@ -80,6 +80,7 @@ add_library(golarion_model_objects OBJECT
     src/character/feats.cpp
     src/character/languages.cpp
     src/character/proficiencies.cpp
+    src/character/creature_classification.cpp
     src/character/senses.cpp
     src/character/spell_definition.cpp
     src/character/spell_repertoire.cpp
@@ -232,7 +233,7 @@ add_custom_command(OUTPUT "${class_library}/index.json" "${race_library}/index.j
     COMMAND "${CMAKE_COMMAND}" -E rename "${stage}/feat-library" "${feat_library}"
     COMMAND "${CMAKE_COMMAND}" -E rename "${stage}/item-library" "${item_library}"
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/resources"
-    DEPENDS catalog_index_builder ${class_definition_catalog_inputs} ${class_option_catalog_inputs} ${archetype_definition_catalog_inputs} ${race_definition_catalog_inputs} ${spell_definition_catalog_inputs} ${feat_definition_catalog_inputs} ${item_definition_catalog_inputs}
+    DEPENDS catalog_index_builder "${CMAKE_CURRENT_SOURCE_DIR}/resources/race-library/OPENGAMECONTENT.md" "${CMAKE_CURRENT_SOURCE_DIR}/resources/race-library/OpenReference-LICENSE.txt" ${class_definition_catalog_inputs} ${class_option_catalog_inputs} ${archetype_definition_catalog_inputs} ${race_definition_catalog_inputs} ${spell_definition_catalog_inputs} ${feat_definition_catalog_inputs} ${item_definition_catalog_inputs}
     VERBATIM)
 add_custom_target(indexed_catalog_files DEPENDS "${class_library}/index.json" "${race_library}/index.json" "${spell_library}/index.json" "${feat_library}/index.json" "${item_library}/index.json")
 add_dependencies(golarion_model indexed_catalog_files)
@@ -247,14 +248,18 @@ else()
 endif()
 
 if(BUILD_TESTING)
+    configure_file(tests/fixtures/race-catalog/race_catalog_fixture.hpp.in generated/test/race_catalog_fixture.hpp @ONLY)
+    add_library(race_test_fixtures INTERFACE)
+    target_include_directories(race_test_fixtures INTERFACE "${CMAKE_CURRENT_BINARY_DIR}/generated/test")
     add_executable(sheet_notes_test tests/character/sheet_notes_test.cpp)
     add_executable(spell_cast_result_test tests/character/spell_cast_result_test.cpp)
     add_executable(human_catalog_test tests/character/human_catalog_test.cpp)
     add_executable(race_catalog_test tests/character/race_catalog_test.cpp)
-    target_link_libraries(race_catalog_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(race_catalog_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     target_include_directories(race_catalog_test PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
     add_test(NAME race_catalog_test COMMAND race_catalog_test)
-    target_link_libraries(human_catalog_test PRIVATE golarion_model)
+    add_test(NAME race_examples_test COMMAND race_catalog_test --examples)
+    target_link_libraries(human_catalog_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME human_catalog_test COMMAND human_catalog_test)
     target_link_libraries(spell_cast_result_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME spell_cast_result_test COMMAND spell_cast_result_test)
@@ -262,7 +267,7 @@ if(BUILD_TESTING)
     add_test(NAME sheet_notes_test COMMAND sheet_notes_test)
 
     add_executable(advancement_gate_test tests/character/advancement_gate_test.cpp)
-    target_link_libraries(advancement_gate_test PRIVATE golarion_model)
+    target_link_libraries(advancement_gate_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME advancement_gate_test COMMAND advancement_gate_test)
 
     add_executable(pending_choices_test tests/character/pending_choices_test.cpp)
@@ -270,11 +275,11 @@ if(BUILD_TESTING)
     add_test(NAME pending_choices_test COMMAND pending_choices_test "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/pending_choices" "${catalog_build_directory}")
 
     add_executable(custom_feats_test tests/character/custom_feats_test.cpp)
-    target_link_libraries(custom_feats_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(custom_feats_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME custom_feats_test COMMAND custom_feats_test)
 
     add_executable(custom_spells_test tests/character/custom_spells_test.cpp)
-    target_link_libraries(custom_spells_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(custom_spells_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME custom_spells_test COMMAND custom_spells_test)
 
     add_executable(custom_items_test tests/equipment/custom_items_test.cpp)
@@ -282,7 +287,7 @@ if(BUILD_TESTING)
     target_link_libraries(custom_items_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME custom_items_test COMMAND custom_items_test)
     add_executable(enhancements_test tests/character/enhancements_test.cpp)
-    target_link_libraries(enhancements_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(enhancements_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME enhancements_test COMMAND enhancements_test)
     add_executable(casting_rule_effect_test tests/effect/casting_rule_effect_test.cpp)
     target_link_libraries(casting_rule_effect_test PRIVATE golarion_model)
@@ -294,7 +299,7 @@ if(BUILD_TESTING)
     target_link_libraries(backend_rules_test PRIVATE golarion_model)
     add_test(NAME backend_rules_test COMMAND backend_rules_test)
     add_executable(sheet_operations_test tests/character/sheet_operations_test.cpp)
-    target_link_libraries(sheet_operations_test PRIVATE golarion_model)
+    target_link_libraries(sheet_operations_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME sheet_operations_test COMMAND sheet_operations_test)
     add_executable(granted_spells_test tests/character/granted_spells_test.cpp)
     target_link_libraries(granted_spells_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
@@ -317,7 +322,7 @@ if(BUILD_TESTING)
     add_test(NAME spell_repertoire_test COMMAND spell_repertoire_test)
 
     add_executable(spellcastings_test tests/character/spellcastings_test.cpp)
-    target_link_libraries(spellcastings_test PRIVATE golarion_model)
+    target_link_libraries(spellcastings_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME spellcastings_test COMMAND spellcastings_test)
 
     add_executable(flexible_spellcasting_test tests/character/flexible_spellcasting_test.cpp)
@@ -358,27 +363,35 @@ if(BUILD_TESTING)
 
     add_executable(spell_catalog_test tests/character/spell_catalog_test.cpp)
     target_include_directories(spell_catalog_test PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
-    target_link_libraries(spell_catalog_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(spell_catalog_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME spell_catalog_test COMMAND spell_catalog_test)
 
     add_executable(proficiencies_test tests/character/proficiencies_test.cpp)
-    target_link_libraries(proficiencies_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(proficiencies_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME proficiencies_test COMMAND proficiencies_test)
 
+    add_executable(aasimar_traits_test tests/character/aasimar_traits_test.cpp)
+    target_link_libraries(aasimar_traits_test PRIVATE race_test_fixtures golarion_model)
+    add_test(NAME aasimar_traits_test COMMAND aasimar_traits_test)
+
+    add_executable(creature_classification_test tests/character/creature_classification_test.cpp)
+    target_link_libraries(creature_classification_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    add_test(NAME creature_classification_test COMMAND creature_classification_test)
+
     add_executable(senses_test tests/character/senses_test.cpp)
-    target_link_libraries(senses_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(senses_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME senses_test COMMAND senses_test)
 
     add_executable(languages_test tests/character/languages_test.cpp)
-    target_link_libraries(languages_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(languages_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME languages_test COMMAND languages_test)
 
     add_executable(feats_test tests/character/feats_test.cpp)
-    target_link_libraries(feats_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(feats_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME feats_test COMMAND feats_test)
 
     add_executable(feats_recheck_test tests/character/feats_recheck_test.cpp)
-    target_link_libraries(feats_recheck_test PRIVATE golarion_model)
+    target_link_libraries(feats_recheck_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME feats_recheck_test COMMAND feats_recheck_test)
 
     add_executable(feat_prerequisite_registry_test tests/character/feat_prerequisite_registry_test.cpp)
@@ -392,7 +405,7 @@ if(BUILD_TESTING)
     add_executable(feat_catalog_test tests/character/feat_catalog_test.cpp)
     target_compile_definitions(feat_catalog_test PRIVATE GOLARION_REVIEWED_FEATS="${CMAKE_CURRENT_SOURCE_DIR}/resources/feats/catalog.sources.json")
     target_include_directories(feat_catalog_test PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
-    target_link_libraries(feat_catalog_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(feat_catalog_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME feat_catalog_test COMMAND feat_catalog_test)
 
     add_executable(action_test tests/character/action_test.cpp)
@@ -432,7 +445,7 @@ if(BUILD_TESTING)
     add_test(NAME canonical_action_inhibitions_test COMMAND canonical_action_inhibitions_test)
 
     add_executable(character_sheet_test tests/character/character_sheet_test.cpp)
-    target_link_libraries(character_sheet_test PRIVATE golarion_model)
+    target_link_libraries(character_sheet_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME character_sheet_test COMMAND character_sheet_test)
 
     add_executable(character_identity_test tests/character/character_identity_test.cpp)
@@ -440,19 +453,19 @@ if(BUILD_TESTING)
     add_test(NAME character_identity_test COMMAND character_identity_test)
 
     add_executable(classes_persistence_test tests/character/classes_persistence_test.cpp)
-    target_link_libraries(classes_persistence_test PRIVATE golarion_model)
+    target_link_libraries(classes_persistence_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME classes_persistence_test COMMAND classes_persistence_test)
 
     add_executable(class_advancement_test tests/character/class_advancement_test.cpp)
-    target_link_libraries(class_advancement_test PRIVATE golarion_model)
+    target_link_libraries(class_advancement_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME class_advancement_test COMMAND class_advancement_test)
 
     add_executable(favored_classes_test tests/character/favored_classes_test.cpp)
-    target_link_libraries(favored_classes_test PRIVATE golarion_model)
+    target_link_libraries(favored_classes_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME favored_classes_test COMMAND favored_classes_test)
 
     add_executable(feat_slot_availability_test tests/character/feat_slot_availability_test.cpp)
-    target_link_libraries(feat_slot_availability_test PRIVATE golarion_model)
+    target_link_libraries(feat_slot_availability_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME feat_slot_availability_test COMMAND feat_slot_availability_test)
 
     add_executable(classes_test tests/character/classes_test.cpp)
@@ -464,7 +477,7 @@ if(BUILD_TESTING)
     add_test(NAME character_class_test COMMAND character_class_test)
 
     add_executable(archetypes_test tests/character/archetypes_test.cpp)
-    target_link_libraries(archetypes_test PRIVATE golarion_model)
+    target_link_libraries(archetypes_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME archetypes_test COMMAND archetypes_test)
 
     add_executable(archetype_definition_test tests/character/archetype_definition_test.cpp)
@@ -489,7 +502,7 @@ if(BUILD_TESTING)
 
     add_executable(class_catalog_test tests/character/class_catalog_test.cpp)
     add_executable(lazy_class_catalog_test tests/character/lazy_class_catalog_test.cpp)
-    target_link_libraries(lazy_class_catalog_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
+    target_link_libraries(lazy_class_catalog_test PRIVATE race_test_fixtures golarion_model nlohmann_json::nlohmann_json)
     add_test(NAME lazy_class_catalog_test COMMAND lazy_class_catalog_test "${catalog_build_directory}" "${CMAKE_CURRENT_BINARY_DIR}/test-lazy-catalog")
     target_include_directories(class_catalog_test PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
     target_link_libraries(class_catalog_test PRIVATE golarion_model nlohmann_json::nlohmann_json)
@@ -508,11 +521,11 @@ if(BUILD_TESTING)
     add_test(NAME race_definition_test COMMAND race_definition_test)
 
     add_executable(race_definition_manager_test tests/character/race_definition_manager_test.cpp)
-    target_link_libraries(race_definition_manager_test PRIVATE golarion_model)
+    target_link_libraries(race_definition_manager_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME race_definition_manager_test COMMAND race_definition_manager_test)
 
     add_executable(race_test tests/character/race_test.cpp)
-    target_link_libraries(race_test PRIVATE golarion_model)
+    target_link_libraries(race_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME race_test COMMAND race_test)
 
     add_executable(effect_compiler_test tests/effect/effect_compiler_test.cpp)
@@ -568,7 +581,7 @@ if(BUILD_TESTING)
     add_test(NAME hit_points_test COMMAND hit_points_test)
 
     add_executable(hit_point_conditions_test tests/character/hit_point_conditions_test.cpp)
-    target_link_libraries(hit_point_conditions_test PRIVATE golarion_model)
+    target_link_libraries(hit_point_conditions_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME hit_point_conditions_test COMMAND hit_point_conditions_test)
 
     add_executable(temporary_hit_points_test tests/character/temporary_hit_points_test.cpp)
@@ -600,7 +613,7 @@ if(BUILD_TESTING)
 
     add_executable(skills_test tests/character/skills_test.cpp)
     add_executable(custom_class_skill_test tests/character/custom_class_skill_test.cpp)
-    target_link_libraries(custom_class_skill_test PRIVATE golarion_model)
+    target_link_libraries(custom_class_skill_test PRIVATE race_test_fixtures golarion_model)
     add_test(NAME custom_class_skill_test COMMAND custom_class_skill_test)
     target_link_libraries(skills_test PRIVATE golarion_model)
     add_test(NAME skills_test COMMAND skills_test)

@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/persistence/json.hpp"
 #include <nlohmann/json.hpp>
@@ -22,6 +23,7 @@ namespace
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     using namespace golarion;
     ResourceManager resources;
     resources.registerEnhanceableResource("str");

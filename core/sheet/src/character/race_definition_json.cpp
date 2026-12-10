@@ -164,7 +164,8 @@ namespace
                 .effects = std::move(directEffects),
                 .choices = choicesFromJson(elementJson.value("choices", Json::array()), elementId),
                 .replaces = replacementsFromJson(elementJson, elementId),
-                .enhancement = std::move(enhancement)
+                .enhancement = std::move(enhancement),
+                .enhancementInitiallyActive = !elementJson.contains("enhancement") || !elementJson.at("enhancement").value("startsInactive", false)
             });
         }
         return elements;

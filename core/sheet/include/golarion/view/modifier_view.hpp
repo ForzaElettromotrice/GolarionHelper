@@ -22,5 +22,6 @@ namespace golarion
         bool active;
         std::vector<RequirementView> requirements;
         SkillRankBudgetPolicy skillRankBudget = SkillRankBudgetPolicy::Included;
+        std::optional<std::string> excludedBy;
     };
 }

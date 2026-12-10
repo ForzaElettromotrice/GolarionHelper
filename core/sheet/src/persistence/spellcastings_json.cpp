@@ -202,7 +202,7 @@ namespace golarion
         Json result{{"maxTargets", cast.maxTargets}, {"effects", std::move(effects)}, {"metamagic", std::move(metamagic)}};
         if (cast.metamagic && cast.metamagic->spellPenetration) result["spellPenetration"] = spellPenetrationCheckToJson(*cast.metamagic->spellPenetration);
         if (cast.metamagic && cast.metamagic->concentration) result["concentration"] = concentrationCheckToJson(*cast.metamagic->concentration);
-        if (cast.metamagic && cast.metamagic->casterLevel) result["casterLevel"] = *cast.metamagic->casterLevel;
+        if (cast.casterLevel) result["casterLevel"] = *cast.casterLevel;
         if (cast.metamagic && cast.metamagic->savingThrow)
             result["savingThrow"] = spellSaveDifficultyToJson(*cast.metamagic->savingThrow);
         return result;

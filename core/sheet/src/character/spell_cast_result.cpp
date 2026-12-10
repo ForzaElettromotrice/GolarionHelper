@@ -73,10 +73,10 @@ namespace
 
 namespace golarion
 {
-    SpellCastResult exportSpellCast(const SpellDefinition &spell, ResourceManager &caster, std::optional<MetamagicEvaluation> metamagic)
+    SpellCastResult exportSpellCast(const SpellDefinition &spell, ResourceManager &caster, std::optional<MetamagicEvaluation> metamagic, std::optional<int> grantedCasterLevel)
     {
-        const CastContext context{caster, metamagic ? metamagic->casterLevel : std::nullopt};
-        SpellCastResult result{evaluate(context, spell.maxTargetsExpression), spell.effects, std::move(metamagic)};
+        const CastContext context{caster, metamagic ? metamagic->casterLevel : grantedCasterLevel};
+        SpellCastResult result{evaluate(context, spell.maxTargetsExpression), spell.effects, std::move(metamagic), context.casterLevel};
         if (result.maxTargets != -1 && result.maxTargets <= 0)
             throw SpellCastExportError("spell maximum targets must be positive or -1");
         for (auto &effect : result.effects)

@@ -202,22 +202,33 @@ namespace golarion
 
     void Skill::registerResources(ResourceManager &resourceManager, std::vector<std::string> parentResources) const
     {
+        std::vector<std::string> untrainedParents;
+        for (const auto &parent : parentResources)
+        {
+            const auto endpoint = "untrained." + parent;
+            if (resourceManager.hasActiveEnhanceableResource(endpoint)) untrainedParents.push_back(endpoint);
+        }
         resourceManager.registerEnhanceableResource(resourceName_, std::move(parentResources));
         try
         {
-            resourceManager.registerCollectionResource<SkillRankGrant>(skillRankGrantsResource(type_, specializationId_),
-                [this](SkillRankGrant grant)
-                {
-                    grant.id = normalize(grant.id);
-                    grant.source = normalize(grant.source);
-                    grant.expression = normalize(grant.expression);
-                    const auto id = grant.id;
-                    if (!rankGrants_.emplace(id, std::move(grant)).second) throw std::invalid_argument("skill rank grant is already registered");
-                },
-                [this](std::string_view id)
-                {
-                    if (!rankGrants_.erase(normalize(id))) throw std::invalid_argument("skill rank grant is not registered");
-                });
+            resourceManager.registerEnhanceableResource("untrained." + resourceName_, std::move(untrainedParents));
+            try
+            {
+                resourceManager.registerCollectionResource<SkillRankGrant>(skillRankGrantsResource(type_, specializationId_),
+                    [this](SkillRankGrant grant)
+                    {
+                        grant.id = normalize(grant.id);
+                        grant.source = normalize(grant.source);
+                        grant.expression = normalize(grant.expression);
+                        const auto id = grant.id;
+                        if (!rankGrants_.emplace(id, std::move(grant)).second) throw std::invalid_argument("skill rank grant is already registered");
+                    },
+                    [this](std::string_view id)
+                    {
+                        if (!rankGrants_.erase(normalize(id))) throw std::invalid_argument("skill rank grant is not registered");
+                    });
+            }
+            catch (...) { resourceManager.unregisterEnhanceableResource("untrained." + resourceName_); throw; }
         }
         catch (...) { resourceManager.unregisterEnhanceableResource(resourceName_); throw; }
     }
@@ -289,6 +300,10 @@ namespace golarion
             });
         }
 
+        const auto untrained = resourceManager.modifierSetView("untrained." + resourceName_);
+        std::vector<std::string> conditions;
+        for (const auto &entry : untrained.conditionalTotals)
+            if (untrained.permanentTotal + static_cast<long long>(entry.value) > 0) conditions.push_back(entry.condition);
         return SkillView{
             .type = type_,
             .specializationId = specializationId_,
@@ -298,7 +313,7 @@ namespace golarion
             .classSkill = classSkill,
             .classSkillBonus = classSkillBonus,
             .trainedOnly = trainedOnly(type_),
-            .usable = !trainedOnly(type_) || effective > 0,
+            .usable = !trainedOnly(type_) || effective > 0 || untrained.permanentTotal > 0,
             .custom = specializationId_.has_value(),
             .appliedArmorCheckPenalty = appliedArmorCheckPenalty,
             .classSkillGrants = std::move(applicableClassSkillGrants),
@@ -306,7 +321,8 @@ namespace golarion
             .modifiers = std::move(modifierView),
             .effectiveRanks = effective,
             .rankGrants = std::move(rankViews),
-            .customClassSkill = customClassSkill_
+            .customClassSkill = customClassSkill_,
+            .untrainedConditions = std::move(conditions)
         };
     }
 
@@ -349,8 +365,10 @@ namespace golarion
         return result;
     }
 
-    bool Skill::usable(ResourceManager &resourceManager) const
+    bool Skill::usable(ResourceManager &resourceManager, const std::vector<std::string> &activeConditions) const
     {
-        return !trainedOnly(type_) || effectiveRanks(resourceManager) > 0;
+        return !trainedOnly(type_) || effectiveRanks(resourceManager) > 0
+            || (resourceManager.hasActiveEnhanceableResource("untrained." + resourceName_)
+                && resourceManager.modifierSetView("untrained." + resourceName_, activeConditions).total > 0);
     }
 }

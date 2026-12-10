@@ -54,6 +54,9 @@ namespace
         else
         ENTRY(ArmorProficiencyGrant, ArmorProficiencyGrant, ArmorProficiencyGrantsResource)
         ENTRY(ProficiencyGrant, ProficiencyGrant, ProficiencyGrantsResource)
+        ENTRY(BonusTypeExclusion, BonusTypeExclusion, BonusTypeExclusionsResource)
+        ENTRY(CreatureTypeGrant, CreatureTypeGrant, CreatureTypesResource)
+        ENTRY(CreatureSubtypeGrant, CreatureSubtypeGrant, CreatureSubtypesResource)
         ENTRY(SenseGrant, SenseGrant, SenseGrantsResource)
         ENTRY(EnergyResistanceDefinition, EnergyResistance, EnergyResistanceGrantsResource)
         ENTRY(EnergyResistanceAdjustmentDefinition, EnergyResistanceAdjustment, EnergyResistanceAdjustmentsResource)

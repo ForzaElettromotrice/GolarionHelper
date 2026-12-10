@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "host_client.hpp"
 #include "golarion/play/client_sheet_replica.hpp"
 #include "golarion/play/sheet_manager.hpp"
@@ -37,7 +38,7 @@ namespace
         std::filesystem::create_directory(root);
         SessionServer host("host", std::nullopt, root);
         SessionClient client;
-        test::connectHost(client, host, host.startHosting("127.0.0.1", 0));
+        golarion::play::test::connectHost(client, host, host.startHosting("127.0.0.1", 0));
         const auto id = client.createLibraryEntry(LibraryCreateKind::Sheet, "Caster").get().at("id").get<std::string>();
         auto spell = spellDefinitionToJson(SpellDefinitionManager::instance().get("magicMissile"));
         spell["id"] = "custom.pulse";
@@ -46,7 +47,7 @@ namespace
             {"bonusType", "enhancement"}, {"expression", "@strMod + 0 / @strMod"}, {"maximumPercent", 200}}});
         const Json wand{{"id", "custom.wand"}, {"name", "Bacchetta"}, {"weightGrams", 10}, {"volumeMilliliters", 1},
             {"tags", Json::array()}, {"usagePools", Json::array({{{"id", "charges"}, {"capacity", 3}}})},
-            {"effects", Json::array({{{"id", "spell"}, {"type", "spellGrant"}, {"activation", "possessed"}, {"spellId", "custom.pulse"},
+            {"effects", Json::array({{{"id", "spell"}, {"type", "spellGrant"}, {"casterLevelExpression", "5"}, {"activation", "possessed"}, {"spellId", "custom.pulse"},
                 {"usage", {{"type", "sharedPool"}, {"poolId", "charges"}, {"cost", 1}}}}})}};
         const auto action = [](const char *method, Json args) { return Json{{"method", method}, {"args", std::move(args)}}; };
         const auto strength = [&](int value) { return action("setAbilityBaseValue", {{"type", "str"}, {"baseValue", value}}); };
@@ -163,6 +164,7 @@ namespace
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     namespace fs = std::filesystem;
     using namespace golarion::play;
     const auto root = fs::temp_directory_path() / ("golarion-sheet-index-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
@@ -212,7 +214,7 @@ int main()
         });
         const auto persistent = local.subscribe([&](SessionEvent event) { if (event == SessionEvent::LibraryListUpdated) ++deliveries; });
         if (local.toView<SessionSection::Library>()) return 1;
-        test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
+        golarion::play::test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
         if (entered.get_future().wait_for(std::chrono::seconds(5)) != std::future_status::ready) return 1;
         const auto initial = local.toView<SessionSection::Library>();
         readerDone.set_value();
@@ -257,7 +259,7 @@ int main()
     {
         SessionServer host("host", std::nullopt, root);
         SessionClient local;
-        test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
+        golarion::play::test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
         if (archivedSheetNames(root).at(id) != "Mago") return 1;
         const auto diskSheet = folder / ("sheet-" + id + ".json");
         fs::rename(diskSheet, folder / "offline.json");
@@ -285,7 +287,7 @@ int main()
     {
         SessionServer host("host", std::nullopt, root);
         SessionClient local;
-        test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
+        golarion::play::test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
         parent = local.createLibraryEntry(LibraryCreateKind::Folder, "PNG").get().at("id");
         child = local.createLibraryEntry(LibraryCreateKind::Folder, "Alleati", parent).get().at("id");
         sheet = local.createLibraryEntry(LibraryCreateKind::Sheet, "Merisiel", child).get().at("id");
@@ -408,7 +410,7 @@ int main()
     {
         SessionServer host("host", std::nullopt, root);
         SessionClient local;
-        test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
+        golarion::play::test::connectHost(local, host, host.startHosting("127.0.0.1", 0));
         const std::string direct = local.createLibraryEntry(LibraryCreateKind::Sheet, "Diretta", child).get().at("id");
         const std::string sibling = local.createLibraryEntry(LibraryCreateKind::Folder, "Giocatori").get().at("id");
         const std::string keep = local.createLibraryEntry(LibraryCreateKind::Sheet, "Merisiel", sibling).get().at("id");

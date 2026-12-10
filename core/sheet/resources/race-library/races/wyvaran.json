@@ -1,246 +1,164 @@
 {
   "id": "wyvaran",
   "name": "Vivarano",
+  "description": "Questo umanoide dai tratti draconici brandisce una lancia, spiega le ali e scopre le zanne in un ringhio rabbioso.\nQueste creature sono il risultato di esperimenti magici condotti per incrociare wyverns con kobolds. I vivarani sono creature estremamente territoriali, fedeli ai propri parenti e alla propria tribù; non permettono l’ingresso di intrusi nei loro territori, a meno che non vi siano buone ragioni o un tributo adeguato da pagare. Ogni vivarani difende la propria proprietà e punisce chi osa rubarla. I vivarani malvagi e neutrali, invece, si concentrano principalmente sull’espansione del proprio territorio e del proprio patrimonio.\nMolte razze civilizzate considerano i vivarani esseri rapidi, stupidi e egoisti. Tuttavia, chi rispetta le regole stabilite dai vivarani riguardo alla loro proprietà scopre che essi sono alleati fedeli e leali. I vivarani, infatti, considerano i propri compagni come veri amici e sono disposti a correre grandi rischi per proteggerli.",
   "qualities": [
     {
-      "id": "wyvaran.type",
-      "name": "Tipo",
-      "description": "Drago.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Drago. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "wyvaran.base.2-dexterity-2-wisdom-2-intelligence",
+      "name": "+2 Destrezza, +2 Saggezza, -2 Intelligenza",
+      "description": "I vivarani possiedono una grazia simile a quella dei rettili e una volontà molto forte, ma sono anche un po’ stupidi.",
+      "sourceName": "+2 Dexterity, +2 Wisdom, -2 Intelligence",
+      "sourceDescription": "Wyvarans have a reptilian grace and a strong will, but are a little dim-witted."
     },
     {
-      "id": "wyvaran.size",
-      "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "wyvaran.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Wyvarans are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "wyvaran.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "wyvaran.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Wyvarans have a base speed of 30 feet."
     },
     {
-      "id": "wyvaran.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "wyvaran.languages",
+      "id": "wyvaran.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "draconic",
-          "type": "languageGrant",
-          "languageId": "draconic"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "elven",
-            "gnome",
-            "goblin",
-            "dwarven",
-            "orc"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "I vivarani iniziano il gioco parlando Comune e Draconico. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Nanico, Elfico, Gnomesco, Goblin e Orchesco.",
+      "sourceName": "Languages",
+      "sourceDescription": "Wyvarans begin play speaking Common and Draconic. Wyvarans with high Intelligence scores can choose from the following bonus languages: Dwarven, Elven, Gnome, Goblin, and Orc."
     }
   ],
   "standardFeatures": [
     {
-      "id": "wyvaran.fly",
-      "name": "Movimento: volo",
-      "description": "Movimento: volo",
-      "effects": [
-        {
-          "id": "fly",
-          "type": "movementGrant",
-          "movementType": "fly",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false,
-          "maneuverability": "clumsy"
-        }
-      ]
+      "id": "wyvaran.base.dragon",
+      "name": "Drago",
+      "description": "I vivarani hanno il tipo drago.",
+      "sourceName": "Dragon",
+      "sourceDescription": "Wyvarans have the dragon type."
     },
     {
-      "id": "wyvaran.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Scurovisione 18 m e visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "wyvaran.base.flight",
+      "name": "Volo",
+      "description": "I vivarani possiedono ali simili a quelle dei draghi, che gli permettono di viaggiare a una velocità di 9 m, pur avendo una manovrabilità piuttosto limitata.",
+      "sourceName": "Flight",
+      "sourceDescription": "Wyvarans have dragon-like wings that grant them a fly speed of 30 feet with clumsy maneuverability."
     },
     {
-      "id": "wyvaran.slappingTail",
+      "id": "wyvaran.base.slapping-tail",
       "name": "Coda Sferzante",
-      "description": "Coda Sferzante",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Solo attacchi di opportunità: coda 1d8 + mod. Forza. Configurazione dell'attacco e vincolo di utilizzo manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "I vivarani possiedono un attacco con la coda che possono utilizzare soltanto durante gli attacchi improvvisi. Questo attacco con la coda infligge un danno pari a 1d8 + il modificatore di Forza del vivarano.",
+      "sourceName": "Slapping Tail",
+      "sourceDescription": "Wyvarans have a tail attack they can use only when making attacks of opportunity. This slapping tail attack deals a number of points of damage equal to 1d8 + the wyvaran's Strength modifier."
+    },
+    {
+      "id": "wyvaran.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Wyvarans can see in the dark up to 60 feet."
+    },
+    {
+      "id": "wyvaran.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Wyvarans can see twice as far as humans in conditions of dim light."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [
+    {
+      "id": "wyvaran.alternate.evasive-maneuvers",
+      "name": "Manovre evasive",
+      "description": "I vivarani costieri spesso volano per difendere il loro territorio dai navi intruse, e sono costretti a imparare delle manovre aeree per evitare il fuoco dei nemici. Volano con una maneggevolezza media, invece di essere goffi, e ottengono un bonus di +2 nel bonus di schivare e nei Riflessi per affrontare le armi da assedio.",
+      "sourceName": "Evasive Maneuvers",
+      "sourceDescription": "Coastal wyvarans often take to the air to defend their territory from intruding ships, and are forced to learn aerial maneuvers to avoid siege fire. They fly with an average maneuverability instead of clumsy, and they gain a +2 dodge bonus to AC and on Reflex saving throws against siege weapons.",
+      "replacementText": "Scurovisione, Coda Sferzante",
+      "sourceReplacementText": "Darkvision, Slapping Tail"
+    },
+    {
+      "id": "wyvaran.alternate.memories-of-the-forgotten",
+      "name": "Ricordi dei dimenticati",
+      "description": "Le generazioni di anziani vivarani tramandano storie che risalgono a tempi precedenti alla storia scritta. Mentre molti ignorano queste storie o le considerano semplici racconti, altri rispettano profondamente le leggende dei propri anziani. Questi vivarani considerano un dovere sacro studiare le storie perdute e tramandarle agli altri. Ottengono un bonus razziale di +2 per due abilità di conoscenza della loro scelta. Queste abilità di conoscenza diventano per loro abilità di classe.",
+      "sourceName": "Memories of the Forgotten",
+      "sourceDescription": "Generations of wyvaran elders pass down tales that predate written history. While many ignore these or dismiss them as simple stories, others revere the lore of their elders. These wyvarans consider it their sacred duty to study the lost histories and pass them down to others. They gain a +2 racial bonus on two Knowledge skills of their choice. Those Knowledge skills are class skills for them.",
+      "replacementText": "Volo",
+      "sourceReplacementText": "Flight"
+    },
+    {
+      "id": "wyvaran.alternate.vestigal-wings",
+      "name": "Ali vestigiali",
+      "description": "Quando le risorse sono particolarmente scarse, alcuni vivarani giovani sviluppano ali più piccole rispetto alla media, incapaci di volare. Tuttavia, queste ali sono perfette per altre manovre acrobatiche. Questi vivarani ottengono un bonus razziale di +2 nelle prove Acrobazia e Scalare, e una di queste abilità di classe è dedicata proprio a loro. Inoltre, possono ignorare i danni causati dai primi 6 m durante una prova Acrobazia riuscita.",
+      "sourceName": "Vestigal Wings",
+      "sourceDescription": "When resources are particularly scarce, some young wyvarans develop smaller-than-average wings incapable of flight. However, these wings are perfectly suited for other acrobatic maneuvers. These wyvarans gain a +2 racial bonus on Acrobatics and Climb checks, and one of these is a class skill for them. In addition, they can ignore the first 20 feet of falling damage when they make a successful Acrobatics check.",
+      "replacementText": "Volo",
+      "sourceReplacementText": "Flight"
+    },
+    {
+      "id": "wyvaran.alternate.neglected-heritage",
+      "name": "Retaggio trascurato",
+      "description": "A causa della diminuzione della loro popolazione e dello stallo culturale, alcuni vivarani hanno rinunciato alle loro persone, preferendo una vita tra altre razze. Questi vivarani perdono il Draconic come lingua di partenza, ma ottengono un bonus razziale di +1 nelle prove di Diplomazia quando effettuano richieste o raccolgono informazioni. Non possono utilizzare il Draconic come lingua bonus, ma possono impararla normalmente grazie alla Linguistica.",
+      "sourceName": "Neglected Heritage",
+      "sourceDescription": "Because of their dwindling population and cultural stagnation, some wyvarans have given up on their people, favoring a life among other races instead. These wyvarans lose Draconic as a starting language, but gain a +1 racial bonus on Diplomacy checks when making requests and gathering information. They can't take Draconic as a bonus language, but can learn it normally with Linguistics.",
+      "replacementText": "Linguaggi",
+      "sourceReplacementText": "Languages"
+    },
+    {
+      "id": "wyvaran.alternate.greed",
+      "name": "Cupidigia",
+      "description": "La maggior parte dei vivarani desidera il tesoro, ma per alcuni, accumulare ricchezze è una sorta di compulsione. I vivarani che possiedono questa caratteristica ottengono un bonus razziale di +2 nelle prove Valutare, e Valutare è un’abilità di classe per loro. Inoltre, ottengono un bonus razziale di +2 nelle prove Rapidità di Mano, quando cercano di prendere oggetti da altre creature. Possono anche utilizzare le loro code per tentare queste prove Rapidità di Mano.",
+      "sourceName": "Greed",
+      "sourceDescription": "Most wyvarans crave treasure, but for some, amassing wealth is a compulsion. Wyvarans with this trait gain a +2 on racial bonus on Appraise checks, and Appraise is a class skill for them. They gain a +2 racial bonus on Sleight of Hand checks when attempting to take items from other creatures. They can also use their tails to attempt these Sleight of Hand checks.",
+      "replacementText": "Coda Sferzante",
+      "sourceReplacementText": "Slapping Tail"
+    }
+  ],
+  "sourceDescription": "This dragon-like humanoid brandishes its spear, spreads its wings, and shows its fangs in an angry snarl.\nThese creatures are the result of magical draconic experiments at crossbreeding wyverns and kobolds. Wyvarans are fiercely territorial creatures loyal to their kin and tribe, and allow no interlopers into their lands without good reason or proper tribute. Each defends its personal property, and seeks revenge on any who dare steal from it. Most evil and neutral wyvarans primarily concern themselves with expanding their territory and wealth.\nMany civilized races dismiss wyvarans as fast, dumb, selfish brutes. However, a creature who respects the wyvarans' rules about their property finds that they make steadfast and loyal allies. Adventuring wyvarans often view their companions as clutchmates, and are willing to take great risks to protect them.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 4",
+    "Legacy of Dragons"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Iracondo di Stirpe",
+      "description": "Aggiungi 1 round giornaliero di ira di stirpe.",
+      "sourceName": "Bloodrager",
+      "sourceDescription": "Increase the bloodrager's total number of bloodrage rounds per day by 1."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungere +1/4 al livello dell’oracolo, al fine di determinare gli effetti della capacità maledetta dell’oracolo.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add +¼ to the oracle's level for the purpose of determining the effects of the oracle's curse ability."
+    },
+    {
+      "name": "Paladino",
+      "description": "Quando si determina l’effetto di “smite evil” contro i draghi di tipo malvagio, si aggiunge +1/2 al livello del paladino.",
+      "sourceName": "Paladin",
+      "sourceDescription": "Add +½ to the paladin's level when determining the effect of smite evil against evil-aligned dragons."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiungi un bonus di +1/2 al danno causato dalle magie o dalle capacità magiche che infliggono danni dello stesso tipo di energia dell’arma respiratoria della stirpe draconica del stregone.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add a +½ bonus to the damage of spells or spell-like abilities that deal damage of the same energy type as the sorcerer's draconic bloodline breath weapon."
+    },
+    {
+      "name": "Mesmerista",
+      "description": "Aggiungi +1/4 al livello del mesmerista, al fine di determinare l’effetto dei trucchi messi in atto dal mesmerista.",
+      "sourceName": "Mesmerist",
+      "sourceDescription": "Add +¼ to the mesmerist's level for the purpose of determining the effect of mesmerist tricks."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi un bonus di +1/2 alle prove di Furtività e Rapidità di Mano per rubare o nascondere oggetti.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +½ bonus to Stealth and Sleight of Hand checks to steal or hide objects."
+    }
+  ]
 }

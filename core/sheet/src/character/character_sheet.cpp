@@ -1,5 +1,6 @@
 #include <iterator>
 #include "golarion/character/character_sheet.hpp"
+#include "golarion/util/string_utils.hpp"
 
 #include "conditions/condition_factories.hpp"
 #include "golarion/persistence/json.hpp"
@@ -340,6 +341,12 @@ namespace golarion
         {
             return level();
         });
+        resourceManager_.registerCollectionResource<CreatureTypeGrant>(CreatureTypesResource,
+            [this](CreatureTypeGrant grant) { registerCreatureType(std::move(grant)); },
+            [this](std::string_view id) { unregisterCreatureType(id); });
+        resourceManager_.registerCollectionResource<CreatureSubtypeGrant>(CreatureSubtypesResource,
+            [this](CreatureSubtypeGrant grant) { registerCreatureSubtype(std::move(grant)); },
+            [this](std::string_view id) { unregisterCreatureSubtype(id); });
         registerCanonicalConditions(conditionManager_);
         feats_.setLevel(level());
         hitPoints_.connectConditionEntries();
@@ -391,7 +398,8 @@ namespace golarion
         hitPoints_.load(data.hitPoints);
         languages_.load(data.languages);
         spellcastings_.load(data.spellcastings);
-        grantedSpells_.load(data.grantedSpells);
+        // Active catalog traits can introduce new grants since this sheet was saved.
+        grantedSpells_.load(data.grantedSpells, GrantedSpells::MissingUsage::KeepInitialCapacity);
         update();
     }
 
@@ -473,6 +481,39 @@ namespace golarion
     void CharacterSheet::setAppearance(std::optional<std::string> appearance)
     {
         identity_.setAppearance(std::move(appearance));
+    }
+
+    void CharacterSheet::registerCreatureType(CreatureTypeGrant grant)
+    {
+        grant.id = normalize(grant.id);
+        grant.source = normalize(grant.source);
+        creatureTypeId(grant.creatureType);
+        classificationScopeId(grant.scope);
+        if (!creatureClassification_.types.try_emplace(grant.id, std::move(grant)).second)
+            throw std::invalid_argument("Duplicate creature type grant");
+    }
+
+    void CharacterSheet::unregisterCreatureType(std::string_view id)
+    {
+        if (!creatureClassification_.types.erase(normalize(id)))
+            throw std::invalid_argument("Unknown creature type grant");
+    }
+
+    void CharacterSheet::registerCreatureSubtype(CreatureSubtypeGrant grant)
+    {
+        grant.id = normalize(grant.id);
+        grant.source = normalize(grant.source);
+        creatureTypeId(grant.creatureType);
+        creatureSubtypeId(grant.creatureSubtype);
+        classificationScopeId(grant.scope);
+        if (!creatureClassification_.subtypes.try_emplace(grant.id, std::move(grant)).second)
+            throw std::invalid_argument("Duplicate creature subtype grant");
+    }
+
+    void CharacterSheet::unregisterCreatureSubtype(std::string_view id)
+    {
+        if (!creatureClassification_.subtypes.erase(normalize(id)))
+            throw std::invalid_argument("Unknown creature subtype grant");
     }
 
     void CharacterSheet::setRace(std::string_view raceDefinitionId)
@@ -701,6 +742,7 @@ namespace golarion
         return CharacterSheetView{
             .identity = identity_.toView(),
             .race = race_.toView(),
+            .creatureClassification = creatureClassification_,
             .feats = feats_.toView(),
             .languages = languages_.toView(),
             .senses = senses_.toView(),

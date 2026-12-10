@@ -146,7 +146,7 @@ namespace
 
     QVariantMap defensesSnapshot(const golarion::SpecialDefensesView &defenses)
     {
-        QVariantList resistances, vulnerabilities, reductions, immunities;
+        QVariantList resistances, vulnerabilities, reductions, immunities, spellResistances;
         for (const auto &entry : defenses.energyResistances)
             resistances.push_back(QVariantMap{{"energy", static_cast<int>(entry.energy)}, {"effectiveValue", entry.effectiveValue}});
         for (const auto &entry : defenses.energyVulnerabilities)
@@ -164,10 +164,12 @@ namespace
             reductions.push_back(QVariantMap{{"effectiveValue", entry.effectiveValue}, {"applicability", optionalText(entry.applicability)},
                 {"bypass", QVariantMap{{"anyOf", alternatives}}}});
         }
+        for (const auto &entry : defenses.spellResistances)
+            spellResistances.push_back(QVariantMap{{"effectiveValue", entry.effectiveValue}, {"applicability", optionalText(entry.applicability)}});
         for (const auto &entry : defenses.immunities)
             immunities.push_back(QVariantMap{{"name", QString::fromStdString(entry.name)}, {"grants", applicabilitySnapshots(entry.grants)}});
         return {{"energyResistances", resistances}, {"energyVulnerabilities", vulnerabilities},
-            {"damageReductions", reductions}, {"immunities", immunities}};
+            {"damageReductions", reductions}, {"immunities", immunities}, {"spellResistances", spellResistances}};
     }
 
     QVariantMap movementSnapshot(const golarion::MovementView &movement)
@@ -264,7 +266,33 @@ namespace
         return {{"id", QString::fromStdString(entry.id)}, {"name", QString::fromStdString(entry.name)}};
     }
 
-    QVariantMap raceSnapshot(const golarion::RaceView &race)
+    QVariantList classificationRows(const golarion::CreatureClassificationView &classification)
+    {
+        struct Row
+        {
+            bool hasType = false;
+            std::set<golarion::CreatureSubtype> subtypes;
+        };
+        std::map<std::pair<golarion::CreatureClassificationScope, golarion::CreatureType>, Row> rows;
+        for (const auto &[id, grant] : classification.types)
+            rows[{grant.scope, grant.creatureType}].hasType = true;
+        for (const auto &[id, grant] : classification.subtypes)
+            rows[{grant.scope, grant.creatureType}].subtypes.insert(grant.creatureSubtype);
+
+        QVariantList result;
+        for (const auto &[key, row] : rows)
+        {
+            QStringList subtypes;
+            for (const auto subtype : row.subtypes)
+                subtypes << QString::fromUtf8(golarion::creatureSubtypeId(subtype));
+            result.append(QVariantMap{{"creatureType", QString::fromUtf8(golarion::creatureTypeId(key.second))},
+                {"scope", QString::fromUtf8(golarion::classificationScopeId(key.first))},
+                {"hasType", row.hasType}, {"subtypes", subtypes}});
+        }
+        return result;
+    }
+
+    QVariantMap raceSnapshot(const golarion::RaceView &race, const golarion::CreatureClassificationView &classification)
     {
         const auto choiceSnapshot = [](const auto &choice) {
             return QVariantMap{{"id", QString::fromStdString(choice.id)}, {"prompt", QString::fromStdString(choice.prompt)},
@@ -279,7 +307,7 @@ namespace
                 entry.insert("replaces", snapshotList(trait.replaces, QString::fromStdString));
                 return entry;
             });
-        return {{"race", race.race ? QVariant(namedEntry(*race.race)) : QVariant{}},
+        return {{"classification", classificationRows(classification)}, {"race", race.race ? QVariant(namedEntry(*race.race)) : QVariant{}},
             {"alternateFeatures", alternatives}, {"activeElements", snapshotList(race.activeElements, [&](const auto &element) {
                 auto entry = namedEntry(element);
                 entry.insert("description", QString::fromStdString(element.description));
@@ -498,6 +526,9 @@ namespace
                 {"archetypes", snapshotList(entry.archetypes, describedEntry<golarion::ArchetypeView>)},
                 {"features", snapshotList(entry.features, [](const auto &feature) {
                     auto result = describedEntry(feature);
+                    result.insert("parameters", snapshotList(feature.parameters, [](const auto &parameter) {
+                        return QVariantMap{{"id", QString::fromStdString(parameter.id)}, {"name", QString::fromStdString(parameter.name)}, {"value", parameter.value}};
+                    }));
                     result.insert("acquisitions", snapshotList(feature.acquisitions, [](const auto &acquisition) {
                         return QVariantMap{{"id", QString::fromStdString(acquisition.id)}, {"level", acquisition.level}, {"active", acquisition.active},
                             {"choices", snapshotList(acquisition.choices, [](const auto &choice) {
@@ -523,6 +554,7 @@ namespace
                     auto result = describedEntry(option);
                     result.insert("available", option.available);
                     result.insert("selections", option.selections);
+                    result.insert("choiceGroup", QString::fromStdString(option.choiceGroup));
                     result.insert("selectionsPerBenefit", option.selectionsPerBenefit);
                     result.insert("benefitTypes", snapshotList(option.benefitTypes, enumValue<golarion::FavoredClassBenefitType>));
                     return result;
@@ -789,6 +821,8 @@ namespace
         QVariantList skills;
         for (const auto &skill : sheet.skills.skills)
         {
+            QStringList untrainedConditions;
+            for (const auto &condition : skill.untrainedConditions) untrainedConditions.push_back(QString::fromStdString(condition));
             QVariantList rankGrants;
             for (const auto &grant : skill.rankGrants)
                 rankGrants.push_back(QVariantMap{{"source", QString::fromStdString(grant.source)}, {"ranks", grant.ranks}});
@@ -796,7 +830,7 @@ namespace
                 {"resourceName", QString::fromStdString(skill.resourceName)}, {"specializationId", optionalText(skill.specializationId)},
                 {"ranks", skill.ranks}, {"effectiveRanks", skill.effectiveRanks}, {"classSkill", skill.classSkill},
                 {"customClassSkill", skill.customClassSkill},
-                {"classSkillBonus", skill.classSkillBonus}, {"trainedOnly", skill.trainedOnly}, {"usable", skill.usable},
+                {"classSkillBonus", skill.classSkillBonus}, {"untrainedConditions", untrainedConditions}, {"trainedOnly", skill.trainedOnly}, {"usable", skill.usable},
                 {"custom", skill.custom}, {"appliedArmorCheckPenalty", skill.appliedArmorCheckPenalty}, {"rankGrants", rankGrants},
                 {"abilityOptions", abilityOptionsSnapshot(skill.abilityOptions)}});
         }
@@ -1984,7 +2018,7 @@ void SheetController::publishInputs(std::unique_ptr<PublishedInputs> next, QStri
     if (changed.maneuvers)
         update(combatManeuvers_, maneuversSnapshot(view), &SheetController::combatManeuversChanged);
     if (changed.race)
-        update(race_, raceSnapshot(view.race), &SheetController::raceChanged);
+        update(race_, raceSnapshot(view.race, view.creatureClassification), &SheetController::raceChanged);
     if (changed.classes)
         update(classes_, classesSnapshot(view.classes), &SheetController::classesChanged);
     if (changed.items || changed.weight)

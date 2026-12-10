@@ -1,0 +1,70 @@
+{
+  "id": "lashunta",
+  "name": "Lashunta",
+  "description": "I lashunta sono una razza di umanoidi originari di Castrovel, che presentano un curioso dimorfismo sessuale. La somiglianza più evidente tra i due sessi è rappresentata da una coppia di antenne sottili e tremolanti, che spuntano proprio sotto la linea dei capelli. Oltre a questo, i maschi lashunta sono compacti, muscolosi e coperti di peli, mentre le femmine sono alte, agili e maestose. Anche le loro personalità differiscono leggermente: le femmine sono generalmente carismatiche e autoritarie, mentre i maschi sono bruschi e simili a guerrieri. Tuttavia, entrambi i sessi sono altrettanto intelligenti, civilizzati e competenti sul campo di battaglia. La maggior parte dei lashunta preferisce il potenziale magico, mentale e parapsichico rispetto alle capacità fisiche comuni.\nLashunta sono le creature intelligenti più numerose a Castrovel, seguite dagli elfi e dai Formiani. La maggior parte dei cittadini di Castrovel conosce bene le popolazioni di Golarion, grazie a una lunga storia di scambi interplanetari. Tuttavia, la maggior parte dei Golariani non sa nulla riguardo ai Lashunta o ai Formiani. L’esistenza di portali interplanetari e dell’aiudara elfico è una cosa ben nota a Castrovel, anche se l’accesso a questi portali è strettamente regolamentato.\nLa società lashunta possiede una lunga e orgogliosa tradizione matriarcale: le donne sono spesso chiamate a ricoprire ruoli di leadership quando è necessario. Anche se gli uomini lashunta sembrano essere più adatti a combattere, entrambi i sessi diventano regolarmente guerrieri e avventurieri, in parte perché la loro capacità di comunicare mentalmente rende i gruppi lashunta combattenti molto efficaci. Tuttavia, il combattimento rappresenta per la maggior parte dei lashunta una preoccupazione secondaria; invece, apprezzano molto lo studio e la curiosità per la conoscenza, soprattutto considerando le classi arcane, che richiedono un alto livello di resistenza intellettuale.",
+  "qualities": [
+    {
+      "id": "lashunta.base.2-intelligence",
+      "name": "+2 Intelligenza",
+      "description": "Lashunta è quasi universalmente intelligente e desiderosa di imparare.",
+      "sourceName": "+2 Intelligence",
+      "sourceDescription": "Lashunta are almost universally intelligent and eager to learn."
+    },
+    {
+      "id": "lashunta.base.languages",
+      "name": "Linguaggi",
+      "description": "I lashunta iniziano il gioco parlando Lashunta e Elfico. Con un alto punteggio di Intelligenza possono scegliere qualsiasi linguaggio tranne quelli segreti, come il Druidico.",
+      "sourceName": "Languages",
+      "sourceDescription": "Lashunta begin play speaking Lashunta and Elven. Lashunta with high Intelligence scores can choose any languages they want (except secret languages, such as Druidic)."
+    }
+  ],
+  "standardFeatures": [
+    {
+      "id": "lashunta.base.sexual-dimorphism",
+      "name": "Dimorfismo sessuale",
+      "description": "I lashunta maschi e femmine hanno tipi fisici e personalità molto diversi, più di quanto facciano la maggior parte delle specie umanoidi. I lashunta maschi sono muscolosi (+2 In Forza) e spesso audaci e poco attenti (-2 Saggezza). Le lashunta femmine, sebbene belle e affascinanti (+2 Carisma), mancano della robusta costituzione dei maschi (-2 Costituzione).",
+      "sourceName": "Sexual Dimorphism",
+      "sourceDescription": "Male and female lashunta have very different body and personality types, more so than most humanoid species. Male lashunta are muscular (+2 Strength) and often brash and unobservant (-2 Wisdom). Female lashunta, though beautiful and commanding (+2 Charisma), lack the males' rugged builds (-2 Constitution)."
+    },
+    {
+      "id": "lashunta.base.lashunta-magic",
+      "name": "Magia dei lashunta",
+      "description": "Una lashunta che possiede un punteggio di Intelligenza pari o superiore a 11 ottiene le seguenti capacità magiche: at will-daze, mage hand; 1/day-detect thoughts. Il livello dell’incantatore per questi effetti è uguale al livello del personaggio della lashunta.",
+      "sourceName": "Lashunta Magic",
+      "sourceDescription": "A lashunta possessing an Intelligence score of 11 or higher gains the following spell-like abilities: at will-daze, mage hand; 1/day-detect thoughts. The caster level for these effects is equal to the lashunta's character level."
+    },
+    {
+      "id": "lashunta.base.knowledgeable",
+      "name": "Erudito",
+      "description": "Una lashunta ottiene un bonus razziale di +2 per qualsiasi abilità legata alla conoscenza.",
+      "sourceName": "Knowledgeable",
+      "sourceDescription": "A lashunta gains a +2 racial bonus to any one Knowledge skill."
+    },
+    {
+      "id": "lashunta.base.limited-telepathy",
+      "name": "Telepatia limitata",
+      "description": "La lashunta è in grado di comunicare mentalmente con qualsiasi creatura che si trovi entro 9 m, con la quale condivide una lingua comune. In caso contrario, questa capacità è identica a quella di telepatia.",
+      "sourceName": "Limited Telepathy",
+      "sourceDescription": "A lashunta is able to mentally communicate with any creature within 30 feet with whom she shares a language. Otherwise this ability is identical to the telepathy ability."
+    }
+  ],
+  "alternateFeatures": [
+    {
+      "id": "lashunta.alternate.insidious-telepathy",
+      "name": "Telepatia insidiosa",
+      "description": "Alcune lashunta hanno la capacità di manipolare la mente di coloro con cui comunicano telepaticamente. Ottenendo un bonus razziale di +1 nelle prove di abilità basate su Carisma, riescono a influenzare qualsiasi creatura con cui comunicano telepaticamente. Se una lashunta emette un comando telepaticamente a una creatura incantata o dominata, ottiene un bonus razziale di +1 nelle prove di Carisma per costringere quella creatura a seguire quell’ordine. Questo tratto razziale sostituisce la magia delle lashunta.",
+      "sourceName": "Insidious Telepathy",
+      "sourceDescription": "Some lashunta have a knack for manipulating the minds of those they communicate with telepathically. They gain a +1 racial bonus on Charisma-based skill checks to influence any creature with whom they are telepathically communicating. If a lashunta telepathically issues a command to a charmed or dominated creature, she gains a +1 racial bonus on Charisma checks to compel the creature to follow that order. This racial trait replaces lashunta magic.",
+      "replacementText": "Magia dei lashunta",
+      "sourceReplacementText": "Lashunta Magic"
+    }
+  ],
+  "sourceDescription": "The lashunta are race of humanoids native to Castrovel that exhibit a curious sexual dimorphism. The most obvious similarity the two sexes have is a pair of thin, twitching antennae that sprout from just below their hairlines. Beyond that, male lashunta are compact, muscular, and hirsute, whereas female lashunta are tall, lithe, and majestic. Their personalities also differ somewhat; females are generally charismatic and commanding, and males are brusque and war-like. However, both sexes are equally intelligent, civilized, and competent on the battlefield. Most lashunta prize magical, mental, and psychic potential over common physical prowess.\nLashunta are the most populous intelligent creatures on Castrovel, followed by elves and the insectile formians. Most Castrovelians are well aware of the peoples of Golarion, thanks to a long history of interplanetary exchange, though most Golarians know nothing of the lashunta or formians. The existence of interplanetary portals and the elven aiudara is common knowledge in Castrovel, though access to them is strictly regulated.\nLashunta society has a long and proud matriarchal tradition-women are often expected to take up leadership roles when the need arises. While lashunta men may seem more obviously suited to (and enjoy engaging in) brawling, both sexes regularly become warriors and adventurers, in part because their telepathy makes groups of lashunta more effective combatants. Yet fighting is ultimately a secondary concern to most lashunta, who instead highly value scholarship and the thirst for knowledge, particularly lauding the arcane classes for the high degree of intellectual stamina they require.",
+  "sources": [
+    "Inner Sea Races",
+    "People of the Stars",
+    "Inner Sea Bestiary"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
+}

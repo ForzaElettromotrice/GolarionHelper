@@ -1,325 +1,140 @@
 {
   "id": "skinwalker",
   "name": "Yenaldooshi",
+  "description": "Molti credono che gli yenaldooshi siano per metà licantropi o che portino una forma lieve della loro maledizione. Gli sciamani yenaldooshi sostengono che la natura o gli dèi li abbiano scelti per unire il mondo umano a quello animale. Entrambe le spiegazioni colgono qualcosa di vero: tra i loro antenati si cela un licantropo. Questi lontani discendenti di lupi mannari e di altre creature della notte manifestano capacità insolite e nascono tanto in remote comunità umanoidi quanto nelle loro sette appartate. Due umani possono avere un figlio yenaldooshi per il riemergere del retaggio licantropico; una coppia di yenaldooshi può avere figli della propria stirpe o, talvolta, figli umani.\nI yenaldooshi, nella maggior parte dei casi, assomigliano molto agli esseri umani, ma possiedono la straordinaria capacità di trasformarsi in esseri umanoidei simili a animali, che combinano gli aspetti più spaventosi della carne e della pelle. Si crede comunemente che gli yenaldooshi abbiano origine lontano dalla regione del Mare Interno, sul lontano continente di Arcadia, a ovest. Tuttavia, la loro diffusione in Avistan e Garund fa sì che molti mettano in discussione questa teoria.\nDescrizione fisica: Esternamente umani, gli yenaldooshi sono praticamente indistinguibili dagli altri membri della loro etnia. Quei rari yenaldooshi che hanno continuato a riprodursi per generazioni tendono ad avere occhi scuri, capelli neri e una pelle dai colori vivaci. Le caratteristiche dei yenaldooshi variano notevolmente quando cambiano forma. Ottengono un aspetto simile a quello delle creature che imitano; il muso si allunga, i denti diventano più evidenti, le unghie emergono dalle punte delle dita e la pelle diventa più resistente. Nonostante le loro capacità di cambiamento di forma, non sono immuni alle infezioni causate dai licantropi veri.\nLa società: I yenaldooshi a volte si infiltrano in altre società, sperando che i loro talenti particolari vengano ignorati. Potrebbero anche essere dei nomadi che vivono in terre con spazi aperti. I gruppi di yenaldooshi, nascosti all’interno di comunità composte da persone che non sono yenaldooshi, possono riunirsi regolarmente per partecipare a rituali lunari o per cacciare di notte.\nYenaldooshi si trovano soprattutto nelle comunità umane. Tendono a vivere in armonia con i catfolk, i tengus e altri membri di razze simili agli animali (compresi i licantropi). Sono anche a loro agio nel presentare le proprie forme animali in compagnia di questi compagni. Tuttavia, molti licantropi naturali considerano gli yenaldooshi come versioni deboli e inferiori dei loro simili. Alcuni licantropi addirittura cercano di infettare o addirittura cacciare i loro parenti.\nAlleanze e religioni: I yenaldooshi tendono a mantenere alleanze neutrali, ma possono appartenere a qualsiasi gruppo. Molti di loro seguono la “Fede Verde” o venerano divinità legate alla natura e al mondo animale, nonché quelle legate alla caccia, alla trasformazione, ai viaggi e alle astuzie.\nYenaldooshi: Spesso in movimento, gli yenaldooshi sono eccellenti avventurieri. Una volta che si abituano a vivere in gruppo, la maggior parte dei yenaldooshi considera i propri alleati come parte del proprio “pack” o “herd”.\nNomi: I yenaldooshi nati nelle società umane e umanoide condividono le convenzioni di nome della cultura circostante. I yenaldooshi nati nei loro gruppi specifici di appartenenza di solito hanno nomi simili alla loro etnia di origine, accompagnati da nomi ispirati agli animali, come Bearmaw, Wolftamer, Fangblood o Owlmarked.\nNon-Umani Yenaldooshi\nI yenaldooshi si trovano soprattutto tra le popolazioni umane. Tuttavia, data la natura della licantropia, gli yenaldooshi possono appartenere a qualsiasi razza umana intelligente. Quindi, sebbene siano rari, una stirpe licantropica può derivare da esseri non umani come mezz’elfi, orchi o elfi. I yenaldooshi non umani, forse, assomigliano di più alla loro razza madre non licantropica, ma possiedono le stesse caratteristiche dei yenaldooshi di origine umana, ad eccezione delle dimensioni e degli effetti legati alle dimensioni, come i danni causati dagli attacchi naturali. Ad esempio, un yenaldooshi gnomo è di piccole dimensioni, ma per il resto è identico alla razza yenaldooshi di base descritta qui (a meno che, naturalmente, il personaggio non discenda da una stirpe yenaldooshi diversa; in tal caso, possiede le caratteristiche di quella stirpe). In ogni caso, gli yenaldooshi di origine non umana vengono solitamente cresciuti nella stessa cultura della loro razza madre, e quindi di solito possiedono lo stesso livello di conoscenza e educazione culturale di chiunque altro nella loro comunità. Quindi, anche se un yenaldooshi orco cresciuto in una tribù di orchi potrebbe non sviluppare automaticamente le abilità necessarie per utilizzare l’ascia doppia degli orchi, questo non impedisce affatto di imparare come combattere come un orco.",
   "qualities": [
     {
-      "id": "skinwalker.type",
-      "name": "Tipo",
-      "description": "Umanoide (yenaldooshi, mutaforma).",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide (yenaldooshi, mutaforma). Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "skinwalker.base.2-wisdom-2-intelligence-2-to-one-physical-ability-score-while-shapechanged",
+      "name": "+2 Saggezza, -2 Intelligenza (+2 to one physical ability score while shapechanged)",
+      "description": "I yenaldooshi sono in armonia con l’ordine naturale e valorizzano la passione più della ragione. Le loro forme bestiali rafforzano i loro corpi in vari modi.",
+      "sourceName": "+2 Wisdom, -2 Intelligence (+2 to one physical ability score while shapechanged)",
+      "sourceDescription": "Skinwalkers are attuned to the natural order and value passion above reason. Their bestial forms strengthen their bodies in various ways."
     },
     {
-      "id": "skinwalker.size",
-      "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "skinwalker.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Skinwalkers are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "skinwalker.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "skinwalker.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Skinwalkers have a base speed of 30 feet."
     },
     {
-      "id": "skinwalker.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "skinwalker.languages",
+      "id": "skinwalker.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "Gli yenaldooshi iniziano il gioco parlando Comune. Con un alto punteggio di Intelligenza possono scegliere qualsiasi linguaggio tranne quelli segreti, come il Druidico.",
+      "sourceName": "Languages",
+      "sourceDescription": "Skinwalkers begin play speaking Common. Skinwalkers with high Intelligence scores can choose any languages they want (except secret languages, such as Druidic)."
     }
   ],
   "standardFeatures": [
     {
-      "id": "skinwalker.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Visione crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "skinwalker.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Skinwalkers can see twice as far as humans in conditions of dim light."
     },
     {
-      "id": "skinwalker.animalAffinity",
-      "name": "Affinità Animale",
-      "description": "Affinità Animale",
-      "effects": [
-        {
-          "id": "handleAnimal",
-          "type": "modifier",
-          "resource": "skill.handleAnimal",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "empathy",
-          "type": "reminder",
-          "message": "+2 razziale alle prove di Empatia Selvatica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "skinwalker.base.spell-like-ability",
+      "name": "Capacità magica",
+      "description": "Un yenaldooshi con un punteggio di Saggezza pari o superiore a 11 può utilizzare la capacità magica “parlare con gli animali” una volta al giorno. Per determinare le prove necessarie per utilizzare questa capacità, viene utilizzato il modificatore di Saggezza del yenaldooshi stesso. Il livello dell’incantatore responsabile dell’abilità è uguale al livello del personaggio del yenaldooshi.",
+      "sourceName": "Spell-Like Ability",
+      "sourceDescription": "A skinwalker with a Wisdom score of 11 or higher can use speak with animals once per day as a spell-like ability, using his Wisdom modifier to determine his concentration checks. The caster level for this ability is equal to the skinwalker's character level."
     },
     {
-      "id": "skinwalker.changeShape",
-      "name": "Cambiare Forma",
-      "description": "Cambiare Forma",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Azione standard: forma bestiale con +2 razziale a una caratteristica fisica e un beneficio a scelta (due artigli 1d4, scurovisione 18 m oppure armatura naturale +1). Azione veloce per tornare umano; prima di cambiare beneficio occorre tornare umano. Applicare con potenziamenti manuali; retaggi specifici non dettagliati nella pagina non sono importati. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "skinwalker.base.animal-minded",
+      "name": "Mente animale",
+      "description": "I yenaldooshi hanno un bonus razziale di +2 nelle prove per Addestrare Animali e nelle prove di empatia con gli animali selvatici.",
+      "sourceName": "Animal-Minded",
+      "sourceDescription": "Skinwalkers have a +2 racial bonus on Handle Animal checks and on wild empathy checks."
     },
     {
-      "id": "skinwalker.spellLikeAbility",
-      "name": "Capacità Magica",
-      "description": "Capacità Magica",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Con Saggezza almeno 11: Parlare con gli Animali 1/giorno, LI pari al livello del personaggio. Incantesimo e usi manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "skinwalker.base.change-shape-su",
+      "name": "Cambiare forma (Sop)",
+      "description": "Un yenaldooshi può cambiare forma in una forma bestiale tramite un’azione standard. Nella forma bestiale, il yenaldooshi ottiene un bonus razziale +2 per la Forza, la Destrezza o la Costituzione che sceglie. Durante questa forma, il yenaldooshi presenta anche caratteristiche animalesche che conferiscono effetti speciali. Ogni volta che il yenaldooshi assume la forma bestiale, può scegliere di ottenere due attacchi a forma di artiglio, ciascuno causando 1d4 punti di danno, o 18 m di scurovisione, o un bonus di armatura naturale +1. Questi vantaggi durano fino a quando il yenaldooshi non torna alla sua forma umanoide tramite un’azione veloce. Il yenaldooshi deve prima tornare alla sua forma umanoide per poter cambiare nuovamente forma e ottenere nuovi vantaggi.",
+      "sourceName": "Change Shape (Su)",
+      "sourceDescription": "A skinwalker can change shape to a bestial form as a standard action. In bestial form, a skinwalker gains a +2 racial bonus to his choice of Strength, Dexterity, or Constitution. While in this form, a skinwalker also takes on an animalistic feature that provides a special effect. Each time a skinwalker assumes bestial form, he can choose to gain two claw attacks that each deal 1d4 points of damage, 60 foot darkvision, or a +1 natural armor bonus. These benefits last until the skinwalker returns to his humanoid form as a swift action. A skinwalker must first return to his humanoid form before changing to bestial form again to change benefits."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [
+    {
+      "id": "skinwalker.alternate.beast-talker",
+      "name": "Parlare con le bestie",
+      "description": "La capacità di alcuni skinwalker di comunicare con gli animali è più forte della loro capacità di trasformare. Tali skinwalker possono usare solo la loro capacità di cambiamento forma una volta al giorno per 1 minuto al livello, ma possono usare il loro parlare con gli animali abilità di incantesimo a volontà. Questo tratto razziale altera la forma del cambiamento e la capacità di incantesimo-come caratteristiche razziali.",
+      "sourceName": "Beast Talker",
+      "sourceDescription": "Some skinwalkers' ability to communicate with animals is stronger than their ability to transform. Such skinwalkers can only use their change shape ability once per day for 1 minute per level, but they can use their speak with animals spell-like ability at will. This racial trait alters the change shape and spell-like ability racial traits.",
+      "replacementText": "Legame Vitale",
+      "sourceReplacementText": "Lifebound"
+    }
+  ],
+  "sourceDescription": "Most people believe skinwalkers are half-breeds of lycanthropes, or that they share some slight version of the curse of those creatures. Skinwalker shamans say they are chosen by nature or the gods to be a bridge between the world of humanity and the animal world. The truth may lie somewhere between these two ideas. For indeed, skinwalkers are those with a lycanthrope crouching somewhere in the branches of their family tree. These distant progeny of monstrous werewolves and other creatures of the night have special talents unlike those of most civilized peoples, and they arise randomly among remote humanoid populations as well as within their own secretive sects. A pair of humans may give birth to a skinwalker - the dormant lycanthropic ancestry making itself known in a child neither beast nor human - or a pair of skinwalker parents may produce a skinwalker child, though these couplings can sometimes produce human children as well.\nSkinwalkers resemble humans much of the time, but they possess the uncanny ability to transform into bestial humanoids who combine the most fearsome aspects of flesh and fur. It's largely believed that skinwalkers originated far from the Inner Sea region, on the distant continent of Arcadia to the west, though their prevalence in Avistan and Garund leads many to question this theory.\nPhysical Description: Outwardly human, skinwalkers are virtually indistinguishable from others of the ethnic group into which they are born. Those rare skinwalkers who have bred true for generations tend to have dark eyes, straight dark hair, and richly colored skin. Skinwalkers' features vary greatly when they shapechange. They gain a bestial visage evoking the creatures they emulate; the snout elongates, teeth become more prominent, claws emerge from fingertips, and skin toughens into hide. Despite their shapechanging abilities, they are not immune to infection from full lycanthropes.\nSociety: Skinwalkers sometimes weave themselves into other societies, hoping their peculiar talents go unnoticed. They may also be nomads found in lands with wide-open spaces. Groups of skinwalkers hidden among a larger community of non-skinwalkers may regularly gather for lunar rituals or nocturnal pack hunting.\nRelations: Skinwalkers mostly populate human settlements and communities. They tend to get along with catfolk, tengus, and members of other animal-like races (including lycanthropes), and are comfortable taking their animalistic forms in the company of these fellows. However, many natural lycanthropes see skinwalkers as weaker, inferior versions of their own kind, and some lycanthropes even take to infecting or even hunting their distant kin.\nAlignment and Religion: Skinwalkers tend toward neutral alignments, but may be of any. Many follow the Green Faith or venerate deities with close ties to nature and the animal world, as well as those connected with hunting, transformation, travel, and trickery.\nAdventurers: Often on the move, skinwalkers make for excellent adventurers. Once they become comfortable in a group, most skinwalkers come to see their adventuring allies as their pack or herd.\nNames: Skinwalkers born in human and humanoid societies share the naming conventions of the surrounding culture. Skinwalkers born in their own packs typically have names similar to their overarching ethnicities appended with flavorful, animal-inspired appellations such as Bearmaw, Wolftamer, Fangblood, or Owlmarked.\nNon-Human Skinwalkers\nSkinwalkers are found mostly in human populations. However, because of the nature of lycanthropy, skinwalkers can feasibly be of any intelligent humanoid race. So while uncommon, a lycanthropic bloodline can descend through non-humans like halflings, dwarves, orcs, or elves. Non-human skinwalkers perhaps more closely resemble their non-lycanthropic parent race, but possess the same statistics as human-descended skinwalkers with the exception of size and effects dependent on size, such as the damage die of natural attacks. For example, a gnome skinwalker is Small, but otherwise is statistically identical to the base skinwalker race presented here (unless, of course, the character is descended from an alternate skinwalker heritage, in which case she has the statistics of that heritage). Regardless, skinwalkers of non-human descent are typically raised in the same culture as their parent race, and thus usually have the same cultural understanding and education that anyone in their community possesses. So while a half-orc skinwalker raised in an orc tribe might not gain automatic proficiency with the orc double-axe, that doesn't necessarily preclude him from honing his aggressive battle tactics and learning how to fight like an orc.",
+  "sources": [
+    "Bestiary 5",
+    "Inner Sea Races",
+    "Blood of the Moon",
+    "Pathfinder #115: Trail of the Hunted"
+  ],
+  "heritages": [
+    {
+      "name": "Discendente dei pipistrelli mannari (Bloodmarked)",
+      "description": "Questi yenaldooshi sono solitamente in gruppo e tendono a sottomettersi facilmente ai loro superiori. Preferiscono vivere in zone ricoperte da fitta vegetazione, come giungle o foreste. Spesso non hanno molta fiducia in coloro che non appartengono al loro clan.\nModificatori di caratteristica: +2 Intelligence, -2 Wisdom (+2 Dexterity while shapechanged)\nModificatori di abilità alternativi: Volare, Perception at night\nCapacità magica alternativa per oscurare la nebbia – 1 giorno al mese\nCaratteristiche bestiali\nAttacco con morsi che causa 1d6 di danno.\nBonus razziale +4 nelle prove di Percezione\nFiuto che si estende per una distanza di 9 m\nConsiderate il danno causato dalla caduta come se la distanza percorsa fosse di 6 m in meno rispetto a quanto realmente si è percorsa.",
+      "sourceName": "Werebat-Kin (Bloodmarked)",
+      "sourceDescription": "These skinwalkers are usually communal and defer readily to their superiors. They prefer dwelling in areas of dense foliage, such as jungles or forests. They often have little trust for those not in their immediate clan.\nAbility Modifiers +2 Intelligence, -2 Wisdom (+2 Dexterity while shapechanged)\nAlternate Skill Modifiers Fly, Perception at night\nAlternate Spell-Like Ability obscuring mist 1/day\nBestial Features\nBite attack that deals 1d6 points of damage\n+4 racial bonus on Perception checks\nScent to a range of 30 feet\nTreat falling damage as if the distance fallen were 20 feet less than it actually is"
+    },
+    {
+      "name": "Discendente degli orsi mannari (Coldborn)",
+      "description": "Conosciuti e rispettati come difensori della natura selvaggia in molte parti delle Terre dei Re Linnorm, questi yenaldooshi preferiscono spesso vivere in solitudine.\nModificatori di caratteristica: +2 Constitution, -2 Charisma (+2 Wisdom while shapechanged)\nModificatori di abilità alternativi: Scalare, wild empathy\nCapacità magica alternativa: calma gli animali 1 volta al giorno\nCaratteristiche bestiali\nAttacco con morsi che causa 1d6 di danno.\n2 artiglio attacca che ogni affare 1d4 punti di danno\nVelocità di scalata di 6 m\nFiuto che si estende per una distanza di 9 m",
+      "sourceName": "Werebear-Kin (Coldborn)",
+      "sourceDescription": "Known and respected as the defenders of the wild in many parts of the Lands of the Linnorm Kings, these skinwalkers often prefer to live as recluses.\nAbility Modifiers +2 Constitution, -2 Charisma (+2 Wisdom while shapechanged)\nAlternate Skill Modifiers Climb, wild empathy\nAlternate Spell-Like Ability calm animals 1/day\nBestial Features\nBite attack that deals 1d6 points of damage\n2 claw attacks that each deal 1d4 points of damage\nClimb speed of 20 feet\nScent to a range of 30 feet"
+    },
+    {
+      "name": "Discendente dei cinghiali mannari (Ragebred)",
+      "description": "Quei yenaldooshi sono noti per il loro temperamento esplosivo e la loro testardaggine. Queste caratteristiche gli hanno valso il rispetto in luoghi remoti di Garund, Cheliax e Varisia, tanto da essere considerati combattenti per la libertà.\nModificatori di caratteristica: +2 Strength, -2 Charisma (+2 Constitution while shapechanged)\nModificatori di abilità alternativi: Addestrare Animali, Percezione\nAlternare la capacità magica con il dialogo con gli animali (solo con maiali e cinghiali) 3 volte al giorno\nCaratteristiche bestiali\n+10 bonus razziale in velocità base\nAttacco causato da ferite gravi, che infligge 1d6 punti di danno.\n2 attacchi hoof che ogni affare 1d4 punti di danno\nFiuto che si estende per una distanza di 9 m",
+      "sourceName": "Wereboar-Kin (Ragebred)",
+      "sourceDescription": "These skinwalkers are known for their fiery tempers and stubborn streaks, features that have earned them respect in remote corners of Garund, Cheliax, and Varisia as freedom fighters.\nAbility Modifiers +2 Strength, -2 Charisma (+2 Constitution while shapechanged)\nAlternate Skill Modifiers Handle Animal, Perception\nAlternate Spell-Like Ability speak with animals (pigs and boars only) 3/day\nBestial Features\n+10 foot racial bonus to base speed\nGore attack that deals 1d6 points of damage\n2 hoof attacks that each deal 1d4 points of damage\nScent to a range of 30 feet"
+    },
+    {
+      "name": "Discendente dei coccodrilli mannari (Scaleheart)",
+      "description": "Questi yenaldooshi si trovano soprattutto in zone come i Shackles e le Sodden lands. Sono spesso brutali e crudeli.\nModificatori di caratteristica: +2 Constitution, -2 Wisdom (+2 Strength while shapechanged)\nModificatori di abilità alternativi: Furtività, wild empathy\nCapacità magica alternativa: spaventare 1 persona al giorno\nCaratteristiche bestiali\nAttacco con morsi che causa 1d6 di danno.\nScurovisione con una portata di 18 m\nVelocità di Nuotare di 9 m\nViolenza",
+      "sourceName": "Werecrocodile-Kin (Scaleheart)",
+      "sourceDescription": "Found most often in areas such as the Shackles and the Sodden lands, these skinwalkers are often brutish and cruel.\nAbility Modifiers +2 Constitution, -2 Wisdom (+2 Strength while shapechanged)\nAlternate Skill Modifiers Stealth, wild empathy\nAlternate Spell-Like Ability scare 1/day\nBestial Features\nBite attack that deals 1d6 points of damage\nDarkvision to a range of 60 feet\nSwim speed of 30 feet\nFerocity"
+    },
+    {
+      "name": "Discendente dei rapaci mannari (Aerieborn)",
+      "description": "Allineamento tipico: LN\nModificatori di caratteristica: +2 Sag, -2 Car (+2 Des while shapechanged)\nModificatori di abilità alternativi: Percezione, Intuizione\nCapacità magica alternativa: caduta di piume, 1/ giorno\nCaratteristiche bestiali\nAttacco con morsi che causa 1d6 di danno.\n2 attacchi di talone che ogni affare 1d4 punti di danno\nBonus razziale +4 nelle prove di Percezione\nAumentare la velocità di Volare rispetto alle altre fonti di velocità di 3 m",
+      "sourceName": "Wereraptor-Kin (Aerieborn)",
+      "sourceDescription": "Typical Alignment LN\nAbility Modifiers +2 Wis, -2 Cha (+2 Dex while shapechanged)\nAlternate Skill Modifiers Perception, Sense Motive\nAlternate Spell-Like Ability feather fall 1/day\nBestial Features\nBite attack that deals 1d6 points of damage\n2 talon attacks that each deal 1d4 points of damage\n+4 racial bonus on Perception checks\nIncrease fly speeds from other sources by 10 feet"
+    },
+    {
+      "name": "Discendente dei topi mannari (Nightskulk)",
+      "description": "Queste creature, che rientrano tra gli yenaldooshi più comuni, preferiscono vivere nelle aree urbane.\nModificatori di caratteristica: +2 Intelligence, -2 Strength (+2 Dexterity while shapechanged)\nModificatori di abilità alternativi: Addestrare Animali, Stealth in urban environments\nAlternare le capacità magiche per parlare con gli animali (solo roditori) 3 volte al giorno\nCaratteristiche bestiali\nAttacco con morsi che causa 1d6 di danno.\nVelocità di Scalare pari a 9 m\nDistrazione (ad eccezione dei casi in cui per ogni round viene utilizzato soltanto un attacco naturale, e in questi casi si utilizza la parola “insopportabile” invece di “nauseante”).\nFiuto che si estende per una distanza di 9 m",
+      "sourceName": "Wererat-Kin (Nightskulk)",
+      "sourceDescription": "These creatures, who are among the more common of the skinwalkers, prefer to dwell in urban areas.\nAbility Modifiers +2 Intelligence, -2 Strength (+2 Dexterity while shapechanged)\nAlternate Skill Modifiers Handle Animal, Stealth in urban environments\nAlternate Spell-Like Ability speak with animals (rodents only) 3/day\nBestial Features\nBite attack that deals 1d6 points of damage\nClimb speed of 30 feet\nDistraction (except with only one chosen natural attack per round, and sickens instead of nauseates).\nScent to a range of 30 feet"
+    },
+    {
+      "name": "Discendente degli squali mannari (Seascarred)",
+      "description": "Questi yenaldooshi sono solitamente persone con una volontà forte e un modo di parlare rapido e incisivo. Spesso lavorano a bordo delle navi pirata, dove le loro qualità vengono apprezzate molto.\nModificatori di caratteristica: +2 Wisdom, -2 Intelligence (+2 Constitution while shapechanged)\nModificatori di abilità alternativi: Percezione, Nuotare\nCapacità magica alternativa: animale (solo animali acquatici) 3/ giorno\nCaratteristiche bestiali\nRespirate sia l’acqua che l’aria.\nAttacco con morsi che causa 1d6 di danno.\nViolenza\nVelocità di Nuotare di 9 m",
+      "sourceName": "Wereshark-Kin (Seascarred)",
+      "sourceDescription": "These unusual skinwalkers tend to be strong-willed and brisk in their patterns of speech. They often serve aboard pirate ships, where their traits are well appreciated.\nAbility Modifiers +2 Wisdom, -2 Intelligence (+2 Constitution while shapechanged)\nAlternate Skill Modifiers Perception, Swim\nAlternate Spell-Like Ability charm animal (aquatic animals only) 3/day\nBestial Features\nBreathe water as well as air\nBite attack that deals 1d6 points of damage\nFerocity\nSwim speed of 30 feet"
+    },
+    {
+      "name": "Discendente delle tigri mannare (Fanglord)",
+      "description": "Yenaldooshi sono più comuni nella regione di Vudra che nella regione del Mare Interno. Sono noti per le loro atteggiamenti incostanti.\nModificatori di caratteristica: +2 Dexterity, -2 Wisdom (+2 Charisma while shapechanged)\nModificatori di abilità alternativi: Acrobazia, Percezione\nCapacità magica alternativa: 1 volta al giorno.\nCaratteristiche bestiali\nAttacco con morsi che causa 1d6 di danno.\n2 artiglio attacca che ogni affare 1d4 punti di danno\nBonus razziale di +3 m sulla velocità base\nVedere nell’oscurità",
+      "sourceName": "Weretiger-Kin (Fanglord)",
+      "sourceDescription": "More common in Vudra than the Inner Sea region, these skinwalkers are notorious for their fickle attitudes.\nAbility Modifiers +2 Dexterity, -2 Wisdom (+2 Charisma while shapechanged)\nAlternate Skill Modifiers Acrobatics, Perception\nAlternate Spell-Like Ability jump 1/day\nBestial Features\nBite attack that deals 1d6 points of damage\n2 claw attacks that each deal 1d4 points of damage\n+10-foot racial bonus to base speed\nSee in darkness"
+    },
+    {
+      "name": "Discendente dei lupi mannari (Witchwolf)",
+      "description": "Forse il ceppo più diffuso di yenaldooshi preferisce vivere insieme agli altri della propria specie.\nModificatori di caratteristica: +2 Constitution, -2 Intelligence (+2 Wisdom while shapechanged)\nModificatori di abilità alternativi: Percezione, wild empathy\nCapacità magica alternativa: 1/ giorno\nCaratteristiche bestiali\nAttacco con morsi che causa 1d6 di danno.\n2 artiglio attacca che ogni affare 1d4 punti di danno\nScurovisione 18 m\n+2 bonus razziale per tutti i tiri salvezza",
+      "sourceName": "Werewolf-Kin (Witchwolf)",
+      "sourceDescription": "Perhaps the most prevalent breed of skinwalker, witchwolves prefer dwelling with others of their kind.\nAbility Modifiers +2 Constitution, -2 Intelligence (+2 Wisdom while shapechanged)\nAlternate Skill Modifiers Perception, wild empathy\nAlternate Spell-Like Ability magic fang 1/day\nBestial Features\nBite attack that deals 1d6 points of damage\n2 claw attacks that each deal 1d4 points of damage\nDarkvision 60 feet\n+2 racial bonus on all saving throws"
+    }
+  ],
+  "favoredClassDescriptions": []
 }

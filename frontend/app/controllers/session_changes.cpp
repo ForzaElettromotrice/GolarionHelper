@@ -363,6 +363,10 @@ namespace sheet_ui
         actions.push_back({{"method", "consumeGrantedSpell"}, {"args", {{"id", wire(id)}}}});
         return std::nullopt;
     }
+    void SessionChanges::refillGrantedSpell(std::string_view id)
+    {
+        actions.push_back({{"method", "refillGrantedSpell"}, {"args", {{"id", wire(id)}}}});
+    }
     void SessionChanges::refillItemUsagePool(std::string_view itemId, std::string_view poolId)
     {
         actions.push_back({{"method", "refillItemUsagePool"}, {"args", {{"itemId", wire(itemId)}, {"poolId", wire(poolId)}}}});

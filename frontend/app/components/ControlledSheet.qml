@@ -4,6 +4,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Golarion.App
 import Golarion.Sheet
+import "CatalogSchema.js" as CatalogSchema
 
 SheetView {
     id: localSheet
@@ -40,6 +41,12 @@ SheetView {
             EnhancementsPanel {
                 width: parent.width
                 enhancements: localSheet.controller.enhancements
+                resourceNames: {
+                    const names = Object.assign({}, CatalogSchema.resourceLabels);
+                    for (const skill of localSheet.skillScoresData.skills ?? [])
+                        names[skill.resourceName] = skill.name;
+                    return names;
+                }
                 expressionTargets: enhancements.expressionTargets ?? []
                 effectResources: (enhancements.modifierResources ?? []).map(id => ({id, name: id,
                     kinds: [EnhancementsPanel.Bonus, EnhancementsPanel.Penalty]}))
@@ -160,6 +167,7 @@ SheetView {
                 width: parent.width
                 grantedSpells: localSheet.controller.grantedSpells.granted ?? []
                 spellNames: localSheet.controller.spellCatalogData.names ?? ({})
+                onRefillRequested: id => localSheet.controller.spellCommand(SheetController.RefillGranted, id, {})
                 onCastGrantedSpellRequested: id => localSheet.controller.spellCommand(SheetController.ConsumeGranted, id, {})
             }
             Label {
@@ -373,6 +381,7 @@ SheetView {
             }
             RacePanel {
                 width: parent.width
+                classificationLabels: CatalogSchema.valueLabels
                 race: localSheet.controller.race
                 catalog: localSheet.controller.raceCatalog()
                 alternateFeatures: race.alternateFeatures ?? []

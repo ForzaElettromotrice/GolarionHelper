@@ -1,56 +1,12 @@
 {
   "id": "aasimar",
   "name": "Aasimar",
+  "description": "Gli aasimar discendono da umani nelle cui vene scorre il sangue di celestiali o di altri esterni buoni. Sono più inclini alla gentilezza che alla malvagità e spesso si avvicinano a culti o organizzazioni legati ai celestiali. Il loro retaggio può restare latente per generazioni e manifestarsi all’improvviso nel figlio di due genitori all’apparenza umani. In molte società la nascita di un aasimar è di buon auspicio. Qualcuno, però, approfitta di questa reputazione per nascondere la propria crudeltà o avidità. Questi pochi conducono una doppia vita da cittadini esemplari o falsi eroi, contando sul fatto di essere gli ultimi di cui si sospetterebbe.\n\nAspetto fisico. Gli aasimar sembrano umani, salvo qualche dettaglio che ne rivela l’origine: capelli che brillano come il metallo, occhi del colore delle gemme, pelle luminosa o perfino un’aureola dorata.\n\nSocietà. Gli aasimar adottano le consuetudini della comunità in cui vivono. Molti gravitano intorno a chi combatte le ingiustizie e allevia le sofferenze. Nei regimi tirannici questo può metterli in conflitto con la legge, ma sanno agire con cautela e sviare gli oppressori. Gli aasimar corrotti operano spesso da soli o in società segrete per occultare i propri crimini. Quelli retti tendono a unirsi ad associazioni di allineamento buono, soprattutto chiese e ordini religiosi.\n\nRapporti. Gli aasimar sono più comuni nelle comunità umane, dove si sentono particolarmente a proprio agio, specie se conservano solo deboli segni di un lontano retaggio celestiale. Non è chiaro perché tale retaggio si manifesti soprattutto negli umani. Forse la loro adattabilità ha favorito la comparsa degli aasimar come razza distinta, mentre i tratti ereditari delle altre stirpi sono più stabili. I discendenti delle unioni tra queste ultime e gli abitanti dei piani superiori sono rarissimi e non hanno dato origine a una stirpe stabile.\n\nGli aasimar si ambientano quasi ovunque, grazie alla loro naturale grazia e affabilità. Vanno d’accordo con i mezzelfi, che come loro vivono ai margini dell’umanità. I mezzorchi mostrano meno pazienza per i loro bei visi e le parole eleganti. Alcuni cortigiani elfici li giudicano poco raffinati e li accusano di rimediare alle gaffe con il solo fascino. Gli gnomi, invece, sono affascinati dalla varietà del loro aspetto e dal mistero delle loro origini.\n\nAllineamento e religione. Gli aasimar sono per lo più buoni, anche se chi abbandona la via della rettitudine può cadere nella più profonda depravazione. Molti venerano divinità dell’onore, del valore, della protezione, della guarigione e del rifugio, o seguono culti legati alla casa, alla comunità e alla famiglia. Altri si dedicano all’arte, alla musica e al sapere, cercando verità e saggezza nella bellezza e nello studio.\n\nAvventurieri. Molti aasimar partono all’avventura perché nella società umana si sentono fuori posto e avvertono il richiamo di un destino più grande. Chierici, oracoli e paladini sono i più numerosi. Tra chi predilige la magia arcana sono comuni anche bardi, stregoni e convocatori. I barbari aasimar sono rari, ma quelli nati in tribù barbariche spesso ne diventano i capi e incoraggiano il clan ad adottare totem celestiali.\n\nNomi maschili: Aritian, Beltin, Cernan, Cronwier, Eran, Ilamin, Maudril, Okrin, Parant, Tural, Wyran, Zaigan.\n\nNomi femminili: Arken, Arsinoe, Davina, Drinma, Imesah, Masozi, Nijena, Niramour, Ondrea, Rhialla, Valtyra.",
   "qualities": [
-    {
-      "id": "aasimar.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Esterno nativo. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "aasimar.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
-    },
-    {
-      "id": "aasimar.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
-    },
     {
       "id": "aasimar.abilityScores",
       "name": "Caratteristiche",
-      "description": "Caratteristiche",
+      "description": "+2 alla Saggezza e +2 al Carisma.",
       "effects": [
         {
           "id": "wis",
@@ -70,12 +26,71 @@
           "bonusType": "racial",
           "expression": "2"
         }
-      ]
+      ],
+      "sourceName": "+2 Wisdom, +2 Charisma",
+      "sourceDescription": "Aasimars are insightful, confident, and personable. Aasimars of specific bloodlines (see below) gain different ability score modifiers as indicated."
+    },
+    {
+      "id": "aasimar.type",
+      "name": "Tipo",
+      "description": "Gli aasimar sono esterni con il sottotipo nativo.",
+      "effects": [
+        {
+          "id": "body",
+          "type": "carryingBodyType",
+          "bodyType": "biped"
+        },
+        {
+          "id": "type",
+          "type": "creatureTypeGrant",
+          "creatureType": "outsider"
+        },
+        {
+          "id": "subtype",
+          "type": "creatureSubtypeGrant",
+          "creatureSubtype": "native",
+          "creatureType": "outsider"
+        }
+      ],
+      "sourceName": "Native Outsider",
+      "sourceDescription": "Aasimars are outsiders with the native subtype."
+    },
+    {
+      "id": "aasimar.size",
+      "name": "Taglia",
+      "description": "Media. La taglia non comporta modificatori.",
+      "effects": [
+        {
+          "id": "size",
+          "type": "sizeBase",
+          "category": "medium"
+        }
+      ],
+      "sourceName": "Medium",
+      "sourceDescription": "Aasimars are Medium creatures and have no bonuses or penalties due to their size."
+    },
+    {
+      "id": "aasimar.baseSpeed",
+      "name": "Velocità terrestre",
+      "description": "Un aasimar si muove di 9 metri con una singola azione di movimento.",
+      "effects": [
+        {
+          "id": "land",
+          "type": "movementGrant",
+          "movementType": "land",
+          "baseSpeedExpression": "6",
+          "affectedByArmor": true,
+          "affectedByLoad": true,
+          "supportsRunning": true
+        }
+      ],
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Aasimars have a base speed of 30 feet."
     },
     {
       "id": "aasimar.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
+      "description": "Un aasimar parla Comune. Con un punteggio di Intelligenza elevato può scegliere altre lingue fra Draconico, Elfico, Gnomesco, Halfling, Nanico e Silvano.",
       "effects": [
         {
           "id": "common",
@@ -184,27 +199,298 @@
             "yaddithian"
           ]
         }
-      ]
+      ],
+      "sourceName": "Languages",
+      "sourceDescription": "Aasimars begin play speaking Common and Celestial. Aasimars with high Intelligence scores can choose from the following bonus languages: Draconic, Dwarven, Elven, Gnome, Halfling, and Sylvan."
     },
     {
       "id": "aasimar.favoredClassOptions",
       "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
+      "description": "Al passaggio di livello un aasimar può scegliere il beneficio previsto per la sua classe preferita.",
       "effects": [
         {
-          "id": "bardPerformance",
+          "id": "bardFascinate",
           "type": "favoredClassBonus",
-          "name": "Bardo — +1 livello effettivo per una Esibizione Bardica scelta",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Affascinare",
           "classes": [
             "bard"
           ],
           "selectionsPerBenefit": 6,
-          "description": "+1 livello effettivo per una Esibizione Bardica scelta. Ehi, appena hai tempo vedi di correggermi se necessario!",
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Affascinare.",
           "effects": [
             {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per una Esibizione Bardica scelta. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.a7be72734c8f",
+              "description": "Livello effettivo di Affascinare",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardCountersong",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Controcanto",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Controcanto.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.35d36894a211",
+              "description": "Livello effettivo di Controcanto",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardDistraction",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Distrazione",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Distrazione.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.17eb901e48f6",
+              "description": "Livello effettivo di Distrazione",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardInspireCourage",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Ispirare Coraggio",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Ispirare Coraggio.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.e91104f280e1",
+              "description": "Livello effettivo di Ispirare Coraggio",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardInspireCompetence",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Ispirare Competenza",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Ispirare Competenza.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.14a6ab6e3045",
+              "description": "Livello effettivo di Ispirare Competenza",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardSuggestion",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Suggestione",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Suggestione.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.82871e5e9434",
+              "description": "Livello effettivo di Suggestione",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardDirgeOfDoom",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Ispirare Terrore",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Ispirare Terrore.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.34d6c8faf104",
+              "description": "Livello effettivo di Ispirare Terrore",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardInspireGreatness",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Ispirare Grandezza",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Ispirare Grandezza.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.9df20aaa15a2",
+              "description": "Livello effettivo di Ispirare Grandezza",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardSoothingPerformance",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Musica Lenitiva",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Musica Lenitiva.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.86feb5703282",
+              "description": "Livello effettivo di Musica Lenitiva",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardFrighteningTune",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Accordo Spaventoso",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Accordo Spaventoso.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.65cf9dcc8eaa",
+              "description": "Livello effettivo di Accordo Spaventoso",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardInspireHeroics",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Ispirare Eroismo",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Ispirare Eroismo.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.037e07cf6194",
+              "description": "Livello effettivo di Ispirare Eroismo",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardMassSuggestion",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Suggestione di Massa",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Suggestione di Massa.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.385f142880cc",
+              "description": "Livello effettivo di Suggestione di Massa",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            }
+          ]
+        },
+        {
+          "id": "bardDeadlyPerformance",
+          "type": "favoredClassBonus",
+          "choiceGroup": "Bardo — Esibizione bardica",
+          "name": "Musica Mortale",
+          "classes": [
+            "bard"
+          ],
+          "selectionsPerBenefit": 6,
+          "description": "Ogni sei scelte aumenta di uno il livello effettivo per Musica Mortale.",
+          "effects": [
+            {
+              "id": "level",
+              "type": "modifier",
+              "resource": "featureLevel.bard.bard.feature.c65de99b3dfa",
+              "description": "Livello effettivo di Musica Mortale",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
             }
           ]
         },
@@ -216,12 +502,16 @@
             "cavalier"
           ],
           "selectionsPerBenefit": 4,
-          "description": "+1 danno contro il bersaglio della Sfida. Ehi, appena hai tempo vedi di correggermi se necessario!",
+          "description": "+1/4 al bonus ai danni contro il bersaglio della sfida.",
           "effects": [
             {
               "id": "benefit",
-              "type": "reminder",
-              "message": "+1 danno contro il bersaglio della Sfida. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "type": "modifier",
+              "resource": "featureParam.cavalier.cavalier.feature.067ea5831062.bonusDamage",
+              "description": "Bonus di classe preferita ai danni della Sfida",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
             }
           ]
         },
@@ -233,12 +523,16 @@
             "cleric"
           ],
           "selectionsPerBenefit": 2,
-          "description": "+1 danno da energia positiva contro non morti o Incanalare Allineamento contro esterni malvagi. Ehi, appena hai tempo vedi di correggermi se necessario!",
+          "description": "+1/2 ai danni da energia positiva incanalata contro i non morti o ai danni inflitti agli esterni malvagi con Incanalare Allineamento.",
           "effects": [
             {
               "id": "benefit",
-              "type": "reminder",
-              "message": "+1 danno da energia positiva contro non morti o Incanalare Allineamento contro esterni malvagi. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "type": "modifier",
+              "resource": "featureParam.cleric.cleric.feature.03e9833bc00c.favoredChannelDamage",
+              "description": "Bonus di classe preferita ai danni da incanalare",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
             }
           ]
         },
@@ -250,7 +544,7 @@
             "summoner"
           ],
           "selectionsPerBenefit": 1,
-          "description": "Alla prima scelta RD 1/male all'eidolon; successive +1/2, massimo 10. Conteggio e applicazione manuali. Ehi, appena hai tempo vedi di correggermi se necessario!",
+          "description": "La prima scelta conferisce all’eidolon RD 1/male. Ogni scelta successiva la aumenta di 1/2, fino a RD 10/male.",
           "effects": [
             {
               "id": "benefit",
@@ -267,14 +561,10 @@
             "oracle"
           ],
           "selectionsPerBenefit": 6,
-          "description": "+1 livello effettivo per una Rivelazione scelta. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 livello effettivo per una Rivelazione scelta. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
+          "description": "+1/6 al livello effettivo dell’oracolo per determinare gli effetti di una rivelazione a scelta.",
+          "effects": [],
+          "effectiveLevelChoice": "revelation",
+          "choiceGroup": "Oracolo — Rivelazione"
         },
         {
           "id": "paladinAura",
@@ -284,12 +574,34 @@
             "paladin"
           ],
           "selectionsPerBenefit": 6,
-          "description": "+1 al bonus morale ai TS delle aure. Ehi, appena hai tempo vedi di correggermi se necessario!",
+          "description": "+1/6 al bonus morale ai tiri salvezza conferito dalle aure del paladino.",
           "effects": [
             {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 al bonus morale ai TS delle aure. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "id": "courage",
+              "type": "modifier",
+              "resource": "featureParam.paladin.paladin.feature.f1744d66dd29.allySaveMorale",
+              "description": "Bonus di classe preferita al bonus morale dell’aura",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            },
+            {
+              "id": "resolve",
+              "type": "modifier",
+              "resource": "featureParam.paladin.paladin.feature.cb09c0adcbdf.allySaveMorale",
+              "description": "Bonus di classe preferita al bonus morale dell’aura",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
+            },
+            {
+              "id": "righteousness",
+              "type": "modifier",
+              "resource": "featureParam.paladin.paladin.feature.90063f8fe9d0.allySaveMorale",
+              "description": "Bonus di classe preferita al bonus morale dell’aura",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1"
             }
           ]
         },
@@ -301,12 +613,17 @@
             "sorcerer"
           ],
           "selectionsPerBenefit": 4,
-          "description": "+1 LI degli incantesimi da stregone con descrittore bene. Ehi, appena hai tempo vedi di correggermi se necessario!",
+          "description": "+1/4 al livello dell’incantatore per gli incantesimi da stregone con il descrittore bene.",
           "effects": [
             {
               "id": "benefit",
-              "type": "reminder",
-              "message": "+1 LI degli incantesimi da stregone con descrittore bene. Ehi, appena hai tempo vedi di correggermi se necessario!"
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.8:sorcerer12:spellcasting7:casting.casterLevel",
+              "description": "Livello dell’incantatore degli incantesimi da Stregone con descrittore bene",
+              "modifierType": "bonus",
+              "bonusType": "generic",
+              "expression": "1",
+              "condition": "descriptor.GOOD"
             }
           ]
         },
@@ -318,7 +635,7 @@
             "inquisitor"
           ],
           "selectionsPerBenefit": 2,
-          "description": "+1 a Conoscenze, Intimidire e Intuizione contro esterni.",
+          "description": "+1/2 alle prove di Conoscenze, Intimidire e Intuizione contro gli esterni.",
           "effects": [
             {
               "id": "knowledge",
@@ -359,31 +676,36 @@
     {
       "id": "aasimar.celestialLanguage",
       "name": "Linguaggio celestiale",
-      "description": "Linguaggio celestiale",
+      "description": "Oltre al Comune, un aasimar parla Celestiale.",
       "effects": [
         {
           "id": "celestial",
           "type": "languageGrant",
           "languageId": "celestial"
         }
-      ]
+      ],
+      "sourceName": "Celestial Language",
+      "sourceDescription": "Aasimars begin play speaking Common and Celestial."
     },
     {
       "id": "aasimar.darkvision",
       "name": "Scurovisione",
-      "description": "Scurovisione",
+      "description": "Un aasimar vede al buio fino a 18 metri.",
       "effects": [
         {
           "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "type": "senseGrant",
+          "sense": "darkvision",
+          "rangeUnits": 12
         }
-      ]
+      ],
+      "sourceName": "Darkvision",
+      "sourceDescription": "Aasimars can see in the dark up to 60 feet."
     },
     {
       "id": "aasimar.celestialResistance",
       "name": "Resistenze Celestiali",
-      "description": "Resistenze Celestiali",
+      "description": "Resistenza 5 a ciascuno dei seguenti tipi di danno: acido, elettricità e freddo.",
       "effects": [
         {
           "id": "acid",
@@ -403,24 +725,33 @@
           "energy": "cold",
           "expression": "5"
         }
-      ]
+      ],
+      "sourceName": "Celestial Resistance",
+      "sourceDescription": "Aasimars have acid resistance 5, cold resistance 5, and electricity resistance 5."
     },
     {
       "id": "aasimar.spellLikeAbility",
       "name": "Capacità Magiche",
-      "description": "Capacità Magiche",
+      "description": "Una volta al giorno può usare Luce Diurna come capacità magica. Il suo livello dell’incantatore è pari al livello del personaggio.",
       "effects": [
         {
           "id": "daylight",
-          "type": "reminder",
-          "message": "Luce Diurna 1/giorno; LI pari al livello del personaggio. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "type": "spellGrant",
+          "spellId": "daylight",
+          "casterLevelExpression": "@level",
+          "usage": {
+            "type": "limited",
+            "capacity": 1
+          }
         }
-      ]
+      ],
+      "sourceName": "Spell-Like Ability",
+      "sourceDescription": "Aasimars can use daylight once per day as a spell-like ability (with a caster level equal to the aasimar's character level). Aasimars of specific bloodlines (see below) gain other spell-like abilities in place of daylight."
     },
     {
       "id": "aasimar.skilled",
       "name": "Abile",
-      "description": "Abile",
+      "description": "+2 razziale alle prove di Diplomazia e Percezione.",
       "effects": [
         {
           "id": "diplomacy",
@@ -440,49 +771,62 @@
           "bonusType": "racial",
           "expression": "2"
         }
-      ]
+      ],
+      "sourceName": "Skilled",
+      "sourceDescription": "Aasimars have a +2 racial bonus on Diplomacy and Perception checks. Aasimars of specific bloodlines (see below) gain a +2 bonus on different skill checks as indicated."
     }
   ],
   "alternateFeatures": [
     {
       "id": "aasimar.halo",
       "name": "Aureola",
-      "description": "Aureola",
+      "description": "Può usare Luce a volontà, centrata sul proprio capo. Finché l’aureola è accesa, ottiene +2 di circostanza a Intimidire contro creature malvagie e ai tiri salvezza contro accecamento e abbagliamento.",
       "effects": [
         {
-          "id": "intimidate",
-          "type": "modifier",
-          "resource": "skill.intimidate",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "circumstance",
-          "expression": "2",
-          "condition": "Aureola attiva, contro creature malvagie"
-        },
-        {
-          "id": "saves",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "circumstance",
-          "expression": "2",
-          "condition": "Aureola attiva, contro cecità o abbagliamento"
-        },
-        {
           "id": "light",
-          "type": "reminder",
-          "message": "Luce a volontà sulla testa; attivazione e illuminazione manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "type": "spellGrant",
+          "spellId": "light",
+          "casterLevelExpression": "@level",
+          "usage": {
+            "type": "atWill"
+          }
         }
       ],
       "replaces": [
         "aasimar.darkvision"
-      ]
+      ],
+      "enhancement": {
+        "name": "Aureola",
+        "effects": [
+          {
+            "id": "intimidate",
+            "type": "modifier",
+            "resource": "skill.intimidate",
+            "description": "Beneficio razziale",
+            "modifierType": "bonus",
+            "bonusType": "circumstance",
+            "expression": "2",
+            "condition": "Contro creature malvagie"
+          },
+          {
+            "id": "saves",
+            "type": "modifier",
+            "resource": "savingThrow.all",
+            "description": "Beneficio razziale",
+            "modifierType": "bonus",
+            "bonusType": "circumstance",
+            "expression": "2",
+            "condition": "Contro cecità o abbagliamento"
+          }
+        ]
+      },
+      "sourceName": "Halo",
+      "sourceDescription": "Some aasimars possess the ability to manifest halos. An aasimar with this racial trait can create light centered on her head at will as a spell-like ability. When using her halo, she gains a +2 circumstance bonus on Intimidate checks against evil creatures and on saving throws against becoming blinded or dazzled."
     },
     {
       "id": "aasimar.celestialCrusader",
       "name": "Crociato Celestiale",
-      "description": "Crociato Celestiale",
+      "description": "Contro gli esterni malvagi ottiene +1 cognitivo ai tiri per colpire e alla CA. Per identificare questi esterni, i loro oggetti o i loro effetti può usare Conoscenze (piani) e Sapienza Magica anche senza addestramento, con +2 razziale.",
       "effects": [
         {
           "id": "attack",
@@ -525,35 +869,67 @@
           "condition": "Identificare esterni malvagi o loro oggetti ed effetti"
         },
         {
-          "id": "untrained",
-          "type": "reminder",
-          "message": "Per queste identificazioni sono utilizzabili senza addestramento Conoscenze (piani) e Sapienza Magica. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "id": "planesUntrained",
+          "type": "modifier",
+          "resource": "untrained.skill.knowledge.planes",
+          "description": "Utilizzabile senza gradi",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "1",
+          "condition": "Identificare esterni malvagi o loro oggetti ed effetti"
+        },
+        {
+          "id": "spellcraftUntrained",
+          "type": "modifier",
+          "resource": "untrained.skill.spellcraft",
+          "description": "Utilizzabile senza gradi",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "1",
+          "condition": "Identificare esterni malvagi o loro oggetti ed effetti"
         }
       ],
       "replaces": [
         "aasimar.skilled",
         "aasimar.celestialResistance"
-      ]
+      ],
+      "sourceName": "Celestial Crusader",
+      "sourceDescription": "Some aasimars follow their destiny to war against the powers of ultimate evil. These individuals gain a +1 insight bonus on attack rolls and to AC against evil outsiders and a +2 racial bonus on Knowledge (planes) and Spellcraft checks to identify evil outsiders or items or effects created by evil outsiders; they may use these skills untrained for this purpose."
     },
     {
       "id": "aasimar.scionOfHumanity",
       "name": "Discendente dell'Umanità",
-      "description": "Considera anche umanoide umano per effetti e prerequisiti; può passare per umano senza Camuffare. Ehi, appena hai tempo vedi di correggermi se necessario!",
+      "description": "Per gli effetti legati alla razza e per i prerequisiti conta sia come esterno nativo sia come umanoide umano. Può farsi passare per umano senza una prova di Camuffare.",
       "effects": [
         {
           "id": "manual",
           "type": "reminder",
-          "message": "Considera anche umanoide umano per effetti e prerequisiti; può passare per umano senza Camuffare. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "message": "Può passare per umano senza una prova di Camuffare. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        },
+        {
+          "id": "type",
+          "type": "creatureTypeGrant",
+          "creatureType": "humanoid",
+          "classificationScope": "countsAs"
+        },
+        {
+          "id": "subtype",
+          "type": "creatureSubtypeGrant",
+          "creatureSubtype": "human",
+          "creatureType": "humanoid",
+          "classificationScope": "countsAs"
         }
       ],
       "replaces": [
         "aasimar.celestialLanguage"
-      ]
+      ],
+      "sourceName": "Scion of Humanity",
+      "sourceDescription": "Some aasimars' heavenly ancestry is extremely distant. An aasimar with this racial trait counts as an outsider (native) and a humanoid (human) for any effect related to race, including feat prerequisites and spells that affect humanoids. She can pass for human without using the Disguise skill."
     },
     {
       "id": "aasimar.heavenborn",
       "name": "Figlio del Paradiso",
-      "description": "Figlio del Paradiso",
+      "description": "+2 alle prove di Conoscenze (piani). Il livello dell’incantatore aumenta di 1 per gli incantesimi con il descrittore bene o luce.",
       "effects": [
         {
           "id": "planes",
@@ -573,27 +949,36 @@
       "replaces": [
         "aasimar.skilled",
         "aasimar.spellLikeAbility"
-      ]
+      ],
+      "sourceName": "Heavenborn",
+      "sourceDescription": "Born in the celestial realms, aasimars with this racial trait gain a +2 bonus on Knowledge (planes) checks and they cast spells with the good or light descriptor at +1 caster level."
     },
     {
       "id": "aasimar.incorruptible",
       "name": "Incorruttibile",
-      "description": "Resistenza alla Corruzione contro male 1/giorno; su se stesso dura 1 ora/livello. Ehi, appena hai tempo vedi di correggermi se necessario!",
+      "description": "Una volta al giorno può usare Resistenza alla Corruzione contro il male come capacità magica. Se la usa su di sé, dura un’ora per livello.",
       "effects": [
         {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Resistenza alla Corruzione contro male 1/giorno; su se stesso dura 1 ora/livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "id": "magic",
+          "type": "spellGrant",
+          "spellId": "corruptionResistance",
+          "casterLevelExpression": "@level",
+          "usage": {
+            "type": "limited",
+            "capacity": 1
+          }
         }
       ],
       "replaces": [
         "aasimar.spellLikeAbility"
-      ]
+      ],
+      "sourceName": "Incorruptible",
+      "sourceDescription": "Occasionally, aasimars arise with the ability to further ward away evil. Aasimars with this racial trait can cast corruption resistance against evil once per day as a spell-like ability. If an aasimar uses this ability on herself, the duration increases to 1 hour per level."
     },
     {
       "id": "aasimar.truespeaker",
       "name": "Oratore Primevo",
-      "description": "Oratore Primevo",
+      "description": "+2 alle prove di Intuizione e Linguistica. Ogni grado investito in Linguistica permette di imparare due lingue.",
       "effects": [
         {
           "id": "senseMotive",
@@ -615,18 +1000,24 @@
         },
         {
           "id": "languages",
-          "type": "reminder",
-          "message": "Ogni grado in Linguistica permette due lingue invece di una; gestire manualmente la lingua aggiuntiva. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "type": "modifier",
+          "resource": "languages.linguistics.extraPerRank",
+          "description": "Lingue aggiuntive per grado",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "1"
         }
       ],
       "replaces": [
         "aasimar.skilled"
-      ]
+      ],
+      "sourceName": "Truespeaker",
+      "sourceDescription": "There are some aasimars whose language transcends all boundaries. They gain a +2 bonus on Linguistics and Sense Motive checks, and they learn two languages each time they gain a rank in Linguistics."
     },
     {
       "id": "aasimar.exaltedResistance",
       "name": "Resistenza Eccelsa",
-      "description": "Resistenza Eccelsa",
+      "description": "La sua resistenza agli incantesimi è pari a 5 + il livello del personaggio. Si applica agli incantesimi e alle capacità magiche con il descrittore male oppure usati da esterni malvagi.",
       "effects": [
         {
           "id": "resistance",
@@ -637,12 +1028,14 @@
       ],
       "replaces": [
         "aasimar.celestialResistance"
-      ]
+      ],
+      "sourceName": "Exalted Resistance",
+      "sourceDescription": "An aasimar with this racial trait gains spell resistance equal to 5 + her level against spells and spell-like abilities with the evil descriptor, as well as any spells and spell-like abilities cast by evil outsiders."
     },
     {
       "id": "aasimar.immortalSpark",
       "name": "Scintilla Immortale",
-      "description": "Scintilla Immortale",
+      "description": "+2 alle prove di Conoscenze (storia) e ai tiri salvezza contro effetti di morte. Una volta al giorno può usare Resistenza all’Invecchiamento Inferiore come capacità magica.",
       "effects": [
         {
           "id": "history",
@@ -665,19 +1058,26 @@
         },
         {
           "id": "spell",
-          "type": "reminder",
-          "message": "Resistenza all'Invecchiamento Inferiore 1/giorno. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "type": "spellGrant",
+          "spellId": "ageResistanceLesser",
+          "casterLevelExpression": "@level",
+          "usage": {
+            "type": "limited",
+            "capacity": 1
+          }
         }
       ],
       "replaces": [
         "aasimar.skilled",
         "aasimar.spellLikeAbility"
-      ]
+      ],
+      "sourceName": "Immortal Spark",
+      "sourceDescription": "Aasimars with this racial trait defy the powers of death. They gain a +2 bonus on Knowledge (history) checks and saving throws against death effects and can use lesser age resistance once per day as a spell-like ability."
     },
     {
       "id": "aasimar.deathlessSpirit",
       "name": "Spirito Immortale",
-      "description": "Spirito Immortale",
+      "description": "Ottiene resistenza 5 all’energia negativa e conserva i propri punti ferita quando acquisisce livelli negativi. Riceve +2 razziale ai tiri salvezza contro effetti di morte, risucchio di energia, energia negativa e incantesimi o capacità magiche di necromanzia.",
       "effects": [
         {
           "id": "negativeEnergy",
@@ -697,13 +1097,182 @@
         },
         {
           "id": "hitPoints",
-          "type": "reminder",
-          "message": "I livelli negativi non riducono i PF; eccezione da applicare manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          "type": "contribution",
+          "resource": "condition.negativeLevels.preventHitPointLoss",
+          "expression": "1"
         }
       ],
       "replaces": [
         "aasimar.celestialResistance"
-      ]
+      ],
+      "sourceName": "Deathless Spirit",
+      "sourceDescription": "Particularly strong-willed aasimars possess celestial spirits capable of resisting the powers of death. They gain resistance 5 against negative energy damage. They do not lose hit points when they gain a negative level, and they gain a +2 racial bonus on saving throws against death effects, energy drain, negative energy, and spells or spell-like abilities of the necromancy school."
+    },
+    {
+      "id": "aasimar.alternate.crusading-magic",
+      "name": "Magia della crociata",
+      "description": "Molti aasimar si addestrano a difendere il mondo dagli immondi, come quelli che invadono la Piaga del Mondo. Ottengono un bonus razziale di +2 alle prove di livello dell’incantatore per superare la resistenza agli incantesimi e alle prove di Conoscenze (piani).",
+      "sourceName": "Crusading Magic",
+      "sourceDescription": "Many aasimars feel obligated to train to defend the world against fiends such as the invaders from the Worldwound. These aasimars gain a +2 racial bonus on caster level checks to overcome spell resistance and on Knowledge (planes) checks.",
+      "replacementText": "Abile, Capacità Magiche",
+      "sourceReplacementText": "Skilled, Spell-Like Ability"
+    },
+    {
+      "id": "aasimar.alternate.lost-promise",
+      "name": "Promessa perduta",
+      "description": "In alcune comunità gli aasimar vengono perseguitati per la loro diversità. Le forze del male si compiacciono nel corrompere i loro doni celestiali. Finché mantiene un allineamento malvagio, l’aasimar ottiene il tratto razziale alternativo del tiefling che concede un morso o due artigli.",
+      "sourceName": "Lost Promise",
+      "sourceDescription": "While many view aasimars' beauty and celestial powers as a gift, in some communities an aasimar might be persecuted for being different and fall into darkness. The forces of evil delight in such a perversion of their celestial counterparts' gifts. As long as the aasimar retains an evil alignment, she gains the maw or claw tiefling alternate racial trait.",
+      "replacementText": "Capacità Magiche",
+      "sourceReplacementText": "Spell-Like Ability"
+    },
+    {
+      "id": "aasimar.alternate.variant-aasimar-abilities",
+      "name": "Capacità varianti degli aasimar",
+      "description": "Alcuni aasimar ricevono in dono o in sorte capacità insolite. Il GM può scegliere dalla tabella per i PNG o permettere ai giocatori di tirare un d%. Chi ha in mente una capacità precisa può concordarla con il GM. Per gli incantesimi e le capacità magiche concessi dalla tabella, il livello dell’incantatore è pari al livello del personaggio.\n1. Una volta al giorno puoi incanalare 1d6 punti di energia positiva come capacità soprannaturale.\n2. Tre volte al giorno, come capacità magica, puoi imporre le mani su una creatura per curarle 1 danno o infliggere 1 danno da energia positiva a un non morto. Tratta la capacità come un incantesimo di livello 0 basato sul Carisma. Il livello dell’incantatore è pari al tuo livello del personaggio.\n3. Come azione di movimento puoi far apparire o svanire un’aureola attorno alla testa. L’aureola emette luce colorata e illumina come una torcia.\n4. Una volta al giorno puoi bere un’ampolla di acqua santa per recuperare 1d6 punti ferita.\n5. Ottieni un bonus razziale di +4 alle prove di Conoscenze (religioni) che riguardano una divinità a tua scelta.\n6. Le tue dita artigliate sono armi naturali che infliggono 1d4 danni.\n7. Ottieni RD 2/male.\n8. Usa il punteggio di Carisma anziché quello di Costituzione per determinare quanti round puoi trattenere il respiro.\n9. Ottieni un ulteriore bonus razziale di +2 alla Forza.\n10. Puoi nutrirti esclusivamente di miele e vino.\n11. Respiri aria rarefatta o viziata senza conseguenze e non soffri mai di mal di montagna.\n12. Ottieni una velocità naturale di nuoto di 6 m.\n13. Ottieni un bonus razziale di +2 ai tiri per colpire per confermare i colpi critici contro esterni malvagi.\n14. Ottieni la capacità universale dei mostri aura innaturale. La CD per indurre un animale ad avvicinarsi a te è pari a 10 + metà del tuo livello del personaggio + il tuo modificatore di Carisma.\n15. Una volta al giorno, quando sei a 0 punti ferita, puoi agire per un round intero senza perdere un punto ferita e cadere privo di sensi.\n16. La tua grazia eccezionale ti aiuta a mantenere l’equilibrio. Ottieni un bonus razziale di +2 alle prove di Acrobazia.\n17. Puoi usare Lancia di Purezza una volta al giorno come capacità magica.\n18. Ottieni un bonus razziale di +2 ai tiri salvezza contro i veleni.\n19. Raggiunta l’età adulta, il tuo aspetto non invecchia più. Subisci comunque le normali penalità per l’età e muori quando giunge la tua ora.\n20. Ottieni un ulteriore bonus razziale di +2 alla Destrezza.\n21. Puoi far apparire d’oro o d’argento lucente qualsiasi armatura metallica che indossi. L’illusione dura finché la indossi.\n22. Ottieni un bonus razziale di +1 ai tiri salvezza su Volontà.\n23. Puoi usare Creare Acqua tre volte al giorno come capacità magica.\n24. Ottieni resistenza al sonoro 5.\n25. Una volta al giorno, per 1 round, puoi muoverti come se la tua velocità base sul terreno fosse di 15 m.\n26. Ottieni un bonus di schivare di +2 alla CA contro gli attacchi di opportunità delle creature con il sottotipo umano.\n27. Hai talento per l’artigianato di qualità. Ottieni un bonus razziale di +2 alle prove di una specialità di Artigianato a tua scelta.\n28. Una volta al giorno, per 1 minuto, comprendi qualsiasi creatura e puoi farti comprendere da essa come con Linguaggi.\n29. Durante il giorno ottieni +2 razziale alle prove di iniziativa.\n30. Scegli un’arma che normalmente infligge danni letali. Puoi usarla per infliggere danni non letali senza subire la consueta penalità di −4 ai tiri per colpire.\n31. Ottieni un bonus razziale di +2 ai tiri salvezza contro gli effetti di charme.\n32. Puoi usare Scudo Su Altri una volta al giorno come capacità magica.\n33. Quando monete o altri piccoli oggetti metallici passano per le tue mani, tornano puliti e lucidi.\n34. Ottieni un bonus di schivare di +2 alla CA contro gli attacchi di opportunità degli esterni malvagi e dei non morti.\n35. Puoi usare Aiuto una volta al giorno come capacità magica.\n36. Gli insetti non magici non ti mordono né ti pungono, salvo che la magia li costringa a farlo.\n37. Ottieni un bonus razziale di +2 alle prove di una specialità di Intrattenere a tua scelta.\n38. Una volta al giorno puoi emanare per 1 round un’aura luminosa con un raggio di 6 m, centrata su di te. Le creature nell’aura con punti ferita negativi si stabilizzano immediatamente.\n39. Imiti perfettamente il verso di qualsiasi animale.\n40. Ottieni un ulteriore bonus razziale di +2 all’Intelligenza.\n41. Tre volte al giorno puoi cantare per 10 minuti per far addormentare una creatura consenziente. Chi si addormenta ascoltandoti è protetto da Incubo e da incantesimi simili per tutta la durata del riposo.\n42. Quando usi con successo aiutare un altro per assistere qualcuno in una prova di abilità, conferisci un bonus di +3 anziché +2.\n43. Ottieni un bonus razziale di +2 ai tiri salvezza contro gli effetti di paura.\n44. Meditando per 10 minuti su una tomba, apprendi il nome di chi vi è sepolto.\n45. Le tue orecchie feline ti conferiscono +2 razziale alle prove di Percezione basate sull’udito.\n46. Una volta al giorno puoi usare un’arma a soffio che emette aria gelida in un cono di 3 m. Infligge 1d4 danni da freddo + metà del tuo livello, fino a un massimo di 1d4+5.\n47. Quando ti trovi entro 9 m da un esterno malvagio, provi un malessere allo stomaco e subisci una penalità di −1 alle prove di caratteristica.\n48. Puoi usare Arma Stupefacente una volta al giorno come capacità magica.\n49. Ottieni un bonus razziale di +1 ai tiri salvezza su Riflessi.\n50. Ottieni un ulteriore bonus razziale di +2 alla Saggezza.\n51. Puoi far maturare la frutta con un tocco.\n52. Comprendi qualsiasi testo scritto come se fossi sotto l’effetto di Comprensione dei Linguaggi.\n53. Ottieni un bonus razziale di +2 alla DMC.\n54. Ottieni un bonus razziale di +2 ai tiri salvezza contro incantesimi ed effetti che ti renderebbero abbagliato.\n55. Puoi usare Presagio una volta al giorno come capacità magica.\n56. Puoi usare Zona di Verità una volta al giorno come capacità magica.\n57. Ottieni un bonus razziale di +2 alle prove di Guarire.\n58. Una creatura che ti morde deve superare un tiro salvezza su Tempra con CD 12 o essere inferma per 1d4 round.\n59. Le creature buone che evochi con Evoca Mostri rimangono per 3 round in più.\n60. Conosci sempre la posizione del sole.\n61. Ottieni un bonus razziale di +1 ai tiri per colpire e per i danni contro gli esterni malvagi.\n62. Ottieni un bonus razziale di +4 ai tiri salvezza per rimuovere i tuoi livelli negativi temporanei.\n63. La tua corporatura robusta e stabile ti conferisce +2 razziale alla DMC contro i tentativi di spingere e sbilanciare.\n64. Ottieni un bonus razziale di +4 alle prove di Intimidire per demoralizzare gli avversari.\n65. Una volta al giorno, come azione di round completo, puoi far apparire dal nulla un simbolo sacro d’argento. Dura 1 ora o finché non lo lasci cadere.\n66. Sei immune alla capacità speciale creare progenie dei non morti.\n67. Ottieni un bonus razziale di +2 alle prove di Intuizione.\n68. Puoi usare Vento Sussurrante una volta al giorno come capacità magica.\n69. Le tue lacrime guariscono le malattie. Puoi usare Rimuovi Malattia una volta al giorno come capacità magica.\n70. Ottieni un ulteriore bonus razziale di +2 alla Costituzione.\n71. La luce solare ti nutre. Mezz’ora di esposizione diretta al sole equivale a un pasto abbondante. Devi comunque bere acqua.\n72. Ottieni resistenza agli incantesimi pari a 10 + metà dei tuoi Dadi Vita.\n73. Se il tuo corpo giace su terreno consacrato e si prega la tua divinità per 24 ore consecutive, torni in vita come per effetto di Rianimare Morti. La capacità può funzionare 1d4 volte nell’arco della tua esistenza.\n74. Una volta al giorno puoi rinvigorire una creatura con un bacio: se è esausta diventa affaticata, se è affaticata torna in condizioni normali.\n75. Entro 3 m da una creatura puoi percepire se è incinta.\n76. Ottieni un bonus razziale di +2 ai tiri salvezza contro le maledizioni.\n77. Ottieni un bonus razziale di +2 alle prove di Conoscenze (piani).\n78. Il tuo corpo è sempre piacevolmente caldo. Ottieni un bonus razziale di +4 per resistere agli effetti del freddo ambientale.\n79. Conosci sempre la posizione delle stelle.\n80. Ottieni resistenza al fuoco 5.\n81. Durante il riposo recuperi il doppio dei normali punti ferita.\n82. Puoi usare Riparare tre volte al giorno come capacità magica.\n83. Quando sei entro 9 m da un esterno buono, ti senti rinvigorito e ottieni +1 razziale alle prove di caratteristica.\n84. Ottieni un bonus razziale di +4 per resistere agli effetti del caldo ambientale.\n85. Quando sei bersaglio di Ristorare Inferiore o di un altro incantesimo o effetto che cura danni temporanei alle caratteristiche, recuperi 1 punto aggiuntivo di tali danni.\n86. Puoi usare Benedizione del Coraggio e della Vita una volta al giorno come capacità magica.\n87. Ottieni un bonus razziale di +2 alle prove di Addestrare Animali e Cavalcare.\n88. Una volta al giorno, come azione di movimento, puoi conferire la capacità sacra a un’arma da mischia che impugni. Dura 3 round o finché non lasci cadere o cedi l’arma.\n89. Ottieni un bonus razziale di +2 ai tiri salvezza contro le malattie.\n90. Ottieni un ulteriore bonus razziale di +2 al Carisma.\n91. Dopo la tua morte, il tuo corpo non può essere rianimato come non morto.\n92. Ottieni un bonus razziale di +1 ai tiri salvezza su Tempra.\n93. Una volta al giorno puoi evocare un arconte lanterna come con Evoca Mostri III.\n94. Puoi parlare con i cavalli e gli altri equini.\n95. Ottieni un bonus razziale di +2 alle prove di Diplomazia.\n96. Ottieni un bonus razziale di +2 alle prove di Utilizzare Congegni Magici.\n97. Ottieni RD 2/magia.\n98. Puoi usare Alleato Compassionevole una volta al giorno come capacità magica.\n99. Ottieni una velocità naturale di volo di 6 m con manovrabilità scarsa.\n100. Tira due volte su questa tabella. Ignora ogni ulteriore risultato di 100.",
+      "sourceName": "Variant Aasimar Abilities",
+      "sourceDescription": "Some aasimars are blessed or cursed with unusual abilities. GMs may customize their aasimar NPCs using the following chart, or allow their players to do so by rolling a d%. Players with a particular character concept in mind may consult their GM if they want to select a specific variant ability. Any abilities that grant spells or spell-like abilities are treated as having a caster level equal to the aasimar's character level.\n1 — You can channel 1d6 points of positive energy once per day as a supernatural ability.\n2 — 3/day as a spell-like ability, you can lay hands on a creature and heal them of 1 point of damage (or deal 1 point of positive energy damage to an undead creature). Treat this as a 0-level spell that uses Charisma as spellcasting stat, and your character level as caster level.\n3 — As a move action, you can manifest or dismiss a halo around your head that sheds colored light as a torch.\n4 — Once per day, you can drink a flask of holy water to heal 1d6 hit points.\n5 — You gain a +4 racial bonus on Knowledge (religion) checks pertaining to a deity of your choice.\n6 — You possess taloned fingers that act as natural weapons and deal 1d4 points of damage.\n7 — You gain DR 2/evil.\n8 — You use your Charisma score instead of your Constitution score to determine how many rounds you can ‹misc/hold your breath›.\n9 — You gain an additional +2 racial bonus to your Strength score.\n10 — You can subsist entirely on honey and wine.\n11 — You can breathe both thin and stale air without ill effects, and you never suffer from ‹rule/altitude sickness›.\n12 — You have a natural swim speed of 20 feet.\n13 — You gain a +2 racial bonus on attack rolls made to confirm critical hits against evil outsiders.\n14 — You possess the ‹umr/unnatural aura› universal monster ability, except the DC to make animals come near you is equal to 10 + 1/2 your character level + your Charisma modifier.\n15 — Once per day, when you are at 0 hit points, you can take a full round of actions without losing a hit point and falling unconscious.\n16 — You display exceptional grace and easily keep your balance. You gain a +2 racial bonus on Acrobatics checks.\n17 — You can cast ‹spell/spear of purity› once per day as a spell-like ability.\n18 — You gain a +2 racial bonus on saving throws made against poison.\n19 — Once you've reached adulthood, you never appear to age, although you take aging penalties normally and die when it is your time.\n20 — You gain an additional +2 racial bonus to your Dexterity score.\n21 — You can manipulate any metal armor you wear, causing it to appear to be made of shining silver or gold. This illusion lasts only as long as you wear your armor.\n22 — You gain a +1 racial bonus on Will saves.\n23 — You can cast ‹spell/create water› three times per day as a spell-like ability.\n24 — You gain sonic resistance 5.\n25 — Once per day, you can exhibit a burst of speed, moving as if your base land speed were 50 feet for 1 round.\n26 — You gain a +2 dodge bonus to AC against attacks of opportunity made by creatures of the human subtype.\n27 — You have a knack for creating high-quality objects. You gain a +2 racial bonus on any one kind of Craft check.\n28 — Once per day, for 1 minute, you can understand and be understood by any creature as though using ‹spell/tongues›.\n29 — You gain a +2 racial bonus on initiative checks during the day.\n30 — Pick one weapon that normally deals lethal damage. You can deal nonlethal damage with that weapon without the usual -4 penalty on your attack rolls.\n31 — You gain a +2 racial bonus on saving throws against charm effects.\n32 — You can cast ‹spell/shield other› once per day as a spell-like ability.\n33 — When coins or other small metal objects pass through your hands, they become perfectly clean and shiny again.\n34 — You gain a +2 dodge bonus to your AC against attacks of opportunity from evil outsiders or undead.\n35 — You can cast ‹spell/aid› once per day as a spell-like ability.\n36 — Nonmagical insects never bite or sting you unless magically compelled to do so.\n37 — You gain a +2 racial bonus on checks made with any one Perform skill.\n38 — Once per day, you can generate a glowing aura that emanates in a 20-foot radius centered on you. Any creature within the aura that is at negative hit points stabilizes immediately. The aura lasts for 1 round.\n39 — You can mimic the sound of any animal perfectly.\n40 — You gain an additional +2 racial bonus to your Intelligence score.\n41 — Three times per day, you can sing for 10 minutes to put one willing creature to sleep. Any creature that falls asleep to the sound of your song is protected from ‹spell/nightmare› and similar spells for the duration of its rest.\n42 — Whenever you successfully use the aid another action to help someone make a skill check, you grant a +3 bonus instead of +2.\n43 — You gain a +2 racial bonus on saving throws made against fear effects.\n44 — If you stand atop a grave and meditate for 10 minutes, you learn the name of whoever lies buried below.\n45 — You have cat-like ears that grant you a +2 racial bonus on hearing-based Perception checks.\n46 — Once per day, you can breathe frosty air in a 10-foot cone. This acts as a breath weapon that deals a number of points of cold damage equal to 1d4 + 1/2 your level, to a maximum of 1d4+5.\n47 — You feel sick to your stomach and take a -1 penalty on ability checks when within 30 feet of an evil outsider.\n48 — You can cast ‹spell/weapon of awe› once per day as a spell-like ability.\n49 — You gain a +1 racial bonus on Reflex saves.\n50 — You gain an additional +2 racial bonus to your Wisdom score.\n51 — You can make fruit ripen with a touch.\n52 — You can understand any written material as though under the effects of ‹spell/comprehend languages›.\n53 — You gain a +2 racial bonus to your CMD.\n54 — You gain a +2 racial bonus on saving throws against spells and effects that would cause you to become dazzled.\n55 — You can cast ‹spell/augury› once per day as a spell-like ability.\n56 — You can cast ‹spell/zone of truth› once per day as a spell-like ability.\n57 — You gain a +2 racial bonus on Heal checks.\n58 — Any creature that bites you must succeed at a DC 12 Fortitude save or become sickened for 1d4 rounds.\n59 — Any good creature you call via ‹spell/summon monster› remains for 3 rounds longer than usual.\n60 — You always know the current position of the sun.\n61 — You gain a +1 racial bonus on attack and damage rolls against evil outsiders.\n62 — You gain a +4 racial bonus on saving throws to remove any temporary negative levels you possess.\n63 — You have a strong and stable build. You gain a +2 racial bonus to CMD against bull rush and trip attempts.\n64 — You gain a +4 racial bonus on Intimidate checks made to demoralize foes.\n65 — Once per day as a full-round action, you can summon a silver holy symbol out of thin air. The holy symbol remains in existence for 1 hour or until you drop it.\n66 — You are immune to undead creatures' create spawn special ability.\n67 — You gain a +2 racial bonus on Sense Motive checks.\n68 — You can cast ‹spell/whispering wind› once per day as a spell-like ability.\n69 — Your tears cure disease. You can cast ‹spell/remove disease› once per day as a spell-like ability.\n70 — You gain an additional +2 racial bonus to your Constitution score.\n71 — You gain sustenance from sunlight. Standing in direct sunlight for half an hour nourishes you as though you had just eaten a hearty meal. You still need to drink water.\n72 — You gain spell resistance equal to 10 + 1/2 your Hit Dice.\n73 — If your body is placed on consecrated ground and prayers to your deity are recited continuously for 24 hours, you return to life as if by a ‹spell/raise dead› spell. This ability works 1d4 times in your lifetime.\n74 — Your kiss invigorates others. Once per day, you can kiss a creature to change its condition from exhausted to fatigued, or from fatigued to normal.\n75 — You can sense when a creature is pregnant by standing within 10 feet of the creature.\n76 — You gain a +2 racial bonus on saving throws made against curses.\n77 — You gain a +2 racial bonus on Knowledge (planes) checks.\n78 — You are always comfortably warm. You gain a +4 racial bonus to resist environmental cold effects.\n79 — You always know the current position of the stars.\n80 — You gain fire resistance 5.\n81 — You heal double the normal amount of hit points while resting.\n82 — You can cast ‹spell/mending› three times per day as a spell-like ability.\n83 — You feel energized and gain a +1 racial bonus on ability checks while you are within 30 feet of a good outsider.\n84 — You gain a +4 racial bonus to resist environmental heat effects.\n85 — When targeted by ‹spell/lesser restoration› or another spell or effect that cures temporary ability damage, you heal an extra +1 point of temporary ability damage.\n86 — You can cast ‹spell/blessing of courage and life› once per day as a spell-like ability.\n87 — You gain a +2 racial bonus on Handle Animal and Ride checks.\n88 — Once per day as a move action, you can make a melee weapon you are wielding ‹magic-enh/holy›. The enchantment lasts for 3 rounds or until you drop or give away your weapon.\n89 — You gain a +2 racial bonus on saving throws made against disease.\n90 — You gain an additional +2 racial bonus to your Charisma score.\n91 — If you die, your body can never be reanimated as an undead creature.\n92 — You gain a +1 racial bonus on Fortitude saves.\n93 — You can summon a ‹monster/lantern archon› once per day as though by ‹spell/summon monster III›.\n94 — You can speak to horses and other equine animals.\n95 — You gain a +2 racial bonus on Diplomacy checks.\n96 — You gain a +2 racial bonus on Use Magic Device checks.\n97 — You gain DR 2/magic.\n98 — You can cast ‹spell/compassionate ally› once per day as a spell-like ability.\n99 — You have a natural fly speed of 20 feet (poor).\n100 — Roll on this table twice, ignoring any further rolls of 100.",
+      "replacementText": "Capacità Magiche",
+      "sourceReplacementText": "Spell-Like Ability"
+    }
+  ],
+  "sourceDescription": "Aasimars are humans with a significant amount of celestial or other good outsider blood in their ancestry. While not always benevolent, aasimars are more inclined toward acts of kindness rather than evil, and they gravitate toward faiths or organizations associated with celestials. Aasimar heritage can lie dormant for generations, only to appear suddenly in the child of two apparently human parents. Most societies interpret aasimar births as good omens, though it must be acknowledged that some aasimars take advantage of the reputation of their kind, brutally subverting the expectations of others with acts of terrifying cruelty or abject venality. \"It's always the one you least suspect\" is the axiom these evil aasimars live by, and they often lead double lives as upstanding citizens or false heroes, keeping their corruption well hidden. Thankfully, these few are the exception and not the rule.\n\nPhysical Description: Aasimars look mostly human except for some minor physical trait that reveals their unusual heritage. Typical aasimar features include hair that shines like metal, jewel-toned eyes, lustrous skin color, or even glowing, golden halos.\n\nSociety: Aasimars cannot truly be said to have an independent society of their own. As an offshoot of humanity, they adopt the societal norms around them, though most find themselves drawn to those elements of society that work for the redress of injustice and the assuagement of suffering. This sometimes puts them on the wrong side of the law in more tyrannical societies, but aasimars can be careful and cunning when necessary, able to put on a dissembling guise to divert the attention of oppressors elsewhere. While corrupt aasimars may be loners or may establish secret societies to conceal their involvement in crime, righteous aasimars are often found congregating in numbers as part of good-aligned organizations, especially (though not always) churches and religious orders.\n\nRelations: Aasimars are most common and most comfortable in human communities. This is especially true of those whose lineage is more distant and who bear only faint marks of their heavenly ancestry. It is unclear why the touch of the celestial is felt so much more strongly in humanity than other races, though it may be that humanity's inherent adaptability and affinity for change is responsible for the evolution of aasimars as a distinct race. Perhaps the endemic racial traits of other races are too deeply bred, too strongly present, and too resistant to change. Whatever dalliances other races may have had with the denizens of the upper planes, the progeny of such couplings are vanishingly rare and have never bred true.\n\nHowever, even if they generally tend toward human societies, aasimars can become comfortable in virtually any environment. They have an easy social grace and are disarmingly personable. They get on well with half-elves, who share a similar not-quite-human marginal status, though their relations are often less cordial with half-orcs, who have no patience for aasimars' overly pretty words and faces. Elven courtiers sometimes dismiss aasimars as unsophisticated, and criticize them for relying on natural charm to overcome faux pas. Perhaps of all the known races, gnomes find aasimars most fascinating, and have an intense appreciation for their varied appearances as well as the mystique surrounding their celestial heritage.\n\nAlignment and Religion: Aasimars are most often of good alignment, though this isn't necessarily universal, and aasimars that have turned their back on righteousness may fall into an unfathomable abyss of depravity. For the most part, however, aasimars favor deities of honor, valor, protection, healing, and refuge, or simple and prosaic faiths of home, community, and family. Some also follow the paths of art, music, and lore, finding truth and wisdom in beauty and learning.\n\nAdventurers: Aasimars frequently become adventurers, as they often do not quite feel at home in human society and feel the pull of some greater destiny. Clerics, oracles, and paladins are most plentiful in their ranks, though bards, sorcerers, and summoners are not uncommon among those with a fondness for arcane magic. Aasimar barbarians are rare, but when born into such tribes they often rise to leadership and encourage their clans to embrace celestial totems.\n\nMale Names: Aritian, Beltin, Cernan, Cronwier, Eran, Ilamin, Maudril, Okrin, Parant, Tural, Wyran, Zaigan.\n\nFemale Names: Arken, Arsinoe, Davina, Drinma, Imesah, Masozi, Nijena, Niramour, Ondrea, Rhialla, Valtyra.",
+  "sources": [
+    "Inner Sea Races",
+    "Pathfinder RPG Bestiary",
+    "Advanced Race Guide",
+    "Blood of Angels"
+  ],
+  "heritages": [
+    {
+      "name": "Sangue di agathion (Idyllkin)",
+      "description": "Idyllkin possiede aspetti “bestiali” e una natura calma e pacifica. Spesso agisce come intermediario pacifico tra coloro che agiscono in modo legale e coloro che invece agiscono in modo caotico.\nAscendenza: Agathion\nAllineamento tipico: NB\nModificatori di caratteristica: +2 Cos, +2 Car\nModificatori di abilità alternativi: Addestrare Animali, Sopravvivenza\nCapacità magica alternativa: Idyllkin ottiene la capacità di invocare il alleato della natura come capacità magica.",
+      "sourceName": "Agathion-Blooded (Idyllkin)",
+      "sourceDescription": "Idyllkin possess bestial aspects and calm dispositions, and often act as peaceful intermediaries between lawful and chaotic agents of good.\nAncestry Agathion\nTypical Alignment NG\nAbility Modifiers +2 Con, +2 Cha\nAlternate Skill Modifiers Handle Animal, Survival\nAlternate Spell-Like Ability Idyllkin gain summon nature's ally II as a spell-like ability."
+    },
+    {
+      "name": "Sangue di angelo (Angelkin)",
+      "description": "Gli Angelkin sono esseri mortali, ma rappresentano esempi straordinari di bellezza. Sono anche modelli di comportamento virtuoso e luminosi, indipendentemente dalle molteplici forme che possono assumere.\nAscendenza: angelo\nTipico allineamento… Qualcosa di normale, insomma.\nModificatori di caratteristica: +2 For, +2 Car\nModificatori di abilità alternativi: Guarire, Conoscenze (piani)\nCapacità magica alternativa: Gli Angelkin ottengono un “alter ego” come capacità magica.",
+      "sourceName": "Angel-Blooded (Angelkin)",
+      "sourceDescription": "Angelkin are mortal paragons of exceptional beauty, and they serve as exemplars of good and light regardless of the myriad forms they may take.\nAncestry Angel\nTypical Alignment Any good\nAbility Modifiers +2 Str, +2 Cha\nAlternate Skill Modifiers Heal, Knowledge (planes)\nAlternate Spell-Like Ability Angelkin gain alter self as a spell-like ability."
+    },
+    {
+      "name": "Sangue di arconte (Lawbringers)",
+      "description": "I Lawbringers sono i difensori della giustizia e dei malvagi, e spesso credono che il caos sia la causa di tutti i dolori umani.\nAscendenza: arconte\nAllineamento tipico: LB\nModificatori di caratteristica: +2 Cos, +2 Sag\nModificatori di abilità alternativi: Intimidire, Intuizione\nLe capacità magiche alternative conferiscono ai Lawbringers una fiamma continua, come parte delle loro capacità magiche.",
+      "sourceName": "Archon-Blooded (Lawbringers)",
+      "sourceDescription": "Lawbringers are champions of justice and of doling out punishment to the wicked, and often believe chaos is the cause of all mortal suffering.\nAncestry Archon\nTypical Alignment LG\nAbility Modifiers +2 Con, +2 Wis\nAlternate Skill Modifiers Intimidate, Sense Motive\nAlternate Spell-Like Ability Lawbringers gain continual flame as a spell-like ability."
+    },
+    {
+      "name": "Sangue di azata (Musetouched)",
+      "description": "I Musetouched rappresentano l’espressione vivente della libertà e della gioia; viaggiano per il mondo nel tentativo di liberare le persone meno fortunate.\nAscendenza: Azata\nAllineamento tipico: CB\nModificatori di caratteristica: +2 Des, +2 Car\nModificatori di abilità alternativi: Diplomazia, Intrattenere\nCapacità magica alternativa: “Musetouched” può ottenere “glitterdust” come capacità magica.",
+      "sourceName": "Azata-Blooded (Musetouched)",
+      "sourceDescription": "The musetouched epitomize freedom and joy, and travel the world to liberate less fortunate individuals.\nAncestry Azata\nTypical Alignment CG\nAbility Modifiers +2 Dex, +2 Cha\nAlternate Skill Modifiers Diplomacy, Perform\nAlternate Spell-Like Ability Musetouched gain glitterdust as a spell-like ability."
+    },
+    {
+      "name": "Sangue di garuda (Plumekith)",
+      "description": "Le loro caratteristiche aviarie scintillanti rendono i plumekith immediatamente riconoscibili. Anche se possono comportarsi in modo impulsivo, i plumekith non mai trascurano i propri doveri, una volta preso una decisione.\nAscendenza: Garuda\nAllineamento tipico: CB\nModificatori di caratteristica: +2 Des, +2 Sag\nModificatori di abilità alternativi: Acrobazia, Volare\nCapacità magica alternativa: Plumekith ottiene la capacità di percepire l’invisibilità come una capacità magica.",
+      "sourceName": "Garuda-Blooded (Plumekith)",
+      "sourceDescription": "Their shimmering avian features make plumekith instantly recognizable. Though they can act rashly, plumekith never shirk their duty after making a commitment.\nAncestry Garuda\nTypical Alignment CG\nAbility Modifiers +2 Dex, +2 Wis\nAlternate Skill Modifiers Acrobatics, Fly\nAlternate Spell-Like Ability Plumekith gain see invisibility as a spell-like ability."
+    },
+    {
+      "name": "Sangue di peri (Emberkin)",
+      "description": "I maestri della magia del fuoco, gli Emberkin, percepiscono il fascino opposto proveniente sia dai loro antenati, sia da un angelo caduto lungo la loro stirpe. Si trovano quindi nella situazione di dover scegliere tra il bene e il male.\nAscendenza: Peri\nAllineamento tipico: NB\nModificatori di caratteristica: +2 Int, +2 Car\nModificatori di abilità alternativi: Conoscenze (piani), Sapienza Magica\nCapacità magica alternativa: Emberkin acquisisce pirotecnica come capacità magica.",
+      "sourceName": "Peri-Blooded (Emberkin)",
+      "sourceDescription": "Masters of fire magic, emberkin feel the dual pull of their peri forebear as well as that of a fallen angel further down their ancestry, and wrestle with their urges to do both good and evil.\nAncestry Peri\nTypical Alignment NG\nAbility Modifiers +2 Int, +2 Cha\nAlternate Skill Modifiers Knowledge (planes), Spellcraft\nAlternate Spell-Like Ability Emberkin gain pyrotechnics as a spell-like ability."
+    }
+  ],
+  "favoredClassDescriptions": [
+    {
+      "name": "Samurai",
+      "description": "Aggiunge +1/4 al bonus ai danni del samurai contro il bersaglio della sua sfida.",
+      "sourceName": "Samurai",
+      "sourceDescription": "Add +¼ to the samurai's bonus to damage against targets of his challenge."
+    },
+    {
+      "name": "Bardo",
+      "description": "Scegli un’esibizione bardica. Per determinarne gli effetti, il livello effettivo del bardo aumenta di 1/6.",
+      "sourceName": "Bard",
+      "sourceDescription": "Choose one bardic performance; treat the bard as +⅙ level higher when determining the effects of that performance."
+    },
+    {
+      "name": "Inquisitore",
+      "description": "Aggiungi +1/2 alle prove di Intimidire, Conoscenze e Intuizione contro gli esterni.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Add +½ on Intimidate, Knowledge, and Sense Motive checks made against outsiders."
+    },
+    {
+      "name": "Oracolo",
+      "description": "Aggiungi +1/6 al livello effettivo dell’oracolo per determinare gli effetti di una rivelazione a scelta.",
+      "sourceName": "Oracle",
+      "sourceDescription": "Add +⅙ to the oracle's level for the purpose of determining the effects of one revelation."
+    },
+    {
+      "name": "Paladino",
+      "description": "Aggiungi +1/6 al bonus morale ai tiri salvezza concesso dalle aure del paladino.",
+      "sourceName": "Paladin",
+      "sourceDescription": "Add +⅙ to the morale bonus on saving throws provided by the paladin's auras."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiungi +1/4 al livello dell’incantatore quando lo stregone lancia incantesimi con il descrittore bene.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add +¼ to the sorcerer's caster level when casting spells with the good descriptor."
+    },
+    {
+      "name": "Cavaliere",
+      "description": "Aggiungi +1/4 al bonus ai danni del cavaliere contro il bersaglio della sua sfida.",
+      "sourceName": "Cavalier",
+      "sourceDescription": "Add +¼ to the cavalier's bonus to damage against targets of his challenge."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungi +1/2 ai danni quando il chierico incanala energia positiva contro i non morti o usa Incanalare Allineamento per danneggiare gli esterni malvagi.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add +½ to damage when using positive energy against undead or using Alignment Channel to damage evil outsiders."
+    },
+    {
+      "name": "Convocatore",
+      "description": "L’eidolon ottiene RD 1/male. Ogni scelta successiva aumenta la RD di +1/2, fino a RD 10/male.",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add DR 1/evil to the summoner's eidolon. Each additional time the summoner selects this benefit, the DR/evil increases by +½ (maximum DR 10/evil)."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 20 anni · Classe intuitiva +4d6 · Classe autodidatta +6d6 · Classe addestrata +8d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 20 years · Intuitive +4d6 · Self-Taught +6d6 · Trained +8d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 35 anni · Vecchiaia 53 anni · Età venerabile 70 anni · Età massima 70 + 2d20 anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 35 years · Old 53 years · Venerable 70 years · Maximum Age 70 + 2d20 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 2 pollici · Peso base 110 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 2 in. · Base Weight 110 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 0 pollici · Peso base 90 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 0 in. · Base Weight 90 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Caratteristiche fisiche casuali",
+      "description": "Tira un d%. Questi particolari descrivono l’aspetto dell’aasimar e non modificano le sue capacità.\n1. Braccia — sembrano scolpite nel marmo\n2. Braccia — molto lunghe\n3. Braccia — avambracci piumati\n4. Braccia — avambracci squamosi\n5. Braccia — sembrano prive di ossa\n6. Corporatura — sempre snella\n7. Corporatura — ben proporzionata\n8. Corporatura — aggraziata\n9. Corporatura — insolitamente leggera\n10. Corporatura — muscolosa\n11. Dita — molto lunghe\n12. Dita — unghie metalliche\n13. Dita — in numero insolito\n14. Dita — artigli lucenti\n15. Dita — unghie di colore insolito\n16. Orecchie — feline\n17. Orecchie — piumate\n18. Orecchie — con lobi lunghi\n19. Orecchie — mobili\n20. Orecchie — appuntite\n21. Occhi — felini\n22. Occhi — luminosi\n23. Occhi — iridescenti\n24. Occhi — simili a gemme\n25. Occhi — multicolori\n26. Viso — infantile\n27. Viso — labbra metalliche\n28. Viso — perfettamente simmetrico\n29. Viso — bellezza ultraterrena\n30. Viso — cicatrice bianca\n31. Capelli — si muovono da soli\n32. Capelli — piume\n33. Capelli — fiamme senza calore\n34. Capelli — metallici\n35. Capelli — diventano argentati al chiaro di luna\n36. Mani — sempre fresche e asciutte\n37. Mani — nocche annerite\n38. Mani — palmi luminosi\n39. Mani — lasciano scie\n40. Mani — impronte digitali simili a simboli sacri\n41. Testa — tratti animali\n42. Testa — calva\n43. Testa — tratti draconici\n44. Testa — aureola\n45. Testa — forma insolita\n46. Gambe — piedi artigliati\n47. Gambe — molto lunghe\n48. Gambe — stinchi piumati\n49. Gambe — stinchi coperti di scaglie metalliche\n50. Gambe — piedi insolitamente piccoli\n51. Ombra — animata\n52. Ombra — luminosa\n53. Ombra — metallica\n54. Ombra — prismatica\n55. Ombra — alata\n56. Pelle — cinerea\n57. Pelle — piumata\n58. Pelle — coperta di pelliccia\n59. Pelle — scintillante\n60. Pelle — luminosa\n61. Pelle — iridescente\n62. Pelle — scaglie metalliche\n63. Pelle — riflessi metallici\n64. Pelle — scaglie prismatiche\n65. Pelle — tinta insolita\n66. Voce — con eco marcata\n67. Voce — musicale\n68. Voce — insolitamente acuta\n69. Voce — insolitamente grave\n70. Voce — chi ascolta sembra udire le parole nella propria mente\n71. Ali — di farfalla\n72. Ali — piumate\n73. Ali — di luce\n74. Ali — di drago metallico\n75. Ali — prismatiche\n76. Altro — aspetto sempre pulito\n77. Altro — sempre ben illuminato\n78. Altro — aspetto androgino\n79. Altro — respiro simile al rumore delle onde\n80. Altro — abiti che ondeggiano anche senza vento\n81. Altro — pieno di lentiggini\n82. Altro — non suda\n83. Altro — alito floreale\n84. Altro — coda di volpe\n85. Altro — risata melodiosa\n86. Altro — lacrime multicolori\n87. Altro — le campane vicine suonano al suo passaggio\n88. Altro — assenza di peli sul corpo\n89. Altro — denti perlacei\n90. Altro — talvolta si odono cori intorno a lui\n91. Altro — voglia a forma di simbolo sacro\n92. Altro — stigmate\n93. Altro — profumo dolce\n94. Altro — sapore dolce\n95. Altro — sonno simile a una trance\n96. Altro — corno di unicorno\n97. Altro — impronte insolite\n98. Altro — temperatura insolita\n99. Tira due volte, ignorando i risultati di 99 o più.\n100. Tira tre volte, ignorando i risultati di 99 o più.",
+      "sourceName": "Random Aasimar Features",
+      "sourceDescription": "Presented below are dozens of features aasimars might possess. None of the following features grant characters any special powers in excess of their usual abilities.\n1. Arms: appear sculpted from marble\n2. Arms: extra long\n3. Arms: feathered forearms\n4. Arms: scaled forearms\n5. Arms: seemingly boneless\n6. Build: always slender\n7. Build: beautifully proportioned\n8. Build: graceful\n9. Build: unusually light\n10. Build: well-muscled\n11. Digits: extra long\n12. Digits: metallic nails\n13. Digits: odd number\n14. Digits: shining talons\n15. Digits: unusually colored nails\n16. Ears: cat-like\n17. Ears: feathered\n18. Ears: long-lobed\n19. Ears: pivoting\n20. Ears: pointed\n21. Eyes: cat-like\n22. Eyes: glowing\n23. Eyes: iridescent\n24. Eyes: jewel-like\n25. Eyes: multicolored\n26. Face: baby-faced\n27. Face: metallic lips\n28. Face: perfectly symmetrical\n29. Face: unearthly beauty\n30. Face: white scar\n31. Hair: animated\n32. Hair: feathers\n33. Hair: heatless flames\n34. Hair: metallic\n35. Hair: turns silver in moonlight\n36. Hands: always cool and dry\n37. Hands: blackened knuckles\n38. Hands: glowing palms\n39. Hands: leave contrails\n40. Hands: fingerprints look like holy symbols\n41. Head: animal features\n42. Head: bald\n43. Head: draconic features\n44. Head: halo\n45. Head: unusually shaped\n46. Legs: clawed feet\n47. Legs: extra long\n48. Legs: feathered shins\n49. Legs: metallic scaled shins\n50. Legs: unnaturally small feet\n51. Shadow: animated\n52. Shadow: bright\n53. Shadow: metallic\n54. Shadow: prismatic\n55. Shadow: winged\n56. Skin: ashen\n57. Skin: feathered\n58. Skin: furred\n59. Skin: glittering\n60. Skin: glowing\n61. Skin: iridescent\n62. Skin: metallic scales\n63. Skin: metallic sheen\n64. Skin: prismatic scales\n65. Skin: unusual hue\n66. Voice: echoes dramatically\n67. Voice: musical\n68. Voice: unusually high\n69. Voice: unusually low\n70. Voice: words you speak aloud seem to be heard mentally\n71. Wings: butterfly\n72. Wings: feathered\n73. Wings: light\n74. Wings: metallic dragon\n75. Wings: prismatic\n76. Other: always look clean\n77. Other: always well lit\n78. Other: androgynous\n79. Other: breathing sounds like ocean waves\n80. Other: clothing billows even without wind\n81. Other: covered in freckles\n82. Other: don't sweat\n83. Other: floral breath\n84. Other: fox tail\n85. Other: melodic laugh\n86. Other: multicolored tears\n87. Other: nearby bells ring when you pass by\n88. Other: no body hair\n89. Other: pearlescent teeth\n90. Other: random choral sounds surround you\n91. Other: sacred birthmark\n92. Other: stigmata\n93. Other: sweet scent\n94. Other: sweet taste\n95. Other: trance-like sleep\n96. Other: unicorn horn\n97. Other: unusual footprints\n98. Other: unusual temperature\n99. Roll twice, ignore any result of 99 or higher.\n100. Roll three times, ignore any result of 99 or higher."
+    },
+    {
+      "name": "Aasimar non umani",
+      "description": "Gli aasimar possono nascere anche da umanoidi di altre stirpi e rispecchiarne i canoni di bellezza. Solo gli umanoidi possono generare aasimar. I discendenti di altri esseri e dei celestiali possono invece essere mezzi-celestiali.\nUn aasimar non umano conserva le statistiche degli aasimar, con la sola eccezione della taglia. Per esempio, un aasimar di origine halfling è Piccolo. Non acquisisce le capacità razziali della stirpe di origine, ma spesso ne condivide la cultura, gli stili di combattimento e l’addestramento.",
+      "sourceName": "Non-Human Aasimars",
+      "sourceDescription": "Not all aasimars are descended from humans. Aasimars can be born of any intelligent race, though human aasimars are the most common. Aasimars of other races usually exemplify the ideals of beauty and skill as seen by their base race. For example, halfling aasimars are small, beautifully proportioned, and display exceptional grace. Half-orc aasimars are slightly larger and stronger than ordinary orcs, with tough skin and metallic claws and tusks - they are likely to be neutral rather than evil, but still display aggression and incredible combat prowess. Less common humanoids, such as lizardfolk, catfolk, tengus, and others, can also produce aasimars, though given these races' exotic appearance, members of the more common races may have trouble telling such aasimars apart from their kin.\n\nIt should be noted that while any creature that breeds with a celestial may give birth to half-celestial offspring, only humanoids can give birth to aasimars. Thus, while it's possible to encounter a half-celestial dragon, unicorn, or griffon, any children of such creatures would be either half-celestials or normal members of their race. (And just as often, these less conventional half-celestials are sterile.) When discussing half-celestials and aasimars, it's important to distinguish them from both true celestials (angels, azatas, agathions, etc.) and simple celestial creatures (creatures with the celestial template, which are themselves denizens of the good-aligned Outer Planes but similar in many ways to their Material Plane counterparts). Most aasimars also have a difficult time getting people to grasp distinctions between celestial types, with common folk erroneously grouping all such beings together as \"angels.\"\n\nNon-human aasimars have the same statistics as human aasimars with the exception of size. Thus a halfling aasimar is Small but otherwise possesses the same statistics and abilities as a human aasimar - the difference is purely cosmetic. Non-human aasimars do not possess any of the racial abilities of their base race. However, they are usually raised in the same cultural context as other members of their base race, and thus generally adopt the same fighting style as their peers, use the same types of weapons and armor, and study the same skills."
     }
   ]
 }

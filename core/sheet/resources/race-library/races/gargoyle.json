@@ -1,441 +1,122 @@
 {
   "id": "gargoyle",
   "name": "Gargoyle",
+  "description": "Il gargoyle ricorda una statua di pietra scura, accovacciata e alata. Profilo razziale del capitolo sulla creazione delle razze dell’Advanced Race Guide (36 PR).",
   "qualities": [
     {
-      "id": "gargoyle.type",
+      "id": "gargoyle.base.type",
       "name": "Tipo",
-      "description": "Umanoide mostruoso.",
-      "effects": [
-        {
-          "id": "bodyType",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide mostruoso. Le interazioni basate sul tipo richiedono verifica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "description": "Umanoide mostruoso",
+      "sourceName": "Type",
+      "sourceDescription": "Monstrous humanoid"
     },
     {
-      "id": "gargoyle.size",
+      "id": "gargoyle.base.size",
       "name": "Taglia",
-      "description": "Media.",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "description": "Taglia Media",
+      "sourceName": "Size",
+      "sourceDescription": "Medium"
     },
     {
-      "id": "gargoyle.baseSpeed",
-      "name": "Velocità",
-      "description": "9 m sul terreno.",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "gargoyle.base.base-speed",
+      "name": "Velocità base",
+      "description": "Velocità base normale (9 m).",
+      "sourceName": "Base Speed",
+      "sourceDescription": "Normal speed"
     },
     {
-      "id": "gargoyle.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Modificatori razziali.",
-      "effects": [
-        {
-          "id": "str",
-          "type": "modifier",
-          "resource": "str",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "int",
-          "type": "modifier",
-          "resource": "int",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Tratto razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
+      "id": "gargoyle.base.ability-score-modifiers",
+      "name": "Modificatori di caratteristica",
+      "description": "Esemplare (+4 Cos, –2 Int, –2 Sag, –2 Car)",
+      "sourceName": "Ability Score Modifiers",
+      "sourceDescription": "Paragon (+4 Con, –2 Int, –2 Wis, –2 Cha)"
     },
     {
-      "id": "gargoyle.languages",
+      "id": "gargoyle.base.languages",
       "name": "Linguaggi",
-      "description": "Lingue concesse e apprendimento.",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "terran",
-          "type": "languageGrant",
-          "languageId": "terran"
-        },
-        {
-          "id": "intelligence",
-          "type": "reminder",
-          "message": "La pagina non specifica lingue aggiuntive per Intelligenza: concordare eventuali opzioni con il GM. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "pathfinderSignLanguage",
-            "polyglot",
-            "reptoid",
-            "rougarou",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varisianSignLanguage",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "yaddithian"
-          ]
-        }
-      ]
+      "description": "Linguaggi standard.",
+      "sourceName": "Languages",
+      "sourceDescription": "Standard"
     }
   ],
   "standardFeatures": [
     {
-      "id": "gargoyle.fly",
-      "name": "Movimento: volo",
-      "description": "Movimento: volo",
-      "effects": [
-        {
-          "id": "fly",
-          "type": "movementGrant",
-          "movementType": "fly",
-          "baseSpeedExpression": "10",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false,
-          "maneuverability": "average"
-        }
-      ]
+      "id": "gargoyle.base.advanced-strength",
+      "name": "Forza avanzata",
+      "description": "Bonus razziale aggiuntivo di +2 alla Forza.",
+      "sourceName": "Advanced Strength",
+      "sourceDescription": "Advanced Strength (+2)"
     },
     {
-      "id": "gargoyle.naturalArmor",
-      "name": "Armatura Naturale",
-      "description": "Armatura Naturale",
-      "effects": [
-        {
-          "id": "armor",
-          "type": "modifier",
-          "resource": "armorClass.solid",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "naturalArmor",
-          "expression": "4"
-        }
-      ]
-    },
-    {
-      "id": "gargoyle.freeze",
-      "name": "Immobilità",
-      "description": "Immobilità",
-      "effects": [
-        {
-          "id": "stealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Tratto razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "2",
-          "condition": "Immobile come una statua"
-        }
-      ]
-    },
-    {
-      "id": "gargoyle.damageReduction",
+      "id": "gargoyle.base.damage-reduction",
       "name": "Riduzione del Danno",
-      "description": "Riduzione del Danno",
-      "effects": [
-        {
-          "id": "reduction",
-          "type": "damageReduction",
-          "expression": "10",
-          "bypass": [
-            [
-              "magic"
-            ]
-          ]
-        }
-      ]
+      "description": "RD 10/magia.",
+      "sourceName": "Damage reduction",
+      "sourceDescription": "Damage reduction (10/magic)"
     },
     {
-      "id": "gargoyle.naturalWeapons",
-      "name": "Armi Naturali",
-      "description": "Attacchi naturali razziali; danni secondo i tratti razziali collegati.",
-      "effects": [
-        {
-          "id": "leftClaw",
-          "type": "strikeGrant",
-          "name": "Artiglio sinistro",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "leftClaw"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 4
-              },
-              "types": [
-                "bludgeoning",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "rightClaw",
-          "type": "strikeGrant",
-          "name": "Artiglio destro",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "rightClaw"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 4
-              },
-              "types": [
-                "bludgeoning",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "bite",
-          "type": "strikeGrant",
-          "name": "Morso",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "bite"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 3
-              },
-              "types": [
-                "bludgeoning",
-                "piercing",
-                "slashing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "gore",
-          "type": "strikeGrant",
-          "name": "Incornata",
-          "mode": "melee",
-          "tags": [
-            "natural"
-          ],
-          "naturalAttackClassification": "primary",
-          "usageChannels": [
-            "gore"
-          ],
-          "ability": "str",
-          "damageAbilityRule": "full",
-          "reach": {
-            "maximumUnits": 1
-          },
-          "damageComponents": [
-            {
-              "id": "base",
-              "role": "base",
-              "dice": {
-                "diceCount": 1,
-                "dieSize": 6
-              },
-              "types": [
-                "piercing"
-              ],
-              "typeMode": "all",
-              "criticalRule": "multiplied"
-            }
-          ]
-        },
-        {
-          "id": "usage",
-          "type": "reminder",
-          "message": "Per combinare armi naturali e manufatte verificare gli arti occupati e l'utilizzo secondario nella routine; le mani non sono tracciate fisicamente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "gargoyle.base.improved-natural-armor",
+      "name": "Armatura naturale migliorata",
+      "description": "Bonus aggiuntivo di +3 all’armatura naturale.",
+      "sourceName": "Improved natural armor",
+      "sourceDescription": "Improved natural armor (+3)"
     },
     {
-      "id": "gargoyle.senses",
-      "name": "Sensi",
-      "description": "Sensi",
-      "effects": [
-        {
-          "id": "rule",
-          "type": "reminder",
-          "message": "Scurovisione 18 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "gargoyle.base.natural-armor",
+      "name": "Armatura naturale",
+      "description": "Bonus di armatura naturale di +1 alla CA.",
+      "sourceName": "Natural armor",
+      "sourceDescription": "Natural armor. Members of this race gain a +1 natural armor bonus to their Armor Class."
+    },
+    {
+      "id": "gargoyle.base.skill-bonus",
+      "name": "Bonus di abilità",
+      "description": "Bonus razziale di +2 alle prove di Furtività.",
+      "sourceName": "Skill bonus",
+      "sourceDescription": "Skill bonus (+2 Stealth)"
+    },
+    {
+      "id": "gargoyle.base.flight",
+      "name": "Volo",
+      "description": "Velocità di volo di 15 m, con manovrabilità media.",
+      "sourceName": "Flight",
+      "sourceDescription": "Flight (50 ft., average)"
+    },
+    {
+      "id": "gargoyle.base.bite",
+      "name": "Morso",
+      "description": "Ottiene un attacco naturale con il morso, primario o secondario quando usa armi manufatte.",
+      "sourceName": "Bite",
+      "sourceDescription": "Bite"
+    },
+    {
+      "id": "gargoyle.base.claws",
+      "name": "Artigli",
+      "description": "Ottiene due attacchi naturali primari con gli artigli.",
+      "sourceName": "Claws",
+      "sourceDescription": "Claws. Members of this race receive two claw attacks. These are primary natural attacks. The damage is based on the creature's size ."
+    },
+    {
+      "id": "gargoyle.base.natural-attack",
+      "name": "Attacco naturale",
+      "description": "Un attacco primario di corno.",
+      "sourceName": "Natural attack",
+      "sourceDescription": "Natural attack (gore)"
+    },
+    {
+      "id": "gargoyle.base.darkvision-60-ft",
+      "name": "Scurovisione 18 m",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision 60 ft.",
+      "sourceDescription": "Darkvision 60 ft."
     }
   ],
-  "alternateFeatures": []
+  "alternateFeatures": [],
+  "sourceDescription": "Seemingly carved from a dark gray stone, this sinister crouching humanoid resembles a horned, winged demon. Race Builder: Gargoyle. 36 RP.",
+  "sources": [
+    "Advanced Race Guide",
+    "Pathfinder RPG Bestiary"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": []
 }

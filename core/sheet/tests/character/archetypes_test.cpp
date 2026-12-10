@@ -36,7 +36,7 @@ int main()
         {.id = "keep", .name = "Persistente", .description = "Privilegio invariato", .progression = {{
             .id = "keep.1", .level = 1, .effects = {
                 FeatSlotGrantEffectDefinition{"feat"},
-                SpellGrantEffectDefinition{.id = "spell", .spellId = "fireball", .usage = GrantedSpellUsage::Limited, .capacity = 2}
+                SpellGrantEffectDefinition{.id = "spell", .spellId = "fireball", .casterLevelExpression = "5", .usage = GrantedSpellUsage::Limited, .capacity = 2}
             }, .choices = {choice("keep.option", 0)}
         }}},
         {.id = "original", .name = "Originale", .description = "Progressione originale", .progression = {

@@ -6,6 +6,7 @@
 
 namespace golarion
 {
+    class ResourceManager;
     class SpellCatalog;
     enum class GrantedSpellUsage { Limited, AtWill, Constant, SharedPool };
 
@@ -14,6 +15,7 @@ namespace golarion
         std::string id;
         std::string source;
         std::string spellId;
+        std::string casterLevelExpression;
         GrantedSpellUsage usage;
         int capacity = 0;
         std::shared_ptr<UsagePool> pool{};
@@ -29,6 +31,7 @@ namespace golarion
         std::optional<int> capacity;
         std::optional<int> remaining;
         int cost;
+        int casterLevel;
     };
 
     class GrantedSpell final
@@ -42,7 +45,7 @@ namespace golarion
         void consume();
         void refill();
         void restore(int amount);
-        GrantedSpellView toView() const;
+        GrantedSpellView toView(ResourceManager &resources) const;
     private:
         friend class GrantedSpells;
         GrantedSpellDefinition definition_;

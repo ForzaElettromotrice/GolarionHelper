@@ -8,12 +8,13 @@ function rows(set, penaltyKind, groupKind, entryKind) {
             qsTr("Bonus di resistenza"), qsTr("Bonus sacro"), qsTr("Bonus di schivare"), qsTr("Bonus di scudo"), qsTr("Bonus di taglia")];
         const groups = new Map();
         for (const entry of set.modifiers ?? []) {
-            if (!entry.active) continue;
+            if (!entry.active && !entry.excludedBy) continue;
             const penalty = entry.type === penaltyKind;
             const category = penalty ? qsTr("Penalità") : names[entry.bonusType] ?? qsTr("Bonus di tipo non specificato");
             if (!groups.has(category)) groups.set(category, []);
             groups.get(category).push((penalty ? "−" : "+") + entry.resolvedValue + " " + (entry.source || qsTr("Fonte non specificata"))
-                + (entry.condition ? qsTr(" · Condizione: ") + entry.condition : ""));
+                + (entry.condition ? qsTr(" · Condizione: ") + entry.condition : "")
+                + (entry.excludedBy ? qsTr(" · Escluso da %1").arg(entry.excludedBy) : ""));
         }
         const lines = [];
         for (const [name, entries] of groups) {

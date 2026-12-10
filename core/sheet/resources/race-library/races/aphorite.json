@@ -1,0 +1,1741 @@
+{
+  "id": "aphorite",
+  "name": "Aforita",
+  "description": "Gli abitanti principali di Axis, la città perfetta, sono gli assiomiti. Questi esterni nascono da anime legali neutrali e servono la città in tre modi. Costruiscono e curano gli inevitabili, ampliano e mantengono la città oppure studiano le leggi e le costanti che reggono la realtà, nella speranza di portare ordine nel Grande Oltre.\nMa gli axiomiti non sono adatti per interagire con i mortali. Essendo creature nate dall’ordine puro, trovano difficile rapportarsi con creature che possiedono il libero arbitrio per scegliere il proprio destino, e che sono in grado di interpretare (o addirittura ignorare volontariamente) le leggi che governano il mondo. Gli antichi axiomiti hanno lungamente riflettuto su una soluzione per affrontare i problemi legati alle interazioni con i visitatori del Piano Material. La soluzione a cui sono arrivati è stata la creazione di una nuova forma di vita: un insieme di elementi perfetti legati all’ordine, uniti ai corpi e alle menti imprevedibili e fragili dei mortali umanoidi.\nCosì, i primi aforiti nacquero. Anche se queste donne e uomini erano sempre benvenuti ad Axis, la città perfetta non era la loro vera casa. Infuse di una scintilla di mortalità e dell’influenza del Piano Material, gli aforiti furono creati per servire come diplomatici, traduttori e messaggeri tra gli axiomiti e le innumerevoli culture dei numerosi mondi del Piano Material. Essendo esterni, gli aforiti hanno il proprio libero arbitrio e vivono e muoiono come tutti gli altri mortali. Sebbene, per molti aspetti, siano simili ad altri esterni come gli aasimari, i ganzis e i tiefling, gli aforiti differiscono per il fatto che non sono il risultato di unioni tra esterni e mortali. Mentre la popolazione originale fu creata da gli axiomiti ad Axis, i nuovi aforiti nascono da genitori aforiti. Nei casi in cui un aforita e un umano hanno un figlio, il bambino è o un nuovo aforita o un membro della razza del genitore umano. Inizialmente, gli aforiti avevano un aspetto fisico quasi uniforme, ma con il passare delle generazioni, hanno sviluppato una varietà di caratteristiche a causa delle esperienze vissute nel Piano Material.\nOggi, un aforita appare sempre sotto forma umanoide, con una pelle dorata che lampeggia e brilla periodicamente tra polvere cristallina scintillante. I suoi occhi e i suoi capelli hanno colori metallici (rame, oro e argento sono i colori più comuni). Inoltre, possono assomigliare a nani, elfi, umani o qualsiasi altra razza umanoide. La tradizione dell’ordine immutabile di Axis ha sempre impedito la formazione di aforiti di dimensioni diverse, ma eccezioni si sono verificate sempre più spesso, con la nascita di nuove generazioni di aforiti sul Piano Material.\nGli aforiti non esistono in grandi numero nei mondi del Piano Material, e Golarion non fa eccezione. I primi aforiti che arrivarono a Golarion non cercarono di stabilire una propria razza come elemento culturale distinto, ma piuttosto di assimilarsi alle società esistenti per contribuire alla formazione delle leggi e favorire le interazioni con i cittadini di Axis. Tuttavia, man mano che la razza degli aforiti si espandeva, accadde qualcosa che gli axiomiti avrebbero dovuto prevedere: poiché erano esterni e avevano la capacità di scegliere il proprio destino, molti aforiti iniziarono a interessarsi alle società in cui vivevano. Tuttavia, c’è un limite all’accettazione di nuove società: gli aforiti che accettano il caos vengono considerati emarginati e problematici dai propri simili, nonostante siano espressioni naturali delle caratteristiche fondamentali dei mortali.\nAforiti sono persone intelligenti e forti; spesso diventano oggetto di attenzione e ammirazione, ma allo stesso tempo diventano anche vittime di gelosia e odio. Le loro personalità ordinate e strutturate spesso causano rapporti tesi con vicini più capricciosi o maliziosi. Inoltre, possono rappresentare una fonte di conflitti con culture che valorizzano molto l’espressione individuale del pensiero, come quella degli elfi. Le razze con tendenze più forti verso la legalità tendono a stabilire legami più stretti con gli aforiti. I nani, in particolare, apprezzano molto la compagnia degli aforiti e considerano la nascita di un aforita tra i propri simili un evento positivo, poiché gli aforiti hanno una comprensione intuitiva della lavorazione dei materiali, elemento fondamentale nella società dei nani.\nAnche se non tutti gli aforiti sono intrinsecamente legisti, la maggior parte di loro apprezza la struttura e l’ordine nella propria vita. Tuttavia, i concetti di morale per gli aforiti sono meno definiti. Sebbene la maggior parte possa apprezzare gli studi sulla filosofia del bene e del male e riconoscere le differenze tra essi, questa distinzione non influisce su di loro nello stesso modo in cui lo fa la struttura legale rispetto alla disorganizzazione e alla follia del caos. Di conseguenza, la maggior parte degli aforiti è neutra dal punto di vista legale. Di solito, gli aforiti che si interessano alla teologia scelgono dei dèi legisti come patroni; in particolare, il culto di Abadar risuona con i loro desideri e obiettivi di creare una società perfetta. Quando un aforita adotta il caos, gli altri aforiti spesso trattano i loro simili con curiosità, orrore e compassione. Gli aforiti caotici, a loro volta, tendono a essere solitari e hanno poco interesse per le tradizioni della propria specie; invece, cercano di unirsi a altre società.\nLa maggior parte degli aforiti, indipendentemente dalla cultura in cui sono cresciuti, alla fine prova il desiderio di vedere il mondo al di là dei confini del loro luogo di nascita. Che sia per scelta o per caso, gli aforiti sembrano essere naturalmente portati alla vita dell'avventuriero. Sempre alla ricerca di comprendere non solo il mondo, ma anche se stessi, gli aforiti eccellono quando si trovano in situazioni in cui la loro intelligenza può brillare. Essendo sia astuti che naturalmente forti, gli aforiti tendono a scegliere classi che combinano le arti della magia e della battaglia, come i magus o i sacerdote guerriero.\nI nomi degli aforita riflettono solitamente la società in cui sono cresciuti. Quindi, un aforita cresciuto tra gli umani avrebbe un nome adatto a un bambino umano, mentre un aforita cresciuto tra i nani avrebbe un nome derivato dalla cultura dei nani.",
+  "qualities": [
+    {
+      "id": "aphorite.base.2-strength-2-intelligence-2-dexterity",
+      "name": "+2 Forza, +2 Intelligenza, -2 Destrezza",
+      "description": "Gli aforiti sono forti e intelligenti, ma si muovono e reagiscono in modo piuttosto rigido.",
+      "sourceName": "+2 Strength, +2 Intelligence, -2 Dexterity",
+      "sourceDescription": "Aphorites are strong and intelligent, but move and react somewhat stiffly.",
+      "effects": [
+        {
+          "id": "str",
+          "type": "modifier",
+          "resource": "str",
+          "description": "Caratteristiche degli aforiti",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "racial"
+        },
+        {
+          "id": "int",
+          "type": "modifier",
+          "resource": "int",
+          "description": "Caratteristiche degli aforiti",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "racial"
+        },
+        {
+          "id": "dex",
+          "type": "modifier",
+          "resource": "dex",
+          "description": "Caratteristiche degli aforiti",
+          "modifierType": "penalty",
+          "expression": "2"
+        }
+      ]
+    },
+    {
+      "id": "aphorite.base.native-outsider",
+      "name": "Esterno nativo",
+      "description": "Sono esterni con il sottotipo nativo.",
+      "sourceName": "Native Outsider",
+      "sourceDescription": "Aphorites are outsiders with the native subtype.",
+      "effects": [
+        {
+          "id": "body",
+          "type": "carryingBodyType",
+          "bodyType": "biped"
+        },
+        {
+          "id": "type",
+          "type": "creatureTypeGrant",
+          "creatureType": "outsider"
+        },
+        {
+          "id": "subtype",
+          "type": "creatureSubtypeGrant",
+          "creatureSubtype": "native",
+          "creatureType": "outsider"
+        }
+      ]
+    },
+    {
+      "id": "aphorite.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Aphorites are Medium creatures and have no bonuses or penalties due to their size.",
+      "effects": [
+        {
+          "id": "size",
+          "type": "sizeBase",
+          "category": "medium"
+        }
+      ]
+    },
+    {
+      "id": "aphorite.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Aphorites have a base speed of 30 feet.",
+      "effects": [
+        {
+          "id": "land",
+          "type": "movementGrant",
+          "movementType": "land",
+          "baseSpeedExpression": "6",
+          "affectedByArmor": true,
+          "affectedByLoad": true,
+          "supportsRunning": true
+        }
+      ]
+    },
+    {
+      "id": "aphorite.base.languages",
+      "name": "Linguaggi",
+      "description": "Gli aforiti iniziano il gioco parlando Comune e, a scelta, Celestiale o Infernale. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Abissale, Aquan, Auran, Celestiale, Ignan, Infernale e Terran.",
+      "sourceName": "Languages",
+      "sourceDescription": "Aphorites begin play speaking Common and either Celestial or Infernal. Aphorites with high Intelligence scores can choose from the following bonus languages: Abyssal, Aquan, Auran, Celestial, Ignan, Infernal, and Terran.",
+      "effects": [
+        {
+          "id": "common",
+          "type": "languageGrant",
+          "languageId": "common"
+        },
+        {
+          "id": "intelligence",
+          "type": "languageOptions",
+          "origin": "intelligence",
+          "languageIds": [
+            "abyssal",
+            "aquan",
+            "auran",
+            "celestial",
+            "ignan",
+            "infernal",
+            "terran"
+          ]
+        },
+        {
+          "id": "linguistics",
+          "type": "languageOptions",
+          "origin": "linguistics",
+          "languageIds": [
+            "aboleth",
+            "abyssal",
+            "adlet",
+            "aklo",
+            "ancientOsiriani",
+            "aquan",
+            "auran",
+            "azlanti",
+            "boggard",
+            "canto",
+            "catfolk",
+            "celestial",
+            "ceratioidi",
+            "common",
+            "cyclops",
+            "draconic",
+            "dtang",
+            "dwarven",
+            "elven",
+            "erutaki",
+            "flailSnail",
+            "garuda",
+            "giant",
+            "girtablilu",
+            "gnoll",
+            "gnome",
+            "goblin",
+            "grippli",
+            "gug",
+            "halfling",
+            "hallit",
+            "honLa",
+            "hwan",
+            "ignan",
+            "infernal",
+            "iobarian",
+            "jistkan",
+            "kasatha",
+            "kech",
+            "kelish",
+            "kuru",
+            "minatan",
+            "minkaian",
+            "munavri",
+            "nagaji",
+            "necril",
+            "orc",
+            "orvian",
+            "osiriani",
+            "polyglot",
+            "sahuagin",
+            "samsaran",
+            "sasquatch",
+            "senzar",
+            "shadowtongue",
+            "shoanti",
+            "shory",
+            "pathfinderSignLanguage",
+            "varisianSignLanguage",
+            "skald",
+            "sphinx",
+            "strix",
+            "sylvan",
+            "syrinx",
+            "tekritanin",
+            "tengu",
+            "terran",
+            "thassilonian",
+            "thriae",
+            "tien",
+            "treant",
+            "undercommon",
+            "vanaran",
+            "varisian",
+            "varki",
+            "vegepygmy",
+            "vishkanya",
+            "vudrani",
+            "wayang",
+            "reptoid",
+            "rougarou",
+            "yaddithian"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "startingLanguage",
+          "prompt": "Scegli il secondo linguaggio iniziale",
+          "selectionCount": 1,
+          "options": [
+            {
+              "id": "celestial",
+              "name": "Celestiale",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "celestial"
+                }
+              ]
+            },
+            {
+              "id": "infernal",
+              "name": "Infernale",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "infernal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aphorite.favoredClassOptions",
+      "name": "Opzioni di classe preferita",
+      "description": "Al passaggio di livello un aforita può scegliere il beneficio previsto per la sua classe preferita.",
+      "effects": [
+        {
+          "id": "alchemist",
+          "name": "Alchimista — Gittata delle armi a spargimento",
+          "description": "Ogni cinque scelte, +1,5 m all’incremento di gittata delle armi a spargimento lanciate, bombe comprese.",
+          "classes": [
+            "alchemist"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 5,
+          "effects": [
+            {
+              "id": "range",
+              "type": "modifier",
+              "resource": "attackRange.increment.thrown",
+              "description": "Gittata delle armi a spargimento",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "Arma a spargimento, comprese le bombe"
+            }
+          ]
+        },
+        {
+          "id": "fighter",
+          "name": "Guerriero — DMC contro disarmare e sbilanciare",
+          "description": "+1 alla DMC contro disarmare e sbilanciare.",
+          "classes": [
+            "fighter"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 1,
+          "effects": [
+            {
+              "id": "disarm",
+              "type": "modifier",
+              "resource": "combatManeuver.defense.disarm",
+              "description": "Opzione di classe preferita",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic"
+            },
+            {
+              "id": "trip",
+              "type": "modifier",
+              "resource": "combatManeuver.defense.trip",
+              "description": "Opzione di classe preferita",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic"
+            }
+          ]
+        },
+        {
+          "id": "inquisitor",
+          "name": "Inquisitore — Cambio del talento di squadra",
+          "description": "Ogni quattro scelte, un uso giornaliero aggiuntivo per cambiare il talento di squadra più recente.",
+          "classes": [
+            "inquisitor"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 4,
+          "effects": [
+            {
+              "id": "benefit",
+              "type": "reminder",
+              "message": "Ogni quattro scelte, un uso giornaliero aggiuntivo per cambiare il talento di squadra più recente. Ehi, appena hai tempo vedi di correggermi se necessario!"
+            }
+          ]
+        },
+        {
+          "id": "investigator",
+          "name": "Investigatore — Critici in combattimento studiato",
+          "description": "Ogni quattro scelte, +1 ai danni dei colpi critici durante il combattimento studiato.",
+          "classes": [
+            "investigator"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 4,
+          "effects": [
+            {
+              "id": "benefit",
+              "type": "reminder",
+              "message": "Ogni quattro scelte, +1 ai danni dei colpi critici durante il combattimento studiato. Ehi, appena hai tempo vedi di correggermi se necessario!"
+            }
+          ]
+        },
+        {
+          "id": "cleric",
+          "name": "Chierico — Conoscenze relative ad Axis",
+          "description": "Ogni due scelte, +1 a Conoscenze (piani) per le prove relative ad Axis e alle creature con il sottotipo legale.",
+          "classes": [
+            "cleric"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 2,
+          "effects": [
+            {
+              "id": "planes",
+              "type": "modifier",
+              "resource": "skill.knowledge.planes",
+              "description": "Conoscenze di Axis",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "Prove relative ad Axis e alle creature con il sottotipo legale"
+            }
+          ]
+        },
+        {
+          "id": "warpriest",
+          "name": "Sacerdote Guerriero — Usi delle benedizioni",
+          "description": "Ogni due scelte, un uso giornaliero aggiuntivo delle benedizioni di Artificio, Comunità, Conoscenza, Legge, Magia o Rune.",
+          "classes": [
+            "warpriest"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 2,
+          "effects": [
+            {
+              "id": "benefit",
+              "type": "reminder",
+              "message": "Ogni due scelte, un uso giornaliero aggiuntivo delle benedizioni di Artificio, Comunità, Conoscenza, Legge, Magia o Rune. Ehi, appena hai tempo vedi di correggermi se necessario!"
+            }
+          ]
+        },
+        {
+          "id": "witch",
+          "name": "Fattucchiere — Fattura aggiuntiva",
+          "description": "Ogni sei scelte, ottieni una fattura aggiuntiva da fattucchiere.",
+          "classes": [
+            "witch"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 6,
+          "effects": [
+            {
+              "id": "benefit",
+              "type": "reminder",
+              "message": "Ogni sei scelte, ottieni una fattura aggiuntiva da fattucchiere. Ehi, appena hai tempo vedi di correggermi se necessario!"
+            }
+          ]
+        },
+        {
+          "id": "wizard",
+          "name": "Mago — LI degli incantesimi legali e dei glifi",
+          "description": "Ogni tre scelte, +1 al LI degli incantesimi da mago con descrittore legale o che creano glifi, rune o simboli magici.",
+          "classes": [
+            "wizard"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 3,
+          "effects": [
+            {
+              "id": "lawful",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "Incantesimi da mago legali",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "descriptor.LAWFUL"
+            },
+            {
+              "id": "arcaneMark",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Sigillo Arcano",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.arcaneMark"
+            },
+            {
+              "id": "explosiveRunes",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Rune Esplosive",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.explosiveRunes"
+            },
+            {
+              "id": "glyphOfWarding",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Glifo di Interdizione",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.glyphOfWarding"
+            },
+            {
+              "id": "glyphOfWardingGreater",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Glifo di Interdizione Superiore",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.glyphOfWardingGreater"
+            },
+            {
+              "id": "runeOfDurability",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Runa della Durevolezza",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.runeOfDurability"
+            },
+            {
+              "id": "runeOfJandelay",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Runa di Jandelay",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.runeOfJandelay"
+            },
+            {
+              "id": "runeOfRule",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Runa della Regola",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.runeOfRule"
+            },
+            {
+              "id": "runeOfWarding",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Runa di Guardia",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.runeOfWarding"
+            },
+            {
+              "id": "sepiaSnakeSigil",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Sigillo del Serpente",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.sepiaSnakeSigil"
+            },
+            {
+              "id": "symbolOfDeath",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Morte",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfDeath"
+            },
+            {
+              "id": "symbolOfExsanguination",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Dissanguamento",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfExsanguination"
+            },
+            {
+              "id": "symbolOfFear",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Paura",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfFear"
+            },
+            {
+              "id": "symbolOfHealing",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Guarigione",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfHealing"
+            },
+            {
+              "id": "symbolOfInsanity",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Demenza",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfInsanity"
+            },
+            {
+              "id": "symbolOfLaughter",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Risata",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfLaughter"
+            },
+            {
+              "id": "symbolOfMirroring",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Riflesso",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfMirroring"
+            },
+            {
+              "id": "symbolOfPain",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Dolore",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfPain"
+            },
+            {
+              "id": "symbolOfPersuasion",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Persuasione",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfPersuasion"
+            },
+            {
+              "id": "symbolOfRevelation",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Rivelazione",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfRevelation"
+            },
+            {
+              "id": "symbolOfScrying",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Scrutamento",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfScrying"
+            },
+            {
+              "id": "symbolOfSealing",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Sigillamento",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfSealing"
+            },
+            {
+              "id": "symbolOfSleep",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Sonno",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfSleep"
+            },
+            {
+              "id": "symbolOfSlowing",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Rallentamento",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfSlowing"
+            },
+            {
+              "id": "symbolOfStrife",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Conflitto",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfStrife"
+            },
+            {
+              "id": "symbolOfStriking",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Attacco",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfStriking"
+            },
+            {
+              "id": "symbolOfStunning",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Stordimento",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfStunning"
+            },
+            {
+              "id": "symbolOfVulnerability",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Vulnerabilità",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfVulnerability"
+            },
+            {
+              "id": "symbolOfWeakness",
+              "type": "modifier",
+              "resource": "spellcasting.class.effect.6:wizard12:spellcasting7:casting.casterLevel",
+              "description": "LI da mago — Simbolo di Debolezza",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "spell.symbolOfWeakness"
+            },
+            {
+              "id": "glyphs",
+              "type": "reminder",
+              "message": "Per altri incantesimi da mago che creano glifi, rune o simboli magici, applica il bonus se non è già incluso nel LI mostrato. Ehi, appena hai tempo vedi di correggermi se necessario!"
+            }
+          ]
+        },
+        {
+          "id": "ranger",
+          "name": "Ranger — Portata di Legame del cacciatore",
+          "description": "Ogni cinque scelte, +1,5 m alla portata di Legame del cacciatore quando conferisce un bonus agli alleati.",
+          "classes": [
+            "ranger"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 5,
+          "effects": [
+            {
+              "id": "benefit",
+              "type": "reminder",
+              "message": "Ogni cinque scelte, +1,5 m alla portata di Legame del cacciatore quando conferisce un bonus agli alleati. Ehi, appena hai tempo vedi di correggermi se necessario!"
+            }
+          ]
+        },
+        {
+          "id": "magus",
+          "name": "Magus — Incantesimo nel libro",
+          "description": "Aggiungi al libro un incantesimo da magus di almeno un livello inferiore al massimo livello di incantesimi che puoi lanciare come magus.",
+          "classes": [
+            "magus"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 1,
+          "effects": [
+            {
+              "id": "benefit",
+              "type": "reminder",
+              "message": "Aggiungi al libro un incantesimo da magus di almeno un livello inferiore al massimo livello di incantesimi che puoi lanciare come magus. Ehi, appena hai tempo vedi di correggermi se necessario!"
+            }
+          ]
+        },
+        {
+          "id": "rogue",
+          "name": "Ladro — Scritture magiche",
+          "description": "+1 a Disattivare Congegni e Utilizzare Congegni Magici per glifi, pergamene, simboli e altre scritture magiche.",
+          "classes": [
+            "rogue"
+          ],
+          "type": "favoredClassBonus",
+          "selectionsPerBenefit": 1,
+          "effects": [
+            {
+              "id": "disableDevice",
+              "type": "modifier",
+              "resource": "skill.disableDevice",
+              "description": "Scritture magiche",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "Glifi, pergamene, simboli e altre scritture magiche"
+            },
+            {
+              "id": "useMagicDevice",
+              "type": "modifier",
+              "resource": "skill.useMagicDevice",
+              "description": "Scritture magiche",
+              "modifierType": "bonus",
+              "expression": "1",
+              "bonusType": "generic",
+              "condition": "Glifi, pergamene, simboli e altre scritture magiche"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "standardFeatures": [
+    {
+      "id": "aphorite.base.darkvision",
+      "name": "Scurovisione",
+      "description": "Scurovisione fino a 18 m.",
+      "sourceName": "Darkvision",
+      "sourceDescription": "Aphorites can see in the dark up to 60 feet.",
+      "effects": [
+        {
+          "id": "vision",
+          "type": "senseGrant",
+          "sense": "darkvision",
+          "rangeUnits": 12
+        }
+      ]
+    },
+    {
+      "id": "aphorite.base.skilled",
+      "name": "Abile",
+      "description": "Gli aforiti ottengono un bonus razziale di +2 alle prove di una specializzazione di Artigianato a scelta.",
+      "sourceName": "Skilled",
+      "sourceDescription": "Aphorites gain a +2 racial bonus on checks with a single Craft skill of their choice.",
+      "choices": [
+        {
+          "id": "craft",
+          "prompt": "Scegli una specializzazione di Artigianato",
+          "selectionCount": 1,
+          "options": [
+            {
+              "id": "alchemy",
+              "name": "Alchimia",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.alchemy",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "armor",
+              "name": "Armature",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.armor",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "baskets",
+              "name": "Ceste",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.baskets",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "books",
+              "name": "Libri",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.books",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "bows",
+              "name": "Archi",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.bows",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "calligraphy",
+              "name": "Calligrafia",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.calligraphy",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "carpentry",
+              "name": "Carpenteria",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.carpentry",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "cloth",
+              "name": "Tessitura",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.cloth",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "clothing",
+              "name": "Sartoria",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.clothing",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "glass",
+              "name": "Vetreria",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.glass",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "jewelry",
+              "name": "Oreficeria",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.jewelry",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "leather",
+              "name": "Lavorare Pellami",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.leather",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "locks",
+              "name": "Ferramenta",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.locks",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "paintings",
+              "name": "Pittura",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.paintings",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "pottery",
+              "name": "Ceramica",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.pottery",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "sculptures",
+              "name": "Scultura",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.sculptures",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "ships",
+              "name": "Costruire Navi",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.ships",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "shoes",
+              "name": "Riparare Scarpe",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.shoes",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "stonemasonry",
+              "name": "Lavori in Muratura",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.stonemasonry",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "traps",
+              "name": "Costruire Trappole",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.traps",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "weapons",
+              "name": "Armi",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "modifier",
+                  "resource": "skill.craft.weapons",
+                  "description": "Abile",
+                  "modifierType": "bonus",
+                  "expression": "2",
+                  "bonusType": "racial"
+                }
+              ]
+            },
+            {
+              "id": "other",
+              "name": "Altra specializzazione",
+              "effects": [
+                {
+                  "id": "craft",
+                  "type": "reminder",
+                  "message": "Applica +2 razziale alle prove della specializzazione personalizzata di Artigianato scelta. Ehi, appena hai tempo vedi di correggermi se necessario!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aphorite.base.spell-like-ability",
+      "name": "Capacità magica",
+      "description": "Una volta al giorno possono usare Protezione dal Caos come capacità magica. Il livello dell’incantatore è pari al livello di classe.",
+      "sourceName": "Spell-Like Ability",
+      "sourceDescription": "Aphorites can use protection from chaos once per day as a spell-like ability (caster level equal to the aphorite's class level).",
+      "effects": [
+        {
+          "id": "protectionFromChaos",
+          "type": "spellGrant",
+          "spellId": "protectionFromChaos",
+          "casterLevelExpression": "@level",
+          "usage": {
+            "type": "limited",
+            "capacity": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "aphorite.base.aphorite-resistances-ex",
+      "name": "Resistenze degli aforiti (Str)",
+      "description": "Gli aforiti presentano una resistenza all’elettricità pari a 5, e un bonus di +2 nei tiri salvezza contro effetti velenosi e quelli che influenzano la mente.",
+      "sourceName": "Aphorite Resistances (Ex)",
+      "sourceDescription": "Aphorites have electricity resistance 5 and a +2 bonus on saves versus poison and mind-affecting effects.",
+      "effects": [
+        {
+          "id": "electricity",
+          "type": "energyResistance",
+          "energy": "electricity",
+          "expression": "5"
+        },
+        {
+          "id": "fortitude",
+          "type": "modifier",
+          "resource": "savingThrow.fortitude",
+          "description": "Resistenze degli aforiti",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "generic",
+          "condition": "Contro veleni o effetti di influenza mentale"
+        },
+        {
+          "id": "reflex",
+          "type": "modifier",
+          "resource": "savingThrow.reflex",
+          "description": "Resistenze degli aforiti",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "generic",
+          "condition": "Contro veleni o effetti di influenza mentale"
+        },
+        {
+          "id": "will",
+          "type": "modifier",
+          "resource": "savingThrow.will",
+          "description": "Resistenze degli aforiti",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "generic",
+          "condition": "Contro veleni o effetti di influenza mentale"
+        }
+      ]
+    },
+    {
+      "id": "aphorite.base.crystalline-dust-su",
+      "name": "Polvere cristallina (Sop)",
+      "description": "Come azione di movimento, l’aforita può avvolgersi in una nube di rune di polvere cristallina. Gli attacchi in mischia e a distanza contro di lui hanno il 20% di probabilità di mancare. Mantenerla richiede un’azione gratuita ogni round. La polvere non può essere interrotta, ma svanisce se l’aforita muore, è paralizzato, stordito, privo di sensi o non può compiere l’azione gratuita. Dura fino a un numero di round al giorno pari ai suoi DV, anche non consecutivi.",
+      "sourceName": "Crystalline Dust (Su)",
+      "sourceDescription": "An aphorite can manifest a haze of crystalline dust that forms into indistinct runes and glyphs surrounding its body. This effect grants the aphorite a 20% miss chance against melee and ranged attacks. Activating this dust is a move action, but it can be maintained each round as a free action. The effect cannot be disrupted, but it ends immediately if the aphorite is killed, paralyzed, stunned, knocked unconscious, or otherwise prevented from taking a free action to maintain it each round. An aphorite can use this ability a number of rounds per day equal to its Hit Dice, but the rounds do not need to be consecutive.",
+      "effects": [
+        {
+          "id": "activate",
+          "type": "actionGrant",
+          "categoryId": "race.aphorite",
+          "categoryName": "Aforita",
+          "name": "Attivare la polvere cristallina",
+          "description": "Come azione di movimento, l’aforita può avvolgersi in una nube di rune di polvere cristallina. Gli attacchi in mischia e a distanza contro di lui hanno il 20% di probabilità di mancare. Mantenerla richiede un’azione gratuita ogni round. La polvere non può essere interrotta, ma svanisce se l’aforita muore, è paralizzato, stordito, privo di sensi o non può compiere l’azione gratuita. Dura fino a un numero di round al giorno pari ai suoi DV, anche non consecutivi.",
+          "cost": "move"
+        }
+      ],
+      "enhancement": {
+        "name": "Polvere cristallina",
+        "startsInactive": true,
+        "effects": [
+          {
+            "id": "miss",
+            "type": "reminder",
+            "message": "Gli attacchi in mischia e a distanza contro di te hanno il 20% di probabilità di mancare. Annota ogni round usato e disattiva la polvere quando termina. Ehi, appena hai tempo vedi di correggermi se necessario!"
+          },
+          {
+            "id": "maintain",
+            "type": "actionGrant",
+            "categoryId": "race.aphorite",
+            "categoryName": "Aforita",
+            "name": "Mantenere la polvere cristallina",
+            "description": "Mantieni la nube per questo round. I round giornalieri complessivi sono pari ai tuoi DV.",
+            "cost": "free"
+          }
+        ]
+      }
+    }
+  ],
+  "alternateFeatures": [
+    {
+      "id": "aphorite.alternate.share-knowledge",
+      "name": "Condividere conoscenze",
+      "description": "Quando usa con successo Aiutare un altro in una prova di Conoscenze in cui ha investito gradi, l’aforita concede +4 al posto del normale +2. Conserva la resistenza all’elettricità e il bonus ai TS contro il veleno, ma perde il bonus contro gli effetti di influenza mentale.",
+      "sourceName": "Share Knowledge",
+      "sourceDescription": "Certain aphorites have a sliver of their creators' ability to combine their collective intellect and solve problems they could not solve on their own. When an aphorite with this racial trait successfully uses the aid another action to aid a character on a Knowledge check the aphorite is trained in, the character receives a +4 bonus instead of the normal +2 bonus. As a result of this increased openness, aphorites with this racial trait don't receive a +2 bonus on saves against mind-affecting effects.",
+      "replacementText": "Resistenze degli aforiti",
+      "sourceReplacementText": "Aphorite Resistances",
+      "replaces": [
+        "aphorite.base.aphorite-resistances-ex"
+      ],
+      "effects": [
+        {
+          "id": "electricity",
+          "type": "energyResistance",
+          "energy": "electricity",
+          "expression": "5"
+        },
+        {
+          "id": "fortitude",
+          "type": "modifier",
+          "resource": "savingThrow.fortitude",
+          "description": "Resistenze degli aforiti",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "generic",
+          "condition": "Contro veleni"
+        },
+        {
+          "id": "reflex",
+          "type": "modifier",
+          "resource": "savingThrow.reflex",
+          "description": "Resistenze degli aforiti",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "generic",
+          "condition": "Contro veleni"
+        },
+        {
+          "id": "will",
+          "type": "modifier",
+          "resource": "savingThrow.will",
+          "description": "Resistenze degli aforiti",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "generic",
+          "condition": "Contro veleni"
+        },
+        {
+          "id": "aid",
+          "type": "reminder",
+          "message": "Quando aiuti con successo un alleato in una prova di Conoscenze in cui hai gradi, l’alleato riceve +4 anziché +2. Ehi, appena hai tempo vedi di correggermi se necessario!"
+        }
+      ]
+    },
+    {
+      "id": "aphorite.alternate.planar-envoy",
+      "name": "Emissario planare",
+      "description": "L’aforita parla Comune e sceglie un secondo linguaggio fra Abissale, Aquan, Auran, Celestiale, Ignan, Infernale e Terran. Con Intelligenza elevata può scegliere qualsiasi linguaggio non segreto. Ogni grado investito in Linguistica gli fa apprendere due lingue.",
+      "sourceName": "Planar Envoy",
+      "sourceDescription": "Reflecting their original role as translators and intermediaries, some aphorites are especially skilled at communication. Aphorites with this racial trait begin play speaking Common and either Abyssal, Aquan, Auran, Celestial, Ignan, Infernal, or Terran. Aphorites with this racial trait and a high Intelligence score can choose any languages at character creation (except for secret languages, such as Druidic). They learn two languages rather than one each time they gain a rank in Linguistics.",
+      "replacementText": "Linguaggi, Abile",
+      "sourceReplacementText": "Languages, Skilled",
+      "replaces": [
+        "aphorite.base.languages",
+        "aphorite.base.skilled"
+      ],
+      "choices": [
+        {
+          "id": "startingLanguage",
+          "prompt": "Scegli il secondo linguaggio iniziale",
+          "selectionCount": 1,
+          "options": [
+            {
+              "id": "abyssal",
+              "name": "Abissale",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "abyssal"
+                }
+              ]
+            },
+            {
+              "id": "aquan",
+              "name": "Aquan",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "aquan"
+                }
+              ]
+            },
+            {
+              "id": "auran",
+              "name": "Auran",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "auran"
+                }
+              ]
+            },
+            {
+              "id": "celestial",
+              "name": "Celestiale",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "celestial"
+                }
+              ]
+            },
+            {
+              "id": "ignan",
+              "name": "Ignan",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "ignan"
+                }
+              ]
+            },
+            {
+              "id": "infernal",
+              "name": "Infernale",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "infernal"
+                }
+              ]
+            },
+            {
+              "id": "terran",
+              "name": "Terran",
+              "effects": [
+                {
+                  "id": "language",
+                  "type": "languageGrant",
+                  "languageId": "terran"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "id": "common",
+          "type": "languageGrant",
+          "languageId": "common"
+        },
+        {
+          "id": "intelligence",
+          "type": "languageOptions",
+          "origin": "intelligence",
+          "languageIds": [
+            "aboleth",
+            "abyssal",
+            "adlet",
+            "aklo",
+            "ancientOsiriani",
+            "aquan",
+            "auran",
+            "azlanti",
+            "boggard",
+            "canto",
+            "catfolk",
+            "celestial",
+            "ceratioidi",
+            "common",
+            "cyclops",
+            "draconic",
+            "dtang",
+            "dwarven",
+            "elven",
+            "erutaki",
+            "flailSnail",
+            "garuda",
+            "giant",
+            "girtablilu",
+            "gnoll",
+            "gnome",
+            "goblin",
+            "grippli",
+            "gug",
+            "halfling",
+            "hallit",
+            "honLa",
+            "hwan",
+            "ignan",
+            "infernal",
+            "iobarian",
+            "jistkan",
+            "kasatha",
+            "kech",
+            "kelish",
+            "kuru",
+            "minatan",
+            "minkaian",
+            "munavri",
+            "nagaji",
+            "necril",
+            "orc",
+            "orvian",
+            "osiriani",
+            "polyglot",
+            "sahuagin",
+            "samsaran",
+            "sasquatch",
+            "senzar",
+            "shadowtongue",
+            "shoanti",
+            "shory",
+            "pathfinderSignLanguage",
+            "varisianSignLanguage",
+            "skald",
+            "sphinx",
+            "strix",
+            "sylvan",
+            "syrinx",
+            "tekritanin",
+            "tengu",
+            "terran",
+            "thassilonian",
+            "thriae",
+            "tien",
+            "treant",
+            "undercommon",
+            "vanaran",
+            "varisian",
+            "varki",
+            "vegepygmy",
+            "vishkanya",
+            "vudrani",
+            "wayang",
+            "reptoid",
+            "rougarou",
+            "yaddithian"
+          ]
+        },
+        {
+          "id": "linguistics",
+          "type": "languageOptions",
+          "origin": "linguistics",
+          "languageIds": [
+            "aboleth",
+            "abyssal",
+            "adlet",
+            "aklo",
+            "ancientOsiriani",
+            "aquan",
+            "auran",
+            "azlanti",
+            "boggard",
+            "canto",
+            "catfolk",
+            "celestial",
+            "ceratioidi",
+            "common",
+            "cyclops",
+            "draconic",
+            "dtang",
+            "dwarven",
+            "elven",
+            "erutaki",
+            "flailSnail",
+            "garuda",
+            "giant",
+            "girtablilu",
+            "gnoll",
+            "gnome",
+            "goblin",
+            "grippli",
+            "gug",
+            "halfling",
+            "hallit",
+            "honLa",
+            "hwan",
+            "ignan",
+            "infernal",
+            "iobarian",
+            "jistkan",
+            "kasatha",
+            "kech",
+            "kelish",
+            "kuru",
+            "minatan",
+            "minkaian",
+            "munavri",
+            "nagaji",
+            "necril",
+            "orc",
+            "orvian",
+            "osiriani",
+            "polyglot",
+            "sahuagin",
+            "samsaran",
+            "sasquatch",
+            "senzar",
+            "shadowtongue",
+            "shoanti",
+            "shory",
+            "pathfinderSignLanguage",
+            "varisianSignLanguage",
+            "skald",
+            "sphinx",
+            "strix",
+            "sylvan",
+            "syrinx",
+            "tekritanin",
+            "tengu",
+            "terran",
+            "thassilonian",
+            "thriae",
+            "tien",
+            "treant",
+            "undercommon",
+            "vanaran",
+            "varisian",
+            "varki",
+            "vegepygmy",
+            "vishkanya",
+            "vudrani",
+            "wayang",
+            "reptoid",
+            "rougarou",
+            "yaddithian"
+          ]
+        },
+        {
+          "id": "languages",
+          "type": "modifier",
+          "resource": "languages.linguistics.extraPerRank",
+          "description": "Lingue aggiuntive per grado",
+          "modifierType": "bonus",
+          "bonusType": "racial",
+          "expression": "1"
+        }
+      ]
+    },
+    {
+      "id": "aphorite.alternate.eternal-smith",
+      "name": "Fabbro eterno",
+      "description": "Scegli Artigianato (armature), (archi) o (armi). Per calcolare i progressi nella creazione di un oggetto con la specializzazione scelta, usa il suo prezzo in monete d’oro come valore in monete d’argento, senza moltiplicarlo per dieci.",
+      "sourceName": "Eternal Smith",
+      "sourceDescription": "Some aphorites retain knowledge of the techniques axiomites used to create arms to defend Axis. Aphorites with this racial trait choose either Craft (armor), Craft (bows), or Craft (weapons). When crafting items with the chosen skill, aphorites with this racial trait use the item's gp value as its sp value when determining crafting progress (they do not multiply the item's gp cost by 10 to determine its sp cost).",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability",
+      "replaces": [
+        "aphorite.base.spell-like-ability"
+      ],
+      "choices": [
+        {
+          "id": "craft",
+          "prompt": "Scegli la specializzazione di Fabbro eterno",
+          "selectionCount": 1,
+          "options": [
+            {
+              "id": "armor",
+              "name": "Armature",
+              "effects": [
+                {
+                  "id": "progress",
+                  "type": "reminder",
+                  "message": "Per Artigianato (Armature), usa il prezzo in mo come valore in ma per calcolare i progressi. Ehi, appena hai tempo vedi di correggermi se necessario!"
+                }
+              ]
+            },
+            {
+              "id": "bows",
+              "name": "Archi",
+              "effects": [
+                {
+                  "id": "progress",
+                  "type": "reminder",
+                  "message": "Per Artigianato (Archi), usa il prezzo in mo come valore in ma per calcolare i progressi. Ehi, appena hai tempo vedi di correggermi se necessario!"
+                }
+              ]
+            },
+            {
+              "id": "weapons",
+              "name": "Armi",
+              "effects": [
+                {
+                  "id": "progress",
+                  "type": "reminder",
+                  "message": "Per Artigianato (Armi), usa il prezzo in mo come valore in ma per calcolare i progressi. Ehi, appena hai tempo vedi di correggermi se necessario!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aphorite.alternate.urban-memories",
+      "name": "Ricordi urbani",
+      "description": "Ottieni +2 razziale alle prove di Conoscenze (locali) e puoi usare Grazia Urbana una volta al giorno come capacità magica, con LI pari al livello del personaggio.",
+      "sourceName": "Urban Memories",
+      "sourceDescription": "With vague memories of the Perfect City resting somewhere deep in their minds, aphorites with this racial trait gain a +2 racial bonus on Knowledge (local) checks and can cast urban grace once per day as a spell-like ability (caster level equal to the aphorite's character level).",
+      "replacementText": "Capacità magica",
+      "sourceReplacementText": "Spell-Like Ability",
+      "replaces": [
+        "aphorite.base.spell-like-ability"
+      ],
+      "effects": [
+        {
+          "id": "local",
+          "type": "modifier",
+          "resource": "skill.knowledge.local",
+          "description": "Ricordi urbani",
+          "modifierType": "bonus",
+          "expression": "2",
+          "bonusType": "racial"
+        },
+        {
+          "id": "urbanGrace",
+          "type": "spellGrant",
+          "spellId": "urbanGrace",
+          "casterLevelExpression": "@level",
+          "usage": {
+            "type": "limited",
+            "capacity": 1
+          }
+        }
+      ]
+    }
+  ],
+  "sourceDescription": "The primary inhabitants of the perfect city of Axis are the race known as axiomites, outsiders born of lawful neutral souls whose primary focus is to serve Axis in one of three ways: the construction and tending of inevitables, the expansion and maintenance of the city itself, and exploring and calculating the laws and constants that underpin all reality in hopes of using this knowledge to bring order to the Great Beyond.\nBut the axiomites are ill-suited to interactions with mortals. As creatures of pure order, they find it difficult to deal with creatures who have the free will to choose their own destinies and to interpret (or even willfully ignore) laws. Ancient axiomites long pondered a solution to problematic encounters with visitors from the Material Plane. The answer they arrived at was the creation of a new form of life - a melding of their own perfection of order with the unpredictable and fragile bodies and minds of mortal humanoids.\nThus, the first aphorites came to be. Although these women and men were always welcome in Axis, the perfect city was not their true home. Infused with a spark of mortality and the influence of the Material Plane, aphorites were created to serve as diplomats, translators, and envoys between the axiomites and the myriad cultures of the countless Material Plane worlds. As native outsiders, aphorites have free will of their own, and they live and die just as other mortals do. Though akin in many ways to other native outsiders such as aasimars, ganzis, and tieflings, the aphorites differ in that they are not the results of unions between outsiders and mortals. While the original population was forged in Axis by the axiomites, new aphorites are born to aphorite parents. In cases where an aphorite and a humanoid have a child, the offspring is either a newborn aphorite or a member of the humanoid parent's race. Originally, the aphorites were created with nearly uniform physical appearances, but they have diversified as a result of generations spent on the Material Plane. Today, an aphorite always appears humanoid in form with golden skin that flickers and periodically coruscates with sparkling crystalline dust, and eyes and hair that tend toward metallic hues (with copper, gold, and silver being common colors). Beyond this, they can appear similar to dwarves, elves, and humans, or any other Medium humanoid race. The heritage of the immutable order of Axis has long prevented the formation of aphorites of other sizes, but exceptions have occurred with increasing frequency as each new generation of aphorites is born on the Material Plane.\nAphorites do not exist in large numbers on most Material Plane worlds, and Golarion is no exception. The first aphorites to arrive on Golarion did not seek to establish their own race as a distinct cultural element, but instead to assimilate into established societies to help guide the formation of laws and bolster potential interactions with the citizens of Axis. But as the aphorite race spread, something that the axiomites should have anticipated occurred: as native outsiders with the ability to choose their own destinies, many aphorites became intrigued by the societies they were living in. There are some limits to this acceptance of new societies; aphorites who embrace chaos are considered outcasts and troublemakers by their kin, despite the fact that these aphorites are natural expressions of mortals' defining characteristics.\nSmart and strong, aphorites are as likely to become the focus of attention and admiration as they are the victims of jealousy and hatred. Their ordered and structured personalities often cause strained relations with more capricious or mischievous neighbors and can be a source of conflict with cultures who highly value individual expression of thought, such as that of the elves. Races with stronger tendencies toward law typically build stronger bonds with aphorites. Dwarves in particular enjoy the company of aphorites and find the birth of an aphorite among their own kind a welcome event, as aphorites have an intuitive understanding of the crafting so integral to dwarven society.\nWhile not all aphorites are inherently lawful, most relish structure and order in their lives. Ideas of morality, however, are less clear cut to aphorites. While most can appreciate scholarly studies of the philosophy of good and evil and recognize the differences between them, this divide does not influence them to the same extent that the structure of law versus the disorganized madness of chaos does. Consequently, most aphorites are lawful neutral. Typically, aphorites drawn to theology choose lawful gods as patrons, with the worship of Abadar in particular resonating with their inherent desires and goals of building a perfect society. When an aphorite embraces chaos, other aphorites often treat their wayward kin with a mix of curiosity, horror, and pity. Chaotic aphorites themselves tend to be loners and have little interest in the traditions of their own kind, instead seeking out other societies to join.\nMost aphorites, no matter the culture they are raised in, eventually experience a longing to see the world beyond the boundaries of their birthplace. Be it by choice or chance, aphorites seem predisposed to the life of an adventurer. Always seeking to better understand not only the world, but themselves as well, aphorites excel when they are placed in situations where their intellects might shine. Being both cunning of mind and naturally strong, aphorites gravitate toward classes which blend the arts of spellcasting and combat, such as magus or warpriest.\nAphorite names typically reflect the society they are raised in, so an aphorite raised among humans would have a name befitting a human child, while an aphorite raised by dwarves would have a name drawn from dwarven heritage.",
+  "sources": [
+    "Planar Adventures",
+    "Plane-Hopper's Handbook"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Ogni cinque scelte, +1,5 m all’incremento di gittata delle armi a spargimento lanciate, bombe comprese.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add 1 foot to the range increment of the alchemist's thrown splash weapons (including the alchemist's bombs). This option has no effect unless the alchemist has selected it 5 times (or another increment of 5)."
+    },
+    {
+      "name": "Guerriero",
+      "description": "+1 alla DMC contro disarmare e sbilanciare.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +1 to the fighter's CMD when resisting disarm or trip attempts."
+    },
+    {
+      "name": "Inquisitore",
+      "description": "Ogni quattro scelte, un uso giornaliero aggiuntivo per cambiare il talento di squadra più recente.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Add +¼ to the number of times per day the inquisitor can change her most recent teamwork feat."
+    },
+    {
+      "name": "Investigatore",
+      "description": "Ogni quattro scelte, +1 ai danni dei colpi critici durante il combattimento studiato.",
+      "sourceName": "Investigator",
+      "sourceDescription": "Add a +¼ bonus on damage rolls for critical hits made while using studied combat."
+    },
+    {
+      "name": "Chierico",
+      "description": "Ogni due scelte, +1 a Conoscenze (piani) per le prove relative ad Axis e alle creature con il sottotipo legale.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add a +½ bonus on Knowledge (planes) checks relating to Axis and creatures with the lawful subtype."
+    },
+    {
+      "name": "Sacerdote Guerriero",
+      "description": "Ogni due scelte, un uso giornaliero aggiuntivo delle benedizioni di Artificio, Comunità, Conoscenza, Legge, Magia o Rune.",
+      "sourceName": "Warpriest",
+      "sourceDescription": "Add +½ to the number of times per day the warpriest can use blessings, but he can use these additional blessings on only those from the Artifice, Community, Knowledge, Law, Magic, or Rune domains."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Ogni sei scelte, ottieni una fattura aggiuntiva da fattucchiere.",
+      "sourceName": "Witch",
+      "sourceDescription": "The witch gains ⅙ of a new witch hex."
+    },
+    {
+      "name": "Mago",
+      "description": "Ogni tre scelte, +1 al LI degli incantesimi da mago con descrittore legale o che creano glifi, rune o simboli magici.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Add +⅓ to the wizard's caster level when casting spells with the lawful descriptor or spells that create magical glyphs, runes, or symbols."
+    },
+    {
+      "name": "Ranger",
+      "description": "Ogni cinque scelte, +1,5 m alla portata di Legame del cacciatore quando conferisce un bonus agli alleati.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add 1 foot to the range of the ranger's hunter's bond ability when granting a bonus to allies. This option has no effect unless the ranger has selected it 5 times (or another increment of 5)."
+    },
+    {
+      "name": "Magus",
+      "description": "Aggiungi al libro un incantesimo da magus di almeno un livello inferiore al massimo livello di incantesimi che puoi lanciare come magus.",
+      "sourceName": "Magus",
+      "sourceDescription": "Add one spell from the magus spell list to the magus's spellbook. This spell must be at least one level below the highest spell level the magus can cast."
+    },
+    {
+      "name": "Ladro",
+      "description": "+1 a Disattivare Congegni e Utilizzare Congegni Magici per glifi, pergamene, simboli e altre scritture magiche.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +1 bonus on Disable Device and Use Magic Device checks related to glyphs, scrolls, symbols, and other magical writings."
+    }
+  ]
+}

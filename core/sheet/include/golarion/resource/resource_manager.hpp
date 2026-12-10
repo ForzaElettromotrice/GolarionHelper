@@ -10,6 +10,7 @@
 #include "golarion/util/string_utils.hpp"
 
 #include <any>
+#include <map>
 #include <functional>
 #include <stdexcept>
 #include <string>
@@ -25,7 +26,8 @@ namespace golarion
     class ResourceManager final
     {
     public:
-        ResourceManager() = default;
+        ResourceManager();
+        const std::string *bonusExclusionSource(std::optional<BonusType> type) const;
         ResourceManager(const ResourceManager &) = delete;
         ResourceManager &operator=(const ResourceManager &) = delete;
         ResourceManager(ResourceManager &&) = delete;
@@ -33,6 +35,8 @@ namespace golarion
 
         void registerEnhanceableResource(std::string_view name);
         void registerEnhanceableResource(std::string_view name, std::vector<std::string> parentResources);
+        bool hasActiveEnhanceableResource(const std::string &name) const;
+        void requireRemovableEnhanceableResource(std::string_view name) const;
         void unregisterEnhanceableResource(std::string_view name);
         // Leaf endpoints owned by transient providers retain live source modifiers across withdrawal.
         void registerScopedModifierResource(std::string_view name);
@@ -88,13 +92,13 @@ namespace golarion
 
         EnhanceableResource &enhanceableResource(std::string_view name);
         ContributionSet &contributionSet(std::string_view name);
-        bool hasActiveEnhanceableResource(const std::string &name) const;
         CollectionResource &collectionResource(std::string_view name);
         std::vector<const ModifierSet *> inheritedModifierSets(std::string_view name) const;
         std::vector<const ModifierSet *> inheritedModifierSets(const std::vector<std::string> &names) const;
         void collectModifierSets(const std::string &name, std::unordered_map<std::string, bool> &visitedResources, std::vector<const ModifierSet *> &modifierSets) const;
         std::string circularReference(std::string_view repeatedName) const;
 
+        std::map<std::string, BonusTypeExclusion> bonusExclusions_;
         std::unordered_map<std::string, EnhanceableResource> enhanceableResources_;
         std::unordered_map<std::string, ContributionSet> accumulatedResources_;
         std::unordered_map<std::string, CollectionResource> collectionResources_;

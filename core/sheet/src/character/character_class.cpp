@@ -5,6 +5,8 @@
 #include "golarion/character/skills.hpp"
 #include "golarion/resource/resource_manager.hpp"
 
+#include "golarion/character/favored_classes.hpp"
+
 #include <algorithm>
 #include <cctype>
 #include <exception>
@@ -27,28 +29,43 @@ namespace
         return "class.effect." + std::to_string(owner.size()) + ":" + owner + std::to_string(acquisition.size()) + ":" + acquisition + std::to_string(effect.size()) + ":" + effect;
     }
 
-    void bindLevel(std::string &expression, const std::string &target)
+    std::string optionLevelTarget(const std::string &owner, const std::string &choice, const std::string &option)
     {
-        const std::string token = "@classLevel";
+        return golarion::featureParameterResource(owner, "choice." + std::to_string(choice.size()) + "." + choice + "." + option, "effectiveLevel");
+    }
+
+    struct ExpressionBinding
+    {
+        std::string classLevel;
+        const std::map<std::string, std::string> &parameters;
+    };
+
+    void bindLevel(std::string &expression, const ExpressionBinding &binding)
+    {
         std::size_t position = 0;
-        while ((position = expression.find(token, position)) != std::string::npos)
+        while ((position = expression.find('@', position)) != std::string::npos)
         {
-            const auto end = position + token.size();
-            if (end == expression.size() || !(std::isalnum(static_cast<unsigned char>(expression[end])) || expression[end] == '_' || expression[end] == '.'))
+            auto end = position + 1;
+            while (end < expression.size() && (std::isalnum(static_cast<unsigned char>(expression[end])) || expression[end] == '_' || expression[end] == '.')) ++end;
+            const auto token = expression.substr(position + 1, end - position - 1);
+            if (token == "classLevel")
+                expression.replace(position + 1, token.size(), binding.classLevel);
+            else if (token == "effectiveLevel" || token.starts_with("param."))
             {
-                expression.replace(position, token.size(), "@" + target);
-                position += target.size() + 1;
+                const auto parameter = binding.parameters.find(token == "effectiveLevel" ? token : token.substr(6));
+                if (parameter == binding.parameters.end()) throw std::invalid_argument("undeclared class feature parameter: " + token);
+                expression.replace(position + 1, token.size(), parameter->second);
             }
-            else position = end;
+            ++position;
         }
     }
 
-    void bindLevel(std::optional<std::string> &expression, const std::string &target)
+    void bindLevel(std::optional<std::string> &expression, const ExpressionBinding &target)
     {
         if (expression) bindLevel(*expression, target);
     }
 
-    template<class Effect> void bindEffectLevel(Effect &value, const std::string &target)
+    template<class Effect> void bindEffectLevel(Effect &value, const ExpressionBinding &target)
     {
         if constexpr (requires { value.expression; }) bindLevel(value.expression, target);
         if constexpr (requires { value.condition; }) bindLevel(value.condition, target);
@@ -111,10 +128,7 @@ namespace golarion
         for (const auto &feature : definition_.features)
         {
             if (feature.id.empty() || !features.insert(feature.id).second) throw std::invalid_argument("invalid class feature ID");
-            index(feature.progression, {}, {}, {});
         }
-        rebuildReplacers();
-
         const std::string prefix = "class." + id_ + ".";
         auto target = [&](const std::string &name, std::function<int()> supplier)
         {
@@ -130,6 +144,8 @@ namespace golarion
         };
         try
         {
+            for (const auto &feature : definition_.features) indexFeature(feature);
+            rebuildReplacers();
             target(prefix + "level", [this] { return level_; });
             base("hitPoints", std::string(MaxHitPointsResource), [this]
             {
@@ -164,6 +180,11 @@ namespace golarion
         }
         catch (...)
         {
+            for (const auto &name : parameterTargets_)
+            {
+                resources_.unregisterTarget(name);
+                resources_.releaseScopedModifierResource(name);
+            }
             for (auto it = targets_.rbegin(); it != targets_.rend(); ++it) resources_.unregisterTarget(*it);
             throw;
         }
@@ -202,6 +223,11 @@ namespace golarion
     CharacterClass::~CharacterClass()
     {
         for (auto it = appliedIds_.rbegin(); it != appliedIds_.rend(); ++it) cleanups_.at(*it)();
+        for (const auto &name : parameterTargets_)
+        {
+            resources_.unregisterTarget(name);
+            resources_.releaseScopedModifierResource(name);
+        }
         for (auto it = targets_.rbegin(); it != targets_.rend(); ++it) resources_.unregisterTarget(*it);
     }
 
@@ -212,7 +238,46 @@ namespace golarion
         return *row;
     }
 
-    void CharacterClass::index(const std::vector<ClassFeatureProgressionDefinition> &progression, const std::string &parent, const std::string &choice, const std::string &option)
+    void CharacterClass::indexFeature(const ClassFeatureDefinition &feature)
+    {
+        std::map<std::string, std::string> targets;
+        for (const auto &parameter : feature.parameters)
+        {
+            const auto target = featureParameterResource(id_, feature.id, parameter.id);
+            if (!targets.emplace(parameter.id, target).second)
+                throw std::invalid_argument("duplicate class feature parameter: " + parameter.id);
+        }
+        for (const auto &parameter : feature.parameters)
+        {
+            const auto &target = targets.at(parameter.id);
+            auto base = parameter.baseExpression;
+            bindLevel(base, {"class." + id_ + ".level", targets});
+            resources_.registerScopedModifierResource(target);
+            try
+            {
+                resources_.registerTarget(target, [this, target, base, minimum = parameter.minimum] {
+                    const auto value = checkedTotal(static_cast<long long>(resources_.evaluateExpression(base)) + resources_.modifierTotal(target));
+                    return minimum ? std::max(*minimum, value) : value;
+                });
+            }
+            catch (...) { resources_.releaseScopedModifierResource(target); throw; }
+            parameterTargets_.insert(target);
+        }
+        index(feature.progression, {}, {}, {}, targets);
+    }
+
+    void CharacterClass::releaseFeatureParameter(const ClassFeatureDefinition &feature)
+    {
+        for (const auto &parameter : feature.parameters)
+        {
+            const auto target = featureParameterResource(id_, feature.id, parameter.id);
+            if (!parameterTargets_.erase(target)) continue;
+            resources_.unregisterTarget(target);
+            resources_.releaseScopedModifierResource(target);
+        }
+    }
+
+    void CharacterClass::index(const std::vector<ClassFeatureProgressionDefinition> &progression, const std::string &parent, const std::string &choice, const std::string &option, const std::map<std::string, std::string> &parameterTargets)
     {
         for (const auto &stage : progression)
         {
@@ -220,14 +285,13 @@ namespace golarion
                 throw std::invalid_argument("invalid or duplicate class acquisition");
             acquisitionOrder_.push_back(stage.id);
             auto &acquisition = acquisitions_.at(stage.id);
+            const auto bind = [&](auto &value) {
+                bindEffectLevel(value, {"class." + id_ + ".level", parameterTargets});
+            };
             for (auto effect : stage.effects)
             {
                 const auto key = effectKey(id_, stage.id, effectId(effect));
-                std::visit([this](auto &value)
-                {
-                    const auto target = "class." + id_ + ".level";
-                    bindEffectLevel(value, target);
-                }, effect);
+                std::visit(bind, effect);
                 if (!effects_.emplace(key, compileEffect(std::move(effect), {key, definition_.name})).second)
                     throw std::invalid_argument("duplicate class effect ID");
                 acquisition.effectIds.push_back(key);
@@ -238,7 +302,7 @@ namespace golarion
                 EnhancementGroupDefinition group{key, stage.enhancement->name, stage.enhancement->effects, false,
                     std::nullopt, EnhancementOrigin{EnhancementOriginType::Ability, stage.id, std::nullopt}};
                 for (auto &effect : group.enhancements)
-                    std::visit([&](auto &value) { bindEffectLevel(value, "class." + id_ + ".level"); }, effect);
+                    std::visit(bind, effect);
                 effects_.emplace(key, [group = std::move(group)](ResourceManager &resources) {
                     auto cleanup = resources.collectionCleanup(ClassEnhancementsResource, group.id);
                     resources.addToCollection(ClassEnhancementsResource, group);
@@ -255,7 +319,13 @@ namespace golarion
                 for (const auto &value : entry.options)
                 {
                     if (value.id.empty() || !options.insert(value.id).second) throw std::invalid_argument("invalid class option");
-                    index(value.progression, stage.id, entry.id, value.id);
+                    if (entry.trackOptionLevel)
+                    {
+                        auto targets = parameterTargets;
+                        targets["effectiveLevel"] = optionLevelTarget(id_, entry.id, value.id);
+                        index(value.progression, stage.id, entry.id, value.id, targets);
+                    }
+                    else index(value.progression, stage.id, entry.id, value.id, parameterTargets);
                 }
             }
         }
@@ -345,6 +415,7 @@ namespace golarion
         }
         for (const auto *feature : features)
         {
+            std::set<std::string> displayedOptionLevels;
             ClassFeatureView featureView{feature->id, feature->name, feature->description, {}};
             std::function<void(const std::vector<ClassFeatureProgressionDefinition> &)> append = [&](const auto &stages)
             {
@@ -358,7 +429,16 @@ namespace golarion
                         const auto count = selected == selections_.end() ? 0 : selected->second.size();
                         ClassChoiceView choiceView{choice.id, choice.prompt, choice.selectionCount, choice.selectionCount - count, {}, choice.blocksAdvancement};
                         for (const auto &option : choice.options)
-                            choiceView.options.push_back({option.id, option.name, option.description, selected != selections_.end() && selected->second.contains(option.id)});
+                        {
+                            const bool chosen = selected != selections_.end() && selected->second.contains(option.id);
+                            choiceView.options.push_back({option.id, option.name, option.description, chosen});
+                            if (acquisition.active && chosen && choice.trackOptionLevel)
+                            {
+                                const auto target = optionLevelTarget(id_, choice.id, option.id);
+                                if (displayedOptionLevels.insert(target).second)
+                                    featureView.parameters.push_back({target, option.name + " · Livello effettivo", resources_.targetValue(target)});
+                            }
+                        }
                         acquisition.choices.push_back(std::move(choiceView));
                     }
                     featureView.acquisitions.push_back(std::move(acquisition));
@@ -366,6 +446,9 @@ namespace golarion
                 }
             };
             append(feature->progression);
+            if (std::ranges::any_of(featureView.acquisitions, &ClassAcquisitionView::active))
+                for (const auto &parameter : feature->parameters)
+                    featureView.parameters.push_back({parameter.id, parameter.name, resources_.targetValue(featureParameterResource(id_, feature->id, parameter.id))});
             view.features.push_back(std::move(featureView));
         }
         return view;
@@ -431,6 +514,21 @@ namespace golarion
     {
         const auto active = activeAcquisitions(level, selections);
         std::vector<std::string> desired = level > 0 ? baseEffectIds_ : std::vector<std::string>{};
+        std::map<std::string, ClassOptionLevel> tracked;
+        for (const auto &[selection, ids] : selections)
+        {
+            const auto &[stage, choiceId] = selection;
+            if (!active.contains(stage)) continue;
+            const auto &choices = acquisitions_.at(stage).definition->choices;
+            const auto choice = std::ranges::find(choices, choiceId, &ClassChoiceDefinition::id);
+            if (choice == choices.end() || !choice->trackOptionLevel) continue;
+            for (const auto &option : choice->options) if (ids.contains(option.id))
+            {
+                const auto target = optionLevelTarget(id_, choiceId, option.id);
+                if (tracked.emplace(target, ClassOptionLevel{target, definition_.type, choiceId, option.name}).second)
+                    desired.push_back(target);
+            }
+        }
         for (const auto &key : acquisitionOrder_) if (active.contains(key))
         {
             const auto &ids = acquisitions_.at(key).effectIds;
@@ -445,7 +543,26 @@ namespace golarion
         {
             for (const auto &key : desired) if (!cleanups_.contains(key))
             {
-                auto cleanup = effects_.at(key)(resources_);
+                EffectCleanup cleanup;
+                if (const auto option = tracked.find(key); option != tracked.end())
+                {
+                    cleanup = [this, key] {
+                        resources_.removeFromCollection(FavoredClasses::OptionLevelsResource, key);
+                        resources_.unregisterTarget(key);
+                        resources_.releaseScopedModifierResource(key);
+                    };
+                    resources_.registerScopedModifierResource(key);
+                    try
+                    {
+                        resources_.registerTarget(key, [this, key] {
+                            return std::max(0, checkedTotal(static_cast<long long>(level_) + resources_.modifierTotal(key)));
+                        });
+                        try { resources_.addToCollection(FavoredClasses::OptionLevelsResource, option->second); }
+                        catch (...) { resources_.unregisterTarget(key); throw; }
+                    }
+                    catch (...) { resources_.releaseScopedModifierResource(key); throw; }
+                }
+                else cleanup = effects_.at(key)(resources_);
                 cleanups_.emplace(key, std::move(cleanup));
                 added.push_back(key);
             }

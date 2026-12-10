@@ -76,6 +76,7 @@ namespace golarion
             {
                 validateSpellGrantEffectDefinition(entry);
                 j["type"] = "spellGrant"; j["spellId"] = entry.spellId;
+                j["casterLevelExpression"] = entry.casterLevelExpression;
                 j["usage"] = {{"type", enumName(entry.usage)}};
                 if (entry.usage == GrantedSpellUsage::Limited) j["usage"]["capacity"] = entry.capacity;
                 if (entry.usage == GrantedSpellUsage::SharedPool)
@@ -120,6 +121,8 @@ namespace golarion
             {
                 j["type"] = "favoredClassBonus"; j["name"] = entry.name; j["description"] = entry.description;
                 put(j, "classes", entry.classes); put(j, "replaces", entry.replaces);
+                if (!entry.effectiveLevelChoice.empty()) j["effectiveLevelChoice"] = entry.effectiveLevelChoice;
+                if (!entry.choiceGroup.empty()) j["choiceGroup"] = entry.choiceGroup;
                 j["selectionsPerBenefit"] = entry.selectionsPerBenefit; j["effects"] = Json::array();
                 for (const auto &effect : entry.effects) j["effects"].push_back(std::visit([](const auto &nested) { return effectDefinitionToJson(nested); }, effect));
             }

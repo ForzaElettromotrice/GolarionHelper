@@ -8,7 +8,7 @@ Item {
     required property var defenses
     enum Presentation { All, Shields, Tags }
     property int presentation: DefensesPanel.All
-    enum DisplayKind { Immunity, Reduction, Resistance, Vulnerability }
+    enum DisplayKind { Immunity, Reduction, Resistance, Vulnerability, SpellResistance }
     enum DamageType { Bludgeoning, Piercing, Slashing, Acid, Cold, Electricity, Fire, Sonic, Force, PositiveEnergy, NegativeEnergy, Untyped }
     enum BypassTrait { BludgeoningBypass, PiercingBypass, SlashingBypass, Magic, Epic, Adamantine, Silver, ColdIron, Good, Evil, Lawful, Chaotic }
     implicitWidth: 360
@@ -49,12 +49,13 @@ Item {
         {kind: DefensesPanel.Immunity, joinedList: true, title: qsTr("Immunità"), entries: (defenses?.immunities ?? []).map(entry => qualified(entry.name, contexts(entry.grants)))},
         {kind: DefensesPanel.Reduction, values: Array.from(defenses?.damageReductions ?? []).sort((left, right) => right.effectiveValue - left.effectiveValue), title: qsTr("Riduzione del danno · RD"), entries: Array.from(defenses?.damageReductions ?? []).sort((left, right) => right.effectiveValue - left.effectiveValue).map(entry => qualified(entry.effectiveValue + "/" + bypassText(entry.bypass), entry.applicability))},
         {kind: DefensesPanel.Resistance, values: defenses?.energyResistances ?? [], title: qsTr("Resistenze energetiche · RE"), entries: (defenses?.energyResistances ?? []).map(entry => energyName(entry.energy) + " " + entry.effectiveValue)},
+        {kind: DefensesPanel.SpellResistance, values: defenses?.spellResistances ?? [], entries: (defenses?.spellResistances ?? []).map(entry => qualified(qsTr("RI %1").arg(entry.effectiveValue), entry.applicability))},
         {kind: DefensesPanel.Vulnerability, values: defenses?.energyVulnerabilities ?? [], joinedList: true, title: qsTr("Vulnerabilità"), entries: (defenses?.energyVulnerabilities ?? []).map(entry => qualified(energyName(entry.energy), contexts(entry.grants)))}
     ].filter(section => section.entries.length > 0)
 
     readonly property var badges: sections.reduce((result, section) => result.concat(section.entries.map((text, index) => ({
         kind: section.kind, text: text, entry: section.values?.[index],
-        shield: section.kind === DefensesPanel.Reduction || section.kind === DefensesPanel.Resistance
+        shield: section.kind === DefensesPanel.Reduction || section.kind === DefensesPanel.Resistance || section.kind === DefensesPanel.SpellResistance
     }))), []).filter(badge => presentation === DefensesPanel.All ||
         (presentation === DefensesPanel.Shields ? badge.shield : !badge.shield))
     Flow {
@@ -67,22 +68,31 @@ Item {
                 id: badge
                 required property var modelData
                 readonly property bool shield: modelData.shield
+                readonly property bool spellResistance: modelData.kind === DefensesPanel.SpellResistance
                 readonly property bool reduction: modelData.kind === DefensesPanel.Reduction
                 readonly property var energyColors: root.energyPalette(modelData.entry?.energy)
                 width: Math.min(shield ? Math.round(root.badgeWidth * 0.76) : root.badgeWidth, content.width)
                 height: shield ? defenseShield.implicitHeight : Math.max(38, tag.implicitHeight)
                 DefenseShield {
                     id: defenseShield
+                    Accessible.name: badge.spellResistance ? spellTooltip.text : title + " " + value + " " + subtitle
+                    HoverHandler { id: spellHover; enabled: badge.spellResistance }
+                    ToolTip {
+                        id: spellTooltip
+                        visible: badge.spellResistance && spellHover.hovered
+                        text: root.qualified(qsTr("Resistenza agli incantesimi %1").arg(defenseShield.value), badge.modelData.entry?.applicability)
+                    }
                     visible: badge.shield
                     width: parent.width
                     anchors.horizontalCenter: parent.horizontalCenter
-                    title: badge.reduction ? qsTr("RD") : qsTr("RE")
+                    title: badge.spellResistance ? qsTr("RI") : badge.reduction ? qsTr("RD") : qsTr("RE")
                     value: String(badge.modelData.entry?.effectiveValue ?? "")
                     inlineValue: true
                     heraldicShape: true
                     fillColor: badge.energyColors.fill
                     accentColor: badge.energyColors.accent
                     subtitle: {
+                        if (badge.spellResistance) return badge.modelData.entry?.applicability ? qsTr("Condizionale") : "";
                         if (!badge.reduction) return root.energyName(badge.modelData.entry?.energy);
                         const text = root.qualified(root.bypassText(badge.modelData.entry?.bypass), badge.modelData.entry?.applicability);
                         return text.charAt(0).toUpperCase() + text.slice(1);

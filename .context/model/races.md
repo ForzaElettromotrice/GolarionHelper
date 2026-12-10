@@ -19,9 +19,11 @@ Catalog convention: when a rule cannot yet be represented mechanically, preserve
 - When a race is selected, `Race` compiles every possible direct and choice-owned effect exactly once with stable IDs derived from race, element, choice, option, and effect identity. Configuration changes calculate the desired active effects, retain unchanged applications, remove obsolete cleanups in reverse order, and apply only additions in definition order. A failed addition removes newly applied effects and restores every old removed effect before leaving the previous configuration unchanged. Clearing or destroying `Race` cleans every remaining effect. An active element with an unresolved choice still applies its unconditional effects but none of that choice's option effects.
 - `RaceView` contains only the optional selected race summary and the currently active racial elements. Each element carries its Italian name and description, completed choice selections with their chosen option IDs/names, and unresolved choices with prompt, exact selection count, and all available option IDs/names. Replaced/inactive elements and the full alternate-feature catalog are deliberately absent; catalog browsing will be exposed separately when needed. A runtime configuration is complete precisely when every active element has an empty `missingChoices` list.
 
+CharacterSheet registers creature type and subtype grants by source instance. Its creatureClassification View retains the parent type and scope (actual or countsAs) for each grant. Saving the sheet persists its owning effects or selections; loading replays them. The race panel groups matching grants.
+
 ## Catalog coverage
 
-The full catalog and source inventory are documented in [race-catalog.md](race-catalog.md). `race_catalog_test` exercises all 63 profiles, all alternate choices, cumulative favored rewards, save/load and cleanup. Source-specific mechanics are implemented only where existing endpoints can represent them correctly; every manual remainder carries the agreed marker.
+The catalog status and historical source inventory are documented in [race-catalog.md](race-catalog.md). `race_catalog_test` exercises each shipped profile, its alternate choices, cumulative favored rewards, save/load and cleanup. Source-specific mechanics are implemented only where existing endpoints can represent them correctly; every manual remainder carries the agreed marker.
 
 ## Core Catalog Coverage
 
@@ -51,3 +53,5 @@ Rules and Italian labels come from [Golarion's core-race index](https://golarion
 | `halfOrc` | [Mezzorco](https://golarion.altervista.org/wiki/Mezzorco) | [Half-Orc](https://www.d20pfsrd.com/races/core-races/half-orc) |
 | `dwarf` | [Nano](https://golarion.altervista.org/wiki/Nano) | [Dwarf](https://www.d20pfsrd.com/races/core-races/dwarf) |
 | `human` | [Umano](https://golarion.altervista.org/wiki/Umano) | [Human](https://www.d20pfsrd.com/races/core-races/human) |
+
+Racial enhancement groups default to active unless their catalog definition sets `enhancement.startsInactive`. A saved sheet preserves toggled groups. Existing sheets that acquire a new group when the catalog changes use its initial state.

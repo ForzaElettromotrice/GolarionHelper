@@ -103,6 +103,10 @@ Page {
         if (errorMessage) { savedMessage = ""; return }
         originalId = category.kind === "class" ? draft.type : draft.id
         revision = result.revision
+        if (category.kind === "class" || category.kind === "archetype") {
+            const options = editor.fieldOptions()
+            if (!options.error) fieldOptions = options
+        }
         body.item.dirty = false
         reviewMessage = ""
         savedMessage = result.warning || qsTr("Modifiche salvate. Le schede useranno il catalogo aggiornato al prossimo avvio.")

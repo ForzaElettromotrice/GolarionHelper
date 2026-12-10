@@ -28,6 +28,8 @@ Campi del modulo: `classes` (Classi; `list.classId`); `additionalChoices` (Scelt
 
 ### favoredClassBonus — Bonus di classe preferita
 
+Il campo facoltativo `choiceGroup` raccoglie più opzioni sotto una voce del selettore. Ogni opzione conserva il proprio nome, ID e conteggio delle scelte.
+
 Offre una scelta per livello della classe preferita appropriata. Ogni gruppo completo di selectionsPerBenefit applica gli effetti una volta.
 
 Nel blocco qui sotto, oltre a `type` e `id`, il parser richiede: `description`, `effects`, `name`.
@@ -83,14 +85,15 @@ Campi del modulo: `mode` (Modalità; `castingMode`); `spellListClass` (Lista di 
 
 Concede un singolo incantesimo, senza istituire una classe incantatrice. Specifica la disponibilità propria o una riserva condivisa.
 
-Nel blocco qui sotto, oltre a `type` e `id`, il parser richiede: `spellId`, `usage`.
+Nel blocco qui sotto, oltre a `type` e `id`, il parser richiede: `spellId`, `casterLevelExpression`, `usage`. Per una capacità razziale basata sul livello del personaggio usa `"@level"`; per un LI fisso usa una stringa numerica come `"5"`.
 
-Campi del modulo: `spellId` (Incantesimo; `spellId`); `usage` (Utilizzo; `spellUsage`).
+Campi del modulo: `spellId` (Incantesimo; `spellId`); `casterLevelExpression` (livello dell’incantatore); `usage` (Utilizzo; `spellUsage`).
 
 ```json
 {
   "id": "x",
   "type": "spellGrant",
+  "casterLevelExpression": "5",
   "spellId": "fireball",
   "usage": {
     "type": "limited",

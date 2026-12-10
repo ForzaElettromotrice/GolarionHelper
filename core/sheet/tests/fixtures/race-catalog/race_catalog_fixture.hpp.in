@@ -1,0 +1,22 @@
+#pragma once
+
+#include "golarion/catalog/catalog_reader.hpp"
+#include "golarion/character/race_definition_manager.hpp"
+#include <mutex>
+
+namespace golarion::test
+{
+    inline constexpr auto raceFixtureDirectory = "@CMAKE_CURRENT_SOURCE_DIR@/tests/fixtures/race-catalog";
+
+    inline void loadRaceFixtures()
+    {
+        static std::once_flag loaded;
+        std::call_once(loaded, [] {
+            catalog::setDirectory(raceFixtureDirectory);
+            auto &manager = RaceDefinitionManager::instance();
+            for (const auto &race : manager.listRaces())
+                manager.get(race.id);
+            catalog::setDirectory("@catalog_build_directory@");
+        });
+    }
+}

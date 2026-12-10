@@ -92,6 +92,10 @@ namespace golarion
         void setHair(std::optional<std::string> hair);
         void setEyes(std::optional<std::string> eyes);
         void setAppearance(std::optional<std::string> appearance);
+        void registerCreatureType(CreatureTypeGrant grant);
+        void registerCreatureSubtype(CreatureSubtypeGrant grant);
+        void unregisterCreatureType(std::string_view id);
+        void unregisterCreatureSubtype(std::string_view id);
         void setRace(std::string_view raceDefinitionId);
         void clearRace();
         void addCustomFeatDefinition(FeatDefinition definition);
@@ -177,6 +181,7 @@ namespace golarion
         AbilityScore &ability(AbilityType type);
 
         ResourceManager resourceManager_;
+        CreatureClassificationView creatureClassification_;
         CharacterIdentity identity_;
         ActionManager actionManager_;
         ReminderManager reminderManager_;

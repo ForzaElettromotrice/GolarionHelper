@@ -93,9 +93,9 @@ Item {
     }
 
     function scoreText(skill) {
-        if (!skill.usable) return "—";
+        if (!skill.usable && !skill.untrainedConditions?.length) return "—";
         const values = Array.from(skill.abilityOptions ?? []).map(option => option.totalValue);
-        return values.length ? [...new Set(values)].map(value => value >= 0 ? "+" + value : String(value)).join(" / ") : "—";
+        return values.length ? [...new Set(values)].map(value => value >= 0 ? "+" + value : String(value)).join(" / ") + (skill.usable ? "" : "*") : "—";
     }
     function situationalBonuses(skill) {
         const byOption = (skill.abilityOptions ?? []).map(option =>

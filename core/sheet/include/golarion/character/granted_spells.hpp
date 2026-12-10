@@ -25,7 +25,8 @@ namespace golarion
         void restore(std::string_view id, int amount);
         std::vector<GrantedSpellView> toView() const;
         GrantedSpellsData toData() const;
-        void load(const GrantedSpellsData &data);
+        enum class MissingUsage { Reject, KeepInitialCapacity };
+        void load(const GrantedSpellsData &data, MissingUsage missing = MissingUsage::Reject);
     private:
         GrantedSpell &get(std::string_view id);
         const SpellCatalog *catalog_;

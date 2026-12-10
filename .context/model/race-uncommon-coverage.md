@@ -37,7 +37,7 @@ The file contains 16 base profiles, all 101 alternate traits listed in these pag
 
 ## Important source-specific details
 
-- Aasimar Celestial language is a separate baseline feature so Scion of Humanity removes only that language, not Common or learning options. Exalted Resistance has an explicit evil-spell/evil-outsider applicability. Deathless Spirit's negative energy resistance and save bonus are real effects, but the no-HP-loss exception to negative levels is manual.
+- Aasimar Celestial language is a separate baseline feature so Scion of Humanity removes only that language, not Common or learning options. Exalted Resistance has an explicit evil-spell/evil-outsider applicability. Deathless Spirit grants negative energy resistance, a conditional save bonus and protection from the HP loss of negative levels.
 - Dhampir Dayborn removes both its spell-like grant and light sensitivity. Fangs is deliberately not a free ordinary bite: its Golarion restriction to damaging in a grapple or biting helpless/bound/paralyzed targets remains manual.
 - Drow explicitly permits `drowSignLanguage` as an Intelligence language option; this exception is not added to the global nonsecret list. Seducer uses the Italian **Wisdom 15** requirement, not the different English requirement. Information about this eligibility remains in the marked reminder.
 - Catfolk Curiosity grants History/Local as class skills, but the alternative +2 benefit when the class already supplies them remains manual. Climber grants climb speed and the associated +8 skill bonus. Nimble Faller automates trip CMD, not physical falling resolution.

@@ -87,6 +87,18 @@ namespace golarion
                 if (e.castingClass) j["castingClass"] = characterClassId(*e.castingClass);
                 if (e.contributionId) j["contributionId"] = *e.contributionId;
             }
+            else if constexpr (std::is_same_v<T, BonusTypeExclusion>) j["type"] = "bonusTypeExclusion";
+            else if constexpr (std::is_same_v<T, CreatureTypeGrant> || std::is_same_v<T, CreatureSubtypeGrant>)
+            {
+                j["type"] = "creatureTypeGrant";
+                j["creatureType"] = creatureTypeId(e.creatureType);
+                if (e.scope != CreatureClassificationScope::Actual) j["classificationScope"] = classificationScopeId(e.scope);
+                if constexpr (std::is_same_v<T, CreatureSubtypeGrant>)
+                {
+                    j["type"] = "creatureSubtypeGrant";
+                    j["creatureSubtype"] = creatureSubtypeId(e.creatureSubtype);
+                }
+            }
             else if constexpr (std::is_same_v<T, SenseGrant>)
             {
                 j["type"] = "senseGrant";

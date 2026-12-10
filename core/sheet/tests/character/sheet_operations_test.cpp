@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "../fixtures/advance_sheet.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/effect/effect_json.hpp"
@@ -20,6 +21,7 @@ namespace
 
 int main()
 {
+    golarion::test::loadRaceFixtures();
     using namespace golarion;
     ClassDefinition definition{.type = CharacterClassType::Wizard, .name = "Test", .description = "Test", .hitDie = ClassHitDie::D6,
         .skillRanksPerLevel = 2, .progression = {{1, 0, {{SavingThrowType::Fortitude, 0}, {SavingThrowType::Reflex, 0}, {SavingThrowType::Will, 2}}}}, .features = {{"casting", "Incantesimi", "Test", {{.id = "start", .level = 1}}}}};

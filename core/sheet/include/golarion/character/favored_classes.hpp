@@ -21,6 +21,14 @@ namespace golarion
         bool allClasses = false;
     };
 
+    struct ClassOptionLevel
+    {
+        std::string target;
+        CharacterClassType type;
+        std::string choiceId;
+        std::string name;
+    };
+
     struct FavoredClassBonusOption
     {
         std::string id;
@@ -33,6 +41,8 @@ namespace golarion
         // Apply one copy of effects for each complete group of selections, per class.
         int selectionsPerBenefit = 1;
         std::function<std::shared_ptr<UsagePool>(std::string_view)> usagePool{};
+        std::string choiceGroup{};
+        std::string effectiveLevelChoice{};
     };
 
     class Classes;
@@ -40,6 +50,7 @@ namespace golarion
     class FavoredClasses final
     {
     public:
+        static constexpr std::string_view OptionLevelsResource = "classes.choice.levels";
         static constexpr std::string_view GrantsResource = "classes.favored.grants";
         static constexpr std::string_view OptionsResource = "classes.favored.options";
         static constexpr std::string_view HitPointOption = "base.hitPoint";
@@ -65,6 +76,9 @@ namespace golarion
         using EffectKey = std::tuple<CharacterClassType, std::string, int, std::size_t>;
         void addGrant(FavoredClassGrant grant);
         void removeGrant(std::string_view id);
+        void refreshOptions();
+        void addOptionLevel(ClassOptionLevel level);
+        void removeOptionLevel(std::string_view target);
         void addOption(FavoredClassBonusOption option);
         void removeOption(std::string_view id);
         int capacity() const;
@@ -78,6 +92,8 @@ namespace golarion
         std::set<CharacterClassType> selected_;
         std::map<SelectionKey, std::string> selections_;
         std::map<std::string, FavoredClassGrant> grants_;
+        std::map<std::string, ClassOptionLevel> optionLevels_;
+        std::map<std::string, FavoredClassBonusOption> declarations_;
         std::map<std::string, FavoredClassBonusOption> options_;
         std::map<EffectKey, EffectCleanup> applied_;
         bool reconciling_ = false;

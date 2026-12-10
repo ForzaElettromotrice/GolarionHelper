@@ -1,515 +1,270 @@
 {
   "id": "vanara",
   "name": "Vanara",
+  "description": "I vanara sono esseri umanoidi intelligenti, simili ai macachi, che vivono nelle foreste profonde e calde, nonché nelle giungle rigogliose. Il corpo dei vanara è coperto da una sottile pelliccia morbida; i individui con pelliccia castana, bianca, o persino dorata sono molto comuni. Nonostante la pelliccia, i vanara possono avere peli lunghi sulla testa, proprio come gli esseri umani. Sia i maschi che le femmine dei vanara si affaccendano a creare acconciature elaborate per le occasioni sociali importanti. I peli sulla testa dei vanara hanno lo stesso colore della loro pelliccia. Tutti i vanara hanno code lunghe e capaci di tenere oggetti, e piedi simili a mani, in grado di eseguire movimenti precisi. Un vanara è leggermente più basso e pesa leggermente meno rispetto a un essere umano normale.",
   "qualities": [
     {
-      "id": "vanara.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (vanara). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "vanara.base.2-dexterity-2-wisdom-2-charisma",
+      "name": "+2 Destrezza, +2 Saggezza, -2 Carisma",
+      "description": "I vanara sono agili e perspicaci, ma sono anche piuttosto scapestrati e dispettosi.",
+      "sourceName": "+2 Dexterity, +2 Wisdom, -2 Charisma",
+      "sourceDescription": "Vanaras are agile and perceptive, but are also rather impish and mischievous."
     },
     {
-      "id": "vanara.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "vanara.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Vanaras are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "vanara.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "vanara.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Vanaras have a base speed of 30 feet."
     },
     {
-      "id": "vanara.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "vanara.languages",
+      "id": "vanara.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "vanaran",
-          "type": "languageGrant",
-          "languageId": "vanaran"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "celestial",
-            "elven",
-            "gnome",
-            "goblin",
-            "sylvan"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "vanara.climbSpeed",
-      "name": "Velocità di Scalare",
-      "description": "Velocità di Scalare",
-      "effects": [
-        {
-          "id": "climb",
-          "type": "movementGrant",
-          "movementType": "climb",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": false
-        },
-        {
-          "id": "skillclimb",
-          "type": "modifier",
-          "resource": "skill.climb",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "8"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scalata: prendere 10 anche sotto minaccia; conserva Destrezza alla CA. Gestire manualmente pareti, cadute e scalata accelerata. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "vanara.lowLightVision",
-      "name": "Visione Crepuscolare",
-      "description": "Distanza visiva doppia rispetto a un umano con luce scarsa.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Distanza visiva doppia rispetto a un umano con luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "vanara.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "alchemistBomb",
-          "type": "favoredClassBonus",
-          "classes": [
-            "alchemist"
-          ],
-          "name": "Alchimista — Bombe",
-          "description": "Alchimista — Bombe — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 danno alle bombe. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "druidEmpathy",
-          "type": "favoredClassBonus",
-          "classes": [
-            "druid"
-          ],
-          "name": "Druido — Empatia",
-          "description": "Addestrare Animali +1 per beneficio; Empatia Selvatica manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "skillhandleAnimal",
-              "type": "modifier",
-              "resource": "skill.handleAnimal",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            },
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "+1 alle prove di Empatia Selvatica. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "fighterDefense",
-          "type": "favoredClassBonus",
-          "classes": [
-            "fighter"
-          ],
-          "name": "Guerriero — Difesa",
-          "description": "Guerriero — Difesa",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "combatManeuverdefensereposition",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.reposition",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            },
-            {
-              "id": "combatManeuverdefensetrip",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.trip",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            }
-          ]
-        },
-        {
-          "id": "rogueTalent",
-          "type": "favoredClassBonus",
-          "classes": [
-            "rogue"
-          ],
-          "name": "Ladro — Dote",
-          "description": "Ladro — Dote — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 6,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Una nuova Dote da Ladro. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "monkJump",
-          "type": "favoredClassBonus",
-          "classes": [
-            "monk"
-          ],
-          "name": "Monaco — Salti",
-          "description": "Monaco — Salti",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "skillacrobatics",
-              "type": "modifier",
-              "resource": "skill.acrobatics",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Saltare"
-            }
-          ]
-        },
-        {
-          "id": "rangerDefense",
-          "type": "favoredClassBonus",
-          "classes": [
-            "ranger"
-          ],
-          "name": "Ranger — Difesa",
-          "description": "Ranger — Difesa",
-          "selectionsPerBenefit": 4,
-          "effects": [
-            {
-              "id": "armorClassall",
-              "type": "modifier",
-              "resource": "armorClass.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Contro un Nemico Prescelto"
-            }
-          ]
-        }
-      ]
+      "description": "I vanara iniziano il gioco parlando Comune e Vanaran. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Celestiale, Elfico, Gnomesco, Goblin e Silvano.",
+      "sourceName": "Languages",
+      "sourceDescription": "Vanaras begin play speaking Common and Vanaran. Vanaras with high Intelligence scores can choose from the following bonus languages: Aklo, Celestial, Elven, Gnome, Goblin, and Sylvan."
     }
   ],
   "standardFeatures": [
     {
-      "id": "vanara.nimble",
-      "name": "Agilità",
-      "description": "Agilità",
-      "effects": [
-        {
-          "id": "skillacrobatics",
-          "type": "modifier",
-          "resource": "skill.acrobatics",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "skillstealth",
-          "type": "modifier",
-          "resource": "skill.stealth",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "id": "vanara.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo vanara.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Vanaras are humanoids with the vanara subtype."
     },
     {
-      "id": "vanara.prehensileTail",
-      "name": "Coda Prensile",
-      "description": "Trasporta oggetti ma non brandisce armi; recupera un piccolo oggetto riposto sulla persona con azione veloce.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Trasporta oggetti ma non brandisce armi; recupera un piccolo oggetto riposto sulla persona con azione veloce. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "vanara.base.natural-climber",
+      "name": "Scalatore Naturale",
+      "description": "La velocità di scalare è di 6 m.",
+      "sourceName": "Natural Climber",
+      "sourceDescription": "Vanaras have a climb speed of 20 feet."
+    },
+    {
+      "id": "vanara.base.low-light-vision",
+      "name": "Visione crepuscolare",
+      "description": "In condizioni di luce fioca, vedono a una distanza doppia rispetto agli umani.",
+      "sourceName": "Low-Light Vision",
+      "sourceDescription": "Vanaras can see twice as far as humans in conditions of dim light."
+    },
+    {
+      "id": "vanara.base.nimble",
+      "name": "Agile",
+      "description": "I vanara hanno un bonus razziale di +2 nelle prove di Acrobazia e Furtività.",
+      "sourceName": "Nimble",
+      "sourceDescription": "Vanaras have a +2 racial bonus on Acrobatics and Stealth checks."
+    },
+    {
+      "id": "vanara.base.prehensile-tail",
+      "name": "Coda prensile",
+      "description": "La vanara possiede una lunga coda flessibile che può utilizzare per trasportare oggetti. Non può utilizzare la coda per maneggiare armi, ma la coda le permette di recuperare piccoli oggetti che porta con sé, in modo azione veloce.",
+      "sourceName": "Prehensile Tail",
+      "sourceDescription": "A vanara has a long, flexible tail that she can use to carry objects. She cannot wield weapons with her tail, but the tail allows her to retrieve a small, stowed object carried on her person as a swift action."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "vanara.whitecape",
-      "name": "Mantobianco",
-      "description": "Mantobianco",
-      "effects": [
-        {
-          "id": "combatManeuverdefensetrip",
-          "type": "modifier",
-          "resource": "combatManeuver.defense.trip",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        },
-        {
-          "id": "combatManeuverdefensebullRush",
-          "type": "modifier",
-          "resource": "combatManeuver.defense.bullRush",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4"
-        }
-      ],
-      "replaces": [
-        "vanara.prehensileTail"
-      ]
+      "id": "vanara.alternate.acrobatic",
+      "name": "Acrobatico",
+      "description": "I vanara sono spesso estremamente agili, in grado di danzare intorno a persone che si muovono più lentamente con grazia giocosa. Ottengono un bonus razziale di +2 nelle prove di Acrobazia e Artista della Fuga.",
+      "sourceName": "Acrobatic",
+      "sourceDescription": "Vanaras are often extraordinarily agile, capable of dancing around slower-moving humans with playful grace. They gain a +2 racial bonus on Acrobatics and Escape Artist checks.",
+      "replacementText": "Agile",
+      "sourceReplacementText": "Nimble"
     },
     {
-      "id": "vanara.treeStranger",
+      "id": "vanara.alternate.change-size-su",
+      "name": "Cambiare taglia (Sop)",
+      "description": "Ogni 500 vanara riceve in dono la capacità limitata di cambiare forma. Una creatura del genere può modificare la propria taglia a piacimento. Ottiene la capacità di cambiare forma e appartiene alla categoria dei mutaforma. Invece di cambiare aspetto, può utilizzare questa capacità per ridurre la propria categoria di taglia a “Piccola”. I suoi punteggi di caratteristica non cambiano, solo la sua taglia (e quindi il danno causato dalle armi); vengono applicati i penalità e i bonus legati alla taglia, nonché i risultati dei tentativi di attacco e di abilità. Cambiare taglia o tornare alla propria taglia originale è un’azione di azione di round completo.",
+      "sourceName": "Change Size (Su)",
+      "sourceDescription": "One vanara in every 500 is gifted with limited shapeshifting ability. Such a creature can adjust her size at will. She gains the change shape ability and the shapeshifter subtype. Instead of changing appearance, she can use change shape to reduce her size category to Small. Her ability scores don't change, only her size (and thus her weapon damage); normal size penalties and bonuses to AC and CMD and on attack and skill rolls apply. Changing size or returning to her true size is a full-round action.",
+      "replacementText": "Agile",
+      "sourceReplacementText": "Nimble"
+    },
+    {
+      "id": "vanara.alternate.tree-stranger",
       "name": "Novizio Arboreo",
-      "description": "Novizio Arboreo",
-      "effects": [
-        {
-          "id": "skillknowledgearcanaClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.arcana"
-        },
-        {
-          "id": "skillknowledgedungeoneeringClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.dungeoneering"
-        },
-        {
-          "id": "skillknowledgeengineeringClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.engineering"
-        },
-        {
-          "id": "skillknowledgegeographyClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.geography"
-        },
-        {
-          "id": "skillknowledgehistoryClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.history"
-        },
-        {
-          "id": "skillknowledgelocalClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.local"
-        },
-        {
-          "id": "skillknowledgenatureClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.nature"
-        },
-        {
-          "id": "skillknowledgenobilityClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.nobility"
-        },
-        {
-          "id": "skillknowledgeplanesClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.planes"
-        },
-        {
-          "id": "skillknowledgereligionClass",
-          "type": "classSkillGrant",
-          "resource": "skill.knowledge.religion"
-        }
-      ],
-      "replaces": [
-        "vanara.climbSpeed"
-      ]
+      "description": "Alcuni vanara hanno trascorso la loro vita tra gli umani, nei centri di apprendimento, invece che nelle tradizionali dimore sugli alberi. Questi vanara considerano tutte le abilità legate al “Conoscenza” come abilità di classe.",
+      "sourceName": "Tree Stranger",
+      "sourceDescription": "Some vanaras have spent their lives among humans in centers of learning instead of traditional treetop homes. These vanaras treat all Knowledge skills as class skills.",
+      "replacementText": "Scalatore Naturale",
+      "sourceReplacementText": "Natural Climber"
+    },
+    {
+      "id": "vanara.alternate.risky-troublemaker",
+      "name": "Piantagrane spericolato",
+      "description": "Le famiglie di vanara che cercano di imitare il Re Scimmia insegnano ai propri membri che le opportunità inaspettate valgono il rischio. Questi vanara possono scegliere di lanciare due volte il prova Utilizzare Congegni Magici. Se lo fanno, otterranno il risultato più alto, a meno che nessuno dei due lanci duri 1, in tal caso il prova fallisce automaticamente.",
+      "sourceName": "Risky Troublemaker",
+      "sourceDescription": "Vanara families who seek to emulate the Monkey King teach their members that unexpected opportunities are worth taking great risks. These vanaras can choose to roll twice on Use Magic Device checks. If they do, they take the higher result unless either die roll is a natural 1, in which case the check automatically fails.",
+      "replacementText": "Coda prensile",
+      "sourceReplacementText": "Prehensile Tail"
+    },
+    {
+      "id": "vanara.alternate.whitecape",
+      "name": "Mantobianco",
+      "description": "I rari clan di vanara con il cappuccio bianco hanno più in comune con i babbuini che vivono nella savana, piuttosto che con i macachi che vivono nella giungla e che i vanara assomigliano di più. La loro corporatura bassa permette loro di ottenere un bonus razziale di +4 quando resistono a un attacco o a un tentativo di fuga. Questi vanara di solito hanno una folta criniera di peli sulla testa e sulle spalle (chiamata “cappuccio”) e code più corte.",
+      "sourceName": "Whitecape",
+      "sourceDescription": "The rare whitecape vanara clans have more in common with savanna-dwelling baboons than the jungle-dwelling monkeys that most vanaras resemble. Their stooping build grants them a +4 racial bonus to CMD when resisting a bull rush or trip. These vanaras usually have a thick mane of hair on the head and shoulders (called a \\\"cape\\\") and shorter tails.",
+      "replacementText": "Coda prensile",
+      "sourceReplacementText": "Prehensile Tail"
+    }
+  ],
+  "sourceDescription": "Vanaras are intelligent, monkey-like humanoids that live in deep, warm forests and lush jungles. A vanara's body is covered in a thin coat of soft fur, and individuals with chestnut, ivory, and even golden coats are common. Despite their fur, vanaras can grow lengthy hair on their head just as humans can, and both male and female vanaras take pains to wear elaborate hairstyles for important social functions. The hair on a vanara's head matches the color of its fur. All vanaras have long, prehensile tails and hand-like feet capable of well-articulated movements. A vanara stands slightly shorter and weighs slightly less than a typical human.",
+  "sources": [
+    "Inner Sea Races",
+    "Bestiary 3",
+    "Advanced Race Guide",
+    "Blood of the Beast",
+    "Wilderness Origins"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Danni delle bombe: +1/2.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add +½ to the alchemist's bomb damage."
+    },
+    {
+      "name": "Arcanista",
+      "description": "Quando si determinano gli effetti di due abilità possedute dall’arcanista, si aggiunge +1/4 al livello effettivo dell’arcanista.",
+      "sourceName": "Arcanist",
+      "sourceDescription": "Add +¼ to the arcanist's effective class level when determining the effects of any two arcanist exploits that the arcanist has."
+    },
+    {
+      "name": "Bardo",
+      "description": "Bonus di conoscenze bardiche: +1/2.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add +½ to the bard's bardic knowledge bonus."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi +1 al punteggio del guerriero quando resiste a un tentativo di spostamento o di afferramento.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +1 to the fighter's CMD when resisting a reposition or trip attempt."
+    },
+    {
+      "name": "Cacciatore",
+      "description": "Aggiungete 1 minuto al numero di minuti al giorno che il cacciatore può utilizzare per concentrarsi sugli animali.",
+      "sourceName": "Hunter",
+      "sourceDescription": "Add 1 minute to the number of minutes per day that the hunter can use animal focus."
+    },
+    {
+      "name": "Cineta",
+      "description": "Aggiungi 1/3 al numero totale di punti di danno che la cineta può accettare, prima di non poter più scegliere di accettare ulteriori punti di danno.",
+      "sourceName": "Kineticist",
+      "sourceDescription": "Add +⅓ to the total number of points of burn that the kineticist can accept before she can't choose to accept additional points of burn."
+    },
+    {
+      "name": "Occultista",
+      "description": "Ottenere 1/6 della nuova potenza di focalizzazione.",
+      "sourceName": "Occultist",
+      "sourceDescription": "Gain ⅙ of a new focus power."
+    },
+    {
+      "name": "Parapsichico",
+      "description": "Quando si utilizzano incantesimi di indovinazione parapsichici, il parapsichico aggiunge 1/2 al livello effettivo dell’incantatore, ma solo per determinare l’ambito di azione dell’incantesimo e la probabilità che fornisca informazioni corrette o significative (come avviene con incantesimi come augury o divinazione).",
+      "sourceName": "Psychic",
+      "sourceDescription": "When casting psychic divination spells, the psychic adds ½ to the effective caster level of the spell, but only to determine the spell's range and its d% chance to provide correct or meaningful information (such as with augury or divination)."
+    },
+    {
+      "name": "Cavaliere",
+      "description": "Quando si determina la durata dell’abilità del tattico, si aggiunge +1/2 al livello del cavaliere.",
+      "sourceName": "Cavalier",
+      "sourceDescription": "Add +½ to the cavalier's level when determining the duration of the tactician ability."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi un bonus di +1/2 ai prove di empatia con gli Animali selvatici, e un bonus di +1/2 ai prove di Addestrare Animali.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +½ bonus on wild empathy checks and a +½ bonus on Handle Animal skill checks."
+    },
+    {
+      "name": "Monaco",
+      "description": "Aggiungere un bonus +1 alle prove di Acrobazia effettuate per il salto.",
+      "sourceName": "Monk",
+      "sourceDescription": "Add a +1 bonus on Acrobatics checks made to jump."
+    },
+    {
+      "name": "Sciamano",
+      "description": "Aggiungi agli incantesimi conosciuti come sciamano un incantesimo della lista da chierico assente dalla lista da sciamano. Deve essere di almeno un livello inferiore al livello massimo degli incantesimi che il personaggio può lanciare come sciamano.",
+      "sourceName": "Shaman",
+      "sourceDescription": "Add one spell from the cleric spell list that isn't on the shaman spell list to the list of spells the shaman knows. This spell must be at least one level below the highest spell level the shaman can cast."
+    },
+    {
+      "name": "Fattucchiere",
+      "description": "Quando si determinano gli effetti dei sortilezi che il patron le conferisce, si aggiunge +1/4 al livello dell’incantatore del fattucchiere, fino a un massimo di +2.",
+      "sourceName": "Witch",
+      "sourceDescription": "Add +¼ to the witch's caster level when determining the effects of spells granted to her by her patron (to a maximum of +2)."
+    },
+    {
+      "name": "Mago",
+      "description": "Il mago ottiene 1/6 di possibilità per creare oggetti bonus, utilizzare metagami o acquisire maestria nelle invocazioni.",
+      "sourceName": "Wizard",
+      "sourceDescription": "The wizard gains ⅙ of a bonus item creation, metamagic, or spell mastery feat."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungi un bonus di +1/4 al bonus di schivata per il Classe Armatura contro i nemici preferiti del ranger.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +¼ dodge bonus to Armor Class against the ranger's favored enemies."
+    },
+    {
+      "name": "Morfico",
+      "description": "Aggiungi un bonus del 1/2 alle prove di Acrobazia per i movimenti acrobatici, e un bonus del 1/2 alle prove di empatia.",
+      "sourceName": "Shifter",
+      "sourceDescription": "Add a +½ bonus on Acrobatics checks to jump and a +½ bonus on wild empathy checks."
+    },
+    {
+      "name": "Attaccabrighe",
+      "description": "Ottenere ⅕ di un nuovo talento.",
+      "sourceName": "Brawler",
+      "sourceDescription": "Gain ⅕ of a new Fleet feat."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Aggiungi 1/4 punto di evoluzione alla riserva di evoluzione dell’eidolon.",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add +¼ evolution point to the eidolon's evolution pool."
+    },
+    {
+      "name": "Ladro",
+      "description": "Ottieni 1/6 di una nuova dote da ladro.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Gain ⅙ of a new rogue talent."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 14 anni · Classe intuitiva +1d4 · Classe autodidatta +1d6 · Classe addestrata +2d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 14 years · Intuitive +1d4 · Self-Taught +1d6 · Trained +2d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 30 anni · Vecchiaia 45 anni · Età venerabile 60 anni · Età massima 60 + 2d10 anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 30 years · Old 45 years · Venerable 60 years · Maximum Age 60 + 2d10 years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 4 piedi 8 pollici · Peso base 105 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 4 ft. 8 in. · Base Weight 105 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 4 piedi 2 pollici · Peso base 90 libbre · Modificatore 2d8 · Moltiplicatore del peso ×5 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 4 ft. 2 in. · Base Weight 90 lbs. · Modifier 2d8 · Weight Modifier ×5 lbs."
     }
   ]
 }

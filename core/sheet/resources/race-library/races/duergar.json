@@ -1,485 +1,211 @@
 {
   "id": "duergar",
   "name": "Duergar",
+  "description": "I duergar vivono nelle caverne sotterranee, lontani da ogni traccia di luce. Odiano tutte le razze che vivono sotto il sole, ma quel odio non è paragonabile all’odio che provano per i loro cugini nani che vivono sulla superficie della terra. Un tempo i nani e i duergar erano una sola razza, ma i nani hanno abbandonato i luoghi sotterranei per rifugiarsi nelle loro fortezze montane. I duergar considerano se stessi i veri nani, e i legittimi eredi di tutto ciò che si trova sotto la superficie della terra. Dal punto di vista dell’aspetto, i duergar assomigliano ai nani dalla pelle grigia: hanno barbe ma sono calvi, e i loro occhi sono freddi e senza luce. Preferiscono prendere prigionieri in battaglia, piuttosto che uccidere indiscriminatamente, tranne che nei confronti dei nani che vivono sulla superficie della terra, che vengono uccisi senza esitazione. I duergar vedono la vita come un lavoro incessante, che finisce solo con la morte. Anche se pochi di loro possono essere descritti come qualcosa di diverso da esseri malvagi e crudeli, i duergar comunque valorizzano l’onore e raramente infrangono la propria parola.",
   "qualities": [
     {
-      "id": "duergar.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Umanoide (nano). Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "duergar.base.2-constitution-2-wisdom-4-charisma",
+      "name": "+2 Costituzione, +2 Saggezza, -4 Carisma",
+      "description": "I duergar sono persone robuste e attente, ma anche aggressivi.",
+      "sourceName": "+2 Constitution, +2 Wisdom, -4 Charisma",
+      "sourceDescription": "Duergar are hearty and observant, but also belligerent."
     },
     {
-      "id": "duergar.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "duergar.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Duergar are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "duergar.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "4",
-          "affectedByArmor": false,
-          "affectedByLoad": false,
-          "supportsRunning": true
-        }
-      ]
-    },
-    {
-      "id": "duergar.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "wis",
-          "type": "modifier",
-          "resource": "wis",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "4"
-        }
-      ]
-    },
-    {
-      "id": "duergar.languages",
+      "id": "duergar.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "common",
-          "type": "languageGrant",
-          "languageId": "common"
-        },
-        {
-          "id": "dwarven",
-          "type": "languageGrant",
-          "languageId": "dwarven"
-        },
-        {
-          "id": "undercommon",
-          "type": "languageGrant",
-          "languageId": "undercommon"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "aklo",
-            "draconic",
-            "giant",
-            "goblin",
-            "orc",
-            "terran"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "duergar.darkvision",
-      "name": "Scurovisione Superiore",
-      "description": "Scurovisione 36 m.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione 36 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "duergar.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Benefici riservati alla classe preferita indicata.",
-      "effects": [
-        {
-          "id": "clericCrafting",
-          "type": "favoredClassBonus",
-          "classes": [
-            "cleric"
-          ],
-          "name": "Chierico — Creazione magica",
-          "description": "Chierico — Creazione magica",
-          "selectionsPerBenefit": 2,
-          "effects": [
-            {
-              "id": "skillall",
-              "type": "modifier",
-              "resource": "skill.all",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Prova per creare un oggetto magico"
-            }
-          ]
-        },
-        {
-          "id": "fighterDefense",
-          "type": "favoredClassBonus",
-          "classes": [
-            "fighter"
-          ],
-          "name": "Guerriero — Difesa",
-          "description": "Guerriero — Difesa",
-          "selectionsPerBenefit": 1,
-          "effects": [
-            {
-              "id": "combatManeuverdefensetrip",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.trip",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            },
-            {
-              "id": "combatManeuverdefensebullRush",
-              "type": "modifier",
-              "resource": "combatManeuver.defense.bullRush",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1"
-            }
-          ]
-        },
-        {
-          "id": "inquisitorJudgment",
-          "type": "favoredClassBonus",
-          "classes": [
-            "inquisitor"
-          ],
-          "name": "Inquisitore — Giudizio",
-          "description": "Inquisitore — Giudizio — gestione manuale. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "selectionsPerBenefit": 6,
-          "effects": [
-            {
-              "id": "manual",
-              "type": "reminder",
-              "message": "Un uso giornaliero aggiuntivo di Giudizio. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        }
-      ]
+      "description": "I duergar iniziano il gioco parlando Comune, Nanico e Sottocomune. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Aklo, Draconico, Gigante, Goblin, Orchesco e Terran.",
+      "sourceName": "Languages",
+      "sourceDescription": "Duergar begin play speaking Common, Dwarven, and Undercommon. Duergar with high Intelligence scores can choose from the following bonus languages: Aklo, Draconic, Giant, Goblin, Orc, and Terran."
     }
   ],
   "standardFeatures": [
     {
-      "id": "duergar.lightSensitivity",
-      "name": "Sensibilità alla Luce",
-      "description": "Abbagliato in luce intensa.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Abbagliato in luce intensa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "duergar.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo nano.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Duergar are humanoids with the dwarf subtype."
     },
     {
-      "id": "duergar.duergarImmunities",
+      "id": "duergar.base.slow-and-steady",
+      "name": "Lenti e saldi",
+      "description": "La velocità base è di 6 m. Le armature e l’ingombro non la modificano.",
+      "sourceName": "Slow and Steady",
+      "sourceDescription": "Duergar have a base speed of 20 feet, but their speed is never modified by armor or encumbrance."
+    },
+    {
+      "id": "duergar.base.superior-darkvision",
+      "name": "Scurovisione superiore",
+      "description": "Scurovisione fino a 36 m.",
+      "sourceName": "Superior Darkvision",
+      "sourceDescription": "Duergar can see in the dark up to 120 feet."
+    },
+    {
+      "id": "duergar.base.duergar-immunities",
       "name": "Immunità dei Duergar",
-      "description": "Immunità dei Duergar",
-      "effects": [
-        {
-          "id": "phantasm",
-          "type": "immunity",
-          "targetId": "phantasm",
-          "name": "Allucinazioni"
-        },
-        {
-          "id": "paralysis",
-          "type": "immunity",
-          "targetId": "paralysis",
-          "name": "Paralisi"
-        },
-        {
-          "id": "poison",
-          "type": "immunity",
-          "targetId": "poison",
-          "name": "Veleno"
-        },
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Incantesimi o capacità magiche"
-        }
-      ]
+      "description": "I duergar sono immuni alla paralisi, ai fenomeni e al veleno. Ottenono un bonus razziale di +2 nelle prove di sopravvivenza contro le capacità magiche e le capacità simili a magiche.",
+      "sourceName": "Duergar Immunities",
+      "sourceDescription": "Duergar are immune to paralysis, phantasms, and poison. They gain a +2 racial bonus on saves against spells and spell-like abilities."
     },
     {
-      "id": "duergar.stability",
+      "id": "duergar.base.stability",
       "name": "Stabilità",
-      "description": "Stabilità",
-      "effects": [
-        {
-          "id": "combatManeuverdefensetrip",
-          "type": "modifier",
-          "resource": "combatManeuver.defense.trip",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Saldo sul terreno"
-        },
-        {
-          "id": "combatManeuverdefensebullRush",
-          "type": "modifier",
-          "resource": "combatManeuver.defense.bullRush",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "4",
-          "condition": "Saldo sul terreno"
-        }
-      ]
+      "description": "I duergar ricevono un bonus razziale del +4 alla loro difesa nei combattimenti, quando si trovano a terra e vengono attaccati con attacchi come il “bull rush” o tentativi di farli cadere.",
+      "sourceName": "Stability",
+      "sourceDescription": "Duergar receive a +4 racial bonus to their Combat Maneuver Defense against bull rush or trip attempts while standing on the ground."
     },
     {
-      "id": "duergar.enlargePerson",
-      "name": "Ingrandire Persone",
-      "description": "Ingrandire Persone su se stesso 1/giorno, LI pari al livello.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Ingrandire Persone su se stesso 1/giorno, LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "duergar.base.spell-like-abilities",
+      "name": "Capacità magiche",
+      "description": "Un duergar può usare Ingrandire Persone e Invisibilità una volta al giorno ciascuno, solo su se stesso. Il livello dell’incantatore è pari al livello del personaggio.",
+      "sourceName": "Spell-Like Abilities",
+      "sourceDescription": "A duergar can use enlarge person and invisibility each once per day, using her character level as her caster level and affecting itself only."
     },
     {
-      "id": "duergar.invisibility",
-      "name": "Invisibilità",
-      "description": "Invisibilità su se stesso 1/giorno, LI pari al livello.",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Invisibilità su se stesso 1/giorno, LI pari al livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "duergar.base.light-sensitivity",
+      "name": "Sensibilità alla Luce",
+      "description": "Sono abbagliati nelle aree di luce intensa.",
+      "sourceName": "Light Sensitivity",
+      "sourceDescription": "Duergar are dazzled in areas of bright light."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "duergar.bloodEnmity",
+      "id": "duergar.alternate.ironskinned",
+      "name": "Pelle di ferro",
+      "description": "L’anima della terra infonde in alcuni duergar il tratto razziale, permettendo loro di rendere la loro pelle più resistente. I duergar che possiedono questo tratto razziale possono utilizzare l’abilità “Ironskin” una volta al giorno, utilizzando il proprio livello di personaggio come livello dell’incantatore.",
+      "sourceName": "Ironskinned",
+      "sourceDescription": "The soul of the earth infuses some duergar, giving them the ability to harden their skin. Duergar with this racial trait can use ironskin once per day as a spell-like ability, using their character level as their caster level.",
+      "replacementText": "Capacità magica Ingrandire Persone",
+      "sourceReplacementText": "Enlarge Person Spell-Like Ability"
+    },
+    {
+      "id": "duergar.alternate.blood-enmity",
       "name": "Inimicizia di Sangue",
-      "description": "Inimicizia di Sangue",
-      "effects": [
-        {
-          "id": "attackall",
-          "type": "modifier",
-          "resource": "attack.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "1",
-          "condition": "Contro umanoidi elfi o nani"
-        }
-      ],
-      "replaces": [
-        "duergar.invisibility"
-      ]
+      "description": "I duergar hanno da tempo combattuto contro i loro cugini nani e i odiati drow. I duergar che possiedono questo tratto razziale ricevono un bonus razziale di +1 nei tiri per colpire contro le creature umanoidi di tipo nanico o elfo.",
+      "sourceName": "Blood Enmity",
+      "sourceDescription": "Duergar have long warred against their dwarven cousins and the hated drow. Duergar with this racial trait receive a +1 racial bonus on attack rolls against humanoid creatures of the dwarf or elf subtypes.",
+      "replacementText": "Capacità magica Invisibilità",
+      "sourceReplacementText": "Invisibility Spell-Like Ability"
     },
     {
-      "id": "duergar.deepMagic",
+      "id": "duergar.alternate.magical-taskmaster",
+      "name": "Sorvegliante magico",
+      "description": "Alcuni duergar possiedono capacità magiche di tipo più sinistro rispetto agli altri membri della loro specie; questa differenza è spesso considerata un segno della benedizione di Droskar. Possono utilizzare il potere del fascino una volta al giorno, come parte delle loro capacità magiche. Il valore del Dadi Vita richiesto per resistere ai danni è pari a 10 + 1/2 del Dadi Vita del duergar + il modificatore della Saggezza del duergar.",
+      "sourceName": "Magical Taskmaster",
+      "sourceDescription": "Some duergar demonstrate magic of a more insidious kind than the rest of their kin, a difference that is often taken to be a sign of Droskar's blessing. They can use charm person once per day as a spell-like ability. The save DC is equal to 10 + 1/2 duergar's Hit Dice + duergar's Wisdom modifier.",
+      "replacementText": "Capacità magica Invisibilità",
+      "sourceReplacementText": "Invisibility Spell-Like Ability"
+    },
+    {
+      "id": "duergar.alternate.twilight-touched",
+      "name": "Toccato dal crepuscolo",
+      "description": "Anche se la maggior parte dei duergar possiede il potere di diventare invisibili, alcuni di loro sono in grado di estinguere la luce che li circonda. I duergar che possiedono questo tratto razziale possono utilizzare “Dust of Twilight” una volta al giorno come capacità magica, utilizzando il proprio livello di personaggio come livello dell’incantatore.",
+      "sourceName": "Twilight-Touched",
+      "sourceDescription": "While most duergar have the power to become invisible, a few are instead able to extinguish the light around them. Duergar with this racial trait can use dust of twilight once per day as a spell-like ability, using their character level as their caster level.",
+      "replacementText": "Capacità magica Invisibilità",
+      "sourceReplacementText": "Invisibility Spell-Like Ability"
+    },
+    {
+      "id": "duergar.alternate.deep-magic",
       "name": "Magia delle Profondità",
-      "description": "Magia delle Profondità",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+2 razziale a prove di LI per superare RI e prove di dissoluzione. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "duergar.enlargePerson",
-        "duergar.invisibility"
-      ]
+      "description": "I duergar, che sono incantatori, si impegnano molto per superare la resistenza innata agli incantesimi di molti dei loro nemici sotterranei. I duergar che possiedono questo tratto razziale ricevono un bonus razziale di +2 nei test di livello dell’incantatore effettuati per superare la resistenza agli incantesimi, e un bonus razziale di +2 anche nei test per disperdere gli incantesimi.",
+      "sourceName": "Deep Magic",
+      "sourceDescription": "Duergar spellcasters labor long to overcome the inborn spell resistance held by so many of their underground foes. Duergar with this racial trait receive a +2 racial bonus on caster level checks made to overcome spell resistance and a +2 racial bonus on dispel checks.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
     },
     {
-      "id": "duergar.dwarvenTraits",
-      "name": "Tratto dei Nani — Stabilità",
-      "description": "Tratto dei Nani — Stabilità",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scegliere un tratto razziale dei nani al posto di Stabilità; selezione aperta ed effetti da applicare manualmente. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "duergar.stability"
-      ]
+      "id": "duergar.alternate.dwarf-traits",
+      "name": "Tratti dei nani",
+      "description": "I duergar possono scegliere qualsiasi tratto razziale nanico che sostituisca la caratteristica “stabilità”. Possono anche scegliere tratti razziali nanici che sostituiscano il tratto razziale nanico “resistente”, in cambio rinunciando alle immunità dei duergar.",
+      "sourceName": "Dwarf Traits",
+      "sourceDescription": "Duergar can select any dwarf racial trait that replaces stability. They can select dwarf racial traits that replace the hardy dwarf racial trait by giving up duergar immunities instead.",
+      "replacementText": "Stabilità, immunità naniche",
+      "sourceReplacementText": "Stability, Dwarven Immunities"
     },
     {
-      "id": "duergar.dwarvenHardy",
-      "name": "Tratto dei Nani — Resistenza",
-      "description": "Tratto dei Nani — Resistenza",
-      "effects": [
-        {
-          "id": "savingThrowall",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Veleno, incantesimi o capacità magiche"
-        }
-      ],
-      "replaces": [
-        "duergar.duergarImmunities"
-      ]
-    },
-    {
-      "id": "duergar.daysighted",
+      "id": "duergar.alternate.daysighted",
       "name": "Vista Diurna",
-      "description": "Vista Diurna",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Scurovisione limitata a 18 m; nessuna sensibilità alla luce. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "duergar.darkvision",
-        "duergar.lightSensitivity"
-      ]
+      "description": "La crudele luce del sole danneggia alcuni duergar meno degli altri. Questi duergar non possiedono il tratto razziale legato alla sensibilità alla luce, ma hanno una scurovisione di soli 18 m.",
+      "sourceName": "Daysighted",
+      "sourceDescription": "The cruel light of the sun harms some duergar less than others. Such duergar lack the light sensitivity racial trait, but have darkvision of only 60 feet.",
+      "replacementText": "Scurovisione superiore, Sensibilità alla Luce",
+      "sourceReplacementText": "Superior Darkvision, Light Sensitivity"
+    }
+  ],
+  "sourceDescription": "Duergar dwell in subterranean caverns far from the touch of light. They detest all races living beneath the sun, but that hatred pales beside their loathing of their surface-dwarf cousins. Dwarves and duergar once were one race, but the dwarves left the deeps for their mountain strongholds. Duergar still consider themselves the only true dwarves, and the rightful heirs of all beneath the world's surface. In appearance, duergar resemble gray-skinned dwarves, bearded but bald, with cold, lightless eyes. They favor taking captives in battle over wanton slaughter, save for surface dwarves, who are slain without hesitation. Duergar view life as ceaseless toil ended only by death. Though few can be described as anything other than vile and cruel, duergar still value honor and rarely break their word.",
+  "sources": [
+    "Inner Sea Races",
+    "Pathfinder RPG Bestiary",
+    "Advanced Race Guide",
+    "Monster Codex",
+    "Darklands Revisited"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Guerriero",
+      "description": "Aggiungi +1 al punteggio del guerriero quando resiste a un attacco o a un tentativo di afferrare qualcosa.",
+      "sourceName": "Fighter",
+      "sourceDescription": "Add +1 to the fighter's CMD when resisting a bull rush or trip attempt."
+    },
+    {
+      "name": "Inquisitore",
+      "description": "Aggiungi +1/6 al numero di volte al giorno in cui l’inquisitore può utilizzare il privilegio di classe “giudizio”.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Add +⅙ to the number of times per day the inquisitor can use the judgment class feature."
+    },
+    {
+      "name": "Cineta",
+      "description": "Ottenere ⅕ di un talento selvaggio aggiuntivo, che deve essere utilizzato per un talento selvaggio di elemento “terra”.",
+      "sourceName": "Kineticist",
+      "sourceDescription": "Gain ⅕ of an Extra Wild Talent feat that must be spent on an earth element wild talent."
+    },
+    {
+      "name": "Parapsichico",
+      "description": "Il parapsichico considera il bonus di Saggezza come 1/3 punto in più, al fine di determinare il numero di utilizzi o round giornalieri delle sue capacità parapsichiche.",
+      "sourceName": "Psychic",
+      "sourceDescription": "The psychic treats her Wisdom bonus as ⅓ point higher for the purpose of determining the number of uses or rounds per day of her discipline powers."
+    },
+    {
+      "name": "Chierico",
+      "description": "Aggiungere un bonus del 1/2 alle prove utilizzate per creare oggetti magici.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Add a +½ bonus on checks made to craft magic items."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 40 anni · Classe intuitiva +3d6 · Classe autodidatta +5d6 · Classe addestrata +7d6",
+      "sourceName": "Uncommon Race Random Starting Ages",
+      "sourceDescription": "Adulthood 40 years · Intuitive +3d6 · Self-Taught +5d6 · Trained +7d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 125 anni · Vecchiaia 188 anni · Età venerabile 250 anni · Età massima 250 + 2d% anni",
+      "sourceName": "Uncommon Race Aging Effects",
+      "sourceDescription": "Middle Age 125 years · Old 188 years · Venerable 250 years · Maximum Age 250 + 2d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 3 piedi 9 pollici · Peso base 150 libbre · Modificatore 2d4 · Moltiplicatore del peso ×7 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 3 ft. 9 in. · Base Weight 150 lbs. · Modifier 2d4 · Weight Modifier ×7 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 3 piedi 7 pollici · Peso base 120 libbre · Modificatore 2d4 · Moltiplicatore del peso ×7 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Uncommon Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 3 ft. 7 in. · Base Weight 120 lbs. · Modifier 2d4 · Weight Modifier ×7 lbs."
     }
   ]
 }

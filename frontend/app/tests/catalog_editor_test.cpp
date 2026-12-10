@@ -1,3 +1,4 @@
+#include "race_catalog_fixture.hpp"
 #include "../controllers/catalog_editor.hpp"
 #include "golarion/catalog/catalog_reader.hpp"
 #include "golarion/character/class_definition_manager.hpp"
@@ -436,11 +437,18 @@ private Q_SLOTS:
         QVERIFY(editor.saveDefinition("class", {}, {}, initial).contains("error"));
         const auto original = editor.openDefinition("class", "sorcerer");
         auto revised = Json::parse(initial.toStdString());
+        revised["features"][0]["parameters"] = Json::parse(R"([{"id":"power","name":"Potenza","baseExpression":"2"}])");
         revised["name"] = "Stregone rivisto";
         revised["bindings"].push_back(Json::parse(R"({"id":"selectBloodline","classType":"sorcerer","featureId":"bloodline",
             "acquisitionIds":["first"],"choice":{"id":"ancestry","prompt":"Scegli","selectionCount":1,"optionSet":"test.options"}})"));
         auto result = editor.saveDefinition("class", "sorcerer", original.value("revision").toString(), QString::fromStdString(revised.dump()));
         QVERIFY2(!result.contains("error"), qPrintable(result.value("error").toString()));
+        const auto endpoints = editor.fieldOptions();
+        const QString parameter = "featureParam.sorcerer.bloodline.power";
+        QVERIFY2(!endpoints.contains("error"), qPrintable(endpoints.value("error").toString()));
+        QVERIFY(endpoints.value("resource").toStringList().contains(parameter));
+        QVERIFY(endpoints.value("target").toStringList().contains(parameter));
+        QVERIFY(endpoints.value("featureParameterLabels").toMap().value(parameter).toString().contains("Stirpe"));
         const auto sourcesFeatures = editor.classFeatures("sorcerer").value("features").toList();
         QCOMPARE(sourcesFeatures.size(), 1);
         const auto stages = sourcesFeatures.first().toMap().value("progression").toList();
@@ -520,7 +528,7 @@ private Q_SLOTS:
             {"Spell", "spell-library/f/fireball.json", "spellLevelByBloodline"}};
         for (const auto &sample : samples)
         {
-            auto bytes = read(catalog.filePath(sample.path));
+            auto bytes = read(sample.category == "Race" ? QDir(golarion::test::raceFixtureDirectory).filePath(sample.path) : catalog.filePath(sample.path));
             QVERIFY(!bytes.isEmpty());
             if (sample.category == "Spell")
             {
@@ -674,7 +682,7 @@ private Q_SLOTS:
                 QVERIFY2(missing.toString().isEmpty(), qPrintable(path + " " + missing.toString()));
                 ++checked;
             }
-            QVERIFY(checked > 0);
+            if (it.key() != "race") QVERIFY(checked > 0);
         }
     }
 

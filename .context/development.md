@@ -73,3 +73,7 @@ The final presence verification used a clean root CMake build and three repeat r
 ## Session Snapshot Verification
 
 Display-name verification used root CMake configurations on Windows. GCC 10.3 passed all 17 play suites in build/core/play. MSVC with Qt 6.8.3 built the desktop application and passed all 17 play suites plus the Qt session controller suite. Tests cover v2 archive upgrade with the original token, v3 reload, accented and duplicate names, a rename published during socket replacement, and rollback on a failed archive write.
+
+## Local Pathfinder reference
+
+The local PF Data and Open Reference archives live under `local-reference/pathfinder-1e/`. See [race source coverage](model/race-source-coverage.md) for their contents and the role of the Italian and English wikis in completeness checks.

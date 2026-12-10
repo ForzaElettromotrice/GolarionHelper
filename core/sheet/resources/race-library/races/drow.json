@@ -1,601 +1,386 @@
 {
   "id": "drow",
   "name": "Drow",
+  "description": "I drow sono esseri crudeli e astuti; rappresentano un oscuro riflesso della stirpe elfica. Conosciuti anche come “elfi oscuri”, vivono profondamente sottoterra, in città elaborate costruite con la roccia delle caverne ciclopiche. I drow raramente si fanno vedere tra la gente comune, preferendo rimanere leggende, mentre perseguono i propri scopi sinistri attraverso intermediari e agenti. I drow non amano nessuno, se non se stessi; sono anche esperti nel manipolare le altre creature. Anche se non nascono malvagi, la malvagità è radicata nella loro cultura e nella loro società… e coloro che non si conformano alle regole raramente sopravvivono a lungo. Alcune storie raccontano che, in determinate circostanze, un elfo particolarmente odioso potrebbe trasformarsi in un drow… ma tale trasformazione richiede davvero un individuo estremamente malvagio.\nDescrizione fisica: Le drow hanno una statura simile a quella degli umani, ma possiedono una corporatura snella e caratteristiche tipiche degli elfi, tra cui orecchie lunghe e appuntite. I loro occhi non hanno pupille e di solito sono di colore bianco o rosso. La pelle delle drow varia dal nero carbone al viola scuro. I loro capelli sono solitamente bianchi o argentati, anche se esistono variazioni in questo aspetto.\nSocietà: Drow società è tradizionalmente orientata alla classe e matriarcale. Il drow maschile di solito ricopre ruoli marziali, difendendo la specie da minacce esterne, mentre il drow femminile assume posizioni di leadership e autorità. Rafforzare questi ruoli di genere, uno su 20 drow sono nati con abilità eccezionali e quindi considerati nobiltà, e la maggior parte di questi drow speciali sono femminili. Le case nobili definiscono la politica dorsale, con ogni casa governata da un nobile matriarca e composta da famiglie minori, imprese commerciali e compagnie militari. Ogni casa è anche associata con un patrono demone signore. Il dolore è fortemente guidato dall'interesse individuale e dall'avanzamento, che plasma la loro cultura con intrighi e politica, come il gioco drow comune per favore della nobiltà, e la nobiltà aumentano nel potere attraverso una combinazione di assassinio, seduzione e tradimento.\nI drow hanno un forte senso di superiorità razziale e dividono i non-drow in due gruppi: schiavi e coloro che ancora non sono schiavi. Tuttavia, in pratica, le razze che condividono simili inclinazioni (come i hobgoblin e gli orchi) e coloro che servono volontariamente possono essere trattati come razze servili, ricevendo una certa fiducia e un rango modesto nella società dei drow. Altri, come i nani, gli gnomi e gli halfling, sono considerati adatti soltanto per essere sottomessi. I drow, essendo manipolatori, godono nell’utilizzare la debolezza degli umani. Anche se non riconoscono alcuna parentela con i fetchlings, i drow nutrono una curiosità per questa razza, poiché entrambe sono evoluzioni di razze che hanno dovuto affrontare condizioni estreme e pericolose. Infine, l’odio dei drow verso gli elfi li distingue da tutte le altre razze; i dark elfi desiderano soltanto distruggere tutto ciò che riguarda i loro “cugini” umani.\nAlleanza e religione: I drow danno grande importanza al potere e alla sopravvivenza, e non esitano a compiere scelte malvagie per garantirsi la sopravvivenza. Dopotutto, non si limitano a sopravvivere alle avversità… la conquistano. Non hanno alcun senso della compassione, e sono insensibili nei confronti dei loro nemici, sia antichi che contemporanei. I drow conservano le caratteristiche elfe legate alle emozioni e alla passione, ma le canalizzano attraverso mezzi negativi, come odio, vendetta, desiderio di potere e sensazioni carnali. Di conseguenza, la maggior parte dei drow è considerata un male caotico.\nAvventurieri: conquistatori e schiavisti, i drow sono spinti ad espandere il proprio territorio, e molti cercano di risolvere vecchi rancori contro le nazioni elfe e drow, in luoghi desolati e pieni di pericoli. I drow maschi preferiscono classi marziali o Furtività, che li avvicinano ai loro nemici e alle loro case, come soldati o spie. Le drow femmine, invece, preferiscono classi legate alla leadership, come i bardi e i preti. Entrambi i generi possiedono un talento innato per le arti arcane, e possono essere maghi o incantatori. I drow sono naturalmente antipaladini, ma ai maschi viene spesso negato l’opportunità di intraprendere questa strada, poiché la nobiltà femminile si sente a disagio all’idea di uomini forti, con istinti autonomi e una relazione diretta con un signore demone.\nNomi maschili: Arcavato, Drovic, Firyin, Kaelmourn, Mirrendier, Pharnox, Syrendross, Zov.\nNomi femminili: Belmarniss, Cylellinth, Ilvaria, Johysis, Loscivia, Tyvorhan, Ulumbralya, Volundeil.",
   "qualities": [
     {
-      "id": "drow.type",
-      "name": "Tipo",
-      "description": "Tipo",
-      "effects": [
-        {
-          "id": "body",
-          "type": "carryingBodyType",
-          "bodyType": "biped"
-        },
-        {
-          "id": "type",
-          "type": "reminder",
-          "message": "Umanoide elfo. Applicazione del tipo e dei prerequisiti razziali manuale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "drow.base.2-dexterity-2-charisma-2-constitution",
+      "name": "+2 Destrezza, +2 Carisma, -2 Costituzione",
+      "description": "I drow sono agili e capaci di manipolazioni.",
+      "sourceName": "+2 Dexterity, +2 Charisma, -2 Constitution",
+      "sourceDescription": "Drow are nimble and manipulative."
     },
     {
-      "id": "drow.size",
-      "name": "Taglia",
-      "description": "Taglia",
-      "effects": [
-        {
-          "id": "size",
-          "type": "sizeBase",
-          "category": "medium"
-        }
-      ]
+      "id": "drow.base.medium",
+      "name": "Taglia Media",
+      "description": "La taglia Media non comporta bonus o penalità.",
+      "sourceName": "Medium",
+      "sourceDescription": "Drow are Medium creatures and have no bonuses or penalties due to their size."
     },
     {
-      "id": "drow.baseSpeed",
-      "name": "Velocità terrestre",
-      "description": "Velocità terrestre",
-      "effects": [
-        {
-          "id": "land",
-          "type": "movementGrant",
-          "movementType": "land",
-          "baseSpeedExpression": "6",
-          "affectedByArmor": true,
-          "affectedByLoad": true,
-          "supportsRunning": true
-        }
-      ]
+      "id": "drow.base.normal-speed",
+      "name": "Velocità normale",
+      "description": "La velocità base sul terreno è di 9 m.",
+      "sourceName": "Normal Speed",
+      "sourceDescription": "Drow have a base speed of 30 feet."
     },
     {
-      "id": "drow.abilityScores",
-      "name": "Caratteristiche",
-      "description": "Caratteristiche",
-      "effects": [
-        {
-          "id": "dex",
-          "type": "modifier",
-          "resource": "dex",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "cha",
-          "type": "modifier",
-          "resource": "cha",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        },
-        {
-          "id": "con",
-          "type": "modifier",
-          "resource": "con",
-          "description": "Beneficio razziale",
-          "modifierType": "penalty",
-          "expression": "2"
-        }
-      ]
-    },
-    {
-      "id": "drow.languages",
+      "id": "drow.base.languages",
       "name": "Linguaggi",
-      "description": "Linguaggi",
-      "effects": [
-        {
-          "id": "elven",
-          "type": "languageGrant",
-          "languageId": "elven"
-        },
-        {
-          "id": "undercommon",
-          "type": "languageGrant",
-          "languageId": "undercommon"
-        },
-        {
-          "id": "intelligence",
-          "type": "languageOptions",
-          "origin": "intelligence",
-          "languageIds": [
-            "abyssal",
-            "aklo",
-            "aquan",
-            "common",
-            "draconic",
-            "gnome",
-            "goblin",
-            "drowSignLanguage"
-          ]
-        },
-        {
-          "id": "linguistics",
-          "type": "languageOptions",
-          "origin": "linguistics",
-          "languageIds": [
-            "aboleth",
-            "abyssal",
-            "adlet",
-            "aklo",
-            "ancientOsiriani",
-            "aquan",
-            "auran",
-            "azlanti",
-            "boggard",
-            "canto",
-            "catfolk",
-            "celestial",
-            "ceratioidi",
-            "common",
-            "cyclops",
-            "draconic",
-            "dtang",
-            "dwarven",
-            "elven",
-            "erutaki",
-            "flailSnail",
-            "garuda",
-            "giant",
-            "girtablilu",
-            "gnoll",
-            "gnome",
-            "goblin",
-            "grippli",
-            "gug",
-            "halfling",
-            "hallit",
-            "honLa",
-            "hwan",
-            "ignan",
-            "infernal",
-            "iobarian",
-            "jistkan",
-            "kasatha",
-            "kech",
-            "kelish",
-            "kuru",
-            "minatan",
-            "minkaian",
-            "munavri",
-            "nagaji",
-            "necril",
-            "orc",
-            "orvian",
-            "osiriani",
-            "polyglot",
-            "sahuagin",
-            "samsaran",
-            "sasquatch",
-            "senzar",
-            "shadowtongue",
-            "shoanti",
-            "shory",
-            "pathfinderSignLanguage",
-            "varisianSignLanguage",
-            "skald",
-            "sphinx",
-            "strix",
-            "sylvan",
-            "syrinx",
-            "tekritanin",
-            "tengu",
-            "terran",
-            "thassilonian",
-            "thriae",
-            "tien",
-            "treant",
-            "undercommon",
-            "vanaran",
-            "varisian",
-            "varki",
-            "vegepygmy",
-            "vishkanya",
-            "vudrani",
-            "wayang",
-            "reptoid",
-            "rougarou",
-            "yaddithian"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "drow.favoredClassOptions",
-      "name": "Opzioni di classe preferita",
-      "description": "Opzioni di classe preferita",
-      "effects": [
-        {
-          "id": "alchemistMutagen",
-          "type": "favoredClassBonus",
-          "name": "Alchimista — +10 minuti al mutageno",
-          "classes": [
-            "alchemist"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "+10 minuti al mutageno. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+10 minuti al mutageno. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "antipaladinCruelty",
-          "type": "favoredClassBonus",
-          "name": "Antipaladino — Una Crudeltà aggiuntiva",
-          "classes": [
-            "antipaladin"
-          ],
-          "selectionsPerBenefit": 4,
-          "description": "Una Crudeltà aggiuntiva. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Una Crudeltà aggiuntiva. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "clericDomain",
-          "type": "favoredClassBonus",
-          "name": "Chierico — +1 uso giornaliero di un potere di dominio del1° livello normalmente usabile 3 + Saggezza",
-          "classes": [
-            "cleric"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 uso giornaliero di un potere di dominio del1° livello normalmente usabile 3 + Saggezza. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 uso giornaliero di un potere di dominio del1° livello normalmente usabile 3 + Saggezza. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "fighterManeuver",
-          "type": "favoredClassBonus",
-          "name": "Guerriero — +1 BMC a Disarmare o Riposizionare, scelto; massimo +4",
-          "classes": [
-            "fighter"
-          ],
-          "selectionsPerBenefit": 3,
-          "description": "+1 BMC a Disarmare o Riposizionare, scelto; massimo +4. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 BMC a Disarmare o Riposizionare, scelto; massimo +4. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "wizardSchool",
-          "type": "favoredClassBonus",
-          "name": "Mago — +1 uso giornaliero di un potere di scuola del1° livello normalmente usabile 3 + Intelligenza",
-          "classes": [
-            "wizard"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 uso giornaliero di un potere di scuola del1° livello normalmente usabile 3 + Intelligenza. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "+1 uso giornaliero di un potere di scuola del1° livello normalmente usabile 3 + Intelligenza. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "sorcererSpell",
-          "type": "favoredClassBonus",
-          "name": "Stregone — Un incantesimo conosciuto da stregone con descrittore maledizione, male o dolore, almeno un livello sotto il massimo lanciabile",
-          "classes": [
-            "sorcerer"
-          ],
-          "selectionsPerBenefit": 1,
-          "description": "Un incantesimo conosciuto da stregone con descrittore maledizione, male o dolore, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!",
-          "effects": [
-            {
-              "id": "benefit",
-              "type": "reminder",
-              "message": "Un incantesimo conosciuto da stregone con descrittore maledizione, male o dolore, almeno un livello sotto il massimo lanciabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
-            }
-          ]
-        },
-        {
-          "id": "rogueBluff",
-          "type": "favoredClassBonus",
-          "name": "Ladro — Inganni",
-          "classes": [
-            "rogue"
-          ],
-          "selectionsPerBenefit": 2,
-          "description": "+1 a Raggirare per fintare o messaggi segreti.",
-          "effects": [
-            {
-              "id": "bluff",
-              "type": "modifier",
-              "resource": "skill.bluff",
-              "description": "Beneficio razziale",
-              "modifierType": "bonus",
-              "bonusType": "generic",
-              "expression": "1",
-              "condition": "Fintare o trasmettere messaggi segreti"
-            }
-          ]
-        }
-      ]
+      "description": "I drow iniziano il gioco parlando Elfico e Sottocomune. Con un alto punteggio di Intelligenza possono scegliere i seguenti linguaggi bonus: Abissale, Aklo, Aquan, Comune, Draconico, Gnomesco, Goblin e Sakvroth.",
+      "sourceName": "Languages",
+      "sourceDescription": "Drow begin play speaking Elven and Undercommon. Drow with high Intelligence scores can choose from the following bonus languages: Abyssal, Aklo, Aquan, Common, Draconic, Gnome, Goblin, and Sakvroth."
     }
   ],
   "standardFeatures": [
     {
-      "id": "drow.darkvision",
-      "name": "Scurovisione",
-      "description": "Scurovisione",
-      "effects": [
-        {
-          "id": "vision",
-          "type": "reminder",
-          "message": "Vista nel buio entro 36 m. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "drow.base.humanoid",
+      "name": "Umanoide",
+      "description": "Sono umanoidi con il sottotipo elfo.",
+      "sourceName": "Humanoid",
+      "sourceDescription": "Drow are humanoids with the elf subtype."
     },
     {
-      "id": "drow.weaponFamiliarity",
-      "name": "Familiarità nelle Armi",
-      "description": "Familiarità nelle Armi",
-      "effects": [
-        {
-          "id": "weapons",
-          "type": "reminder",
-          "message": "Competenza in balestra a mano, stocco e spada corta. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
+      "id": "drow.base.superior-darkvision",
+      "name": "Scurovisione superiore",
+      "description": "Scurovisione fino a 36 m.",
+      "sourceName": "Superior Darkvision",
+      "sourceDescription": "Drow can see in the dark up to 120 feet."
     },
     {
-      "id": "drow.poisonUse",
-      "name": "Uso dei Veleni",
-      "description": "Uso dei Veleni",
-      "effects": [
-        {
-          "id": "poison",
-          "type": "reminder",
-          "message": "Nessun avvelenamento accidentale nell'uso dei veleni. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "drow.lightBlindness",
-      "name": "Cecità alla Luce",
-      "description": "Cecità alla Luce",
-      "effects": [
-        {
-          "id": "light",
-          "type": "reminder",
-          "message": "Esposizione improvvisa a luce intensa: cieco per 1 round, poi abbagliato finché vi rimane. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "drow.drowImmunities",
+      "id": "drow.base.drow-immunities",
       "name": "Immunità dei Drow",
-      "description": "Immunità dei Drow",
-      "effects": [
-        {
-          "id": "magicalSleep",
-          "type": "immunity",
-          "targetId": "magicalSleep",
-          "name": "Sonno magico"
-        },
-        {
-          "id": "saves",
-          "type": "modifier",
-          "resource": "savingThrow.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2",
-          "condition": "Ammaliamento"
-        }
-      ]
+      "description": "I drow sono immuni agli effetti del “sonno magico” e ricevono un bonus razziale di +2 nei tiri salvezza contro gli ammaliamenti e gli effetti magici.",
+      "sourceName": "Drow Immunities",
+      "sourceDescription": "Drow are immune to magic sleep effects and gain a +2 racial bonus on saving throws against enchantment spells and effects."
     },
     {
-      "id": "drow.spellResistance",
-      "name": "Resistenza agli Incantesimi",
-      "description": "Resistenza agli Incantesimi",
-      "effects": [
-        {
-          "id": "resistance",
-          "type": "spellResistance",
-          "expression": "6 + @level"
-        }
-      ]
-    },
-    {
-      "id": "drow.spellLikeAbility",
-      "name": "Capacità Magiche",
-      "description": "Capacità Magiche",
-      "effects": [
-        {
-          "id": "spells",
-          "type": "reminder",
-          "message": "Luci Danzanti, Luminescenza e Oscurità, ciascuno 1/giorno; LI pari al livello totale. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ]
-    },
-    {
-      "id": "drow.keenSenses",
+      "id": "drow.base.keen-senses",
       "name": "Sensi Acuti",
-      "description": "Sensi Acuti",
-      "effects": [
-        {
-          "id": "perception",
-          "type": "modifier",
-          "resource": "skill.perception",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "racial",
-          "expression": "2"
-        }
-      ]
+      "description": "Bonus razziale di +2 alle prove di Percezione.",
+      "sourceName": "Keen Senses",
+      "sourceDescription": "Drow receive a +2 racial bonus on Perception checks."
+    },
+    {
+      "id": "drow.base.poison-use",
+      "name": "Uso dei Veleni",
+      "description": "I drow sono esperti nell’uso del veleno e non mettono mai a rischio la propria vita pericolando accidentalmente.",
+      "sourceName": "Poison Use",
+      "sourceDescription": "Drow are skilled in the use of poison and never risk accidentally poisoning themselves."
+    },
+    {
+      "id": "drow.base.spell-resistance",
+      "name": "Resistenza agli Incantesimi",
+      "description": "Una drow possiede una resistenza agli incantesimi pari a 6 + il livello del suo personaggio.",
+      "sourceName": "Spell Resistance",
+      "sourceDescription": "A drow possesses an amount of spell resistance equal to 6 + her character level."
+    },
+    {
+      "id": "drow.base.spell-like-abilities",
+      "name": "Capacità magiche",
+      "description": "Un drow può usare Luci Danzanti, Oscurità e Luminescenza una volta al giorno ciascuno. Il livello dell’incantatore è pari al livello totale del personaggio.",
+      "sourceName": "Spell-Like Abilities",
+      "sourceDescription": "A drow can cast dancing lights, darkness, and faerie fire, each once per day, using her total character level as her caster level."
+    },
+    {
+      "id": "drow.base.light-blindness",
+      "name": "Cecità alla Luce",
+      "description": "L'esposizione accecanti luminosi si precipitano per 1 giro; sui giri successivi, sono abbagliati finché rimangono nell'area interessata.",
+      "sourceName": "Light Blindness",
+      "sourceDescription": "Abrupt exposure to bright light blinds drow for 1 round; on subsequent rounds, they are dazzled as long as they remain in the affected area."
+    },
+    {
+      "id": "drow.base.weapon-familiarity",
+      "name": "Familiarità nelle Armi",
+      "description": "I drow sono esperti nell’uso di balestre a mano, spade e spade corte.",
+      "sourceName": "Weapon Familiarity",
+      "sourceDescription": "Drow are proficient with the hand crossbow, rapier, and short sword."
     }
   ],
   "alternateFeatures": [
     {
-      "id": "drow.ambitiousSchemer",
-      "name": "Cospiratore Ambizioso",
-      "description": "Cospiratore Ambizioso",
-      "effects": [],
-      "replaces": [
-        "drow.keenSenses"
-      ],
-      "choices": [
-        {
-          "id": "skill",
-          "prompt": "Scegli un'abilità.",
-          "selectionCount": 1,
-          "options": [
-            {
-              "id": "bluff",
-              "name": "Raggirare",
-              "effects": [
-                {
-                  "id": "bluff",
-                  "type": "modifier",
-                  "resource": "skill.bluff",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "generic",
-                  "expression": "2"
-                },
-                {
-                  "id": "bluffClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.bluff"
-                }
-              ]
-            },
-            {
-              "id": "diplomacy",
-              "name": "Diplomazia",
-              "effects": [
-                {
-                  "id": "diplomacy",
-                  "type": "modifier",
-                  "resource": "skill.diplomacy",
-                  "description": "Beneficio razziale",
-                  "modifierType": "bonus",
-                  "bonusType": "generic",
-                  "expression": "2"
-                },
-                {
-                  "id": "diplomacyClass",
-                  "type": "classSkillGrant",
-                  "resource": "skill.diplomacy"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "drow.surfaceInfiltrator",
+      "id": "drow.alternate.surface-infiltrator",
       "name": "Infiltrato in Superficie",
-      "description": "Visione crepuscolare: distanza visiva doppia in luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Visione crepuscolare: distanza visiva doppia in luce scarsa. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "drow.darkvision",
-        "drow.lightBlindness"
-      ]
+      "description": "Alcuni drow vivono vicino alla superficie del terreno, sia perché servono ai drow, sia perché sono stati esiliati. I drow che possiedono questo tratto razziale hanno una visione crepuscolare, permettendo loro di vedere due volte più lontano degli esseri umani in condizioni di scarsa illuminazione.",
+      "sourceName": "Surface Infiltrator",
+      "sourceDescription": "Some drow dwell close to the surface lands, either because they serve drow causes or they were exiled. Drow with this racial trait gain low-light vision, allowing them to see twice as far as humans in conditions of dim light.",
+      "replacementText": "Scurovisione, Cecità alla Luce",
+      "sourceReplacementText": "Darkvision, Light Blindness"
     },
     {
-      "id": "drow.blasphemousCovenant",
-      "name": "Patto Blasfemo",
-      "description": "Patto Blasfemo",
-      "effects": [
-        {
-          "id": "diplomacy",
-          "type": "modifier",
-          "resource": "skill.diplomacy",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "2",
-          "condition": "Demoni non vincolati"
-        },
-        {
-          "id": "demons",
-          "type": "reminder",
-          "message": "Demoni evocati: +2 PF/DV. Alleato Planare per demoni: compenso/offerta ridotto del 20%. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "drow.keenSenses",
-        "drow.poisonUse"
-      ]
-    },
-    {
-      "id": "drow.darklandsStalker",
-      "name": "Predatore delle Lande Tenebrose",
-      "description": "Ignora il terreno difficile sotterraneo; con Destrezza almeno13 concede Passo Leggero. Talento e movimento situazionale manuali. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "Ignora il terreno difficile sotterraneo; con Destrezza almeno13 concede Passo Leggero. Talento e movimento situazionale manuali. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "drow.spellLikeAbility"
-      ]
-    },
-    {
-      "id": "drow.ancestralGrudge",
-      "name": "Rancore Ancestrale",
-      "description": "Rancore Ancestrale",
-      "effects": [
-        {
-          "id": "attack",
-          "type": "modifier",
-          "resource": "attack.all",
-          "description": "Beneficio razziale",
-          "modifierType": "bonus",
-          "bonusType": "generic",
-          "expression": "1",
-          "condition": "Contro umanoidi nani o elfi, esclusi i drow"
-        }
-      ],
-      "replaces": [
-        "drow.poisonUse"
-      ]
-    },
-    {
-      "id": "drow.seducer",
+      "id": "drow.alternate.seducer",
       "name": "Seduttore",
-      "description": "+1 CD degli incantesimi/capacità magiche di ammaliamento; con Saggezza almeno15, Charme su Persone 1/giorno, LI pari al livello. Usa il requisito Saggezza della pagina italiana. Ehi, appena hai tempo vedi di correggermi se necessario!",
-      "effects": [
-        {
-          "id": "manual",
-          "type": "reminder",
-          "message": "+1 CD degli incantesimi/capacità magiche di ammaliamento; con Saggezza almeno15, Charme su Persone 1/giorno, LI pari al livello. Usa il requisito Saggezza della pagina italiana. Ehi, appena hai tempo vedi di correggermi se necessario!"
-        }
-      ],
-      "replaces": [
-        "drow.drowImmunities"
-      ]
+      "description": "Questi drow intuiscono i desideri più oscuri degli altri. Aggiungono +1 alla CD dei tiri salvezza contro i loro incantesimi e capacità magiche di ammaliamento. Con Saggezza 15 o superiore possono usare Charme su Persone una volta al giorno come capacità magica. Il livello dell’incantatore è pari al livello del personaggio.",
+      "sourceName": "Seducer",
+      "sourceDescription": "Certain drow possess an innate understanding of the darkest desires that lurk in every heart. Drow with this racial trait add +1 to the saving throw DCs for spells and spell-like abilities of the enchantment school. In addition, drow with a Wisdom score of 15 or higher may use charm person once per day as a spell-like ability (caster level equal to the drow's character level).",
+      "replacementText": "Immunità dei Drow",
+      "sourceReplacementText": "Drow Immunities"
+    },
+    {
+      "id": "drow.alternate.psychic-sensitivity",
+      "name": "Sensibilità psichica",
+      "description": "I Darklands sono pieni di energie strane, e i drow o i mezzo-elfi che vi vivono praticano rituali macabri in cambio di favori e potere. I drow o i mezzo-elfi dotati di questa caratteristica ottengono il talento “Sensibilità Parapsichica”, ottenendo accesso a abilità occulte che normalmente sono disponibili solo ai maghi parapsichici.",
+      "sourceName": "Psychic Sensitivity",
+      "sourceDescription": "The Darklands is full of strange energies, and the drow or half-drow who live there practice bloody rituals in exchange for favor and power. Drow or half-elves with this trait gain the Psychic Sensitivity feat, gaining access to occult skill unlocks normally only available to psychic spellcasters.",
+      "replacementText": "Immunità dei Drow, Sensi Acuti",
+      "sourceReplacementText": "Drow Immunities, Keen Senses"
+    },
+    {
+      "id": "drow.alternate.defensive-training",
+      "name": "Addestramento difensivo",
+      "description": "Molte città appartenenti ai drow sono spesso minate da attacchi provenienti da entità maligne, motivo per cui i residenti si allenano per difendersi da tali attacchi. I drow ottengono un bonus di +4 nel di schivare tali attacchi.",
+      "sourceName": "Defensive Training",
+      "sourceDescription": "Many drow cities are frequently beset by attacks from aberrations, prompting the residents train themselves to defend against them. Drow gain a +4 dodge bonus to AC against aberrations.",
+      "replacementText": "Immunità dei Drow, Sensi Acuti, Uso dei Veleni",
+      "sourceReplacementText": "Drow Immunities, Keen Senses, Poison Use"
+    },
+    {
+      "id": "drow.alternate.poison-minion",
+      "name": "Servitore velenoso",
+      "description": "A volte i drow rendono tossici gli schiavi e i guerrieri di prima linea inducendo il loro corpo a produrre un veleno che scoraggia i mostri. Chi colpisce il personaggio con un morso è immediatamente esposto al veleno.\nVeleno delle fauci: ingestione. Tiro salvezza su Tempra con CD pari a 10 + metà dei Dadi Vita del personaggio + il suo modificatore di Costituzione. Insorgenza immediata. Frequenza: una volta per round per 4 round. Effetto: 1d2 danni alla Costituzione. Cura: 1 tiro salvezza superato.",
+      "sourceName": "Poison Minion",
+      "sourceDescription": "Drow sometimes augment their slaves and frontline warriors by making them toxic, causing their bodies to internally produce mawbane poison (see below). The resulting poisonous creature makes a potent weapon in the effort to discourage neighboring monsters. Any creature that hits such a character with a bite attack is immediately exposed to its poison.\nMawbane Poison\nType Ingested\nSave DC Fort 10 + 1/2 the character's HD + their Con modifier\nOnset immediate\nFrequency 1/round for 4 rounds\nEffect 1d2 Con damage\nCure 1 save",
+      "replacementText": "Immunità dei Drow, Cecità alla Luce, Resistenza agli Incantesimi, Familiarità nelle Armi",
+      "sourceReplacementText": "Drow Immunities, Light Blindness, Spell Resistance, Weapon Familiarity"
+    },
+    {
+      "id": "drow.alternate.darklands-guide",
+      "name": "Guida delle Lande Tenebrose",
+      "description": "Coloro che osano attraversare i tunnel al buio sottostanti la superficie di Golarion imparano a riconoscere i fenomeni pericolosi che caratterizzano le Darklands. I personaggi dotati di questa caratteristica ottengono un bonus di +2 nelle prove di iniziativa, e nei test di sopravvivenza contro le trappole e i pericoli sotterranei (grazie a una vita intera trascorsa a evitare pozze infernali, crolli e sostanze velenose).",
+      "sourceName": "Darklands Guide",
+      "sourceDescription": "Those who brave the lightless tunnels below Golarion's surface learn to identify the dangerous phenomena that characterize the Darklands. Characters with this trait gain a +2 bonus on initiative checks, and on saves against traps and hazards when underground (from a lifetime of dodging accursed pools, cave-ins, and green slime).",
+      "replacementText": "Sensi Acuti",
+      "sourceReplacementText": "Keen Senses"
+    },
+    {
+      "id": "drow.alternate.sure-step",
+      "name": "Passo sicuro",
+      "description": "Gli avventurieri possono trascorrere l’intera loro carriera nei vicoli e nei tunnel delle grandi città, oppure nei tunnel delle Terre Oscure. I personaggi che possiedono questa caratteristica non subiscono alcuna penalità legata al movimento, anche quando sono al buio o in condizioni di scarsa visibilità.",
+      "sourceName": "Sure Step",
+      "sourceDescription": "Adventurers can spend their whole careers in the alleys and sewers of large cities or the tunnels of the Darklands. Characters with this trait suffer no movement penalties when blinded or moving in darkness.",
+      "replacementText": "Sensi Acuti",
+      "sourceReplacementText": "Keen Senses"
+    },
+    {
+      "id": "drow.alternate.blasphemous-covenant",
+      "name": "Patto Blasfemo",
+      "description": "Fin dai loro inizi perversi, i drow hanno stretto legami con i demoni. Alcuni drow hanno legami stretti con queste creature e possono ricorrere a associazioni antiche e oscure per ottenere la cooperazione dei demoni. I drow che possiedono questo tratto razziale ottengono un bonus di +2 nelle prove di Diplomazia effettuate contro creature di tipo demone. Inoltre, i demoni evocati con qualsiasi incantesimo di evocazione ottengono +2 in punti ferita per ogni Dado Vita. Infine, il costo delle tangenti o delle offerte per qualsiasi incantesimo di tipo “Plano” utilizzato dai drow per evocare un demone viene ridotto del 20%.",
+      "sourceName": "Blasphemous Covenant",
+      "sourceDescription": "Since their twisted beginnings, the drow have consorted with demons. Some drow have strong ties with these creatures and may call upon ancient and obscene associations to sway demonic cooperation. Drow with this racial trait gain a +2 bonus on Diplomacy checks made against unbound creatures with the demon subtype. Furthermore, demons conjured with any summon spell gain +2 hit points per Hit Die. Lastly, the cost of bribes or offerings for any planar ally spell cast by these drow to summon a demon is reduced by 20%.",
+      "replacementText": "Sensi Acuti, Uso dei Veleni",
+      "sourceReplacementText": "Keen Senses, Poison Use"
+    },
+    {
+      "id": "drow.alternate.ambitious-schemer",
+      "name": "Cospiratore Ambizioso",
+      "description": "Seduzione e tradimento sono strumenti per il progresso nella società dei drow, anche per coloro che hanno una tendenza alla violenza. I drow con questo tratto razziale possono scegliere Raggirare o Diplomazia come abilità di classe, e ottenere un bonus +2 nelle prove di abilità legate a tali abilità.",
+      "sourceName": "Ambitious Schemer",
+      "sourceDescription": "Seduction and treachery are tools for advancement in drow society, even for the martially inclined. Drow with this racial trait may choose either Bluff or Diplomacy as a class skill, and gain a +2 bonus on such skill checks.",
+      "replacementText": "Vista acuta",
+      "sourceReplacementText": "Keen Sight"
+    },
+    {
+      "id": "drow.alternate.ancestral-grudge",
+      "name": "Rancore Ancestrale",
+      "description": "L’odio tra drow, elfi e nani è di lunga data e profondamente radicato. I drow, dotati di questo tratto razziale, ottengono un bonus di +1 nei tiri per colpire contro i humanoidi di tipo dwarve o elfo (ad eccezione dei drow), grazie alla loro speciale preparazione per combattere contro questi nemici odiati.",
+      "sourceName": "Ancestral Grudge",
+      "sourceDescription": "The enmity between the drow and elves and dwarves is long-standing and deeply entrenched. Drow with this racial trait gain a +1 bonus on attack rolls against humanoids with the dwarf or elf subtypes (with the exception of drow) because of their special training against these reviled foes.",
+      "replacementText": "Uso dei Veleni",
+      "sourceReplacementText": "Poison Use"
+    },
+    {
+      "id": "drow.alternate.shadow-sorcery",
+      "name": "Stregoneria delle ombre",
+      "description": "I drow che possiedono questa stirpe hanno una predilezione soprannaturale per l’ombra. Un stregone drow appartenente a questa stirpe considera il proprio punteggio Carisma come 2 punti in più per tutte le abilità legate alla classe stregone, e per tutti gli incantesimi a cui è associato il desideratum “ombra”.",
+      "sourceName": "Shadow Sorcery",
+      "sourceDescription": "Drow with this trait have a supernatural affinity for shadow. A drow sorcerer with the shadow bloodline treats her Charisma score as 2 points higher for all sorcerer class abilities and for spells with the shadow descriptor she casts.",
+      "replacementText": "Uso dei Veleni",
+      "sourceReplacementText": "Poison Use"
+    },
+    {
+      "id": "drow.alternate.champion-of-dark-powers",
+      "name": "Campione dei poteri oscuri",
+      "description": "Alcune drow si offrono ai signori oscuri, in particolare ai signori demoni. Le drow che possiedono questo tratto razziale applicano la loro resistenza agli incantesimi soltanto contro gli incantesimi che hanno come descrizione “buono” o “curativo”, oppure contro gli incantesimi lanciati da un incantatore divino che venera una divinità di buon orientamento. Ogni volta che una drow con questo tratto razziale lancia un incantesimo con descrizione “malvagio”, il livello di resistenza all’effetto dell’incantesimo aumenta di 2.",
+      "sourceName": "Champion of Dark Powers",
+      "sourceDescription": "Some drow offer themselves to dark patrons, particularly demon lords. Drow with this racial trait apply their spell resistance only against spells with the good or healing descriptor or against spells cast by a divine spellcaster who worships a good-aligned deity. Anytime a drow with this racial trait casts a spell with the evil descriptor, the DC to resist the spell's effects increases by 2.",
+      "replacementText": "Resistenza agli Incantesimi",
+      "sourceReplacementText": "Spell Resistance"
+    },
+    {
+      "id": "drow.alternate.daylight-adaptation",
+      "name": "Adattamento alla luce del giorno",
+      "description": "Alcuni drow, che possiedono anche tracce di altre razze, trascorrono molto tempo sulla superficie della Terra e mantengono la loro scurovisione, ma non hanno più la caratteristica della cecità causata dalla luce.",
+      "sourceName": "Daylight Adaptation",
+      "sourceDescription": "Some drow with a hint of other racial heritages spend significant time on the surface and maintain their darkvision, but no longer have the light blindness trait.",
+      "replacementText": "Resistenza agli Incantesimi",
+      "sourceReplacementText": "Spell Resistance"
+    },
+    {
+      "id": "drow.alternate.darklands-stalker",
+      "name": "Predatore delle Lande Tenebrose",
+      "description": "Le terre al di fuori delle città dei drow, dai tunnel rudimentali alle caverne rocciose, sono estremamente pericolose da percorrere. I drow che possiedono questo tratto razziale possono muoversi in terreni difficili senza subire danni, soprattutto sottoterra. Inoltre, i drow che hanno una Destrezza pari o superiore a 13 ottengono come talento il bonus “Movimenti Agili”.",
+      "sourceName": "Darklands Stalker",
+      "sourceDescription": "The lands outside of drow cities, from rough-hewn tunnels to rocky caverns, are treacherous to navigate. Drow with this racial trait may move through difficult terrain without penalty while underground. In addition, drow with a Dexterity of 13 or higher gain Nimble Moves as a bonus feat.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "drow.alternate.shade-magic",
+      "name": "Magia dell’ombra",
+      "description": "I drow dotati di questa capacità possono utilizzare “Cappuccio di Ombra”, “Polvere del Crepuscolo” e “Suono Fantasma” come capacità magiche, una volta al giorno ciascuna.",
+      "sourceName": "Shade Magic",
+      "sourceDescription": "Drow with this trait can cast cloak of shade, dust of twilight, and ghost sound as spell-like abilities each once per day.",
+      "replacementText": "Capacità magiche",
+      "sourceReplacementText": "Spell-Like Abilities"
+    },
+    {
+      "id": "drow.alternate.voice-in-the-darkness",
+      "name": "Voce nell’oscurità",
+      "description": "Requisiti previsti: Carisma 13+. I personaggi che praticano la coercizione e l’Intimidire nei Darklands o nel Shadow Plane imparano a farlo anche in condizioni di scarsa illuminazione o in assenza di luce. Finché si trovano in condizioni di scarsa illuminazione o in ambienti più bui, i personaggi con questa caratteristica ottengono un bonus +2 nei provini di Intimidare e Furtività.",
+      "sourceName": "Voice in the Darkness",
+      "sourceDescription": "Prerequisite: Charisma 13+. Characters who practice coercion and intimidation in the Darklands or on the Shadow Plane learn to do so in dim light or no light at all. As long as they are in dim light or darker conditions, characters with this trait gain a +2 bonus on Intimidate and Stealth checks.",
+      "replacementText": "Familiarità nelle Armi",
+      "sourceReplacementText": "Weapon Familiarity"
+    }
+  ],
+  "sourceDescription": "Cruel and cunning, drow are a dark reflection of the elven race. Also called dark elves, they dwell deep underground in elaborate cities shaped from the rock of cyclopean caverns. Drow seldom make themselves known to surface folk, preferring to remain legends while advancing their sinister agendas through proxies and agents. Drow have no love for anyone but themselves, and are adept at manipulating other creatures. While they are not born evil, malignancy is deep-rooted in their culture and society, and non-conformists rarely survive for long. Some stories tell that given the right circumstances, a particularly hateful elf might turn into a drow, though such a transformation would require a truly heinous individual.\nPhysical Description: Drow are similar in stature to humans, but share the slender build and features of elves, including the distinctive long, pointed ears. Their eyes lack pupils and are usually solid white or red. Drow skin ranges from coal black to a dusky purple. Their hair is typically white or silver, though some variation is not unknown.\nSociety: Drow society is traditionally class-oriented and matriarchal. Male drow usually fulfill martial roles, defending the species from external threats, while female drow assume positions of leadership and authority. Reinforcing these gender roles, one in 20 drow are born with exceptional abilities and thus considered to be nobility, and the majority of these special drow are female. Noble houses define drow politics, with each house governed by a noble matriarch and composed of lesser families, business enterprises, and military companies. Each house is also associated with a demon lord patron. Drow are strongly driven by individual self-interest and advancement, which shapes their culture with seething intrigue and politics, as common drow jockey for favor of the nobility, and the nobility rise in power through a combination of assassination, seduction, and treachery.\nRelations: Drow have a strong sense of racial superiority and divide non-drow into two groups: slaves, and those that are not yet slaves. In practice, however, races that may share similar inclinations (such as hobgoblins and orcs) and those who serve willingly may be treated as servitor races and granted a measure of trust and modest rank in drow society. Others, such as dwarves, gnomes, and halflings, are deemed fit only for the lash. Manipulative drow delight in exploiting the weak character of humans. While they claim no kinship with fetchlings, the drow harbor a curiosity toward the shadow race, as both are adaptations of races exposed to extreme and dangerous conditions. Finally, the drow's hatred of elves sets these beings apart from all other races, and the dark elves desire nothing more than to ruin everything about their surface cousins.\nAlignment and Religion: Drow place a premium on power and survival, and are unapologetic about any vile choices they might make to ensure their survival. After all, they do not just survive adversity - they conquer it. They have no use for compassion, and are unforgiving of their enemies, both ancient and contemporary. Drow retain the elven traits of strong emotion and passion, but channel it through negative outlets, such as hatred, vengeance, lust for power, and raw carnal sensation. Consequently, most drow are chaotic evil.\nAdventurers: Conquerors and slavers, drow are driven to expand their territory, and many seek to settle ancient grudges upon elven and dwarven nations in ruinous and dreary sites of contested power on the surface. Male drow favor martial or stealth classes that put them close to their enemies and their homes, as either soldiers or spies. Female drow typically assume classes that lend themselves to leadership, such as bards and especially clerics. Both genders have an innate talent for the arcane arts, and may be wizards or summoners. Drow make natural antipaladins, but males are often discouraged from this path, as the feminine nobility feel discomforted by the idea of strong-willed males with autonomous instincts and a direct relationship with a demon lord.\nMale Names: Arcavato, Drovic, Firyin, Kaelmourn, Mirrendier, Pharnox, Syrendross, Zov.\nFemale Names: Belmarniss, Cylellinth, Ilvaria, Johysis, Loscivia, Tyvorhan, Ulumbralya, Volundeil.",
+  "sources": [
+    "Inner Sea Races",
+    "Pathfinder RPG Bestiary",
+    "Advanced Race Guide",
+    "Blood of Shadows",
+    "Agents of Evil",
+    "Wilderness Origins"
+  ],
+  "heritages": [],
+  "favoredClassDescriptions": [
+    {
+      "name": "Alchimista",
+      "description": "Aumenta di 10 minuti la durata dei mutageni.",
+      "sourceName": "Alchemist",
+      "sourceDescription": "Add +10 minutes to the duration of the alchemist's mutagens."
+    },
+    {
+      "name": "Antipaladino",
+      "description": "Il antipaladino aggiunge +1/4 al numero di atrocità che può commettere.",
+      "sourceName": "Antipaladin",
+      "sourceDescription": "The antipaladin adds +¼ to the number of cruelties he can inflict."
+    },
+    {
+      "name": "Bardo",
+      "description": "Aggiungi +1/2 ai prove Raggirare e Camuffare per apparire come un elfo o un mezzo elfo.",
+      "sourceName": "Bard",
+      "sourceDescription": "Add +½ to Bluff and Disguise checks to appear as an elf or half-elf."
+    },
+    {
+      "name": "Iracondo di Stirpe",
+      "description": "Aggiungi un bonus del 1/2 ai prove di concentrazione, per poter lanciare o mantenere gli incantesimi anche quando si subisce danni.",
+      "sourceName": "Bloodrager",
+      "sourceDescription": "Add a +½ bonus to concentration checks to cast or maintain spells when taking damage."
+    },
+    {
+      "name": "Guerriero",
+      "description": "Scegliete la manovra di combattimento che consiste nel disarmare o riposizionare il guerriero. Quando eseguite questa manovra, aggiungete +1/3 al punteggio di BMC del guerriero (massimo bonus: +4).",
+      "sourceName": "Fighter",
+      "sourceDescription": "Choose the disarm or reposition combat maneuver. Add +⅓ to the fighter's CMB when attempting this maneuver (maximum bonus of +4)."
+    },
+    {
+      "name": "Inquisitore",
+      "description": "Ottenere 1/4 del talento legato al lavoro di squadra.",
+      "sourceName": "Inquisitor",
+      "sourceDescription": "Gain ¼ of a teamwork feat."
+    },
+    {
+      "name": "Paladino",
+      "description": "Aggiungi un bonus sacro di +1/2 ai tiri salvezza contro i sortilegi appartenenti alla scuola dell’oscurità, o quelli che contengono il descrivitore “oscurità” o “ombra”.",
+      "sourceName": "Paladin",
+      "sourceDescription": "Add a +½ sacred bonus to saving throws against spells of the shadow subschool or that have the darkness or shadow descriptor."
+    },
+    {
+      "name": "Parapsichico",
+      "description": "Ottenere 1/6 dell’amplificazione parapsichica (o un’amplificazione maggiore, se il parapsichico raggiunge almeno il 11° livello).",
+      "sourceName": "Psychic",
+      "sourceDescription": "Gain ⅙ of a phrenic amplification (or a major amplification if the psychic is at least 11th level)."
+    },
+    {
+      "name": "Stregone",
+      "description": "Aggiungi uno incantesimo con descrizione legata a maledizioni, malvagità o dolore, proveniente dalla lista degli incantesimi stregone. Questo incantesimo deve avere almeno un livello inferiore rispetto al livello più alto che lo stregone può lanciare.",
+      "sourceName": "Sorcerer",
+      "sourceDescription": "Add one spell known with curse, evil, or pain descriptor from the sorcerer spell list . This spell must be at least one level below the highest spell level the sorcerer can cast."
+    },
+    {
+      "name": "Chierico",
+      "description": "Scegli un potere di dominio di 1° livello normalmente utilizzabile un numero di volte al giorno pari a 3 + il modificatore di Saggezza. Aggiungi +1/2 al numero di usi giornalieri di quel potere.",
+      "sourceName": "Cleric",
+      "sourceDescription": "Select one domain power granted at 1st level that is normally usable a number of times per day equal to 3 + the cleric's Wisdom modifier. The cleric adds +½ to the number of uses per day of that domain power."
+    },
+    {
+      "name": "Druido",
+      "description": "Aggiungi un bonus di +1 alle prove di empatia selvatica per influenzare animali e bestie magiche che vivono sottoterra.",
+      "sourceName": "Druid",
+      "sourceDescription": "Add a +1 bonus on wild empathy checks to influence animals and magical beasts that live underground."
+    },
+    {
+      "name": "Sacerdote Guerriero",
+      "description": "Aggiunge 1/2 punto alla quantità di danni causati o curati dall’abilità “Fervore” del sacerdote guerriero.",
+      "sourceName": "Warpriest",
+      "sourceDescription": "Add +½ point to the amount of damage dealt or healed by the warpriest's fervor ability."
+    },
+    {
+      "name": "Mago",
+      "description": "Scegli un potere di scuola arcana di 1° livello normalmente utilizzabile un numero di volte al giorno pari a 3 + il modificatore di Intelligenza. Aggiungi +1/2 al numero di usi giornalieri di quel potere.",
+      "sourceName": "Wizard",
+      "sourceDescription": "Select one arcane school power at 1st level that is normally usable a number of times per day equal to 3 + the wizard's Intelligence modifier. The wizard adds +½ to the number of uses per day of that arcane school power."
+    },
+    {
+      "name": "Ranger",
+      "description": "Aggiungere +1/3 alle prove di iniziativa in uno dei terreni preferiti del ranger.",
+      "sourceName": "Ranger",
+      "sourceDescription": "Add +⅓ to initiative checks in one of the ranger's favored terrains."
+    },
+    {
+      "name": "Morfico",
+      "description": "Aggiungi un bonus di +1/2 alle prove di Scalare.",
+      "sourceName": "Shifter",
+      "sourceDescription": "Add a +½ bonus on Climb checks."
+    },
+    {
+      "name": "Convocatore",
+      "description": "Aggiungi 1 grado di abilità o 1 punto ferita all’eidolon.",
+      "sourceName": "Summoner",
+      "sourceDescription": "Add +1 skill rank or +1 hit point to the summoner's eidolon."
+    },
+    {
+      "name": "Ladro",
+      "description": "Aggiungi un bonus di +1/2 alle prove Raggirare, per ingannare e passare messaggi segreti.",
+      "sourceName": "Rogue",
+      "sourceDescription": "Add a +½ bonus on Bluff checks to feint and pass secret messages."
+    }
+  ],
+  "raceDetails": [
+    {
+      "name": "Età iniziale",
+      "description": "Età adulta 110 anni · Classe intuitiva +4d6 · Classe autodidatta +6d6 · Classe addestrata +10d6",
+      "sourceName": "Featured Race Random Starting Ages",
+      "sourceDescription": "Adulthood 110 years · Intuitive +4d6 · Self-Taught +6d6 · Trained +10d6"
+    },
+    {
+      "name": "Invecchiamento",
+      "description": "Mezza età 175 anni · Vecchiaia 263 anni · Età venerabile 350 anni · Età massima 350 + 4d% anni",
+      "sourceName": "Featured Race Aging Effects",
+      "sourceDescription": "Middle Age 175 years · Old 263 years · Venerable 350 years · Maximum Age 350 + 4d% years"
+    },
+    {
+      "name": "Altezza e peso (maschio)",
+      "description": "Altezza base 5 piedi 4 pollici · Peso base 90 libbre · Modificatore 2d6 · Moltiplicatore del peso ×3 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (male)",
+      "sourceDescription": "Base Height 5 ft. 4 in. · Base Weight 90 lbs. · Modifier 2d6 · Weight Modifier ×3 lbs."
+    },
+    {
+      "name": "Altezza e peso (femmina)",
+      "description": "Altezza base 5 piedi 4 pollici · Peso base 100 libbre · Modificatore 2d8 · Moltiplicatore del peso ×3 libbre\nTira il modificatore una volta. Aggiungi il risultato in pollici all’altezza base e, moltiplicato per il moltiplicatore del peso, al peso base.",
+      "sourceName": "Featured Race Random Height and Weight (female)",
+      "sourceDescription": "Base Height 5 ft. 4 in. · Base Weight 100 lbs. · Modifier 2d8 · Weight Modifier ×3 lbs."
     }
   ]
 }

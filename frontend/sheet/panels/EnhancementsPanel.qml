@@ -89,8 +89,10 @@ Column {
         const effects = group.enhancements ?? [];
         const rows = effects.map(effect => {
             const definition = effect.definition ?? {};
-            const name = resourceNames[definition.resource] ?? definition.description
-                ?? definition.resource ?? effect.label ?? qsTr("Effetto");
+            const resource = definition.resource;
+            const name = resource ? (resourceNames[resource] || resourceDescription(resource).replace(/\.$/, "")
+                || (definition.description ? definition.description + " (" + resource + ")" : resource))
+                : (definition.description || effect.label || qsTr("Effetto"));
             const penalty = definition.type === AbilityScoresPanel.Penalty;
             const expression = definition.expression?.trim();
             const value = effect.resolvedValue ?? (/^[+-]?\d+$/.test(expression ?? "") ? Number(expression) : null);

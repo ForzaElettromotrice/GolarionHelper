@@ -33,6 +33,7 @@ namespace golarion
         std::vector<RacialChoiceDefinition> choices{};
         std::vector<std::string> replaces{};
         std::optional<AbilityEnhancementDefinition> enhancement{};
+        bool enhancementInitiallyActive = true;
     };
 
     struct RaceDefinition

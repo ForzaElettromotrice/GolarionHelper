@@ -27,7 +27,7 @@ int main()
         .progression = {
             {.id = "permanent", .level = 1, .effects = {
                 FeatSlotGrantEffectDefinition{"feat"},
-                SpellGrantEffectDefinition{.id = "spell", .spellId = "fireball", .usage = GrantedSpellUsage::Limited, .capacity = 2}
+                SpellGrantEffectDefinition{.id = "spell", .spellId = "fireball", .casterLevelExpression = "5", .usage = GrantedSpellUsage::Limited, .capacity = 2}
             }},
             {.id = "selection", .level = 1, .choices = {{
                 .id = "path", .prompt = "Scegli un percorso", .selectionCount = 1,
