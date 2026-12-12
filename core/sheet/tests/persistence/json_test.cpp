@@ -163,10 +163,14 @@ int main()
 
     original.spellcastings.metamagicUses.emplace();
     for (auto &item : original.inventory.items) item.remainingUses.emplace();
+    original.portrait = CharacterImage{CharacterImageFormat::Png, {0x00, 0x01, 0xfe, 0xff}};
+    original.token = CharacterImage{CharacterImageFormat::WebP, {0x10, 0x20, 0x30}};
     const std::string json = persistence::toJson(original);
     const CharacterSheetSaveData restored = persistence::fromJson(json);
 
-    assert(json.find("\"formatVersion\": 43") != std::string::npos);
+    assert(json.find("\"formatVersion\": 44") != std::string::npos);
+    assert(json.find("\"data\": \"AAH+/w==\"") != std::string::npos);
+    assert(json.find("\"data\": \"ECAw\"") != std::string::npos);
     assert(json.find("\"raceDefinitionId\": \"human\"") != std::string::npos);
     assert(json.find("\"human.dualTalent\"") != std::string::npos);
     assert(json.find("\"alignment\": \"chaoticNeutral\"") != std::string::npos);
@@ -250,11 +254,13 @@ int main()
     assert(restored.inventory.items[2].choices.size() == 1);
     assert(restored.inventory.items[2].choices[0].choiceId == "abilities");
     assert((restored.inventory.items[2].choices[0].optionIds == std::vector<std::string>{"strength", "constitution"}));
+    assert(restored.portrait == original.portrait);
+    assert(restored.token == original.token);
 
-    for (const auto version : {0, 8, 24, 42, 44}) {
+    for (const auto version : {0, 8, 24, 42, 43}) {
         auto obsolete = json;
-        const auto key = obsolete.find("\"formatVersion\": 43");
-        obsolete.replace(key, std::string("\"formatVersion\": 43").size(), "\"formatVersion\": " + std::to_string(version));
+        const auto key = obsolete.find("\"formatVersion\": 44");
+        obsolete.replace(key, std::string("\"formatVersion\": 44").size(), "\"formatVersion\": " + std::to_string(version));
         bool rejected = false;
         try { persistence::fromJson(obsolete); }
         catch (const std::invalid_argument &) { rejected = true; }

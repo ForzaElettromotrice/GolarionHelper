@@ -25,6 +25,10 @@ namespace sheet_ui
         void selectClassOption(golarion::CharacterClassType type, const golarion::ClassOptionDefinition &definition);
         void unselectClassOption(golarion::CharacterClassType type, const golarion::ClassOptionDefinition &definition);
         void setNotes(std::string notes);
+        void setPortrait(golarion::CharacterImage image);
+        void setToken(golarion::CharacterImage image);
+        void clearPortrait();
+        void clearToken();
         void setName(std::string_view name);
         void setPlayerName(std::string_view playerName);
         void setAlignment(std::optional<golarion::Alignment> alignment);

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs as Dialogs
 import Golarion.App
 import Golarion.Sheet
 import "CatalogSchema.js" as CatalogSchema
@@ -13,6 +14,17 @@ SheetView {
     identityEditingEnabled: writable
     extendedEditingEnabled: writable
     identity: localSheet.controller.identity
+    portraitSource: localSheet.controller.portraitSource
+    tokenSource: localSheet.controller.tokenSource
+    onIdentityImageRequested: token => { imagePicker.forToken = token; imagePicker.open() }
+    onIdentityImageRemovalRequested: token => localSheet.controller.clearIdentityImage(token)
+    Dialogs.FileDialog {
+        id: imagePicker
+        property bool forToken
+        title: forToken ? qsTr("Scegli il token") : qsTr("Scegli il ritratto")
+        nameFilters: [qsTr("Immagini (*.png *.jpg *.jpeg *.webp)")]
+        onAccepted: localSheet.controller.setIdentityImage(forToken, selectedFile)
+    }
     combatEnabled: true
     abilityScoresData: localSheet.controller.abilityScores
     skillScoresData: localSheet.controller.skillScores

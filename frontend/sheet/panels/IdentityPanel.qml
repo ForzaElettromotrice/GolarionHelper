@@ -16,6 +16,10 @@ Frame {
     }
 
     required property var identity
+    property url portraitSource
+    property url tokenSource
+    signal imageRequested(bool token)
+    signal imageRemovalRequested(bool token)
     property bool readOnly: false
     property bool busy: false
     property string errorMessage: ""
@@ -199,12 +203,71 @@ Frame {
         }
     }
 
+    WindowImagePreview { id: picturePreview }
+
     ColumnLayout {
         id: content
         width: root.availableWidth
         spacing: 16
 
         Label { visible: root.showTitle; text: qsTr("Identità"); font.pixelSize: 24; font.bold: true }
+        Flow {
+            Layout.fillWidth: true
+            spacing: 16
+            Repeater {
+                model: 2
+                delegate: Column {
+                    id: pictureColumn
+                    required property int index
+                    readonly property bool token: index === 1
+                    readonly property url picture: token ? root.tokenSource : root.portraitSource
+                    visible: root.editable || picture.toString().length > 0
+                    spacing: 4
+                    Label { text: parent.token ? qsTr("Token") : qsTr("Ritratto"); font.bold: true }
+                    Item {
+                        width: pictureColumn.token ? 80 : 140; height: width
+                        readonly property bool hasImage: pictureColumn.picture.toString().length > 0
+                        HoverHandler { id: pictureHover }
+                        Image {
+                            anchors.fill: parent
+                            source: pictureColumn.picture
+                            asynchronous: true; fillMode: Image.PreserveAspectFit
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            enabled: parent.hasImage
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                picturePreview.picture = pictureColumn.picture
+                                picturePreview.open()
+                            }
+                        }
+                        Button {
+                            anchors.fill: parent
+                            visible: root.editable && !parent.hasImage
+                            text: "+"
+                            Accessible.name: pictureColumn.token ? qsTr("Aggiungi token") : qsTr("Aggiungi ritratto")
+                            onClicked: root.imageRequested(pictureColumn.token)
+                        }
+                        Row {
+                            anchors { top: parent.top; right: parent.right; margins: 2 }
+                            spacing: 2
+                            visible: root.editable && parent.hasImage && pictureHover.hovered
+                            Button {
+                                width: 28; height: 28; padding: 0; text: "✎"
+                                Accessible.name: qsTr("Cambia immagine")
+                                onClicked: root.imageRequested(pictureColumn.token)
+                            }
+                            Button {
+                                width: 28; height: 28; padding: 0; text: "×"
+                                Accessible.name: qsTr("Rimuovi immagine")
+                                onClicked: root.imageRemovalRequested(pictureColumn.token)
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         GridLayout {
             columns: root.availableWidth >= 560 ? 2 : 1

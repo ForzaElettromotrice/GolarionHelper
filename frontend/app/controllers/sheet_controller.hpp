@@ -22,6 +22,8 @@ class SheetController : public QObject
     QML_UNCREATABLE("Provided by the application")
     Q_PROPERTY(bool sessionWritable READ sessionWritable NOTIFY sessionWritableChanged FINAL)
     Q_PROPERTY(QVariantMap identity READ identity NOTIFY identityChanged FINAL)
+    Q_PROPERTY(QString portraitSource READ portraitSource NOTIFY portraitChanged FINAL)
+    Q_PROPERTY(QString tokenSource READ tokenSource NOTIFY tokenChanged FINAL)
     Q_PROPERTY(QVariantMap abilityScores READ abilityScores NOTIFY abilityScoresChanged FINAL)
     Q_PROPERTY(QVariantMap skillScores READ skillScores NOTIFY skillScoresChanged FINAL)
     Q_PROPERTY(QVariantMap savingThrows READ savingThrows NOTIFY savingThrowsChanged FINAL)
@@ -73,6 +75,10 @@ public:
     void reportSessionError(QString message) { setErrorMessage(std::move(message)); }
 
     QVariantMap identity() const;
+    QString portraitSource() const;
+    QString tokenSource() const;
+    Q_INVOKABLE void setIdentityImage(bool token, const QUrl &file);
+    Q_INVOKABLE void clearIdentityImage(bool token);
     QVariantMap home() const;
     QVariantMap abilityScores() const { return abilityScores_; }
     QVariantMap skillScores() const { return skillScores_; }
@@ -193,6 +199,8 @@ public:
 Q_SIGNALS:
     void sessionWritableChanged();
     void identityChanged();
+    void portraitChanged();
+    void tokenChanged();
     void abilityScoresChanged();
     void skillScoresChanged();
     void savingThrowsChanged();

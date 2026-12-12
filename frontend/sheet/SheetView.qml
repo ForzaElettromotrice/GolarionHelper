@@ -7,6 +7,10 @@ import "ConditionIcons.js" as ConditionIcons
 Item {
     id: root
     required property var identity
+    property url portraitSource
+    property url tokenSource
+    signal identityImageRequested(bool token)
+    signal identityImageRemovalRequested(bool token)
     required property string notes
     property bool combatEnabled: false
     property var abilityScoresData: ({})
@@ -170,6 +174,10 @@ Item {
                         commitOnEnter: true
                         errorMessage: root.identityErrorMessage
                         identity: root.identity
+                        portraitSource: root.portraitSource
+                        tokenSource: root.tokenSource
+                        onImageRequested: token => root.identityImageRequested(token)
+                        onImageRemovalRequested: token => root.identityImageRemovalRequested(token)
                         onIdentityFieldChangeRequested: (field, value) => root.identityFieldChangeRequested(field, value)
                         background: Item {
                             Rectangle {

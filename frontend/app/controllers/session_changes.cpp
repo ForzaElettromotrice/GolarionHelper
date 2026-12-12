@@ -2,6 +2,7 @@
 #include "golarion/effect/effect_json.hpp"
 #include "golarion/equipment/item_definition_json.hpp"
 
+#include "golarion/persistence/character_image_json.hpp"
 namespace sheet_ui
 {
     using namespace golarion;
@@ -221,6 +222,11 @@ namespace sheet_ui
     {
         actions.push_back({{"method", "unselectClassOption"}, {"args", {{"type", wire(type)}, {"definition", wire(definition)}}}});
     }
+    void SessionChanges::setPortrait(CharacterImage image) { actions.push_back({{"method","setPortrait"},{"args",{{"image",persistence::imageToJson(std::move(image))}}}}); }
+    void SessionChanges::setToken(CharacterImage image) { actions.push_back({{"method","setToken"},{"args",{{"image",persistence::imageToJson(std::move(image))}}}}); }
+    void SessionChanges::clearPortrait() { actions.push_back({{"method","clearPortrait"},{"args",Json::object()}}); }
+    void SessionChanges::clearToken() { actions.push_back({{"method","clearToken"},{"args",Json::object()}}); }
+
     void SessionChanges::setNotes(std::string notes)
     {
         actions.push_back({{"method", "setNotes"}, {"args", {{"notes", wire(notes)}}}});

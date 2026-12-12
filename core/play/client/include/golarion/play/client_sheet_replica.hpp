@@ -15,6 +15,8 @@ namespace golarion::play
 
     public:
         explicit ClientSheetReplica(const CharacterSheetSaveData &data);
+        const std::optional<CharacterImage> &portrait() const { return model_.portrait(); }
+        const std::optional<CharacterImage> &token() const { return model_.token(); }
 
         const std::shared_ptr<const CharacterSheetView> view;
         const std::vector<PendingChoice> pending;

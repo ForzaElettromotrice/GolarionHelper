@@ -14,6 +14,7 @@
 #include <utility>
 #include <variant>
 
+#include "golarion/persistence/character_image_json.hpp"
 namespace golarion::play::detail
 {
     namespace
@@ -46,6 +47,13 @@ namespace golarion::play::detail
         };
 
         template<class T> struct Reader;
+        template<> struct Reader<CharacterImage> {
+            static CharacterImage read(const Json &value) {
+                auto image = persistence::imageFromJson(value);
+                if (!image) throw std::invalid_argument("Expected a character image");
+                return std::move(*image);
+            }
+        };
         template<class T> T decode(const Json &v)
         {
             if constexpr (std::is_same_v<T, bool> || std::is_same_v<T, std::string>) return v.get<T>();
@@ -529,6 +537,10 @@ namespace golarion::play::detail
             {"selectClassOption", [](CharacterSheet &s, const Fields &f) { s.selectClassOption(f.get<CharacterClassType>("type"), f.get<ClassOptionDefinition>("definition")); }},
             {"unselectClassOption", [](CharacterSheet &s, const Fields &f) { s.unselectClassOption(f.get<CharacterClassType>("type"), f.get<ClassOptionDefinition>("definition")); }},
             {"setNotes", [](CharacterSheet &s, const Fields &f) { s.setNotes(f.get<std::string>("notes")); }},
+            {"setPortrait", [](CharacterSheet &s, const Fields &f) { s.setPortrait(f.get<CharacterImage>("image")); }},
+            {"setToken", [](CharacterSheet &s, const Fields &f) { s.setToken(f.get<CharacterImage>("image")); }},
+            {"clearPortrait", [](CharacterSheet &s, const Fields &) { s.clearPortrait(); }},
+            {"clearToken", [](CharacterSheet &s, const Fields &) { s.clearToken(); }},
             {"setName", [](CharacterSheet &s, const Fields &f) { s.setName(f.get<std::string>("name")); }},
             {"setPlayerName", [](CharacterSheet &s, const Fields &f) { s.setPlayerName(f.get<std::string>("playerName")); }},
             {"setAlignment", [](CharacterSheet &s, const Fields &f) { s.setAlignment(f.get<std::optional<Alignment>>("alignment")); }},

@@ -53,6 +53,19 @@ namespace
 
         throw std::invalid_argument("unknown ability type");
     }
+
+    void validateCharacterImage(const golarion::CharacterImage &image)
+    {
+        if (image.bytes.empty()) throw std::invalid_argument("character image data cannot be empty");
+        switch (image.format)
+        {
+            case golarion::CharacterImageFormat::Png:
+            case golarion::CharacterImageFormat::Jpeg:
+            case golarion::CharacterImageFormat::WebP:
+                return;
+        }
+        throw std::invalid_argument("unknown character image format");
+    }
 }
 
 namespace golarion
@@ -380,6 +393,10 @@ namespace golarion
 
         for (const auto &definition : data.customFeatDefinitions) featCatalog_.add(definition);
         for (const auto &definition : data.customSpellDefinitions) spellCatalog_.add(definition);
+        if (data.portrait) validateCharacterImage(*data.portrait);
+        if (data.token) validateCharacterImage(*data.token);
+        portrait_ = data.portrait;
+        token_ = data.token;
         notes_ = data.notes;
         identity_ = CharacterIdentity(data.identity);
         classes_.load(data.classes);
@@ -407,6 +424,24 @@ namespace golarion
     {
         return CharacterSheet(persistence::loadFromFile(path), classDefinitions);
     }
+
+    void CharacterSheet::setPortrait(CharacterImage image)
+    {
+        validateCharacterImage(image);
+        portrait_ = std::move(image);
+    }
+
+    void CharacterSheet::clearPortrait() { portrait_.reset(); }
+    const std::optional<CharacterImage> &CharacterSheet::portrait() const { return portrait_; }
+
+    void CharacterSheet::setToken(CharacterImage image)
+    {
+        validateCharacterImage(image);
+        token_ = std::move(image);
+    }
+
+    void CharacterSheet::clearToken() { token_.reset(); }
+    const std::optional<CharacterImage> &CharacterSheet::token() const { return token_; }
 
     void CharacterSheet::setNotes(std::string notes)
     {
@@ -806,6 +841,8 @@ namespace golarion
             .customItemDefinitions = itemCatalog_.customDefinitions(),
             .customSpellDefinitions = spellCatalog_.customDefinitions(),
             .customFeatDefinitions = featCatalog_.customDefinitions(),
+            .portrait = portrait_,
+            .token = token_,
             .notes = notes_
         };
     }

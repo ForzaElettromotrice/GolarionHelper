@@ -1,4 +1,5 @@
 #include "golarion/persistence/json.hpp"
+#include "golarion/persistence/character_image_json.hpp"
 #include "golarion/effect/effect_json.hpp"
 #include "golarion/equipment/item_definition_json.hpp"
 #include "golarion/character/spell_definition_json.hpp"
@@ -23,6 +24,65 @@
 namespace
 {
     using Json = nlohmann::json;
+
+    constexpr std::string_view Base64Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+    std::string encodeBase64(const std::vector<std::uint8_t> &bytes)
+    {
+        std::string result;
+        result.reserve((bytes.size() + 2) / 3 * 4);
+        for (std::size_t offset = 0; offset < bytes.size(); offset += 3)
+        {
+            const std::uint32_t first = bytes[offset];
+            const std::uint32_t second = offset + 1 < bytes.size() ? bytes[offset + 1] : 0;
+            const std::uint32_t third = offset + 2 < bytes.size() ? bytes[offset + 2] : 0;
+            const std::uint32_t value = first << 16 | second << 8 | third;
+            result.push_back(Base64Alphabet[(value >> 18) & 0x3f]);
+            result.push_back(Base64Alphabet[(value >> 12) & 0x3f]);
+            result.push_back(offset + 1 < bytes.size() ? Base64Alphabet[(value >> 6) & 0x3f] : '=');
+            result.push_back(offset + 2 < bytes.size() ? Base64Alphabet[value & 0x3f] : '=');
+        }
+        return result;
+    }
+
+    int decodeBase64Character(char value)
+    {
+        const auto position = Base64Alphabet.find(value);
+        if (position == std::string_view::npos) throw std::invalid_argument("invalid character image data");
+        return static_cast<int>(position);
+    }
+
+    std::vector<std::uint8_t> decodeBase64(std::string_view encoded)
+    {
+        if (encoded.empty() || encoded.size() % 4 != 0) throw std::invalid_argument("invalid character image data");
+        std::vector<std::uint8_t> result;
+        result.reserve(encoded.size() / 4 * 3);
+        for (std::size_t offset = 0; offset < encoded.size(); offset += 4)
+        {
+            const bool last = offset + 4 == encoded.size();
+            const int first = decodeBase64Character(encoded[offset]);
+            const int second = decodeBase64Character(encoded[offset + 1]);
+            const char thirdCharacter = encoded[offset + 2];
+            const char fourthCharacter = encoded[offset + 3];
+            if (!last && (thirdCharacter == '=' || fourthCharacter == '=')) throw std::invalid_argument("invalid character image data");
+            result.push_back(static_cast<std::uint8_t>(first << 2 | second >> 4));
+            if (thirdCharacter == '=')
+            {
+                if (!last || fourthCharacter != '=' || (second & 0x0f) != 0) throw std::invalid_argument("invalid character image data");
+                continue;
+            }
+            const int third = decodeBase64Character(thirdCharacter);
+            result.push_back(static_cast<std::uint8_t>((second & 0x0f) << 4 | third >> 2));
+            if (fourthCharacter == '=')
+            {
+                if (!last || (third & 0x03) != 0) throw std::invalid_argument("invalid character image data");
+                continue;
+            }
+            const int fourth = decodeBase64Character(fourthCharacter);
+            result.push_back(static_cast<std::uint8_t>((third & 0x03) << 6 | fourth));
+        }
+        return result;
+    }
 
     template<typename Enum, std::size_t Size>
     std::string enumName(Enum value, const std::array<std::pair<Enum, std::string_view>, Size> &names)
@@ -57,6 +117,28 @@ namespace
         std::pair{golarion::ModifierType::Bonus, std::string_view("bonus")},
         std::pair{golarion::ModifierType::Penalty, std::string_view("penalty")}
     };
+    constexpr std::array CharacterImageFormatNames{
+        std::pair{golarion::CharacterImageFormat::Png, std::string_view("png")},
+        std::pair{golarion::CharacterImageFormat::Jpeg, std::string_view("jpeg")},
+        std::pair{golarion::CharacterImageFormat::WebP, std::string_view("webp")}
+    };
+
+    Json characterImageToJson(const std::optional<golarion::CharacterImage> &image)
+    {
+        if (!image) return nullptr;
+        if (image->bytes.empty()) throw std::invalid_argument("character image data cannot be empty");
+        return Json{{"format", enumName(image->format, CharacterImageFormatNames)}, {"data", encodeBase64(image->bytes)}};
+    }
+
+    std::optional<golarion::CharacterImage> characterImageFromJson(const Json &json)
+    {
+        if (json.is_null()) return std::nullopt;
+        if (!json.is_object()) throw std::invalid_argument("character image must be an object or null");
+        return golarion::CharacterImage{
+            .format = enumValue(json.at("format"), CharacterImageFormatNames),
+            .bytes = decodeBase64(json.at("data").get<std::string>())
+        };
+    }
     constexpr std::array SkillRankBudgetNames{
         std::pair{golarion::SkillRankBudgetPolicy::Included, std::string_view("included")},
         std::pair{golarion::SkillRankBudgetPolicy::Excluded, std::string_view("excluded")}
@@ -916,6 +998,8 @@ namespace
 
 namespace golarion::persistence
 {
+    Json imageToJson(const std::optional<CharacterImage> &image) { return characterImageToJson(image); }
+    std::optional<CharacterImage> imageFromJson(const Json &value) { return characterImageFromJson(value); }
     std::string toJson(const CharacterSheetSaveData &data)
     {
         if (data.formatVersion != CharacterSheetSaveData::CurrentFormatVersion) throw std::invalid_argument("unsupported character sheet format version");
@@ -936,6 +1020,8 @@ namespace golarion::persistence
             {"customSpellDefinitions", std::move(customSpells)},
             {"customFeatDefinitions", std::move(customFeats)},
             {"formatVersion", data.formatVersion},
+            {"portrait", characterImageToJson(data.portrait)},
+            {"token", characterImageToJson(data.token)},
             {"notes", data.notes},
             {"identity", characterIdentityToJson(data.identity)},
             {"race", raceToJson(data.race)},
@@ -1013,6 +1099,8 @@ namespace golarion::persistence
             .customItemDefinitions = std::move(customItems),
             .customSpellDefinitions = std::move(customSpells),
             .customFeatDefinitions = std::move(customFeats),
+            .portrait = characterImageFromJson(json.at("portrait")),
+            .token = characterImageFromJson(json.at("token")),
             .notes = json.at("notes").get<std::string>()
         };
     }

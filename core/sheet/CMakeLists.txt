@@ -673,4 +673,8 @@ if(BUILD_TESTING)
     add_executable(json_test tests/persistence/json_test.cpp)
     target_link_libraries(json_test PRIVATE golarion_model)
     add_test(NAME json_test COMMAND json_test)
+
+    add_executable(character_images_test tests/character/character_images_test.cpp)
+    target_link_libraries(character_images_test PRIVATE golarion_model)
+    add_test(NAME character_images_test COMMAND character_images_test)
 endif()

@@ -6,6 +6,7 @@ set(sheet_qml_files
     components/FavoredBonusIcons.qml
     components/HitDieButton.qml
     components/InfoButton.qml
+    components/WindowImagePreview.qml
     components/InfoDetails.qml
     components/InfoFrame.qml
     components/InventoryCard.qml

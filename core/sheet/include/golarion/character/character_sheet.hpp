@@ -79,6 +79,12 @@ namespace golarion
         void selectClassOption(CharacterClassType type, const ClassOptionDefinition &definition);
         void unselectClassOption(CharacterClassType type, const ClassOptionDefinition &definition);
 
+        void setPortrait(CharacterImage image);
+        void clearPortrait();
+        const std::optional<CharacterImage> &portrait() const;
+        void setToken(CharacterImage image);
+        void clearToken();
+        const std::optional<CharacterImage> &token() const;
         void setNotes(std::string notes);
         void setName(std::string_view name);
         void setPlayerName(std::string_view playerName);
@@ -216,6 +222,8 @@ namespace golarion
         Enhancements enhancements_;
         Race race_;
         Classes classes_;
+        std::optional<CharacterImage> portrait_;
+        std::optional<CharacterImage> token_;
         std::string notes_;
     };
 }

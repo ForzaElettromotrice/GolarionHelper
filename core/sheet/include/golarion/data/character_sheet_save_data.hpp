@@ -1,5 +1,6 @@
 #pragma once
 #include "golarion/character/feat_definition.hpp"
+#include "golarion/character/character_image.hpp"
 #include "golarion/character/spell_definition.hpp"
 #include "golarion/equipment/item.hpp"
 #include "golarion/data/enhancements_data.hpp"
@@ -18,6 +19,7 @@
 #include "golarion/data/race_save_data.hpp"
 #include "golarion/data/skills_save_data.hpp"
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -25,7 +27,7 @@ namespace golarion
 {
     struct CharacterSheetSaveData
     {
-        static constexpr int CurrentFormatVersion = 43;
+        static constexpr int CurrentFormatVersion = 44;
         int formatVersion = CurrentFormatVersion;
         CharacterIdentitySaveData identity;
         RaceSaveData race;
@@ -44,6 +46,8 @@ namespace golarion
         std::vector<ItemDefinition> customItemDefinitions;
         std::vector<SpellDefinition> customSpellDefinitions;
         std::vector<FeatDefinition> customFeatDefinitions;
+        std::optional<CharacterImage> portrait;
+        std::optional<CharacterImage> token;
         std::string notes;
     };
 }

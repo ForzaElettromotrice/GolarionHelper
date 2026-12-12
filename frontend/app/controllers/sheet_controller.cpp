@@ -14,6 +14,8 @@
 
 #include <QDir>
 #include <QFile>
+#include <QBuffer>
+#include <QImageReader>
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QSaveFile>
@@ -874,6 +876,22 @@ SheetController::~SheetController()
 }
 
 QVariantMap SheetController::identity() const { return identity_; }
+static QString imageSource(const std::optional<golarion::CharacterImage> &image)
+{
+    if (!image) return {};
+    const char *type = image->format == golarion::CharacterImageFormat::Png ? "png" :
+                       image->format == golarion::CharacterImageFormat::Jpeg ? "jpeg" : "webp";
+    const auto bytes = QByteArray::fromRawData(reinterpret_cast<const char *>(image->bytes.data()), image->bytes.size());
+    return QStringLiteral("data:image/%1;base64,%2").arg(QLatin1String(type), QString::fromLatin1(bytes.toBase64()));
+}
+QString SheetController::portraitSource() const
+{
+    return sessionReplica_ ? imageSource(sessionReplica_->portrait()) : sheet_ ? imageSource(sheet_->portrait()) : QString{};
+}
+QString SheetController::tokenSource() const
+{
+    return sessionReplica_ ? imageSource(sessionReplica_->token()) : sheet_ ? imageSource(sheet_->token()) : QString{};
+}
 QVariantMap SheetController::home() const
 {
     auto result = abilityScores_;
@@ -1329,6 +1347,50 @@ void SheetController::setCustomClassSkill(int skillType, bool enabled)
         if (enabled) target.addCustomClassSkill(type);
         else target.removeCustomClassSkill(type);
     }, tr("Impossibile modificare l’abilità di classe."));
+}
+
+void SheetController::setIdentityImage(bool token, const QUrl &url)
+{
+    if (!sheet_ && !sessionWritable_) return;
+    QFile file(url.toLocalFile());
+    if (!url.isLocalFile() || !file.open(QIODevice::ReadOnly)) { setErrorMessage(tr("Impossibile aprire l’immagine.")); return; }
+    QImageReader reader(&file);
+    reader.setDecideFormatFromContent(true);
+    const auto format = reader.format().toLower();
+    using Format = golarion::CharacterImageFormat;
+    if (format != "png" && format != "jpeg" && format != "webp") {
+        setErrorMessage(tr("Scegli un’immagine PNG, JPEG o WebP.")); return;
+    }
+    reader.setAutoTransform(true);
+    auto size = reader.size();
+    constexpr int maxSide = 1024;
+    if (size.width() > maxSide || size.height() > maxSide) reader.setScaledSize(size.scaled(maxSide, maxSide, Qt::KeepAspectRatio));
+    auto decoded = reader.read();
+    if (decoded.isNull()) { setErrorMessage(tr("L’immagine non è leggibile.")); return; }
+    constexpr int budget = 512 * 1024;
+    auto type = format == "png" ? Format::Png : format == "jpeg" ? Format::Jpeg : Format::WebP;
+    QByteArray bytes;
+    if (file.size() <= budget && file.seek(0)) bytes = file.readAll();
+    else {
+        // Keep both images small enough to leave room for the rest of an online sheet.
+        type = decoded.hasAlphaChannel() ? Format::Png : Format::Jpeg;
+        do {
+            bytes.clear();
+            QBuffer output(&bytes);
+            output.open(QIODevice::WriteOnly);
+            if (!decoded.save(&output, type == Format::Png ? "PNG" : "JPEG")) { setErrorMessage(tr("Impossibile preparare l’immagine.")); return; }
+            if (bytes.size() > budget) decoded = decoded.scaled(std::max(1, decoded.width()/2), std::max(1, decoded.height()/2), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        } while (bytes.size() > budget);
+    }
+    golarion::CharacterImage image{type, {bytes.begin(), bytes.end()}};
+    applySheetChange([&](auto &target) { if (token) target.setToken(image); else target.setPortrait(image); }, tr("Impossibile impostare l’immagine."));
+    if (sheet_) { if (token) Q_EMIT tokenChanged(); else Q_EMIT portraitChanged(); }
+}
+
+void SheetController::clearIdentityImage(bool token)
+{
+    applySheetChange([&](auto &target) { if (token) target.clearToken(); else target.clearPortrait(); }, tr("Impossibile rimuovere l’immagine."));
+    if (sheet_) { if (token) Q_EMIT tokenChanged(); else Q_EMIT portraitChanged(); }
 }
 
 void SheetController::setIdentityField(const QString &field, const QVariant &value)
@@ -1956,6 +2018,7 @@ void SheetController::removeConditions(const QStringList &ids)
 
 void SheetController::publish(bool save, QString error)
 {
+    if (!save) { Q_EMIT portraitChanged(); Q_EMIT tokenChanged(); }
     if (save) queueCurrentSheetSave();
     auto next = std::make_unique<PublishedInputs>(PublishedInputs{std::make_shared<const golarion::CharacterSheetView>(sheet_->toView()), sheet_->pendingChoices(),
         sheet_->modifierResourceNames(), sheet_->contributionResourceNames(), sheet_->expressionTargetNames()});
@@ -1968,7 +2031,11 @@ void SheetController::presentSessionSheet(std::shared_ptr<const golarion::play::
     if (!classCatalog_) classCatalog_ = &golarion::ClassDefinitionManager::instance();
     if (sessionWritable_ != writable) { sessionWritable_ = writable; Q_EMIT sessionWritableChanged(); }
     if (sessionReplica_ == replica) return;
+    const bool newPortrait = !sessionReplica_ || sessionReplica_->portrait() != replica->portrait();
+    const bool newToken = !sessionReplica_ || sessionReplica_->token() != replica->token();
     sessionReplica_ = std::move(replica);
+    if (newPortrait) Q_EMIT portraitChanged();
+    if (newToken) Q_EMIT tokenChanged();
     publishInputs(std::make_unique<PublishedInputs>(PublishedInputs{sessionReplica_->view, sessionReplica_->pending,
         sessionReplica_->modifierResources, sessionReplica_->contributionResources, sessionReplica_->expressionTargets}), {});
 }
