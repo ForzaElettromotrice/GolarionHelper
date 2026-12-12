@@ -1,0 +1,83 @@
+{
+  "id": "slayingSprint",
+  "name": "Sprint di slaying",
+  "description": "Con i piedi veloci e l'intento mortale, finisci il tuo obiettivo prima che qualcuno veda la tua lama.\n\nPuoi muoverti fino alla metà della tua velocità invece di fare un passo di 5 piedi quando intraprendi un'azione a tutto tondo per eseguire un colpo di grazia. Eseguire un colpo di grazia non provoca attacchi di opportunità.\n\nPuoi usare questo talento solo quando impugna un'arma leggera o con una sola mano.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    },
+    {
+      "description": "Attacco Rapido",
+      "feat": {
+        "id": "springAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +13",
+      "expression": "@bab >= 13"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Slaying Sprint",
+    "summary": "Con i piedi veloci e l'intento mortale, finisci il tuo obiettivo prima che qualcuno veda la tua lama.",
+    "sourceSummary": "With swift feet and deadly intent, you finish off your target before anyone sees your blade.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Rapido",
+            "sourceText": "Spring Attack",
+            "featId": "springAttack"
+          },
+          {
+            "text": ", bonus di attacco base +13.",
+            "sourceText": ", base attack bonus +13."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi muoverti fino alla metà della tua velocità invece di fare un passo di 5 piedi quando intraprendi un'azione a tutto tondo per eseguire un colpo di grazia. Eseguire un colpo di grazia non provoca attacchi di opportunità.\n\nPuoi usare questo talento solo quando impugna un'arma leggera o con una sola mano.",
+    "sourceDescription": "You can move up to half your speed instead of taking a 5-foot step when taking a full-round action to perform a coup de grace. Performing a coup de grace does not provoke attacks of opportunity.\n\nYou can use this feat only when wielding a light or one-handed weapon."
+  }
+}

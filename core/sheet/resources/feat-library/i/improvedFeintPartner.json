@@ -40,5 +40,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Raggirare 1 grado Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Feint Partner",
+    "summary": "La conoscenza dei trucchi e delle tecniche dei tuoi compagni ti consente di sfruttare ancora di più le finzioni dei tuoi alleati.",
+    "sourceSummary": "Knowledge of your companions' tricks and techniques allow you to take even greater advantage of your allies' feints.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Bluff 1 rango, ",
+            "sourceText": "Bluff 1 rank, "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Finta del Compagno",
+            "sourceText": "Feint Partner",
+            "featId": "feintPartner"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un alleato che ha anche questo talento finge con successo contro un avversario, quell'avversario provoca un attacco di opportunità da parte tua.",
+    "sourceDescription": "Whenever an ally who also has this feat successfully feints against an opponent, that opponent provokes an attack of opportunity from you."
+  }
 }

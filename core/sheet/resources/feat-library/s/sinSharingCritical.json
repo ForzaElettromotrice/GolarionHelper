@@ -1,0 +1,54 @@
+{
+  "id": "sinSharingCritical",
+  "name": "Sin-Sharing critico",
+  "description": "La tua attenzione odiosa a volte può diffondere la tua stessa sfortuna ad altri in combattimento.\n\nOgni volta che confermi un colpo critico contro un avversario, puoi scegliere un singolo effetto maledizione che attualmente ti influenza per influenzare anche il bersaglio. L'obiettivo può negare questo effetto magico con un successo Will save (CD = 10 + il tuo bonus di attacco base). Se sei attualmente affetto da più maledizioni, scegli quale influenza il bersaglio. Questa maledizione trasferita colpisce il bersaglio esattamente come ti colpisce, tranne che dura 1d4 minuti o la durata rimanente della maledizione che ti colpisce, a seconda di quale sia inferiore. Se il bersaglio riesce a salvare il proprio Will, o se non si soffre di effetti malefici, il bersaglio invece tira due volte sul suo prossimo controllo di abilità, lancio di attacco, tiro salvezza o controllo di abilità e prende il risultato meno favorevole. Questo è un effetto maledizione.\n\nSpeciale:\n\nPuoi applicare gli effetti di una sola impresa critica a un determinato colpo critico a meno che tu non abbia la Maestria Critica.",
+  "types": [
+    "combat",
+    "critical"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Critico Focalizzato",
+      "feat": {
+        "id": "criticalFocus"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +13",
+      "expression": "@bab >= 13"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sin-Sharing Critical",
+    "summary": "La tua attenzione odiosa a volte può diffondere la tua stessa sfortuna ad altri in combattimento.",
+    "sourceSummary": "Your hateful focus can sometimes spread your own misfortune to others in combat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", bonus di attacco base +13.",
+            "sourceText": ", base attack bonus +13."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che confermi un colpo critico contro un avversario, puoi scegliere un singolo effetto maledizione che attualmente ti influenza per influenzare anche il bersaglio. L'obiettivo può negare questo effetto magico con un successo Will save (CD = 10 + il tuo bonus di attacco base). Se sei attualmente affetto da più maledizioni, scegli quale influenza il bersaglio. Questa maledizione trasferita colpisce il bersaglio esattamente come ti colpisce, tranne che dura 1d4 minuti o la durata rimanente della maledizione che ti colpisce, a seconda di quale sia inferiore. Se il bersaglio riesce a salvare il proprio Will, o se non si soffre di effetti malefici, il bersaglio invece tira due volte sul suo prossima prova di abilità, lancio di attacco, tiro salvezza o prova di abilità e prende il risultato meno favorevole. Questo è un effetto maledizione.\n\nSpeciale:\n\nPuoi applicare gli effetti di un solo talento critica a un determinato colpo critico a meno che tu non abbia la Maestria Critica.",
+    "sourceDescription": "Whenever you confirm a critical hit against an opponent, you can choose a single curse effect currently affecting you to also affect the target. The target can negate this magical effect with a successful Will save (DC = 10 + your base attack bonus). If you are currently affected by multiple curses, you choose which one affects the target. This transferred curse affects the target exactly as it affects you, except that it lasts 1d4 minutes or the remaining duration of the curse affecting you, whichever is less. If the target succeeds at its Will save, or if you are not suffering from any curse effects, the target instead rolls twice on its next ability check, attack roll, saving throw, or skill check and takes the less favorable result. This is a curse effect.\n\nSpecial:\n\nYou can apply the effects of only one critical feat to a given critical hit unless you have Critical Mastery."
+  }
+}

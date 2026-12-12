@@ -1,0 +1,94 @@
+{
+  "id": "fling",
+  "name": "Scagliare",
+  "description": "Puoi lanciare nemici in difficoltà a breve distanza, trasformandoli in missili di fortuna contro i loro alleati.\n\nOgni volta che si lotta con successo con un avversario utilizzando l'impresa Snatch e Drop, è invece possibile lanciare la vittima su un altro bersaglio. Puoi lanciare una creatura di 10 piedi, più altri 5 piedi per ogni categoria di dimensioni con cui è più piccola di te. Per colpire un altro bersaglio, effettuare un attacco touch a distanza. Se si colpisce, l'attacco infligge danni sia alla creatura che al suo bersaglio. Questo danno è uguale a quello di un attacco slam di una creatura di due dimensioni più grande della creatura che viene lanciata più il modificatore di Forza. La creatura fluttuante atterra incentrata nella piazza adiacente più vicina al bersaglio, e l'obiettivo deve avere successo a un tiro di risparmio riflesso (CD = 10 + danni trattati) o anche cadere incline nella propria piazza. Non puoi usare questo talento se il peso della creatura che intendi lanciare supera la quantità che puoi trasportare come carico pesante.\n\nSpeciale:\n\nMentre questo talento è principalmente presa da strix, altre creature con ali naturali possono anche prenderli a discrezione del GM.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Attacco in Volo",
+      "feat": {
+        "id": "flybyAttack"
+      }
+    },
+    {
+      "description": "Ali potenti",
+      "feat": {
+        "id": "powerfulWings"
+      }
+    },
+    {
+      "description": "Snatch e goccia",
+      "feat": {
+        "id": "snatchAndDrop"
+      }
+    },
+    {
+      "description": "Lanciare Oggetti",
+      "feat": {
+        "id": "throwAnything"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Fling",
+    "summary": "Puoi lanciare nemici in difficoltà a breve distanza, trasformandoli in missili di fortuna contro i loro alleati.",
+    "sourceSummary": "You can throw grappled enemies a short distance, turning them into makeshift missiles against their allies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco in Volo",
+            "sourceText": "Flyby Attack",
+            "featId": "flybyAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ali potenti",
+            "sourceText": "Powerful Wings",
+            "featId": "powerfulWings"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Snatch e goccia",
+            "sourceText": "Snatch and Drop",
+            "featId": "snatchAndDrop"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lanciare Oggetti",
+            "sourceText": "Throw Anything",
+            "featId": "throwAnything"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si lotta con successo con un avversario utilizzando l'impresa Snatch e Drop, è invece possibile lanciare la vittima su un altro bersaglio. Puoi lanciare una creatura di 10 piedi, più altri 5 piedi per ogni categoria di dimensioni con cui è più piccola di te. Per colpire un altro bersaglio, effettuare un attacco touch a distanza. Se si colpisce, l'attacco infligge danni sia alla creatura che al suo bersaglio. Questo danno è uguale a quello di un attacco slam di una creatura di due dimensioni più grande della creatura che viene lanciata più il modificatore di Forza. La creatura fluttuante atterra incentrata nella piazza adiacente più vicina al bersaglio, e l'obiettivo deve avere successo a un tiro salvezza sui Riflessi (CD = 10 + danni trattati) o anche cadere incline nella propria piazza. Non puoi usare questo talento se il peso della creatura che intendi lanciare supera la quantità che puoi trasportare come carico pesante.\n\nSpeciale:\n\nMentre questo talento è principalmente presa da strix, altre creature con ali naturali possono anche prenderli a discrezione del GM.",
+    "sourceDescription": "Whenever you successfully grapple an opponent using the Snatch and Drop feat, you can instead fling your victim at another target. You can throw a creature 10 feet, plus an additional 5 feet for every size category by which it is smaller than you. To strike another target, make a ranged touch attack. If you hit, the attack deals damage to both the creature flung and its intended target. This damage is equal to that of a slam attack of a creature two sizes larger than the creature being flung plus your Strength modifier. The flung creature lands prone in the nearest adjacent square to the target, and the target must succeed at a Reflex saving throw (DC = 10 + damage dealt) or also fall prone in its own square. You can't use this feat if the weight of the creature you intend to fling exceeds the amount you can carry as a heavy load.\n\nSpecial:\n\nWhile this feat is primarily taken by strix, other creatures with natural wings can also take them at the GM's discretion."
+  }
+}

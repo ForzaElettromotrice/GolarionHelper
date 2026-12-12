@@ -26,5 +26,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incantesimi Focalizzati (Ammaliamento); Prerequisito da verificare manualmente: Conoscenze (dungeon) 6 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Coaxing Spell",
+    "summary": "I tuoi incantesimi e incantesimi raggiungono le menti anche dei più umili abitanti del dungeon.",
+    "sourceSummary": "Your charms and enchantments reach the minds of even the lowliest dungeon denizens.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Metamagia",
+        "sourceDescription": "Metamagic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (incanto), Conoscenza (dungeoneering) 6 gradi.",
+            "sourceText": " (enchantment), Knowledge (dungeoneering) 6 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Questo talento funziona solo con effetti che influenzano la mente. Un incantesimo di persuasione colpisce trasfusioni e parassiti senza cervello come se non fossero senza mente, ma non ha alcun effetto su altri tipi di creature. Un incantesimo di persuasione usa uno slot di incantesimo 2 livelli superiori al livello effettivo dell'incantesimo.",
+    "sourceDescription": "This feat only works with mind-affecting effects. A coaxing spell affects mindless oozes and vermin as if they weren't mindless, but has no effect on other creature types. A coaxing spell uses a spell slot 2 levels higher than the spell's actual level."
+  }
 }

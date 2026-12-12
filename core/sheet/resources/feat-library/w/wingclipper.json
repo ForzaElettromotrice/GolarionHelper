@@ -1,0 +1,42 @@
+{
+  "id": "wingclipper",
+  "name": "Tarpare le ali",
+  "description": "I tuoi attacchi possono impedire agli avversari alati di volare.\n\nOgni volta che confermi un colpo critico contro un avversario che usa le ali per volare, puoi rinunciare al danno critico extra per evitare invece di volare per un numero di round pari al doppio del moltiplicatore critico del tuo attacco. Gli avversari che volano al momento dell'effetto critico devono riuscire a un controllo CD 20 Fly per evitare di subire danni.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Bonus di attacco base +9",
+      "expression": "@bab >= 9"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Wingclipper",
+    "summary": "I tuoi attacchi possono impedire agli avversari alati di volare.",
+    "sourceSummary": "Your attacks can prevent winged opponents from flying.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "bonus di attacco base +9.",
+            "sourceText": "Base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che confermi un colpo critico contro un avversario che usa le ali per volare, puoi rinunciare al danno critico extra per evitare invece di volare per un numero di round pari al doppio del moltiplicatore critico del tuo attacco. Gli avversari che volano al momento dell'effetto critico devono riuscire a un controllo CD 20 Fly per evitare di subire danni.",
+    "sourceDescription": "Whenever you confirm a critical hit against an opponent that uses wings to fly, you can forgo the extra critical damage to instead prevent it from flying for a number of rounds equal to twice the critical multiplier of your attack. Opponents that are flying at the time of the critical effect must succeed at a DC 20 Fly check to avoid taking falling damage."
+  }
+}

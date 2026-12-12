@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dreadful Carnage",
+    "summary": "Slaying un nemico demoralizza i tuoi altri nemici vicini.",
+    "sourceSummary": "Slaying an enemy demoralizes your other nearby foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15, ",
+            "sourceText": "Str 15, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Furia Focalizzata",
+            "sourceText": "Furious Focus",
+            "featId": "furiousFocus"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si riduce un nemico a 0 o meno punti ferita, è possibile effettuare una prova di Intimidire per demoralizzare tutti i nemici entro 30 piedi come azione gratuita. I nemici che non possono vedere sia te che il nemico che hai ridotto a 0 o meno punti ferita non sono influenzati.",
+    "sourceDescription": "Whenever you reduce an enemy to 0 or fewer hit points, you can make an Intimidate check to demoralize all enemies within 30 feet as a free action. Enemies that cannot see both you and the enemy you reduced to 0 or fewer hit points are unaffected."
+  }
 }

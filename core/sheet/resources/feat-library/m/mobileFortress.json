@@ -1,0 +1,91 @@
+{
+  "id": "mobileFortress",
+  "name": "Fortezza mobile",
+  "description": "Usa il tuo scudo per difendere te stesso o un alleato in un momento.\n\nDurante l'utilizzo di uno scudo a torre, si aggiunge metà del bonus dello scudo alla CA (incluso il suo bonus di potenziamento) al tocco CA e si prende solo una penalità -1 sui tiri per colpire a causa dell'ingombro dello scudo. Durante l'utilizzo di Mobile Bulwark Style, ogni volta che si utilizza uno scudo a torre per ottenere la copertura totale, si concede anche qualsiasi copertura totale alleato adiacente contro gli attacchi che passano attraverso il bordo selezionato del tuo spazio.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 15",
+      "expression": "@str >= 15"
+    },
+    {
+      "description": "Stile Bulwark mobile",
+      "feat": {
+        "id": "mobileBulwarkStyle"
+      }
+    },
+    {
+      "description": "Scudo Focalizzato",
+      "feat": {
+        "id": "shieldFocus"
+      }
+    },
+    {
+      "description": "Competenza negli Scudi Torre",
+      "feat": {
+        "id": "towerShieldProficiency"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mobile Fortress",
+    "summary": "Usa il tuo scudo per difendere te stesso o un alleato in un momento.",
+    "sourceSummary": "You use your tower shield to defend yourself or an ally at a moment's notice.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15, ",
+            "sourceText": "Str 15, "
+          },
+          {
+            "text": "Stile Bulwark mobile",
+            "sourceText": "Mobile Bulwark Style",
+            "featId": "mobileBulwarkStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza negli Scudi Torre",
+            "sourceText": "Tower Shield Proficiency",
+            "featId": "towerShieldProficiency"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di uno scudo a torre, si aggiunge metà del bonus dello scudo alla CA (incluso il suo bonus di potenziamento) al tocco CA e si prende solo una penalità -1 sui tiri per colpire a causa dell'ingombro dello scudo. Durante l'utilizzo di Mobile Bulwark Style, ogni volta che si utilizza uno scudo a torre per ottenere la copertura totale, si concede anche qualsiasi copertura totale alleato adiacente contro gli attacchi che passano attraverso il bordo selezionato del tuo spazio.",
+    "sourceDescription": "While using a tower shield, you add half of the shield's bonus to AC (including its enhancement bonus) to your touch AC and take only a -1 penalty on attack rolls because of the shield's encumbrance. While using Mobile Bulwark Style, whenever you would use a tower shield to gain total cover, you also grant any adjacent ally total cover against attacks passing through the selected edge of your space."
+  }
+}

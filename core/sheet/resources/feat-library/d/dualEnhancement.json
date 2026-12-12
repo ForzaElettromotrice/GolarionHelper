@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Combattere con Due Armi; privilegio di classe Arma Consacrata o Legame Divino (arma). Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dual Enhancement",
+    "summary": "È possibile potenziare due armi, o entrambe le estremità di una doppia arma, con un solo atto.",
+    "sourceSummary": "You can enhance two weapons, or both ends of a double weapon, with a single act.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": "; Il legame divino (arma) o la classe delle armi sacre.",
+            "sourceText": "; divine bond (weapon) or sacred weapon class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi il legame divino o l'arma sacra per migliorare la tua arma, puoi scegliere di potenziare due armi o entrambe le estremità di una doppia arma. Tutte le armi colpite devono essere in mano o comunque impugnate. Qualsiasi bonus di potenziamento aggiunto a una delle tue armi viene aggiunto automaticamente, ma le abilità speciali dell'arma devono essere contabilizzate separatamente. Ad esempio, se puoi aumentare fino all'equivalente di un bonus +2, potresti dare a entrambe le tue armi un bonus aggiuntivo di +1 e applicare l'acuta abilità dell'arma speciale a una di quelle armi.",
+    "sourceDescription": "When you use divine bond or sacred weapon to improve your weapon, you can choose to enhance two weapons or both ends of a double weapon. All weapons affected must be in hand or otherwise wielded. Any enhancement bonus you add to one of your weapons gets added to both automatically, but weapon special abilities must be accounted for separately. For example, if you can enhance up to the equivalent of a +2 bonus, you could give both your weapons an additional +1 bonus and apply the keen special weapon ability to one of those weapons."
+  }
 }

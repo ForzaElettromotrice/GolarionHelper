@@ -1,0 +1,72 @@
+{
+  "id": "sensoryControl",
+  "name": "Controllo sensoriale",
+  "description": "La meditazione concentra i tuoi poteri di osservazione.\n\nPer 24 ore dopo aver meditato, si ottiene visione e profumo a bassa luminosità, secondo le abilità universali dei mostri. Se hai già una visione in condizioni di scarsa illuminazione, acquisisci la capacità di vedere tre volte più lontano di un essere umano in condizioni di scarsa luminosità per 24 ore. Se hai già un profumo, la gamma in cui si rilevano gli odori utilizzando il doppio profumo per 24 ore (60 piedi normalmente, 30 piedi controvento e 120 piedi sottovento).\n\nSpeciale:\n\nUn monaco con questo talento può selezionare Migliorato Blind-Fight come un'impresa bonus che inizia al 6° livello, e Maggiore Blind-Fight come un'impresa bonus che inizia al 10° livello. Non ha bisogno di soddisfare i prerequisiti di quelle imprese.",
+  "types": [
+    "meditation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 15",
+      "expression": "@wis >= 15"
+    },
+    {
+      "description": "Combattere alla Cieca",
+      "feat": {
+        "id": "blindFight"
+      }
+    },
+    {
+      "description": "Maestro di Meditazione",
+      "feat": {
+        "id": "meditationMaster"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sensory Control",
+    "summary": "La meditazione concentra i tuoi poteri di osservazione.",
+    "sourceSummary": "Meditation focuses your powers of observation.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Meditazione",
+        "sourceDescription": "Meditation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Combattere alla Cieca",
+            "sourceText": "Blind-Fight",
+            "featId": "blindFight"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestro di Meditazione",
+            "sourceText": "Meditation Master",
+            "featId": "meditationMaster"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Per 24 ore dopo aver meditato, si ottiene visione e profumo a bassa luminosità, secondo le abilità universali dei mostri. Se hai già una visione in condizioni di scarsa illuminazione, acquisisci la capacità di vedere tre volte più lontano di un essere umano in condizioni di scarsa luminosità per 24 ore. Se hai già un profumo, la gamma in cui si rilevano gli odori utilizzando il doppio profumo per 24 ore (60 piedi normalmente, 30 piedi controvento e 120 piedi sottovento).\n\nSpeciale:\n\nUn monaco con questo talento può selezionare Migliorato Blind-Fight come un'impresa bonus che inizia al 6° livello, e Maggiore Blind-Fight come un'impresa bonus che inizia al 10° livello. Non ha bisogno di soddisfare i prerequisiti di quelle imprese.",
+    "sourceDescription": "For 24 hours after you meditate, you gain low-light vision and scent, as per the universal monster abilities. If you already have low-light vision, you gain the ability to see three times as far as a human in conditions of dim light for 24 hours. If you already have scent, the range at which you detect smells using scent doubles for 24 hours (60 feet normally, 30 feet upwind, and 120 feet downwind).\n\nSpecial:\n\nA monk with this feat can select Improved Blind-Fight as a bonus feat beginning at 6th level, and Greater Blind-Fight as a bonus feat beginning at 10th level. He doesn't need to meet the prerequisites of those feats."
+  }
+}

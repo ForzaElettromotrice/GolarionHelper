@@ -44,5 +44,73 @@
       "message": "Verificare e applicare manualmente le regole di Parola del Caos: https://golarion.altervista.org/wiki/Incantesimi/Parola_del_Caos Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Word of Chaos",
+    "description": "Qualsiasi creatura non caotica nell'area di una parola di caos subisce i seguenti effetti negativi, a seconda della loro MH.\n\n| DV | Effetto |\n| --- | --- |\n| Uguale al livello dell’incantatore | Assordato |\n| Fino al livello dell’incantatore - 1 | Stordito, assordato |\n| Fino al livello dell’incantatore - 5 | Confuso, stordito, assordato |\n| Fino al livello dell’incantatore - 10 | Ucciso, confuso, stordito, assordato |\n\nGli effetti sono cumulativi e simultanei. Un tiro salvezza sulla Volontà riduce o elimina questi effetti. Le creature colpite da più effetti fanno solo un tiri salvezzao e applicano il risultato a tutti gli effetti.\n\nSorpreso: la creatura è assordante per 1d4 round. Salva negazioni.\n\nSbalordito: la creatura rimane stordita per 1 round. Salva negazioni.\n\nConfuso: la creatura viene confusa per 1d10 minuti. Questo è un effetto incantatore che colpisce la mente. Save riduce l'effetto confuso a 1 round.\n\nUcciso: le creature viventi muoiono. Le creature non morte vengono distrutte. Salva negazioni. Se il tiri salvezzao ha esito positivo, la creatura subisce invece 3d6 danni + 1 punto per livello dell’incantatore (massimo +25).\n\nInoltre, se siete sul vostro piano di casa quando lanciate questo incantesimo, le creature extraplanari non caotiche all'interno dell'area vengono immediatamente bandite sui loro piani di casa. Le creature così bandite non possono tornare per almeno 24 ore. Questo effetto avviene indipendentemente dal fatto che le creature sentano la parola del caos o meno. L'effetto bandimento consente a un tiro salvezza sulla Volontà (a una penalità di -4) di negare.\n\nLe creature il cui DV supera il livello dell’incantatore non sono influenzate dalla parola caos.",
+    "sourceDescription": "Any nonchaotic creature within the area of a word of chaos spell suffers the following ill effects, depending on their HD.\n\n| HD | Effect |\n| --- | --- |\n| Equal to caster level | Deafened |\n| Up to caster level - 1 | Stunned, deafened |\n| Up to caster level - 5 | Confused, stunned, deafened |\n| Up to caster level - 10 | Killed, confused, stunned, deafened |\n\nThe effects are cumulative and concurrent. A successful Will save reduces or eliminates these effects. Creatures affected by multiple effects make only one save and apply the result to all the effects.\n\nDeafened: The creature is deafened for 1d4 rounds. Save negates.\n\nStunned: The creature is stunned for 1 round. Save negates.\n\nConfused: The creature is confused for 1d10 minutes. This is a mind-affecting enchantment effect. Save reduces the confused effect to 1 round.\n\nKilled: Living creatures die. Undead creatures are destroyed. Save negates. If the save is successful, the creature instead takes 3d6 points of damage + 1 point per caster level (maximum +25).\n\nFurthermore, if you are on your home plane when you cast this spell, nonchaotic extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the word of chaos or not. The banishment effect allows a Will save (at a -4 penalty) to negate.\n\nCreatures whose HD exceed your caster level are unaffected by word of chaos.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Invocazione [caotico, sonoro]",
+        "sourceDescription": "Evocation [chaotic, sonic]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Chierico 7, Inquisitore 6, Oracolo 7",
+        "sourceDescription": "Cleric 7, Inquisitor 6, Oracle 7"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Caos 7",
+        "sourceDescription": "Chaos 7"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V",
+        "sourceDescription": "V"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "12 m",
+        "sourceDescription": "40 ft."
+      },
+      {
+        "name": "Area",
+        "sourceName": "Area",
+        "description": "creature non caotiche entro una propagazione del raggio di 12 m centrata su di sé",
+        "sourceDescription": "nonchaotic creatures in a 40-ft. radius spread centered on you"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "1 minuto/livello",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "nessuno o Volontà nega; vedi testo",
+        "sourceDescription": "none or Will negates; see text"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì",
+        "sourceDescription": "yes"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

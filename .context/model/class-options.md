@@ -1,6 +1,12 @@
 # Class Feature Option Catalogs
 
-Read when changing options of the 44 playable classes. Source review now covers all 44; supported finite selections are attached, while explicitly manual/delegated families remain documented rather than being misrepresented as automated. Rules and discovery use Golarion only. Existing class/runtime boundaries are in [classes.md](classes.md) and [class-catalog.md](class-catalog.md).
+Read when changing options of the 44 playable classes. Source review now covers all 44; supported finite selections are attached, while explicitly manual/delegated families remain documented rather than being misrepresented as automated. The original choice lists used Golarion. Current Wiki descriptions use the local Pathfinder datasets. Existing class/runtime boundaries are in [classes.md](classes.md) and [class-catalog.md](class-catalog.md).
+
+## Wiki descriptions
+
+All 85 official groups contain Italian descriptions and English reference text for their 2,617 option rows. These totals count inherited choices at each tier. The sources are the local PF Data 1e class chapters, class ability records and tables in `pf-data-1e-json.zip`, and the corresponding class, supplement and Pathfinder Unchained chapters in `open-reference.zip`. For choices such as a weapon, maneuver or terrain, the reference is the rule granting the choice. Familiars use the master-benefit table, and patrons list the spells at each witch level. The Italian text includes assisted translations. The raw option document retains the optional string `sourceDescription` for the Wiki and editor. Character advancement continues to use the option progression.
+
+The November source reports track the origins of the Italian choice lists, prerequisites and manual effects. They do not establish the source of the new Wiki descriptions or certify that every option in both reference archives is playable. See [race coverage](race-source-coverage.md), [feat coverage](feat-catalog.md#wiki-coverage) and the [frontend article inventory](../frontend.md) for the other Wiki sections.
 
 ## Runtime Input Contract
 
@@ -33,7 +39,7 @@ Each shared option set is a single object in `core/sheet/resources/class-library
 
 ## Source and Modeling Policy
 
-- Discover each class's real choice families from its Golarion page, linked rules pages and setting-class pages. Do not treat every heading as a selectable option: tables, containers, automatic powers, examples and feat catalogs can be different systems.
+- Author option text from PF Data 1e and Open Reference. Use the Italian and English wikis to audit coverage and distinguish similarly named selections. Do not treat every heading as a selectable option: tables, containers, automatic powers, examples and feat catalogs can be different systems.
 - Attach mandatory permanent choices with `blocksAdvancement: true`; daily, optional, swap/recovery choices do not block advancement. A whole family selected once must not be attached to every later automatic upgrade. Recurring acquisitions get distinct owning acquisition IDs, using the actual source cadence.
 - Preserve existing caster IDs, slot/repertoire groups and original static effects. Restricted domain/school/spirit spells must not become unrestricted slots or fake known spells; class-local spell levels and eligibility are existing documented gaps. Add only supported reversible effects with source-correct scope.
 - Current `ClassChoiceDefinition` does not enforce option prerequisites, once-only use across recurring acquisitions, domain/subdomain exclusions, conditional pools or simultaneous/family limitations. These remain explicitly manual, with source text summarized in option descriptions/reminders. Do not claim validation. For repeated restricted families, keep potentially duplicating benefits manual rather than automatically stacking a once-only benefit from repeated invalid selections.

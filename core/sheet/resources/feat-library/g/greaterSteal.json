@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Steal",
+    "summary": "Hai un talento per strappare oggetti dai tuoi avversari in combattimento.",
+    "sourceSummary": "You have a knack for snatching items from your opponents in combat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Rubare Migliorato",
+            "sourceText": "Improved Steal",
+            "featId": "improvedSteal"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Riceverai un bonus di +2 sui controlli effettuati per rubare un oggetto da un nemico. Questo bonus si accumula con il bonus concesso da Steal migliorato. Se si ruba con successo un oggetto da un nemico durante il combattimento, non si nota il furto fino a dopo il combattimento è finita o se tenta di utilizzare l'oggetto mancante.\n\nNormale:\n\nLe creature notano automaticamente gli oggetti presi da loro attraverso la manovra di combattimento del furto.",
+    "sourceDescription": "You receive a +2 bonus on checks made to steal an item from a foe. This bonus stacks with the bonus granted by Improved Steal. If you successfully steal an item from a foe during combat, it does not notice the theft until after combat is over or if it attempts to use the missing item.\n\nNormal:\n\nCreatures automatically notice items taken from them through the steal combat maneuver."
+  }
 }

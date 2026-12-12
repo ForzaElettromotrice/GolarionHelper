@@ -35,5 +35,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 3 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mounted Onslaught",
+    "summary": "Tu e la tua cavalcatura potete distruggere la linea di un nemico con il vostro assalto inflessibile.",
+    "sourceSummary": "You and your mount can shatter an enemy's line with your unyielding assault.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Travolgere",
+            "sourceText": "Trample",
+            "featId": "trample"
+          },
+          {
+            "text": ", Ride 5 ranghi.",
+            "sourceText": ", Ride 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "A tuo turno, puoi superare più di una creatura. Ogni prova di manovra in combattimento in overrun oltre il primo richiede una penalità cumulativa di -5. Se non riesci a superare un bersaglio, il tuo movimento finisce. La tua cavalcatura può fare solo un singolo attacco di zoccolo contro un bersaglio che viene colpito incline dal tuo overrun (non uno per avversario prono).\n\nNormale:\n\nÈ possibile eseguire solo una manovra di combattimento in eccedenza per round.",
+    "sourceDescription": "On your turn, you can overrun more than one creature. Each overrun combat maneuver check beyond the first takes a cumulative -5 penalty. If you fail to overrun a target, your movement ends. Your mount can make only a single hoof attack against one target that is knocked prone by your overrun (not one per prone opponent).\n\nNormal:\n\nYou can perform only one overrun combat maneuver per round."
+  }
 }

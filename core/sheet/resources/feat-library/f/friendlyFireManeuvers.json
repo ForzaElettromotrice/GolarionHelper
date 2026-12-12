@@ -1,0 +1,65 @@
+{
+  "id": "friendlyFireManeuvers",
+  "name": "Amichevole Fire Maneuvers",
+  "description": "Tu e i tuoi compagni di squadra potete anticipare gli attacchi a distanza degli altri e stare lontani gli uni dagli altri.\n\nGli alleati che hanno anche questo talento non possono fornire una copertura morbida ai nemici, permettendoti di fare attacchi di opportunità contro un nemico anche se quegli alleati ti concedono una copertura morbida contro gli attacchi di quel nemico. Se un alleato che ha anche questo talento lancia un incantesimo che colpisce l'area in cui ti trovi in quanto consente un Tiro Salvezza Riflesso per evitare l'effetto (come la palla di fuoco), ottieni un bonus di schivata +4 su quel Tiro Salvezza.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tiro Ravvicinato",
+      "feat": {
+        "id": "pointBlankShot"
+      }
+    },
+    {
+      "description": "Tiro Preciso",
+      "feat": {
+        "id": "preciseShot"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Friendly Fire Maneuvers",
+    "summary": "Tu e i tuoi compagni di squadra potete anticipare gli attacchi a distanza degli altri e stare lontani gli uni dagli altri.",
+    "sourceSummary": "You and your teammates can anticipate one another's ranged attacks and stay out of each others' way.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Gli alleati che hanno anche questo talento non possono fornire una copertura morbida ai nemici, permettendoti di fare attacchi di opportunità contro un nemico anche se quegli alleati ti concedono una copertura morbida contro gli attacchi di quel nemico. Se un alleato che ha anche questo talento lancia un incantesimo che colpisce l'area in cui ti trovi in quanto consente un Tiro salvezza sui Riflessi per evitare l'effetto (come la palla di fuoco), ottieni un bonus di schivare +4 su quel Tiro salvezza.",
+    "sourceDescription": "Allies who also have this feat cannot provide soft cover to enemies, allowing you to make attacks of opportunity against an enemy even if those allies grant you soft cover against that foe's attacks. If an ally who also has this feat casts a spell that targets the area you are in as it allows a Reflex saving throw to avoid the effect (such as fireball), you gain a +4 dodge bonus on that saving throw."
+  }
+}

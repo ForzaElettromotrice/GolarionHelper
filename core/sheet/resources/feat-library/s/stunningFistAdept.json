@@ -27,5 +27,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Pugno Stordente Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stunning Fist Adept",
+    "summary": "I tuoi colpi di pugno mozzafiato diventano ancora più mortali.",
+    "sourceSummary": "Your Stunning Fist strikes become even deadlier.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Pugno Stordente",
+            "sourceText": "Stunning Fist",
+            "featId": "stunningFist"
+          },
+          {
+            "text": ", bonus di attacco base +3.",
+            "sourceText": ", base attack bonus +3."
+          }
+        ]
+      }
+    ],
+    "description": "Aggiungi +1 alla Classe Difficoltà del tiro salvezza contro i tuoi attacchi Stunning Fist. Questo bonus non si accumula con i talenti che ti concedono bonus alla CD per i tiri salvezza contro i tuoi attacchi Stunning Fist, come Mantis Style.",
+    "sourceDescription": "Add +1 to the saving throw DC against your Stunning Fist attacks. This bonus does not stack with feats that grant you bonuses to the DC for saving throws against your Stunning Fist attacks, such as Mantis Style."
+  }
 }

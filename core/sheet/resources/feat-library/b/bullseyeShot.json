@@ -1,0 +1,68 @@
+{
+  "id": "bullseyeShot",
+  "name": "Colpo di Bullseye",
+  "description": "Rallenta il respiro, calma te stesso e colpisci il bullseye, proprio come sei stato addestrato a fare.\n\nPuoi passare un'azione di movimento per stabilizzare il tuo tiro. Quando lo fai, ottieni un bonus di +4 sul tuo prossimo lancio di attacco a distanza prima della fine del tuo turno.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tiro Ravvicinato",
+      "feat": {
+        "id": "pointBlankShot"
+      }
+    },
+    {
+      "description": "Tiro Preciso",
+      "feat": {
+        "id": "preciseShot"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +5",
+      "expression": "@bab >= 5"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bullseye Shot",
+    "summary": "Rallenta il respiro, calma te stesso e colpisci il bullseye, proprio come sei stato addestrato a fare.",
+    "sourceSummary": "You slow your breath, calm yourself, and hit the bullseye, just as you were trained to do.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ", bonus di attacco base +5.",
+            "sourceText": ", base attack bonus +5."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi passare un'azione di movimento per stabilizzare il tuo tiro. Quando lo fai, ottieni un bonus di +4 sul tuo prossimo lancio di attacco a distanza prima della fine del tuo turno.",
+    "sourceDescription": "You can spend a move action to steady your shot. When you do, you gain a +4 bonus on your next ranged attack roll before the end of your turn."
+  }
+}

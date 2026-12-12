@@ -1,0 +1,46 @@
+{
+  "id": "blockChakras",
+  "name": "Chakra di blocco",
+  "description": "Hai imparato a bloccare i chakra inferiori dei tuoi nemici.\n\nCome azione standard, puoi spendere 1 ki point per fare un singolo attacco disarmato che tenta di bloccare uno dei chakra del bersaglio. Se colpisci il bersaglio e infliggi danni, puoi selezionare la radice, il sacrale o il chakra dell'ombelico, purché tu possa aprire quel chakra da solo. Il bersaglio soffre di un effetto specifico basato sul chakra scelto (vedi sotto), anche se può ridurre questi effetti con un risparmio di forza di successo (CD = 10 + metà del livello del carattere + il modificatore di abilità che si utilizza per calcolare la vostra piscina ki).\n\n- Root: la DR del bersaglio viene ridotta di 10 per 1 minuto. Se il bersaglio ha più forme di DR, si sceglie quale DR è ridotto. Su un salvataggio riuscito, il DR del bersaglio viene invece ridotto di 5 per 1 round.\n\n- Sacro: il bersaglio non può usare nessuna delle sue velocità tranne la sua velocità di terra (o velocità di nuoto per una creatura acquatica) per 1 round, e si muove a metà velocità per 1 minuto. Se stava volando, il bersaglio può tentare un controllo Fly per cadere in sicurezza. Su un salvataggio riuscito, il bersaglio si muove invece a metà velocità per 1 round.\n\n- Navel: Il bersaglio subisce una penalità di -2 ai tiri per colpire e ai tiri di danno e riduce i CD delle sue magie e abilità di 2 per 1 minuto. Su un salvataggio riuscito, la penalità e la riduzione sono dimezzate e durano per 1 round.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Sensitività Parapsichica o livelli in una classe occulta, raffica di rissa o raffica di colpi caratteristica di classe, ki pool. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Block Chakras",
+    "summary": "Hai imparato a bloccare i chakra inferiori dei tuoi nemici.",
+    "sourceSummary": "You've learned how to block the lower chakras of your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sensitività Parapsichica",
+            "sourceText": "Psychic Sensitivity",
+            "featId": "psychicSensitivity"
+          },
+          {
+            "text": " o livelli in una classe occulta, raffica di rissa o raffica di colpi privilegio di classe, ki pool.",
+            "sourceText": " or levels in an occult class, brawler's flurry or flurry of blows class feature, ki pool."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi spendere 1 ki point per fare un singolo attacco disarmato che tenta di bloccare uno dei chakra del bersaglio. Se colpisci il bersaglio e infliggi danni, puoi selezionare la radice, il sacrale o il chakra dell'ombelico, purché tu possa aprire quel chakra da solo. Il bersaglio soffre di un effetto specifico basato sul chakra scelto (vedi sotto), anche se può ridurre questi effetti con un risparmio di forza di successo (CD = 10 + metà del livello del personaggio + il modificatore di abilità che si utilizza per calcolare la vostra piscina ki).\n\n- Root: la RD del bersaglio viene ridotta di 10 per 1 minuto. Se il bersaglio ha più forme di RD, si sceglie quale RD è ridotto. Su un salvataggio riuscito, il RD del bersaglio viene invece ridotto di 5 per 1 round.\n\n- Sacro: il bersaglio non può usare nessuna delle sue velocità tranne la sua velocità di terra (o velocità di nuoto per una creatura acquatica) per 1 round, e si muove a metà velocità per 1 minuto. Se stava volando, il bersaglio può tentare una prova di Volare per cadere in sicurezza. Su un salvataggio riuscito, il bersaglio si muove invece a metà velocità per 1 round.\n\n- Navel: Il bersaglio subisce una penalità di -2 ai tiri per colpire e ai tiri per i danni e riduce i CD delle sue magie e abilità di 2 per 1 minuto. Su un salvataggio riuscito, la penalità e la riduzione sono dimezzate e durano per 1 round.",
+    "sourceDescription": "As a standard action, you can spend 1 ki point to make a single unarmed strike that attempts to block one of the target's chakras. If you hit the target and deal damage, you can select either the root, sacral, or navel chakra, as long as you can open that chakra yourself. The target suffers a specific effect based on the chosen chakra (see below), though it can reduce these effects with a successful Fortitude save (DC = 10 + half your character level + the ability modifier you use to calculate your ki pool).\n\n- Root: The target's DR is reduced by 10 for 1 minute. If the target has multiple forms of DR, you choose which DR is reduced. On a successful save, the target's DR is instead reduced by 5 for 1 round.\n\n- Sacral: The target can't use any of its speeds except its land speed (or swim speed for an aquatic creature) for 1 round, and it moves at half speed for 1 minute. If it was flying, the target can attempt a Fly check to fall safely. On a successful save, the target instead moves at half speed for 1 round.\n\n- Navel: The target takes a -2 penalty on attack rolls and damage rolls, and it reduces the DCs of its spells and abilities by 2 for 1 minute. On a successful save, the penalty and reduction is halved and lasts for 1 round."
+  }
+}

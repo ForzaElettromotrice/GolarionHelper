@@ -1,0 +1,87 @@
+{
+  "id": "bendWithTheWind",
+  "name": "Piegare con il vento",
+  "description": "La meditazione ti consente di regolare la temperatura corporea, la frequenza cardiaca e altri attributi per resistere agli elementi.\n\nPer 24 ore dopo aver meditato, si ottiene resistenza al freddo 5 e resistenza al fuoco 5.",
+  "types": [
+    "meditation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 15",
+      "expression": "@wis >= 15"
+    },
+    {
+      "description": "Controllo del corpo",
+      "feat": {
+        "id": "bodyControl"
+      }
+    },
+    {
+      "description": "Resistenza Fisica",
+      "feat": {
+        "id": "endurance"
+      }
+    },
+    {
+      "description": "Maestro di Meditazione",
+      "feat": {
+        "id": "meditationMaster"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bend with the Wind",
+    "summary": "La meditazione ti consente di regolare la temperatura corporea, la frequenza cardiaca e altri attributi per resistere agli elementi.",
+    "sourceSummary": "Meditation allows you to regulate your body temperature, heart rate, and other attributes to resist the elements.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Meditazione",
+        "sourceDescription": "Meditation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Controllo del corpo",
+            "sourceText": "Body Control",
+            "featId": "bodyControl"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Resistenza Fisica",
+            "sourceText": "Endurance",
+            "featId": "endurance"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestro di Meditazione",
+            "sourceText": "Meditation Master",
+            "featId": "meditationMaster"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Per 24 ore dopo aver meditato, si ottiene resistenza al freddo 5 e resistenza al fuoco 5.",
+    "sourceDescription": "For 24 hours after you meditate, you gain cold resistance 5 and fire resistance 5."
+  }
+}

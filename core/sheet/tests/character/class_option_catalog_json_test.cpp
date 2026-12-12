@@ -30,7 +30,7 @@ int main()
     }])json");
     const Json catalogs = Json::parse(R"json([{
         "optionSets":[
-            {"id":"powers","options":[{"id":"power","name":"Potere","description":"Regola di prova", "progression":[
+            {"id":"powers","options":[{"id":"power","name":"Potere","description":"Regola di prova","sourceDescription":"Power rule","progression":[
                 {"id":"initial","level":1,"effects":[{"id":"notice","type":"reminder","message":"Nota"}]},
                 {"id":"upgrade","level":2,"replaces":["initial"]}
             ]}]},
@@ -61,6 +61,7 @@ int main()
         mutate(data);
         rejects([&] { (void)classDefinitionsWithOptionsFromJson(classes, data); });
     };
+    rejectMutation([](Json &j) { j[0]["optionSets"][0]["options"][0]["sourceDescription"] = false; });
     rejectMutation([](Json &j) { j[0]["optionSets"][1]["id"] = "powers"; });
     rejectMutation([](Json &j) { j[0]["optionSets"][0]["options"] = Json::array(); });
     rejectMutation([](Json &j) { j[0]["optionSets"][0]["options"][0]["minimumLevel"] = 3; });

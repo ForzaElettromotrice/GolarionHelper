@@ -1,0 +1,56 @@
+{
+  "id": "stumblingBash",
+  "name": "Sbattere Bash",
+  "description": "Il tuo scudo bash fa vacillare i tuoi nemici.\n\nLe creature colpite dal tuo scudo bash subiscono una penalità di -2 alla loro CA fino alla fine del tuo turno successivo.",
+  "types": [
+    "combat",
+    "shieldMastery"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Attacco con lo Scudo Migliorato, Scudo Focalizzato, Bonus attacco base +6 o livello combattente 4°. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stumbling Bash",
+    "summary": "Il tuo scudo bash fa vacillare i tuoi nemici.",
+    "sourceSummary": "Your shield bash causes your enemies to falter.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Padronanza degli scudi",
+        "sourceDescription": "Combat, Shield Mastery"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco con lo Scudo Migliorato",
+            "sourceText": "Improved Shield Bash",
+            "featId": "improvedShieldBash"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", Bonus attacco base +6 o livello combattente 4°.",
+            "sourceText": ", base attack bonus +6 or fighter level 4th."
+          }
+        ]
+      }
+    ],
+    "description": "Le creature colpite dal tuo scudo bash subiscono una penalità di -2 alla loro CA fino alla fine del tuo turno successivo.",
+    "sourceDescription": "Creatures struck by your shield bash take a -2 penalty to their AC until the end of your next turn."
+  }
+}

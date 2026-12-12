@@ -1,0 +1,49 @@
+{
+  "id": "commandUndeadMythic",
+  "name": "Comandare Non Morti (mitico)",
+  "description": "Il controllo dei non morti è quasi assoluto.\n\nQuando comandi i non morti, il salvataggio CD of the Will aumenta di metà il tuo livello e i non morti intelligenti non ottengono ulteriori salvataggi oltre i loro primi per resistere ai tuoi comandi. Qualsiasi tentativo da parte di creature non mitiche di controllare i non morti che comandi automaticamente fallisce e ottieni un bonus di +4 sui controlli Carisma per evitare che le creature mitiche rubino il controllo dei non morti.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Comandare Non Morti",
+      "feat": {
+        "id": "commandUndead"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Command Undead, Mythic",
+    "summary": "Il controllo dei non morti è quasi assoluto.",
+    "sourceSummary": "Your control of the undead is nearly absolute.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Comandare Non Morti",
+            "sourceText": "Command Undead",
+            "featId": "commandUndead"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando comandi i non morti, il salvataggio CD of the Will aumenta di metà il tuo livello e i non morti intelligenti non ottengono ulteriori salvataggi oltre i loro primi per resistere ai tuoi comandi. Qualsiasi tentativo da parte di creature non mitiche di controllare i non morti che comandi automaticamente fallisce e ottieni un bonus di +4 sulle prove di Carisma per evitare che le creature mitiche rubino il controllo dei non morti.",
+    "sourceDescription": "When you command undead, the DC of the Will save increases by half your tier, and intelligent undead get no additional saves beyond their first to resist your commands. Any attempts by non-mythic creatures to control undead you command automatically fail, and you gain a +4 bonus on Charisma checks to prevent mythic creatures from stealing control of your undead."
+  }
+}

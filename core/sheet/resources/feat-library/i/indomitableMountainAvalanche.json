@@ -1,0 +1,106 @@
+{
+  "id": "indomitableMountainAvalanche",
+  "name": "Montagna indomabile Avalanche",
+  "description": "Sei una montagna invalicabile, che scaglia indietro i tuoi nemici.\n\nSe un avversario fallisce in una manovra di combattimento contro di te, puoi usare un attacco di opportunità per fare un attacco in mischia contro l'avversario usando il tuo bonus di attacco più alto. Se l'attacco colpisce, invece di infliggere danni, puoi spingere l'avversario indietro di 5 piedi per ogni 5 con cui ha fallito il suo controllo di manovra di combattimento (minimo 5 piedi). Inoltre, quando colpisci con un attacco in mischia disarmato contro un avversario che ha provocato un attacco di opportunità, in mancanza del suo controllo Acrobatico per muoversi attraverso uno spazio minacciato, puoi spingere l'avversario indietro di 5 piedi invece di infliggere danni. L'avversario si muove di nuovo in linea retta, ma si ferma prima di colpire qualsiasi ostacolo o pericolo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 15",
+      "expression": "@wis >= 15"
+    },
+    {
+      "description": "Riflessi in Combattimento",
+      "feat": {
+        "id": "combatReflexes"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Indomito picco di montagna",
+      "feat": {
+        "id": "indomitableMountainPeak"
+      }
+    },
+    {
+      "description": "Stile montano indomito",
+      "feat": {
+        "id": "indomitableMountainStyle"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +9",
+      "expression": "@bab >= 9"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Indomitable Mountain Avalanche",
+    "summary": "Sei una montagna invalicabile, che scaglia indietro i tuoi nemici.",
+    "sourceSummary": "You are an impassable mountain, hurling your enemies back.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Indomito picco di montagna",
+            "sourceText": "Indomitable Mountain Peak",
+            "featId": "indomitableMountainPeak"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile montano indomito",
+            "sourceText": "Indomitable Mountain Style",
+            "featId": "indomitableMountainStyle"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Se un avversario fallisce in una manovra di combattimento contro di te, puoi usare un attacco di opportunità per fare un attacco in mischia contro l'avversario usando il tuo bonus di attacco più alto. Se l'attacco colpisce, invece di infliggere danni, puoi spingere l'avversario indietro di 5 piedi per ogni 5 con cui ha fallito la sua prova di manovra in combattimento (minimo 5 piedi). Inoltre, quando colpisci con un attacco in mischia disarmato contro un avversario che ha provocato un attacco di opportunità, in mancanza della sua prova di Acrobazia per muoversi attraverso uno spazio minacciato, puoi spingere l'avversario indietro di 5 piedi invece di infliggere danni. L'avversario si muove di nuovo in linea retta, ma si ferma prima di colpire qualsiasi ostacolo o pericolo.",
+    "sourceDescription": "If an opponent fails at a combat maneuver against you, you can use an attack of opportunity to make a melee attack against the opponent using your highest attack bonus. If the attack hits, instead of dealing damage, you can push the opponent back 5 feet for every 5 by which it failed its combat maneuver check (minimum 5 feet). Additionally, when you hit with an unarmed melee attack against an opponent who provoked an attack of opportunity by failing its Acrobatics check to move through a space you threaten, you can push the opponent back 5 feet instead of dealing damage. The opponent moves back in a straight line, but stops before hitting any obstacle or hazard."
+  }
+}

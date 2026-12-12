@@ -28,5 +28,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incantesimi Focalizzati Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Spell Focus",
+    "summary": "Scegli una scuola di magia a cui hai già applicato l'impresa Spell Focus. Qualsiasi magia che si lancia di questa scuola è molto difficile da resistere.",
+    "sourceSummary": "Choose a school of magic to which you have already applied the Spell Focus feat. Any spells you cast of this school are very hard to resist.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Aggiungi +1 alla classe Difficoltà per tutti i tiri salvezza contro gli incantesimi della scuola di magia che selezioni. Questo bonus si accumula con il bonus di Spell Focus.\n\nSpeciale:\n\nPuoi ottenere questo talento più volte. I suoi effetti non si accumulano. Ogni volta che si prende l'impresa, si applica a una nuova scuola a cui hai già applicato l'impresa Spell Focus.",
+    "sourceDescription": "Add +1 to the Difficulty Class for all saving throws against spells from the school of magic you select. This bonus stacks with the bonus from Spell Focus.\n\nSpecial:\n\nYou can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new school to which you already have applied the Spell Focus feat."
+  }
 }

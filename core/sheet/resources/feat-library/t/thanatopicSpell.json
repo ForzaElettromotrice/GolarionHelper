@@ -26,5 +26,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Conoscenze (religioni) 6 gradi; Prerequisito da verificare manualmente: Incantesimi Focalizzati (Necromanzia) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Thanatopic Spell",
+    "summary": "I tuoi incantesimi possono perforare i reparti contro l'energia negativa e persino influenzare i bersagli non morti.",
+    "sourceSummary": "Your spells can pierce wards against negative energy and even affect undead targets.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Metamagia",
+        "sourceDescription": "Metamagic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Conoscenza (religione) 6 gradi, ",
+            "sourceText": "Knowledge (religion) 6 ranks, "
+          },
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (necromanzia).",
+            "sourceText": " (necromancy)."
+          }
+        ]
+      }
+    ],
+    "description": "Un incantesimo thanatopic penetra difese e immunità che proteggono dagli effetti della morte, dal drenaggio di energia e dai livelli negativi, influenzando il bersaglio come se la barriera protettiva non esistesse. Ad esempio, si potrebbe lanciare un tocco vampirico thanatopic o incantesimo di energia su un bersaglio sotto gli effetti del reparto di morte, e il bersaglio subirebbe il normale effetto dell'incantesimo. I tiri salvezza e RI (se presenti) si applicano ancora.\n\nI non morti sono suscettibili agli incantesimi aumentati da questo talento, in quanto ripristina l'energia negativa per essere dannoso per loro. Un incantesimo thanatopic che ucciderebbe una creatura vivente (come dandogli livelli negativi uguali ai suoi Dadi Vita) distrugge un non morto (anche se i non morti come fantasmi, licheni e vampiri possono riformarsi come normale). I non morti colpiti da incantesimi thanatopici che danno livelli negativi fanno automaticamente i loro tiri salvezza per rimuovere i livelli negativi dopo 24 ore.\n\nUn incantesimo thanatopic usa uno slot incantesimo due livelli superiori al livello effettivo dell'incantesimo.\n\nNormale:\n\nDifese come il reparto della morte negano gli effetti della morte, i livelli negativi e lo scarico di energia. I non morti sono immuni da questi attacchi.",
+    "sourceDescription": "A thanatopic spell pierces defenses and immunities that protect against death effects, energy drain, and negative levels, affecting the target as if the protective barrier did not exist. For example, you could cast a thanatopic vampiric touch or enervation spell on a target under the effects of death ward, and the target would suffer the normal effect of the spell. Saving throws and SR (if any) still apply.\n\nUndead are susceptible to spells augmented by this feat, as it retunes the negative energy to be harmful to them. A thanatopic spell that would kill a living creature (such as by giving it negative levels equal to its Hit Dice) destroys an undead (though undead such as ghosts, liches, and vampires may reform as normal). Undead affected by thanatopic spells that give negative levels automatically make their saving throws to remove negative levels after 24 hours.\n\nA thanatopic spell uses up a spell slot two levels higher than the spell's actual level.\n\nNormal:\n\nDefenses such as death ward negate death effects, negative levels, and energy drain. Undead are immune to these attacks."
+  }
 }

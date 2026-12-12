@@ -40,5 +40,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: privilegio di classe Raffica di Colpi; Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Feinting Flurry",
+    "summary": "Il tuo primo attacco in mischia getta il tuo avversario completamente fuori guardia.",
+    "sourceSummary": "Your first melee attack throws your opponent completely off guard.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, raffica di colpi di classe caratteristica, ",
+            "sourceText": "Dex 17, flurry of blows class feature, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Raffica con Finta",
+            "sourceText": "Feinting Flurry",
+            "featId": "feintingFlurry"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Feinting Flurry, se si finge con successo, al tuo avversario viene negato il suo bonus di Destrezza alla CA fino alla fine del tuo turno.\n\nNormale:\n\nUn finto successo fa sì che al tuo avversario venga negato il suo bonus di Destrezza alla CA contro il tuo prossimo attacco.",
+    "sourceDescription": "While using Feinting Flurry, if you successfully feint, your opponent is denied its Dexterity bonus to AC until the end of your turn.\n\nNormal:\n\nA successful feint causes your opponent to be denied its Dexterity bonus to AC against your next attack."
+  }
 }

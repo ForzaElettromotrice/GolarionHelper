@@ -30,5 +30,39 @@
       "message": "Applicare manualmente le regole di Colpo Critico Impattante: https://golarion.altervista.org/wiki/Talenti/Colpo_Critico_Impattante. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Impact Critical Shot",
+    "summary": "Con una serie di attacchi a distanza, metti in ginocchio i tuoi nemici o li costringi a muoversi.",
+    "sourceSummary": "With a series of ranged attacks, you bring your foes to their knees or force them to move.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico con un attacco a distanza, in aggiunta al danno normale che il tuo attacco infligge, se il tuo tiro di conferma supera la DMC del tuo avversario, puoi spingere il tuo avversario indietro come se fosse dalla manovra di combattimento di corsa del toro o bussare a quel bersaglio prono come se fosse da una manovra di combattimento di viaggio. Se si sceglie di toro corsa, non si può spostare con il bersaglio. La tua manovra non provoca un attacco di opportunità.\n\nNormale:\n\nDevi eseguire una manovra di combattimento di corsa al toro per spingere un avversario, e devi eseguire una manovra di combattimento al viaggio per inciampare un avversario.",
+    "sourceDescription": "Whenever you score a critical hit with a ranged attack, in addition to the normal damage your attack deals, if your confirmation roll exceeds your opponent's CMD, you can push your opponent back as if from the bull rush combat maneuver or knock that target prone as if from a trip combat maneuver. If you choose to bull rush, you cannot move with the target. Your maneuver does not provoke an attack of opportunity.\n\nNormal:\n\nYou must perform a bull rush combat maneuver to bull rush an opponent, and you must perform a trip combat maneuver to trip an opponent."
+  }
 }

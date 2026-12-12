@@ -31,5 +31,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Cleave",
+    "summary": "Con un solo fendente puoi colpire due avversari adiacenti.",
+    "sourceSummary": "You can strike two adjacent foes with a single swing.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Forza 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "featId": "powerAttack",
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi effettuare un singolo attacco con il tuo bonus di attacco base pieno contro un avversario entro la tua portata. Se lo colpisci, infliggi danni normalmente e puoi effettuare un attacco aggiuntivo, sempre con il tuo bonus di attacco base pieno, contro un secondo avversario adiacente al primo e anch’esso entro la tua portata.\n\nPuoi effettuare un solo attacco aggiuntivo per round con questo talento. Quando lo usi, subisci una penalità di −2 alla Classe Armatura fino al tuo turno successivo.",
+    "sourceDescription": "As a standard action, you can make a single attack at your full base attack bonus against a foe within reach. If you hit, you deal damage normally and can make an additional attack (using your full base attack bonus) against a foe that is adjacent to the first and also within reach. You can only make one additional attack per round with this feat. When you use this feat, you take a -2 penalty to your Armor Class until your next turn."
+  }
 }

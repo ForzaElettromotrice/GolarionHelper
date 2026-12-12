@@ -26,5 +26,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incantesimi Focalizzati (necromanzia); Prerequisito da verificare manualmente: capacità di lanciare Evoca Mostri Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Skeleton Summoner",
+    "summary": "I morti che camminano rispondono alla tua chiamata.",
+    "sourceSummary": "The walking dead respond to your call.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (necromanzia), capacità di lanciare il mostro di citazione.",
+            "sourceText": " (necromancy), ability to cast summon monster."
+          }
+        ]
+      }
+    ],
+    "description": "Aggiungi \"scheletro umano\" alla lista delle creature che puoi evocare con il mostro I e \"campione scheletrico umano\" alla lista delle creature che puoi evocare con il mostro III.\n\nUna volta al giorno, quando si lancia mostro evocatore, è possibile evocare una versione scheletrica di una delle creature nella lista evocativa di quell'incantesimo (applicare il modello di scheletro a quella creatura per creare questo mostro).",
+    "sourceDescription": "Add \"human skeleton\" to the list of creatures you can summon with summon monster I and \"human skeletal champion\" to the list of creatures you can summon with summon monster III.\n\nOnce per day, when you cast summon monster, you may summon a skeletal version of one of the creatures on that spell's summoning list (apply the skeleton template to that creature to create this monster)."
+  }
 }

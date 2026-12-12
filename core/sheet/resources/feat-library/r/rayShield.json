@@ -31,5 +31,48 @@
       "message": "Applicare manualmente le regole di Scudo Contro Raggi: https://golarion.altervista.org/wiki/Talenti/Scudo_Contro_Raggi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Ray Shield",
+    "summary": "Puoi anche deviare i raggi con il tuo scudo.",
+    "sourceSummary": "You can even deflect rays with your shield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Scudo Contro Proiettili",
+            "sourceText": "Missile Shield",
+            "featId": "missileShield"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spezzaincantesimi",
+            "sourceText": "Spellbreaker",
+            "featId": "spellbreaker"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Per usare questo talento, devi usare uno scudo leggero, pesante o a torre. Una volta per round, quando normalmente si sarebbe colpito con un attacco a distanza (inclusi raggi e simili effetti magici), si può deviare in modo da non prendere alcun danno da esso. Lo scudo subisce tutti gli effetti dell'incantesimo o dell'effetto, se applicabile.",
+    "sourceDescription": "You must be using a light, heavy, or tower shield to use this feat. Once per round when you would normally be hit with a ranged touch attack (including rays and similar magical effects), you may deflect it so that you take no damage from it. Your shield suffers the full effects of the spell or effect, if applicable."
+  }
 }

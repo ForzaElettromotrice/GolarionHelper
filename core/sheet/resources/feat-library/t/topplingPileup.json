@@ -1,0 +1,72 @@
+{
+  "id": "topplingPileup",
+  "name": "Pileup di toppling",
+  "description": "Quando inciampi su un avversario, la sua caduta potrebbe portare le gambe fuori da sotto un'altra creatura.\n\nCome azione standard, puoi provare un controllo di manovra di combattimento a singolo viaggio al tuo bonus di attacco base completo contro un nemico a portata di mano. Se ci riesci, il bersaglio viene colpito prona come al solito e puoi provare un ulteriore controllo di manovra di combattimento in viaggio (utilizzando il bonus di attacco base completo) contro un nemico che è adiacente al primo bersaglio e anche a portata di mano. Con questo talento puoi tentare solo una manovra di combattimento aggiuntiva per round.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Sbilanciare Migliorato",
+      "feat": {
+        "id": "improvedTrip"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Toppling Pileup",
+    "summary": "Quando inciampi su un avversario, la sua caduta potrebbe portare le gambe fuori da sotto un'altra creatura.",
+    "sourceSummary": "When you trip one opponent, its fall might take the legs out from under another creature.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi provare una prova di manovra in combattimento a singolo viaggio al tuo bonus di attacco base completo contro un nemico a portata di mano. Se ci riesci, il bersaglio viene colpito prona come al solito e puoi provare un’ulteriore prova di manovra in combattimento in viaggio (utilizzando il bonus di attacco base completo) contro un nemico che è adiacente al primo bersaglio e anche a portata di mano. Con questo talento puoi tentare solo una manovra di combattimento aggiuntiva per round.",
+    "sourceDescription": "As a standard action, you can attempt a single trip combat maneuver check at your full base attack bonus against a foe within reach. If you succeed, the target is knocked prone as normal and you can attempt an additional trip combat maneuver check (using your full base attack bonus) against a foe that is adjacent to the first target and also within reach. You can attempt only one additional combat maneuver per round with this feat."
+  }
+}

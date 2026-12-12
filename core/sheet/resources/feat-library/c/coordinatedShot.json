@@ -22,5 +22,35 @@
       "message": "Applicare manualmente le regole di Tiro Coordinato: https://golarion.altervista.org/wiki/Talenti/Tiro_Coordinato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Coordinated Shot",
+    "summary": "I tuoi attacchi a distanza contro un avversario sfruttano il posizionamento del tuo alleato.",
+    "sourceSummary": "Your ranged attacks against an opponent take advantage of your ally's positioning.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Se il tuo alleato con questo talento sta minacciando un avversario e non sta fornendo copertura a quell'avversario contro i tuoi attacchi a distanza, ottieni un bonus +1 sugli attacchi a distanza contro quell'avversario. Se il tuo alleato con questo talento sta affiancando l'avversario con un altro alleato (anche se quell'altro alleato non ha questo talento), questo bonus aumenta a +2.",
+    "sourceDescription": "If your ally with this feat is threatening an opponent and is not providing cover to that opponent against your ranged attacks, you gain a +1 bonus on ranged attacks against that opponent. If your ally with this feat is flanking that opponent with another ally (even if that other ally doesn't have this feat), this bonus increases to +2."
+  }
 }

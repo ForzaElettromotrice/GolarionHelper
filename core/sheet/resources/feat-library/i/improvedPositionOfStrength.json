@@ -23,5 +23,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Posizione di Forza, Combattere con Due Armi o Multiattacco, Intimidire 5 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Position of Strength",
+    "summary": "Siete particolarmente abili nel premere il vostro vantaggio quando si negozia con i non combattenti.",
+    "sourceSummary": "You are particularly skilled in pressing your advantage when negotiating with noncombatants.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Posizione di Forza",
+            "sourceText": "Position of Strength",
+            "featId": "positionOfStrength"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Multiattacco",
+            "sourceText": "Multiattack",
+            "featId": "multiattack"
+          },
+          {
+            "text": "; Intimidato 5 gradi.",
+            "sourceText": "; Intimidate 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Finché si sta brandendo una o più armi con cui si è abili, si guadagna il bonus sulle prove di Intimidire da Posizione di Forza contro le creature che sono armati con meno armi di quanto si sta brandendo.",
+    "sourceDescription": "As long as you are wielding one or more weapons with which you are proficient, you gain the bonus on Intimidate checks from Position of Strength against creatures that are armed with fewer weapons than you are wielding."
+  }
 }

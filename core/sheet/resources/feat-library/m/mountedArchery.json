@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 1 grado Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mounted Archery",
+    "summary": "Sei abile a fare attacchi a distanza mentre sei montato.",
+    "sourceSummary": "You are skilled at making ranged attacks while mounted.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Ride 1 rango, ",
+            "sourceText": "Ride 1 rank, "
+          },
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "La penalità che si subisce quando si utilizza un'arma a distanza durante il montaggio è dimezzata: -2 invece di -4 se la montatura sta prendendo una doppia mossa, e -4 invece di -8 se la montatura è in esecuzione.",
+    "sourceDescription": "The penalty you take when using a ranged weapon while mounted is halved: -2 instead of -4 if your mount is taking a double move, and -4 instead of -8 if your mount is running."
+  }
 }

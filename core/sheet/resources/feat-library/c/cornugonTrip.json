@@ -33,5 +33,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Catena Chiodata) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Cornugon Trip",
+    "summary": "Puoi lanciare la tua catena a spillo per effettuare attacchi di viaggio.",
+    "sourceSummary": "You can throw your spiked chain to make trip attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (catena spighed).",
+            "sourceText": " (spiked chain)."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi lanciare la catena a spillo (come se fosse un'arma lanciata con un incremento di raggio di 10 piedi) e puoi fare attacchi di viaggio quando lanci. Fallire in questo attacco non ti mette a rischio.",
+    "sourceDescription": "You may throw your spiked chain (as if it were a thrown weapon with a range increment of 10 feet) and can make trip attacks when throwing it. Failing at this attack does not knock you prone."
+  }
 }

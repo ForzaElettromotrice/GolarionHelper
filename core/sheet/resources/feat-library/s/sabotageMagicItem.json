@@ -32,5 +32,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Disattivare Congegni 5 gradi; Prerequisito da verificare manualmente: Utilizzare Congegni Magici 5 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sabotage Magic Item",
+    "summary": "Puoi causare problemi agli oggetti magici.",
+    "sourceSummary": "You can cause magic items to suffer mishaps.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Vocazione Magica",
+            "sourceText": "Magical Aptitude",
+            "featId": "magicalAptitude"
+          },
+          {
+            "text": ", Disabilita dispositivo 5 gradi, utilizzare dispositivo magico 5 gradi.",
+            "sourceText": ", Disable Device 5 ranks, Use Magic Device 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi provare a eseguire un controllo Usa dispositivo magico per sabotare un oggetto magico piuttosto che attivarlo, con la stessa CD che lo attiva ciecamente. Se si riesce a controllare, si definisce una condizione in cui l'oggetto magico subirà un incidente, sia infliggendo 2d6 danni alla creatura che tenta di utilizzare l'oggetto magico e non riuscendo a svolgere la funzione desiderata o influenzando il bersaglio sbagliato. La condizione deve essere un innesco udibile o visivo, come definito dall'incantesimo della bocca magica. Se non si riesce a controllare, si soffre di un incidente, invece, proprio come se non si fosse riusciti ad attivare l'elemento ciecamente da 10 o più.",
+    "sourceDescription": "You can attempt a Use Magic Device check to sabotage a magic item rather than to activate it, with the same DC as activating it blindly. If you succeed at the check, you define a condition under which the magic item will suffer a mishap, either dealing 2d6 points of damage to the creature attempting to use the magic item and failing to perform its desired function or else affecting the wrong target. The condition must be either an audible or a visual trigger, as defined by the magic mouth spell. If you fail the check, you suffer a mishap instead, just as if you had failed to activate the item blindly by 10 or more."
+  }
 }

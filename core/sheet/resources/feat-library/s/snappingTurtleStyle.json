@@ -24,5 +24,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, Bonus di Attacco Base +1 o Monaco di 1° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Snapping Turtle Style",
+    "summary": "Il tuo stile abile disarmato ti consente di proteggere il tuo corpo dai danni.",
+    "sourceSummary": "Your deft unarmed style allows you to shield your body from harm.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus di attacco base +1 o livello monaco 1 °.",
+            "sourceText": ", base attack bonus +1 or monk level 1st."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre usi l'impresa Snapping Turtle Style con almeno una mano libera, ottieni un bonus di scudo +1 per CA.",
+    "sourceDescription": "While using the Snapping Turtle Style feat with at least one hand free, you gain a +1 shield bonus to AC."
+  }
 }

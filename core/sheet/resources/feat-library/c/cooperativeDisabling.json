@@ -26,5 +26,38 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Disattivare Congegni 1 grado; Prerequisito da verificare manualmente: privilegio di classe Scoprire Trappole Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Cooperative Disabling",
+    "summary": "Sei abile a lavorare con un alleato per disabilitare le trappole.",
+    "sourceSummary": "You are skilled at working with an ally to disable traps.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Squadra",
+        "sourceDescription": "Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Disattivare il livello del dispositivo 1, ",
+            "sourceText": "Disable Device 1 rank, "
+          },
+          {
+            "text": "trapfinding",
+            "sourceText": "trapfinding"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza l'abilità Disattiva dispositivo e non si riesce a controllare una trappola, un singolo alleato adiacente con questo talento che è anche alla portata della trappola può tentare un controllo Disattiva dispositivo contro lo stesso dispositivo di un'azione immediata. L'alleato deve essere rimasto adiacente durante tutto il processo di disattivazione del dispositivo e deve aver aiutato il controllo Disattiva dispositivo o non aver intrapreso altre azioni. Se il tuo alleato riesce al controllo, il tuo tentativo è considerato di successo. Se il tuo alleato fallisce, il tuo tentativo è considerato fallito di 5 o più, anche se il controllo originale non è riuscito di 4 o meno.",
+    "sourceDescription": "When you use the Disable Device skill and fail the check against a trap, a single adjacent ally with this feat who is also within reach of the trap can attempt a Disable Device check against the same device as an immediate action. The ally must have remained adjacent throughout the process of disabling the device and must have either aided your Disable Device check or taken no other action. If your ally succeeds at the check, your attempt is considered to be successful. If your ally fails, your attempt is considered to have failed by 5 or more, even if the original check failed by 4 or less."
+  }
 }

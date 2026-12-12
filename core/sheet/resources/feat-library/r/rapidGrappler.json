@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Destrezza 13, Colpo Senz'Armi Migliorato, Lottare Migliorato, Lottare Superiore, Bonus di Attacco Base +9 o Monaco di 9° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Rapid Grappler",
+    "summary": "Sei una mano veloce a lottare.",
+    "sourceSummary": "You are a quick hand at grappling.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lottare Superiore",
+            "sourceText": "Greater Grapple",
+            "featId": "greaterGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus base attacco +9 o livello monaco 9.",
+            "sourceText": ", base attack bonus +9 or monk level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si utilizza Greater Grapple per mantenere con successo una lotta come azione di movimento, è quindi possibile spendere una rapida azione per fare una prova di manovra in combattimento a una penalità di -5.",
+    "sourceDescription": "Whenever you use Greater Grapple to successfully maintain a grapple as a move action, you can then spend a swift action to make a grapple combat maneuver check at a -5 penalty."
+  }
 }

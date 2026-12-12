@@ -31,5 +31,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria negli Incantesimi Minore; Prerequisito da verificare manualmente: capacità di lanciare incantesimi di 9° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Major Spell Expertise",
+    "summary": "Puoi lanciare un singolo incantesimo di basso livello come un'abilità simile a un incantesimo.",
+    "sourceSummary": "You can cast a single low-level spell as a spell-like ability.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria negli Incantesimi Minore",
+            "sourceText": "Minor Spell Expertise",
+            "featId": "minorSpellExpertise"
+          },
+          {
+            "text": ", capacità di lanciare incantesimi di nono livello.",
+            "sourceText": ", ability to cast 9th-level spells."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un incantesimo che conosci del 5° livello o inferiore. Puoi lanciare quell'incantesimo due volte al giorno come un'abilità magica. Il livello di incantatore per questa abilità simile a un incantesimo è uguale al livello di incantatore nella classe dalla cui lista di incantesimi viene preso l'incantesimo. La capacità di salvare CD è basata sul carisma. Se l'incantesimo ha una messa a fuoco o componente materiale costoso, non può essere scelto per questo talento. Non puoi applicare metamagiche a questo incantesimo.\n\nSpeciale:\n\nPuoi ottenere questo talento più volte. I suoi effetti non si accumulano. Ogni volta che si prende l'impresa, si applica a un nuovo incantesimo.",
+    "sourceDescription": "Choose one spell that you know of 5th level or lower. You may cast that spell twice per day as a spell-like ability. The caster level for this spell-like ability is equal to your caster level in the class from whose spell list the spell is taken. The spell-like ability's save DC is Charisma-based. If the spell has an expensive focus or material component, it may not be chosen for this feat. You cannot apply metamagic feats to this spell.\n\nSpecial:\n\nYou can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new spell."
+  }
 }

@@ -1,0 +1,58 @@
+{
+  "id": "gotYourBack",
+  "name": "Ti ho preso la schiena",
+  "description": "Proteggi un alleato da attacchi che non vede arrivare.\n\nSe usi con successo l'aiuto di un'altra azione per dare a un alleato che ha anche questo talento un bonus di +2 alla CA contro il prossimo attacco di un avversario, l'alleato non è anche considerato affiancato o a piedi piatti contro quell'avversario fino all'inizio del tuo prossimo turno.\n\nNormale:\n\nPuoi usare un altro aiuto per concedere a un alleato un bonus di +2 alla CA contro il prossimo attacco di un nemico adiacente.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Got Your Back",
+    "summary": "Proteggi un alleato da attacchi che non vede arrivare.",
+    "sourceSummary": "You protect an ally from attacks he doesn't see coming.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Se usi con successo l'aiuto di un'altra azione per dare a un alleato che ha anche questo talento un bonus di +2 alla CA contro il prossimo attacco di un avversario, l'alleato non è anche considerato affiancato o a piedi piatti contro quell'avversario fino all'inizio del tuo prossimo turno.\n\nNormale:\n\nPuoi usare un altro aiuto per concedere a un alleato un bonus di +2 alla CA contro il prossimo attacco di un nemico adiacente.",
+    "sourceDescription": "If you successfully use the aid another action to give an ally who also has this feat a +2 bonus to AC against an opponent's next attack, the ally is also not considered flanked or flat-footed against that opponent until the beginning of your next turn.\n\nNormal:\n\nYou can use aid another to grant an ally a +2 bonus to AC against the next attack from an adjacent foe."
+  }
+}

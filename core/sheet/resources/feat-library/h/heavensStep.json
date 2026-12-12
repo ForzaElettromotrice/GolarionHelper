@@ -1,0 +1,91 @@
+{
+  "id": "heavensStep",
+  "name": "Il passo del cielo",
+  "description": "Come l'audace offensiva a tappe del Paradiso, sostenuta dal Gran Principe Gennaris III di Taldor, prendi con fiducia la lotta contro il tuo nemico e colpisci un colpo inaspettato.\n\nQuando si effettua un attacco con Step Up e Strike, è anche possibile effettuare un attacco extra con l'arma off-hand utilizzando il bonus di attacco base più alto. Entrambi gli attacchi subiscono le normali sanzioni per i combattimenti con due armi.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 15",
+      "expression": "@dex >= 15"
+    },
+    {
+      "description": "Ancora un Passo",
+      "feat": {
+        "id": "followingStep"
+      }
+    },
+    {
+      "description": "Inseguire",
+      "feat": {
+        "id": "stepUp"
+      }
+    },
+    {
+      "description": "Inseguire e Colpire",
+      "feat": {
+        "id": "stepUpAndStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +10",
+      "expression": "@bab >= 10"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Heaven's Step",
+    "summary": "Come l'audace offensiva a tappe del Paradiso, sostenuta dal Gran Principe Gennaris III di Taldor, prendi con fiducia la lotta contro il tuo nemico e colpisci un colpo inaspettato.",
+    "sourceSummary": "Like the daring Heaven's Step Offensive championed by Grand Prince Gennaris III of Taldor, you confidently take the fight to your enemy and strike an unexpected blow.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Ancora un Passo",
+            "sourceText": "Following Step",
+            "featId": "followingStep"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Inseguire",
+            "sourceText": "Step Up",
+            "featId": "stepUp"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Inseguire e Colpire",
+            "sourceText": "Step Up and Strike",
+            "featId": "stepUpAndStrike"
+          },
+          {
+            "text": ", bonus di attacco base +10.",
+            "sourceText": ", base attack bonus +10."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua un attacco con Step Up e Strike, è anche possibile effettuare un attacco extra con l'arma off-hand utilizzando il bonus di attacco base più alto. Entrambi gli attacchi subiscono le normali sanzioni per i combattimenti con due armi.",
+    "sourceDescription": "When you make an attack using Step Up and Strike, you can also make an extra attack with your offhand weapon using your highest base attack bonus. Both attacks take the normal penalties for two-weapon fighting."
+  }
+}

@@ -43,5 +43,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Snap Shot",
+    "summary": "Con un'arma a distanza, puoi approfittare di qualsiasi apertura nelle difese del tuo avversario.",
+    "sourceSummary": "With a ranged weapon, you can take advantage of any opening in your opponent's defenses.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Rapido",
+            "sourceText": "Rapid Shot",
+            "featId": "rapidShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre brandisci un'arma a distanza con cui hai fuoco sulle armi, minacci i quadrati entro 5 piedi da te. Puoi fare attacchi di opportunità con quell'arma a distanza. Non si provocano attacchi di opportunità quando si effettua un attacco a distanza come un attacco di opportunità.\n\nNormale:\n\nMentre brandisci un'arma a distanza, non minacci i quadrati e non puoi fare attacchi di opportunità con quell'arma.",
+    "sourceDescription": "While wielding a ranged weapon with which you have Weapon Focus, you threaten squares within 5 feet of you. You can make attacks of opportunity with that ranged weapon. You do not provoke attacks of opportunity when making a ranged attack as an attack of opportunity.\n\nNormal:\n\nWhile wielding a ranged weapon, you threaten no squares and can make no attacks of opportunity with that weapon."
+  }
 }

@@ -1,0 +1,65 @@
+{
+  "id": "toppleFoe",
+  "name": "Atterrare l’avversario",
+  "description": "Tu e i tuoi alleati potete lavorare insieme per inciampare in nemici più grandi.\n\nSe tenti di inciampare in un nemico più grande di te, ottieni un bonus +1 sul tuo controllo CMB per inciampare nel nemico finché un alleato con Topple Foe sta affiancando il nemico con te. Se più alleati con Topple Foe stanno affiancando il nemico con te, otterrai un bonus aggiuntivo di +2 sul tuo controllo CMD per ogni alleato aggiuntivo che sta fiancheggiando il bersaglio. I bonus concessi da questo stack di prodezza con quelli concessi da Trip migliorato e Greater Trip.\n\nOgni volta che si tenta di inciampare lo stesso nemico in round consecutivi, il bonus concesso al tentativo di viaggio aumenta di +1 per alleato, fino a un bonus massimo di +4 per alleato di accompagnamento nel 4 ° round di tentativi di viaggio consecutivi.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Sbilanciare Migliorato",
+      "feat": {
+        "id": "improvedTrip"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Topple Foe",
+    "summary": "Tu e i tuoi alleati potete lavorare insieme per inciampare in nemici più grandi.",
+    "sourceSummary": "You and your allies can work together to trip larger foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Se tenti di inciampare in un nemico più grande di te, ottieni un bonus +1 sul tuo controllo BMC per inciampare nel nemico finché un alleato con Topple Foe sta affiancando il nemico con te. Se più alleati con Topple Foe stanno affiancando il nemico con te, otterrai un bonus aggiuntivo di +2 sul tuo controllo DMC per ogni alleato aggiuntivo che sta fiancheggiando il bersaglio. I bonus concessi da questo stack di prodezza con quelli concessi da Trip migliorato e Greater Trip.\n\nOgni volta che si tenta di inciampare lo stesso nemico in round consecutivi, il bonus concesso al tentativo di viaggio aumenta di +1 per alleato, fino a un bonus massimo di +4 per alleato di accompagnamento nel 4 ° round di tentativi di viaggio consecutivi.",
+    "sourceDescription": "If you attempt to trip a foe that is larger than you, you gain a +1 bonus on your CMB check to trip the foe as long as an ally with Topple Foe is flanking the foe with you. If multiple allies with Topple Foe are flanking the foe with you, you gain an additional +2 bonus on your CMD check for each additional ally that's flanking the target. The bonuses granted by this feat stack with those granted by Improved Trip and Greater Trip.\n\nEach time you attempt to trip the same foe in consecutive rounds, the bonus granted to your trip attempt increases by +1 per ally, to a maximum bonus of +4 per flanking ally on the 4th round of consecutive trip attempts."
+  }
+}

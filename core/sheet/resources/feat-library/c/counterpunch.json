@@ -23,5 +23,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Destrezza 18, Arma Focalizzata (colpo senz'armi), Colpo Senz'Armi Migliorato, Riflessi in Combattimento; Attaccabrighe di 12° livello o Bonus di Attacco Base +16. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Counterpunch",
+    "summary": "Con riflessi abili, capitalizzi sull'errore degli avversari.",
+    "sourceSummary": "With deft reflexes, you capitalize on opponents' mistake.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 18, ",
+            "sourceText": "Dex 18, "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": "; bonus di attacco base +16 o livello di brawler 12.",
+            "sourceText": "; base attack bonus +16 or brawler level 12th."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta per round, quando si combatte disarmati con entrambe le mani libere e un avversario ti manca con un attacco in mischia, provoca un attacco di opportunità da parte tua. Devi usare un attacco disarmato per questo attacco di opportunità.",
+    "sourceDescription": "Once per round, when you are fighting unarmed with both hands free and an opponent misses you with a melee attack, it provokes an attack of opportunity from you. You must use an unarmed strike for this attack of opportunity."
+  }
 }

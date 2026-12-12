@@ -1,0 +1,63 @@
+{
+  "id": "riptideAttack",
+  "name": "Attacco Riptide",
+  "description": "Puoi trascinare immediatamente gli avversari che hai fatto con successo.\n\nOgni volta che si riesce a una manovra di combattimento di viaggio, è possibile tentare automaticamente una manovra di combattimento di resistenza contro il bersaglio inciampato come azione rapida.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Trascinare Migliorato, Sbilanciare Migliorato, adoratore di Gozreh. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Riptide Attack",
+    "summary": "Puoi trascinare immediatamente gli avversari che hai fatto con successo.",
+    "sourceSummary": "You can immediately drag opponents you successfully trip.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Trascinare Migliorato",
+            "sourceText": "Improved Drag",
+            "featId": "improvedDrag"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", adoratore di ",
+            "sourceText": ", worshiper of "
+          },
+          {
+            "text": "Gozreh",
+            "sourceText": "Gozreh"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si riesce a una manovra di combattimento di viaggio, è possibile tentare automaticamente una manovra di combattimento di resistenza contro il bersaglio inciampato come azione veloce.",
+    "sourceDescription": "Whenever you succeed at a trip combat maneuver, you can automatically attempt a drag combat maneuver against your tripped target as a swift action."
+  }
+}

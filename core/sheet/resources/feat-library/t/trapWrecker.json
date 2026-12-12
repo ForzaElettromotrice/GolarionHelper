@@ -29,5 +29,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Disattivare Congegni 1 grado; Prerequisito da verificare manualmente: Orco Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Trap Wrecker",
+    "summary": "Puoi distruggere le trappole invece di disarmarle.",
+    "sourceSummary": "You can smash traps instead of disarming them.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", Disattivare il livello del dispositivo 1, ",
+            "sourceText": ", Disable Device 1 rank, "
+          },
+          {
+            "text": "orc",
+            "sourceText": "orc"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi tentare di disarmare una trappola colpendola con un'arma da mischia invece di effettuare un controllo Disattiva dispositivo. Come azione a tutto tondo, fai un attacco in mischia contro una Classe Armatura uguale al Disattivare Congegni CD della trappola. Se ti manca, la trappola si attiva. Se colpisci, tira i danni. Se questo danno è almeno la metà del dispositivo Disable CD della trappola, si disabilita la trappola. Se questo danno è inferiore alla metà del dispositivo Disable CD della trappola, la trappola si attiva. Puoi solo provare a farlo su trappole non magiche. Devi essere in grado di raggiungere una parte della trappola con il tuo attacco per utilizzare questo talento. A discrezione del GM, alcune trappole potrebbero non essere suscettibili a questo talento.",
+    "sourceDescription": "You can attempt to disarm a trap by striking it with a melee weapon instead of making a Disable Device check. As a full-round action, make a melee attack against an Armor Class equal to the trap's Disable Device DC. If you miss, the trap activates. If you hit, roll damage. If this damage is at least half the trap's Disable Device DC, you disable the trap. If this damage is less than half the trap's Disable Device DC, the trap activates. You can only attempt this on nonmagical traps. You must be able to reach some part of the trap with your attack in order to use this feat. At the GM's discretion, some traps may not be susceptible to this feat."
+  }
 }

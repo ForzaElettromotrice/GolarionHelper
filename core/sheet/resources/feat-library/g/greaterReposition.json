@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Reposition",
+    "summary": "Quando riposiziono i nemici, sono lasciati vulnerabili agli attacchi dei loro alleati.",
+    "sourceSummary": "When you reposition foes, they are left vulnerable to the attacks of your allies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riposizionare Migliorato",
+            "sourceText": "Improved Reposition",
+            "featId": "improvedReposition"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Ricevi un bonus di +2 sui controlli effettuati per riposizionare un nemico. Questo bonus si accumula con il bonus concesso da Reposition migliorato. Ogni volta che riposizioni un nemico, il suo movimento provoca attacchi di opportunità da parte di tutti i tuoi alleati (ma non tu).\n\nNormale:\n\nLe creature mosse dal riposizionamento non provocano attacchi di opportunità.",
+    "sourceDescription": "You receive a +2 bonus on checks made to reposition a foe. This bonus stacks with the bonus granted by Improved Reposition. Whenever you reposition a foe, his movement provokes attacks of opportunity from all of your allies (but not you).\n\nNormal:\n\nCreatures moved by reposition do not provoke attacks of opportunity."
+  }
 }

@@ -34,5 +34,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Trascinare Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Quick Drag",
+    "summary": "Trascina il tuo nemico e consegna un colpo punitivo.",
+    "sourceSummary": "You drag your enemy and deliver a punishing blow.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Trascinare Migliorato",
+            "sourceText": "Improved Drag",
+            "featId": "improvedDrag"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "A tuo turno, puoi eseguire una singola manovra di combattimento drag al posto di uno dei tuoi attacchi di combattimento ravvicinato. Devi scegliere l'attacco in mischia con il bonus di attacco base più alto per effettuare la resistenza.\n\nNormale:\n\nUna manovra di combattimento drag è un'azione standard.",
+    "sourceDescription": "On your turn, you can perform a single drag combat maneuver in place of one of your melee attacks. You must choose the melee attack with the highest base attack bonus to make the drag.\n\nNormal:\n\nA drag combat maneuver is a standard action."
+  }
 }

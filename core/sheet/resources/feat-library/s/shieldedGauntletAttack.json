@@ -1,0 +1,46 @@
+{
+  "id": "shieldedGauntletAttack",
+  "name": "Attacco guantoni schermato",
+  "description": "Il tuo guanto ti aiuta a sfruttare la debolezza.\n\nDurante l'utilizzo di Shield Gauntlet Style, puoi calcolare il danno del tuo guanto o guanto a spillo usando il valore del danno dell'arma sacra di un guerriero con un livello 4 inferiore al bonus di attacco base. Lo stile ti consente anche di prendere un attacco di opportunità ogni round che non conta verso il tuo numero massimo di attacchi di opportunità. Questo deve essere usato per fare un attacco con il guanto (o guanto a spillo), o una manovra di combattimento disarmare o rubare. Non si provoca un attacco di opportunità per eseguire una manovra di combattimento, e si è in grado di tentare una manovra di combattimento rubare con questo attacco di opportunità, nonostante la manovra che richiede normalmente un'azione standard.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Scudo Gauntlet stile, competenza con fibbie e scudi leggeri. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shielded Gauntlet Attack",
+    "summary": "Il tuo guanto ti aiuta a sfruttare la debolezza.",
+    "sourceSummary": "Your gauntlet helps you take advantage of weakness.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Scudo Gauntlet stile",
+            "sourceText": "Shield Gauntlet Style",
+            "featId": "shieldGauntletStyle"
+          },
+          {
+            "text": ", competenza con fibbie e scudi leggeri.",
+            "sourceText": ", proficiency with bucklers and light shields."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Shield Gauntlet Style, puoi calcolare il danno del tuo guanto o guanto a spillo usando il valore del danno dell'arma sacra di un guerriero con un livello 4 inferiore al bonus di attacco base. Lo stile ti consente anche di prendere un attacco di opportunità ogni round che non conta verso il tuo numero massimo di attacchi di opportunità. Questo deve essere usato per fare un attacco con il guanto (o guanto a spillo), o una manovra di combattimento disarmare o rubare. Non si provoca un attacco di opportunità per eseguire una manovra di combattimento, e si è in grado di tentare una manovra di combattimento rubare con questo attacco di opportunità, nonostante la manovra che richiede normalmente un'azione standard.",
+    "sourceDescription": "While using Shield Gauntlet Style, you can calculate the damage of your gauntlet or spiked gauntlet using the sacred weapon damage value of a warpriest with a level 4 less than your base attack bonus. The style also allows you to take one attack of opportunity each round that does not count toward your maximum number of attacks of opportunity. This must be used to make an attack with your gauntlet (or spiked gauntlet), or a disarm or steal combat maneuver. You do not provoke an attack of opportunity for performing either combat maneuver, and you are able to attempt a steal combat maneuver with this attack of opportunity despite the maneuver normally requiring a standard action."
+  }
+}

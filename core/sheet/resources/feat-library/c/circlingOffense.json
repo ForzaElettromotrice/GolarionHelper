@@ -1,0 +1,69 @@
+{
+  "id": "circlingOffense",
+  "name": "Circolazione di reato",
+  "description": "Sei abile ad avvicinarti a grandi nemici con un alleato in un modo che rende difficile per i tuoi nemici trovare un vantaggio contro di te o il tuo alleato.\n\nSi riceve un bonus di schivata +1 alla Classe Armatura contro gli attacchi di opportunità provocati muovendosi attraverso la portata di una creatura, a condizione che la creatura sia di una categoria di dimensioni maggiori di te e a condizione che almeno un altro alleato con Circular Offense sia alla portata della creatura. Se una creatura che stai ricevendo questo bonus schivare contro attacchi si e manca con l'attacco, provoca attacchi di opportunità da uno qualsiasi dei tuoi alleati che possiedono Circolare Ofense.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +3",
+      "expression": "@bab >= 3"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Circling Offense",
+    "summary": "Sei abile ad avvicinarti a grandi nemici con un alleato in un modo che rende difficile per i tuoi nemici trovare un vantaggio contro di te o il tuo alleato.",
+    "sourceSummary": "You are skilled at approaching large foes with an ally in a way that makes it difficult for your foes to find an advantage against you or your ally.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", bonus di attacco base +3.",
+            "sourceText": ", base attack bonus +3."
+          }
+        ]
+      }
+    ],
+    "description": "Si riceve un bonus di schivare +1 alla Classe Armatura contro gli attacchi di opportunità provocati muovendosi attraverso la portata di una creatura, a condizione che la creatura sia di una categoria di dimensioni maggiori di te e a condizione che almeno un altro alleato con Circular Offense sia alla portata della creatura. Se una creatura che stai ricevendo questo bonus schivare contro attacchi si e manca con l'attacco, provoca attacchi di opportunità da uno qualsiasi dei tuoi alleati che possiedono Circolare Ofense.",
+    "sourceDescription": "You receive a +1 dodge bonus to your Armor Class against attacks of opportunity provoked by moving through a creature's reach, provided the creature is of a larger size category than you and provided at least one other ally with Circling Offense is within the creature's reach. If a creature that you're receiving this dodge bonus against attacks you and misses with the attack, it provokes attacks of opportunity from any of your allies who possess Circling Offense."
+  }
+}

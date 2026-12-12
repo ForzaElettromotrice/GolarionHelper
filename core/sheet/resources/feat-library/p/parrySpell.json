@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Sapienza Magica 15 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Parry Spell",
+    "summary": "Puoi lanciare un incantesimo nemico contro il suo lanciatore.",
+    "sourceSummary": "You can throw an enemy spell back at its caster.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Spellcraft 15 ranghi, ",
+            "sourceText": "Spellcraft 15 ranks, "
+          },
+          {
+            "text": "Controincantesimo Migliorato",
+            "sourceText": "Improved Counterspell",
+            "featId": "improvedCounterspell"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si contrasta con successo un incantesimo, ritorna al suo lanciatore. Funziona esattamente come l'incantesimo di svolta.",
+    "sourceDescription": "Whenever you successfully counter a spell, it returns back to its caster. This works exactly like the spell turning spell."
+  }
 }

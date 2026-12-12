@@ -31,5 +31,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Swift Aid",
+    "summary": "Con un colpo rapido ma innocuo, puoi aiutare l'assalto di un alleato.",
+    "sourceSummary": "With a quick but harmless swipe, you can aid an ally's assault.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione veloce, puoi tentare l'aiuto un'altra azione, concedendo al tuo alleato un bonus +1 sul suo prossimo tiro per colpire o un bonus +1 alla sua CA.\n\nNormale:\n\nL’aiuto di un altro è un’azione standard.",
+    "sourceDescription": "As a swift action, you can attempt the aid another action, granting your ally either a +1 bonus on his next attack roll or a +1 bonus to his AC.\n\nNormal:\n\nAid another is a standard action."
+  }
 }

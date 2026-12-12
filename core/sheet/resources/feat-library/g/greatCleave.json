@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Great Cleave",
+    "summary": "Puoi colpire molti nemici adiacenti con un solo colpo.",
+    "sourceSummary": "You can strike many adjacent foes with a single blow.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Incalzare",
+            "sourceText": "Cleave",
+            "featId": "cleave"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi effettuare un singolo attacco al tuo bonus di attacco base completo contro un nemico a portata di mano. Se si colpisce, si infliggeno danni normalmente e si può effettuare un attacco aggiuntivo (utilizzando il bonus di attacco base completo) contro un nemico che è adiacente al nemico precedente e anche a portata di mano. Se colpisci, puoi continuare a compiere attacchi contro nemici adiacenti al nemico precedente, purché siano alla tua portata. Non puoi attaccare un singolo nemico più di una volta durante questa azione di attacco. Quando usi questo talento, corri una penalità di -2 alla tua Classe Armatura fino al tuo prossimo turno.",
+    "sourceDescription": "As a standard action, you can make a single attack at your full base attack bonus against a foe within reach. If you hit, you deal damage normally and can make an additional attack (using your full base attack bonus) against a foe that is adjacent to the previous foe and also within reach. If you hit, you can continue to make attacks against foes adjacent to the previous foe, so long as they are within your reach. You cannot attack an individual foe more than once during this attack action. When you use this feat, you take a -2 penalty to your Armor Class until your next turn."
+  }
 }

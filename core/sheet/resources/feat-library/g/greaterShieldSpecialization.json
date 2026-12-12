@@ -46,5 +46,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza negli Scudi (scudo scelto); Prerequisito da verificare manualmente: Scudo Specializzato (scudo scelto); Prerequisito da verificare manualmente: Guerriero di 12° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Shield Specialization",
+    "summary": "La tua magistrale schermatura fornisce una protezione ancora maggiore alle tue aree vitali.",
+    "sourceSummary": "Your masterful shieldwork provides even greater protection to your vital areas.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza con scudo selezionato, ",
+            "sourceText": "Proficiency with selected shield, "
+          },
+          {
+            "text": "Scudo Focalizzato Superiore",
+            "sourceText": "Greater Shield Focus",
+            "featId": "greaterShieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Scudo Specializzato",
+            "sourceText": "Shield Specialization",
+            "featId": "shieldSpecialization"
+          },
+          {
+            "text": " con scudo selezionato, livello combattente 12.",
+            "sourceText": " with selected shield, fighter level 12th."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un tipo di scudo (invece, leggero, pesante o a torre) per il quale possiedi l'impresa di Specializzazione Scudo. Con lo scudo selezionato, ottieni un bonus +2 alla tua Classe Armatura contro i tiri di conferma critici (questo bonus si accumula con quello della Specializzazione Scudo). Inoltre, una volta al giorno si può negare un colpo critico, e il danno viene invece rotolato normalmente.\n\nSpeciale:\n\nPuoi ottenere questo talento più volte. I suoi effetti non si accumulano. Ogni volta che si prende l'impresa, si applica a un nuovo tipo di scudo.",
+    "sourceDescription": "Choose one type of shield (buckler, light, heavy, or tower shield) for which you possess the Shield Specialization feat. With the selected shield, you gain a +2 bonus to your Armor Class against critical hit confirmation rolls (this bonus stacks with that from Shield Specialization). In addition, once per day you may negate a critical hit, and damage is instead rolled normally.\n\nSpecial:\n\nYou can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of shield."
+  }
 }

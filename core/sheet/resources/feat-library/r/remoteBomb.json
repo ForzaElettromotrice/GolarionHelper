@@ -23,5 +23,30 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Scoperta Bomba Ritardata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Remote Bomb",
+    "summary": "Puoi spegnere le tue bombe ritardate a grandi distanze.",
+    "sourceSummary": "You can set off your delayed bombs at great distances.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Scoperta bomba ritardata.",
+            "sourceText": "Delayed bomb discovery."
+          }
+        ]
+      }
+    ],
+    "description": "Il ritardo massimo per le bombe ritardate aumenta a un numero di minuti pari al tuo livello.\n\nSe hai una linea di effetto sulla tua bomba ritardata, puoi farla esplodere prima del suo tempo preimpostato effettuando un controllo CD 20 Intelligence; la CD aumenta di +1 per ogni 10 piedi di distanza tra te e la bomba.",
+    "sourceDescription": "The maximum delay for your delayed bombs increases to a number of minutes equal to your level.\n\nIf you have line of effect to your delayed bomb, you may detonate it earlier than its preset time by making a DC 20 Intelligence check; the DC increases by +1 for every 10 feet of distance between you and the bomb."
+  }
 }

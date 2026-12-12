@@ -37,5 +37,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Conoscenze (religioni) 4 gradi; Prerequisito da verificare manualmente: privilegio di classe riserva ki; Prerequisito da verificare manualmente: allineamento non buono Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Deadhand Style",
+    "summary": "Il tuo studio della morte ti permette di sfruttare le paure dei tuoi nemici.",
+    "sourceSummary": "Your study of death allow you to exploit your foes' fears.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Conoscenza (religione) 4 gradi, funzione ki pool class, allineamento non buono.",
+            "sourceText": ", Knowledge (religion) 4 ranks, ki pool class feature, nongood alignment."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di questo stile, se hai almeno 1 punto nel tuo pool di ki, ottieni un bonus +2 sui salvataggi contro gli effetti di paura e i controlli CD of Intimidire aumentano di 4. Come azione veloce, puoi spendere 1 punto dalla tua piscina ki per potenziare i tuoi attacchi disarmati. Le creature colpite con i vostri scioperi disarmati devono avere successo a un Will save (CD = 10 +1/2 il livello del vostro personaggio + il vostro Modificatore di Saggezza) o essere scossi per un certo numero di giri pari al vostro Modificatore di Saggezza. Questo è un effetto di paura che colpisce la mente.",
+    "sourceDescription": "While using this style, if you have at least 1 point in your ki pool, you gain a +2 bonus on saves against fear effects, and the DC of Intimidate checks against you increases by 4. As a swift action, you can spend 1 point from your ki pool to empower your unarmed strikes. Creatures hit with your unarmed strikes must succeed at a Will save (DC = 10 + 1/2 your character level + your Wisdom modifier) or become shaken for a number of rounds equal to your Wisdom modifier. This is a mind-affecting fear effect."
+  }
 }

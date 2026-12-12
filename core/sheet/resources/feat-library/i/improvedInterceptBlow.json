@@ -1,0 +1,54 @@
+{
+  "id": "improvedInterceptBlow",
+  "name": "Migliorato Intercept Blow",
+  "description": "L'intervento dell'animale protegge completamente il suo padrone dai danni.\n\nQuando il compagno animale usa Intercept Blow per intercettare l'attacco in mischia di un avversario e riesce, può prendere tutti i danni dall'attacco intercettato, nel qual caso il suo padrone non subisce danni dall'attacco intercettato e non subisce effetti che si innescano su un colpo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intercetta il colpo, bonus di attacco base +6, animale compagno. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Intercept Blow",
+    "summary": "L'intervento dell'animale protegge completamente il suo padrone dai danni.",
+    "sourceSummary": "The animal's intervention completely protects its master from harm.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Intercetta il colpo",
+            "sourceText": "Intercept Blow",
+            "featId": "interceptBlow"
+          },
+          {
+            "text": ", bonus di attacco base +6, ",
+            "sourceText": ", base attack bonus +6, "
+          },
+          {
+            "text": "animale compagno",
+            "sourceText": "animal companion"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando il compagno animale usa Intercept Blow per intercettare l'attacco in mischia di un avversario e riesce, può prendere tutti i danni dall'attacco intercettato, nel qual caso il suo padrone non subisce danni dall'attacco intercettato e non subisce effetti che si innescano su un colpo.",
+    "sourceDescription": "When the animal companion uses Intercept Blow to intercept an opponent's melee attack and succeeds, it can take all the damage from the intercepted attack, in which case its master takes no damage from the intercepted attack and doesn't suffer effects that trigger on a hit."
+  }
+}

@@ -29,5 +29,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Furtivo +3d6 Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sap Master",
+    "summary": "Butta fuori il senso dei nemici con un attacco a sorpresa ben programmato.",
+    "sourceSummary": "You knock the sense out of foes with a well-timed surprise attack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco in sneak",
+            "sourceText": "Sneak attack"
+          },
+          {
+            "text": " +3d6, ",
+            "sourceText": " +3d6, "
+          },
+          {
+            "text": "Adepto del Manganello",
+            "sourceText": "Sap Adept",
+            "featId": "sapAdept"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi un'arma da combattimento per infliggere danni da attacco non letale a un avversario a piedi piatti, tira due volte i dadi di attacco, totalizzando i risultati come danni da attacco non letale per quell'attacco.",
+    "sourceDescription": "Whenever you use a bludgeoning weapon to deal nonlethal sneak attack damage to a flat-footed opponent, roll your sneak attack dice twice, totaling the results as your nonlethal sneak attack damage for that attack."
+  }
 }

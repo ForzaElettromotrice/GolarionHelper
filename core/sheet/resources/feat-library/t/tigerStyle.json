@@ -24,5 +24,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, Bonus di Attacco Base +3 o Monaco di 3° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tiger Style",
+    "summary": "Il tuo stile di combattimento disarmato emula la forza e la ferocia di una tigre.",
+    "sourceSummary": "Your unarmed fighting style emulates the strength and ferocity of a tiger.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +3 o livello monaco 3°.",
+            "sourceText": ", base attack bonus +3 or monk level 3rd."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di questo stile, si ottiene un bonus +2 alla DMC contro corsa al toro, invasa, e manovre di viaggio. Puoi anche infliggere danni da taglio con i tuoi attacchi disarmati. Ogni volta che si segna un colpo critico con il tuo colpo disarmato taglio, il tuo avversario prende anche 1d4 punti di danni da sanguinamento all'inizio dei suoi prossimi due giri.\n\nNormale:\n\nGli scioperi non armati infliggono danni.",
+    "sourceDescription": "While using this style, you gain a +2 bonus to your CMD against bull rush, overrun, and trip maneuvers. You can also deal slashing damage with your unarmed strikes. Whenever you score a critical hit with your slashing unarmed strike, your opponent also takes 1d4 points of bleed damage at the start of his next two turns.\n\nNormal:\n\nUnarmed strikes deal bludgeoning damage."
+  }
 }

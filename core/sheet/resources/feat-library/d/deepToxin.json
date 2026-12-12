@@ -1,0 +1,54 @@
+{
+  "id": "deepToxin",
+  "name": "Tossina profonda",
+  "description": "Puoi consegnare veleni in profondità nella carne di un nemico.\n\nQuando si utilizza un'arma avvelenata per fare un attacco vitale, si aumenta la durata del veleno di un incremento di frequenza (ad esempio, una dose di veleno di scorpione di grandi dimensioni sarebbe durata per 7 round invece di 6 e una dose di veleno di drow sarebbe durata per 3 minuti invece di 2). Il veleno ha effetto immediato e non ha un tempo di insorgenza.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Colpo Vitale; bonus di attacco base +6; Artigianato (veleno) 6 gradi o uso di veleno caratteristica di classe. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Deep Toxin",
+    "summary": "Puoi consegnare veleni in profondità nella carne di un nemico.",
+    "sourceSummary": "You can deliver poisons deep into a foe's flesh.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": "; bonus di attacco base +6; Artigianato (veleno) 6 gradi o ",
+            "sourceText": "; base attack bonus +6; Craft (poison) 6 ranks or "
+          },
+          {
+            "text": "uso di veleno",
+            "sourceText": "poison use"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza un'arma avvelenata per fare un attacco vitale, si aumenta la durata del veleno di un incremento di frequenza (ad esempio, una dose di veleno di scorpione di grandi dimensioni sarebbe durata per 7 round invece di 6 e una dose di veleno di drow sarebbe durata per 3 minuti invece di 2). Il veleno ha effetto immediato e non ha un tempo di insorgenza.",
+    "sourceDescription": "When you use a poisoned weapon to make a Vital Strike, you increase the poison's duration by one frequency increment (for example, a dose of large scorpion venom would last for 7 rounds instead of 6 and a dose of drow poison would last for 3 minutes instead of 2). The poison takes effect immediately and does not have an onset time."
+  }
+}

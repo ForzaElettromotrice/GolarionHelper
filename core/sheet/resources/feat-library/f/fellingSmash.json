@@ -44,5 +44,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Felling Smash",
+    "summary": "Condividi tutta la tua attenzione a un colpo devastante, cercando di schiacciare il tuo avversario a terra.",
+    "sourceSummary": "You commit all your focus to a devastating blow, trying to crush your opponent to the ground.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, For 13, ",
+            "sourceText": "Int 13, Str 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Se usi l'azione di attacco per effettuare un singolo attacco in mischia al tuo bonus di attacco base più alto mentre usi Power Attack e colpisci un avversario, puoi passare un'azione veloce per tentare una manovra di combattimento in viaggio contro quell'avversario.",
+    "sourceDescription": "If you use the attack action to make a single melee attack at your highest base attack bonus while using Power Attack and you hit an opponent, you can spend a swift action to attempt a trip combat maneuver against that opponent."
+  }
 }

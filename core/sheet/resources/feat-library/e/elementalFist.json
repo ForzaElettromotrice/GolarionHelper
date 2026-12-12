@@ -35,5 +35,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Elemental Fist",
+    "summary": "Potenzia il tuo sciopero con energia elementare",
+    "sourceSummary": "You empower your strike with elemental energy",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, Sag 13, ",
+            "sourceText": "Con 13, Wis 13, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Elemental Strike, selezionare uno dei seguenti tipi di energia: acido, freddo, elettricità o fuoco. In caso di colpo riuscito, l'attacco infligge danni normalmente più 1d6 danni del tipo scelto. Devi dichiarare che stai usando questo talento prima di fare il tuo lancio di attacco (quindi un tiro per colpire fallito rovina il tentativo). Puoi tentare un attacco di pugno elementare una volta al giorno per ogni quattro livelli raggiunti (vedi Speciale), e non più di una volta per round.\n\nSpeciale:\n\nUn monaco dei quattro venti riceve il Pugno Elementale come un'impresa bonus al 1° livello, anche se non soddisfa i prerequisiti. Un monaco può tentare un attacco di pugni elementari un numero di volte al giorno pari al suo livello di monaco, più una volta in più al giorno per ogni quattro livelli che ha in classi diverse da monaco.",
+    "sourceDescription": "When you use Elemental Strike pick one of the following energy types: acid, cold, electricity, or fire. On a successful hit, the attack deals damage normally plus 1d6 points of damage of the chosen type. You must declare that you are using this feat before you make your attack roll (thus a failed attack roll ruins the attempt). You may attempt an elemental fist attack once per day for every four levels you have attained (see Special), and no more than once per round.\n\nSpecial:\n\nA monk of the four winds receives Elemental Fist as a bonus feat at 1st level, even if he does not meet the prerequisites. A monk may attempt an Elemental Fist attack a number of times per day equal to his monk level, plus one more time per day for every four levels he has in classes other than monk."
+  }
 }

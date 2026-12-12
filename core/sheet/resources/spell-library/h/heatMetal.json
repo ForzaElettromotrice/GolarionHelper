@@ -59,5 +59,79 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: Equipaggiamento in metallo di 1 creatura ogni 2 livelli; due delle quali non possono trovarsi a più di 9 m l’una dall’altra; oppure 12,5 kg di metallo/livello entro un cerchio di 9 m. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Heat Metal",
+    "description": "Il metallo di calore fa sì che gli oggetti metallici diventino rossi. Il metallo non magico non riceve alcun tiro salvezza. Al metallo magico è consentito un tiro salvezza contro l'incantesimo. Un oggetto in possesso di una creatura usa il bonus di tiro salvezza della creatura a meno che il proprio non sia più alto.\n\nUna creatura subisce danni da fuoco se la sua attrezzatura è riscaldata. Si prende il pieno danno se la sua armatura, scudo o arma è interessato. La creatura subisce un danno minimo (1 punto o 2 punti; vedi la tabella) se non indossa o non impugna un oggetto del genere.\n\nAl primo round dell'incantesimo, il metallo diventa caldo e scomodo da toccare, ma non infligge danni. Lo stesso effetto si verifica anche nell'ultimo round della durata dell'incantesimo. Durante il secondo (e anche il prossimo-ultimo) rotondo, il calore intenso provoca dolore e danni. Nel terzo, quarto e quinto round, il metallo è caldo e provoca più danni, come mostrato nella tabella sottostante.\n\n| Round | Temperatura del metallo | Danni |\n| --- | --- | --- |\n| 1 | Caldo | Nessuno |\n| 2 | Caldo | 1d4 punti |\n| 3-5 | Smalto | 2d4 punti |\n| 6 | Caldo | 1d4 punti |\n| 7 | Caldo | Nessuno |\n\nQualsiasi freddo abbastanza intenso da danneggiare la creatura nega il danno da fuoco dall'incantesimo (e viceversa) su una base punto per punto. Se gettato sott'acqua, il metallo di calore infligge metà dei danni e bolle l'acqua circostante.\n\nIl metallo termico contrasta e dissipa il metallo freddo.",
+    "sourceDescription": "Heat metal causes metal objects to become red-hot. Unattended, nonmagical metal gets no saving throw. Magical metal is allowed a saving throw against the spell. An item in a creature's possession uses the creature's saving throw bonus unless its own is higher.\n\nA creature takes fire damage if its equipment is heated. It takes full damage if its armor, shield, or weapon is affected. The creature takes minimum damage (1 point or 2 points; see the table) if it's not wearing or wielding such an item.\n\nOn the first round of the spell, the metal becomes warm and uncomfortable to touch but deals no damage. The same effect also occurs on the last round of the spell's duration. During the second (and also the next-to-last) round, intense heat causes pain and damage. In the third, fourth, and fifth rounds, the metal is searing hot, and causes more damage, as shown on the table below.\n\n| Round | Metal Temperature | Damage |\n| --- | --- | --- |\n| 1 | Warm | None |\n| 2 | Hot | 1d4 points |\n| 3-5 | Searing | 2d4 points |\n| 6 | Hot | 1d4 points |\n| 7 | Warm | None |\n\nAny cold intense enough to damage the creature negates fire damage from the spell (and vice versa) on a point-for-point basis. If cast underwater, heat metal deals half damage and boils the surrounding water.\n\nHeat metal counters and dispels chill metal.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Trasmutazione [fuoco]",
+        "sourceDescription": "Transmutation [fire]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Cacciatore 2, Druido 2, Occultista 2, Parapsichico 2",
+        "sourceDescription": "Druid 2, Hunter 2, Occultist 2, Psychic 2"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Sole 2",
+        "sourceDescription": "Sun 2"
+      },
+      {
+        "name": "Sottodominio",
+        "sourceName": "Subdomain",
+        "description": "Metallo 2",
+        "sourceDescription": "Metal 2"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, FD",
+        "sourceDescription": "V, S, DF"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "Equipaggiamento in metallo di 1 creatura ogni 2 livelli; due delle quali non possono trovarsi a più di 9 m l’una dall’altra; oppure 12,5 kg di metallo/livello entro un cerchio di 9 m",
+        "sourceDescription": "metal equipment of one creature per two levels, no two of which can be more than 30 ft. apart, or 25 lbs. of metal/level, all of which must be within a 30-ft. circle"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "7 round",
+        "sourceDescription": "7 rounds"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (oggetto)",
+        "sourceDescription": "Will negates (object)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì (oggetto)",
+        "sourceDescription": "yes (object)"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

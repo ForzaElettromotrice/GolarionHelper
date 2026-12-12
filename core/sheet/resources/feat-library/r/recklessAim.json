@@ -1,0 +1,64 @@
+{
+  "id": "recklessAim",
+  "name": "Obiettivo senza reck",
+  "description": "La tua mancanza di rispetto per gli altri si rivela un vantaggio quando spari proiettili in mischia.\n\nQuando si spara o si lanciano armi a distanza contro un avversario impegnato in mischia, è possibile scegliere di prendere una penalità di -1 alla propria CA e ottenere un bonus di competenza +2 sul proprio tiro d'attacco. Tuttavia, quando si lancia un naturale 1 su un tiro per colpire a distanza fatto con questo bonus, si colpisce automaticamente una creatura adiacente casuale che minaccia il bersaglio desiderato.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tiro Ravvicinato",
+      "feat": {
+        "id": "pointBlankShot"
+      }
+    },
+    {
+      "description": "Tiro Preciso",
+      "feat": {
+        "id": "preciseShot"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Reckless Aim",
+    "summary": "La tua mancanza di rispetto per gli altri si rivela un vantaggio quando spari proiettili in mischia.",
+    "sourceSummary": "Your lack of regard for others proves a boon when you fire projectiles into melee.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si spara o si lanciano armi a distanza contro un avversario impegnato in mischia, è possibile scegliere di prendere una penalità di -1 alla propria CA e ottenere un bonus di competenza +2 sul proprio tiro per colpire. Tuttavia, quando si lancia un naturale 1 su un tiro per colpire a distanza fatto con questo bonus, si colpisce automaticamente una creatura adiacente casuale che minaccia il bersaglio desiderato.",
+    "sourceDescription": "When you shoot or throw ranged weapons at an opponent engaged in melee, you can choose to take a -1 penalty to your AC and gain a +2 competence bonus on your attack roll. However, when you roll a natural 1 on a ranged attack roll made with this bonus, you automatically hit a random adjacent creature that threatens your intended target."
+  }
+}

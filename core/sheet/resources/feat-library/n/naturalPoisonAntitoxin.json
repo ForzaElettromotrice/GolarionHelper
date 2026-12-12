@@ -1,0 +1,46 @@
+{
+  "id": "naturalPoisonAntitoxin",
+  "name": "Antitossina veleno naturale",
+  "description": "Hai imparato a creare antitossina che può resistere ai veleni naturali.\n\nQuando si riesce a un controllo di Craft (alchimia) per creare un antitossina utilizzando una dose di un veleno naturale che hai raccolto, si aumenta la durata dell'antitossina ad una quantità pari a 4 ore più un'ora in più per ogni 5 con cui il risultato supera la CD.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Raccolta di veleni naturali, Artigianato (alchimia) 8 gradi, Sopravvivenza 8 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Natural Poison Antitoxin",
+    "summary": "Hai imparato a creare antitossina che può resistere ai veleni naturali.",
+    "sourceSummary": "You have learned how to create antitoxin that can resist natural poisons.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Raccolta di veleni naturali",
+            "sourceText": "Natural Poison Harvester",
+            "featId": "naturalPoisonHarvester"
+          },
+          {
+            "text": ", Artigianato (alchimia) 8 gradi, Sopravvivenza 8 gradi.",
+            "sourceText": ", Craft (alchemy) 8 ranks, Survival 8 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si riesce a una prova di Artigianato (alchimia) per creare un antitossina utilizzando una dose di un veleno naturale che hai raccolto, si aumenta la durata dell'antitossina ad una quantità pari a 4 ore più un'ora in più per ogni 5 con cui il risultato supera la CD.",
+    "sourceDescription": "When you succeed at a Craft (alchemy) check to create an antitoxin using a dose of a natural poison you harvested, you increase the duration of the antitoxin to an amount equal to 4 hours plus an additional hour for every 5 by which your result exceeds the DC."
+  }
+}

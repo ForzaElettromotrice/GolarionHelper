@@ -1,0 +1,56 @@
+{
+  "id": "elvenBattleStyle",
+  "name": "Elven stile battaglia",
+  "description": "Si maneggiano le armi tradizionali elfiche con grazia.\n\nMentre brandiscono una spada lunga, uno stupratore o qualsiasi arma da mischia che ha \"un altro\" nel suo nome, i controlli di manovra di combattimento tentati con quell'arma come attacchi di opportunità non provocano essi stessi attacchi di opportunità.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Addestramento Marziale Elfico, Arma Accurata, bonus di attacco base +1, arma familiarità tratto razziale. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Elven Battle Style",
+    "summary": "Si maneggiano le armi tradizionali elfiche con grazia.",
+    "sourceSummary": "You wield traditional elven weapons with grace.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Addestramento Marziale Elfico",
+            "sourceText": "Elven Battle Training",
+            "featId": "elvenBattleTraining"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Accurata",
+            "sourceText": "Weapon Finesse",
+            "featId": "weaponFinesse"
+          },
+          {
+            "text": ", bonus di attacco base +1, arma familiarità tratto razziale.",
+            "sourceText": ", base attack bonus +1, weapon familiarity racial trait."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre brandiscono una spada lunga, uno stupratore o qualsiasi arma da mischia che ha \"un altro\" nel suo nome, le prove di manovra in combattimento tentati con quell'arma come attacchi di opportunità non provocano essi stessi attacchi di opportunità.",
+    "sourceDescription": "While wielding a longsword, a rapier, or any melee weapon that has \"elven\" in its name, combat maneuver checks attempted with that weapon as attacks of opportunity don't themselves provoke attacks of opportunity."
+  }
+}

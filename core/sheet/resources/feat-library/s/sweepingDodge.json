@@ -1,0 +1,57 @@
+{
+  "id": "sweepingDodge",
+  "name": "Spazzatura Dodge",
+  "description": "Una rapida spazzata del mantello devia un attacco in arrivo.\n\nQuando si effettua un duello schivare mentre si indossa un mantello, si ottiene l'evasione (come l'abilità canaglia). Se un colpo critico o un attacco di sneak viene segnato su di te, c'è una probabilità del 25% che il colpo critico o un attacco di sneak venga negato e il danno venga invece rotolato normalmente. Questa impresa si applica solo fino a quando l'attacco che ha innescato l'azione immediata non viene risolto. Questa impresa non si accumula con l'armatura di fortificazione abilità speciale o effetti simili.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sweeping Dodge",
+    "summary": "Una rapida spazzata del mantello devia un attacco in arrivo.",
+    "sourceSummary": "A quick sweep of your cloak deflects an incoming attack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua un duello schivare mentre si indossa un mantello, si ottiene l'evasione (come l'abilità canaglia). Se un colpo critico o un attacco di sneak viene segnato su di te, c'è una probabilità del 25% che il colpo critico o un attacco di sneak venga negato e il danno venga invece rotolato normalmente. Questo talento si applica solo fino a quando l'attacco che ha innescato l'azione immediata non viene risolto. Questo talento non si accumula con l'armatura di fortificazione abilità speciale o effetti simili.",
+    "sourceDescription": "When you make a dueling dodge while wearing a cloak, you gain evasion (as the rogue ability). If a critical hit or sneak attack is scored on you, there is a 25% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. This feat only applies until the attack that triggered the immediate action is resolved. This feat does not stack with the fortification armor special ability or similar effects."
+  }
+}

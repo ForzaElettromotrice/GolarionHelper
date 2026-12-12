@@ -24,5 +24,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, Schivare, Bonus di Attacco Base +2 o Monaco di 1° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Crane Style",
+    "summary": "Le tue tecniche di combattimento disarmate si fondono con la difesa aggraziata.",
+    "sourceSummary": "Your unarmed fighting techniques blend poise with graceful defense.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus base attacco +2 o livello monaco 1 °.",
+            "sourceText": ", base attack bonus +2 or monk level 1st."
+          }
+        ]
+      }
+    ],
+    "description": "Si prende solo una penalità -2 sui tiri per colpire per combattere in difesa. Mentre usi questo stile e combatti in difesa o usando l'azione di difesa totale, ottieni un bonus aggiuntivo di schivata +1 alla tua Classe Armatura.",
+    "sourceDescription": "You take only a -2 penalty on attack rolls for fighting defensively. While using this style and fighting defensively or using the total defense action, you gain an additional +1 dodge bonus to your Armor Class."
+  }
 }

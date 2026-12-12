@@ -33,5 +33,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (arma da lancio scelta) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Close-Quarters Thrower",
+    "summary": "Sei abbastanza agile da evitare attacchi di combattimento ravvicinato mentre lancia armi o bombe.",
+    "sourceSummary": "You are agile enough to avoid melee attacks while throwing weapons or bombs.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con arma da tiro selezionata.",
+            "sourceText": " with selected thrown weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un tipo di arma lanciata. Non si provocano attacchi di opportunità per effettuare attacchi a distanza utilizzando l'arma selezionata. Se sei un alchimista, e selezioni questo talento e scegli le bombe alchimiste, non provochi attacchi di opportunità per il processo di disegnare componenti, creare e lanciare una bomba.\n\nNormale:\n\nFare un attacco a distanza provoca attacchi di opportunità.",
+    "sourceDescription": "Choose a type of thrown weapon. You do not provoke attacks of opportunity for making ranged attacks using the selected weapon. If you are an alchemist, and you select this feat and choose alchemist bombs, you do not provoke attacks of opportunity for the process of drawing components of, creating, and throwing a bomb.\n\nNormal:\n\nMaking a ranged attack provokes attacks of opportunity."
+  }
 }

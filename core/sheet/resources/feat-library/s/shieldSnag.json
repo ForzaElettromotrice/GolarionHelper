@@ -1,0 +1,68 @@
+{
+  "id": "shieldSnag",
+  "name": "Scudo Snag",
+  "description": "Sai come navigare il tuo scudo intorno alle armi e puoi usarlo per mantenere il tuo equilibrio.\n\nTutti gli avversari colpiti dal tuo bash scudo sono anche presi di mira da un tentativo di disarmo libero, sostituendo il tiro d'attacco per il controllo delle manovre di combattimento. Questo tentativo di disarmare non provoca un attacco di opportunità. Non è possibile utilizzare questa abilità durante lo stesso round di un tentativo di corsa al toro fatto con Shield Slam o con qualsiasi altra abilità che influenzano il funzionamento del tuo scudo.\n\nQuando si utilizza uno scudo, si ottiene un bonus +4 sui controlli di forza per evitare di essere spazzati via da un forte vento e sui controlli di salita per catturarsi su un muro o una pendenza quando si cade.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Attacco con lo Scudo Migliorato",
+      "feat": {
+        "id": "improvedShieldBash"
+      }
+    },
+    {
+      "description": "Competenza negli Scudi",
+      "feat": {
+        "id": "shieldProficiency"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shield Snag",
+    "summary": "Sai come navigare il tuo scudo intorno alle armi e puoi usarlo per mantenere il tuo equilibrio.",
+    "sourceSummary": "You know how to navigate your shield around weapons and can use it to keep your balance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco con lo Scudo Migliorato",
+            "sourceText": "Improved Shield Bash",
+            "featId": "improvedShieldBash"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza negli Scudi",
+            "sourceText": "Shield Proficiency",
+            "featId": "shieldProficiency"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Tutti gli avversari colpiti dal tuo bash scudo sono anche presi di mira da un tentativo di disarmo libero, sostituendo il tiro per colpire per il controllo delle manovre di combattimento. Questo tentativo di disarmare non provoca un attacco di opportunità. Non è possibile utilizzare questa abilità durante lo stesso round di un tentativo di corsa al toro fatto con Shield Slam o con qualsiasi altra abilità che influenzano il funzionamento del tuo scudo.\n\nQuando si utilizza uno scudo, si ottiene un bonus +4 sulle prove di Forza per evitare di essere spazzati via da un forte vento e sui controlli di salita per catturarsi su un muro o una pendenza quando si cade.",
+    "sourceDescription": "Any opponents hit by your shield bash are also targeted by a free disarm attempt, substituting your attack roll for the combat maneuver check. This disarm attempt does not provoke an attack of opportunity. You cannot use this ability during the same round as a bull rush attempt made with Shield Slam or with any other abilities that affect how your shield bash works.\n\nWhen using a shield, you gain a +4 bonus on Strength checks to avoid being blown away by a strong wind and on Climb checks to catch yourself on a wall or slope when falling."
+  }
+}

@@ -23,5 +23,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Mobilità, Schivare; Attaccabrighe di 4° livello o Monaco di 4° livello, Bonus di Attacco Base +7. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Anticipate Dodge",
+    "summary": "La tua conoscenza della mobilità e la tua abilità di attacco ti consentono di contrastare gli avversari sfuggenti.",
+    "sourceSummary": "Your knowledge of mobility and your attack prowess allow you to thwart elusive opponents.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": "; bonus di attacco base +7, livello di rissa 4° o livello monaco 4°.",
+            "sourceText": "; base attack bonus +7, brawler level 4th, or monk level 4th."
+          }
+        ]
+      }
+    ],
+    "description": "Si sa automaticamente se una creatura che si può vedere ha un bonus schivare alla sua CA. Si guadagna fino a un bonus di +2 sui tiri per colpire contro un bersaglio che ha un bonus di schivare. Questo bonus non può superare il bonus schivare della creatura che si attacca.",
+    "sourceDescription": "You automatically know whether a creature you can see has a dodge bonus to its AC. You gain up to a +2 bonus on attack rolls against a target that has a dodge bonus. This bonus cannot exceed the dodge bonus of the creature you attack."
+  }
 }

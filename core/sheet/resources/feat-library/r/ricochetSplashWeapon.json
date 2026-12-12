@@ -25,5 +25,39 @@
       "message": "Applicare manualmente le regole di Armi a Spargimento Rimbalzanti: https://golarion.altervista.org/wiki/Talenti/Armi_a_Spargimento_Rimbalzanti. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Ricochet Splash Weapon",
+    "summary": "Anche quando le tue armi lanciate perdono, sono particolarmente pericolose.",
+    "sourceSummary": "Even when your thrown splash weapons miss, they are especially dangerous.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lanciare Oggetti",
+            "sourceText": "Throw Anything",
+            "featId": "throwAnything"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che la tua arma splash manca e il tiro di direzione errata indica che atterra in un quadrato occupato da una creatura, puoi fare un tiro per colpire (a una penalità di -5) come se avessi lanciato l'arma splash su quella creatura. Se questo tiro per colpire ha successo, l'arma colpisce e la creatura subisce danni completi invece di danni da schizzi. I quadrati adiacenti a questa creatura subiscono ancora danni da spruzzi come al solito.\n\nNormale:\n\nUn'arma lanciata che manca infligge danni da spruzzi nella piazza in cui atterra e nelle piazze adiacenti.",
+    "sourceDescription": "Whenever your splash weapon misses and the misdirection roll indicates it lands in a square occupied by a creature, you may make an attack roll (at a -5 penalty) as if you had thrown the splash weapon at that creature. If this attack roll succeeds, the splash weapon hits and the creature takes full damage instead of splash damage. Squares adjacent to this creature still take splash damage as normal.\n\nNormal:\n\nA thrown splash weapon that misses deals splash damage in the square where it lands and in adjacent squares."
+  }
 }

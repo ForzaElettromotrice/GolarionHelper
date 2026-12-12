@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Guidatore Abile con il tipo di veicolo selezionato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Expert Driver",
+    "summary": "Quando si guida un tipo di veicolo scelto, si mostra un controllo incredibile, manovrando il veicolo con maggiore facilità e fermandosi con precisione.",
+    "sourceSummary": "When driving a chosen type of vehicle, you exhibit incredible control, maneuvering the vehicle with greater ease and stopping with uncanny precision.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Guidatore Abile",
+            "sourceText": "Skilled Driver",
+            "featId": "skilledDriver"
+          },
+          {
+            "text": " con il tipo di veicolo selezionato.",
+            "sourceText": " with the selected vehicle type."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi accelerare, decelerare o trasformare l'azione come azione di movimento invece di un'azione standard. Inoltre, quando si ferma un veicolo, si sottrae 10 piedi dal rotolo per determinare quanti piedi il veicolo si muove in avanti prima che si fermi.",
+    "sourceDescription": "You can make an accelerate, decelerate, or turn action as a move action instead of a standard action. Furthermore, when stopping a vehicle, you subtract 10 feet from the roll to determine how many feet the vehicle moves forward before it stops."
+  }
 }

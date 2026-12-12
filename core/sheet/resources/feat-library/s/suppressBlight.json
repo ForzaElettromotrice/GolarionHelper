@@ -1,0 +1,64 @@
+{
+  "id": "suppressBlight",
+  "name": "Sopprimere Blight",
+  "description": "Puoi sopprimere temporaneamente le afflizioni causate dalla piaga, a un costo a lungo termine.\n\nUna volta al giorno come azione standard, quando si soffre di una maledizione o di un effetto malattia, è possibile sopprimere gli effetti (come veleno di ritardo) per 1 ora per 3 livelli di carattere (minimo 1 ora). Mentre l'afflizione è soppressa, si ottiene una serie di punti ferita temporanei pari alla CD salvo l'afflizione soppressa, che durano fino a quando gli effetti dell'afflizione sono soppressi. Alla fine di questa durata, gli effetti ritornano e tutti i successivi tiri salvezza CD contro l'afflizione (compresa la CD per porre fine permanentemente all'effetto) sono aumentati di 2, ad un aumento massimo di metà dei tuoi Dadi Colpiti; non puoi sopprimere un'afflizione la cui CD Salva è già stata aumentata al massimo.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tempra Possente",
+      "feat": {
+        "id": "greatFortitude"
+      }
+    },
+    {
+      "description": "Volontà di Ferro",
+      "feat": {
+        "id": "ironWill"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Suppress Blight",
+    "summary": "Puoi sopprimere temporaneamente le afflizioni causate dalla piaga, a un costo a lungo termine.",
+    "sourceSummary": "You can temporarily suppress afflictions brought on by blight, at a long-term cost.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tempra Possente",
+            "sourceText": "Great Fortitude",
+            "featId": "greatFortitude"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Volontà di Ferro",
+            "sourceText": "Iron Will",
+            "featId": "ironWill"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta al giorno come azione standard, quando si soffre di una maledizione o di un effetto malattia, è possibile sopprimere gli effetti (come veleno di ritardo) per 1 ora per 3 livelli del personaggio (minimo 1 ora). Mentre l'afflizione è soppressa, si ottiene una serie di punti ferita temporanei pari alla CD salvo l'afflizione soppressa, che durano fino a quando gli effetti dell'afflizione sono soppressi. Alla fine di questa durata, gli effetti ritornano e tutti i successivi tiri salvezza CD contro l'afflizione (compresa la CD per porre fine permanentemente all'effetto) sono aumentati di 2, ad un aumento massimo di metà dei tuoi Dadi Colpiti; non puoi sopprimere un'afflizione la cui CD Salva è già stata aumentata al massimo.",
+    "sourceDescription": "Once per day as a standard action, when you are suffering from a curse or disease effect, you can suppress the effects (as delay poison) for 1 hour per 3 character levels (minimum 1 hour). While the affliction is suppressed, you gain a number of temporary hit points equal to the suppressed affliction's save DC, which last as long as the affliction's effects are suppressed. At the end of this duration, the effects return and all subsequent saving throw DCs against the affliction (including the DC to permanently end the effect) are increased by 2, to a maximum increase of half your Hit Dice; you can't suppress an affliction whose save DC has already been increased to its maximum."
+  }
+}

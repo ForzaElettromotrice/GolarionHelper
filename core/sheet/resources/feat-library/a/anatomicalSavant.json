@@ -1,0 +1,53 @@
+{
+  "id": "anatomicalSavant",
+  "name": "Savant anatomico",
+  "description": "Sai come eseguire attacchi mortali anche contro i bersagli più nebulosi.\n\nScegli un'arma con cui hai l'impresa di messa a fuoco delle armi. Quando colpisci un avversario che ha la possibilità di negare colpi critici o attacchi di nascosto, come ad esempio dall'abilità speciale dell'armatura di fortificazione, riduci quella probabilità del 25%. Trattare le creature che sono normalmente immuni a colpi critici e attacchi di nascosto come invece avere una probabilità del 75% di negare il colpo critico o attacco di nascosto, prendendo solo il danno normale dell'attacco.\n\nSpeciale:\n\nPuoi fare questo talento più volte. Ogni volta che si prende l'impresa, si applica a un'arma diversa.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Arma Focalizzata",
+      "feat": {
+        "id": "weaponFocus"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +12",
+      "expression": "@bab >= 12"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Anatomical Savant",
+    "summary": "Sai come eseguire attacchi mortali anche contro i bersagli più nebulosi.",
+    "sourceSummary": "You know how to perform deadly strikes against even the most nebulous of targets.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +12.",
+            "sourceText": ", base attack bonus +12."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un'arma con cui hai l'impresa di messa a fuoco delle armi. Quando colpisci un avversario che ha la possibilità di negare colpi critici o attacchi di nascosto, come ad esempio dall'abilità speciale dell'armatura di fortificazione, riduci quella probabilità del 25%. Trattare le creature che sono normalmente immuni a colpi critici e attacchi di nascosto come invece avere una probabilità del 75% di negare il colpo critico o attacco di nascosto, prendendo solo il danno normale dell'attacco.\n\nSpeciale:\n\nPuoi fare questo talento più volte. Ogni volta che si prende l'impresa, si applica a un'arma diversa.",
+    "sourceDescription": "Choose one weapon with which you have the Weapon Focus feat. When you strike an opponent that has a chance of negating critical hits or sneak attacks, such as from the fortification armor special ability, reduce that chance by 25%. Treat creatures that are normally immune to critical hits and sneak attacks as instead having a 75% chance to negate the critical hit or sneak attack, taking only the attack's normal damage.\n\nSpecial:\n\nYou can take this feat multiple times. Each time you take the feat, it applies to a different weapon."
+  }
+}

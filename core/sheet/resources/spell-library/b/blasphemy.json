@@ -44,5 +44,73 @@
       "message": "Verificare e applicare manualmente le regole di Blasfemia: https://golarion.altervista.org/wiki/Incantesimi/Blasfemia Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Blasphemy",
+    "description": "Qualsiasi creatura non malvagia nell'area di un incantesimo di blasfemia subisce i seguenti effetti negativi.\n\n| DV | Effetto |\n| --- | --- |\n| Uguale al livello dell’incantatore | Frastornato |\n| Fino al livello dell’incantatore - 1 | Indebolito, frastornato |\n| Fino al livello dell’incantatore - 5 | Paralizzato, indebolito, frastornato |\n| Fino al livello dell’incantatore - 10 | Ucciso, paralizzato, indebolito, frastornato |\n\nGli effetti sono cumulativi e simultanei. Un tiro salvezza sulla Volontà riduce o elimina questi effetti. Le creature colpite da più effetti fanno solo un tiri salvezzao e applicano il risultato a tutti gli effetti.\n\nDazed: La creatura non può intraprendere azioni per 1 round, anche se si difende normalmente. Salva negazioni.\n\nIndebolito: Il punteggio di Forza della creatura diminuisce di 2d6 punti per 2d4 round. Risparmiate la metà.\n\nParalizzato: la creatura è paralizzata e indifesa per 1d10 minuti. Save riduce l'effetto paralizzato a 1 round.\n\nUcciso: le creature viventi muoiono. Le creature non morte vengono distrutte. Salva negazioni. Se il tiri salvezzao ha esito positivo, la creatura subisce invece 3d6 danni + 1 punto per livello dell’incantatore (massimo +25).\n\nInoltre, se sei sul tuo aereo di casa quando getti questo incantesimo, le creature extraplanari non evil all'interno dell'area vengono immediatamente bandite sui loro piani di casa. Le creature così bandite non possono tornare per almeno 24 ore. Questo effetto avviene indipendentemente dal fatto che le creature sentano o meno la bestemmia. L'effetto bandimento consente a un tiro salvezza sulla Volontà (a una penalità di -4) di negare.\n\nLe creature i cui Dadi Vita superano il tuo livello dell’incantatore non sono influenzate dalla blasfemia.",
+    "sourceDescription": "Any nonevil creature within the area of a blasphemy spell suffers the following ill effects.\n\n| HD | Effect |\n| --- | --- |\n| Equal to caster level | Dazed |\n| Up to caster level - 1 | Weakened, dazed |\n| Up to caster level - 5 | Paralyzed, weakened, dazed |\n| Up to caster level - 10 | Killed, paralyzed, weakened, dazed |\n\nThe effects are cumulative and concurrent. A successful Will save reduces or eliminates these effects. Creatures affected by multiple effects make only one save and apply the result to all the effects.\n\nDazed: The creature can take no actions for 1 round, though it defends itself normally. Save negates.\n\nWeakened: The creature's Strength score decreases by 2d6 points for 2d4 rounds. Save for half.\n\nParalyzed: The creature is paralyzed and helpless for 1d10 minutes. Save reduces the paralyzed effect to 1 round.\n\nKilled: Living creatures die. Undead creatures are destroyed. Save negates. If the save is successful, the creature instead takes 3d6 points of damage + 1 point per caster level (maximum +25).\n\nFurthermore, if you are on your home plane when you cast this spell, nonevil extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the blasphemy or not. The banishment effect allows a Will save (at a -4 penalty) to negate.\n\nCreatures whose Hit Dice exceed your caster level are unaffected by blasphemy.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Invocazione [male, sonoro]",
+        "sourceDescription": "Evocation [evil, sonic]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Chierico 7, Inquisitore 6, Oracolo 7",
+        "sourceDescription": "Cleric 7, Inquisitor 6, Oracle 7"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Male 7",
+        "sourceDescription": "Evil 7"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V",
+        "sourceDescription": "V"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "12 m",
+        "sourceDescription": "40 ft."
+      },
+      {
+        "name": "Area",
+        "sourceName": "Area",
+        "description": "creature non malvagie entro una propagazione con raggio 12 m",
+        "sourceDescription": "nonevil creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà parziale",
+        "sourceDescription": "Will partial"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì",
+        "sourceDescription": "yes"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

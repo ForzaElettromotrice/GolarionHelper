@@ -39,5 +39,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Frusta); Prerequisito da verificare manualmente: Maestria con la Frusta; Prerequisito da verificare manualmente: Frustata del Balor Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Balor Whip",
+    "summary": "Puoi tirare dentro i nemici con la tua frusta e poi attaccarli con la tua spada.",
+    "sourceSummary": "You can pull in foes with your whip and then attack them with your sword.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Frustata del Balor",
+            "sourceText": "Balor Whip",
+            "featId": "balorWhip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Frustata del Balor Migliorata",
+            "sourceText": "Improved Balor Whip",
+            "featId": "improvedBalorWhip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestria con la Frusta",
+            "sourceText": "Whip Mastery",
+            "featId": "whipMastery"
+          },
+          {
+            "text": ", bonus di attacco base +16.",
+            "sourceText": ", base attack bonus +16."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi la Frusta di Balor migliorata per effettuare un singolo attacco al tuo bonus di attacco più alto, il tuo range di minacce critiche aumenta a 19-20 e ottieni un bonus di +4 sui tiri di conferma critici se minacci un colpo critico con quell'attacco.",
+    "sourceDescription": "When you use Improved Balor Whip to make a single attack at your highest attack bonus, your critical threat range increases to 19-20 and you gain a +4 bonus on critical confirmation rolls if you threaten a critical hit with that attack."
+  }
 }

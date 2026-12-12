@@ -1,0 +1,49 @@
+{
+  "id": "oneInchPunch",
+  "name": "Punch da un pollice",
+  "description": "Combina la forza di più colpi in un singolo colpo per potenzialmente mandare un nemico in volo.\n\nQuando si effettua un attacco completo contro un nemico corporeo, è possibile rinunciare a più attacchi per fare un attacco disarmato al tuo bonus di attacco base più alto. Per ogni attacco che si dimentica, è possibile aggiungere metà del modificatore di forza (minimo +0) al tiro danno. Se colpisci questo attacco, puoi provare un controllo di manovra di combattimento di corsa al toro come azione gratuita, sostituendo il risultato del tiro d'attacco per il risultato del controllo di manovra di combattimento e aggiungendo un bonus pari alla metà del modificatore di forza per ogni attacco che rinunci. Questa corsa al toro non provoca un attacco di opportunità, e non ti muovi a causa della corsa al toro.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "One-Inch Punch",
+    "summary": "Combina la forza di più colpi in un singolo colpo per potenzialmente mandare un nemico in volo.",
+    "sourceSummary": "You combine the force of multiple blows into a single strike to potentially send a foe flying.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua un attacco completo contro un nemico corporeo, è possibile rinunciare a più attacchi per fare un attacco disarmato al tuo bonus di attacco base più alto. Per ogni attacco che si dimentica, è possibile aggiungere metà del modificatore di forza (minimo +0) al tiro danno. Se colpisci questo attacco, puoi provare una prova di manovra in combattimento di corsa al toro come azione gratuita, sostituendo il risultato del tiro per colpire per il risultato della prova di manovra in combattimento e aggiungendo un bonus pari alla metà del modificatore di forza per ogni attacco che rinunci. Questa corsa al toro non provoca un attacco di opportunità, e non ti muovi a causa della corsa al toro.",
+    "sourceDescription": "When making a full attack against a corporeal foe, you can forgo multiple attacks to make one unarmed strike at your highest base attack bonus. For each attack you forgo, you can add half your Strength modifier (minimum +0) to your damage roll. If you hit with this attack, you can attempt a bull rush combat maneuver check as a free action, substituting your attack roll result for the combat maneuver check result and adding a bonus equal to half your Strength modifier for each attack you forgo. This bull rush does not provoke an attack of opportunity, and you do not move as a result of the bull rush."
+  }
+}

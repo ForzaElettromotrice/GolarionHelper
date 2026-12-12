@@ -1,0 +1,88 @@
+{
+  "id": "crashingWaveStyle",
+  "name": "Stile onda d'urto",
+  "description": "Tu spingi incessantemente i tuoi nemici in giro, mentre il mare muove quelli dentro e sopra di esso contro la loro volontà.\n\nQuando si trascina o si riposiziona con successo un avversario durante l'utilizzo di questo stile, in qualsiasi momento durante il trascinamento o il riposizionamento dell'avversario, è possibile spostare 5 piedi come azione immediata, incluso il movimento in un quadrato precedentemente occupato dall'avversario, anche se si è già fatto un'azione di movimento in questo round. Questo movimento non provoca attacchi di opportunità.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 13",
+      "expression": "@wis >= 13"
+    },
+    {
+      "description": "Trascinare Migliorato",
+      "feat": {
+        "id": "improvedDrag"
+      }
+    },
+    {
+      "description": "Riposizionare Migliorato",
+      "feat": {
+        "id": "improvedReposition"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Crashing Wave Style",
+    "summary": "Tu spingi incessantemente i tuoi nemici in giro, mentre il mare muove quelli dentro e sopra di esso contro la loro volontà.",
+    "sourceSummary": "You relentlessly push your enemies around, as the sea moves those within and upon it against their will.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Trascinare Migliorato",
+            "sourceText": "Improved Drag",
+            "featId": "improvedDrag"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riposizionare Migliorato",
+            "sourceText": "Improved Reposition",
+            "featId": "improvedReposition"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si trascina o si riposiziona con successo un avversario durante l'utilizzo di questo stile, in qualsiasi momento durante il trascinamento o il riposizionamento dell'avversario, è possibile spostare 5 piedi come azione immediata, incluso il movimento in un quadrato precedentemente occupato dall'avversario, anche se si è già fatto un'azione di movimento in questo round. Questo movimento non provoca attacchi di opportunità.",
+    "sourceDescription": "When you successfully drag or reposition an opponent while using this style, at any point during the dragging or repositioning of the opponent, you can move 5 feet as an immediate action, including moving into a square previously occupied by the opponent, even if you have already taken a move action this round. This movement does not provoke attacks of opportunity."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "shotOnTheRunMythic",
+  "name": "Tirare in Movimento (mitico)",
+  "description": "Con facilità, puoi scattare due colpi mentre sfreccia sul campo di battaglia.\n\nOgni volta che usi Shot on the Run, puoi effettuare due attacchi a distanza al tuo bonus di attacco base più alto in qualsiasi momento durante il tuo movimento, invece di uno solo.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tirare in Movimento",
+      "feat": {
+        "id": "shotOnTheRun"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shot on the Run, Mythic",
+    "summary": "Con facilità, puoi scattare due colpi mentre sfreccia sul campo di battaglia.",
+    "sourceSummary": "With ease, you can snap off two shots while dashing across the battlefield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tirare in Movimento",
+            "sourceText": "Shot on the Run",
+            "featId": "shotOnTheRun"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi Shot on the Run, puoi effettuare due attacchi a distanza al tuo bonus di attacco base più alto in qualsiasi momento durante il tuo movimento, invece di uno solo.",
+    "sourceDescription": "Whenever you use Shot on the Run, you can make two ranged attacks at your highest base attack bonus at any point during your movement, instead of just one."
+  }
+}

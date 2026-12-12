@@ -26,5 +26,35 @@
       "message": "Applicare manualmente le regole di Critico Affaticante: https://golarion.altervista.org/wiki/Talenti/Critico_Affaticante. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tiring Critical",
+    "summary": "I tuoi colpi critici causano gli avversari a diventare affaticati.",
+    "sourceSummary": "Your critical hits cause opponents to become fatigued.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", bonus di attacco base +13.",
+            "sourceText": ", base attack bonus +13."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico, il tuo avversario diventa affaticato. Questo talento non ha alcun effetto aggiuntivo su una creatura affaticata o esausta.\n\nSpeciale:\n\nPuoi applicare gli effetti di un'impresa critica a un determinato colpo critico solo a meno che tu non possieda la Maestria Critica.",
+    "sourceDescription": "Whenever you score a critical hit, your opponent becomes fatigued. This feat has no additional effect on a fatigued or exhausted creature.\n\nSpecial:\n\nYou can only apply the effects of one critical feat to a given critical hit unless you possess Critical Mastery."
+  }
 }

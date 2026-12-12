@@ -35,5 +35,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Privilegio di classe Anatema; Prerequisito da verificare manualmente: Arma Focalizzata; Prerequisito da verificare manualmente: personaggio di 8° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Intimidating Bane",
+    "summary": "La tua arma da guerra colpisce i tuoi nemici.",
+    "sourceSummary": "Your bane weapon strikes fear into your enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Bane classe caratteristica, ",
+            "sourceText": "Bane class feature, "
+          },
+          {
+            "text": "Maestria Intimorente",
+            "sourceText": "Dazzling Display",
+            "featId": "dazzlingDisplay"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", livello del personaggio 8.",
+            "sourceText": ", character level 8th."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi Dazzling Display mentre la funzione bane è attiva, ottieni un bonus di +2 sulla prova di Intimidire che Dazzling Display consente contro creature del tipo che la tua arma bane attualmente colpisce. Tali creature rimangono scosse mentre la tua caratteristica di bane è ancora attiva ed efficace contro il loro tipo di creatura.",
+    "sourceDescription": "Whenever you use Dazzling Display while your bane feature is active, you gain a +2 bonus on the Intimidate check that Dazzling Display allows against creatures of the type your bane weapon currently affects. Such creatures remain shaken while your bane feature is still active and effective against their creature type."
+  }
 }

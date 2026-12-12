@@ -1,0 +1,57 @@
+{
+  "id": "improvedParry",
+  "name": "Migliorato Parry",
+  "description": "Un colpo di polso lega l'arma del tuo avversario.\n\nQuando si parri con successo l'attacco in mischia di un nemico (con una parry di duello o la caratteristica di classe parry), il prossimo attacco in mischia contro il bersaglio non consente al nemico di applicare il suo bonus di Destrezza alla CA (se presente). Questo attacco deve essere effettuato prima della fine del tuo prossimo turno.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Parry",
+    "summary": "Un colpo di polso lega l'arma del tuo avversario.",
+    "sourceSummary": "A flick of the wrist binds your opponent's weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si parri con successo l'attacco in mischia di un nemico (con una parry di duello o la privilegio di classe parry), il prossimo attacco in mischia contro il bersaglio non consente al nemico di applicare il suo bonus di Destrezza alla CA (se presente). Questo attacco deve essere effettuato prima della fine del tuo prossimo turno.",
+    "sourceDescription": "When you successfully parry a foe's melee attack (with a dueling parry or the parry class feature), your next melee attack against the target does not allow the enemy to apply its Dexterity bonus to AC (if any). This attack must be made before the end of your next turn."
+  }
+}

@@ -61,7 +61,7 @@ int main()
     auto &manager = FeatDefinitionManager::instance();
     assert(&manager == &FeatDefinitionManager::instance());
     auto views = manager.toView();
-    assert(views.size() > 1600);
+    assert(views.size() >= 3568);
     std::set<std::string> ids;
     std::string previousId;
     for (const auto &view : views)
@@ -115,6 +115,12 @@ int main()
     expectInvalid([&] { manager.get("missing"); });
     expectInvalid([&] { manager.get(" "); });
     assert(&feat == &manager.get("improvedInitiative"));
+
+    const auto &mythicPowerAttack = manager.get("powerAttackMythic");
+    assert(mythicPowerAttack.types == std::vector{FeatType::Mythic});
+    assert(mythicPowerAttack.requirements.size() == 1 && mythicPowerAttack.requirements.front().feat);
+    assert(mythicPowerAttack.requirements.front().feat->id == "powerAttack");
+    assert(mythicPowerAttack.effects.empty());
 
     const auto parsed = featDefinitionFromJson(fixture());
     assert(parsed.repeatability == FeatRepeatability::Once);

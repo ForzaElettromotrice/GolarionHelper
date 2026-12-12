@@ -55,5 +55,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sword and Pistol",
+    "summary": "Si accoppiano facilmente armi in mischia e a distanza.",
+    "sourceSummary": "You effortlessly pair melee and ranged weaponry.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Rapido",
+            "sourceText": "Rapid Shot",
+            "featId": "rapidShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Scattante",
+            "sourceText": "Snap Shot",
+            "featId": "snapShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi l'impresa di combattimento a due punte mentre brandi un'arma da mischia e una balestra o un'arma da fuoco, i tuoi attacchi con la balestra o l'arma da fuoco non provocano attacchi di opportunità da parte dei nemici che minacci con la tua arma da mischia.\n\nNormale:\n\nFare un attacco a distanza provoca attacchi di opportunità.",
+    "sourceDescription": "When you use the Two-Weapon Fighting feat while wielding a melee weapon and a crossbow or firearm, your attacks with the crossbow or firearm provoke no attacks of opportunity from foes that you threaten with your melee weapon.\n\nNormal:\n\nMaking a ranged attack provokes attacks of opportunity."
+  }
 }

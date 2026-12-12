@@ -1,0 +1,106 @@
+{
+  "id": "mobileStronghold",
+  "name": "Stronghold mobile",
+  "description": "Puoi usare il tuo scudo per bloccare gli attacchi magici.\n\nDurante l'utilizzo di uno scudo a torre, non si subisce una penalità sui tiri per colpire a causa dell'ingombro dello scudo. Durante l'utilizzo di Mobile Bulwark Style, ogni volta che si utilizza uno scudo torre per ottenere la copertura totale, si ottiene anche una copertura parziale (e concedere una copertura parziale agli alleati adiacenti) contro incantesimi che passano attraverso il bordo selezionato del vostro spazio. Inoltre, durante l'utilizzo di questo stile, è possibile ottenere la copertura totale contro un singolo attacco fatto contro di voi come un'azione immediata o rapida.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 17",
+      "expression": "@str >= 17"
+    },
+    {
+      "description": "Stile Bulwark mobile",
+      "feat": {
+        "id": "mobileBulwarkStyle"
+      }
+    },
+    {
+      "description": "Fortezza mobile",
+      "feat": {
+        "id": "mobileFortress"
+      }
+    },
+    {
+      "description": "Scudo Focalizzato",
+      "feat": {
+        "id": "shieldFocus"
+      }
+    },
+    {
+      "description": "Competenza negli Scudi Torre",
+      "feat": {
+        "id": "towerShieldProficiency"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +7",
+      "expression": "@bab >= 7"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mobile Stronghold",
+    "summary": "Puoi usare il tuo scudo per bloccare gli attacchi magici.",
+    "sourceSummary": "You can use your tower shield to block magical attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 17, ",
+            "sourceText": "Str 17, "
+          },
+          {
+            "text": "Stile Bulwark mobile",
+            "sourceText": "Mobile Bulwark Style",
+            "featId": "mobileBulwarkStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fortezza mobile",
+            "sourceText": "Mobile Fortress",
+            "featId": "mobileFortress"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza negli Scudi Torre",
+            "sourceText": "Tower Shield Proficiency",
+            "featId": "towerShieldProficiency"
+          },
+          {
+            "text": ", bonus di attacco base +7.",
+            "sourceText": ", base attack bonus +7."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di uno scudo a torre, non si subisce una penalità sui tiri per colpire a causa dell'ingombro dello scudo. Durante l'utilizzo di Mobile Bulwark Style, ogni volta che si utilizza uno scudo torre per ottenere la copertura totale, si ottiene anche una copertura parziale (e concedere una copertura parziale agli alleati adiacenti) contro incantesimi che passano attraverso il bordo selezionato del vostro spazio. Inoltre, durante l'utilizzo di questo stile, è possibile ottenere la copertura totale contro un singolo attacco fatto contro di voi come un'azione immediata o rapida.",
+    "sourceDescription": "While using a tower shield, you do not suffer a penalty on attack rolls because of the shield's encumbrance. While using Mobile Bulwark Style, whenever you use a tower shield to gain total cover, you also gain partial cover (and grant partial cover to adjacent allies) against spells passing through the selected edge of your space. Also, while using this style, you can gain total cover against a single attack made against you as an immediate or swift action."
+  }
+}

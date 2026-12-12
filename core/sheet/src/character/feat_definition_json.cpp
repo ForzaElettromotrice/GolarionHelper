@@ -136,14 +136,7 @@ namespace golarion
             return result;
         };
         Json types = Json::array();
-        for (const auto type : d.types)
-        {
-            bool found = false;
-            for (const auto *name : {"general", "combat", "critical", "itemCreation", "metamagic", "teamwork", "style",
-                "achievement", "channeling", "grit", "panache", "performance", "racial", "story", "mythic", "monster", "stare", "heroPoint", "alignment"})
-                if (featTypeFromName(name) == type) { types.push_back(name); found = true; break; }
-            if (!found) throw std::invalid_argument("invalid feat type");
-        }
+        for (const auto type : d.types) types.push_back(featTypeName(type));
         std::string repeatability;
         switch (d.repeatability)
         {

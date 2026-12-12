@@ -24,5 +24,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Forza 15, BAB +4 o Monaco 3° livello, Attacco Poderoso, Colpo Senz'Armi Migliorato, Spingere Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Street Style",
+    "summary": "Usa l'ambiente urbano a tuo vantaggio, picchiando e colpendo il tuo nemico e riportandolo indietro.",
+    "sourceSummary": "You use the urban environment to your advantage, thrashing and bashing your foe and driving it back.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15, ",
+            "sourceText": "Str 15, "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", Bonus attacco base +4 o livello monaco 3°.",
+            "sourceText": ", base attack bonus +4 or monk level 3rd."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di questo stile, una volta per round come azione veloce quando si colpisce un bersaglio con un attacco disarmato, è possibile infliggere 1d6 punti di danno extra e tentare una manovra di combattimento bull rush contro quel bersaglio.\n\nSpeciale:\n\nPuoi inserire la posizione di stile per lo street style solo mentre sei in un terreno urbano, e la posizione termina immediatamente se cessi di essere in un terreno urbano.",
+    "sourceDescription": "While using this style, once per round as a swift action when you hit a target with an unarmed strike, you can deal an extra 1d6 points of damage and attempt a bull rush combat maneuver against that target.\n\nSpecial:\n\nYou can enter the style stance for street style only while in urban terrain, and the stance ends immediately if you cease to be in urban terrain."
+  }
 }

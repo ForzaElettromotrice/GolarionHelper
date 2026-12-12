@@ -29,5 +29,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Ghermito Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Gloom Strike",
+    "summary": "Poche creature sono abituate a combattere nell'ombra come te.",
+    "sourceSummary": "Few creatures are as accustomed to fighting in the shadows as you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere alla Cieca",
+            "sourceText": "Blind-Fight",
+            "featId": "blindFight"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "catchling",
+            "sourceText": "fetchling"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando ti trovi in un'area di luce fioca o oscura, ottieni un bonus di +1 sui tiri per colpire contro nemici che si trovano anche all'interno di luce fioca o oscurità.",
+    "sourceDescription": "When you are within an area of dim light or darkness, you gain a +1 bonus on attack rolls against enemies that are also within dim light or darkness."
+  }
 }

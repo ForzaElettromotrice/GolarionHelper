@@ -1,0 +1,57 @@
+{
+  "id": "bodyControl",
+  "name": "Controllo del corpo",
+  "description": "Puoi manipolare direttamente le tue funzioni autonome.\n\nPer 24 ore dopo aver meditato, ottieni un bonus +1 sui tiri salvezza Fortitude contro veleno, malattie, fame ed effetti che ti renderebbero affaticato o esausto. Hai bisogno solo della metà del cibo per evitare la fame, metà dell’acqua per evitare la disidratazione e metà del sonno per guarire le ferite, evitare la stanchezza o l’esaurimento e preparare incantesimi.",
+  "types": [
+    "meditation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 11",
+      "expression": "@wis >= 11"
+    },
+    {
+      "description": "Maestro di Meditazione",
+      "feat": {
+        "id": "meditationMaster"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Body Control",
+    "summary": "Puoi manipolare direttamente le tue funzioni autonome.",
+    "sourceSummary": "You can directly manipulate your autonomic functions.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Meditazione",
+        "sourceDescription": "Meditation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 11, ",
+            "sourceText": "Wis 11, "
+          },
+          {
+            "text": "Maestro di Meditazione",
+            "sourceText": "Meditation Master",
+            "featId": "meditationMaster"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Per 24 ore dopo aver meditato, ottieni un bonus +1 sui tiri salvezza sulla Tempra contro veleno, malattie, fame ed effetti che ti renderebbero affaticato o esausto. Hai bisogno solo della metà del cibo per evitare la fame, metà dell’acqua per evitare la disidratazione e metà del sonno per guarire le ferite, evitare la stanchezza o l’esaurimento e preparare incantesimi.",
+    "sourceDescription": "For 24 hours after you meditate, you gain a +1 bonus on Fortitude saving throws against poison, disease, starvation, and effects that would make you fatigued or exhausted. You need only half as much food to avoid starvation, half as much water to avoid dehydration, and half as much sleep to heal injuries, avoid fatigue or exhaustion, and prepare spells."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "brashStride",
+  "name": "Passo audace",
+  "description": "Avete studiato lo stile di combattimento audace del Gran Principe Cyricas ed emulate il suo intrepido calpestio attraverso giungle e altre terre pericolose.\n\nQuando si carica o si corre, si tratta di terreno difficile come terreno normale.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 15",
+      "expression": "@dex >= 15"
+    },
+    {
+      "description": "Passo Acrobatico",
+      "feat": {
+        "id": "acrobaticSteps"
+      }
+    },
+    {
+      "description": "Passo Leggero",
+      "feat": {
+        "id": "nimbleMoves"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Brash Stride",
+    "summary": "Avete studiato lo stile di combattimento audace del Gran Principe Cyricas ed emulate il suo intrepido calpestio attraverso giungle e altre terre pericolose.",
+    "sourceSummary": "You have studied the bold fighting style of Grand Prince Cyricas and emulate his intrepid tread through jungles and other dangerous lands.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Passo Acrobatico",
+            "sourceText": "Acrobatic Steps",
+            "featId": "acrobaticSteps"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Passo Leggero",
+            "sourceText": "Nimble Moves",
+            "featId": "nimbleMoves"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si carica o si corre, si tratta di terreno difficile come terreno normale.",
+    "sourceDescription": "When you charge or run, you treat difficult terrain as normal terrain."
+  }
+}

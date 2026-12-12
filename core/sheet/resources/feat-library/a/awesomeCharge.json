@@ -1,0 +1,87 @@
+{
+  "id": "awesomeCharge",
+  "name": "carica impressionante",
+  "description": "Quando si carica, è possibile inviare il vostro avversario volare.\n\nQuando colpisci il tuo avversario con un attacco di carica, puoi tentare una manovra di combattimento colpo impressionante contro quell'avversario come azione libera.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 25",
+      "expression": "@str >= 25"
+    },
+    {
+      "description": "Colpo Terrificante",
+      "feat": {
+        "id": "awesomeBlow"
+      }
+    },
+    {
+      "description": "Spingere Migliorato",
+      "feat": {
+        "id": "improvedBullRush"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Awesome Charge",
+    "summary": "Quando si carica, è possibile inviare il vostro avversario volare.",
+    "sourceSummary": "When you charge, you can send your opponent flying.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 25, ",
+            "sourceText": "Str 25, "
+          },
+          {
+            "text": "Colpo Terrificante",
+            "sourceText": "Awesome Blow",
+            "featId": "awesomeBlow"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando colpisci il tuo avversario con un attacco di carica, puoi tentare una manovra di combattimento colpo impressionante contro quell'avversario come azione gratuita.",
+    "sourceDescription": "When you hit your opponent with a charge attack, you can attempt an awesome blow combat maneuver against that opponent as a free action."
+  }
+}

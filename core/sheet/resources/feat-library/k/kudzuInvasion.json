@@ -1,0 +1,102 @@
+{
+  "id": "kudzuInvasion",
+  "name": "Invasione di Kudzu",
+  "description": "Oltre a oscurare la visione delle creature, le vostre viti schiacciano i loro corpi.\n\nQuando accecate una creatura usando la vostra impresa Kudzu Grappler, potete infliggere anche il vostro danno da colpo disarmato.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Lottare Superiore",
+      "feat": {
+        "id": "greaterGrapple"
+      }
+    },
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Kudzu Grappler",
+      "feat": {
+        "id": "kudzuGrappler"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Kudzu Invasion",
+    "summary": "Oltre a oscurare la visione delle creature, le vostre viti schiacciano i loro corpi.",
+    "sourceSummary": "In addition to obscuring creatures' vision, your vines crush their bodies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lottare Superiore",
+            "sourceText": "Greater Grapple",
+            "featId": "greaterGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lottatore del kudzu",
+            "sourceText": "Kudzu Grappler",
+            "featId": "kudzuGrappler"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando accecate una creatura usando la vostra impresa Kudzu Grappler, potete infliggere anche il vostro danno da colpo disarmato.",
+    "sourceDescription": "When you blind a creature using your Kudzu Grappler feat, you can also deal your unarmed strike damage to it."
+  }
+}

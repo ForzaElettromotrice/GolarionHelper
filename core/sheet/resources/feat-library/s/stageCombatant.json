@@ -27,5 +27,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stage Combatant",
+    "summary": "Sei un maestro di battaglie teatrali e non letali.",
+    "sourceSummary": "You are a master of stage and nonlethal combats.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +5",
+            "sourceText": ", base attack bonus +5"
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua un attacco con un'arma che si dispone di armi Focus, non si prende alcuna penalità sul tiro per colpire quando si sta tentando di effettuare un attacco che non infligge alcun danno o danno non letale.\n\nNormale:\n\nQuando si effettuano attacchi che non infliggono danni o danni non letali, si subisce una penalità di -4 ai tiri per colpire.",
+    "sourceDescription": "When you make an attack with a weapon that you have Weapon Focus in, you take no penalty on the attack roll when you are attempting to make an attack that deals no damage or nonlethal damage.\n\nNormal:\n\nWhen making attacks that deal no damage or nonlethal damage, you take a -4 penalty on attack rolls."
+  }
 }

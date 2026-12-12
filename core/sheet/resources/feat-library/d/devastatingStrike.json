@@ -25,5 +25,35 @@
       "message": "Applicare manualmente le regole di Colpo Devastante: https://golarion.altervista.org/wiki/Talenti/Colpo_Devastante. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Devastating Strike",
+    "summary": "Mettendo tutta la tua forza e la tua determinazione contro il tuo nemico, consegni un attacco che è impossibile ignorare.",
+    "sourceSummary": "Pitting all of your strength and resolve against your enemy, you deliver a strike that is impossible to ignore.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi Vital Strike, Migliorato Vital Strike o Maggiore Vital Strike, ottieni un bonus di +2 su ogni arma extra danno dadi rotolano quelle prodezze concedi (+6 massimo). Questo danno bonus viene moltiplicato su un colpo critico.",
+    "sourceDescription": "Whenever you use Vital Strike, Improved Vital Strike, or Greater Vital Strike, you gain a +2 bonus on each extra weapon damage dice roll those feats grant (+6 maximum). This bonus damage is multiplied on a critical hit."
+  }
 }

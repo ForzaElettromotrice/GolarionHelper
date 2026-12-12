@@ -1,0 +1,54 @@
+{
+  "id": "scoutingSummons",
+  "name": "Evocazioni scouting",
+  "description": "I vostri esperimenti sulla connessione tra i convocatori e le creature che evocano vi hanno insegnato a vedere attraverso gli occhi di una creatura convocata per un breve periodo di tempo.\n\nQuando si lancia un incantesimo di congiura (convocazione) che evoca una singola creatura, è possibile possedere la creatura come da barattolo magico (ma senza ricettacolo necessario). Se la creatura subisce un danno mentre la possiedi, devi riuscire a un controllo di concentrazione (CD pari alla quantità di danno preso) o essere espulso dalla creatura immediatamente. Se la creatura subisce un danno sufficiente per ridurla a 0 punti ferita o meno, viene immediatamente espulso dalla creatura e subisce una quantità di danno pari al doppio del livello dello slot incantesimo utilizzato per evocare quella creatura. Un incantesimo di individuazione prende uno slot incantesimo 2 livelli più alto del livello effettivo dell'incantesimo.",
+  "types": [
+    "metamagic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Incantesimi Focalizzati (Conjuration), capacità di lanciare vaso magico. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Scouting Summons",
+    "summary": "I vostri esperimenti sulla connessione tra i convocatori e le creature che evocano vi hanno insegnato a vedere attraverso gli occhi di una creatura convocata per un breve periodo di tempo.",
+    "sourceSummary": "Your experiments with the connection between summoners and the creatures they summon have taught you to see through the eyes of a summoned creature for a short time.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Metamagia",
+        "sourceDescription": "Metamagic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (Conjuration), capacità di lanciare ",
+            "sourceText": " (conjuration), ability to cast "
+          },
+          {
+            "text": "vaso magico",
+            "sourceText": "magic jar"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si lancia un incantesimo di congiura (convocazione) che evoca una singola creatura, è possibile possedere la creatura come da barattolo magico (ma senza ricettacolo necessario). Se la creatura subisce un danno mentre la possiedi, devi riuscire a una prova di concentrazione (CD pari alla quantità di danno preso) o essere espulso dalla creatura immediatamente. Se la creatura subisce un danno sufficiente per ridurla a 0 punti ferita o meno, viene immediatamente espulso dalla creatura e subisce una quantità di danno pari al doppio del livello dello slot incantesimo utilizzato per evocare quella creatura. Un incantesimo di individuazione prende uno slot incantesimo 2 livelli più alto del livello effettivo dell'incantesimo.",
+    "sourceDescription": "When casting a conjuration (summoning) spell that summons a single creature, you can possess the creature as per magic jar (but with no receptacle necessary). If the creature takes damage while you possess it, you must succeed at a concentration check (DC equal to the amount of damage taken) or be ejected from the creature immediately. If the creature takes enough damage to reduce it to 0 hit points or fewer, you are immediately ejected from the creature and take an amount of damage equal to double the level of the spell slot used to summon that creature. A scouting summons spell takes up a spell slot 2 levels higher than the spell's actual level."
+  }
+}

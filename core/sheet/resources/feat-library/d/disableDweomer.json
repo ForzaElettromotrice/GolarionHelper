@@ -29,5 +29,38 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Disattivare Congegni 5 gradi; Prerequisito da verificare manualmente: Utilizzare Congegni Magici 5 gradi; Prerequisito da verificare manualmente: Scoprire Trappole Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disable Dweomer",
+    "summary": "È possibile disattivare un oggetto magico, sopprimendolo per un breve periodo di tempo.",
+    "sourceSummary": "You can disable a magic item, suppressing it for a short time.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Disabilita dispositivo 5 gradi, utilizzare dispositivo magico 5 gradi, ",
+            "sourceText": "Disable Device 5 ranks, Use Magic Device 5 ranks, "
+          },
+          {
+            "text": "trapfinding",
+            "sourceText": "trapfinding"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile utilizzare Disattiva dispositivo per sopprimere la magia di un elemento magico non artefatto per 1d4 round, dopo di che l'elemento recupera le sue proprietà magiche. Un oggetto soppressa diventa non magica per la durata della soppressione. Utilizzando Disable Device in questo modo si effettuano 2d4 round, con una CD di 15 + il livello di incantatore dell'oggetto.",
+    "sourceDescription": "You can use Disable Device to suppress the magic of a non-artifact magic item for 1d4 rounds, after which the item recovers its magical properties. A suppressed item becomes nonmagical for the duration of the suppression. Using Disable Device in this way takes 2d4 rounds, with a DC of 15 + the item's caster level."
+  }
 }

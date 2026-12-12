@@ -44,5 +44,73 @@
       "message": "Verificare e applicare manualmente le regole di Dettame: https://golarion.altervista.org/wiki/Incantesimi/Dettame Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Dictum",
+    "description": "Qualsiasi creatura non lecita nell'area di un incantesimo dictum subisce i seguenti effetti negativi.\n\n| DV | Effetto |\n| --- | --- |\n| Uguale al livello dell’incantatore | Assordato |\n| Fino al livello dell’incantatore - 1 | Barcollante, assordato |\n| Fino al livello dell’incantatore - 5 | Paralizzato, barcollante, assordato |\n| Fino al livello dell’incantatore - 10 | Ucciso, paralizzato, barcollante, assordato |\n\nGli effetti sono cumulativi e simultanei. Un tiro salvezza sulla Volontà riduce o elimina questi effetti. Le creature colpite da più effetti fanno solo un tiri salvezzao e applicano il risultato a tutti gli effetti.\n\nSorpreso: la creatura è assordante per 1d4 round. Salva negazioni.\n\nStaggered: La creatura viene scagliata per 2d4 round. Save riduce l'effetto barcollante a 1d4 round.\n\nParalizzato: la creatura è paralizzata e indifesa per 1d10 minuti. Save riduce l'effetto paralizzato a 1 round.\n\nUcciso: le creature viventi muoiono. Le creature non morte vengono distrutte. Salva negazioni. Se il tiri salvezzao ha esito positivo, la creatura subisce invece 3d6 danni + 1 punto per livello dell’incantatore (massimo +25).\n\nInoltre, se siete sul vostro piano di casa quando lanciate questo incantesimo, le creature extraplanari non lecite all'interno dell'area vengono immediatamente bandite ai loro piani di casa. Le creature così bandite non possono tornare per almeno 24 ore. Questo effetto avviene indipendentemente dal fatto che le creature sentano il dettame o meno. L'effetto bandimento consente a un tiro salvezza sulla Volontà (a una penalità di -4) di negare.\n\nLe creature i cui Dadi Vita superano il tuo livello dell’incantatore non sono influenzate dal dettame.",
+    "sourceDescription": "Any nonlawful creature within the area of a dictum spell suffers the following ill effects.\n\n| HD | Effect |\n| --- | --- |\n| Equal to caster level | Deafened |\n| Up to caster level - 1 | Staggered, deafened |\n| Up to caster level - 5 | Paralyzed, staggered, deafened |\n| Up to caster level - 10 | Killed, paralyzed, staggered, deafened |\n\nThe effects are cumulative and concurrent. A successful Will save reduces or eliminates these effects. Creatures affected by multiple effects make only one save and apply the result to all the effects.\n\nDeafened: The creature is deafened for 1d4 rounds. Save negates.\n\nStaggered: The creature is staggered for 2d4 rounds. Save reduces the staggered effect to 1d4 rounds.\n\nParalyzed: The creature is paralyzed and helpless for 1d10 minutes. Save reduces the paralyzed effect to 1 round.\n\nKilled: Living creatures die. Undead creatures are destroyed. Save negates. If the save is successful, the creature instead takes 3d6 points of damage + 1 point per caster level (maximum +25).\n\nFurthermore, if you are on your home plane when you cast this spell, nonlawful extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the dictum or not. The banishment effect allows a Will save (at a -4 penalty) to negate.\n\nCreatures whose Hit Dice exceed your caster level are unaffected by dictum.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Invocazione [legale, sonoro]",
+        "sourceDescription": "Evocation [lawful, sonic]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Chierico 7, Inquisitore 6, Oracolo 7",
+        "sourceDescription": "Cleric 7, Inquisitor 6, Oracle 7"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Legge 7",
+        "sourceDescription": "Law 7"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V",
+        "sourceDescription": "V"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "12 m",
+        "sourceDescription": "40 ft."
+      },
+      {
+        "name": "Area",
+        "sourceName": "Area",
+        "description": "creature non legali entro una propagazione del raggio di 12 m centrata su di sé",
+        "sourceDescription": "nonlawful creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "nessuno o Volontà nega; vedi testo",
+        "sourceDescription": "none or Will negates; see text"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì",
+        "sourceDescription": "yes"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

@@ -1,0 +1,61 @@
+{
+  "id": "trickShooter",
+  "name": "Tiratore acrobatico",
+  "description": "Il tuo obiettivo inquietante ti consente di disabilitare i tuoi avversari senza danneggiarli.\n\nOttieni un bonus di +2 sulle manovre di combattimento a distanza. Quando si tenta di eseguire una manovra di combattimento a distanza, è possibile astenersi dal danneggiare il bersaglio senza penalità.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Mira Letale",
+      "feat": {
+        "id": "deadlyAim"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Trick Shooter",
+    "summary": "Il tuo obiettivo inquietante ti consente di disabilitare i tuoi avversari senza danneggiarli.",
+    "sourceSummary": "Your uncanny aim allows you to disable your opponents without harming them.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Mira Letale",
+            "sourceText": "Deadly Aim",
+            "featId": "deadlyAim"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un bonus di +2 sulle manovre di combattimento a distanza. Quando si tenta di eseguire una manovra di combattimento a distanza, è possibile astenersi dal danneggiare il bersaglio senza penalità.",
+    "sourceDescription": "You gain a +2 bonus on ranged combat maneuvers. When you attempt to perform a ranged combat maneuver, you can refrain from damaging the target at no penalty."
+  }
+}

@@ -24,5 +24,38 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Bonus di Attacco Base +6; allineamento malvagio; capacità universale Inghiottire; occorre appartenere al tipo Bestia Magica, Esterno o Non Morto Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Consume Essence",
+    "summary": "Le creature che inghiotti vengono rapidamente assorbite e presto completamente annientate.",
+    "sourceSummary": "Creatures that you swallow are quickly absorbed and soon utterly annihilated.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Bonus attacco base +6; allineamento male; ",
+            "sourceText": "Base attack bonus +6; evil alignment; "
+          },
+          {
+            "text": "inghiottire intero",
+            "sourceText": "swallow whole"
+          },
+          {
+            "text": " abilità universale mostro; deve essere della bestia magica, outsider, o tipo non morto.",
+            "sourceText": " universal monster ability; must be of the magical beast, outsider, or undead type."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si inizia il vostro turno avendo ingoiato almeno una creatura, ogni creatura ingoiata deve avere successo a un risparmio di fortezza (CD = 10 +1/2 il vostro Dice Hit + il vostro modificatore Charisma) o ottenere un livello negativo temporaneo. Le creature sgocciolate che muoiono da questi livelli negativi vengono consumate secondo il disintegrato. Questo è un effetto di morte.\n\nSpeciale:\n\nSe sei del tipo non morto, ogni volta che una creatura inghiottita guadagna un livello negativo temporaneo dalla sua capacità, aggiungi 5 punti ferita temporanea al numero di punti ferita che le creature inghiottite devono affrontare per fuggire, fino a un massimo di 15 punti ferita temporanei. Questi punti ferita temporanei durano 10 minuti.",
+    "sourceDescription": "When you start your turn having swallowed at least one creature, each swallowed creature must succeed at a Fortitude save (DC = 10 + 1/2 your Hit Dice + your Charisma modifier) or gain a temporary negative levels. Swallowed creatures that die from these negative levels are consumed as per disintegrate. This is a death effect.\n\nSpecial:\n\nIf you are of the undead type, each time a swallowed creature gains a temporary negative level from his ability, you add 5 temporary hit points to the number of hit points that swallowed creatures must deal to escape, up to a maximum of 15 temporary hit points. These temporary hit points last for 10 minutes."
+  }
 }

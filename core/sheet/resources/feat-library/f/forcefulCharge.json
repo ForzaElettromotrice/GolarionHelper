@@ -32,5 +32,52 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Compagno Animale Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Forceful Charge",
+    "summary": "Le accuse di questo animale muovono i suoi nemici.",
+    "sourceSummary": "This animal's charges move its enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "animale compagno",
+            "sourceText": "animal companion"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta per round quando questo animale colpisce un avversario con un attacco di carica, può iniziare una corsa al toro contro quel bersaglio come azione gratuita. Se si muove la sua piena velocità come parte della carica, guadagna un bonus +4 sulla sua prova di manovra in combattimento per risolvere questa corsa al toro.",
+    "sourceDescription": "Once per round when this animal companion hits an opponent with a charge attack, it can initiate a bull rush against that target as a free action. If it moves its full speed as part of the charge, it gains a +4 bonus on its combat maneuver check to resolve this bull rush."
+  }
 }

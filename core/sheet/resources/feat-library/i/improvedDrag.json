@@ -40,5 +40,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Drag",
+    "summary": "Sei abile a trascinare i nemici intorno al campo di battaglia.",
+    "sourceSummary": "You are skilled at dragging foes around the battlefield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Non si provoca un attacco di opportunità quando si esegue una manovra di combattimento drag. Inoltre, si riceve un bonus +2 sui controlli effettuati per trascinare un nemico. Riceverai anche un bonus di +2 alla tua Difesa di Combat Maneuver quando un avversario cerca di trascinarti.\n\nNormale:\n\nProvocate un attacco di opportunità quando eseguite una manovra di combattimento drag.",
+    "sourceDescription": "You do not provoke an attack of opportunity when performing a drag combat maneuver. In addition, you receive a +2 bonus on checks made to drag a foe. You also receive a +2 bonus to your Combat Maneuver Defense when an opponent tries to drag you.\n\nNormal:\n\nYou provoke an attack of opportunity when performing a drag combat maneuver."
+  }
 }

@@ -1,0 +1,57 @@
+{
+  "id": "nobleStipend",
+  "name": "Nobile Stipend",
+  "description": "Ricevete una piccola indennità dalla vostra nobile famiglia o eredità.\n\nAll'inizio di ogni settimana, riceverai 100 gp che potrai spendere solo per servizi e beni non materiali. I servizi e i beni non materiali includono quanto segue.\n\n- Assumere animatori, messaggeri, cavalcature, servi, trasporti, lavoratori, e così via.\n\n- Migliorare la qualità del tuo stile di vita.\n\n- Ottenere inviti a eventi esclusivi o entrare in luoghi privilegiati.\n\n- Pagare per alloggi, stalla, tasse e pedaggi.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Carisma 13",
+      "expression": "@cha >= 13"
+    },
+    {
+      "description": "Nobile Rampollo",
+      "feat": {
+        "id": "nobleScion"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Noble Stipend",
+    "summary": "Ricevete una piccola indennità dalla vostra nobile famiglia o eredità.",
+    "sourceSummary": "You receive a small allowance from your noble family or inheritance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 13, ",
+            "sourceText": "Cha 13, "
+          },
+          {
+            "text": "Nobile Rampollo",
+            "sourceText": "Noble Scion",
+            "featId": "nobleScion"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "All'inizio di ogni settimana, riceverai 100 gp che potrai spendere solo per servizi e beni non materiali. I servizi e i beni non materiali includono quanto segue.\n\n- Assumere animatori, messaggeri, cavalcature, servi, trasporti, lavoratori, e così via.\n\n- Migliorare la qualità del tuo stile di vita.\n\n- Ottenere inviti a eventi esclusivi o entrare in luoghi privilegiati.\n\n- Pagare per alloggi, stalla, tasse e pedaggi.",
+    "sourceDescription": "You receive 100 gp at the beginning of every week that you can spend only on services and non-material goods. Services and non-material goods include the following.\n\n- Hiring entertainers, messengers, mounts, servants, transport, workers, and so on.\n\n- Improving your lifestyle quality.\n\n- Obtaining invitations to exclusive events or entry into privileged locations.\n\n- Paying for lodgings, stabling, taxes, and tolls."
+  }
+}

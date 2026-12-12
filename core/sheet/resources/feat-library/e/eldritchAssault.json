@@ -1,0 +1,64 @@
+{
+  "id": "eldritchAssault",
+  "name": "Assalto arcano",
+  "description": "Fai colpi mortali quando la magia nasconde la tua posizione.\n\nOgni volta che attacchi da occultamento totale fornito da una fonte magica (come lo spostamento o incantesimi invisibili), il primo lancio di attacco che fai ogni round che è una minaccia critica viene automaticamente confermato come un colpo critico.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Combattere alla Cieca",
+      "feat": {
+        "id": "blindFight"
+      }
+    },
+    {
+      "description": "Iniziativa Migliorata",
+      "feat": {
+        "id": "improvedInitiative"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Eldritch Assault",
+    "summary": "Fai colpi mortali quando la magia nasconde la tua posizione.",
+    "sourceSummary": "You make deadly strikes when magic cloaks your location.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere alla Cieca",
+            "sourceText": "Blind-Fight",
+            "featId": "blindFight"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Iniziativa Migliorata",
+            "sourceText": "Improved Initiative",
+            "featId": "improvedInitiative"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che attacchi da occultamento totale fornito da una fonte magica (come lo spostamento o incantesimi invisibili), il primo lancio di attacco che fai ogni round che è una minaccia critica viene automaticamente confermato come un colpo critico.",
+    "sourceDescription": "Whenever you attack from total concealment provided by a magical source (such as the displacement or invisibility spells), the first attack roll you make each round that is a critical threat is automatically confirmed as a critical hit."
+  }
+}

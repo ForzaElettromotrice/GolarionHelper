@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Body Shield",
+    "summary": "Con una manovra astuta, si forza un avversario in difficoltà nel percorso di un attacco in arrivo.",
+    "sourceSummary": "With a sly maneuver, you force a grappled opponent into the path of an incoming attack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione immediata mentre si sta cercando di affrontare una creatura adiacente, è possibile effettuare una prova di manovra in combattimento contro quella creatura per ottenere copertura contro un singolo attacco. Se hai successo e l'attacco ti manca, quell'attacco prende di mira la creatura che hai usato come copertura, usando lo stesso tiro per colpire. Non puoi usare questo talento contro una creatura che ti sta cercando, e la copertura che ottieni finisce dopo l'attacco contro cui hai guadagnato la copertura è risolta.",
+    "sourceDescription": "As an immediate action while you are grappling an adjacent creature, you can make a grapple combat maneuver check against that creature to gain cover against a single attack. If you are successful and the attack misses you, that attack targets the creature you used as cover, using the same attack roll. You cannot use this feat against a creature grappling you, and the cover you gain ends after the attack you gained cover against is resolved."
+  }
 }

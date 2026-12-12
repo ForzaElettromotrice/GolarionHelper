@@ -1,0 +1,68 @@
+{
+  "id": "violentDisplay",
+  "name": "Visualizzazione violenta",
+  "description": "Non perdete mai un'occasione per i nemici delle mucche.\n\nQuando si atterra un attacco di nascosto di successo o si conferma un colpo critico contro una creatura con un'arma con cui si dispone di messa a fuoco delle armi, è possibile utilizzare il display abbagliante come azione immediata.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Maestria Intimorente",
+      "feat": {
+        "id": "dazzlingDisplay"
+      }
+    },
+    {
+      "description": "Arma Focalizzata",
+      "feat": {
+        "id": "weaponFocus"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Violent Display",
+    "summary": "Non perdete mai un'occasione per i nemici delle mucche.",
+    "sourceSummary": "You never miss an opportunity to cow foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria Intimorente",
+            "sourceText": "Dazzling Display",
+            "featId": "dazzlingDisplay"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si atterra un attacco di nascosto di successo o si conferma un colpo critico contro una creatura con un'arma con cui si dispone di messa a fuoco delle armi, è possibile utilizzare il display abbagliante come azione immediata.",
+    "sourceDescription": "When you land a successful sneak attack or confirm a critical hit against a creature with a weapon with which you have Weapon Focus, you can use Dazzling Display as an immediate action."
+  }
+}

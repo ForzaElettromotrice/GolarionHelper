@@ -1,0 +1,61 @@
+{
+  "id": "mirrorMove",
+  "name": "Specchio Move",
+  "description": "Tracciando i movimenti di un avversario, puoi tentare di duplicare le sue tecniche.\n\nSe sei l'unico personaggio che minaccia un avversario e quell'avversario usa un'impresa di combattimento (incluso l'azione che beneficia di un'impresa di combattimento, o il guadagno di bonus per CA, tiri per colpire, tiri di danno o tiri salvezza da un'impresa di combattimento), puoi intraprendere un'azione immediata per ottenere il beneficio di quell'impresa fino alla fine del tuo prossimo turno. Devi soddisfare tutti i requisiti dell'impresa. Se un'impresa ha una limitazione di utilizzo giornaliera, come fa Stunning Fist, qualsiasi uso di quell'impresa mentre usi Mirror Move conta verso il limite giornaliero di quell'impresa per te. Puoi usare Mirror Move una volta al giorno per ogni 4 livelli che hai raggiunto.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mirror Move",
+    "summary": "Tracciando i movimenti di un avversario, puoi tentare di duplicare le sue tecniche.",
+    "sourceSummary": "By tracking an opponent's movements, you can attempt to duplicate his techniques.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Se sei l'unico personaggio che minaccia un avversario e quell'avversario usa un'impresa di combattimento (incluso l'azione che beneficia di un'impresa di combattimento, o il guadagno di bonus per CA, tiri per colpire, tiri per i danni o tiri salvezza da un'impresa di combattimento), puoi intraprendere un'azione immediata per ottenere il beneficio di quell'impresa fino alla fine del tuo prossimo turno. Devi soddisfare tutti i requisiti dell'impresa. Se un'impresa ha una limitazione di utilizzo giornaliera, come fa Stunning Fist, qualsiasi uso di quell'impresa mentre usi Mirror Move conta verso il limite giornaliero di quell'impresa per te. Puoi usare Mirror Move una volta al giorno per ogni 4 livelli che hai raggiunto.",
+    "sourceDescription": "If you are the only character threatening an opponent and that opponent uses a combat feat (including taking an action that benefits from a combat feat, or gaining any bonus to AC, attack rolls, damage rolls, or saving throws from a combat feat), you can take an immediate action to gain the benefit of that feat until the end of your next turn. You must meet all the feat's prerequisites. If a feat has a daily use limitation, as does Stunning Fist, any uses of that feat while you're using Mirror Move count toward that feat's daily limit for you. You can use Mirror Move once per day for every 4 levels you have attained."
+  }
+}

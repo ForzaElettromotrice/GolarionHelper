@@ -1,0 +1,106 @@
+{
+  "id": "crashingWaveBuffet",
+  "name": "Buffet d'onda",
+  "description": "Disorientate i vostri avversari spingendoli e martellandoli senza pietà, proprio come il mare batte senza sosta contro le rocce.\n\nQuando trascinate o riposizionate un avversario, usate il vostro corpo intero per far girare il vostro avversario come un'onda costante. Al termine della manovra di trascinamento o riposizionamento, il tuo avversario deve avere successo a un risparmio di fortezza (CD = 10 + metà del livello del tuo personaggio + il tuo Modificatore di Saggezza +2 per ogni 5 piedi trascina o riposiziona il tuo avversario). In caso di salvataggio fallito, il tuo avversario diventa disorientato dal movimento e subisce una penalità di -2 sui tiri per colpire, sui controlli delle manovre di combattimento e sui controlli delle abilità basati sulla Destrezza fino alla fine del suo turno successivo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 15",
+      "expression": "@wis >= 15"
+    },
+    {
+      "description": "Stile onda d'urto",
+      "feat": {
+        "id": "crashingWaveStyle"
+      }
+    },
+    {
+      "description": "Trascinare Migliorato",
+      "feat": {
+        "id": "improvedDrag"
+      }
+    },
+    {
+      "description": "Riposizionare Migliorato",
+      "feat": {
+        "id": "improvedReposition"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Crashing Wave Buffet",
+    "summary": "Disorientate i vostri avversari spingendoli e martellandoli senza pietà, proprio come il mare batte senza sosta contro le rocce.",
+    "sourceSummary": "You disorient your opponents by pushing and pounding them mercilessly, just like how the sea beats relentlessly against the rocks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Stile onda d'urto",
+            "sourceText": "Crashing Wave Style",
+            "featId": "crashingWaveStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Trascinare Migliorato",
+            "sourceText": "Improved Drag",
+            "featId": "improvedDrag"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riposizionare Migliorato",
+            "sourceText": "Improved Reposition",
+            "featId": "improvedReposition"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando trascinate o riposizionate un avversario, usate il vostro corpo intero per far girare il vostro avversario come un'onda costante. Al termine della manovra di trascinamento o riposizionamento, il tuo avversario deve avere successo a un risparmio di fortezza (CD = 10 + metà del livello del tuo personaggio + il tuo Modificatore di Saggezza +2 per ogni 5 piedi trascina o riposiziona il tuo avversario). In caso di salvataggio fallito, il tuo avversario diventa disorientato dal movimento e subisce una penalità di -2 sui tiri per colpire, sui controlli delle manovre di combattimento e sui controlli delle abilità basati sulla Destrezza fino alla fine del suo turno successivo.",
+    "sourceDescription": "When dragging or repositioning an opponent, you use your full body to knock your opponent around like a constant wave. At the end of the drag or reposition maneuver, your opponent must succeed at a Fortitude save (DC = 10 + half your character level + your Wisdom modifier + 2 for every 5 feet you drag or reposition your opponent). On a failed save, your opponent becomes disorientated from the movement and takes a -2 penalty on attack rolls, combat maneuver checks, and Dexterity-based skill checks until the end of its next turn."
+  }
+}

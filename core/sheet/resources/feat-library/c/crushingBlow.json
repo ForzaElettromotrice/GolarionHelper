@@ -26,5 +26,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Pugno Stordente Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Crushing Blow",
+    "summary": "La tua attenzione ti permette di distruggere le difese del tuo nemico.",
+    "sourceSummary": "Your focus allows you to smash your enemy's defenses.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Pugno Stordente",
+            "sourceText": "Stunning Fist",
+            "featId": "stunningFist"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi fare un tentativo di Stunning Fist come azione a tutto tondo. Se il tuo obiettivo è riuscito, invece di stordire, riduci l'CA del bersaglio di un importo pari al tuo modificatore di Saggezza per 1 minuto. Questa penalità non si accumula con altre penalità applicate a causa di schiacciamento colpo.",
+    "sourceDescription": "You can make a Stunning Fist attempt as a full-round action. If successful, instead of stunning your target, you reduce the target's AC by an amount equal to your Wisdom modifier for 1 minute. This penalty does not stack with other penalties applied due to Crushing Blow."
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "id": "turnUndeadMythic",
+  "name": "Scacciare Non Morti (mitico)",
+  "description": "Il potere della vostra energia divina non solo può far fuggire i non morti, ma anche distruggerli dove si trovano.\n\nQuando usi Turn Undead, l'intervallo aumenta di 10 piedi per livello e i non morti non mitici subiscono una penalità sui loro tiri di salvataggio pari al tuo livello.\n\nPuoi spendere un solo uso del potere mitico quando usi Turn Undead per distruggere i non morti. Invece di fuggire, i non morti che falliscono i loro salvataggi potrebbero essere distrutti. Distruggi 2d4 Colpisci dadi di non morti per livello. I non morti con il minor numero di HD sono colpiti per primi; tra i non morti con uguale HD, quelli che sono più vicini al punto di origine del burst sono colpiti per primi. Nessun non morto di 9 o più HD può essere influenzato, e l'HD che non sono sufficienti per influenzare un non morto viene sprecato.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Scacciare Non Morti",
+      "feat": {
+        "id": "turnUndead"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Turn Undead, Mythic",
+    "summary": "Il potere della vostra energia divina non solo può far fuggire i non morti, ma anche distruggerli dove si trovano.",
+    "sourceSummary": "The power of your divine energy can not only cause undead to flee but also destroy them where they stand.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Scacciare Non Morti",
+            "sourceText": "Turn Undead",
+            "featId": "turnUndead"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi Turn Undead, l'intervallo aumenta di 10 piedi per livello e i non morti non mitici subiscono una penalità sui loro tiri salvezza pari al tuo livello.\n\nPuoi spendere un solo uso del potere mitico quando usi Turn Undead per distruggere i non morti. Invece di fuggire, i non morti che falliscono i loro salvataggi potrebbero essere distrutti. Distruggi 2d4 Colpisci dadi di non morti per livello. I non morti con il minor numero di DV sono colpiti per primi; tra i non morti con uguale DV, quelli che sono più vicini al punto di origine del burst sono colpiti per primi. Nessun non morto di 9 o più DV può essere influenzato, e l'DV che non sono sufficienti per influenzare un non morto viene sprecato.",
+    "sourceDescription": "When you use Turn Undead, the range increases by 10 feet per tier, and non-mythic undead take a penalty on their saving throws equal to your tier.\n\nYou can expend one use of mythic power when using Turn Undead to destroy undead. Instead of fleeing, undead that fail their saves might be destroyed. You destroy 2d4 Hit Dice worth of undead per tier. Undead with the fewest HD are affected first; among undead with equal HD, those that are closest to the burst's point of origin are affected first. No undead of 9 or more HD can be affected, and HD that aren't sufficient to affect an undead are wasted."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "strikeTrue",
+  "name": "Colpire vero",
+  "description": "Invece di tentare una serie di colpi selvaggi, si allinea un attacco perfetto.\n\nPuoi concentrarti come azione di movimento. Quando sei concentrato, ottieni un bonus di +4 sul tuo prossimo lancio di attacco in mischia prima della fine del tuo turno.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Strike True",
+    "summary": "Invece di tentare una serie di colpi selvaggi, si allinea un attacco perfetto.",
+    "sourceSummary": "Rather than attempting a series of wild blows, you line up a perfect attack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi concentrarti come azione di movimento. Quando sei concentrato, ottieni un bonus di +4 sul tuo prossimo lancio di attacco in mischia prima della fine del tuo turno.",
+    "sourceDescription": "You can focus yourself as a move action. When focused, you gain a +4 bonus on your next melee attack roll before the end of your turn."
+  }
+}

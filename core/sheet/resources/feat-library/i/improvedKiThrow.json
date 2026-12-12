@@ -27,5 +27,44 @@
       "message": "Applicare manualmente le regole di Lancio Ki Migliorato: https://golarion.altervista.org/wiki/Talenti/Lancio_Ki_Migliorato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Ki Throw",
+    "summary": "I tuoi nemici sono armi vive nelle tue mani.",
+    "sourceSummary": "Your enemies are living weapons in your hands.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lancio Ki",
+            "sourceText": "Ki Throw",
+            "featId": "kiThrow"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi l'impresa Ki Throw, puoi gettare il tuo bersaglio in qualsiasi quadrato che minacci che sia occupato da un'altra creatura. Fai una prova di manovra in combattimento bull rush con una penalità di -4 contro il bersaglio secondario. Se questo controllo riesce, la creatura gettata atterra prona nel quadrato del bersaglio secondario, mentre il bersaglio secondario viene spinto indietro e bussato prona in un quadrato adiacente. Se il controllo fallisce, la creatura lanciata atterra prona nel quadrato più vicino che minaccia adiacente al bersaglio secondario.\n\nSe si lancia una creatura grande o più grande in un'area contenente più bersagli secondari, si prende una penalità aggiuntiva di -4 sulla prova di manovra in combattimento per ogni bersaglio dopo il primo.\n\nSpeciale:\n\nUn monaco può prendere questo come un talento bonus al 14° livello.",
+    "sourceDescription": "When using the Ki Throw feat, you may throw your target into any square you threaten that is occupied by another creature. Make a bull rush combat maneuver check with a -4 penalty against the secondary target. If this check succeeds, the thrown creature lands prone in the secondary target's square, while the secondary target is pushed back and knocked prone in an adjacent square. If the check fails, the thrown creature lands prone in the nearest square you threaten adjacent to the secondary target.\n\nIf you throw a Large or larger creature into an area containing multiple secondary targets, you take an additional penalty of -4 on your combat maneuver check for each target after the first.\n\nSpecial:\n\nA monk may take this as a bonus feat at 14th level."
+  }
 }

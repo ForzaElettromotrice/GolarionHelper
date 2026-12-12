@@ -27,5 +27,44 @@
       "message": "Applicare manualmente le regole di Presa d'Ombra: https://golarion.altervista.org/wiki/Talenti/Presa_d%27Ombra. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shadow Grasp",
+    "summary": "Le tue tenebre hanno sostanza e legano i tuoi nemici.",
+    "sourceSummary": "Your darkness spells have substance and bind your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Metamagia",
+        "sourceDescription": "Metamagic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Tenebrosi",
+            "sourceText": "Tenebrous Spell",
+            "featId": "tenebrousSpell"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Incantesimi Ombratili",
+            "sourceText": "Umbral Spell",
+            "featId": "umbralSpell"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si lancia un incantesimo con il descrittore di oscurità che colpisce un'area, le creature nell'area sono impigliate. Se l'incantesimo consente un tiro salvezza, un salvataggio riuscito nega l'effetto entangle. Se l'incantesimo non consente normalmente un salvataggio, una creatura può fare un Riflessione di salvataggio (CD = CD dell'incantesimo se ha avuto un tiro salvezza) per negare l'effetto. Se l'incantesimo permette la resistenza all'incantesimo, non riuscendo a superare la resistenza all'incantesimo di una creatura significa che non è impigliato.\n\nUna creatura entangled rimane così finché è nella zona dell'incantesimo e per 1 round dopo che se ne va. Una creatura che lascia e rientra nell'area deve fare un nuovo tiro salvezza per evitare di rimanere impigliata. Le creature che riescono a resistere a un salvataggio per essere impigliate non devono fare ulteriori salvataggi se rimangono all'interno dell'area buia.\n\nNon sei mai ostacolato dagli effetti dei tuoi incantesimi modificati da questo talento. Un incantesimo Shadow Grasp usa uno slot di un livello superiore al livello effettivo dell'incantesimo.",
+    "sourceDescription": "When you cast a spell with the darkness descriptor that affects an area, creatures in the area are entangled. If the spell allows a saving throw, a successful save negates the entangle effect. If the spell does not normally allow a save, a creature can make a Reflex save (DC = the spell's DC if it had a saving throw) to negate the effect. If the spell allows spell resistance, failing to overcome a creature's spell resistance means it is not entangled.\n\nAn entangled creature remains so as long as it is in the area of the spell and for 1 round after it leaves. A creature that leaves and reenters the area must make a new saving throw to avoid becoming entangled. Creatures that succeed at a save to resist being entangled do not have to make additional saves if they stay within the darkened area.\n\nYou are never impeded by the effects of your spells modified by this feat. A Shadow Grasp spell uses up a slot one level higher than the spell's actual level."
+  }
 }

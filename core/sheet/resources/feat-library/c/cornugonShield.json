@@ -27,5 +27,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Catena Chiodata) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Cornugon Shield",
+    "summary": "Puoi usare la tua catena a spillo sia come armatura che come arma.",
+    "sourceSummary": "You can use your spiked chain as both armor and weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (catena spighed).",
+            "sourceText": " (spiked chain)."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si brandisce una catena a spillo, si ottiene un bonus di scudo +1 per la tua CA. Quando si combatte in difesa o si utilizza l'azione di difesa totale, questo bonus scudo aumenta a +2.",
+    "sourceDescription": "When wielding a spiked chain, you gain a +1 shield bonus to your AC. When you are fighting defensively or using the total defense action, this shield bonus increases to +2."
+  }
 }

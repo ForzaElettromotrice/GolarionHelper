@@ -33,5 +33,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Estrazione Rapida Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Betrayer",
+    "summary": "Puoi incantare le persone a ridurre le loro difese, permettendoti di tenderle in modo più efficace.",
+    "sourceSummary": "You can charm people into lowering their defenses, allowing you to ambush them more effectively.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Estrazione Rapida",
+            "sourceText": "Quick Draw",
+            "featId": "quickDraw"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Persuasivo",
+            "sourceText": "Persuasive",
+            "featId": "persuasive"
+          },
+          {
+            "text": ", bonus di attacco base +3.",
+            "sourceText": ", base attack bonus +3."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si riesce a una prova di Diplomazia per cambiare l'atteggiamento di una creatura, è possibile disegnare un'arma e fare un singolo attacco in mischia contro quella creatura come azione immediata. Se hai cambiato l'atteggiamento del tuo bersaglio nei confronti dell'amico o del migliore, il tuo bersaglio è considerato a piedi piatti contro questo attacco. Se il bersaglio sopravvive, ci vuole una penalità -2 sulla sua prova di iniziativa per questo combattimento.\n\nUna volta che si attacca una creatura, il suo atteggiamento diventa ostile.",
+    "sourceDescription": "When you succeed at a Diplomacy check to change a creature's attitude, you can draw a weapon and make a single melee attack against that creature as an immediate action. If you changed your target's attitude to friendly or better, your target is considered flat-footed against this attack. If the target survives, it takes a -2 penalty on its initiative check for this combat.\n\nOnce you attack a creature, its attitude becomes hostile."
+  }
 }

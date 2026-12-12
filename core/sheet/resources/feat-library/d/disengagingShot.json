@@ -51,5 +51,75 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disengaging Shot",
+    "summary": "Fai un ultimo attacco prima di battere un ritiro frettoloso.",
+    "sourceSummary": "You make one last attack before beating a hasty retreat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fintare Disimpegnante",
+            "sourceText": "Disengaging Feint",
+            "featId": "disengagingFeint"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fintare Migliorato",
+            "sourceText": "Improved Feint",
+            "featId": "improvedFeint"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si utilizza Disengaging Feint o Disengaging Flourish, è possibile effettuare un singolo attacco in mischia contro un avversario si è riusciti a fingere contro. A quell'avversario viene negato il suo bonus di Destrezza contro CA contro questo attacco.",
+    "sourceDescription": "Whenever you use Disengaging Feint or Disengaging Flourish, you can make a single melee attack against one opponent you succeeded at feinting against. That opponent is denied his Dexterity bonus to AC against this attack."
+  }
 }

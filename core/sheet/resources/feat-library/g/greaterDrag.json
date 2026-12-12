@@ -34,5 +34,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Trascinare Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Drag",
+    "summary": "I tratti che trascinate sono gettati fuori equilibrio.",
+    "sourceSummary": "Foes that you drag are thrown out of balance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Trascinare Migliorato",
+            "sourceText": "Improved Drag",
+            "featId": "improvedDrag"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Si riceve un bonus di +2 sui controlli effettuati per trascinare un nemico. Questo bonus si accumula con il bonus concesso da Drag migliorato. Ogni volta che trascinate un nemico, il suo movimento provoca attacchi di opportunità da parte di tutti i vostri alleati (ma non voi).\n\nNormale:\n\nLe creature mosse dalla resistenza non provocano attacchi di opportunità.",
+    "sourceDescription": "You receive a +2 bonus on checks made to drag a foe. This bonus stacks with the bonus granted by Improved Drag. Whenever you drag a foe, his movement provokes attacks of opportunity from all of your allies (but not you).\n\nNormal:\n\nCreatures moved by drag do not provoke attacks of opportunity."
+  }
 }

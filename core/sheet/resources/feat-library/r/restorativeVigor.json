@@ -1,0 +1,50 @@
+{
+  "id": "restorativeVigor",
+  "name": "Vigore riparatore",
+  "description": "Puoi recuperare da ulteriori tipi di danni usando il tuo vigore.\n\nIl tuo pool di vigore guadagna 1 punto di vigore. Ogni volta che si spendono punti di vigore, è possibile recuperare da 1d3 punti di abilità punteggio danni da un punteggio di abilità fisica (Forza, Destrezza, o Costituzione) invece di recuperare 1d6 punti ferita. Puoi scegliere separatamente per ogni punto di vigore speso. Ad esempio, se si spendono 2 punti di forza, si potrebbe recuperare 2d6 punti ferita; recuperare 2d3 punti di danno abilità da un massimo di due punteggi di abilità fisica totale; o recuperare 1d6 punti ferita e recuperare da 1d3 punti di danno abilità da un punteggio di abilità fisica.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Cos 15, Vigore di combattimento, livello di carattere 8. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Restorative Vigor",
+    "summary": "Puoi recuperare da ulteriori tipi di danni usando il tuo vigore.",
+    "sourceSummary": "You can recover from additional kinds of damage using your vigor.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 15, ",
+            "sourceText": "Con 15, "
+          },
+          {
+            "text": "Vigore di combattimento",
+            "sourceText": "Combat Vigor",
+            "featId": "combatVigor"
+          },
+          {
+            "text": ", livello del personaggio 8.",
+            "sourceText": ", character level 8th."
+          }
+        ]
+      }
+    ],
+    "description": "Il tuo pool di vigore guadagna 1 punto di vigore. Ogni volta che si spendono punti di vigore, è possibile recuperare da 1d3 punti di abilità punteggio danni da un punteggio di abilità fisica (Forza, Destrezza, o Costituzione) invece di recuperare 1d6 punti ferita. Puoi scegliere separatamente per ogni punto di vigore speso. Ad esempio, se si spendono 2 punti di forza, si potrebbe recuperare 2d6 punti ferita; recuperare 2d3 punti di danno abilità da un massimo di due punteggi di abilità fisica totale; o recuperare 1d6 punti ferita e recuperare da 1d3 punti di danno abilità da un punteggio di abilità fisica.",
+    "sourceDescription": "Your vigor pool gains 1 vigor point. Whenever you spend vigor points, you can recover from 1d3 points of ability score damage from one physical ability score (Strength, Dexterity, or Constitution) instead of regaining 1d6 hit points. You can choose separately for each vigor point spent. For example, if you spend 2 vigor points, you could regain 2d6 hit points; recover 2d3 points of ability damage from up to two physical ability scores total; or regain 1d6 hit points and recover from 1d3 points of ability damage from one physical ability score."
+  }
+}

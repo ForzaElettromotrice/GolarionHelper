@@ -23,5 +23,62 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Ala della Gru, Colpo Senz'Armi Migliorato, Schivare, Stile della Gru, Bonus di Attacco Base +8 o Monaco di 7° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Crane Riposte",
+    "summary": "Usa le tue abilità difensive per fare contrattacchi sopraffatti.",
+    "sourceSummary": "You use your defensive abilities to make overpowering counterattacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Stile della Gru",
+            "sourceText": "Crane Style",
+            "featId": "craneStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ala della Gru",
+            "sourceText": "Crane Wing",
+            "featId": "craneWing"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus base attacco +8 o livello monaco 7°.",
+            "sourceText": ", base attack bonus +8 or monk level 7th."
+          }
+        ]
+      }
+    ],
+    "description": "Si prende solo una penalità -1 sui tiri per colpire per combattere in difesa. Ogni volta che deviate l'attacco di un avversario usando l'ala di gru o perdete il bonus di schivare da parte dell'ala di gru perché un attacco vi manca di 4 o meno, potete fare un attacco di opportunità contro l'attaccante dopo che l'attacco manca.",
+    "sourceDescription": "You take only a -1 penalty on attack rolls for fighting defensively. Whenever you deflect an opponent's attack using Crane Wing or lose the dodge bonus from Crane Wing because an attack missed you by 4 or less, you can make an attack of opportunity against the attacker after the attack misses."
+  }
 }

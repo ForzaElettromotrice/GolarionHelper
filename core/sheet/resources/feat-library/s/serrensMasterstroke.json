@@ -30,5 +30,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Spada da Duello Aldori); Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (Spada da Duello Aldori) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Serren's Masterstroke",
+    "summary": "Quando si bypassano le difese di un nemico mentre si finge, è possibile infliggere danni devastanti.",
+    "sourceSummary": "When bypassing a foe's defenses while feinting, you can deal devastating damage.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (Aldori spada duellante), ",
+            "sourceText": " (Aldori dueling sword), "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (Aldori spada duellante), bonus di attacco base +6.",
+            "sourceText": " (Aldori dueling sword), base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta per round quando colpisci un nemico contro cui hai giocato con successo tramite un attacco in mischia usando una spada da duello Aldori, infliggi un danno di precisione extra di 2d6 punti. Quando il bonus di attacco base raggiunge +11, questo bonus di danno aumenta a +3d6 e al bonus di attacco base +16 aumenta a +4d6. Questo danno di precisione non si accumula con danni da attacco di nascosto, colpo improvviso di un vigilante, o effetti simili. Qualsiasi effetto che protegge dai danni da attacco di intruglio protegge anche da questi danni aggiuntivi.",
+    "sourceDescription": "Once per round when you hit a foe you have successfully feinted against via a melee attack using an Aldori dueling sword, you deal an extra 2d6 points of precision damage. When your base attack bonus reaches +11, this damage bonus increases to +3d6, and at base attack bonus +16, it increases to +4d6. This precision damage does not stack with damage from sneak attack, a vigilante's sudden strike, or similar effects. Any effect which protects against sneak attack damage also protects against this additional damage."
+  }
 }

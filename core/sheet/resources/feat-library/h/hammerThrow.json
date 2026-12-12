@@ -1,0 +1,76 @@
+{
+  "id": "hammerThrow",
+  "name": "Tiro con martello",
+  "description": "Puoi lanciare un martello con una forza tale da far cadere i tuoi nemici.\n\nCome azione standard, puoi effettuare un singolo attacco a distanza con un'arma che infligge danni da abbattimento contro una creatura non più grande di una categoria di dimensioni che si trova all'interno dell'incremento del primo intervallo dell'arma. Se colpisci e danneggi il bersaglio, puoi immediatamente tentare di eseguire una manovra di combattimento in viaggio contro quel bersaglio. Questo non provoca un attacco di opportunità, e se il controllo di manovra di combattimento fallisce di 10 o più, non si cade inclini.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Int 13, Maestria in Combattimento, Sbilanciare Migliorato, Tiro Preciso, bonus di attacco base +1, nani. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Hammer Throw",
+    "summary": "Puoi lanciare un martello con una forza tale da far cadere i tuoi nemici.",
+    "sourceSummary": "You can throw a hammer with such force that it knocks your foes over.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ", bonus di attacco base +1, ",
+            "sourceText": ", base attack bonus +1, "
+          },
+          {
+            "text": "nani",
+            "sourceText": "dwarf"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi effettuare un singolo attacco a distanza con un'arma che infligge danni da abbattimento contro una creatura non più grande di una categoria di dimensioni che si trova all'interno dell'incremento del primo intervallo dell'arma. Se colpisci e danneggi il bersaglio, puoi immediatamente tentare di eseguire una manovra di combattimento in viaggio contro quel bersaglio. Questo non provoca un attacco di opportunità, e se la prova di manovra in combattimento fallisce di 10 o più, non si cade inclini.",
+    "sourceDescription": "As a standard action, you can make a single ranged attack with a weapon that deals bludgeoning damage against a creature no more than one size category larger than you that is within the weapon's first range increment. If you hit and damage the target, you can immediately attempt to perform a trip combat maneuver against that target. This does not provoke an attack of opportunity, and if your combat maneuver check fails by 10 or more, you do not fall prone."
+  }
+}

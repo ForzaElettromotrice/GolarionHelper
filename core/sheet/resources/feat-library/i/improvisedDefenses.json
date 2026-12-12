@@ -1,0 +1,55 @@
+{
+  "id": "improvisedDefenses",
+  "name": "Difesa improvvisata",
+  "description": "Puoi difenderti abilmente con armi improvvisate.\n\nOttieni un bonus di scudo +1 per CA quando stai brandendo un'arma improvvisata e hai l'altra mano libera.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Cogliere di Sorpresa oppure Lanciare Oggetti, bonus di attacco base +1. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improvised Defenses",
+    "summary": "Puoi difenderti abilmente con armi improvvisate.",
+    "sourceSummary": "You can deftly defend yourself with makeshift weapons.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cogliere di Sorpresa",
+            "sourceText": "Catch Off-Guard",
+            "featId": "catchOffGuard"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Lanciare Oggetti",
+            "sourceText": "Throw Anything",
+            "featId": "throwAnything"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un bonus di scudo +1 per CA quando stai brandendo un'arma improvvisata e hai l'altra mano libera.",
+    "sourceDescription": "You gain a +1 shield bonus to AC when you are wielding an improvised weapon and have your other hand free."
+  }
+}

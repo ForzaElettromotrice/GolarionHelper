@@ -1,0 +1,76 @@
+{
+  "id": "staggeringBlow",
+  "name": "Colpo di palude",
+  "description": "Sai dove colpire per colpire temporaneamente un nemico.\n\nQuando attacchi un nemico usando Vital Strike, puoi scegliere di prendere una penalità di -2 sul tuo tiro d'attacco per rendere l'attacco anche un colpo sconcertante. Devi fare questa scelta prima di fare il tiro d'attacco. Se il tuo rullo di attacco ha successo, il tuo obiettivo deve avere successo a un tiro di risparmio di forza (CD = 10 +1/2 il livello del tuo personaggio + il tuo modifier di resistenza) o essere pugnalato fino all'inizio del tuo turno successivo. Una volta che una creatura che ha fallito il suo salvataggio si riprende dagli effetti del tuo colpo sbalorditivo, è immune agli effetti di questo talento per 24 ore. Costruttori, ozi, piante, non morti, creature incorporee e creature immuni ai colpi critici sono immuni a questo effetto.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Colpo Vitale",
+      "feat": {
+        "id": "vitalStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Staggering Blow",
+    "summary": "Sai dove colpire per colpire temporaneamente un nemico.",
+    "sourceSummary": "You know just where to strike to temporarily stagger a foe.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Quando attacchi un nemico usando Vital Strike, puoi scegliere di prendere una penalità di -2 sul tuo tiro per colpire per rendere l'attacco anche un colpo sconcertante. Devi fare questa scelta prima di fare il tiro per colpire. Se il tuo tiro per colpire ha successo, il tuo obiettivo deve avere successo a un tiro salvezza sulla Tempra (CD = 10 +1/2 il livello del tuo personaggio + il tuo modifier di resistenza) o essere pugnalato fino all'inizio del tuo turno successivo. Una volta che una creatura che ha fallito il suo salvataggio si riprende dagli effetti del tuo colpo sbalorditivo, è immune agli effetti di questo talento per 24 ore. Costruttori, ozi, piante, non morti, creature incorporee e creature immuni ai colpi critici sono immuni a questo effetto.",
+    "sourceDescription": "When you attack a foe using Vital Strike, you can choose to take a -2 penalty on your attack roll to also make the attack a staggering strike. You must make this choice before making the attack roll. If your attack roll is successful, your target must succeed at a Fortitude saving throw (DC = 10 + 1/2 your character level + your Strength modifier) or be staggered until the start of your next turn. Once a creature that failed its save recovers from the effects of your staggering blow, it is immune to the effects of this feat for 24 hours. Constructs, oozes, plants, undead, incorporeal creatures, and creatures that are immune to critical hits are immune to this effect."
+  }
+}

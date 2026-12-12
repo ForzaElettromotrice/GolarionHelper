@@ -1,0 +1,47 @@
+{
+  "id": "koboldStyle",
+  "name": "Stile Kobold",
+  "description": "Sei in grado di manipolare i nemici che vengono presi alla sprovvista.\n\nOttieni un bonus di +4 sui controlli di manovra di combattimento contro i nemici che hanno negato il loro bonus di Destrezza alla CA.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Maestria in Combattimento, Piccole dimensioni o più piccole. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Kobold Style",
+    "summary": "Sei in grado di manipolare i nemici che vengono presi alla sprovvista.",
+    "sourceSummary": "You're able to manipulate foes that are caught off guard.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", Piccole dimensioni o più piccole.",
+            "sourceText": ", Small size or smaller."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un bonus di +4 sulle prove di manovra in combattimento contro i nemici che hanno negato il loro bonus di Destrezza alla CA.",
+    "sourceDescription": "You gain a +4 bonus on combat maneuver checks against enemies denied their Dexterity bonus to AC."
+  }
+}

@@ -30,5 +30,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Acrobazia 3 gradi; Prerequisito da verificare manualmente: Intrattenere (danza) 3 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Janni Style",
+    "summary": "La tua tecnica di combattimento ti rende difficile colpire.",
+    "sourceSummary": "Your whirling fighting technique makes you difficult to hit.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Acrobatics 3 ranghi, eseguire (danza) 3 gradi.",
+            "sourceText": ", Acrobatics 3 ranks, Perform (dance) 3 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di questo stile, si prende solo una penalità -1 per CA per la ricarica. Inoltre, gli avversari che ti circondano ottengono solo un bonus +1 all'attacco.",
+    "sourceDescription": "While using this style, you take only a -1 penalty to AC for charging. Further, opponents that flank you gain only a +1 bonus on attack rolls against you."
+  }
 }

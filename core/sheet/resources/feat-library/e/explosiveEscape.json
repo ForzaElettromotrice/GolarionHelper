@@ -1,0 +1,76 @@
+{
+  "id": "explosiveEscape",
+  "name": "Escape esplosivo",
+  "description": "Quando rompi una cimice, puoi mandare i tuoi assalitori a volare via da te.\n\nQuando si riesce a un controllo di manovra di combattimento per rompere una lotta, è possibile scegliere di respingere tutti i nemici che partecipano alla lotta che sono fino a una categoria di dimensioni più grande di te. Tali nemici vengono gettati a 5 piedi di distanza da te e subiscono una quantità di danni non letali pari a quella del tuo attacco disarmato.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Explosive Escape",
+    "summary": "Quando rompi una cimice, puoi mandare i tuoi assalitori a volare via da te.",
+    "sourceSummary": "When you break a grapple, you can send your assailants flying away from you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, For 13, ",
+            "sourceText": "Dex 13, Str 13, "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si riesce a una prova di manovra in combattimento per rompere una lotta, è possibile scegliere di respingere tutti i nemici che partecipano alla lotta che sono fino a una categoria di dimensioni più grande di te. Tali nemici vengono gettati a 5 piedi di distanza da te e subiscono una quantità di danni non letali pari a quella del tuo attacco disarmato.",
+    "sourceDescription": "When you succeed at a combat maneuver check to break a grapple, you can choose to throw back any enemies participating in the grapple who are up to one size category larger than you. Such foes are thrown 5 feet directly away from you and take an amount of nonlethal damage equal to that of your unarmed attack."
+  }
+}

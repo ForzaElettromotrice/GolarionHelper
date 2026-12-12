@@ -1,0 +1,53 @@
+{
+  "id": "stickFightingCounter",
+  "name": "Contatore di combattimento bastone",
+  "description": "Utilizzando tecniche di combattimento sia in modo difensivo che offensivo, puoi trasformare le tue parrie in contrattacchi.\n\nMentre combatti in difesa, come azione libera puoi selezionare un avversario che hai attaccato in quel turno e prepararti a contrastare uno dei suoi attacchi. Una volta per round, quando quell'avversario tenta un attacco in mischia contro di te e l'attacco viene perso, l'attaccante provoca un attacco di opportunità da parte tua, a condizione che si trovi all'interno della tua area minacciata. È necessario utilizzare un club, quarti di livello, dan bong, linfa, o tonfa per eseguire l'attacco di opportunità.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Stick-combattimento stile",
+      "feat": {
+        "id": "stickFightingStyle"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stick-Fighting Counter",
+    "summary": "Utilizzando tecniche di combattimento sia in modo difensivo che offensivo, puoi trasformare le tue parrie in contrattacchi.",
+    "sourceSummary": "Using stick-fighting techniques both defensively and offensively, you can turn your parries into counterattacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Stick-combattimento stile",
+            "sourceText": "Stick-Fighting Style",
+            "featId": "stickFightingStyle"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre combatti in difesa, come azione gratuita puoi selezionare un avversario che hai attaccato in quel turno e prepararti a contrastare uno dei suoi attacchi. Una volta per round, quando quell'avversario tenta un attacco in mischia contro di te e l'attacco viene perso, l'attaccante provoca un attacco di opportunità da parte tua, a condizione che si trovi all'interno della tua area minacciata. È necessario utilizzare un club, quarti di livello, dan bong, linfa, o tonfa per eseguire l'attacco di opportunità.",
+    "sourceDescription": "While you are fighting defensively, as a free action you can select an opponent you have attacked on that turn and prepare yourself to counter one of its attacks. Once per round, when that opponent attempts a melee attack against you and the attack misses, the attacker provokes an attack of opportunity from you, provided that it is within your threatened area. You must use a club, quarterstaff, dan bong, sap, or tonfa to perform the attack of opportunity."
+  }
+}

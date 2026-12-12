@@ -27,5 +27,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Blinding Flash",
+    "summary": "Puoi accecare temporaneamente il tuo avversario usando la tua arma o scudo per far lampeggiare la luce del sole nei suoi occhi.",
+    "sourceSummary": "You can temporarily blind your opponent by using your weapon or shield to flash sunlight into its eyes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione di movimento, puoi abilmente inclinare la lama della tua arma o scudo per riflettere la luce negli occhi di un avversario, abbagliando il tuo nemico per 1 round. Questo talento funziona come un attacco di sguardo, e il bersaglio deve fare un risparmio di forza d'animo (CD 10 +1/2 il livello del personaggio + il modificatore Des) per resistere all'effetto. Questo è un effetto dipendente dalla vista, e non funziona su creature che sono già accecate o creature che non si basano sulla vista come loro senso primario. Devi maneggiare un'arma o uno scudo con una superficie lucida o riflettente per poter usare questo talento. Devi essere in una zona di luce intensa per utilizzare questo talento.",
+    "sourceDescription": "As a move action, you can expertly angle the blade of your weapon or shield to reflect light into an opponent's eyes, dazzling your foe for 1 round. This feat functions as a gaze attack, and the target must make a Fortitude save (DC 10 + 1/2 your character level + your Dex modifier) to resist the effect. This is a sight-dependent effect, and does not work on creatures that are already blinded or creatures that do not rely on sight as their primary sense. You must be wielding a weapon or shield with a polished or reflective surface in order to use this feat. You must be in an area of bright light to use this feat."
+  }
 }

@@ -35,5 +35,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 1 grado Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spirited Charge",
+    "summary": "I tuoi attacchi di carica a cavallo infliggono una quantità enorme di danni.",
+    "sourceSummary": "Your mounted charge attacks deal a tremendous amount of damage.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Ride 1 rango, ",
+            "sourceText": "Ride 1 rank, "
+          },
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si monta e si utilizza l'azione di carica, si infligge doppio danno con un'arma in mischia (o triplo danno con una lancia).",
+    "sourceDescription": "When mounted and using the charge action, you deal double damage with a melee weapon (or triple damage with a lance)."
+  }
 }

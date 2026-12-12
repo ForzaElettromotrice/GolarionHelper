@@ -1,0 +1,57 @@
+{
+  "id": "oneEyeOpen",
+  "name": "Un occhio aperto",
+  "description": "I tuoi sensi cercano minacce anche mentre dormi.\n\nI CD dei tuoi controlli di percezione non aumentano quando dormi. Se riesci a un controllo di percezione per notare qualcosa di pericoloso mentre dormi, puoi svegliarti per affrontare il pericolo.\n\nNormale:\n\nLa CD per un controllo di percezione tentato da una creatura addormentata aumenta di 10.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 13",
+      "expression": "@wis >= 13"
+    },
+    {
+      "description": "Allerta",
+      "feat": {
+        "id": "alertness"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "One Eye Open",
+    "summary": "I tuoi sensi cercano minacce anche mentre dormi.",
+    "sourceSummary": "Your senses seek out threats even while you sleep.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Allerta",
+            "sourceText": "Alertness",
+            "featId": "alertness"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "I CD dei tuoi prove di Percezione non aumentano quando dormi. Se riesci a una prova di Percezione per notare qualcosa di pericoloso mentre dormi, puoi svegliarti per affrontare il pericolo.\n\nNormale:\n\nLa CD per una prova di Percezione tentato da una creatura addormentata aumenta di 10.",
+    "sourceDescription": "The DCs of your Perception checks don't increase when you are asleep. If you succeed at a Perception check to notice something dangerous while asleep, you can wake up to confront the danger.\n\nNormal:\n\nThe DC for a Perception check attempted by a sleeping creature increases by 10."
+  }
+}

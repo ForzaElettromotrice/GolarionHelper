@@ -33,5 +33,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disengaging Feint",
+    "summary": "Puoi fingere di disimpegnarti dal combattimento.",
+    "sourceSummary": "You can feint to disengage from combat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fintare Migliorato",
+            "sourceText": "Improved Feint",
+            "featId": "improvedFeint"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, usa Bluff per fingere contro un avversario. Invece di negare a quell'avversario il suo bonus di Destrezza alla CA, una finzione di successo ti consente di salire alla tua velocità senza provocare un attacco di opportunità da parte dell'avversario che hai finto per aver lasciato il quadrato in cui inizi.",
+    "sourceDescription": "As a standard action, use Bluff to feint against an opponent. Instead of denying that opponent his Dexterity bonus to AC, a successful feint allows you to move up to your speed without provoking an attack of opportunity from the opponent you feinted for leaving the square you start in."
+  }
 }

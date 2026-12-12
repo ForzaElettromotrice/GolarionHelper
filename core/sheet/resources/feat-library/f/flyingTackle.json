@@ -1,0 +1,49 @@
+{
+  "id": "flyingTackle",
+  "name": "Volare Tackle",
+  "description": "Abbattete rapidamente un avversario fuori equilibrio.\n\nQuando si tenta un controllo di manovra di combattimento in eccedenza contro un avversario a piedi piatti, se il tentativo colpisce la creatura incline, si può anche cadere inclini al fine di tentare un controllo di manovra di combattimento di lotta contro la creatura come azione libera. In questo modo non provoca un attacco di opportunità dal bersaglio della vostra lotta.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Oltrepassare Migliorato",
+      "feat": {
+        "id": "improvedOverrun"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Flying Tackle",
+    "summary": "Abbattete rapidamente un avversario fuori equilibrio.",
+    "sourceSummary": "You quickly bring down an off-balanced opponent.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Oltrepassare Migliorato",
+            "sourceText": "Improved Overrun",
+            "featId": "improvedOverrun"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si tenta una prova di manovra in combattimento in eccedenza contro un avversario a piedi piatti, se il tentativo colpisce la creatura incline, si può anche cadere inclini al fine di tentare una prova di manovra in combattimento di lotta contro la creatura come azione gratuita. In questo modo non provoca un attacco di opportunità dal bersaglio della vostra lotta.",
+    "sourceDescription": "When attempting an overrun combat maneuver check against a flat-footed opponent, if the attempt knocks the creature prone, you can also fall prone in order to attempt a grapple combat maneuver check against the creature as a free action. Doing so does not provoke an attack of opportunity from the target of your grapple."
+  }
+}

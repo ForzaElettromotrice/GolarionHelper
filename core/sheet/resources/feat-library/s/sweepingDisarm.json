@@ -1,0 +1,76 @@
+{
+  "id": "sweepingDisarm",
+  "name": "Spazzatura disarma",
+  "description": "Quando si colpisce un'arma dalla presa di un avversario, l'arma errante può disarmare un altro nemico.\n\nOgni volta che si riesce a un controllo di manovra di combattimento per disarmare un avversario, è possibile tentare un secondo disarmo a una penalità -5 contro un avversario adiacente al bersaglio originale. Non è necessario minacciare il secondo bersaglio. Puoi provare solo un ulteriore controllo di manovra di combattimento disarmante per round con questo talento.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Disarmare Migliorato",
+      "feat": {
+        "id": "improvedDisarm"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sweeping Disarm",
+    "summary": "Quando si colpisce un'arma dalla presa di un avversario, l'arma errante può disarmare un altro nemico.",
+    "sourceSummary": "When you knock a weapon from an opponent's grasp, the errant weapon may disarm another foe.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si riesce a una prova di manovra in combattimento per disarmare un avversario, è possibile tentare un secondo disarmo a una penalità -5 contro un avversario adiacente al bersaglio originale. Non è necessario minacciare il secondo bersaglio. Puoi provare solo un’ulteriore prova di manovra in combattimento disarmante per round con questo talento.",
+    "sourceDescription": "Whenever you succeed at a combat maneuver check to disarm an opponent, you can attempt a second disarm at a -5 penalty against an opponent adjacent to the original target. You need not be threatening the second target. You can attempt only one additional disarm combat maneuver check per round with this feat."
+  }
+}

@@ -29,5 +29,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Halfling Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Blundering Defense",
+    "summary": "Le tue tecniche difensive febbrili e talvolta comiche offrono abbastanza distrazione per aiutare gli alleati.",
+    "sourceSummary": "Your feverish and sometimes comical defensive techniques offer enough distraction to aid allies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Guerriero Prudente",
+            "sourceText": "Cautious Fighter",
+            "featId": "cautiousFighter"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "halfling",
+            "sourceText": "halfling"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che combatti in difesa o usi l'azione di difesa totale, gli alleati ottengono un bonus di fortuna per CA e DMC pari a 1/2 del bonus schivata che ottieni dall'azione che stai intraprendendo. Gli alleati ottengono questo bonus solo quando sono adiacenti a te.",
+    "sourceDescription": "Whenever you fight defensively or use the total defense action, allies gain a luck bonus to AC and CMD equal to 1/2 the dodge bonus you gain from the action you are taking. Allies only gain this bonus while they are adjacent to you."
+  }
 }

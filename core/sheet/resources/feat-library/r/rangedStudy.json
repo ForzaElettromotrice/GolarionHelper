@@ -26,5 +26,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata con l'arma selezionata; Prerequisito da verificare manualmente: privilegio di classe Combattimento Studiato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Ranged Study",
+    "summary": "Puoi usare una forma limitata di combattimento studiato e di attacco studiato con un'arma a tua scelta.",
+    "sourceSummary": "You can use a limited form of studied combat and studied strike with a weapon of your choice.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con l'arma scelta, classe di combattimento studiata.",
+            "sourceText": " with the chosen weapon, studied combat class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un tipo di arma a distanza. Ottieni i bonus per il combattimento studiato con l'arma scelta e puoi usare il colpo studiato con l'arma scelta finché il bersaglio del tuo colpo studiato è entro 30 piedi da te.\n\nNormale:\n\nSi guadagnano i bonus per il combattimento studiato e si può usare il colpo studiato solo con armi da mischia.",
+    "sourceDescription": "Choose one kind of ranged weapon. You gain the bonuses for studied combat with your chosen weapon and can use studied strike with your chosen weapon as long as the target of your studied strike is within 30 feet of you.\n\nNormal:\n\nYou gain the bonuses for studied combat and can use studied strike only with melee weapons."
+  }
 }

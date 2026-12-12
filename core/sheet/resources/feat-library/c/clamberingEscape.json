@@ -36,5 +36,56 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento; Prerequisito da verificare manualmente: privilegio di classe Eludere Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Clambering Escape",
+    "summary": "Puoi sfuggire a un effetto area lanciando un nemico nel suo percorso per proteggerti.",
+    "sourceSummary": "You can escape an area effect by throwing an enemy in its path to shield yourself.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riposizionare Migliorato",
+            "sourceText": "Improved Reposition",
+            "featId": "improvedReposition"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "evasione",
+            "sourceText": "evasion"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi con successo la tua funzione di classe di evasione per evitare di subire danni da un effetto che consente un Tiro salvezza sui Riflessi, puoi tentare un controllo speciale di manovra di combattimento di riposizionamento contro qualsiasi nemico a portata di mano come azione immediata. Se hai successo, cambi posizione con il bersaglio della tua manovra di combattimento. Se il tuo nemico non era inizialmente nel raggio dell'effetto che hai evitato, deve salvare contro l'effetto come se fosse stato all'interno dell'area di effetto.",
+    "sourceDescription": "When you successfully use your evasion class feature to avoid taking damage from an effect that allows a Reflex saving throw, you can attempt a special reposition combat maneuver check against any one foe within reach as an immediate action. If successful, you switch positions with the target of your combat maneuver. If your foe was not initially within range of the effect that you evaded, it must save against the effect as if it had been within the area of effect."
+  }
 }

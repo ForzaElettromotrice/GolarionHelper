@@ -1,0 +1,46 @@
+{
+  "id": "indomitableMount",
+  "name": "Indomito monte",
+  "description": "La tua abilità di guida aiuta la tua cavalcatura a evitare attacchi.\n\nUna volta per round quando la tua cavalcatura deve fare un tiro salvezza, puoi fare un controllo di corsa come azione immediata. Il tuo monte fa il suo salvataggio se il risultato del tuo controllo di corsa è maggiore del CD dell'attacco dell'avversario.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Combattere in Sella, Maneggiare Animal 5 ranghi, Ride 5 ranghi, Lastwall affinità. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Indomitable Mount",
+    "summary": "La tua abilità di guida aiuta la tua cavalcatura a evitare attacchi.",
+    "sourceSummary": "Your skill at riding helps your mount avoid attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ", Maneggiare Animal 5 ranghi, Ride 5 ranghi, Lastwall affinità.",
+            "sourceText": ", Handle Animal 5 ranks, Ride 5 ranks, Lastwall affinity."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta per round quando la tua cavalcatura deve fare un tiro salvezza, puoi fare un controllo di corsa come azione immediata. Il tuo monte fa il suo salvataggio se il risultato del tuo controllo di corsa è maggiore della CD dell'attacco dell'avversario.",
+    "sourceDescription": "Once per round when your mount must make a saving throw, you can make a Ride check as an immediate action. Your mount makes its save if your Ride check result is greater than the DC of the opponent's attack."
+  }
+}

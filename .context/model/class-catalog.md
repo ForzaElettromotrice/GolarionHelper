@@ -5,6 +5,7 @@ Read when changing embedded class data or reviewing its automation boundaries. R
 ## Scope and Sources
 
 - The default manager indexes 44 playable Golarion classes: 11 core, 10 advanced, 3 alternative, 10 hybrid, 6 occult and 4 unchained. Prestige and NPC classes are excluded. Archetypes have a separate [catalog](archetype-catalog.md).
+- All 44 definitions include a descriptive bilingual wiki article sourced from PF Data 1e. Article progressions and feature links are display data independent of sheet effects.
 - Edit `core/sheet/resources/class-library/classes/<type>.json` directly, including its option bindings. The provenance report `resources/classes/catalog.sources.json` is not runtime input. The build copies each definition and generates [only indexes](../development.md#dependencies-and-local-tools).
 - All definitions contain hit dice, base skill ranks, typed class skills and 20 numerical rows (880 total). Rows store total BAB and base saves. There are 762 feature records, including source-linked privilege reminders, a dedicated sorcerer bloodline-selection owner and explicit metadata compatibility identities needed by archetypes.
 - Unimplemented rule portions end with `Ehi, appena hai tempo vedi di correggermi se necessario!`. Catalog presence does not imply complete class automation.

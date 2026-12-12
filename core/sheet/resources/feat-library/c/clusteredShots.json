@@ -31,5 +31,44 @@
       "message": "Applicare manualmente le regole di Colpi Raggruppati: https://golarion.altervista.org/wiki/Talenti/Colpi_Raggruppati. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Clustered Shots",
+    "summary": "Prenditi un momento per mirare con attenzione i tuoi colpi, facendoli colpire quasi tutti nello stesso punto.",
+    "sourceSummary": "You take a moment to carefully aim your shots, causing them all to strike nearly the same spot.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza un'azione di attacco completo per effettuare più attacchi con armi a distanza contro lo stesso avversario, il totale dei danni da tutti i colpi prima di applicare la riduzione del danno di quell'avversario.\n\nSpeciale:\n\nSe viene utilizzata la regola opzionale del danno massiccio, questa regola si applica se il danno totale che si subisce con questo talento è pari o superiore alla metà dei punti ferita normali dell'avversario (minimo 50 punti di danno).",
+    "sourceDescription": "When you use a full-attack action to make multiple ranged weapon attacks against the same opponent, total the damage from all hits before applying that opponent's damage reduction.\n\nSpecial:\n\nIf the massive damage optional rule is being used, that rule applies if the total damage you deal with this feat is equal to or exceeds half the opponent's full normal hit points (minimum 50 points of damage)."
+  }
 }

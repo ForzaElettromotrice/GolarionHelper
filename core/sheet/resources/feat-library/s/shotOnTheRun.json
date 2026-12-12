@@ -41,5 +41,48 @@
       "message": "Applicare manualmente le regole di Tirare in Movimento: https://golarion.altervista.org/wiki/Talenti/Tirare_in_Movimento. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shot on the Run",
+    "summary": "Puoi muoverti, sparare un'arma a distanza e muoverti di nuovo prima che i tuoi nemici possano reagire.",
+    "sourceSummary": "You can move, fire a ranged weapon, and move again before your foes can react.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione a tutto tondo, puoi passare alla tua velocità e compiere un singolo attacco a distanza in qualsiasi momento durante il tuo movimento.\n\nNormale:\n\nNon puoi muoverti prima e dopo un attacco con un'arma a distanza.",
+    "sourceDescription": "As a full-round action, you can move up to your speed and make a single ranged attack at any point during your movement.\n\nNormal:\n\nYou cannot move before and after an attack with a ranged weapon."
+  }
 }

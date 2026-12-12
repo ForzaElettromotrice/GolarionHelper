@@ -1,0 +1,98 @@
+{
+  "id": "azataMischief",
+  "name": "Dispetto dell’azata",
+  "description": "Ti muovi con grazia non comune che disorienta i nemici, causando nemici che ti colpiscono per raggiungere e inciampare.\n\nMentre usi Azata Style, ogni volta che un avversario ti manca con un attacco di opportunità provocato dal tuo movimento attraverso i suoi quadrati minacciati, puoi tentare una manovra di combattimento di viaggio contro quella creatura alla fine del tuo turno come un'azione rapida, a condizione che tu sia ancora adiacente alla creatura quando finisci il tuo movimento per il round. Questo tentativo di viaggio non provoca attacchi di opportunità. Si ottiene un bonus sul vostro controllo manovra di combattimento pari a qualsiasi bonus di CA si guadagna contro gli attacchi di opportunità provocati dal movimento (come quello concesso dal talento Mobility).",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Manovre Agili",
+      "feat": {
+        "id": "agileManeuvers"
+      }
+    },
+    {
+      "description": "Azata Style",
+      "feat": {
+        "id": "azataStyle"
+      }
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Azata Mischief",
+    "summary": "Ti muovi con grazia non comune che disorienta i nemici, causando nemici che ti colpiscono per raggiungere e inciampare.",
+    "sourceSummary": "You move with uncommon grace that disorients enemies, causing foes that strike at you to overreach and stumble.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Manovre Agili",
+            "sourceText": "Agile Maneuvers",
+            "featId": "agileManeuvers"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile dell’azata",
+            "sourceText": "Azata Style",
+            "featId": "azataStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre usi Azata Style, ogni volta che un avversario ti manca con un attacco di opportunità provocato dal tuo movimento attraverso i suoi quadrati minacciati, puoi tentare una manovra di combattimento di viaggio contro quella creatura alla fine del tuo turno come un'azione veloce, a condizione che tu sia ancora adiacente alla creatura quando finisci il tuo movimento per il round. Questo tentativo di viaggio non provoca attacchi di opportunità. Si ottiene un bonus sulla vostra prova di manovra in combattimento pari a qualsiasi bonus di CA si guadagna contro gli attacchi di opportunità provocati dal movimento (come quello concesso dal talento Mobility).",
+    "sourceDescription": "While using Azata Style, whenever an opponent misses you with an attack of opportunity provoked by your movement through its threatened squares, you can attempt a trip combat maneuver against that creature at the end of your turn as a swift action, provided you are still adjacent to the creature when you end your movement for the round. This trip attempt does not provoke attacks of opportunity. You gain a bonus on your combat maneuver check equal to any bonuses to AC you gain against attacks of opportunity provoked by movement (such as that granted by the Mobility feat)."
+  }
+}

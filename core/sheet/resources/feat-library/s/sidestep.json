@@ -31,5 +31,48 @@
       "message": "Applicare manualmente le regole di Passo Laterale: https://golarion.altervista.org/wiki/Talenti/Passo_Laterale. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sidestep",
+    "summary": "Puoi riposizionare te stesso dopo l'oscillazione mancata di un nemico.",
+    "sourceSummary": "You can reposition yourself after a foe's missed swing.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un avversario ti manca con un attacco in mischia, puoi muoverti di 5 piedi come azione immediata finché rimani all'interno dell'area minacciata dell'avversario. Questo movimento non provoca attacchi di opportunità. Se fai questo passo, non puoi fare un passo di 5 piedi durante il tuo prossimo turno. Se si intraprende un'azione per muoversi durante il turno successivo, sottrarre 5 piedi dal movimento totale.",
+    "sourceDescription": "Whenever an opponent misses you with a melee attack, you may move 5 feet as an immediate action so long as you remain within that opponent's threatened area. This movement does not provoke attacks of opportunity. If you take this step, you cannot take a 5-foot step during your next turn. If you take an action to move during your next turn, subtract 5 feet from your total movement."
+  }
 }

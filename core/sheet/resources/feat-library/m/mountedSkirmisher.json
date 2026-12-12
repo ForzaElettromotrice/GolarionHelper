@@ -35,5 +35,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 14 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mounted Skirmisher",
+    "summary": "Sei abile ad attaccare da un rapido destriero in movimento.",
+    "sourceSummary": "You are adept at attacking from upon a swift moving steed.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Rango di corsa 14, ",
+            "sourceText": "Ride rank 14, "
+          },
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Cavallerizzo",
+            "sourceText": "Trick Riding",
+            "featId": "trickRiding"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Se la tua cavalcatura muove la sua velocità o meno, puoi comunque intraprendere un'azione di attacco completo.\n\nNormale:\n\nSe il tuo supporto si muove per più di 5 piedi, puoi solo intraprendere un'azione di attacco.",
+    "sourceDescription": "If your mount moves its speed or less, you can still take a full-attack action.\n\nNormal:\n\nIf your mount moves more than 5 feet, you can only take an attack action."
+  }
 }

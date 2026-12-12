@@ -1,0 +1,64 @@
+{
+  "id": "magicalHeart",
+  "name": "Cuore magico",
+  "description": "Attraverso una concentrazione intensa, i tuoi colpi magici rafforzano il tuo cuore ioun.\n\nMentre i tuoi colpi disarmati sono intrisi di potere dall'impresa di Attacco Arcano, un colpo di successo con uno colpo senz’armi ti garantisce un numero di punti ferita temporanei pari al danno bonus concesso da Attacco Arcano.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Colpo Arcano",
+      "feat": {
+        "id": "arcaneStrike"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Magical Heart",
+    "summary": "Attraverso una concentrazione intensa, i tuoi colpi magici rafforzano il tuo cuore ioun.",
+    "sourceSummary": "Through intense focus, your magical strikes reinforce your ioun heart.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Arcano",
+            "sourceText": "Arcane Strike",
+            "featId": "arcaneStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre i tuoi colpi disarmati sono intrisi di potere dall'impresa di Attacco Arcano, un colpo di successo con uno colpo senz’armi ti garantisce un numero di punti ferita temporanei pari al danno bonus concesso da Attacco Arcano.",
+    "sourceDescription": "While your unarmed strikes are imbued with power from the Arcane Strike feat, a successful hit with an unarmed strike grants you a number of temporary hit points equal to the bonus damage granted by Arcane Strike."
+  }
+}

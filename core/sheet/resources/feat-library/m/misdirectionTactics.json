@@ -36,5 +36,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento; Prerequisito da verificare manualmente: Raggirare 4 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Misdirection Tactics",
+    "summary": "Hai imparato a usare l'inganno e l'inganno per dirottare l'attacco con le armi del tuo avversario.",
+    "sourceSummary": "You have learned to use deception and trickery to misdirect your opponent's weapon attack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ingannevole",
+            "sourceText": "Deceitful",
+            "featId": "deceitful"
+          },
+          {
+            "text": ", Bluff 4 gradi.",
+            "sourceText": ", Bluff 4 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre si utilizza l'azione di difesa totale, se un attacco in mischia colpirebbe ancora la CA, è possibile tentare una prova di Raggirare con una CD pari al tiro per colpire del nemico come azione immediata. Se si riesce al controllo, si nega l'attacco (trattarlo come un errore). Se l'attacco colpisce ancora, non puoi usare questo talento contro lo stesso avversario per 24 ore.",
+    "sourceDescription": "While you are using the total defense action, if a melee attack would still hit your AC, you can attempt a Bluff check with a DC equal to the foe's attack roll as an immediate action. If you succeed at the check, you negate the attack (treat it as a miss). If the attack still hits, you cannot use this feat against the same opponent for 24 hours."
+  }
 }

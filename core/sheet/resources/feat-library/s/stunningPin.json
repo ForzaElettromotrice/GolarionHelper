@@ -1,0 +1,79 @@
+{
+  "id": "stunningPin",
+  "name": "Pin Stunning",
+  "description": "È possibile rendere temporaneamente inabilitato un nemico bloccato.\n\nOgni volta che si perno un avversario, è possibile spendere un'azione rapida per fare un tentativo Stunning Fist contro quell'avversario.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Pugno Stordente",
+      "feat": {
+        "id": "stunningFist"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stunning Pin",
+    "summary": "È possibile rendere temporaneamente inabilitato un nemico bloccato.",
+    "sourceSummary": "You can render a pinned foe temporarily incapacitated.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Pugno Stordente",
+            "sourceText": "Stunning Fist",
+            "featId": "stunningFist"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si perno un avversario, è possibile spendere un'azione veloce per fare un tentativo Stunning Fist contro quell'avversario.",
+    "sourceDescription": "Whenever you pin an opponent, you can spend a swift action to make a Stunning Fist attempt against that opponent."
+  }
+}

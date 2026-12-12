@@ -1,0 +1,42 @@
+{
+  "id": "equipmentTrickBoot",
+  "name": "Trucco dell'attrezzatura (Boot)",
+  "description": "Scegli un pezzo di equipaggiamento, come uno scarpone, un mantello, una corda, uno scudo o un fodero pesante. Capisci come usare quel pezzo di equipaggiamento in combattimento.\n\nÈ possibile utilizzare qualsiasi trucco attrezzature relative all'articolo scelto, purché si incontrano i prerequisiti del trucco. Se l'oggetto sarebbe normalmente considerato un'arma improvvisata, puoi trattarlo come un'arma normale o un'arma improvvisata, a seconda di quale è più utile per te.\n\nSpeciale:\n\nPuoi ottenere Trick di attrezzature più volte. Ogni volta che si prende l'impresa, si applica a un nuovo tipo di attrezzature. (Questi sono elencati come prodezze separate per la comodità di lettura.)\n\nUn paio di stivali si riferisce a qualsiasi set di calzature che ha suole dure. Questi trucchi di equipaggiamento possono essere utilizzati con stivali magici o banali.\n\nColpo di Cleat (colpire senza armatura migliorato): Quando si effettua un colpo disarmato di successo contro un avversario mentre si indossa un paio di stivali con tacchetti, il bersaglio prende 1 punto di danno da sanguinamento. Il danno da sanguinamento può essere fermato da un controllo delle abilità di guarigione CD 15 o da una guarigione magica. Gli effetti di questo trucco si accumulano con altre fonti di danno da sanguinamento, ma non con altri danni da sanguinamento inflitti da questo trucco.\n\nTacco Crush (Migliorato Dirty Trick): Quando si riesce a un successo sporco trucco combattimento manovra contro un avversario all'interno di mischia gamma, è possibile schiacciare il piede del bersaglio o simile appendici con il tallone del bagagliaio. Invece di infliggere una delle condizioni che normalmente possono essere imposte da un trucco sporco, si riduce la velocità di movimento del bersaglio della metà (fino a un minimo di 5 piedi). Non è possibile utilizzare una manovra di combattimento trucco sporco in questo modo contro un avversario che utilizza un tipo di movimento diverso dalla sua velocità di terra, e tipi di movimento diversi da velocità di terra non sono influenzati da questo trucco di equipaggiamento. Come al solito, una creatura con una velocità di movimento di 5 piedi non può fare un passo di 5 piedi.\n\nSharp Veer (Riflessi di combattimento): ogni volta che si utilizza l'azione di carica o di esecuzione, è possibile effettuare una svolta di 90 gradi durante il movimento. Devi muovere almeno 10 piedi in linea retta dopo questo turno se stai caricando.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Equipment Trick (Boot)",
+    "summary": "Scegli un pezzo di equipaggiamento, come uno scarpone, un mantello, una corda, uno scudo o un fodero pesante. Capisci come usare quel pezzo di equipaggiamento in combattimento.",
+    "sourceSummary": "Choose a piece of equipment, such as an boots, a cloak, rope, a shield, or a heavy blade scabbard. You understand how to use that piece of equipment in combat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "bonus di attacco base +1.",
+            "sourceText": "Base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile utilizzare qualsiasi trucco attrezzature relative all'articolo scelto, purché si incontrano i prerequisiti del trucco. Se l'oggetto sarebbe normalmente considerato un'arma improvvisata, puoi trattarlo come un'arma normale o un'arma improvvisata, a seconda di quale è più utile per te.\n\nSpeciale:\n\nPuoi ottenere Trick di attrezzature più volte. Ogni volta che si prende l'impresa, si applica a un nuovo tipo di attrezzature. (Questi sono elencati come prodezze separate per la comodità di lettura.)\n\nUn paio di stivali si riferisce a qualsiasi set di calzature che ha suole dure. Questi trucchi di equipaggiamento possono essere utilizzati con stivali magici o banali.\n\nColpo di Cleat (colpire senza armatura migliorato): Quando si effettua un colpo disarmato di successo contro un avversario mentre si indossa un paio di stivali con tacchetti, il bersaglio prende 1 punto di danno da sanguinamento. Il danno da sanguinamento può essere fermato da un controllo delle abilità di guarigione CD 15 o da una guarigione magica. Gli effetti di questo trucco si accumulano con altre fonti di danno da sanguinamento, ma non con altri danni da sanguinamento inflitti da questo trucco.\n\nTacco Crush (Migliorato Dirty Trick): Quando si riesce a un successo sporco trucco combattimento manovra contro un avversario all'interno di mischia gamma, è possibile schiacciare il piede del bersaglio o simile appendici con il tallone del bagagliaio. Invece di infliggere una delle condizioni che normalmente possono essere imposte da un trucco sporco, si riduce la velocità di movimento del bersaglio della metà (fino a un minimo di 5 piedi). Non è possibile utilizzare una manovra di combattimento trucco sporco in questo modo contro un avversario che utilizza un tipo di movimento diverso dalla sua velocità di terra, e tipi di movimento diversi da velocità di terra non sono influenzati da questo trucco di equipaggiamento. Come al solito, una creatura con una velocità di movimento di 5 piedi non può fare un passo di 5 piedi.\n\nSharp Veer (Riflessi di combattimento): ogni volta che si utilizza l'azione di carica o di esecuzione, è possibile effettuare una svolta di 90 gradi durante il movimento. Devi muovere almeno 10 piedi in linea retta dopo questo turno se stai caricando.",
+    "sourceDescription": "You can use any Equipment Trick related to the chosen item as long as you meet the trick's prerequisites. If the item would normally be considered an improvised weapon, you can treat it as either a normal weapon or an improvised weapon, depending on which is more beneficial for you.\n\nSpecial:\n\nYou can gain Equipment Trick multiple times. Each time you take the feat, it applies to a new type of equipment. (These are listed as separate feats for reading convenience.)\n\nA pair of boots refers to any set of footwear that has hard soles. These equipment tricks can be used with either magic or mundane boots.\n\nCleat Stomp (Improved Unarmed Strike): When you make a successful unarmed strike against an opponent while wearing a pair of boots with cleats, the target takes 1 point of bleed damage. The bleed damage can be stopped by a successful DC 15 Heal skill check or by magical healing. The effects of this trick stack with other sources of bleed damage but not with other bleed damage dealt by this trick.\n\nHeel Crush (Improved Dirty Trick): When you succeed at a successful dirty trick combat maneuver check against an opponent within melee range, you can crush the target's foot or similar appendage with your boot heel. Instead of inflicting one of the conditions that can normally be imposed by a dirty trick, you reduce the target's movement speed by half (to a minimum of 5 feet). You can't use a dirty trick combat maneuver in this manner against an opponent that is using a movement type other than its land speed, and movement types other than land speeds aren't affected by this equipment trick. As usual, a creature with a movement speed of 5 feet can't take a 5-foot step.\n\nSharp Veer (Combat Reflexes): Whenever you use the charge or run action, you can make one 90-degree turn during your movement. You must move at least 10 feet in a straight line after this turn if you are charging."
+  }
+}

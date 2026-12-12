@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Dirty Trick",
+    "summary": "Quando si tira un trucco sporco, il tuo nemico è veramente ostacolato.",
+    "sourceSummary": "When you pull a dirty trick, your foe is truly hindered.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Migliorato",
+            "sourceText": "Improved Dirty Trick",
+            "featId": "improvedDirtyTrick"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Si riceve un bonus +2 sui controlli effettuati per tentare un trucco sporco. Questo bonus si accumula con il bonus concesso da Migliorato Trick sporco. Ogni volta che esegui con successo un trucco sporco, la penalità dura 1d4 round, più 1 round per ogni 5 con cui il tuo attacco supera la DMC del bersaglio. Inoltre, la rimozione della condizione richiede al bersaglio di spendere un'azione standard.\n\nNormale:\n\nLa condizione imposta da un trucco sporco dura per 1 round più 1 round per ogni 5 con cui il tuo attacco supera la DMC del bersaglio. La rimozione della condizione richiede al bersaglio di spendere un'azione di movimento.",
+    "sourceDescription": "You receive a +2 bonus on checks made to attempt a dirty trick. This bonus stacks with the bonus granted by Improved Dirty Trick. Whenever you successfully perform a dirty trick, the penalty lasts for 1d4 rounds, plus 1 round for every 5 by which your attack exceeds the target's CMD. In addition, removing the condition requires the target to spend a standard action.\n\nNormal:\n\nThe condition imposed by a dirty trick lasts for 1 round plus 1 round for every 5 by which your attack exceeds the target's CMD. Removing the condition requires the target to spend a move action."
+  }
 }

@@ -1,0 +1,88 @@
+{
+  "id": "greaterRayShield",
+  "name": "Scudo Raggio Maggiore",
+  "description": "Puoi girare lo scudo per deviare i raggi e altri attacchi a distanza senza danneggiarlo.\n\nQuando si utilizza l'impresa Ray Shield, lo scudo non è influenzato dall'attacco a distanza a distanza deviato.",
+  "types": [
+    "combat",
+    "shieldMastery"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 17",
+      "expression": "@dex >= 17"
+    },
+    {
+      "description": "Scudo Contro Proiettili",
+      "feat": {
+        "id": "missileShield"
+      }
+    },
+    {
+      "description": "Scudo Contro Raggi",
+      "feat": {
+        "id": "rayShield"
+      }
+    },
+    {
+      "description": "Spezzaincantesimi",
+      "feat": {
+        "id": "spellbreaker"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Ray Shield",
+    "summary": "Puoi girare lo scudo per deviare i raggi e altri attacchi a distanza senza danneggiarlo.",
+    "sourceSummary": "You can turn your shield to deflect rays and other ranged attacks without harming it.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Padronanza degli scudi",
+        "sourceDescription": "Combat, Shield Mastery"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, ",
+            "sourceText": "Dex 17, "
+          },
+          {
+            "text": "Scudo Contro Proiettili",
+            "sourceText": "Missile Shield",
+            "featId": "missileShield"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Scudo Contro Raggi",
+            "sourceText": "Ray Shield",
+            "featId": "rayShield"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spezzaincantesimi",
+            "sourceText": "Spellbreaker",
+            "featId": "spellbreaker"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza l'impresa Ray Shield, lo scudo non è influenzato dall'attacco a distanza a distanza deviato.",
+    "sourceDescription": "When you use the Ray Shield feat, your shield is not affected by the deflected ranged touch attack."
+  }
+}

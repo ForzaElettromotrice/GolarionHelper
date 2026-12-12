@@ -36,5 +36,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Frusta); Prerequisito da verificare manualmente: Maestria con la Frusta Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Whip Mastery",
+    "summary": "È possibile utilizzare una frusta per effettuare manovre di combattimento con facilità.",
+    "sourceSummary": "You can use a whip to make combat maneuvers with ease.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria con la Frusta Migliorata",
+            "sourceText": "Improved Whip Mastery",
+            "featId": "improvedWhipMastery"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestria con la Frusta",
+            "sourceText": "Whip Mastery",
+            "featId": "whipMastery"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Sei così veloce con la tua frusta che non la abbandoni mai a causa di un tentativo fallito di disarmare o di manovrare il combattimento in viaggio. Inoltre, si guadagna la capacità di lottare con la frusta. Per farlo, utilizzare le normali regole di lotta con le seguenti modifiche.\n\nAttacco: non puoi usare la frusta per attaccare mentre la stai usando per affrontare un avversario.\n\nDanni: Quando infliggi danni al tuo avversario alle prese, infliggi danni all'arma della tua frusta piuttosto che danni da attacco disarmati.\n\nMani libere: non si prende alcuna penalità sulla vostra prova di manovra in combattimento per avere meno di due mani libere quando si utilizza la frusta per la lotta.\n\nReach: Piuttosto che tirare il tuo avversario in lotta adiacente a te quando si lotta con successo e quando si sposta la grappa, è necessario tenerlo alla portata della frusta meno la sua portata per mantenere la grappa. Se la differenza di portata è inferiore a 0, come nel caso di un possessore di frusta media e di una creatura Gargantuan, non puoi affrontare l'avversario con la frusta. Se devi tirare una creatura adiacente a te per affrontarla con la tua frusta, provochi ancora un attacco di opportunità da quell'avversario a meno che tu non abbia l'impresa Improved Grapple.\n\nLega: mentre sei adiacente al tuo avversario, puoi provare a usare la frusta per legarlo. Se lo fai a un avversario che hai lottato piuttosto che bloccato, prendi solo una penalità di -5 sul controllo delle manovre di combattimento piuttosto che il normale -10.",
+    "sourceDescription": "You are so quick with your whip that you never drop it due to a failed disarm or trip combat maneuver attempt. Further, you gain the ability to grapple using your whip. To do so, use the normal grapple rules with the following changes.\n\nAttack: You cannot use your whip to attack while you are using it to grapple an opponent.\n\nDamage: When dealing damage to your grappled opponent, you deal your whip's weapon damage rather than your unarmed strike damage.\n\nFree Hands: You take no penalty on your combat maneuver check for having fewer than two hands free when you use your whip to grapple.\n\nReach: Rather than pulling your grappled opponent adjacent to you when you successfully grapple and when you move the grapple, you must keep him within your whip's reach minus his own reach to maintain the grapple. If the difference in reach is less than 0, such as is the case for a Medium whip wielder and a Gargantuan creature, you cannot grapple that opponent with your whip. If you have to pull a creature adjacent to you to grapple it with your whip, you still provoke an attack of opportunity from that opponent unless you have the Improved Grapple feat.\n\nTie Up: While adjacent to your opponent, you can attempt to use your whip to tie him up. If you do so to an opponent you have grappled rather than pinned, you take only a -5 penalty on the combat maneuver check rather than the normal -10."
+  }
 }

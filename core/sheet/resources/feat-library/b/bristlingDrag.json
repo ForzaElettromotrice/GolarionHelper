@@ -1,0 +1,76 @@
+{
+  "id": "bristlingDrag",
+  "name": "Drag di Bristling",
+  "description": "Infliggi danni agli avversari quando li trascini attraverso terreni difficili.\n\nQuando si trascina con successo una creatura, ci vogliono 1d4 punti di danno per ogni 5 piedi viene trascinato attraverso un terreno naturale difficile. Questo danno è in aggiunta a qualsiasi danno che la creatura potrebbe normalmente subire dal muoversi attraverso il terreno difficile. Le creature con abilità speciali di falcata boschiva o che non sono altrimenti influenzate da terreni difficili sono immuni da questo danno extra.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Trascinare Migliorato",
+      "feat": {
+        "id": "improvedDrag"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +3",
+      "expression": "@bab >= 3"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bristling Drag",
+    "summary": "Infliggi danni agli avversari quando li trascini attraverso terreni difficili.",
+    "sourceSummary": "You deal damage to opponents when dragging them through difficult terrain.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Trascinare Migliorato",
+            "sourceText": "Improved Drag",
+            "featId": "improvedDrag"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +3.",
+            "sourceText": ", base attack bonus +3."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si trascina con successo una creatura, ci vogliono 1d4 punti di danno per ogni 5 piedi viene trascinato attraverso un terreno naturale difficile. Questo danno è in aggiunta a qualsiasi danno che la creatura potrebbe normalmente subire dal muoversi attraverso il terreno difficile. Le creature con abilità speciali di falcata boschiva o che non sono altrimenti influenzate da terreni difficili sono immuni da questo danno extra.",
+    "sourceDescription": "When you successfully drag a creature, it takes 1d4 points of damage for every 5 feet it is dragged through naturally occurring difficult terrain. This damage is in addition to any damage the creature might normally take from moving through the difficult terrain. Creatures with the woodland stride special ability or who are otherwise unaffected by difficult terrain are immune to this extra damage."
+  }
+}

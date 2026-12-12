@@ -21,5 +21,35 @@
       "message": "Applicare manualmente le regole di Guardia del Corpo: https://golarion.altervista.org/wiki/Talenti/Guardia_del_Corpo. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bodyguard",
+    "summary": "I tuoi rapidi attacchi allontanano i nemici che attaccano gli alleati vicini.",
+    "sourceSummary": "Your swift strikes ward off enemies attacking nearby allies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando un alleato adiacente viene attaccato, puoi usare un attacco di opportunità per tentare l'aiuto un'altra azione per migliorare la CA del tuo alleato. Non puoi usare l'aiuto un'altra azione per migliorare il tiro per colpire del tuo alleato con questo attacco.\n\nNormale:\n\nL’aiuto di un altro è un’azione standard.",
+    "sourceDescription": "When an adjacent ally is attacked, you may use an attack of opportunity to attempt the aid another action to improve your ally's AC. You may not use the aid another action to improve your ally's attack roll with this attack.\n\nNormal:\n\nAid another is a standard action."
+  }
 }

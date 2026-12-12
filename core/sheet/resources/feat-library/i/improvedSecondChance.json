@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Second Chance",
+    "summary": "Puoi trasformare un attacco perso in una seconda possibilità senza sacrificare gli attacchi successivi.",
+    "sourceSummary": "You can turn a missed strike into a second chance without sacrificing later attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Seconda Possibilità",
+            "sourceText": "Second Chance",
+            "featId": "secondChance"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si rirolla un attacco mancato utilizzando l'impresa Seconda Possibilità, è ancora possibile effettuare il resto dei tuoi attacchi che girano, anche se con una penalità di -5 a ogni attacco.\n\nNormale:\n\nQuando si utilizza l'impresa Seconda Possibilità, è necessario rinunciare normalmente al resto dei tuoi attacchi che si trasformano.",
+    "sourceDescription": "When you reroll a missed attack using the Second Chance feat, you can still make the rest of your attacks that turn, albeit at a -5 penalty to each attack.\n\nNormal:\n\nWhen using the Second Chance feat, you must normally forgo the rest of your attacks that turn."
+  }
 }

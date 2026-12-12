@@ -29,5 +29,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: capacità di lanciare incantesimi arcani Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Riving Strike",
+    "summary": "Quando infondi la tua arma con la forza arcana, i tuoi attacchi rendono i nemici più suscettibili alla magia.",
+    "sourceSummary": "When you infuse your weapon with arcane might, your attacks make foes more susceptible to magic.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Arcano",
+            "sourceText": "Arcane Strike",
+            "featId": "arcaneStrike"
+          },
+          {
+            "text": ", capacità di lanciare incantesimi arcani.",
+            "sourceText": ", ability to cast arcane spells."
+          }
+        ]
+      }
+    ],
+    "description": "Se hai un'arma che è aumentata dalla tua impresa di Attacco Arcano, quando danneggi una creatura con un attacco fatto con quell'arma, quella creatura subisce una penalità di -2 sui tiri salvezza contro incantesimi e abilità simili a incantesimi. Questo effetto dura per 1 round.",
+    "sourceDescription": "If you have a weapon that is augmented by your Arcane Strike feat, when you damage a creature with an attack made with that weapon, that creature takes a -2 penalty on saving throws against spells and spell-like abilities. This effect lasts for 1 round."
+  }
 }

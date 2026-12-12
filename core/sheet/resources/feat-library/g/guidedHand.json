@@ -32,5 +32,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Privilegio di classe Incanalare Energia; Prerequisito da verificare manualmente: competenza nell'arma preferita della divinità Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Guided Hand",
+    "summary": "La tua divinità benedice ogni colpo che fai con l'arma preferita di quella divinità.",
+    "sourceSummary": "Your deity blesses any strike you make with that deity's favored weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Energia del canale",
+            "sourceText": "Channel energy"
+          },
+          {
+            "text": " privilegio di classe, ",
+            "sourceText": " class feature, "
+          },
+          {
+            "text": "Incanalare Punizione",
+            "sourceText": "Channel Smite",
+            "featId": "channelSmite"
+          },
+          {
+            "text": ", competenza con l'arma preferita della tua divinità.",
+            "sourceText": ", proficiency with your deity's favored weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Con l'arma preferita della tua divinità, puoi usare il modificatore di Saggezza invece del modificatore di Forza o Destrezza sui tiri per colpire.",
+    "sourceDescription": "With your deity's favored weapon, you can use your Wisdom modifier instead of your Strength or Dexterity modifier on attack rolls."
+  }
 }

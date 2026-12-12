@@ -1,0 +1,60 @@
+{
+  "id": "extendedCombatMeditation",
+  "name": "Meditazione di combattimento estesa",
+  "description": "Sei in grado di raccogliere informazioni dalla tua meditazione momentanea più a lungo del possibile.\n\nAggiungi il tuo bonus Saggezza (se presente) al numero di round che ottieni i benefici delle tue abilità di meditazione quando usi la Meditazione di Combattimento.",
+  "types": [
+    "combat",
+    "meditation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Sag 13, Meditazione di combattimento, Maestro di Meditazione, livello di carattere 9. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Extended Combat Meditation",
+    "summary": "Sei in grado di raccogliere informazioni dalla tua meditazione momentanea più a lungo del possibile.",
+    "sourceSummary": "You are able to glean insight from your momentary meditation for longer than most can.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Meditazione",
+        "sourceDescription": "Combat, Meditation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Meditazione di combattimento",
+            "sourceText": "Combat Meditation",
+            "featId": "combatMeditation"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestro di Meditazione",
+            "sourceText": "Meditation Master",
+            "featId": "meditationMaster"
+          },
+          {
+            "text": ", livello del personaggio 9.",
+            "sourceText": ", character level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Aggiungi il tuo bonus Saggezza (se presente) al numero di round che ottieni i benefici delle tue abilità di meditazione quando usi la Meditazione di Combattimento.",
+    "sourceDescription": "Add your Wisdom bonus (if any) to the number of rounds that you gain the benefits of your meditation feats when using Combat Meditation."
+  }
+}

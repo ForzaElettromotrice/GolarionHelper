@@ -27,5 +27,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Frusta) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Whip Mastery",
+    "summary": "La tua esperienza superiore con questa arma non provoca attacchi di opportunità da parte dei tuoi nemici.",
+    "sourceSummary": "Your superior expertise with this weapon does not provoke attacks of opportunity from your enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (frusta), bonus di attacco base +2.",
+            "sourceText": " (whip), base attack bonus +2."
+          }
+        ]
+      }
+    ],
+    "description": "Non si provocano più attacchi di opportunità quando si attacca con una frusta. Puoi infliggere danni letali con una frusta, anche se puoi comunque infliggere danni non letali quando vuoi. Inoltre, puoi infliggere danni con una frusta nonostante il bonus di armatura di una creatura o il bonus di armatura naturale.\n\nNormale:\n\nAttaccare con una frusta provoca attacchi di opportunità come se si usasse un'arma a distanza. Una frusta non infligge danni a una creatura che ha un bonus di armatura di +1 o un bonus di armatura naturale di +3.",
+    "sourceDescription": "You no longer provoke attacks of opportunity when attacking with a whip. You can deal lethal damage with a whip, although you can still deal nonlethal damage when you want. Further, you can deal damage with a whip despite a creature's armor bonus or natural armor bonus.\n\nNormal:\n\nAttacking with a whip provokes attacks of opportunity as if you used a ranged weapon. A whip deals no damage to a creature that has an armor bonus of +1 or natural armor bonus of +3."
+  }
 }

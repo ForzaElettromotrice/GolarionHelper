@@ -1,0 +1,64 @@
+{
+  "id": "acuteShot",
+  "name": "Colpo acuto",
+  "description": "Quando la magia aiuta i tuoi attacchi a distanza, raramente ti perdi.\n\nOgni volta che ottieni un bonus magico su un tiro d'attacco con un'arma a distanza, puoi detrarre qualsiasi penalità di distanza dal tiro da danno, invece del tiro d'attacco.\n\nInoltre, quando si ottiene un bonus magico su un tiro d'attacco a distanza, è possibile infliggere danni da attacco subdolo a un bersaglio che ha occultamento (ma non occultamento totale) fintanto che l'attacco altrimenti si qualifica per infliggere danni da attacco subdolo. Il numero massimo di dadi di attacco di sneak che puoi usare in questo modo è uguale al valore del tuo bonus magico sui tiri per colpire.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tiro Lontano",
+      "feat": {
+        "id": "farShot"
+      }
+    },
+    {
+      "description": "Tiro Preciso",
+      "feat": {
+        "id": "preciseShot"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Acute Shot",
+    "summary": "Quando la magia aiuta i tuoi attacchi a distanza, raramente ti perdi.",
+    "sourceSummary": "When magic aids your ranged attacks, you rarely miss.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Lontano",
+            "sourceText": "Far Shot",
+            "featId": "farShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che ottieni un bonus magico su un tiro per colpire con un'arma a distanza, puoi detrarre qualsiasi penalità di distanza dal tiro da danno, invece del tiro per colpire.\n\nInoltre, quando si ottiene un bonus magico su un tiro per colpire a distanza, è possibile infliggere danni da attacco subdolo a un bersaglio che ha occultamento (ma non occultamento totale) fintanto che l'attacco altrimenti si qualifica per infliggere danni da attacco subdolo. Il numero massimo di dadi di attacco di sneak che puoi usare in questo modo è uguale al valore del tuo bonus magico sui tiri per colpire.",
+    "sourceDescription": "Whenever you gain a magic bonus on an attack roll with a ranged weapon, you can deduct any range penalties from your damage roll, instead of your attack roll.\n\nAdditionally, when you gain a magic bonus on a ranged attack roll, you can deal sneak attack damage to a target that has concealment (but not total concealment) as long as the attack otherwise qualifies to deal sneak attack damage. The maximum number of sneak attack dice you can use in this way is equal to the value of your magic bonus on attack rolls."
+  }
+}

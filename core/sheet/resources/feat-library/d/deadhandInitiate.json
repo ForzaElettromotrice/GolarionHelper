@@ -42,5 +42,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Conoscenze (religioni) 6 gradi; Prerequisito da verificare manualmente: privilegio di classe riserva ki; Prerequisito da verificare manualmente: allineamento non buono Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Deadhand Initiate",
+    "summary": "La tua adulazione della morte non solo ti protegge dalle tue paure, ma ti permette di nutrirti di esse.",
+    "sourceSummary": "Your adulation of death not only shields you from your fears, it allows you to feed on them.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 19, ",
+            "sourceText": "Wis 19, "
+          },
+          {
+            "text": "Stile del Pugno Mortale",
+            "sourceText": "Deadhand Style",
+            "featId": "deadhandStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Conoscenza (religione) 6 gradi, ki pool class, allineamento non buono.",
+            "sourceText": ", Knowledge (religion) 6 ranks, ki pool class feature, nongood alignment."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Deadhand Style, a condizione che tu abbia almeno 1 punto nel tuo pool di ki, il bonus sui tiri salvezza contro gli effetti di paura aumenta a +4, e i controlli CD of Intimidire tentati contro di te aumentano di 8.\n\nInoltre, se un nemico ti colpisce con un effetto paura, puoi spendere 1 punto dal tuo pool di ki come azione immediata per ottenere un numero di punti ferita temporanei pari al doppio dei tuoi Dadi Colpiti.",
+    "sourceDescription": "While using Deadhand Style, as long as you have at least 1 point in your ki pool, your bonus on saving throws against fear effects increases to +4, and the DC of Intimidate checks attempted against you increases by 8.\n\nAdditionally, if an enemy targets you with a fear effect, you can spend 1 point from your ki pool as an immediate action to gain a number of temporary hit points equal to twice your Hit Dice."
+  }
 }

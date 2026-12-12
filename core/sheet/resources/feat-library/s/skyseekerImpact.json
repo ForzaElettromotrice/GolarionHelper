@@ -1,0 +1,91 @@
+{
+  "id": "skyseekerImpact",
+  "name": "Impatto Skyseeker",
+  "description": "Sei stato addestrato a devastare avversari più grandi e distruggere le loro armi per negare il loro vantaggio di raggiungere.\n\nDurante l'utilizzo di Skyseeker Style, ogni volta che colpisci un avversario più grande di te con un attacco in mischia, la tua arma infligge danni come se quell'arma fosse di una categoria di dimensioni più grande. Ottieni anche un bonus di +4 sui controlli di manovra di combattimento sunder contro bersagli più grandi di te.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Costituzione 13",
+      "expression": "@con >= 13"
+    },
+    {
+      "description": "Stile Skyseeker",
+      "feat": {
+        "id": "skyseekerStyle"
+      }
+    },
+    {
+      "description": "Skyseeker Thrash",
+      "feat": {
+        "id": "skyseekerThrash"
+      }
+    },
+    {
+      "description": "Inseguire",
+      "feat": {
+        "id": "stepUp"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +9",
+      "expression": "@bab >= 9"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Skyseeker Impact",
+    "summary": "Sei stato addestrato a devastare avversari più grandi e distruggere le loro armi per negare il loro vantaggio di raggiungere.",
+    "sourceSummary": "You've been trained to devastate larger opponents and shatter their weapons to negate their reach advantage.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, ",
+            "sourceText": "Con 13, "
+          },
+          {
+            "text": "Stile Skyseeker",
+            "sourceText": "Skyseeker Style",
+            "featId": "skyseekerStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Percossa del cercatore dei cieli",
+            "sourceText": "Skyseeker Thrash",
+            "featId": "skyseekerThrash"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Inseguire",
+            "sourceText": "Step Up",
+            "featId": "stepUp"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Skyseeker Style, ogni volta che colpisci un avversario più grande di te con un attacco in mischia, la tua arma infligge danni come se quell'arma fosse di una categoria di dimensioni più grande. Ottieni anche un bonus di +4 sulle prove di manovra in combattimento sunder contro bersagli più grandi di te.",
+    "sourceDescription": "While using Skyseeker Style, whenever you hit an opponent larger than you with a melee attack, your weapon deals damage as if that weapon were one size category larger. You also gain a +4 bonus on sunder combat maneuver checks against targets larger than you."
+  }
+}

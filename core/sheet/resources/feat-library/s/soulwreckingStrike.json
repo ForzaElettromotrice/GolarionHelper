@@ -1,0 +1,53 @@
+{
+  "id": "soulwreckingStrike",
+  "name": "Sciopero di Soulwrecking",
+  "description": "I tuoi attacchi sono così potenti che danneggiano sia il tuo bersaglio che qualsiasi forza che lo possiede.\n\nOgni volta che usi l'azione di attacco contro una creatura posseduta, sia la creatura che qualsiasi creatura che la possiede sono danneggiate dal tuo attacco (la quantità di danno include i dadi di danno della tua arma, il tuo modificatore di Forza, abilità speciali dell'arma e così via). La creatura in possesso può tentare un Will save (CD = 10 +1/2 il tuo bonus di attacco base + il tuo modifier Charisma) per arrestare il danno. La riduzione del danno si applica normalmente contro questo attacco, ma le creature incorporee subiscono il pieno danno da questo attacco come se fossero corporee.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Colpo Vitale",
+      "feat": {
+        "id": "vitalStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Soulwrecking Strike",
+    "summary": "I tuoi attacchi sono così potenti che danneggiano sia il tuo bersaglio che qualsiasi forza che lo possiede.",
+    "sourceSummary": "Your strikes are so powerful that they harm both your target and any force possessing it.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi l'azione di attacco contro una creatura posseduta, sia la creatura che qualsiasi creatura che la possiede sono danneggiate dal tuo attacco (la quantità di danno include i dadi di danno della tua arma, il tuo modificatore di Forza, abilità speciali dell'arma e così via). La creatura in possesso può tentare un Will save (CD = 10 +1/2 il tuo bonus di attacco base + il tuo modifier Charisma) per arrestare il danno. La riduzione del danno si applica normalmente contro questo attacco, ma le creature incorporee subiscono il pieno danno da questo attacco come se fossero corporee.",
+    "sourceDescription": "Whenever you use the attack action against a creature that is possessed, both the creature and any creature possessing it are damaged by your attack (the amount of damage includes your weapon's damage dice, your Strength modifier, weapon special abilities, and so on). The possessing creature can attempt a Will save (DC = 10 + 1/2 your base attack bonus + your Charisma modifier) to halve the damage. Damage reduction applies normally against this attack, but incorporeal creatures take full damage from this attack as if they were corporeal."
+  }
+}

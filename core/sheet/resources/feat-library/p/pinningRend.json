@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Destrezza 13, Colpo Senz'Armi Migliorato, Lottare Migliorato, Lottare Superiore, Bonus di Attacco Base +9 o Monaco di 9° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pinning Rend",
+    "summary": "Si strappa la carne quando si danneggia un avversario che hai bloccato.",
+    "sourceSummary": "You tear flesh when you damage an opponent that you have pinned.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lottare Superiore",
+            "sourceText": "Greater Grapple",
+            "featId": "greaterGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus base attacco +9 o livello monaco 9.",
+            "sourceText": ", base attack bonus +9 or monk level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre hai un avversario bloccato, quando riesci a una prova di manovra in combattimento per infliggere un danno avversario usando un attacco disarmato o un'arma leggera o con una mano, quell'avversario subisce anche danni da sanguinamento pari al tuo colpo disarmato o ai dadi da danno da arma. Qualsiasi creatura immune ai colpi critici è immune agli effetti di questo talento.",
+    "sourceDescription": "While you have an opponent pinned, when you succeed at a grapple combat maneuver check to deal an opponent damage using an unarmed strike or a light or one-handed weapon, that opponent also takes bleed damage equal to your unarmed strike or weapon damage dice. Any creature that is immune to critical hits is immune to the effects of this feat."
+  }
 }

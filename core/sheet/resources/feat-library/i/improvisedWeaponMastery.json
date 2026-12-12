@@ -23,5 +23,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cogliere di Sorpresa o Lanciare Oggetti, Bonus di Attacco Base +8. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improvised Weapon Mastery",
+    "summary": "Puoi trasformare quasi ogni oggetto in un'arma mortale, da una gamba di sedia affilata a un sacco di farina.",
+    "sourceSummary": "You can turn nearly any object into a deadly weapon, from a razor-sharp chair leg to a sack of flour.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cogliere di Sorpresa",
+            "sourceText": "Catch Off-Guard",
+            "featId": "catchOffGuard"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Lanciare Oggetti",
+            "sourceText": "Throw Anything",
+            "featId": "throwAnything"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Non si subisce alcuna penalità per l'uso di un'arma improvvisata. Aumentare la quantità di danni inflitti dall'arma improvvisata di un passo (ad esempio, 1d4 diventa 1d6) ad un massimo di 1d8 (2d6 se l'arma improvvisata è a due mani). L'arma improvvisata ha una gamma di minacce critiche di 19-20, con un moltiplicatore critico di ×2.",
+    "sourceDescription": "You do not suffer any penalties for using an improvised weapon. Increase the amount of damage dealt by the improvised weapon by one step (for example, 1d4 becomes 1d6) to a maximum of 1d8 (2d6 if the improvised weapon is two-handed). The improvised weapon has a critical threat range of 19-20, with a critical multiplier of ×2."
+  }
 }

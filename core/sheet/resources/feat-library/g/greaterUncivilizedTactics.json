@@ -1,0 +1,87 @@
+{
+  "id": "greaterUncivilizedTactics",
+  "name": "Tattica incivile",
+  "description": "I tuoi nemici trovano difficile riprendersi dal tuo stile di combattimento ruvido e tumble e dagli attacchi debilitanti.\n\nOttieni un bonus di +2 sui controlli per utilizzare Tattiche Non Civilizzate. Questo bonus si accumula con il bonus concesso da Tattiche Migliorate Incivili. Inoltre, un nemico deve intraprendere un'azione a tutto tondo per recuperare l'uso di un arto o di un attacco naturale che hai incapace di usare con Tattiche Incivili.\n\nNormale:\n\nCome azione standard, un nemico può riacquistare l'uso di un arto o di un attacco naturale incapace di usare Tattiche Incivili.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Tattica migliorata non civilizzata",
+      "feat": {
+        "id": "improvedUncivilizedTactics"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Tattica incivile",
+      "feat": {
+        "id": "uncivilizedTactics"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Uncivilized Tactics",
+    "summary": "I tuoi nemici trovano difficile riprendersi dal tuo stile di combattimento ruvido e tumble e dagli attacchi debilitanti.",
+    "sourceSummary": "Your foes find it difficult to recover from your rough-and-tumble combat style and debilitating attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Tattica migliorata non civilizzata",
+            "sourceText": "Improved Uncivilized Tactics",
+            "featId": "improvedUncivilizedTactics"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tattica incivile",
+            "sourceText": "Uncivilized Tactics",
+            "featId": "uncivilizedTactics"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un bonus di +2 sui controlli per utilizzare Tattiche Non Civilizzate. Questo bonus si accumula con il bonus concesso da Tattiche Migliorate Incivili. Inoltre, un nemico deve intraprendere un'azione a tutto tondo per recuperare l'uso di un arto o di un attacco naturale che hai incapace di usare con Tattiche Incivili.\n\nNormale:\n\nCome azione standard, un nemico può riacquistare l'uso di un arto o di un attacco naturale incapace di usare Tattiche Incivili.",
+    "sourceDescription": "You gain a +2 bonus on checks to use Uncivilized Tactics. This bonus stacks with the bonus granted by Improved Uncivilized Tactics. Additionally, a foe must take a full-round action to recover the use of a limb or natural attack you've incapacitated with Uncivilized Tactics.\n\nNormal:\n\nAs a standard action, a foe can regain the use of a limb or natural attack incapacitated with Uncivilized Tactics."
+  }
+}

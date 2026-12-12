@@ -1,0 +1,55 @@
+{
+  "id": "makeshiftManeuvers",
+  "name": "Manovra improvvisata",
+  "description": "La tua abilità con armi improvvisate ti consente di usarle per ostacolare i tuoi avversari.\n\nQuando si impugna un'arma improvvisata, ottiene le proprietà di disarmare e di trip arma.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Cogliere di Sorpresa oppure Lanciare Oggetti, bonus di attacco base +1. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Makeshift Maneuvers",
+    "summary": "La tua abilità con armi improvvisate ti consente di usarle per ostacolare i tuoi avversari.",
+    "sourceSummary": "Your skill with improvised weapons allows you to use them to hamper your opponents.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cogliere di Sorpresa",
+            "sourceText": "Catch Off-Guard",
+            "featId": "catchOffGuard"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Lanciare Oggetti",
+            "sourceText": "Throw Anything",
+            "featId": "throwAnything"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si impugna un'arma improvvisata, ottiene le proprietà di disarmare e di trip arma.",
+    "sourceDescription": "When you wield an improvised weapon, it gains the disarm and trip weapon properties."
+  }
+}

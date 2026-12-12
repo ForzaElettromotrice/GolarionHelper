@@ -36,5 +36,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Disattivare Congegni 7 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sabotaging Sunder",
+    "summary": "Il tuo può rapidamente sabotare l'attrezzatura indossata o trasportata di un nemico.",
+    "sourceSummary": "Your can quickly sabotage a foe's worn or carried equipment.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Spezzare Migliorato",
+            "sourceText": "Improved Sunder",
+            "featId": "improvedSunder"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", Disattiva dispositivo 7 gradi.",
+            "sourceText": ", Disable Device 7 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi sabotare un oggetto indossato da un nemico con una speciale manovra di combattimento. Usa questa manovra in mischia per sabotare un oggetto che non è né tenuto né nascosto in una borsa, un pacco o un altro contenitore. Devi avere almeno una mano libera per eseguire questa manovra di combattimento, e così facendo provoca un attacco di opportunità dalla creatura contro la quale stai eseguendo la manovra, anche se hai l'impresa di Sunder migliorata.\n\nQuando si tenta il controllo delle manovre di combattimento, utilizzare i gradi in Disattiva dispositivo al posto del bonus di attacco base e il modificatore di Destrezza al posto del modificatore di forza. Qualsiasi bonus sulle prove di manovra in combattimento specificamente per affondare (come il bonus concesso da Migliorato Sunder) si applica anche a questa manovra, e tutti i bonus che il tuo obiettivo guadagna a DMC contro i tentativi di affondamento anche proteggerla da questa manovra. Se si riesce al controllo, invece di infliggere danni, si sabota l'oggetto scelto, causando il guadagno della condizione rotta. Se l'oggetto era già rotto, invece distruggere l'oggetto o causare la caduta. Gli oggetti immuni all'abbronzatura sono anche immuni a questa speciale manovra di combattimento, e questo ancora non può distruggere o rimuovere un oggetto come un artefatto che può normalmente essere distrutto o rimosso solo con mezzi specifici.\n\nNormale:\n\nUn tentativo di affondamento riuscito infligge danni all'arma all'oggetto affondato.",
+    "sourceDescription": "As a standard action, you can sabotage an item worn by a foe with a special sunder combat maneuver. You use this maneuver in melee to sabotage an item that is neither held nor hidden in a bag, pack, or other container. You must have at least one hand free to perform this combat maneuver, and doing so provokes an attack of opportunity from the creature against whom you are performing the maneuver, even though you have the Improved Sunder feat.\n\nWhen attempting the combat maneuver check, use your ranks in Disable Device in place of your base attack bonus and your Dexterity modifier in place of your Strength modifier. Any bonuses on combat maneuver checks specifically to sunder (such as the bonus granted by Improved Sunder) also apply to this maneuver, and any bonuses your target gains to CMD against sundering attempts also protect her from this maneuver. If you succeed at the check, instead of dealing damage, you sabotage the chosen item, causing it to gain the broken condition. If the item was already broken, you instead destroy the item or cause it to fall off. Items immune to sunder are also immune to this special combat maneuver, and this still can't destroy or remove an item such as an artifact that can normally be destroyed or removed only by specific means.\n\nNormal:\n\nA successful sunder attempt deals weapon damage to the sundered item."
+  }
 }

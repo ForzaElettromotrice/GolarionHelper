@@ -24,5 +24,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: For 13, Sag 13, Forza del Ferro Inalterabile, Robustezza, Stile Perfetto, BAB +13 o Monaco di 13º livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Untwisting Iron Skin",
+    "summary": "Il tuo allenamento ha temperato la tua carne per resistere ai colpi come se fosse ferro forgiato.",
+    "sourceSummary": "Your training has tempered your flesh to resist blows as though it were forged iron.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15; Sag 13; ",
+            "sourceText": "Str 15; Wis 13; "
+          },
+          {
+            "text": "Stile Perfetto",
+            "sourceText": "Perfect Style",
+            "featId": "perfectStyle"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Robustezza",
+            "sourceText": "Toughness",
+            "featId": "toughness"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Forza del Ferro Inalterabile",
+            "sourceText": "Untwisting Iron Strength",
+            "featId": "untwistingIronStrength"
+          },
+          {
+            "text": "; Bonus base attacco +13 o livello monaco 13.",
+            "sourceText": "; base attack bonus +13 or monk level 13th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Perfect Style, si ottiene una quantità di RD / adamantine pari a 1/3 del livello del personaggio (massimo 6). Inoltre, ogni volta che si rompe un articolo con una durezza di 10 o più, si guadagna RD 1/- per un numero di round pari alla metà dei punti ferita dell'articolo (massimo 10 round); il valore di questa riduzione del danno aumenta di 1 per ogni 5 punti di durezza sopra 10 l'oggetto rotto aveva. Puoi spendere 1 ki point come azione veloce per raddoppiare uno dei valori di riduzione del danno concessi da questo talento per 1 round.",
+    "sourceDescription": "When using Perfect Style, you gain an amount of DR/adamantine equal to 1/3 your character level (maximum 6). Additionally, whenever you break an item with a hardness of 10 or more, you gain DR 1/- for a number of rounds equal to half the item's hit points (maximum 10 rounds); the value of this damage reduction increases by 1 for every 5 points of hardness above 10 the broken item had. You can spend 1 ki point as a swift action to double either of the damage reduction values granted by this feat for 1 round."
+  }
 }

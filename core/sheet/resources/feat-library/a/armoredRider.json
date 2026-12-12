@@ -29,5 +29,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 3 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Armored Rider",
+    "summary": "Sei abituato a guidare mentre indossi un'armatura e la tua armatura non ostacola le tue abilità di guida.",
+    "sourceSummary": "You are accustomed to riding while wearing armor, and your armor doesn't hinder your riding skills.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ", Ride 3 ranghi.",
+            "sourceText": ", Ride 3 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Non si prende la solita penalità di controllo armatura sui controlli di corsa. Se si è incoscienti mentre si è in sella, si rimane sempre in sella.\n\nNormale:\n\nSe si è in stato di incoscienza durante la guida, si ha una probabilità del 50% di rimanere in sella (75% se si è in sella a una sella militare).",
+    "sourceDescription": "You don't take the usual armor check penalty on Ride checks. If you are knocked unconscious while in a saddle, you always remain in the saddle.\n\nNormal:\n\nIf you are knocked unconscious while riding, you have a 50% chance to stay in the saddle (75% if you're in a military saddle)."
+  }
 }

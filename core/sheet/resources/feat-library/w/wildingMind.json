@@ -1,0 +1,57 @@
+{
+  "id": "wildingMind",
+  "name": "Mente selvaggia",
+  "description": "Puoi reprimere la tua mente cosciente a favore di uno stato primordiale che ti aiuta a resistere all’influenza mentale.\n\nOgni volta che fallisci un tiro salvezza contro un effetto di paura o di interferenza mentale, puoi prendere 1d3 punti di danno dell'Intelligenza come azione immediata e rifare il tiro salvezza. Questo danno non può essere ridotto o evitato in alcun modo. Bisogna prendere il nuovo risultato, anche se è peggio.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 13",
+      "expression": "@wis >= 13"
+    },
+    {
+      "description": "Wilding",
+      "feat": {
+        "id": "wilding"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Wilding Mind",
+    "summary": "Puoi reprimere la tua mente cosciente a favore di uno stato primordiale che ti aiuta a resistere all’influenza mentale.",
+    "sourceSummary": "You can repress your conscious mind in favor of a primal state that helps you resist mental influence.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Ritorno allo stato selvatico",
+            "sourceText": "Wilding",
+            "featId": "wilding"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che fallisci un tiro salvezza contro un effetto di paura o di interferenza mentale, puoi prendere 1d3 punti di danno dell'Intelligenza come azione immediata e rifare il tiro salvezza. Questo danno non può essere ridotto o evitato in alcun modo. Bisogna prendere il nuovo risultato, anche se è peggio.",
+    "sourceDescription": "Whenever you fail a saving throw against a fear or mind-affecting effect, you can take 1d3 points of Intelligence damage as an immediate action and reroll the saving throw. This damage cannot be reduced or avoided in any way. You must take the new result, even if it is worse."
+  }
+}

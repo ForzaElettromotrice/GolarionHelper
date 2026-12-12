@@ -1,0 +1,91 @@
+{
+  "id": "improvedWildingStrike",
+  "name": "Migliorato Wilding Strike",
+  "description": "Acquisisci maggiore abilità con il potere naturale dei tuoi colpi.\n\nIl danno da morire dei tuoi colpi disarmati aumenta a 1d8 (o 1d6 se sei piccolo). Questo non si accumula con altri effetti che aumentano il danno morire dei vostri colpi disarmati, compresi i livelli in classi come monaco. Aumenta la tua categoria di dimensioni reali (come ad esempio ingrandire la persona) ancora aumentare il vostro danno morire come al solito.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 16",
+      "expression": "@str >= 16"
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Wilding",
+      "feat": {
+        "id": "wilding"
+      }
+    },
+    {
+      "description": "Wilding Strike",
+      "feat": {
+        "id": "wildingStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +11",
+      "expression": "@bab >= 11"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Wilding Strike",
+    "summary": "Acquisisci maggiore abilità con il potere naturale dei tuoi colpi.",
+    "sourceSummary": "You gain greater skill with the natural power of your blows.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 16, ",
+            "sourceText": "Str 16, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ritorno allo stato selvatico",
+            "sourceText": "Wilding",
+            "featId": "wilding"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo selvatico",
+            "sourceText": "Wilding Strike",
+            "featId": "wildingStrike"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Il danno da morire dei tuoi colpi disarmati aumenta a 1d8 (o 1d6 se sei piccolo). Questo non si accumula con altri effetti che aumentano il danno morire dei vostri colpi disarmati, compresi i livelli in classi come monaco. Aumenta la tua categoria di dimensioni reali (come ad esempio ingrandire la persona) ancora aumentare il vostro danno morire come al solito.",
+    "sourceDescription": "The damage die of your unarmed strikes increases to 1d8 (or 1d6 if you are Small). This does not stack with any other effects that increase the damage die of your unarmed strikes, including levels in classes such as monk. Increases to your actual size category (such as enlarge person) still increase your damage die as normal."
+  }
+}

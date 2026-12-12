@@ -50,5 +50,72 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: materiale fino a 270 dm3/livello; vedi testo. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Fabricate",
+    "description": "Converte il materiale di un tipo in un prodotto dello stesso materiale. Creature o oggetti magici non possono essere creati o trasmutati dall'incantesimo di fabbricazione. La qualità degli oggetti realizzati da questo incantesimo è commisurata alla qualità del materiale utilizzato come base per la nuova fabbricazione. Se si lavora con un minerale, l'obiettivo è ridotto a 0,3 m cubo per livello invece di 3 m cubi.\n\nÈ necessario effettuare una prova di Artigianato appropriato per fabbricare articoli che richiedono un alto grado di artigianalità.\n\nLa fusione richiede 1 round per 3 m cubici di materiale per essere influenzato dall'incantesimo.",
+    "sourceDescription": "You convert material of one sort into a product that is of the same material. Creatures or magic items cannot be created or transmuted by the fabricate spell. The quality of items made by this spell is commensurate with the quality of material used as the basis for the new fabrication. If you work with a mineral, the target is reduced to 1 cubic foot per level instead of 10 cubic feet.\n\nYou must make an appropriate Craft check to fabricate articles requiring a high degree of craftsmanship.\n\nCasting requires 1 round per 10 cubic feet of material to be affected by the spell.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Trasmutazione",
+        "sourceDescription": "Transmutation"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 5, Mago 5, Occultista 5, Parapsichico 5, Stregone 5",
+        "sourceDescription": "Arcanist 5, Occultist 5, Psychic 5, Sorcerer 5, Wizard 5"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Artificio 5",
+        "sourceDescription": "Artifice 5"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "vedi testo",
+        "sourceDescription": "see text"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, M (il materiale originale, che costa quanto il materiale grezzo necessario per fabbricare l’oggetto che deve essere creato)",
+        "sourceDescription": "V, S, M (the original material, which costs the same amount as the raw materials required to craft the item to be created)"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "materiale fino a 270 dm3/livello; vedi testo",
+        "sourceDescription": "up to 10 cu. ft./level; see text"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "nessuno",
+        "sourceDescription": "none"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "no",
+        "sourceDescription": "no"
+      }
+    ]
+  }
 }

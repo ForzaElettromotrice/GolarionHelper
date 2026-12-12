@@ -1,0 +1,91 @@
+{
+  "id": "shieldedStaffMaster",
+  "name": "Maestro personale schermato",
+  "description": "Il tuo staff e lo scudo agiscono come un unico oggetto.\n\nDurante l'utilizzo di Shielded Staff Style, si aggiunge il bonus di potenziamento del fibbiera o dello scudo allegato (se presente) al bonus dello scudo che si ottiene da questo stile. Inoltre, non si prende la penalità -1 agli attacchi effettuati con uno staff schermato. Se sia il tuo scudo che l'arma hanno un bonus di potenziamento, usa il più alto dei due bonus per determinare il bonus di potenziamento del tuo personale schermato per attaccare e danneggiare i rotoli.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 17",
+      "expression": "@dex >= 17"
+    },
+    {
+      "description": "Combattere con Due Armi Migliorato",
+      "feat": {
+        "id": "improvedTwoWeaponFighting"
+      }
+    },
+    {
+      "description": "Stile personale schermato",
+      "feat": {
+        "id": "shieldedStaffStyle"
+      }
+    },
+    {
+      "description": "Combattere con Due Armi",
+      "feat": {
+        "id": "twoWeaponFighting"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shielded Staff Master",
+    "summary": "Il tuo staff e lo scudo agiscono come un unico oggetto.",
+    "sourceSummary": "Your staff and shield act as a single item.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, ",
+            "sourceText": "Dex 17, "
+          },
+          {
+            "text": "Combattere con Due Armi Migliorato",
+            "sourceText": "Improved Two-Weapon Fighting",
+            "featId": "improvedTwoWeaponFighting"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile personale schermato",
+            "sourceText": "Shielded Staff Style",
+            "featId": "shieldedStaffStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Shielded Staff Style, si aggiunge il bonus di potenziamento del fibbiera o dello scudo allegato (se presente) al bonus dello scudo che si ottiene da questo stile. Inoltre, non si prende la penalità -1 agli attacchi effettuati con uno staff schermato. Se sia il tuo scudo che l'arma hanno un bonus di potenziamento, usa il più alto dei due bonus per determinare il bonus di potenziamento del tuo personale schermato per i tiri per colpire e per i danni.",
+    "sourceDescription": "While using Shielded Staff Style, you add the attached buckler's or shield's enhancement bonus (if any) to the shield bonus you gain from this style. In addition, you do not take the -1 penalty to attacks made with a shielded staff. If both your shield and weapon have an enhancement bonus, use the higher of the two bonuses to determine your shielded staff's enhancement bonus to attack and damage rolls."
+  }
+}

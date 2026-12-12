@@ -22,5 +22,35 @@
       "message": "Applicare manualmente le regole di Formazione di Cavalleria: https://golarion.altervista.org/wiki/Talenti/Formazione_di_Cavalleria. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Cavalry Formation",
+    "summary": "Sei abile a guidare in stretta formazione con i tuoi alleati a cavallo senza ostacolare la tua efficacia sul campo di battaglia.",
+    "sourceSummary": "You are skilled at riding in close formation with your mounted allies without impeding your effectiveness on the battlefield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Tu e la tua cavalcatura potete sovrapporvi allo spazio dei monti i cui cavalieri hanno questo talento, anche se non più di due creature possono condividere una sola piazza. Inoltre, è possibile caricare attraverso uno spazio contenente un supporto alleato se il pilota di quel monte ha questo talento, anche se lo spazio da cui si effettua l'attacco di carica deve rispettare l'altro beneficio di questo talento o essere non occupato.",
+    "sourceDescription": "You and your mount can overlap the space of mounts whose riders have this feat, although no more than two creatures can share any one square. Further, you can charge through a space containing an allied mount if that mount's rider has this feat, although the space from which you make your charge attack must comply with this feat's other benefit or be unoccupied."
+  }
 }

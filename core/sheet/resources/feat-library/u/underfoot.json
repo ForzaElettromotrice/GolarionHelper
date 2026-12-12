@@ -23,5 +23,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Mobilità, Schivare, taglia Piccola o inferiore. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Underfoot",
+    "summary": "Sfuggi sotto e intorno ai tuoi nemici più grandi.",
+    "sourceSummary": "You slip under and around your larger foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", Piccole dimensioni o più piccole.",
+            "sourceText": ", Small size or smaller."
+          }
+        ]
+      }
+    ],
+    "description": "Ricevi un bonus di schivare +4 sulle prove di Acrobazia per spostare gli avversari passati senza provocare attacchi di opportunità, purché siano più grandi di te. Inoltre, si ottiene un +2 bonus dodge per Classe Armatura contro gli attacchi di opportunità causati quando si sposta da o all'interno di un più grande avversario's area minacciata (questo stack con il +4 bonus fornito dalla mobilità, per un bonus totale di +6).",
+    "sourceDescription": "You receive a +4 dodge bonus on Acrobatics checks to move past opponents without provoking attacks of opportunity, so long as they are larger than you. In addition, you gain a +2 dodge bonus to Armor Class against attacks of opportunity caused when you move out of or within a larger opponent's threatened area (this stacks with the +4 bonus provided by Mobility, for a total bonus of +6)."
+  }
 }

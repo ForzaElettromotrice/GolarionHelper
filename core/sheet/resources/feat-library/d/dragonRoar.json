@@ -42,5 +42,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Ferocia del Drago; Prerequisito da verificare manualmente: Pugno Stordente; Prerequisito da verificare manualmente: Acrobazia 8 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dragon Roar",
+    "summary": "Lo spirito del drago si insinua dentro di te e scoppia in un potente ruggito.",
+    "sourceSummary": "The spirit of the dragon wells up inside you and bursts forth in a mighty roar.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15, ",
+            "sourceText": "Str 15, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile del Drago",
+            "sourceText": "Dragon Style",
+            "featId": "dragonStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Pugno Stordente",
+            "sourceText": "Stunning Fist",
+            "featId": "stunningFist"
+          },
+          {
+            "text": ", Acrobatics 8 gradi.",
+            "sourceText": ", Acrobatics 8 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un ulteriore Stunning Fist tentativo al giorno. Durante l'utilizzo di Dragon Style, come azione standard puoi spendere due tentativi Stunning Fist per scatenare un ruggito concussivo in un cono di 15 piedi. Le creature catturate nel cono subiscono danni da colpo disarmati e si scosse per 1d4 round. Un salvataggio riuscito (CD 10 +1/2 il livello del personaggio + il modificatore Sag) riduce il danno della metà e impedisce che un bersaglio venga scosso.\n\nSpeciale:\n\nSe hai l'impresa del Pugno Elementale, puoi spendere un uso quotidiano di quell'impresa per infliggere il danno del Pugno Elementale a coloro che sono catturati nel cono. Questo danno non si dimezza nemmeno su un salvataggio.",
+    "sourceDescription": "You gain one additional Stunning Fist attempt per day. While using Dragon Style, as a standard action you can expend two Stunning Fist attempts to unleash a concussive roar in a 15-foot cone. Creatures caught in the cone take your unarmed strike damage and become shaken for 1d4 rounds. A successful Will save (DC 10 + 1/2 your character level + your Wis modifier) reduces the damage by half and prevents a target from being shaken.\n\nSpecial:\n\nIf you have the Elemental Fist feat, you can expend a daily use of that feat to deal your Elemental Fist damage to those caught in the cone. This damage is not halved even on a save."
+  }
 }

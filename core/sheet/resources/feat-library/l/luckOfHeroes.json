@@ -22,5 +22,35 @@
       "message": "Applicare manualmente le regole di Fortuna dell'Eroe: https://golarion.altervista.org/wiki/Talenti/Fortuna_dell%27Eroe. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Luck of Heroes",
+    "summary": "Ad altri sembra che tu abbia sempre un po’ di fortuna intorno a te.",
+    "sourceSummary": "To others, it seems that you always have a bit of luck around you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Punto eroe",
+        "sourceDescription": "Hero Point"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Destino dell'Eroe",
+            "sourceText": "Hero's Fortune",
+            "featId": "herosFortune"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si spende un punto eroe per rifare un tiro da da morire o per concedersi un bonus prima che un tiro da morire è fatto, c'è la possibilità che il punto eroe non viene speso. Ogni volta che si spende un punto eroe, tirare un d20. Se il risultato è maggiore di 15, il punto eroe non viene speso. Non puoi usare questo talento quando imbrogli la morte.",
+    "sourceDescription": "Whenever you spend a hero point to reroll a die roll or to grant yourself a bonus before a die roll is made, there is a chance that the hero point is not spent. Whenever you spend a hero point, roll a d20. If the result is greater than 15, the hero point is not spent. You cannot use this feat when you cheat death."
+  }
 }

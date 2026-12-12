@@ -27,5 +27,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Feint",
+    "summary": "Sei abile a ingannare i tuoi avversari in combattimento.",
+    "sourceSummary": "You are skilled at fooling your opponents in combat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi fare una prova di Raggirare per fingere in combattimento come azione di movimento.\n\nNormale:\n\nSentire in combattimento è un’azione standard.",
+    "sourceDescription": "You can make a Bluff check to feint in combat as a move action.\n\nNormal:\n\nFeinting in combat is a standard action."
+  }
 }

@@ -24,5 +24,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, Maestria in Combattimento, BAB +2 o Monaco di 2° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Archon Style",
+    "summary": "Proteggi i tuoi alleati dai danni, anche a costo della tua sicurezza.",
+    "sourceSummary": "You protect your allies from harm, even at the cost of your own safety.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": "; Bonus base attacco +2 o livello monaco 1 °.",
+            "sourceText": "; base attack bonus +2 or monk level 1st."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di questo stile, come azione di movimento, è possibile proteggere gli alleati adiacenti da un singolo avversario che attualmente minaccia. Questo concede agli alleati adiacenti un bonus di schivare +2 contro il prossimo attacco in mischia di quell'avversario (finché quell'attacco arriva prima dell'inizio del tuo prossimo turno), ma ti fa subire una penalità di -2 contro l'CA contro quell'avversario fino al tuo prossimo turno. Il bonus schivare contro gli attacchi dell'avversario designato persiste anche se i tuoi alleati si allontanano da te.",
+    "sourceDescription": "While using this style, as a move action, you can protect adjacent allies from a single opponent that you currently threaten. This grants adjacent allies a +2 dodge bonus to AC against that opponent's next melee attack (as long as that attack comes before the beginning of your next turn), but causes you to take a -2 penalty to AC against that opponent until your next turn. The dodge bonus against the designated opponent's attacks persists even if your allies move away from you."
+  }
 }

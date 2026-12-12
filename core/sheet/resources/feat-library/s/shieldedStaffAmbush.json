@@ -1,0 +1,61 @@
+{
+  "id": "shieldedStaffAmbush",
+  "name": "Scudato Staff Ambush",
+  "description": "Puoi colpire un nemico inaspettatamente con una manovra.\n\nMentre in stile personale schermato, se si colpisce un bersaglio con uno staff schermato, è possibile tentare sia una corsa al toro, disarmare, affondare, o di controllo di manovra di combattimento viaggio come azione immediata. Perdi il tuo bonus scudo fino all'inizio del tuo prossimo turno se tenti questa manovra di combattimento.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 15",
+      "expression": "@dex >= 15"
+    },
+    {
+      "description": "Stile personale schermato",
+      "feat": {
+        "id": "shieldedStaffStyle"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shielded Staff Ambush",
+    "summary": "Puoi colpire un nemico inaspettatamente con una manovra.",
+    "sourceSummary": "You can hit an enemy unexpectedly with a maneuver.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Stile personale schermato",
+            "sourceText": "Shielded Staff Style",
+            "featId": "shieldedStaffStyle"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre in stile personale schermato, se si colpisce un bersaglio con uno staff schermato, è possibile tentare sia una corsa al toro, disarmare, affondare, o di prova di manovra in combattimento viaggio come azione immediata. Perdi il tuo bonus scudo fino all'inizio del tuo prossimo turno se tenti questa manovra di combattimento.",
+    "sourceDescription": "While in Shielded Staff Style, if you hit a target with a shielded staff, you can attempt either a bull rush, disarm, sunder, or trip combat maneuver check as an immediate action. You lose your shield bonus until the start of your next turn if you attempt this combat maneuver."
+  }
+}

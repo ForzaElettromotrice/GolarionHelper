@@ -33,5 +33,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: altri due talenti critici; Prerequisito da verificare manualmente: Guerriero di 14° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Critical Mastery",
+    "summary": "I tuoi colpi critici causano due effetti aggiuntivi.",
+    "sourceSummary": "Your critical hits cause two additional effects.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", Qualsiasi due ",
+            "sourceText": ", any two "
+          },
+          {
+            "text": "prodezze critiche",
+            "sourceText": "critical feats"
+          },
+          {
+            "text": ", 14° livello combattente.",
+            "sourceText": ", 14th-level fighter."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si segna un colpo critico, è possibile applicare gli effetti di due imprese critiche in aggiunta al danno inflitto.\n\nNormale:\n\nPuoi applicare gli effetti di un'impresa critica a un determinato colpo critico oltre al danno inflitto.",
+    "sourceDescription": "When you score a critical hit, you can apply the effects of two critical feats in addition to the damage dealt.\n\nNormal:\n\nYou can only apply the effects of one critical feat to a given critical hit in addition to the damage dealt."
+  }
 }

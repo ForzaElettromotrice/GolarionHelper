@@ -1,0 +1,42 @@
+{
+  "id": "deathFromBelow",
+  "name": "Morte dal basso",
+  "description": "Sei stato addestrato a combattere le creature volanti.\n\nOtterrai un bonus di +2 contro gli avversari volanti quando avrai impostato un'arma contro una carica, o quando ti sarà permesso un attacco di opportunità contro l'avversario volante.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Death from Below",
+    "summary": "Sei stato addestrato a combattere le creature volanti.",
+    "sourceSummary": "You have been trained to fight flying creatures.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "bonus di attacco base +1.",
+            "sourceText": "Base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Otterrai un bonus di +2 contro gli avversari volanti quando avrai impostato un'arma contro una carica, o quando ti sarà permesso un attacco di opportunità contro l'avversario volante.",
+    "sourceDescription": "You gain a +2 circumstance bonus against flying opponents when you have set a weapon against a charge, or when you are allowed an attack of opportunity against the flying opponent."
+  }
+}

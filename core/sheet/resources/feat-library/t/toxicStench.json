@@ -38,5 +38,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Fetore; Prerequisito da verificare manualmente: immunità ai Veleni Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Toxic Stench",
+    "summary": "Il tuo fetore è velenoso.",
+    "sourceSummary": "Your stench is poisonous.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Stench",
+            "sourceText": "Stench"
+          },
+          {
+            "text": " universale mostro abilità, immunità al veleno, ",
+            "sourceText": " universal monster ability, immunity to poison, "
+          },
+          {
+            "text": "Fetore Migliorato",
+            "sourceText": "Improved Stench",
+            "featId": "improvedStench"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Robustezza",
+            "sourceText": "Toughness",
+            "featId": "toughness"
+          }
+        ]
+      }
+    ],
+    "description": "Il primo round di una creatura è influenzato dal tuo fetore, deve anche fare un successo Fortitude salvare contro la stessa CD per resistere a diventare avvelenato. Se hai 10 o meno MH, questo veleno è identico alla nebbia della follia; se hai 11 o più MH, il veleno aggiunge anche confusione per 1 round ai suoi effetti.",
+    "sourceDescription": "The first round a creature is affected by your stench, it must also make a successful Fortitude save against the same DC to resist becoming poisoned. If you have 10 or fewer HD, this poison is identical to insanity mist; if you have 11 or more HD, the poison also adds confusion for 1 round to its effects."
+  }
 }

@@ -36,5 +36,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata; Prerequisito da verificare manualmente: competenza nell'arma selezionata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Brutal Coup de Grace",
+    "summary": "I tuoi colpi di morte sono così brutali che spaventano gli altri nemici.",
+    "sourceSummary": "Your killing blows are so brutal that they scare other foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria Intimorente",
+            "sourceText": "Dazzling Display",
+            "featId": "dazzlingDisplay"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +5, competenza con l'arma selezionata.",
+            "sourceText": ", base attack bonus +5, proficiency with the selected weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si libera un colpo di grazia con l'arma selezionata e uccidere il bersaglio, nemici entro 30 piedi di voi che possono vedere o sentire dovete avere successo a un tiro salvezza sulla Volontà (CD = 10 +1/2 il livello del vostro personaggio + il bonus Charisma) o diventare scosso. Questo è un effetto di paura che colpisce la mente.",
+    "sourceDescription": "When you deliver a coup de grace with the selected weapon and kill the target, enemies within 30 feet of you who can see or hear you must succeed at a Will saving throw (DC = 10 + 1/2 your character level + your Charisma bonus) or become shaken. This is a mind-affecting fear effect."
+  }
 }

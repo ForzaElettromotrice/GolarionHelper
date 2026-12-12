@@ -1,0 +1,110 @@
+{
+  "id": "dirtyGrapple",
+  "name": "Lotta sleale",
+  "description": "Sei abile a tirare trucchi sporchi durante una lotta.\n\nPuoi tentare di eseguire un trucco sporco e una manovra di lotta contro un singolo bersaglio come azione a tutto tondo quando inizi o mantieni una lotta. È necessario tentare un singolo controllo di manovra di combattimento per entrambe le manovre. Se il tuo CMB è diverso per i due tipi di manovre, usa il più basso dei due bonus. Se la CMD del tuo bersaglio è diversa rispetto ai due tipi di manovre, usa la CMD più alta. Se si riesce al controllo, si esegue con successo entrambe le manovre di combattimento.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Sporco Trucco Migliorato",
+      "feat": {
+        "id": "improvedDirtyTrick"
+      }
+    },
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dirty Grapple",
+    "summary": "Sei abile a tirare trucchi sporchi durante una lotta.",
+    "sourceSummary": "You are skilled at pulling dirty tricks during a grapple.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, Int 13, ",
+            "sourceText": "Dex 13, Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Migliorato",
+            "sourceText": "Improved Dirty Trick",
+            "featId": "improvedDirtyTrick"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi tentare di eseguire un trucco sporco e una manovra di lotta contro un singolo bersaglio come azione a tutto tondo quando inizi o mantieni una lotta. È necessario tentare una singola prova di manovra in combattimento per entrambe le manovre. Se il tuo BMC è diverso per i due tipi di manovre, usa il più basso dei due bonus. Se la DMC del tuo bersaglio è diversa rispetto ai due tipi di manovre, usa la DMC più alta. Se si riesce al controllo, si esegue con successo entrambe le manovre di combattimento.",
+    "sourceDescription": "You can attempt to perform a dirty trick and a grapple maneuver together against a single target as a full-round action when initiating or maintaining a grapple. You must attempt a single combat maneuver check for both maneuvers. If your CMB is different for the two types of maneuvers, use the lower of the two bonuses. If your target's CMD is different against the two types of maneuvers, use the higher CMD. If you succeed at the check, you successfully perform both combat maneuvers."
+  }
+}

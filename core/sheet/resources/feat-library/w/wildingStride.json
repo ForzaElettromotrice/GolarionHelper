@@ -1,0 +1,57 @@
+{
+  "id": "wildingStride",
+  "name": "Passo selvatico",
+  "description": "Il vostro desiderio di cuore selvaggio e il corpo levigato vi permettono di muovervi con grande rapidità.\n\nLa velocità di base aumenta di 10 piedi. Questo non si accumula con la funzione di classe di movimento veloce o effetti simili, a meno che tale caratteristica o effetto di classe fornisca un bonus di miglioramento.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Costituzione 13",
+      "expression": "@con >= 13"
+    },
+    {
+      "description": "Wilding",
+      "feat": {
+        "id": "wilding"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Wilding Stride",
+    "summary": "Il vostro desiderio di cuore selvaggio e il corpo levigato vi permettono di muovervi con grande rapidità.",
+    "sourceSummary": "Your wild-hearted drive and honed physique allow you to move with great swiftness.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, ",
+            "sourceText": "Con 13, "
+          },
+          {
+            "text": "Ritorno allo stato selvatico",
+            "sourceText": "Wilding",
+            "featId": "wilding"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "La velocità di base aumenta di 10 piedi. Questo non si accumula con la funzione di classe di movimento veloce o effetti simili, a meno che tale caratteristica o effetto di classe fornisca un bonus di miglioramento.",
+    "sourceDescription": "Your base speed increases by 10 feet. This does not stack with the fast movement class feature or similar effects, unless that class feature or effect provides an enhancement bonus."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "divertHarm",
+  "name": "Divert danno",
+  "description": "Sai come mettere i tuoi nemici in pericolo all'ultimo secondo.\n\nOgni volta che sei il bersaglio di un attacco di area di effetto che normalmente infligge metà danno su un salvataggio Reflex riuscito (come un incantesimo di palla di fuoco o un'arma del respiro del drago), puoi, come azione immediata, combattere un nemico adiacente in modo pericoloso. Questo non altera la posizione di te o del tuo avversario, ma il tuo avversario deve tentare un salvataggio Reflex contro l'attacco al tuo posto. Se il tuo avversario fallisce, prende metà danno dall'attacco e non ne prendi; se ha successo, non ci vuole alcun danno e ti prendi danni normali come se avessi fallito il tuo tiro salvezza (anche se questo danno è ancora ridotto da abilità come una migliore evasione). Questa impresa funziona anche se l'avversario era già nella zona interessata dell'attacco (quindi è possibile che un avversario sfortunato possa prendere fino a 1-1/2 volte il danno normalmente possibile dall'attacco). Puoi usare questa abilità solo su un nemico all'interno di una categoria di dimensioni di te stesso.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Int 13, Maestria in Combattimento, bonus di attacco base +6, evasione caratteristica di classe. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Divert Harm",
+    "summary": "Sai come mettere i tuoi nemici in pericolo all'ultimo secondo.",
+    "sourceSummary": "You know how to throw your enemies into harm's way at the last second.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", bonus di attacco base +6, ",
+            "sourceText": ", base attack bonus +6, "
+          },
+          {
+            "text": "evasione",
+            "sourceText": "evasion"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che sei il bersaglio di un attacco di area di effetto che normalmente infligge metà danno su un tiro salvezza sui Riflessi riuscito (come un incantesimo di palla di fuoco o un'arma del respiro del drago), puoi, come azione immediata, combattere un nemico adiacente in modo pericoloso. Questo non altera la posizione di te o del tuo avversario, ma il tuo avversario deve tentare un tiro salvezza sui Riflessi contro l'attacco al tuo posto. Se il tuo avversario fallisce, prende metà danno dall'attacco e non ne prendi; se ha successo, non ci vuole alcun danno e ti prendi danni normali come se avessi fallito il tuo tiro salvezza (anche se questo danno è ancora ridotto da abilità come una migliore evasione). Questo talento funziona anche se l'avversario era già nella zona interessata dell'attacco (quindi è possibile che un avversario sfortunato possa prendere fino a 1-1/2 volte il danno normalmente possibile dall'attacco). Puoi usare questa abilità solo su un nemico all'interno di una categoria di dimensioni di te stesso.",
+    "sourceDescription": "Whenever you are the target of an area-of-effect attack that normally deals half damage on a successful Reflex save (such as a fireball spell or dragon's breath weapon), you may, as an immediate action, wrestle an adjacent foe into harm's way. This does not alter the position of you or your opponent, but your opponent must attempt a Reflex save against the attack in your place. If your opponent fails, it takes half damage from the attack and you take none; if it succeeds, it takes no damage and you take damage as normal as though you'd failed your saving throw (though this damage is still reduced by abilities such as improved evasion). This feat works even if the opponent was already in the affected area of the attack (so it is possible that an unlucky opponent could take as much as 1-1/2 times the damage normally possible from the attack). You can use this ability only on a foe within one size category of yourself."
+  }
+}

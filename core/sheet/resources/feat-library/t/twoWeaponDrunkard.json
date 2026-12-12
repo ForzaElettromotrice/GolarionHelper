@@ -1,0 +1,64 @@
+{
+  "id": "twoWeaponDrunkard",
+  "name": "Due-Weapon Drunkard",
+  "description": "Si maneggiano senza sforzo carri armati in mano, e può usare per bere e come armi mortali in una battaglia con la stessa facilità.\n\nQuando brandi un tankard come un'arma improvvisata nella tua mano, funziona come una mazza leggera, anche allo scopo di determinare gli effetti di imprese come Arma Focus. Se adori Cayden Cailean, il tuo carro armato a mano libera funziona come un fuoco divino e non interferisce con i componenti dell'incantesimo somatico.\n\nQuando combatti con due armi e hai la condizione di nausea, non applichi le sanzioni per essere disgustato per attaccare rotoli o rotoli di danni all'arma.\n\nNormale:\n\nUn tankard brandito come un'arma improvvisata funziona normalmente come un guanto.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Cogliere di Sorpresa",
+      "feat": {
+        "id": "catchOffGuard"
+      }
+    },
+    {
+      "description": "Combattere con Due Armi",
+      "feat": {
+        "id": "twoWeaponFighting"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Two-Weapon Drunkard",
+    "summary": "Si maneggiano senza sforzo carri armati in mano, e può usare per bere e come armi mortali in una battaglia con la stessa facilità.",
+    "sourceSummary": "You effortlessly wield tankards in your off hand, and can use them to drink from and as deadly weapons in a battle with equal ease.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cogliere di Sorpresa",
+            "sourceText": "Catch Off-Guard",
+            "featId": "catchOffGuard"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando brandi un tankard come un'arma improvvisata nella tua mano, funziona come una mazza leggera, anche allo scopo di determinare gli effetti di imprese come Arma Focus. Se adori Cayden Cailean, il tuo carro armato a mano libera funziona come un fuoco divino e non interferisce con i componenti dell'incantesimo somatico.\n\nQuando combatti con due armi e hai la condizione di nausea, non applichi le sanzioni per essere disgustato per attaccare rotoli o tiri per i danni all'arma.\n\nNormale:\n\nUn tankard brandito come un'arma improvvisata funziona normalmente come un guanto.",
+    "sourceDescription": "When you wield a tankard as an improvised weapon in your off hand, it functions as a light mace, including for the purpose of determining the effects of feats like Weapon Focus. If you worship Cayden Cailean, your off-hand tankard functions as a divine focus and does not interfere with somatic spell components.\n\nWhen you fight with two weapons and have the sickened condition, you do not apply the penalties from being sickened to attack rolls or weapon damage rolls.\n\nNormal:\n\nA tankard wielded as an improvised weapon normally functions as a gauntlet."
+  }
+}

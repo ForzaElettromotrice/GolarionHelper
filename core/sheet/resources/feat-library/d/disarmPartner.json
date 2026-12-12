@@ -1,0 +1,43 @@
+{
+  "id": "disarmPartner",
+  "name": "Partner di disarmo",
+  "description": "Quando il tuo alleato non riesce a disarmare un avversario alla tua portata, puoi provare a disarmare lo stesso nemico.\n\nQuando un alleato con questo talento fallisce un controllo di manovra di combattimento disarmato fatto al suo turno contro un avversario a portata di mano, come azione immediata puoi tentare un controllo di manovra di combattimento disarmato contro quel nemico.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disarm Partner",
+    "summary": "Quando il tuo alleato non riesce a disarmare un avversario alla tua portata, puoi provare a disarmare lo stesso nemico.",
+    "sourceSummary": "When your ally fails to disarm an opponent within your reach, you can try to disarm that same foe.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "bonus di attacco base +1.",
+            "sourceText": "Base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Quando un alleato con questo talento fallisce una prova di manovra in combattimento disarmato fatto al suo turno contro un avversario a portata di mano, come azione immediata puoi tentare una prova di manovra in combattimento disarmato contro quel nemico.",
+    "sourceDescription": "When an ally with this feat fails a disarm combat maneuver check made on his turn against an opponent within your melee reach, as an immediate action you can attempt a disarm combat maneuver check against that foe."
+  }
+}

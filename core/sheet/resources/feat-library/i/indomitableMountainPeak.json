@@ -1,0 +1,91 @@
+{
+  "id": "indomitableMountainPeak",
+  "name": "Indomito picco di montagna",
+  "description": "Diventate più difficili da spostare o passare, un picco sfuggente che i vostri nemici non possono superare.\n\nOgni volta che un avversario riesce a una manovra di combattimento contro di te o ad un controllo Acrobatico per evitare di provocare un attacco di opportunità quando si muove attraverso un quadrato che minacci, ottieni immediatamente un bonus morale +2 alla tua CMD contro la prossima manovra di combattimento contro di te o alla CD del prossimo controllo Acrobatico per evitare un attacco di opportunità quando ti muovi attraverso un quadrato che minacci. Questo bonus si accumula fino a quando uno dei due tentativi non riesce contro di te.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 15",
+      "expression": "@wis >= 15"
+    },
+    {
+      "description": "Riflessi in Combattimento",
+      "feat": {
+        "id": "combatReflexes"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Stile montano indomito",
+      "feat": {
+        "id": "indomitableMountainStyle"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Indomitable Mountain Peak",
+    "summary": "Diventate più difficili da spostare o passare, un picco sfuggente che i vostri nemici non possono superare.",
+    "sourceSummary": "You become more difficult to move or pass, an elusive peak your enemies cannot surmount.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile montano indomito",
+            "sourceText": "Indomitable Mountain Style",
+            "featId": "indomitableMountainStyle"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un avversario riesce a una manovra di combattimento contro di te o ad una prova di Acrobazia per evitare di provocare un attacco di opportunità quando si muove attraverso un quadrato che minacci, ottieni immediatamente un bonus morale +2 alla tua DMC contro la prossima manovra di combattimento contro di te o alla CD della prossima prova di Acrobazia per evitare un attacco di opportunità quando ti muovi attraverso un quadrato che minacci. Questo bonus si accumula fino a quando uno dei due tentativi non riesce contro di te.",
+    "sourceDescription": "Whenever an opponent succeeds at a combat maneuver against you or at an Acrobatics check to avoid provoking an attack of opportunity when moving through a square you threaten, you immediately gain a +2 morale bonus to your CMD against the next combat maneuver against you or to the DC of the next Acrobatics check to avoid an attack of opportunity when moving through a square you threaten. This bonus stacks until either attempt fails against you."
+  }
+}

@@ -51,5 +51,67 @@
       "message": "Verificare e applicare manualmente le regole di Luci Sfarfallanti: https://golarion.altervista.org/wiki/Luci_Sfarfallanti Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Flickering Lights",
+    "description": "L'illuminazione nell'area sembra sfarfallare in modo irregolare, fluttuando tra l'oscurità assoluta e la luminosità accecante. Il livello di luce nell'area cambia all'inizio del turno di ogni creatura, come determinato rotolando un dado percentile e consultando la tabella seguente.\n\n| d% | Livello di illuminazione |\n| --- | --- |\n| 01-10 | Oscurità soprannaturale |\n| 11-25 | Oscurità |\n| 26-50 | Luce dim |\n| 51-90 | Luce normale |\n| 91-00 | Luce intensa |\n\nAnche la visione oscura non può vedere attraverso l'oscurità soprannaturale (come oscurità più profonda). La luce intensa colpisce le creature con cecità o sensibilità alla luce. Allo scopo di sovradimensionare i suoi effetti con la luce di livello superiore o incantesimi di oscurità, le luci tremolanti contano come un incantesimo di luce quando aumenta il livello di luce ambientale e un incantesimo di oscurità quando diminuisce il livello di luce ambientale.",
+    "sourceDescription": "You cause the illumination in the area to seem to flicker erratically, fluctuating between absolute darkness and blinding brightness. The level of light in the area changes at the start of each creature's turn, as determined by rolling a percentile die and consulting the following table.\n\n| d% | Illumination Level |\n| --- | --- |\n| 01-10 | Supernatural darkness |\n| 11-25 | Darkness |\n| 26-50 | Dim light |\n| 51-90 | Normal light |\n| 91-00 | Bright light |\n\nEven darkvision can't see through supernatural darkness (as deeper darkness). Bright light affects creatures with light blindness or light sensitivity. For the purpose of superseding its effects with higher-level light or darkness spells, flickering lights counts as a light spell when it increases the ambient light level and a darkness spell when it decreases the ambient light level.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Invocazione [oscurità, luce]",
+        "sourceDescription": "Evocation [darkness, light]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 2, Bardo 2, Chierico 2, Inquisitore 2, Mago 2, Magus 2, Occultista 2, Oracolo 2, Sacerdote Guerriero 2, Scaldo 2, Sciamano 2, Stregone 2",
+        "sourceDescription": "Arcanist 2, Bard 2, Cleric 2, Inquisitor 2, Magus 2, Occultist 2, Oracle 2, Shaman 2, Skald 2, Sorcerer 2, Warpriest 2, Wizard 2"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 round",
+        "sourceDescription": "1 round"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, M (un lembo di stoffa bianca e uno di stoffa nera)",
+        "sourceDescription": "V, S, M (a patch of white cloth and a patch of black cloth)"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "medio (30 m + 3 m/livello)",
+        "sourceDescription": "medium (100 ft. + 10 ft./level)"
+      },
+      {
+        "name": "Area",
+        "sourceName": "Area",
+        "description": "area contigua formata da un cubo di 3 metri di lato/ livello (F)",
+        "sourceDescription": "contiguous area consisting of one 10-foot cube/level (S)"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "1 round /livello",
+        "sourceDescription": "1 round/level"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega",
+        "sourceDescription": "Will negates"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì",
+        "sourceDescription": "yes"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

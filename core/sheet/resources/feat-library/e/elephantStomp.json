@@ -34,5 +34,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Oltrepassare Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Elephant Stomp",
+    "summary": "Offrite un colpo schiacciante ai nemici abbattuti.",
+    "sourceSummary": "You deliver a crushing blow to downed enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Oltrepassare Migliorato",
+            "sourceText": "Improved Overrun",
+            "featId": "improvedOverrun"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si supera un avversario e il controllo della manovra supera la DMC del tuo avversario di 5 o più, invece di muoversi attraverso lo spazio del tuo avversario e bussare alla sua prona, si può fermare nello spazio direttamente di fronte all'avversario (o lo spazio adiacente più vicino) e fare un attacco con un attacco disarmato o un'arma naturale contro quell'avversario come azione immediata.\n\nNormale:\n\nQuando il tuo controllo di manovra supera la DMC del tuo avversario di 5 o più, ti muovi attraverso lo spazio del bersaglio e lei viene battuta prona.",
+    "sourceDescription": "When you overrun an opponent and your maneuver check exceeds your opponent's CMD by 5 or more, instead of moving through your opponent's space and knocking her prone, you may stop in the space directly in front of the opponent (or the nearest adjacent space) and make one attack with an unarmed strike or a natural weapon against that opponent as an immediate action.\n\nNormal:\n\nWhen your overrun maneuver check exceeds your opponent's CMD by 5 or more, you move through the target's space and she is knocked prone."
+  }
 }

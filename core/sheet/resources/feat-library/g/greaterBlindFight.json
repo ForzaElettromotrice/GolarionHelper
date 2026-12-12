@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Percezione 15 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Blind-Fight",
+    "summary": "I tuoi nemici non possono nascondersi da te.",
+    "sourceSummary": "Your enemies cannot hide from you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Percezione 15 gradi, ",
+            "sourceText": "Perception 15 ranks, "
+          },
+          {
+            "text": "Combattere alla Cieca Migliorato",
+            "sourceText": "Improved Blind-Fight",
+            "featId": "improvedBlindFight"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "I tuoi attacchi da combattimento ravvicinato ignorano la possibilità di perdere l'occultamento totale e trattano gli avversari con occultamento totale come se avessero un occultamento normale (perdita di probabilità del 20% invece del 50%). Si può ancora rifare un rotolo percentile occasione perdere come normale.\n\nSe si individua con successo un attaccante invisibile o nascosto, tale attaccante non ottiene vantaggi relativi a colpirti con attacchi a distanza, indipendentemente dall'intervallo. Cioè, non perdi il tuo bonus Destrezza alla Classe Armatura, e l'attaccante non ottiene il solito bonus +2 per essere invisibile.\n\nSpeciale:\n\nL'impresa della Grande Lotta Cieca non serve a nulla contro un personaggio che è oggetto di un incantesimo di battito di ciglia.",
+    "sourceDescription": "Your melee attacks ignore the miss chance for less than total concealment, and you treat opponents with total concealment as if they had normal concealment (20% miss chance instead of 50%). You may still reroll a miss chance percentile roll as normal.\n\nIf you successfully pinpoint an invisible or hidden attacker, that attacker gets no advantages related to hitting you with ranged attacks, regardless of the range. That is, you don't lose your Dexterity bonus to Armor Class, and the attacker doesn't get the usual +2 bonus for being invisible.\n\nSpecial:\n\nThe Greater Blind-Fight feat is of no use against a character who is the subject of a blink spell."
+  }
 }

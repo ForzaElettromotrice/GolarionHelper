@@ -45,5 +45,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Steal",
+    "summary": "Hai un talento per strappare oggetti dai tuoi avversari.",
+    "sourceSummary": "You have a knack for snatching items from your opponents.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Non si provoca un attacco di opportunità quando si esegue una manovra di combattimento rubare. Inoltre, si riceve un bonus +2 sui controlli effettuati per rubare un oggetto da un nemico. Riceverai anche un bonus di +2 alla tua Difesa Maneuver Combat quando un avversario tenta di rubare un oggetto da te.\n\nNormale:\n\nProvocate un attacco di opportunità quando eseguite una manovra di combattimento di rubare.",
+    "sourceDescription": "You do not provoke an attack of opportunity when performing a steal combat maneuver. In addition, you receive a +2 bonus on checks made to steal an item from a foe. You also receive a +2 bonus to your Combat Maneuver Defense when an opponent tries to steal an item from you.\n\nNormal:\n\nYou provoke an attack of opportunity when performing a steal combat maneuver."
+  }
 }

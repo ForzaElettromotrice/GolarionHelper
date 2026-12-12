@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tripping Strike",
+    "summary": "La forza intrinseca ai tuoi colpi critici può abbattere i tuoi nemici.",
+    "sourceSummary": "The force intrinsic to your critical hits can knock your foes down.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico con un attacco in mischia, è possibile inciampare il tuo avversario, oltre al danno normale inflitto dall'attacco. Se il tuo tiro di conferma supera la DMC del tuo avversario, puoi bussare al tuo avversario incline come se fosse dalla manovra di combattimento in viaggio. Questo non provoca un attacco di opportunità. Se sei inciampato durante il tuo tentativo di viaggio, puoi rilasciare la tua arma per evitare di essere inciampato.\n\nNormale:\n\nÈ necessario eseguire una manovra di combattimento viaggio per inciampare un avversario.\n\nSpeciale:\n\nPuoi applicare gli effetti di una dei seguenti talenti a un determinato colpo critico: Bull Rush Strike, Disarmating Strike, Repositioning Strike, Sundering Strike o Tripping Strike. Puoi scegliere di utilizzare questo talento dopo aver effettuato il tuo tiro di conferma.",
+    "sourceDescription": "Whenever you score a critical hit with a melee attack, you can trip your opponent, in addition to the normal damage dealt by the attack. If your confirmation roll exceeds your opponent's CMD, you may knock your opponent prone as if from the trip combat maneuver. This does not provoke an attack of opportunity. If you are tripped during your own trip attempt, you can drop your weapon to avoid being tripped.\n\nNormal:\n\nYou must perform a trip combat maneuver to trip an opponent.\n\nSpecial:\n\nYou can only apply the effects of one of the following feats to a given critical hit: Bull Rush Strike, Disarming Strike, Repositioning Strike, Sundering Strike, or Tripping Strike. You may choose to use this feat after you make your confirmation roll."
+  }
 }

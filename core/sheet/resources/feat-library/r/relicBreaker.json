@@ -1,0 +1,91 @@
+{
+  "id": "relicBreaker",
+  "name": "Spezzare reliquie",
+  "description": "Sei furioso quando distruggi oggetti pericolosi.\n\nOgni volta che si affonda un oggetto tenuto, il suo portatore deve riuscire a un tiro salvezza Riflesso o il portatore prende fuoco (prendendo 1d6 danni da fuoco immediatamente, e un ulteriore 1d6 danni da fuoco ogni round successivo la creatura fallisce un tiro salvezza Riflesso). Quando il tuo totale di Dadi Colpiti raggiunge 5, questo danno aumenta di 1d6, e aumenta di 1d6 ogni 5 livelli successivi, fino ad un massimo di 5d6 al 20° livello. Il CD del tiro salvezza è uguale a 10 +1/2 del tuo HD + del tuo modificatore di Carisma.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Gate Breaker",
+      "feat": {
+        "id": "gateBreaker"
+      }
+    },
+    {
+      "description": "Spezzare Migliorato",
+      "feat": {
+        "id": "improvedSunder"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Relic Breaker",
+    "summary": "Sei furioso quando distruggi oggetti pericolosi.",
+    "sourceSummary": "You are furious when destroying dangerous objects.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Sfondare cancelli",
+            "sourceText": "Gate Breaker",
+            "featId": "gateBreaker"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spezzare Migliorato",
+            "sourceText": "Improved Sunder",
+            "featId": "improvedSunder"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si affonda un oggetto tenuto, il suo portatore deve riuscire a un tiro salvezza sui Riflessi o il portatore prende fuoco (prendendo 1d6 danni da fuoco immediatamente, e un ulteriore 1d6 danni da fuoco ogni round successivo la creatura fallisce un tiro salvezza sui Riflessi). Quando il tuo totale di Dadi Colpiti raggiunge 5, questo danno aumenta di 1d6, e aumenta di 1d6 ogni 5 livelli successivi, fino ad un massimo di 5d6 al 20° livello. La CD del tiro salvezza è uguale a 10 +1/2 del tuo DV + del tuo modificatore di Carisma.",
+    "sourceDescription": "Whenever you sunder a held object, its bearer must succeed at a Reflex saving throw or the bearer catches on fire (taking 1d6 points of fire damage immediately, and an additional 1d6 points of fire damage each subsequent round the creature fails a Reflex saving throw). When your total Hit Dice reach 5, this damage increases by 1d6, and it increases by 1d6 every 5 levels thereafter, to a maximum of 5d6 at 20th level. The saving throw's DC is equal to 10 + 1/2 your HD + your Charisma modifier."
+  }
+}

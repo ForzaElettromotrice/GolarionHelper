@@ -1,0 +1,61 @@
+{
+  "id": "exceptionalPull",
+  "name": "Eccezionale Pull",
+  "description": "Hai imparato tecniche per ottenere il massimo da archi compositi.\n\nQuando si impugna un'arma a distanza con cui si è esperti e che ha un punteggio di forza, aggiungere 2 al punteggio di forza dell'arma. Non si prende una penalità sui tiri per colpire per avere un modificatore di Forza inferiore al valore di forza di un'arma, a condizione che tu sia abile con quell'arma.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Mira Letale",
+      "feat": {
+        "id": "deadlyAim"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +3",
+      "expression": "@bab >= 3"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Exceptional Pull",
+    "summary": "Hai imparato tecniche per ottenere il massimo da archi compositi.",
+    "sourceSummary": "You have mastered techniques to get the most out of composite bows.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Mira Letale",
+            "sourceText": "Deadly Aim",
+            "featId": "deadlyAim"
+          },
+          {
+            "text": ", bonus di attacco base +3.",
+            "sourceText": ", base attack bonus +3."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si impugna un'arma a distanza con cui si è esperti e che ha un punteggio di forza, aggiungere 2 al punteggio di forza dell'arma. Non si prende una penalità sui tiri per colpire per avere un modificatore di Forza inferiore al valore di forza di un'arma, a condizione che tu sia abile con quell'arma.",
+    "sourceDescription": "When you wield a ranged weapon that you are proficient with and that has a strength rating, add 2 to the weapon's strength rating. You don't take a penalty on attack rolls for having a Strength modifier lower than the strength rating of a weapon, provided you're proficient with that weapon."
+  }
+}

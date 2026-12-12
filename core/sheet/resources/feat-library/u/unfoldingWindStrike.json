@@ -24,5 +24,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Des 13, Sag 13, Estrazione Rapida, Stile Perfetto, BAB +9 o Monaco di 9º Livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Unfolding Wind Strike",
+    "summary": "Il vento attraverso il quale le armi lanciate li dirige verso i loro obiettivi o torna alla tua mano.",
+    "sourceSummary": "The wind through which your thrown weapons fly directs them to their targets or back to your hand.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13; Sag 13; ",
+            "sourceText": "Dex 13; Wis 13; "
+          },
+          {
+            "text": "Stile Perfetto",
+            "sourceText": "Perfect Style",
+            "featId": "perfectStyle"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Estrazione Rapida",
+            "sourceText": "Quick Draw",
+            "featId": "quickDraw"
+          },
+          {
+            "text": "; Bonus base attacco +9 o livello monaco 9.",
+            "sourceText": "; base attack bonus +9 or monk level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi Perfect Style, raddoppi l'incremento di portata di qualsiasi arma lanciata che brandisci. Puoi spendere 1 ki point come azione veloce per infondere un numero di armi lanciate pari al tuo bonus Saggezza con l'abilità speciale di ritorno o in cerca di armi per 1 round.",
+    "sourceDescription": "When using Perfect Style, you double the range increment of any thrown weapon you wield. You can spend 1 ki point as a swift action to imbue a number of thrown weapons equal to your Wisdom bonus with the returning or seeking weapon special ability for 1 round."
+  }
 }

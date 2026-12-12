@@ -1,0 +1,49 @@
+{
+  "id": "spellPenetrationMythic",
+  "name": "Incantesimi Inarrestabili (mitico)",
+  "description": "Il tuo potere mitico viola le difese dei tuoi nemici.\n\nAggiungi metà del tuo livello ai controlli di livello dell’incantatore per superare la resistenza agli incantesimi. Se hai una penetrazione dell'incantesimo maggiore, aggiungi invece il tuo livello completo.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Incantesimi Inarrestabili",
+      "feat": {
+        "id": "spellPenetration"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spell Penetration, Mythic",
+    "summary": "Il tuo potere mitico viola le difese dei tuoi nemici.",
+    "sourceSummary": "Your mythic power breaches your enemies' defenses.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Inarrestabili",
+            "sourceText": "Spell Penetration",
+            "featId": "spellPenetration"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Aggiungi metà del tuo livello ai controlli di livello dell’incantatore per superare la resistenza agli incantesimi. Se hai una penetrazione dell'incantesimo maggiore, aggiungi invece il tuo livello completo.",
+    "sourceDescription": "Add half your tier to caster level checks to overcome spell resistance. If you have Greater Spell Penetration, add your full tier instead."
+  }
+}

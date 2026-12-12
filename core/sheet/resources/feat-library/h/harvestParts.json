@@ -1,0 +1,41 @@
+{
+  "id": "harvestParts",
+  "name": "Parti di raccolta",
+  "description": "È possibile estrarre le parti più scelte dalla carcassa di un mostro da utilizzare come risorse quando si creano oggetti.\n\nPuoi provare un controllo Craft o Heal, come se creassi un trofeo, per ottenere risorse utilizzabili da una creatura morta da meno di un'ora. Solo le creature con un CR di 1 o superiore producono parti utilizzabili. Il valore delle parti che raccogli è uguale al CR quadrato della creatura × 10 gp (aumenta il CR derivato da livelli di classe o modelli non contribuiscono a questo valore). Questo valore può essere utilizzato solo come materia prima per la creazione di oggetti alchemici, magistrali, banali o magici. Gli oggetti realizzati utilizzando parti di creature devono essere realizzati con un materiale adatto - tipicamente osso o pelle, con metallo solo in casi straordinari. Non più di un quarto del costo di un articolo artigianale può essere fornito con parti raccolte. Le parti raccolte rimangono utilizzabili per 2 giorni prima di marcire (a meno che non siano utilizzate per fabbricare oggetti o in qualche modo conservate). Le parti di creature che vengono raccolte in questo modo non possono essere acquistate o vendute nella maggior parte degli insediamenti.",
+  "types": [
+    "itemCreation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Craft (qualsiasi) 1 rango o Heal 1 rango. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Harvest Parts",
+    "summary": "È possibile estrarre le parti più scelte dalla carcassa di un mostro da utilizzare come risorse quando si creano oggetti.",
+    "sourceSummary": "You can extract the choicest parts from a monster's carcass to use as resources when crafting items.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Creazione oggetto",
+        "sourceDescription": "Item Creation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Craft (qualsiasi) 1 rango o Heal 1 rango.",
+            "sourceText": "Craft (any) 1 rank or Heal 1 rank."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi provare una prova di Artigianato o Heal, come se creassi un trofeo, per ottenere risorse utilizzabili da una creatura morta da meno di un'ora. Solo le creature con un CR di 1 o superiore producono parti utilizzabili. Il valore delle parti che raccogli è uguale al CR quadrato della creatura × 10 gp (aumenta il CR derivato da livelli di classe o modelli non contribuiscono a questo valore). Questo valore può essere utilizzato solo come materia prima per la creazione di oggetti alchemici, magistrali, banali o magici. Gli oggetti realizzati utilizzando parti di creature devono essere realizzati con un materiale adatto - tipicamente osso o pelle, con metallo solo in casi straordinari. Non più di un quarto del costo di un articolo artigianale può essere fornito con parti raccolte. Le parti raccolte rimangono utilizzabili per 2 giorni prima di marcire (a meno che non siano utilizzate per fabbricare oggetti o in qualche modo conservate). Le parti di creature che vengono raccolte in questo modo non possono essere acquistate o vendute nella maggior parte degli insediamenti.",
+    "sourceDescription": "You can attempt a Craft or Heal check, as though making a trophy, to gain usable resources from a creature that has been dead for less than an hour. Only creatures with a CR of 1 or higher yield usable parts. The value of the parts you harvest is equal to the creature's CR squared × 10 gp (increases to CR derived from class levels or templates do not contribute to this value). This value can be used only as raw materials for crafting alchemical, masterwork, mundane, or magic items. Items crafted using creature parts must be made of a suitable material - typically bone or hide, with metal only in extraordinary cases. No more than a quarter of a crafted item's cost can be supplied with harvested parts. Harvested parts remain usable for 2 days before they rot (unless used to craft objects or somehow preserved). Creature parts that are harvested in this manner can't be bought or sold in most settlements."
+  }
+}

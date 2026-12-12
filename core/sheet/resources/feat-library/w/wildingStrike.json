@@ -1,0 +1,72 @@
+{
+  "id": "wildingStrike",
+  "name": "Colpo selvatico",
+  "description": "Pieno della forza della natura, non hai bisogno di armi d'acciaio o di legno. I tuoi pugni e piedi sono potenti come qualsiasi creazione della forgia.\n\nIl danno da morire dei tuoi colpi disarmati aumenta a 1d6 (o 1d4 se sei piccolo). Questo non si accumula con altri effetti che aumentano il danno morire dei vostri colpi disarmati, compresi i livelli in classi come monaco. Aumenta la tua categoria di dimensioni reali (come ad esempio ingrandire la persona) ancora aumentare il vostro danno morire come al solito.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Wilding",
+      "feat": {
+        "id": "wilding"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Wilding Strike",
+    "summary": "Pieno della forza della natura, non hai bisogno di armi d'acciaio o di legno. I tuoi pugni e piedi sono potenti come qualsiasi creazione della forgia.",
+    "sourceSummary": "Filled with the might of nature, you need no weapons of steel or wood. Your fists and feet are as potent as any creation of the forge.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ritorno allo stato selvatico",
+            "sourceText": "Wilding",
+            "featId": "wilding"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Il danno da morire dei tuoi colpi disarmati aumenta a 1d6 (o 1d4 se sei piccolo). Questo non si accumula con altri effetti che aumentano il danno morire dei vostri colpi disarmati, compresi i livelli in classi come monaco. Aumenta la tua categoria di dimensioni reali (come ad esempio ingrandire la persona) ancora aumentare il vostro danno morire come al solito.",
+    "sourceDescription": "The damage die of your unarmed strikes increases to 1d6 (or 1d4 if you are Small). This does not stack with any other effects that increase the damage die of your unarmed strikes, including levels in classes such as monk. Increases to your actual size category (such as enlarge person) still increase your damage die as normal."
+  }
+}

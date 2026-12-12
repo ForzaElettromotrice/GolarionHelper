@@ -1,0 +1,72 @@
+{
+  "id": "bushwhack",
+  "name": "Agguato",
+  "description": "Puoi sottomettere un nemico ignaro rapidamente.\n\nQuando una creatura a piedi piatti non è a conoscenza della tua presenza e la affronti con successo, puoi provare un secondo controllo di manovra di combattimento per bloccare la creatura come azione libera. Se hai l'impresa Chokehold, puoi invece usare questo secondo controllo di manovra di combattimento per avviare una strozzatura.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bushwhack",
+    "summary": "Puoi sottomettere un nemico ignaro rapidamente.",
+    "sourceSummary": "You can subdue an unsuspecting foe quickly.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando una creatura a piedi piatti non è a conoscenza della tua presenza e la affronti con successo, puoi provare una seconda prova di manovra in combattimento per bloccare la creatura come azione gratuita. Se hai l'impresa Chokehold, puoi invece usare questo secondo prova di manovra in combattimento per avviare una strozzatura.",
+    "sourceDescription": "When a flat-footed creature is unaware of your presence and you successfully grapple it, you can attempt a second grapple combat maneuver check to pin the creature as a free action. If you have the Chokehold feat, you can instead use this second combat maneuver check to initiate a chokehold."
+  }
+}

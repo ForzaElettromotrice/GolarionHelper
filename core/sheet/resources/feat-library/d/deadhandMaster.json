@@ -48,5 +48,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Conoscenze (religioni) 14 gradi; Prerequisito da verificare manualmente: privilegio di classe riserva ki; Prerequisito da verificare manualmente: allineamento non buono Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Deadhand Master",
+    "summary": "Il tuo pugno infuso dalla morte drena la forza vitale dai tuoi nemici.",
+    "sourceSummary": "Your death-infused punch drains life force from your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 23, ",
+            "sourceText": "Wis 23, "
+          },
+          {
+            "text": "Iniziato del Pugno Mortale",
+            "sourceText": "Deadhand Initiate",
+            "featId": "deadhandInitiate"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile del Pugno Mortale",
+            "sourceText": "Deadhand Style",
+            "featId": "deadhandStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Conoscenza (religione) 14 gradi, ki pool class, allineamento non buono.",
+            "sourceText": ", Knowledge (religion) 14 ranks, ki pool class feature, nongood alignment."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi Deadhand Style, quando danneggi una creatura vivente con un attacco disarmato, puoi spendere 2 punti dalla tua piscina ki come azione veloce per infliggere 2 livelli negativi temporanei al tuo nemico senza Tiro salvezza. Gli effetti che riducono il costo del ki riducono anche il numero di livelli negativi che infliggi al tuo nemico, ma gli effetti che aumentano il costo del ki non aumentano il numero di livelli negativi che infliggi. Finché il nemico è influenzato dai livelli negativi temporanei, non è possibile recuperare i punti ki spesi, riducendo efficacemente le dimensioni della piscina ki. La Forza salva CD per rimuovere i livelli negativi e impedire loro di diventare permanenti è pari a 10 +1/2 i tuoi Dadi Colpi + il tuo modificatore di Saggezza. Una volta che i livelli negativi diventano permanenti o il nemico li rimuove, puoi recuperare i punti ki spesi. Se il nemico muore prima che accada, puoi recuperare il ki trascorso dopo 24 ore.",
+    "sourceDescription": "While using Deadhand Style, when you damage a living creature with an unarmed strike, you can spend 2 points from your ki pool as a swift action to inflict 2 temporary negative levels on your enemy with no saving throw. Effects that reduce the ki cost also reduce the number of negative levels you inflict on your foe, but effects that increase the ki cost do not increase the number of negative levels you inflict. As long as the foe is affected by the temporary negative levels, you can't recover the ki points you spent, effectively reducing the size of your ki pool. The Fortitude save DC to remove the negative levels and prevent them from becoming permanent is equal to 10 + 1/2 your Hit Dice + your Wisdom modifier. Once the negative levels become permanent or the foe removes them, you can recover your spent ki points. If the foe dies before either happens, you can recover the spent ki after 24 hours."
+  }
 }

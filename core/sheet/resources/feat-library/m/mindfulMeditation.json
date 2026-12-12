@@ -1,0 +1,57 @@
+{
+  "id": "mindfulMeditation",
+  "name": "Meditazione consapevole",
+  "description": "Pulisci la tua mente dallo stress e dall'emozione concentrandoti su esercizi di respirazione calmanti.\n\nPer 24 ore dopo aver meditato, ottieni un bonus +1 su Will che salva i tiri contro il fascino, la compulsione, l'emozione e gli effetti della paura, e aumenti la Bluff CD per fingere te e la CD Intimidata per demoralizzarti di +5. Questi bonus aumentano di 1 per ogni 5 Dadi Vita che devi aumentare al massimo di +4 a 20 Dadi Vita.",
+  "types": [
+    "meditation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 11",
+      "expression": "@wis >= 11"
+    },
+    {
+      "description": "Maestro di Meditazione",
+      "feat": {
+        "id": "meditationMaster"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mindful Meditation",
+    "summary": "Pulisci la tua mente dallo stress e dall'emozione concentrandoti su esercizi di respirazione calmanti.",
+    "sourceSummary": "You clear your mind of stress and emotion by focusing on calming breathing exercises.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Meditazione",
+        "sourceDescription": "Meditation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 11, ",
+            "sourceText": "Wis 11, "
+          },
+          {
+            "text": "Maestro di Meditazione",
+            "sourceText": "Meditation Master",
+            "featId": "meditationMaster"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Per 24 ore dopo aver meditato, ottieni un bonus +1 su Will che salva i tiri contro il fascino, la compulsione, l'emozione e gli effetti della paura, e aumenti la Bluff CD per fingere te e la CD Intimidata per demoralizzarti di +5. Questi bonus aumentano di 1 per ogni 5 Dadi Vita che devi aumentare al massimo di +4 a 20 Dadi Vita.",
+    "sourceDescription": "For 24 hours after you meditate, you gain a +1 bonus on Will saving throws against charm, compulsion, emotion, and fear effects, and increase the Bluff DC to feint you and the Intimidate DC to demoralize you by +5. These bonuses increase by 1 for every 5 Hit Dice you have to a maximum increase of +4 at 20 Hit Dice."
+  }
+}

@@ -23,5 +23,61 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo dell'Aspide, Colpo Senz'Armi Migliorato, Combattere con Due Armi o privilegio di classe Raffica di Colpi, privilegio di classe Uso dei Veleni, Artigianato (alchimia) 6 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pinpoint Poisoner",
+    "summary": "Si utilizzano abilmente aghi appositamente preparati per applicare il veleno per il massimo effetto.",
+    "sourceSummary": "You deftly use specially prepared needles to apply poison for maximum effect.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Uso di veleno",
+            "sourceText": "Poison use"
+          },
+          {
+            "text": " privilegio di classe, mestiere (alchimia) 6 gradi, ",
+            "sourceText": " class feature, Craft (alchemy) 6 ranks, "
+          },
+          {
+            "text": "Colpo dell'Aspide",
+            "sourceText": "Adder Strike",
+            "featId": "adderStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": " o raffica di colpi di classe caratteristica.",
+            "sourceText": " or flurry of blows class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Adder Strike, è invece possibile avvelenare fino a due freccette che è possibile utilizzare per colpire il tuo avversario in mischia. (Disegnare tali freccette è un'azione gratuita.) Mentre tieni in mano questi freccette, puoi spendere un'azione standard per attaccare con una o un'azione di attacco completo per attaccare con entrambi. Tali attacchi sono considerati attacchi di tocco in mischia che infliggono danni 1d2 più eventuali bonus che guadagni sul tuo normale danno da attacco disarmato e consegnano il veleno. Puoi invece lanciare freccette come se fossero shuriken, facendo rotolare il tuo attacco a distanza contro la CA del bersaglio.\n\nNormale:\n\nApplicare veleno a un'arma o a un singolo pezzo di munizioni è un'azione standard.",
+    "sourceDescription": "When you use Adder Strike, you can instead poison up to two blowgun darts that you can then use to strike your opponent in melee. (Drawing such darts is a free action.) While holding these darts, you can spend a standard action to attack with one or a full-attack action to attack with both. Such attacks are considered melee touch attacks that deal 1d2 damage plus any bonuses you gain on your normal unarmed strike damage, and they deliver the poison. You can instead throw such darts as if they were shuriken, making your ranged attack rolls against the target's AC.\n\nNormal:\n\nApplying poison to a weapon or single piece of ammunition is a standard action."
+  }
 }

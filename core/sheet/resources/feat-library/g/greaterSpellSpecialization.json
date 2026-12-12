@@ -33,5 +33,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incantesimi Focalizzati; Prerequisito da verificare manualmente: Incantesimo Specializzato; Prerequisito da verificare manualmente: capacità di preparare incantesimi di 5° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Spell Specialization",
+    "summary": "Puoi sacrificare un incantesimo preparato per lanciare spontaneamente il tuo incantesimo specializzato.",
+    "sourceSummary": "You can sacrifice a prepared spell in order to spontaneously cast your specialized spell.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Incantesimo Specializzato",
+            "sourceText": "Spell Specialization",
+            "featId": "spellSpecialization"
+          },
+          {
+            "text": ", in grado di preparare incantesimi di 5° livello.",
+            "sourceText": ", able to prepare 5th-level spells."
+          }
+        ]
+      }
+    ],
+    "description": "Sacrificando un incantesimo preparato dello stesso livello o superiore al tuo incantesimo specializzato, puoi lanciare spontaneamente il tuo incantesimo specializzato. L'incantesimo specializzato viene trattato come il suo livello normale, indipendentemente dallo slot incantesimo utilizzato per lanciarlo. Puoi aggiungere un'impresa metamagica all'incantesimo aumentando la slot dell'incantesimo e il tempo di lancio, proprio come un chierico che lancia spontaneamente una cura o infligge un'azione magica con un'impresa metamagica.",
+    "sourceDescription": "By sacrificing a prepared spell of the same or higher level than your specialized spell, you may spontaneously cast your specialized spell. The specialized spell is treated as its normal level, regardless of the spell slot used to cast it. You may add a metamagic feat to the spell by increasing the spell slot and casting time, just like a cleric spontaneously casting a cure or inflict spell with a metamagic feat."
+  }
 }

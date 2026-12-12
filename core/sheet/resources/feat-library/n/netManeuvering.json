@@ -33,5 +33,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (Rete) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Net Maneuvering",
+    "summary": "Con movimenti radicali e forza bruta, puoi usare la tua rete per mettere i nemici in svantaggio.",
+    "sourceSummary": "With sweeping movements and brute force, you can use your net to put foes at a disadvantage.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (netto), ",
+            "sourceText": " (net), "
+          },
+          {
+            "text": "Adepto della Rete",
+            "sourceText": "Net Adept",
+            "featId": "netAdept"
+          },
+          {
+            "text": ", bonus di attacco base +3.",
+            "sourceText": ", base attack bonus +3."
+          }
+        ]
+      }
+    ],
+    "description": "In mischia, puoi usare una rete per inciampare o disarmare gli avversari invece di impigliarli. Si ottiene un bonus +2 sui controlli di disarmo effettuati per utilizzare una rete in questo modo. Inoltre, se hai un avversario impigliato nella tua rete, puoi tentare di trascinare o riposizionare quell'avversario finché è alla portata della tua rete o controlli la corda finale sulla tua rete.",
+    "sourceDescription": "In melee, you can use a net to trip or disarm opponents instead of entangling them. You gain a +2 bonus on disarm checks made to use a net in this way. Further, if you have an opponent entangled in your net, you can attempt to drag or reposition that opponent as long as he is within your net's reach or you control the trailing rope on your net."
+  }
 }

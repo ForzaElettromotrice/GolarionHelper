@@ -1,0 +1,91 @@
+{
+  "id": "superiorDirtyTrick",
+  "name": "Trick sporco superiore",
+  "description": "La tua formazione in un particolare trucco sporco lo rende particolarmente efficace.\n\nScegli una condizione imposta dalla manovra di combattimento trucco sporco, come accecato o impigliato. Il bersaglio deve spendere un'azione a tutto tondo per rimuovere quella condizione.\n\nSpeciale:\n\nPuoi ottenere questo talento più volte. Ogni volta che si prende l'impresa, si applica a una condizione diversa.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Sporco Trucco Superiore",
+      "feat": {
+        "id": "greaterDirtyTrick"
+      }
+    },
+    {
+      "description": "Sporco Trucco Migliorato",
+      "feat": {
+        "id": "improvedDirtyTrick"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Superior Dirty Trick",
+    "summary": "La tua formazione in un particolare trucco sporco lo rende particolarmente efficace.",
+    "sourceSummary": "Your training in a particular dirty trick makes it especially effective.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Superiore",
+            "sourceText": "Greater Dirty Trick",
+            "featId": "greaterDirtyTrick"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Migliorato",
+            "sourceText": "Improved Dirty Trick",
+            "featId": "improvedDirtyTrick"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli una condizione imposta dalla manovra di combattimento trucco sporco, come accecato o impigliato. Il bersaglio deve spendere un'azione a tutto tondo per rimuovere quella condizione.\n\nSpeciale:\n\nPuoi ottenere questo talento più volte. Ogni volta che si prende l'impresa, si applica a una condizione diversa.",
+    "sourceDescription": "Choose one condition imposed by the dirty trick combat maneuver, such as blinded or entangled. The target must spend a full-round action in order to remove that condition.\n\nSpecial:\n\nYou can gain this feat multiple times. Each time you take the feat, it applies to a different condition."
+  }
+}

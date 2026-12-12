@@ -51,5 +51,67 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: Equipaggiamento in metallo di 1 creatura ogni 2 livelli, due delle quali non possono trovarsi a più di 9 m l’una dall’altra; oppure 12,5 kg di metallo/livello un cui pezzo non può trovarsi ad una distanza superiore a 9 m dal resto. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Chill Metal",
+    "description": "Il metallo freddo rende il metallo estremamente freddo. Il metallo non magico non riceve alcun tiro salvezza. Al metallo magico è consentito un tiro salvezza contro l'incantesimo. Un oggetto in possesso di una creatura usa il bonus di tiro salvezza della creatura a meno che il proprio non sia più alto.\n\nUna creatura subisce danni da freddo se il suo equipaggiamento è raffreddato. Si prende il pieno danno se la sua armatura, scudo o arma è interessato. La creatura subisce un danno minimo (1 punto o 2 punti; vedi la tabella) se non indossa o non impugna un oggetto del genere.\n\nAl primo round dell'incantesimo, il metallo diventa freddo e scomodo da toccare, ma non infligge danni. Lo stesso effetto si verifica anche nell'ultimo round della durata dell'incantesimo. Durante il secondo (e anche il prossimo all'ultimo) il freddo gelido provoca dolore e danni. Nel terzo, quarto e quinto round, il metallo è ghiacciato e provoca più danni, come mostrato nella tabella sottostante.\n\n| Round | Temperatura del metallo | Danni |\n| --- | --- | --- |\n| 1 | Freddo | Nessuno |\n| 2 | Icy | 1d4 punti |\n| 3-5 | Congelamento | 2d4 punti |\n| 6 | Icy | 1d4 punti |\n| 7 | Freddo | Nessuno |\n\nQualsiasi calore abbastanza intenso da danneggiare la creatura nega il danno freddo dall'incantesimo (e viceversa) su una base punto per punto. Sottoterra, il metallo freddo non infligge danni, ma il ghiaccio si forma immediatamente intorno al metallo interessato, facendolo galleggiare se incustodito.\n\nChiudere i contatori metallici e dissipare il metallo termico.",
+    "sourceDescription": "Chill metal makes metal extremely cold. Unattended, nonmagical metal gets no saving throw. Magical metal is allowed a saving throw against the spell. An item in a creature's possession uses the creature's saving throw bonus unless its own is higher.\n\nA creature takes cold damage if its equipment is chilled. It takes full damage if its armor, shield, or weapon is affected. The creature takes minimum damage (1 point or 2 points; see the table) if it's not wearing or wielding such an item.\n\nOn the first round of the spell, the metal becomes chilly and uncomfortable to touch but deals no damage. The same effect also occurs on the last round of the spell's duration. During the second (and also the next-to-last) round, icy coldness causes pain and damage. In the third, fourth, and fifth rounds, the metal is freezing cold, and causes more damage, as shown on the table below.\n\n| Round | Metal Temperature | Damage |\n| --- | --- | --- |\n| 1 | Cold | None |\n| 2 | Icy | 1d4 points |\n| 3-5 | Freezing | 2d4 points |\n| 6 | Icy | 1d4 points |\n| 7 | Cold | None |\n\nAny heat intense enough to damage the creature negates cold damage from the spell (and vice versa) on a point-for-point basis. Underwater, chill metal deals no damage, but ice immediately forms around the affected metal, making it float if unattended.\n\nChill metal counters and dispels heat metal.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Trasmutazione [freddo]",
+        "sourceDescription": "Transmutation [cold]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Cacciatore 2, Druido 2, Occultista 2, Parapsichico 2",
+        "sourceDescription": "Druid 2, Hunter 2, Occultist 2, Psychic 2"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, FD",
+        "sourceDescription": "V, S, DF"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "Equipaggiamento in metallo di 1 creatura ogni 2 livelli, due delle quali non possono trovarsi a più di 9 m l’una dall’altra; oppure 12,5 kg di metallo/livello un cui pezzo non può trovarsi ad una distanza superiore a 9 m dal resto",
+        "sourceDescription": "metal equipment of one creature per two levels, no two of which can be more than 30 ft. apart; or 25 lbs. of metal/level, none of which can be more than 30 ft. away from any of the rest"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "7 round",
+        "sourceDescription": "7 rounds"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (oggetto)",
+        "sourceDescription": "Will negates (object)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì (oggetto)",
+        "sourceDescription": "yes (object)"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

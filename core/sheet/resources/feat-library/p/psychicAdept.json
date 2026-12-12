@@ -30,5 +30,39 @@
       "message": "Talento ripetibile: la selezione multipla e le scelte richiedono gestione manuale; il catalogo consente provvisoriamente una sola acquisizione. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Psychic Adept",
+    "summary": "Hai affinato la tua mente per sfruttare il potere psichico.",
+    "sourceSummary": "You have honed your mind to harness psychic power.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 11, ",
+            "sourceText": "Int 11, "
+          },
+          {
+            "text": "Sensitività Parapsichica",
+            "sourceText": "Psychic Sensitivity",
+            "featId": "psychicSensitivity"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni la capacità di lanciare un mazzo di livello 0 dalla lista degli incantesimi della classe psichica. Puoi lanciare questo incantesimo tre volte al giorno come abilità magica. Il livello di incantatore per questa abilità è uguale al tuo livello di personaggio, e la CD di salvataggio è pari a 10 + il tuo modificatore di Intelligenza.\n\nSpeciale:\n\nPuoi scegliere questo talento più volte, scegliendo un diverso talento ogni volta.",
+    "sourceDescription": "You gain the ability to cast a 0-level knack from the psychic class's spell list. You can cast this spell three times per day as a spell-like ability. The caster level for this ability is equal to your character level, and the save DC is equal to 10 + your Intelligence modifier.\n\nSpecial:\n\nYou can choose this feat multiple times, choosing a different knack each time."
+  }
 }

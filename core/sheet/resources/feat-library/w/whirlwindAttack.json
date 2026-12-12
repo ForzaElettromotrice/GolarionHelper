@@ -53,5 +53,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Whirlwind Attack",
+    "summary": "Puoi colpire ogni nemico a portata di mano.",
+    "sourceSummary": "You can strike out at every foe within reach.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, Int 13, ",
+            "sourceText": "Dex 13, Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Rapido",
+            "sourceText": "Spring Attack",
+            "featId": "springAttack"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza l'azione di attacco completo, è possibile rinunciare ai propri attacchi regolari e invece fare un attacco in mischia al tuo bonus di attacco base più alto contro ogni avversario a portata di mano. Devi fare un tiro per colpire separato contro ogni avversario.\n\nQuando usi l'impresa Whirlwind Attack, perdi anche qualsiasi bonus o attacco extra concesso da altri talenti, incantesimi o abilità.",
+    "sourceDescription": "When you use the full-attack action, you can give up your regular attacks and instead make one melee attack at your highest base attack bonus against each opponent within reach. You must make a separate attack roll against each opponent.\n\nWhen you use the Whirlwind Attack feat, you also forfeit any bonus or extra attacks granted by other feats, spells, or abilities."
+  }
 }

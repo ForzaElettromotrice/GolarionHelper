@@ -46,5 +46,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza negli Scudi; Prerequisito da verificare manualmente: Guerriero di 8° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Shield Focus",
+    "summary": "Sei abile a deviare i colpi con il tuo scudo.",
+    "sourceSummary": "You are skilled at deflecting blows with your shield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza negli Scudi",
+            "sourceText": "Shield Proficiency",
+            "featId": "shieldProficiency"
+          },
+          {
+            "text": ", Bonus attacco base +1, combattente di 8° livello.",
+            "sourceText": ", base attack bonus +1, 8th-level fighter."
+          }
+        ]
+      }
+    ],
+    "description": "Aumenta il bonus CA concesso da qualsiasi scudo che stai usando da 1. Questo bonus si accumula con il bonus concesso da Shield Focus.",
+    "sourceDescription": "Increase the AC bonus granted by any shield you are using by 1. This bonus stacks with the bonus granted by Shield Focus."
+  }
 }

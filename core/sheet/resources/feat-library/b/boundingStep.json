@@ -1,0 +1,57 @@
+{
+  "id": "boundingStep",
+  "name": "Passo di confine",
+  "description": "Puoi saltare attraverso terreni difficili come un cervo o un alce.\n\nOttieni un bonus di +2 sui controlli Acrobatics per mantenere il tuo equilibrio e i salvataggi Reflex per evitare di cadere. Inoltre, selezionare un tipo di terreno dalla lista ranger dei terreni preferiti. All'interno di quel terreno, il numero massimo di piedi di terreno difficile che puoi attraversare come se fosse un terreno normale aumenta di 10 piedi.\n\nNormale:\n\nNimble Moves ti permette di muoverti attraverso 5 piedi di terreno difficile ogni round come se fosse un terreno normale.\n\nSpeciale:\n\nSe hai la caratteristica preferita della classe di terreno, non selezioni un terreno con questo talento. Invece, l'aumento del movimento di questo talento attraverso terreni difficili si applica a tutti i tuoi terreni preferiti.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 15",
+      "expression": "@dex >= 15"
+    },
+    {
+      "description": "Passo Leggero",
+      "feat": {
+        "id": "nimbleMoves"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bounding Step",
+    "summary": "Puoi saltare attraverso terreni difficili come un cervo o un alce.",
+    "sourceSummary": "You can leap through difficult terrain like a deer or elk.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Passo Leggero",
+            "sourceText": "Nimble Moves",
+            "featId": "nimbleMoves"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un bonus di +2 sulle prove di Acrobazia per mantenere il tuo equilibrio e i tiri salvezza sui Riflessi per evitare di cadere. Inoltre, selezionare un tipo di terreno dalla lista ranger dei terreni preferiti. All'interno di quel terreno, il numero massimo di piedi di terreno difficile che puoi attraversare come se fosse un terreno normale aumenta di 10 piedi.\n\nNormale:\n\nNimble Moves ti permette di muoverti attraverso 5 piedi di terreno difficile ogni round come se fosse un terreno normale.\n\nSpeciale:\n\nSe hai la caratteristica preferita della classe di terreno, non selezioni un terreno con questo talento. Invece, l'aumento del movimento di questo talento attraverso terreni difficili si applica a tutti i tuoi terreni preferiti.",
+    "sourceDescription": "You gain a +2 bonus on Acrobatics checks to keep your balance and Reflex saves to avoid falling. Additionally, select one terrain type from the ranger list of favored terrains. Within that terrain, the maximum number of feet of difficult terrain you can move through as if it were normal terrain increases by 10 feet.\n\nNormal:\n\nNimble Moves allows you to move through 5 feet of difficult terrain each round as if it were normal terrain.\n\nSpecial:\n\nIf you have the favored terrain class feature, you do not select a terrain with this feat. Instead, this feat's increased movement through difficult terrain applies to all of your favored terrains."
+  }
+}

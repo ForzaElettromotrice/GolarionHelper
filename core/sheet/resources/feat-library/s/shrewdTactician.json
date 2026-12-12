@@ -27,5 +27,44 @@
       "message": "Applicare manualmente le regole di Tattico Astuto: https://golarion.altervista.org/wiki/Talenti/Tattico_Astuto. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shrewd Tactician",
+    "summary": "I tuoi rapporti con pirati, ladri e assassini ti hanno insegnato a stare estremamente attento.",
+    "sourceSummary": "Your dealings with pirates, thieves, and assassins have taught you to be exceedingly careful.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Allerta",
+            "sourceText": "Alertness",
+            "featId": "alertness"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Gli avversari non ottengono un bonus di +2 sui tiri per colpire per affiancarti, anche se possono ancora intrufolarsi nell'attacco. Ottieni anche un bonus di +3 sulle prove di Intuizione fatti per resistere alle prove di Raggirare di un nemico per fingere in combattimento.",
+    "sourceDescription": "Opponents do not gain a +2 bonus on attack rolls for flanking you, although they can still sneak attack you. You also gain a +3 bonus on Sense Motive checks made to resist a foe's Bluff checks to feint in combat."
+  }
 }

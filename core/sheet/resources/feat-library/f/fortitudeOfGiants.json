@@ -33,5 +33,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Sottotipo Gigante Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Fortitude of Giants",
+    "summary": "La tua grande massa e vigore ti permette di scrollarsi di dosso gli effetti del veleno e della fatica.",
+    "sourceSummary": "Your great mass and vigor allows you to shrug off the effects of poison and fatigue.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 14, ",
+            "sourceText": "Con 14, "
+          },
+          {
+            "text": "Tempra Possente",
+            "sourceText": "Great Fortitude",
+            "featId": "greatFortitude"
+          },
+          {
+            "text": ", sottotipo gigante.",
+            "sourceText": ", giant subtype."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si tenta un tiro salvezza contro un effetto veleno o un effetto che infligge la condizione affaticata, rotolare due volte e prendere il risultato più alto.",
+    "sourceDescription": "When you attempt a saving throw against a poison effect or an effect that inflicts the fatigued condition, roll twice and take the higher result."
+  }
 }

@@ -23,5 +23,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: BAB +4, Costituzione 13 o Saggezza 13, Competenza nelle Armi Esotiche (Spada da Duello Aldori), Volontà di Ferro. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Redistributed Might",
+    "summary": "Hai ottenuto abbastanza controllo sul tuo corpo per tradurre la forza in rapidità.",
+    "sourceSummary": "You've gained enough control over your body to translate strength into swiftness.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, Sag 13, ",
+            "sourceText": "Con 13, Wis 13, "
+          },
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (aldori duellante spada), ",
+            "sourceText": " (aldori dueling sword), "
+          },
+          {
+            "text": "Volontà di Ferro",
+            "sourceText": "Iron Will",
+            "featId": "ironWill"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un effetto ti concede un bonus di miglioramento o morale al tuo punteggio di Forza (come tramite la forza del toro o la prestazione di rabbia ispirata di uno skald), puoi invece applicare quel bonus al tuo punteggio di Destrezza. Fai questa scelta quando ottieni il bonus per la prima volta. Il tipo di bonus non cambia.",
+    "sourceDescription": "Whenever an effect would grant you an enhancement or morale bonus to your Strength score (such as via bull's strength or a skald's inspired rage performance), you can instead apply that bonus to your Dexterity score. You make this choice when you first gain the bonus. The bonus type does not change."
+  }
 }

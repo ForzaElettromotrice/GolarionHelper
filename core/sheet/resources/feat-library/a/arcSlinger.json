@@ -23,5 +23,51 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Tiro Ravvicinato, competenza nella Fionda o nel Bastone Fionda Halfling. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Arc Slinger",
+    "summary": "Puoi girare la tua fionda in un modo che massimizza la sua efficacia.",
+    "sourceSummary": "You can twirl your sling in a way that maximizes its effectiveness.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", abile con ",
+            "sourceText": ", proficient with "
+          },
+          {
+            "text": "imbracatura",
+            "sourceText": "sling"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "personale di mezza imbracatura",
+            "sourceText": "halfling sling staff"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza un imbracatura o fionda personale, si riduce la penalità sui tiri per colpire a distanza a causa di un intervallo di 2. Il bonus danni di Point-Blank Shot si applica entro il primo incremento di range normale della tua fionda (50 piedi) o del personale di fionda (80 piedi).",
+    "sourceDescription": "When using a sling or sling staff, you reduce your penalty on ranged attack rolls due to range by 2. Point-Blank Shot's damage bonus applies within the first normal range increment of your sling (50 feet) or sling staff (80 feet)."
+  }
 }

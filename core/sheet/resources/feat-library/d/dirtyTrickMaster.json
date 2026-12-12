@@ -1,0 +1,68 @@
+{
+  "id": "dirtyTrickMaster",
+  "name": "Maestro dello sporco trucco",
+  "description": "Sei abile a soffocare i tuoi nemici e può abilmente rendere una brutta situazione ancora peggiore.\n\nOgni volta che si esegue con successo una manovra di combattimento trucco sporco contro un avversario che è ancora influenzato da una condizione inflitta da un trucco sporco precedente (sia il proprio o di un'altra creatura), si può causare la condizione di peggiorare. Oltre ad aumentare la durata della condizione come normale, si fa in modo che un avversario che è abbagliato diventi stordito, impigliato per diventare appuntato, scosso per spaventarsi e disgustato per diventare nauseato. Questa condizione peggiorata sostituisce la precedente condizione di trucco sporco e dura per la durata del trucco sporco (compresi i round rimanenti dalla precedente condizione di trucco sporco) o fino a quando l'avversario non utilizza un'azione standard per rimuovere la condizione (a seconda di quale viene prima).",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Sporco Trucco Superiore",
+      "feat": {
+        "id": "greaterDirtyTrick"
+      }
+    },
+    {
+      "description": "Sporco Trucco Migliorato",
+      "feat": {
+        "id": "improvedDirtyTrick"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +11",
+      "expression": "@bab >= 11"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dirty Trick Master",
+    "summary": "Sei abile a soffocare i tuoi nemici e può abilmente rendere una brutta situazione ancora peggiore.",
+    "sourceSummary": "You are adept at stifling your enemies and can expertly make a bad situation even worse.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sporco Trucco Superiore",
+            "sourceText": "Greater Dirty Trick",
+            "featId": "greaterDirtyTrick"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Migliorato",
+            "sourceText": "Improved Dirty Trick",
+            "featId": "improvedDirtyTrick"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si esegue con successo una manovra di combattimento trucco sporco contro un avversario che è ancora influenzato da una condizione inflitta da un trucco sporco precedente (sia il proprio o di un'altra creatura), si può causare la condizione di peggiorare. Oltre ad aumentare la durata della condizione come normale, si fa in modo che un avversario che è abbagliato diventi stordito, impigliato per diventare appuntato, scosso per spaventarsi e disgustato per diventare nauseato. Questa condizione peggiorata sostituisce la precedente condizione di trucco sporco e dura per la durata del trucco sporco (compresi i round rimanenti dalla precedente condizione di trucco sporco) o fino a quando l'avversario non utilizza un'azione standard per rimuovere la condizione (a seconda di quale viene prima).",
+    "sourceDescription": "Whenever you successfully perform a dirty trick combat maneuver against an opponent who is still affected by a condition inflicted by a previous dirty trick (whether your own or another creature's), you can cause the condition to worsen. In addition to increasing the duration of the condition as normal, you cause an opponent who is dazzled to become dazed, entangled to become pinned, shaken to become frightened, and sickened to become nauseated. This worsened condition replaces the previous dirty trick condition, and lasts for the duration of the dirty trick (including any rounds remaining from the previous dirty trick condition) or until the opponent uses a standard action to remove the condition (whichever comes first)."
+  }
+}

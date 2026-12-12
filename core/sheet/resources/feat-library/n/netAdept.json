@@ -27,5 +27,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (Rete) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Net Adept",
+    "summary": "Hai addestrato per utilizzare la rete come arma da mischia.",
+    "sourceSummary": "You have trained to use the net as a melee weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (rete), bonus di attacco base +1.",
+            "sourceText": " (net), base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi trattare una rete come un'arma da tiro a corpo con una sola mano con una portata di 10 piedi. Inoltre, non si prende alcuna penalità sui tiri per colpire in mischia per l'utilizzo di una rete spiegata, e si può utilizzare una azione a tutto tondo o due azioni di movimento per piegare una rete.\n\nNormale:\n\nUna rete è un'arma a distanza che impone una penalità di -4 sui tiri per colpire a distanza se viene spiegata. Piegare una rete richiede un utente esperto 2 round.",
+    "sourceDescription": "You can treat a net as a one-handed melee reach weapon with a 10-foot reach. Further, you take no penalty on melee attack rolls for using an unfolded net, and you can use one full-round action or two move actions to fold a net.\n\nNormal:\n\nA net is a ranged weapon that imposes a -4 penalty on ranged attack rolls if it is unfolded. Folding a net takes a proficient user 2 rounds."
+  }
 }

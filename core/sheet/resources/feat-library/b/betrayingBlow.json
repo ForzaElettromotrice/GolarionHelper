@@ -1,0 +1,53 @@
+{
+  "id": "betrayingBlow",
+  "name": "Tradire il colpo",
+  "description": "Quando rompi un'alleanza, assicurati che sia rotta per sempre.\n\nOgni volta che usi un attacco in mischia per infliggere danni non letali a una creatura che solo tu minacci, tira un controllo Bluff opposto al controllo Sense Motive del tuo avversario. Infliggi un ulteriore danno non letale pari a 1/2 la differenza tra il tuo controllo Bluff e il controllo Sense Motive del tuo avversario (minimo 0). Se il tuo avversario ha un atteggiamento amichevole o utile nei tuoi confronti (anche temporaneamente a causa di controlli Intimidati, persona di fascino ed effetti simili), infliggi invece una quantità di danni extra non letali pari alla differenza tra i tuoi assegni. Indipendentemente da ciò, la quantità di danni extra non letali che si affrontano con questo talento non può superare i Dadi Vita.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Solo Maneuvers",
+      "feat": {
+        "id": "soloManeuvers"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Betraying Blow",
+    "summary": "Quando rompi un'alleanza, assicurati che sia rotta per sempre.",
+    "sourceSummary": "When you break an alliance, you make sure it's broken for good.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Manovre in solitaria",
+            "sourceText": "Solo Maneuvers",
+            "featId": "soloManeuvers"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi un attacco in mischia per infliggere danni non letali a una creatura che solo tu minacci, tira una prova di Raggirare opposto alla prova di Intuizione del tuo avversario. Infliggi un ulteriore danno non letale pari a 1/2 la differenza tra la tua prova di Raggirare e la prova di Intuizione del tuo avversario (minimo 0). Se il tuo avversario ha un atteggiamento amichevole o utile nei tuoi confronti (anche temporaneamente a causa di prove di Intimidire, persona di fascino ed effetti simili), infliggi invece una quantità di danni extra non letali pari alla differenza tra i tuoi assegni. Indipendentemente da ciò, la quantità di danni extra non letali che si affrontano con questo talento non può superare i Dadi Vita.",
+    "sourceDescription": "Whenever you use a melee attack to deal nonlethal damage to a creature that only you threaten, roll a Bluff check opposed by your opponent's Sense Motive check. You deal an additional amount of nonlethal damage equal to 1/2 the difference between your Bluff check and your opponent's Sense Motive check (minimum 0). If your opponent has an attitude of friendly or helpful toward you (including temporarily due to Intimidate checks, charm person, and similar effects), you instead deal an amount of extra nonlethal damage equal to the difference between your checks. Regardless, the amount of extra nonlethal damage you deal with this feat cannot exceed your Hit Dice."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "snatchAndDrop",
+  "name": "Snatch e goccia",
+  "description": "Hai imparato a prendere i nemici mentre li voli, li porti in aria e li lasci cadere da altezze estreme.\n\nQuando si riesce a un controllo di manovra di combattimento alla grappa come parte di un attacco flyby, è possibile spostare se stessi e il vostro obiettivo fino a metà della velocità di volo rimanente. Devi abbandonare il tuo bersaglio prima della fine del tuo turno, o sia tu che il tuo bersaglio cadete immediatamente a terra e prendete 2d6 punti di danno in caduta ciascuno. Una creatura caduta subisce danni come al solito. Non puoi usare questo talento su creature il cui peso supererebbe la quantità che puoi portare come un carico pesante.\n\nSpeciale:\n\nMentre questo talento è principalmente presa da strix, altre creature con ali naturali possono anche prenderli a discrezione del GM.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Attacco in Volo",
+      "feat": {
+        "id": "flybyAttack"
+      }
+    },
+    {
+      "description": "Ali potenti",
+      "feat": {
+        "id": "powerfulWings"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Snatch and Drop",
+    "summary": "Hai imparato a prendere i nemici mentre li voli, li porti in aria e li lasci cadere da altezze estreme.",
+    "sourceSummary": "You have mastered the ability to grab foes while you fly by them, carry them into the air, and drop them from extreme heights.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco in Volo",
+            "sourceText": "Flyby Attack",
+            "featId": "flybyAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ali potenti",
+            "sourceText": "Powerful Wings",
+            "featId": "powerfulWings"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si riesce a una prova di manovra in combattimento alla grappa come parte di un attacco flyby, è possibile spostare se stessi e il vostro obiettivo fino a metà della velocità di volo rimanente. Devi abbandonare il tuo bersaglio prima della fine del tuo turno, o sia tu che il tuo bersaglio cadete immediatamente a terra e prendete 2d6 punti di danno in caduta ciascuno. Una creatura caduta subisce danni come al solito. Non puoi usare questo talento su creature il cui peso supererebbe la quantità che puoi portare come un carico pesante.\n\nSpeciale:\n\nMentre questo talento è principalmente presa da strix, altre creature con ali naturali possono anche prenderli a discrezione del GM.",
+    "sourceDescription": "When you succeed at a grapple combat maneuver check as part of a flyby attack, you can move yourself and your target up to half your remaining fly speed. You must drop your target before the end of your turn, or both you and your target crash to the ground immediately and take 2d6 points of falling damage each. A dropped creature takes falling damage as normal. You can't use this feat on creatures whose weight would exceed the amount you can carry as a heavy load.\n\nSpecial:\n\nWhile this feat is primarily taken by strix, other creatures with natural wings can also take them at the GM's discretion."
+  }
+}

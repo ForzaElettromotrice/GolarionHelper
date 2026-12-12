@@ -714,5 +714,2291 @@
       ]
     }
   ],
-  "bindings": []
+  "bindings": [],
+  "wikiArticle": {
+    "name": "Intrepido",
+    "sourceName": "Swashbuckler",
+    "description": "Duellante agile che alimenta le proprie gesta con l'eleganza. Affida la propria difesa alla mobilità e affronta l’avversario con armi leggere e precise.",
+    "sourceDescription": "Whereas many warriors brave battle encased in suits of armor and wielding large and powerful weapons, swashbucklers rely on speed, agility, and panache. Swashbucklers dart in and out of the fray, wearing down opponents with lunges and feints, all while foiling the powerful attacks against them with a flick of the wrist and a flash of the blade. Their deft parries and fatal ripostes are carnage elevated to an art form. Some may be arrogant and devil-may-care, but behind this veneer lie people deeply dedicated to their craft. Those of smaller races are particularly driven to prove that the right mix of discipline and daring is the perfect counter to size and strength, and enjoy nothing more than taking down lumbering brutes and bullies.",
+    "role": {
+      "name": "Ruolo",
+      "sourceName": "Role",
+      "description": "Spende eleganza per eseguire gesta in duello e la recupera con critici e colpi decisivi.",
+      "sourceDescription": "Combining fancy footwork with quick and precise lunges, swashbucklers dart in and out of battle, harassing and thwarting their opponents. These fast and agile combatants serve as protectors for spellcasters and flank mates for rogues and slayers, while waiting for the opportunity to show panache and score the killing blow on some lumbering hulk. Swashbucklers often face death with wry humor, mocking it with jabbing wit."
+    },
+    "facts": [
+      {
+        "name": "Allineamento",
+        "sourceName": "Alignment",
+        "description": "Qualsiasi",
+        "sourceDescription": "Any"
+      },
+      {
+        "name": "Ricchezza iniziale",
+        "sourceName": "Starting wealth",
+        "description": "5d6 × 10 mo (media 175 mo)",
+        "sourceDescription": "5d6 × 10 gp (average 175 gp)"
+      },
+      {
+        "name": "Abilità di classe",
+        "sourceName": "Class skills",
+        "description": "Acrobazia, Artigianato, Artista della Fuga, Cavalcare, Conoscenze (locali), Conoscenze (nobiltà), Diplomazia, Intimidire, Intrattenere, Intuizione, Nuotare, Percezione, Professione, Raggirare, Rapidità di Mano, Scalare",
+        "sourceDescription": "Acrobatics, Bluff, Climb, Craft, Diplomacy, Escape Artist, Intimidate, Knowledge (local), Knowledge (nobility), Perception, Perform, Profession, Ride, Sense Motive, Sleight of Hand, Swim"
+      }
+    ],
+    "specialByLevel": {
+      "1": [
+        {
+          "name": "Gesta",
+          "sourceName": "Deeds",
+          "featureId": "deeds"
+        },
+        {
+          "name": "Eleganza",
+          "sourceName": "panache",
+          "featureId": "panache-ex"
+        },
+        {
+          "name": "Accuratezza dello spadaccino",
+          "sourceName": "swashbuckler finesse",
+          "featureId": "swashbuckler-finesse-ex"
+        }
+      ],
+      "2": [
+        {
+          "name": "Vita fortunata 3/giorno",
+          "sourceName": "Charmed life 3/day",
+          "featureId": "charmed-life-ex"
+        }
+      ],
+      "3": [
+        {
+          "name": "Gesta",
+          "sourceName": "Deeds",
+          "featureId": "deeds"
+        },
+        {
+          "name": "Agilità +1",
+          "sourceName": "nimble +1",
+          "featureId": "nimble-ex"
+        }
+      ],
+      "4": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "5": [
+        {
+          "name": "Addestramento nelle armi dello spadaccino +1",
+          "sourceName": "Swashbuckler weapon training +1",
+          "featureId": "swashbuckler-weapon-training-ex"
+        }
+      ],
+      "6": [
+        {
+          "name": "Vita fortunata 4/giorno",
+          "sourceName": "Charmed life 4/day",
+          "featureId": "charmed-life-ex"
+        }
+      ],
+      "7": [
+        {
+          "name": "Gesta",
+          "sourceName": "Deeds",
+          "featureId": "deeds"
+        },
+        {
+          "name": "Agilità +2",
+          "sourceName": "nimble +2",
+          "featureId": "nimble-ex"
+        }
+      ],
+      "8": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "9": [
+        {
+          "name": "Addestramento nelle armi dello spadaccino +2",
+          "sourceName": "Swashbuckler weapon training +2",
+          "featureId": "swashbuckler-weapon-training-ex"
+        }
+      ],
+      "10": [
+        {
+          "name": "Vita fortunata 5/giorno",
+          "sourceName": "Charmed life 5/day",
+          "featureId": "charmed-life-ex"
+        }
+      ],
+      "11": [
+        {
+          "name": "Gesta",
+          "sourceName": "Deeds",
+          "featureId": "deeds"
+        },
+        {
+          "name": "Agilità +3",
+          "sourceName": "nimble +3",
+          "featureId": "nimble-ex"
+        }
+      ],
+      "12": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "13": [
+        {
+          "name": "Addestramento nelle armi dello spadaccino +3",
+          "sourceName": "Swashbuckler weapon training +3",
+          "featureId": "swashbuckler-weapon-training-ex"
+        }
+      ],
+      "14": [
+        {
+          "name": "Vita fortunata 6/giorno",
+          "sourceName": "Charmed life 6/day",
+          "featureId": "charmed-life-ex"
+        }
+      ],
+      "15": [
+        {
+          "name": "Gesta",
+          "sourceName": "Deeds",
+          "featureId": "deeds"
+        },
+        {
+          "name": "Agilità +4",
+          "sourceName": "nimble +4",
+          "featureId": "nimble-ex"
+        }
+      ],
+      "16": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "17": [
+        {
+          "name": "Addestramento nelle armi dello spadaccino +4",
+          "sourceName": "Swashbuckler weapon training +4",
+          "featureId": "swashbuckler-weapon-training-ex"
+        }
+      ],
+      "18": [
+        {
+          "name": "Vita fortunata 7/giorno",
+          "sourceName": "Charmed life 7/day",
+          "featureId": "charmed-life-ex"
+        }
+      ],
+      "19": [
+        {
+          "name": "Gesta",
+          "sourceName": "Deeds",
+          "featureId": "deeds"
+        },
+        {
+          "name": "Agilità +5",
+          "sourceName": "nimble +5",
+          "featureId": "nimble-ex"
+        }
+      ],
+      "20": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        },
+        {
+          "name": "Padronanza delle armi dello spadaccino",
+          "sourceName": "swashbuckler weapon mastery",
+          "featureId": "swashbuckler-weapon-mastery-ex"
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Eleganza (Str)",
+        "sourceName": "Panache (Ex)",
+        "description": "Spende punti eleganza per compiere gesta e può recuperarli in combattimento.",
+        "sourceDescription": "More than just a lightly armored warrior, a swashbuckler is a daring combatant. She fights with panache: a fluctuating measure of a swashbuckler's ability to perform amazing actions in combat. At the start of each day, you gain a number of panache points equal to your Charisma modifier (minimum 1). Your panache goes up or down throughout the day, but usually cannot go higher than your Charisma modifier (minimum 1), though feats and magic items can affect this maximum. You spend panache to accomplish deeds, and regain panache in the following ways.",
+        "id": "panache-ex",
+        "level": 1
+      },
+      {
+        "name": "Colpo critico con un’arma da mischia perforante leggera o a una mano",
+        "sourceName": "Critical Hit with a Light or One-Handed Piercing Melee Weapon",
+        "description": "Recupera eleganza confermando un critico con un’arma idonea contro un avversario valido.",
+        "sourceDescription": "Each time you confirm a critical hit with a light or one-handed piercing melee weapon, you regain 1 panache point. Confirming a critical hit on a helpless or unaware creature or a creature that has fewer Hit Dice than half your character level doesn't restore panache.",
+        "id": "critical-hit-with-a-light-or-one-handed-piercing-melee-weapon",
+        "level": 1
+      },
+      {
+        "name": "Colpo mortale con un’arma da mischia perforante leggera o a una mano",
+        "sourceName": "Killing Blow with a Light or One-Handed Piercing Melee Weapon",
+        "description": "Recupera eleganza mettendo fuori combattimento un avversario valido con un’arma idonea.",
+        "sourceDescription": "When you reduce a creature to 0 or fewer hit points with a light or one-handed piercing melee weapon attack while in combat, you regain 1 panache point. Destroying an unattended object, reducing a helpless or unaware creature to 0 or fewer hit points, or reducing a creature that has fewer Hit Dice than half your character level to 0 or fewer hit points doesn't restore any panache.",
+        "id": "killing-blow-with-a-light-or-one-handed-piercing-melee-weapon",
+        "level": 1
+      },
+      {
+        "name": "Gesta",
+        "sourceName": "Deeds",
+        "description": "Accede a tecniche speciali che richiedono o consumano punti della propria riserva.",
+        "sourceDescription": "Swashbucklers spend panache points to accomplish deeds. Most deeds grant you a momentary bonus or effect, but some provide longer-lasting effects. Some deeds remain in effect while you have at least 1 panache point, but do not require expending panache to be maintained. You can only perform deeds of your level or lower. Unless otherwise noted, a deed can be performed multiple successive times, as long as you have or spend the required number of panache points to perform the deed.",
+        "id": "deeds",
+        "level": 1
+      },
+      {
+        "name": "Accuratezza dello spadaccino (Str)",
+        "sourceName": "Swashbuckler Finesse (Ex)",
+        "description": "Usa la Destrezza per colpire con le armi perforanti da mischia ammesse.",
+        "sourceDescription": "You gain the benefits of the Weapon Finesse feat with light or one-handed piercing melee weapons. This ability counts as having the Weapon Finesse feat for purposes of meeting feat prerequisites. You can use your Charisma score in place of Intelligence as a prerequisite for combat feats.",
+        "id": "swashbuckler-finesse-ex",
+        "level": 1
+      },
+      {
+        "name": "Competenze in armi e armature",
+        "sourceName": "Weapon and Armor Proficiency",
+        "description": "La classe è competente con armi semplici, armi da guerra, armature leggere e brocchieri.",
+        "sourceDescription": "Proficient with simple weapons, martial weapons, light armor, Bucklers only.",
+        "id": "weapon-and-armor-proficiency",
+        "level": 1
+      },
+      {
+        "name": "Vita fortunata (Str)",
+        "sourceName": "Charmed Life (Ex)",
+        "description": "Può aggiungere il bonus di Carisma a un tiro salvezza un numero limitato di volte al giorno.",
+        "sourceDescription": "A swashbuckler gains a knack for getting out of trouble. Immediate action: Before attempting a saving throw, you can add your Charisma modifier to the result of the save. You must choose to do this before the roll is made.",
+        "id": "charmed-life-ex",
+        "level": 2
+      },
+      {
+        "name": "Agilità (Str)",
+        "sourceName": "Nimble (Ex)",
+        "description": "Riceve un bonus di schivare alla CA quando indossa un’armatura consentita.",
+        "sourceDescription": "You gain a +1 dodge bonus to AC while wearing light or no armor. Anything that causes you to lose your Dexterity bonus to AC also causes you to lose this dodge bonus.",
+        "id": "nimble-ex",
+        "level": 3
+      },
+      {
+        "name": "Talenti bonus",
+        "sourceName": "Bonus Feats",
+        "description": "Sceglie un talento di combattimento aggiuntivo.",
+        "sourceDescription": "You gain a bonus feat in addition to those gained from normal advancement. These bonus feats must be selected from those listed as combat feats. Swashbuckler levels are considered fighter levels for the purpose of meeting combat feat prerequisites. In addition, you can choose to learn a new bonus feat in place of a bonus feat you have already learned. In effect, you lose the bonus feat in exchange for the new one. The old feat cannot be one that was used as a prerequisite for another feat, prestige class, or other ability. You can only change one feat at any given level, and must choose whether or not to swap the feat at the time you gain a new bonus feat for the level.",
+        "id": "bonus-feats",
+        "level": 4
+      },
+      {
+        "name": "Addestramento nelle armi dello spadaccino (Str)",
+        "sourceName": "Swashbuckler Weapon Training (Ex)",
+        "description": "Migliora l’efficacia delle armi perforanti da mischia leggere o a una mano.",
+        "sourceDescription": "You gain a +1 bonus on attack and damage rolls with one-handed or light piercing melee weapons. While wielding such a weapon, you gain the benefit of the Improved Critical feat.",
+        "id": "swashbuckler-weapon-training-ex",
+        "level": 5
+      },
+      {
+        "name": "Padronanza delle armi dello spadaccino (Str)",
+        "sourceName": "Swashbuckler Weapon Mastery (Ex)",
+        "description": "Raggiunge la padronanza dei colpi critici con le armi della classe.",
+        "sourceDescription": "When you threaten a critical hit with a light or one-handed piercing melee weapon, that critical is automatically confirmed. Furthermore, the critical modifiers of such weapons increase by 1 (×&2 becomes ×&3, and so on).",
+        "id": "swashbuckler-weapon-mastery-ex",
+        "level": 20
+      }
+    ],
+    "archetypes": [
+      {
+        "name": "Amante infiltrato",
+        "sourceName": "Daring Infiltrator",
+        "description": "Non noto per i loro ingressi appariscenti o per essersi distinto in mezzo alla folla, un audace infiltrato usa furtività, travestimento e astuzia spietata per perseguire i suoi obiettivi. Alcuni di questi imbroglioni lavorano per minare le organizzazioni malvagie, mentre altri sono ladri o misteriosi assassini.",
+        "sourceDescription": "Not known for their flashy entrances or for standing out in a crowd, a daring infiltrator uses stealth, disguise, and ruthless guile to pursue her goals. Some of these swashbucklers work to undermine evil organizations, while others are master thieves or mysterious assassins.",
+        "id": "daring_infiltrator",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: dis, Furtività\n\nAbilità di classe rimosse: diplo, Perform, Professione",
+            "sourceDescription": "Additional class skills: dis, Stealth\n\nRemoved class skills: diplo, Perform, Profession",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un infiltrato audace ottiene le seguenti azioni.",
+            "sourceDescription": "A daring infiltrator gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Linguaggio rapido (Str)",
+            "sourceName": "Quick-Tongued (Ex)",
+            "description": "Un infiltratore audace ottiene un bonus +1 sulle prove di Raggirare.\n\nLivello 6: Questo bonus diventa +2.\n\nLivello 10: Questo bonus aumenta a +3.\n\nLivello 14: Questo bonus diventa +4.\n\nLivello 18: Questo bonus aumenta a +5.",
+            "sourceDescription": "A daring infiltrator gains a +1 bonus on Bluff checks.\n\nLevel 6: This bonus becomes +2.\n\nLevel 10: This bonus increases to +3.\n\nLevel 14: This bonus becomes +4.\n\nLevel 18: This bonus increases to +5.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Charmed life",
+                "name": "Vita fortunata",
+                "featureId": "charmed-life-ex"
+              }
+            ]
+          },
+          {
+            "name": "Esperienza Clandestina (Str)",
+            "sourceName": "Clandestine Expertise (Ex)",
+            "description": "Un infiltrato audace con almeno 1 punto di panache guadagna un bonus +2 sulle prove di Camuffare e Furtività.\n\nInoltre, a patto che abbia almeno 1 punto di panache, quando aiuta con successo un altro con una prova di Camuffare o Furtività, concede al soggetto un bonus di +4 sul controllo delle abilità invece del normale +2.",
+            "sourceDescription": "A daring infiltrator with at least 1 panache point gains a +2 bonus on Disguise and Stealth checks.\n\nAlso, as long as she has at least 1 panache point, when she successfully aids another with a Disguise or Stealth check, she grants the subject a +4 bonus on the skill check instead of the normal +2.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler initiative",
+                "name": "Swashbuckler iniziativa"
+              }
+            ]
+          },
+          {
+            "name": "Il silenzio è d'oro (Str)",
+            "sourceName": "Silence Is Golden (Ex)",
+            "description": "Quando un infiltrato audace con almeno 1 punto di panach riesce a una prova di manovra in combattimento di viaggio o di lotta, il bersaglio viene reso muto per 1 round. Per ogni 5 per cui il risultato della prova di manovra in combattimento supera la DMC dell'avversario, il bersaglio rimane muto per un round aggiuntivo.\n\nUna creatura muta non può parlare, usare effetti linguistici o componenti verbali, o usare parole di comando.",
+            "sourceDescription": "When a daring infiltrator with at least 1 panache point succeeds at a trip or grapple combat maneuver check, the target is rendered mute for 1 round. For every 5 by which the result of the combat maneuver check exceeds the opponent's CMD, the target remains mute for an additional round.\n\nA mute creature cannot speak, use language-dependent effects or verbal components, or use command words.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Talenti bonus",
+            "sourceName": "Bonus Feats",
+            "description": "Oltre ai talenti di combattimento, i talenti bonus di un audace infiltrato al 4 °, 8 °, 12 °, 16 ° e 20° livello possono provenire dalla seguente lista: Allarme, Antagonize, Cosmopolitan, Deceitful, Deft Hands, Disarmante Threat Deed, Persuasive, Prodigy e Skill Focus.",
+            "sourceDescription": "In addition to combat feats, a daring infiltrator's bonus feats at 4th, 8th, 12th, 16th, and 20th level can come from the following list: Alertness, Antagonize, Cosmopolitan, Deceitful, Deft Hands, Disarming Threat Deed, Persuasive, Prodigy, and Skill Focus.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Bonus feats",
+                "name": "Talenti bonus",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Autorevole Bluff (Str)",
+            "sourceName": "Authoritative Bluff (Ex)",
+            "description": "Un infiltrato audace può spendere 1 punto di panache per rifare una prova di Raggirare dopo che il rotolo è stato fatto ma prima che i risultati siano rivelati. Deve prendere il risultato del secondo rotolo, anche se è più basso.\n\nInoltre, un infiltrato audace con almeno 1 punto di panache guadagna un bonus di +5 sulle prove di Raggirare per fingere di essere superiore di qualcuno (socialmente o nell'esercito). Se riesce al controllo, il bersaglio obbedisce a tutti gli ordini ragionevoli che dà come farebbe con quelli di un reale superiore nella situazione.",
+            "sourceDescription": "A daring infiltrator can spend 1 panache point to reroll a Bluff check after the roll is made but before the results are revealed. She must take the result of the second roll, even if it is lower.\n\nAdditionally, a daring infiltrator with at least 1 panache point gains a +5 bonus on Bluff checks to pretend to be someone's superior (socially or in the military). If she succeeds at the check, the target obeys any reasonable orders she gives as it would those of an actual superior in the situation.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Campione delle frecce",
+        "sourceName": "Arrow Champion",
+        "description": "Mentre lo stile agile di combattimento del swashbuckler è ugualmente adatto per gli ambienti urbani e la natura selvaggia, l'arco e la freccia sono una risorsa indispensabile in aree aperte e terreni difficili dove il lavoro a piedi fantasia non è sufficiente per chiudere la distanza o schivare le frecce del nemico.",
+        "sourceDescription": "While the swashbuckler's agile style of combat is equally suited to urban settings and wilderness, the bow and arrow is an indispensable asset in open areas and harsh terrain where fancy footwork isn't enough to close the distance or dodge the enemy's arrows.",
+        "id": "arrow_champion",
+        "sources": [
+          "Ultimate Wilderness"
+        ],
+        "features": [
+          {
+            "name": "Panache del Campione Freccia (Str)",
+            "sourceName": "Arrow Champion's Panache (Ex)",
+            "description": "Un campione di frecce riacquista il panico quando fa un colpo mortale con un'arma da mischia leggera o con una mano sola o un arco (un arco lungo, un arco corto, un arco lungo composito o un arco corto composito).",
+            "sourceDescription": "An arrow champion regains panache when she makes a killing blow with a light or one-handed piercing melee weapon or a bow (a longbow, shortbow, composite longbow, or composite shortbow).",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Panache",
+                "name": "Eleganza",
+                "featureId": "panache-ex"
+              }
+            ]
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un campione di frecce ottiene le seguenti azioni.",
+            "sourceDescription": "An arrow champion gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Ritorsione (Str)",
+            "sourceName": "Retaliation (Ex)",
+            "description": "Quando un nemico colpisce il campione di frecce con un attacco, può spendere 1 punto di panache per effettuare un attacco di rappresaglia di opportunità contro quel nemico. Se l'attacco scatenante è un attacco a corpo, può rispondere con un attacco a corpo usando un'arma da corpo a corpo leggera o con una mano, a condizione che la creatura sia alla sua portata. Se l'attacco innescante è un attacco a distanza, può rispondere con un attacco a distanza utilizzando un'arma da corpo a corpo, a mano, a condizione che la creatura sia a terra.\n\nIl costo di questo atto non può essere ridotto da alcuna capacità o effetto che riduce il numero di punti di panache un costo di azione.",
+            "sourceDescription": "When a foe hits the arrow champion with an attack, she can spend 1 panache point to make a retaliatory attack of opportunity against that foe. If the triggering attack is a melee attack, she can retaliate with a melee attack using a light or one-handed piercing melee weapon, provided the creature is within her reach. If the triggering attack is a ranged attack, she can retaliate with a ranged attack using a bow, provided that the creature is within 30 feet of her.\n\nThis deed's cost cannot be reduced by any ability or effect that reduces the number of panache points a deed costs.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Opportune parry and riposte",
+                "name": "Parry e riposte opportuni"
+              }
+            ]
+          },
+          {
+            "name": "Obiettivo preciso (Str)",
+            "sourceName": "Precise Aim (Ex)",
+            "description": "Quando attacca con un'arma da mischia leggera o con una mano, un campione di frecce può aggiungere il suo livello di swashbuckler al danno che infligge, come azione di colpo precisa del swashbuckler. Può anche aggiungere un quarto del suo livello di swashbuckler al danno inflitto quando attacca con un arco, ma il bersaglio deve essere entro 30 piedi da lei.\n\nAzione veloce: un campione di frecce può spendere 1 punto di panache per aumentare la gamma dell'effetto all'incremento del primo intervallo del suo arco. A differenza di un normale swashbuckler, un campione di frecce non può spendere panache per raddoppiare il danno extra.",
+            "sourceDescription": "When attacking with a light or one-handed piercing melee weapon, an arrow champion can add her swashbuckler level to the damage she deals, as the swashbuckler's precise strike deed. She can also add one-quarter of her swashbuckler level to the damage dealt when attacking with a bow, but the target must be within 30 feet of her.\n\nSwift action: An arrow champion can spend 1 panache point to increase the range of the effect to her bow's first range increment. Unlike a normal swashbuckler, an arrow champion cannot spend panache to double the extra damage.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Precise strike",
+                "name": "Sciopero preciso"
+              }
+            ]
+          },
+          {
+            "name": "Interruttore rapido (Str)",
+            "sourceName": "Swift Switch (Ex)",
+            "description": "Mentre il campione di frecce ha almeno 1 punto di panach, può sheathe o disegnare una luce senza nascondiglio o un'arma da mischia piercing con una mano o un arco come azione veloce senza provocare attacchi di opportunità. Se il campione di frecce spende 1 punto di panach, può eseguire entrambe le azioni come azione immediata.\n\nInoltre, se ha l'impresa Quick Draw e una delle sue mani è libera, può sguainare un'arma e disegnare un'arma senza nascondiglio come parte della stessa azione veloce, a condizione che una delle armi sia un arco e l'altra sia un'arma da mischia leggera o con una mano. Se spende 1 punto di panach, può eseguire l'interruttore come azione immediata.",
+            "sourceDescription": "While the arrow champion has at least 1 panache point, she can sheathe or draw an unhidden light or one-handed piercing melee weapon or a bow as a swift action without provoking attacks of opportunity. If the arrow champion spends 1 panache point, she can perform either action as an immediate action.\n\nIn addition, if she has the Quick Draw feat and one of her hands is free, she can sheathe a weapon and draw an unhidden weapon as part of the same swift action, provided that one of the weapons is a bow and the other is a light or one-handed piercing melee weapon. If she spends 1 panache point, she can perform the switch as an immediate action.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler initiative",
+                "name": "Swashbuckler iniziativa"
+              }
+            ]
+          },
+          {
+            "name": "Armi Versatilità (Str)",
+            "sourceName": "Weapon Versatility (Ex)",
+            "description": "Un campione di frecce impara a usare trucchi basati sulla precisione con la stessa precisione con il suo arco come con le sue armi da mischia.\n\nA condizione che il suo livello di swashbuckler sia abbastanza alto, può usare la ferita sanguinante, la pugnalata mortale, il minaccioso gioco di spada, la spinta perfetta, la pugnalata sbalorditiva e le azioni di attacco mirate quando attacca con un arco, purché il suo bersaglio sia entro 30 piedi.\n\nSe spende un punto di panache per aumentare la gamma della sua precisa capacità di mira, anche la gamma aumentata si applica a questa capacità.",
+            "sourceDescription": "An arrow champion learns to use precision-based tricks just as accurately with her bow as with her melee weapons.\n\nProvided that her swashbuckler level is high enough, she can use the bleeding wound, deadly stab, menacing swordplay, perfect thrust, stunning stab, and targeted strike deeds when attacking with a bow, so long as her target is within 30 feet.\n\nIf she spends a panache point to increase the range of her precise aim ability, the increased range applies to this ability as well.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler weapon training",
+                "name": "Addestramento nelle armi dello spadaccino",
+                "featureId": "swashbuckler-weapon-training-ex"
+              }
+            ]
+          },
+          {
+            "name": "Il segno di Archer (Str)",
+            "sourceName": "Archer's Feint (Ex)",
+            "description": "Quando il campione di frecce colpisce un nemico entro 30 piedi con un attacco di prua, può rinunciare al danno e invece tentare una prova di Raggirare per fingere contro quel nemico come un'azione veloce. In caso di successo, oltre ai normali benefici di fingere, raddoppia il danno extra da obiettivo preciso al suo prossimo attacco in mischia prima della fine del suo prossimo turno.",
+            "sourceDescription": "When the arrow champion hits a foe within 30 feet with a bow attack, she can forgo the damage and instead attempt a Bluff check to feint against that foe as a swift action. If successful, in addition to the normal benefits of feinting, she doubles the extra damage from precise aim on her next melee attack before the end of her next turn.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Superior feint",
+                "name": "Pittura superiore"
+              }
+            ]
+          },
+          {
+            "name": "Padronanza versatile delle armi (Str)",
+            "sourceName": "Versatile Weapon Mastery (Ex)",
+            "description": "Un campione di frecce ottiene i benefici della padronanza dell'arma swashbuckler quando si utilizza un'arma da mischia leggera o con una mano sola o un arco.",
+            "sourceDescription": "An arrow champion gains the benefits of swashbuckler weapon mastery when using a light or one-handed piercing melee weapon or a bow.",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Swashbuckler weapon mastery",
+                "name": "Padronanza delle armi dello spadaccino",
+                "featureId": "swashbuckler-weapon-mastery-ex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Azatariel",
+        "sourceName": "Azatariel",
+        "description": "Gli azatariel sono i campioni dell'Elysium, dedicati a diffondere la sua imprevedibile capricciosa e capricciosa bontà sui piani. Irreprimibili e felici-golucky anche di fronte al diavolo più tirannico, gli azatariels 'combattenti di nemici di paura prendono il loro nome dalle azatares che emulano. In battaglia, azatariels esultano in balzare tra i loro nemici, incura di combattimento.",
+        "sourceDescription": "Azatariels are the champions of Elysium, dedicated to spreading its unpredictable whimsy and capricious goodness across the planes. Irrepressible and happy-golucky even in the face of the most tyrannical devil, azatariels take their name from the azatas that they emulate. In battle, azatariels exult in darting among their foes, heedless of danger. Mastery of combat's chaos allows azatariels to turn enemies' strikes against each other, while supernatural good fortune protects them from dire afflictions. When allies falter with fear or suffer the effects of dark magic, a compassionate gesture from an azatariel cures their ills and spurs them onward.",
+        "id": "azatariel",
+        "sources": [
+          "Planar Adventures"
+        ],
+        "features": [
+          {
+            "name": "Allineamento",
+            "sourceName": "Alignment",
+            "description": "Un azatariel deve essere caotico buono. Se un azatariel cambia allineamento, perde tutte le abilità concesse da questo archetipo fino a quando il suo allineamento ritorna al caotico bene.",
+            "sourceDescription": "An azatariel must be chaotic good. If an azatariel changes alignment, she loses all abilities granted by this archetype until her alignment returns to chaotic good.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un azatariel ottiene le seguenti azioni.",
+            "sourceDescription": "An azatariel gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Affezione di Elysium (Sop)",
+            "sourceName": "Affection of Elysium (Su)",
+            "description": "L'affetto di un azatariel allevia le afflizioni nocive.\n\nLivello 4: Un azatariel seleziona una misericordia da quelli a disposizione di un paladino il cui livello di classe è uguale al suo livello di swashbuckler. Può mostrare il suo affetto a una creatura disposta e adiacente come azione standard per applicare gli effetti di queste misericordie alla creatura bersaglio, trattando il suo livello di swashbuckler come il suo livello di paladin.\n\nUsi: modificatore di Carisma + metà dei suoi tempi di livello swashbuckler / giorno\n\nLivello 8: Seleziona una seconda misericordia.\n\nLivello 12: Seleziona una terza misericordia.\n\nLivello 16: Seleziona una quarta misericordia.\n\nLivello 20: Seleziona una 5a misericordia.",
+            "sourceDescription": "An azatariel's affection relieves harmful afflictions.\n\nLevel 4: An azatariel selects a mercy from those available to a paladin whose class level is equal to her swashbuckler level. She can show her affection to a willing, adjacent creature as a standard action to apply the effects of these mercies to the targeted creature, treating her swashbuckler level as her paladin level.\n\nUses: Charisma modifier + one-half of her swashbuckler level times/day\n\nLevel 8: She selects a 2nd mercy.\n\nLevel 12: She selects a 3rd mercy.\n\nLevel 16: She selects a 4th mercy.\n\nLevel 20: She selects a 5th mercy.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feats",
+                "name": "Talenti bonus",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Convinzione elisiana (Sop)",
+            "sourceName": "Elysian Conviction (Su)",
+            "description": "Mentre ha almeno 1 punto di panache, un azatariel aggiunge il suo bonus Carisma ai suoi tiri salvezza contro gli effetti che influenzano la mente.",
+            "sourceDescription": "While she has at least 1 panache point, an azatariel adds her Charisma bonus to her saving throws against mind-affecting effects.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Charmed life",
+                "name": "Vita fortunata",
+                "featureId": "charmed-life-ex"
+              }
+            ]
+          },
+          {
+            "name": "La velocità di Bralani (Str)",
+            "sourceName": "Bralani's Swiftness (Ex)",
+            "description": "Mentre l'azatariel ha almeno 1 punto di mal di schiena, ignora le penalità di movimento da terreni difficili.",
+            "sourceDescription": "While the azatariel has at least 1 point of panache, she ignores movement penalties from difficult terrain.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Riposte (Str)",
+            "sourceName": "Whimsical Riposte (Ex)",
+            "description": "L'azatariel aggiunge il suo modificatore di Carisma per i tiri per colpire e per i danni fatti con armi penetranti leggere o con una mano come parte del suo opportuno atto di parry e ricorsivo (anche durante il riposting). Inoltre, ogni volta che l'azatariel controlla con successo l'attacco di un avversario, invece di ripubblicarlo può reindirizzare quell'attacco a un altro bersaglio come azione immediata. Il nuovo bersaglio deve essere alla portata dell'attaccante e il successo utilizza l'attacco originale.",
+            "sourceDescription": "The azatariel adds her Charisma modifier to attack and damage rolls made with light or one-handed piercing weapons as part of her opportune parry and riposte deed (including when riposting). In addition, whenever the azatariel successfully parries an opponent's attack, instead of riposting she can redirect that attack to another target as an immediate action. The new target must be within the attacker's reach, and the attacker uses the original attack roll to determine the attack's success.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Precise strike",
+                "name": "Sciopero preciso"
+              }
+            ]
+          },
+          {
+            "name": "Danza di Battaglia (Str)",
+            "sourceName": "Battle Dance (Ex)",
+            "description": "La velocità di base di un azatariel aumenta di 10 piedi. Questo è un bonus di potenziamento.\n\nUn azatariel in armatura media o pesante o che trasporta un carico medio o pesante perde questa velocità extra.\n\nLivello 7: Il bonus di potenziamento diventa +20.\n\nLivello 11: il bonus di potenziamento aumenta a +30.\n\nLivello 15: il bonus di potenziamento diventa +40.\n\nLivello 19: Il bonus di potenziamento aumenta a +50.",
+            "sourceDescription": "An azatariel's base speed increases by 10 feet. This is an enhancement bonus.\n\nAn azatariel in medium or heavy armor or carrying a medium or heavy load loses this extra speed.\n\nLevel 7: The enhancement bonus becomes +20.\n\nLevel 11: The enhancement bonus increases to +30.\n\nLevel 15: The enhancement bonus becomes +40.\n\nLevel 19: The enhancement bonus increases to +50.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Nimble",
+                "name": "Agilità",
+                "featureId": "nimble-ex"
+              }
+            ]
+          },
+          {
+            "name": "La direzione sbagliata di Lillend (Str)",
+            "sourceName": "Lillend's Misdirection (Ex)",
+            "description": "Azione immediata: Quando un nemico che fiancheggia l'azatariel la manca con un attacco in mischia, l'azatariel può spendere 2 punti per tentare una prova di manovra in combattimento di riposizionamento contro il nemico attaccante. Se riesce alla prova di manovra in combattimento, lei e il nemico attaccante si scambiano posizioni, e il tiro per colpire in mischia che ha mancato l'azatariel invece colpisce l'avversario di fianco che non ha effettuato l'attacco, usando lo stesso risultato dell'attacco (incluso il tiro).",
+            "sourceDescription": "Immediate action: When a foe flanking the azatariel misses her with a melee attack, the azatariel can spend 2 panache points to attempt a reposition combat maneuver check against the attacking foe. If she succeeds at the combat maneuver check, she and the attacking foe switch positions, and the melee attack roll that missed the azatariel instead targets the flanking opponent that did not make the attack, using the same attack roll result (including the bonus gained from flanking).",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Targeted strike",
+                "name": "Sciopero mirato"
+              }
+            ]
+          },
+          {
+            "name": "Attacco di Ghaele (Str)",
+            "sourceName": "Ghaele's Assault (Ex)",
+            "description": "L'azatariel può spendere 2 punti di panache durante la ricarica. Se lo fa, la penalità CA per la carica cambia a -4 e può effettuare un attacco completo alla fine della sua carica.",
+            "sourceDescription": "The azatariel can spend 2 panache points when charging. If she does, the AC penalty for charging changes to -4 and she can make a full attack at the end of her charge.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Corsair",
+        "sourceName": "Shackles Corsair",
+        "description": "Anche se non ci vuole molto di più di una nave e un equipaggio nelle Shackles per diventare un pirata, i corsari Shackles sono una razza più raffinata di freebooter. Il fascino e lo stile di disbonair di un corsaro di Shackles la rendono una celebrità paradossale anche tra le nazioni di cui saccheggia le navi.",
+        "sourceDescription": "While it doesn't take much more than a ship and a crew in the Shackles to become a pirate, Shackles corsairs are a finer breed of freebooter. A Shackles corsair's debonair charm and style make her a paradoxical celebrity even among the nations whose ships she plunders.",
+        "id": "shackles_corsair",
+        "sources": [
+          "Advanced Class Origins"
+        ],
+        "features": [
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un corsero di Shackles ottiene le seguenti azioni.",
+            "sourceDescription": "A Shackles corsair gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Occhi di Abendego (Str)",
+            "sourceName": "Eyes of Abendego (Ex)",
+            "description": "Ogni vero capitano Shackles sogna di vincere la Regata del Capitano Libero, e i saggi iniziano ad allenarsi per ottenerla presto.\n\nLivello 3: Ogni volta che ha almeno 1 punto di panache, un corsetto di Shackles può vedere tre volte più normale nella nebbia non magica. Nella nebbia magica, può vedere normalmente per 10 piedi; dopo di che, creature e oggetti hanno occultamento parziale per i prossimi 10 piedi e occultamento totale dopo.",
+            "sourceDescription": "Every true Shackles captain dreams of winning the Free Captain's Regatta, and the wise begin training for it early.\n\nLevel 3: Whenever she has at least 1 panache point, a Shackles corsair can see three times as far as normal in nonmagical fog. In magical fog, she can see normally for 10 feet; after that, creatures and objects have partial concealment for the next 10 feet and total concealment thereafter.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler initiative",
+                "name": "Swashbuckler iniziativa"
+              }
+            ]
+          },
+          {
+            "name": "Swagger (Str)",
+            "sourceName": "Swagger (Ex)",
+            "description": "La spavalderia fiduciosa di un corsaro di Shackles snerva i suoi nemici e ispira il suo equipaggio.\n\nGuadagna un bonus +1 sulle prove di Intimidire, e i controlli CD of Intimidire effettuati contro di lei aumentano di 1. Lei e i suoi alleati ottengono un bonus morale +1 sulle prove di Professione (sailor).\n\nLivello 7: Inoltre, se riesce a un tiro salvezza contro l'attacco o l'abilità di un avversario mentre usa la vita incantata su quel salvataggio, può tentare una prova di Intimidire per demoralizzare quell'avversario senza usare un'azione.\n\nLivello 7: Questi bonus diventano +2 e la sua CD Intimidato ora aumenta di 2. Inoltre, se riesce a un tiro salvezza contro l'attacco o l'abilità di un avversario mentre usa la vita incantata su quel salvataggio, può tentare una prova di Intimidire per demoralizzare quell'avversario senza usare un'azione.\n\nLivello 11: Questi bonus diventano +3 e la sua CD Intimidata ora aumenta di 3.\n\nLivello 15: Questi bonus diventano +4 e la sua CD Intimidato ora aumenta di 4.\n\nLivello 19: Questi bonus diventano +5 e la sua CD Intimidato ora aumenta di 5.",
+            "sourceDescription": "A Shackles corsair's confident swagger unnerves her foes and inspires her crew.\n\nShe gains a +1 bonus on Intimidate checks, and the DC of Intimidate checks made against her increases by 1. She and her allies gain a +1 morale bonus on Profession (sailor) checks.\n\nLevel 7: In addition, if she succeeds at a saving throw against an opponent's attack or ability while using charmed life on that save, she can attempt an Intimidate check to demoralize that opponent without using an action.\n\nLevel 7: These bonuses become +2 and her Intimidate DC now increases by 2. In addition, if she succeeds at a saving throw against an opponent's attack or ability while using charmed life on that save, she can attempt an Intimidate check to demoralize that opponent without using an action.\n\nLevel 11: These bonuses become +3 and her Intimidate DC now increases by 3.\n\nLevel 15: These bonuses become +4 and her Intimidate DC now increases by 4.\n\nLevel 19: These bonuses become +5 and her Intimidate DC now increases by 5.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Nimble",
+                "name": "Agilità",
+                "featureId": "nimble-ex"
+              }
+            ]
+          },
+          {
+            "name": "Complotto (Str)",
+            "sourceName": "Plunder (Ex)",
+            "description": "Un corsetto di Shackles sa che non ha sempre bisogno di vincere la lotta - ha solo bisogno di ottenere ciò per cui è venuta.\n\nAzione a tutto tondo: può effettuare un singolo attacco con un'arma da mischia leggera o con una sola mano che penetra contro un nemico che viene scosso o negato il suo bonus di Destrezza all'CA. Se l'attacco colpisce, il corsetto di Shackles pilfers anche un piccolo, oggetto sciolto dal suo bersaglio come se fosse riuscito a una prova di manovra in combattimento o rubare. Non ha bisogno di tentare una prova di Rapidità di Mano, ma lei è un bersaglio inconsa e il bersaglio è così, come se ha successo.",
+            "sourceDescription": "A Shackles corsair knows she doesn't always need to win the fight - she just needs to get what she came for.\n\nFull-round action: She can make a single attack with a light or one-handed piercing melee weapon against a foe that is either shaken or denied its Dexterity bonus to AC. If the attack hits, the Shackles corsair also pilfers a small, loose item from her target as if she had succeeded at a Sleight of Hand or steal combat maneuver check. She doesn't need to attempt a Sleight of Hand check, but if she does so and surpasses the target's opposed Perception check, the target is unaware that the item is stolen.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Targeted strike",
+                "name": "Sciopero mirato"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Corsore",
+        "sourceName": "Courser",
+        "description": "Molti tengus ancora tengono un po' di amarezza per la loro mancanza di ali, e mentre un piccolo numero coltiva abbastanza magia in se stessi per ricordare il dono del volo, quei tengu abitanti delle più grandi città di Golarion hanno raffinato il loro modo di volare. I corsisti si muovono con grazia e facilità, correndo attraverso i tetti, facendo precipitare i muri e liberando vaste lacune tra gli edifici. Questi temerari si scontrano per il territorio e derubano nemici di gran lunga superiori, confidando nella loro incredibile velocità e nella loro sicurezza.",
+        "sourceDescription": "Many tengus still hold some bitterness at their lack of wings, and while a small number cultivate enough magic in themselves to recall the gift of flight, those tengu denizens of Golarion's greatest cities have refined their own way to fly. Coursers move with grace and ease, racing across rooftops, dashing up walls, and clearing vast gaps between buildings. These daredevils clash for territory and rob vastly superior enemies, trusting in their incredible speed and mobility to keep them safe rather than resorting to swordplay.",
+        "id": "courser",
+        "sources": [
+          "Blood of the Beast"
+        ],
+        "features": [
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un corso ottiene le seguenti azioni.",
+            "sourceDescription": "A courser gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Rapido bersaglio (Str)",
+            "sourceName": "Swift Target (Ex)",
+            "description": "Il corsor ottiene Dodge come un talento bonus anche se non soddisfa i prerequisiti.\n\nFinché ha almeno 1 punto di panache e indossa un'armatura leggera o nessuna armatura, la sua velocità di base aumenta di 5 piedi.",
+            "sourceDescription": "The courser gains Dodge as a bonus feat even if she does not meet the prerequisites.\n\nAs long as she has at least 1 panache point and is wearing light armor or no armor, her base speed increases by 5 feet.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Opportune parry and riposte",
+                "name": "Parry e riposte opportuni"
+              }
+            ]
+          },
+          {
+            "name": "Piedini ammuffiti (Str)",
+            "sourceName": "Nimble Toes (Ex)",
+            "description": "Il bonus CA guadagnato dalla privilegio di classe agile aumenta di 1 finché il corsore si muove di almeno 20 piedi durante il suo turno, anche se è ridotto di 1 se non si muove di almeno 10 piedi al suo turno. Questi modificatori durano fino all'inizio del prossimo turno del corso.",
+            "sourceDescription": "The AC bonus gained from the nimble class feature increases by 1 as long as the courser moves at least 20 feet during her turn, though it is reduced by 1 if she does not move at least 10 feet on her turn. These modifiers last until the beginning of the courser's next turn.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Nimble",
+                "name": "Agilità",
+                "featureId": "nimble-ex"
+              }
+            ]
+          },
+          {
+            "name": "Scappare (Str)",
+            "sourceName": "Wall Run (Ex)",
+            "description": "Il corsore può correre orizzontalmente su superfici verticali per 1 round spendendo 1 punto di panache. Può eseguire questo atto solo indossando armature leggere o senza armature, e deve terminare il suo movimento per il round su terreno solido o altrimenti cadere incline.\n\nIl corso può utilizzare questo atto per eseguire direttamente su superfici verticali pure, ma ogni 5 piedi in su conta come 10 piedi di movimento.",
+            "sourceDescription": "The courser can run horizontally across vertical surfaces for 1 round by spending 1 panache point. She can perform this deed only while wearing light armor or no armor, and she must end her movement for the round on solid ground or else fall prone.\n\nThe courser can use this deed to run straight up vertical surfaces as well, but every 5 feet up counts as 10 feet of movement.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Confondimento del bersaglio (Str)",
+            "sourceName": "Confounding Target (Ex)",
+            "description": "Il corso ottiene Spring Attack come un talento bonus anche se non soddisfa i prerequisiti.\n\nFinché ha almeno 1 punto di panache e indossa un'armatura leggera o nessuna armatura, la sua velocità di base aumenta di 10 piedi piuttosto che di 5 piedi.",
+            "sourceDescription": "The courser gains Spring Attack as a bonus feat even if she does not meet the prerequisites.\n\nAs long as she has at least 1 panache point and is wearing light armor or no armor, her base speed increases by 10 feet rather than 5 feet.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "4th-level bonus feat",
+                "name": "4° livello bonus feat"
+              }
+            ]
+          },
+          {
+            "name": "Impossible Leap (Str)",
+            "sourceName": "Impossible Leap (Ex)",
+            "description": "Finché il corso ha almeno 1 punto di panache e indossa un'armatura leggera o nessuna armatura, aggiunge il suo livello di swashbuckler su tutte le prove di Acrobazia per saltare.\n\nAzione immediata: può spendere 1 punto di panache per saltare 10 piedi nella direzione della sua scelta. Questa capacità può essere utilizzata per estendere un altro salto o cambiare direzione a metà salto. Se usato in risposta a un attacco, questo atto funziona come l'atto di panache schivante, ma consente al corsore di muoversi 10 piedi.",
+            "sourceDescription": "As long as the courser has at least 1 panache point and is wearing light armor or no armor, she adds her swashbuckler level on all Acrobatics checks to jump.\n\nImmediate action: She can spend 1 panache point to jump 10 feet in the direction of her choice. This ability can be used to extend another jump or change direction mid-jump. If used in response to an attack, this deed functions as the dodging panache deed, but it allows the courser to move 10 feet.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Superior feint",
+                "name": "Pittura superiore"
+              }
+            ]
+          },
+          {
+            "name": "Attacchi veloci (Str)",
+            "sourceName": "Swift Strikes (Ex)",
+            "description": "Il corsore può spendere 1 punto di panache per colpire due creature separate quando usa l'impresa di attacco di primavera. Tira l'attacco una volta e confronta il risultato con la Classe Armatura di ciascun bersaglio separatamente. Ulteriori danni, come ad esempio da un colpo critico o da una proprietà dell'arma, si applica solo al primo bersaglio colpito. Il suo movimento provoca ancora attacchi di opportunità normalmente da qualsiasi creatura che non attacca.",
+            "sourceDescription": "The courser can spend 1 panache point to target two separate creatures when she uses the Spring Attack feat. She rolls the attack once and compares the result to each target's Armor Class separately. Additional damage, such as from a critical hit or weapon property, applies to only the first target struck. Her movement still provokes attacks of opportunity normally from any creature she doesn't attack.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ladro di Dashing",
+        "sourceName": "Dashing Thief",
+        "description": "Il ladro da corsa si affida a un rapido gioco di spade, un fascino abbagliante e un coraggio vivace per commettere atti audaci di furto. Un altro ladro potrebbe irrompere nella casa di un nobile di notte, senza lasciare nessuno il più saggio, ma il ladro da corsa oscilla attraverso una finestra, incanta la serva del nobile nel consegnare i gioielli, e poi duella la sua via d'uscita. Consiglio dei ladri spesso coinvolge almeno un ladro da corsa, mentre la loro attenzione da corsa può essere numerosi. - Sì.",
+        "sourceDescription": "The dashing thief relies on swift swordplay, dazzling charm, and spirited courage to commit audacious acts of thievery. Another thief might break into a noble's house by night, leaving none the wiser, but the dashing thief swings in through a window, charms the noble's servant into handing over the jewelry, and then duels her way out. Council of Thieves heists often involve at least one dashing thief, as their attention-grabbing antics can provide a distraction for subtler agents, and their combat skills can be vital in tight spots. The majority of the Council's dashing thieves are personally trained by Sabriune Misraria - between her renounced family's lust-fueled intrigues and their numerous enslaved succubi, the drow heretic has numerous sources for the tricks and stunts she teaches her agents.",
+        "id": "dashing_thief",
+        "sources": [
+          "Adventurer's Guide"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Disattiva dispositivo\n\nAbilità della classe rimosse: Fly, Ride",
+            "sourceDescription": "Additional class skills: Disable Device\n\nRemoved class skills: Fly, Ride",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Ladro di Bold (Str)",
+            "sourceName": "Bold Thief (Ex)",
+            "description": "Un ladro che si precipita soddisfa gli obiettivi larcenous del Consiglio con stile.\n\nLe sue azioni di derring-do e swashbuckler si applicano a Disable Device e Sleight of Hand, ma non a Fly and Ride.",
+            "sourceDescription": "A dashing thief fulfills the Council's larcenous goals with style.\n\nHer derring-do and swashbuckler's edge deeds apply to Disable Device and Sleight of Hand, but not to Fly and Ride.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Derring-do, swashbuckler's edge",
+                "name": "Derring-do, bordo di swashbuckler"
+              }
+            ]
+          },
+          {
+            "name": "La fiducia del ladro (Str)",
+            "sourceName": "Thief's Confidence (Ex)",
+            "description": "Il panache di un ladro è alimentato da atti audaci di furto.\n\nOgni volta che un ladro che si lancia usa la manovra di combattimento per rubare un oggetto del valore di almeno 100 gp × il suo livello di classe da un avversario, riguadagna 1 punto di mal di schiena. Non può recuperare il mal di schiena in questo modo da un determinato avversario più di una volta al giorno.",
+            "sourceDescription": "A dashing thief's panache is fueled by bold acts of thievery.\n\nWhenever a dashing thief uses the steal combat maneuver to steal an object worth at least 100 gp × her class level from an opponent, she regains 1 panache point. She cannot regain panache in this way from a given opponent more than once per day.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Panache",
+                "name": "Eleganza",
+                "featureId": "panache-ex"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Regain panache from a killing blow",
+                "name": "Riprendi panache da un colpo di morte"
+              }
+            ]
+          },
+          {
+            "name": "Doti da ladro",
+            "sourceName": "Rogue Talents",
+            "description": "La formazione del Consiglio offre a un ladro in fuga numerose opportunità di imparare segreti commerciali da altri furfanti.\n\nLivello 4: Un ladro che si precipita ottiene un talento canaglia, trattando il suo livello di classe come il suo livello canaglia quando determina i benefici dei talenti.\n\nLivello 12: Il ladro può ora scegliere tra talenti avanzati.\n\nLivello 8: guadagna il suo secondo tale talento.\n\nLivello 12: guadagna il suo terzo tale talento. Il ladro da corsa ora può scegliere tra talenti canaglia avanzati, troppo.\n\nLivello 16: guadagna il suo quarto tale talento.\n\nLivello 20: guadagna il suo quinto tale talento.",
+            "sourceDescription": "Council training grants a dashing thief numerous opportunities to learn trade secrets from fellow scoundrels.\n\nLevel 4: A dashing thief gains a rogue talent, treating her class level as her rogue level when determining the talents' benefits.\n\nLevel 12: The dashing thief can now choose from advanced rogue talents, too.\n\nLevel 8: She gains her 2nd such talent.\n\nLevel 12: She gains her 3rd such talent. The dashing thief can now choose from advanced rogue talents, too.\n\nLevel 16: She gains her 4th such talent.\n\nLevel 20: She gains her 5th such talent.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feats",
+                "name": "Talenti bonus",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Dazing Charm Deed (Str)",
+            "sourceName": "Dazing Charm Deed (Ex)",
+            "description": "Un ladro trascina i nemici con la sua forza, scioccandoli in sottomissione abbastanza a lungo da correre oltre o mettere in scena una fuga.\n\nAzione gratuita: quando finge con successo contro un nemico, può spendere 1 punto di panache per tirare il nemico in un bacio veloce (o gesto simile). Il bersaglio è stordito per 1 round a meno che non riesca a salvare un Will (CD = 10 + metà del livello di classe del ladro da corsa + il suo modificatore di Charisma). Una creatura stordita in questo modo è immune al fascino abbagliante del ladro per 24 ore.\n\nIn generale, tuttavia, funziona su creature del tipo di creatura del ladro che si precipita, o su creature di tipo diverso ma che condividono significative somiglianze tematiche (ad esempio, un ladro che si precipita potrebbe usare il suo fascino su qualsiasi umanoide, ma anche potenzialmente su creature diverse come centine dryad, tiefling o sfinge).",
+            "sourceDescription": "A dashing thief takes foes aback with her forwardness, shocking them into submission long enough to rush past or stage a getaway.\n\nFree action: When she successfully feints against a foe, she can spend 1 panache point to pull the enemy into a quick kiss (or similar gesture). The target is dazed for 1 round unless it succeeds at a Will save (DC = 10 + half the dashing thief's class level + her Charisma modifier). A creature dazed this way is immune to that dashing thief's dazing charm deed for 24 hours.\n\nWhether or not a creature could potentially be affected by a dazing charm deed is ultimately subject to GM adjudication. As a general rule, however, it works on creatures of the dashing thief's creature type, or on those of a different type but who share significant thematic similarities (for example, a human dashing thief could use her dazing charm deed on any humanoid, but also potentially on creatures as diverse as dryads, tieflings, or even centaurs or sphinxes).",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Swaying Charm Atto (Sop)",
+            "sourceName": "Swaying Charm Deed (Su)",
+            "description": "Un ladro che si dilegua diventa irresistibile.\n\nQuando un ladro che si lancia riesce a stordire una creatura usando il suo fascino abbagliante, può invece incantare il bersaglio per 1 giorno (come per mostro di fascino). Solo una creatura può essere incantata in questo modo alla volta; se il ladro che incanta in questo modo un'altra creatura, il primo effetto di fascino finisce immediatamente.",
+            "sourceDescription": "A dashing thief eventually becomes truly irresistible.\n\nWhen a dashing thief successfully dazes a creature using her dazing charm deed, she can instead charm the target for 1 day (as per charm monster). Only one creature can be charmed this way at a time; if the dashing thief charms another creature this way, the first charm effect immediately ends.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Dizzying defense",
+                "name": "Distorsione della difesa"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lama Guidante",
+        "sourceName": "Guiding Blade",
+        "description": "Mentre alcuni swashbuckler sono solitari o segugi di gloria, sempre cercando di prendersi il merito di finire un nemico con poca considerazione per i loro alleati, le lame guida concentrano i loro giochi di spada e il loro coraggio nell'aiutare i loro alleati. Per una lama guida, tutto è possibile quando la squadra giusta si riunisce e impara come proteggere e rafforzare i suoi alleati per garantire la vittoria della squadra. Invece di parare gli attacchi contro di lei, una lama guida che le reindirizza i nemici.",
+        "sourceDescription": "While some swashbucklers are loners or glory hounds, always trying to take the credit for finishing off a foe with little regard for their allies, guiding blades focus their swordplay and panache on helping their allies. For a guiding blade, anything is possible when the right team comes together, and she learns how to protect and bolster her allies to ensure the team's victory. Instead of parrying attacks against her, a guiding blade redirects her enemies' ire away from her allies, interfering with enemies who attack her allies, whether that attack comes by blade or by spell.",
+        "id": "guiding_blade",
+        "sources": [
+          "Ultimate Intrigue"
+        ],
+        "features": [
+          {
+            "name": "Lavoro di squadra (Str)",
+            "sourceName": "Daring Teamwork (Ex)",
+            "description": "Una lama guida usa il suo panache per ispirare i suoi alleati a altezze di lavoro di squadra che non potrebbero mai raggiungere da soli.\n\nLivello 1: Una lama guida ottiene un talento di lavoro di squadra bonus. Come azione standard, può spendere 1 punto di panach per concedere un'impresa di lavoro di squadra che ha guadagnato da questa capacità a tutti gli alleati entro 30 piedi che possono vederla e ascoltarla. Non hanno bisogno di soddisfare i prerequisiti dell'impresa. Può utilizzare questa capacità più volte per concedere più talenti di lavoro di squadra. Questa capacità dura per un numero di round pari a 3 + metà del suo livello di swashbuckler, ma lama di fine di questi non riesce immediatamente a livello, ma di almeno lama di punta.\n\nLivello 7: La lama guida può attivare questa capacità come azione veloce.\n\nLivello 15: può concedere due talenti di lavoro di squadra ogni volta che attiva questa capacità, e può concedere qualsiasi talento di lavoro di squadra che possiede, non solo i talenti di lavoro di squadra che ha guadagnato da questa capacità.\n\nUna lama guida recupera il panico ogni volta che un alleato riduce una creatura a 0 o meno punti ferita, invece di quando lo fa lei stessa. Ancora non recupera il mal di schiena da oggetti incustoditi, creature indifese o inconsapevoli, o avversari con dadi a basso impatto.\n\nLivello 4: Guadagna un'ulteriore talento di lavoro di squadra.",
+            "sourceDescription": "A guiding blade uses her panache to inspire her allies to heights of teamwork they could never reach alone.\n\nLevel 1: A guiding blade gains a bonus teamwork feat. As a standard action, she can spend 1 panache point to grant a teamwork feat she gained from this ability to all allies within 30 feet who can see and hear her. They do not need to meet the feat's prerequisites. She can use this ability multiple times to grant multiple teamwork feats. This ability lasts for a number of rounds equal to 3 + half of her swashbuckler level, but if the guiding blade ever fails to have at least 1 panache point, all of these durations end immediately.\n\nLevel 7: The guiding blade can activate this ability as a swift action.\n\nLevel 15: She can grant two teamwork feats each time she activates this ability, and she can grant any teamwork feats she possesses, not just the teamwork feats she gained from this ability.\n\nA guiding blade regains panache whenever an ally reduces a creature to 0 or fewer hit points, instead of when she herself does so. She still doesn't regain panache from unattended objects, helpless or unaware creatures, or opponents with low Hit Dice.\n\nLevel 4: She gains an additional teamwork feat.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Panache",
+                "name": "Eleganza",
+                "featureId": "panache-ex"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feats, 1st-, 7th-, and 15th-level deeds",
+                "name": "Atti bonus, azioni di 1°, 7° e 15° livello"
+              }
+            ]
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Una lama guida ottiene il seguente atto.",
+            "sourceDescription": "A guiding blade gains the following deed.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Il guardiano incantato (Str)",
+            "sourceName": "Charmed Guardian (Ex)",
+            "description": "La fortunata natura della vita incantata di una lama guida si estende anche per proteggere i suoi alleati. Può usare la sua abilità di vita incantata su un tiro salvezza tentato da qualsiasi alleato entro 30 piedi, compresa se stessa.",
+            "sourceDescription": "The fortunate nature of a guiding blade's charmed life extends to protect her allies as well. She can use her charmed life ability on a saving throw attempted by any ally within 30 feet, including herself.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Charmed life",
+                "name": "Vita fortunata",
+                "featureId": "charmed-life-ex"
+              }
+            ]
+          },
+          {
+            "name": "Lama di interferenza (Str)",
+            "sourceName": "Interfering Blade (Ex)",
+            "description": "Una lama guida impara come usare la sua arma per interferire con gli attacchi dei nemici, proteggendo i suoi alleati dal pericolo.\n\nFinché la lama guida indossa luce o nessuna armatura, ogni volta che è a conoscenza di un attacco contro un alleato adiacente e non sarebbe lei stessa negata il suo bonus di Destrezza contro quell'attacco, la lama guida concede a quell'alleato un bonus +1 alla CA contro quell'attacco. Ad esempio, se un nemico invisibile attacca l'alleato di una lama guida e la la lama guida non può vedere quel nemico, non concederebbe il bonus dall'interferire lama a meno che non avesse la capacità di dodge.\n\nQuesto bonus non si impila con alcun bonus per CA la lama guida fornisce con l'aiuto un'altra azione 2.\n\nLivello 7: Il bonus diventa +2.\n\nLivello 11: Il bonus aumenta a +3.\n\nLivello 15: Il bonus diventa +4.\n\nLivello 19: Il bonus aumenta a +5.\n\nQuesto bonus non si impila con alcun bonus per CA la lama guida fornisce con l'aiuto un'altra azione.",
+            "sourceDescription": "A guiding blade learns how to use her weapon to interfere with enemies' attacks, protecting her allies from peril.\n\nAs long as the guiding blade is wearing light or no armor, whenever she is aware of an attack against an adjacent ally and would not herself be denied her Dexterity bonus against that attack, the guiding blade grants that ally a +1 bonus to AC against that attack. For example, if an invisible enemy attacks a guiding blade's ally and the guiding blade can't see that enemy, she would not grant the bonus from interfering blade unless she had the uncanny dodge ability.\n\nThis bonus does not stack with any bonus to AC the guiding blade provides with the aid another 2 action.\n\nLevel 7: The bonus becomes +2.\n\nLevel 11: The bonus increases to +3.\n\nLevel 15: The bonus becomes +4.\n\nLevel 19: The bonus increases to +5.\n\nThis bonus does not stack with any bonus to AC the guiding blade provides with the aid another action.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Nimble",
+                "name": "Agilità",
+                "featureId": "nimble-ex"
+              }
+            ]
+          },
+          {
+            "name": "Opportune reindirizzamento e Riposte (Str)",
+            "sourceName": "Opportune Redirection and Riposte (Ex)",
+            "description": "Quando un avversario minaccia sia la lama guida che un alleato adiacente attacca quell'alleato, la lama guida può spendere 1 punto di mal di testa e spendere un uso di un attacco di opportunità per tentare di reindirizzare l'attacco a se stessa. La lama guida fa un tiro per colpire come se stesse facendo un attacco di opportunità; per ogni categoria di dimensione la creatura attaccante è più grande della lama guida, la la lama guida subisce una penalità -2 su questo tiro. Se il suo risultato è maggiore del risultato della creatura guida attaccante.\n\nAzione immediata: dopo aver eseguito un reindirizzamento riuscito, se la lama guida ha almeno 1 punto di panache, la lama guida può effettuare un attacco contro la creatura il cui attacco è stata reindirizzata, a condizione che la creatura sia a portata di mano.\n\nUna lama guida non può selezionare il reindirizzamento e la riposta opportuni come atto di firma.",
+            "sourceDescription": "When an opponent threatening both the guiding blade and an adjacent ally attacks that ally, the guiding blade can spend 1 point of panache and expend a use of an attack of opportunity to attempt to redirect the attack to herself. The guiding blade makes an attack roll as if she were making an attack of opportunity; for each size category the attacking creature is larger than the guiding blade, the guiding blade takes a -2 penalty on this roll. If her result is greater than the attacking creature's attack result, the creature's attack is redirected to the guiding blade instead of the guiding blade's adjacent ally. The guiding blade must declare the use of this ability after the creature's attack is announced but before its attack roll is made.\n\nImmediate action: Upon performing a successful redirection, if the guiding blade has at least 1 panache point, the guiding blade can make an attack against the creature whose attack she redirected, provided that creature is within reach.\n\nA guiding blade can't select opportune redirection and riposte as a signature deed.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Kip-up",
+                "name": "Kip-up"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lama ispirata",
+        "sourceName": "Inspired Blade",
+        "description": "Una lama ispirata è sia una forza di personalità che una salvia di spada dedicata alla perfezione del combattimento con lo stupratore. Usano la scienza e la geometria con giochi di spada per un effetto bello e mortale.",
+        "sourceDescription": "An inspired blade is both a force of personality and a sage of swordplay dedicated to the perfection of combat with the rapier. They use the science and geometry with swordplay to beautiful and deadly effect.",
+        "id": "inspired_blade",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Ispirato Panache (Str)",
+            "sourceName": "Inspired Panache (Ex)",
+            "description": "Ogni giorno, una lama ispirata guadagna un numero di punti di panache pari al suo modificatore di Carisma (minimo 1) e al modificatore di Intelligenza (minimo 1), invece del solo modificatore di Carisma.\n\nA differenza di altri swashbuckler, una lama ispirata non guadagna alcun dolore da un colpo mortale. Guadagna solo il dolore da un colpo critico con uno stupro.",
+            "sourceDescription": "Each day, an inspired blade gains a number of panache points equal to her Charisma modifier (minimum 1) and Intelligence modifier (minimum 1), instead of just her Charisma modifier.\n\nUnlike other swashbucklers, an inspired blade gains no panache from a killing blow. She gains panache only from scoring a critical hit with a rapier.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Panache",
+                "name": "Eleganza",
+                "featureId": "panache-ex"
+              }
+            ]
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "La lama ispirata ottiene il seguente atto.",
+            "sourceDescription": "The inspired blade gains the following deed.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Ispirato Finesse (Str)",
+            "sourceName": "Inspired Finesse (Ex)",
+            "description": "Una lama ispirata ottiene i benefici di Weapon Finesse con lo stupro (questa abilità conta come avere l'impresa di Weapon Finesse allo scopo di soddisfare i prerequisiti di prodezza) e guadagna Arma Focus (rapier) come un'impresa bonus.",
+            "sourceDescription": "An inspired blade gains the benefits of Weapon Finesse with the rapier (this ability counts as having the Weapon Finesse feat for the purpose of meeting feat prerequisites) and gains Weapon Focus (rapier) as a bonus feat.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler finesse",
+                "name": "Accuratezza dello spadaccino",
+                "featureId": "swashbuckler-finesse-ex"
+              }
+            ]
+          },
+          {
+            "name": "Formazione Rapier (Str)",
+            "sourceName": "Rapier Training (Ex)",
+            "description": "Una lama ispirata guadagna un bonus +1 sui tiri per colpire e un bonus +2 sui tiri per i danni con gli stupratori. Mentre brandisce uno stupratore, guadagna il beneficio dell'impresa Critica migliorata.\n\nLivello 9: Il bonus di attacco diventa +2 e il bonus di danno aumenta a +3.\n\nLivello 13: Il bonus di attacco diventa +3 e il bonus di danno aumenta a +4.\n\nLivello 17: il bonus di attacco diventa +4 e il bonus di danno aumenta a +5.",
+            "sourceDescription": "An inspired blade gains a +1 bonus on attack rolls and a +2 bonus on damage rolls with rapiers. While wielding a rapier, she gains the benefit of the Improved Critical feat.\n\nLevel 9: The attack bonus becomes +2 and the damage bonus increases to +3.\n\nLevel 13: The attack bonus becomes +3 and the damage bonus increases to +4.\n\nLevel 17: The attack bonus becomes +4 and the damage bonus increases to +5.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler weapon training",
+                "name": "Addestramento nelle armi dello spadaccino",
+                "featureId": "swashbuckler-weapon-training-ex"
+              }
+            ]
+          },
+          {
+            "name": "Sciopero ispirato (Str)",
+            "sourceName": "Inspired Strike (Ex)",
+            "description": "Una lama ispirata può spendere 1 punto di panache quando si effettua un attacco con uno stupratore per ottenere un bonus di intuizione su quel tiro per colpire pari al suo modificatore di Intelligenza (minimo +1).\n\nQuando una lama ispirata colpisce con un attacco aumentato da un colpo ispirato, può spendere 1 punto di panache aggiuntivo per rendere il colpo una minaccia critica, anche se se lo fa, non riacquista il panache se conferma quella minaccia critica. Il costo di questo atto non può essere ridotto da abilità come Signature Deed.",
+            "sourceDescription": "An inspired blade can spend 1 panache point when making an attack with a rapier to gain an insight bonus on that attack roll equal to her Intelligence modifier (minimum +1).\n\nWhen an inspired blade hits with an attack augmented by inspired strike, she can spend 1 additional panache point to make the hit a critical threat, though if she does so, she does not regain panache if she confirms that critical threat. The cost of this deed cannot be reduced by abilities such as Signature Deed.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          },
+          {
+            "name": "Padronanza delle armi da rapa (Str)",
+            "sourceName": "Rapier Weapon Mastery (Ex)",
+            "description": "Quando una lama ispirata minaccia un colpo critico con uno stupro, quel colpo critico viene confermato automaticamente. Inoltre, l'intervallo di minaccia critica aumenta di 1 (questo aumento all'intervallo di minaccia critica si accumula con gli aumenti dall'allenamento con lo stupro, a un intervallo di minaccia totale di 14-20), e il modificatore critico dell'arma aumenta di 1 ( ×2 diventa  ×3, per esempio).",
+            "sourceDescription": "When an inspired blade threatens a critical hit with a rapier, that critical hit is automatically confirmed. Furthermore, the critical threat range increases by 1 (this increase to the critical threat range stacks with the increases from rapier training, to a total threat range of 14-20), and the critical modifier of the weapon increases by 1 (×2 becomes ×3, for example).",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler weapon mastery",
+                "name": "Padronanza delle armi dello spadaccino",
+                "featureId": "swashbuckler-weapon-mastery-ex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lama velata",
+        "sourceName": "Veiled Blade",
+        "description": "Lame velate sono specializzate in sottigliezza, non attraverso furti clandestini, ma semplicemente apparendo come qualcuno innocuo e disarmato. Quando scoppia una lotta, una lama velata schiaffeggia quella facciata e tira fuori le sue carte vincenti nascoste. Coloro che hanno imparato l'arte della lama velata possono anche nascondere le loro armi sui loro corpi come marchi.",
+        "sourceDescription": "Veiled blades specialize in subtlety, not through clandestine sneaking but simply by appearing to be someone harmless and unarmed. When a fight breaks out, a veiled blade doffs that facade and pulls out her hidden trump cards. Those who have mastered the art of the veiled blade can even hide their weapons on their own bodies as brands.",
+        "id": "veiled_blade",
+        "sources": [
+          "Ultimate Intrigue"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: dis\n\nAbilità di classe rimosse: Intimidato",
+            "sourceDescription": "Additional class skills: dis\n\nRemoved class skills: Intimidate",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Una lama velata ottiene le seguenti azioni.",
+            "sourceDescription": "A veiled blade gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Disegno rapido (Str)",
+            "sourceName": "Quick Draw (Ex)",
+            "description": "Ogni volta che ha almeno 1 punto di panache, una lama velata ottiene i benefici dell'impresa Quick Draw.",
+            "sourceDescription": "Whenever she has at least 1 panache point, a veiled blade gains the benefits of the Quick Draw feat.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Opportune parry and riposte",
+                "name": "Parry e riposte opportuni"
+              }
+            ]
+          },
+          {
+            "name": "Lama nascosta (Str)",
+            "sourceName": "Hidden Blade (Ex)",
+            "description": "Ogni volta che ha almeno 1 punto di panache, una lama velata può nascondere qualsiasi arma da mischia leggera o penetrante con una mano usando Rapidità di Mano, e riceve un bonus di intuizione +4 sul suo assegno per nascondere l'arma.",
+            "sourceDescription": "Whenever she has at least 1 panache point, a veiled blade can hide any light or one-handed piercing melee weapon using Sleight of Hand, and she receives a +4 insight bonus on her check to hide the weapon.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Istantaneo Svelare (Str)",
+            "sourceName": "Instant Unveil (Ex)",
+            "description": "Quando usa il suo atto di iniziativa swashbuckler per disegnare un'arma perforante leggera o con una mano come parte di una prova di iniziativa, può disegnare quell'arma anche se è nascosta.",
+            "sourceDescription": "When she uses her swashbuckler initiative deed to draw a light or one-handed piercing weapon as part of an initiative check, she can draw that weapon even if it is hidden.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler's grace",
+                "name": "La grazia di Swashbuckler"
+              }
+            ]
+          },
+          {
+            "name": "Velo dell'anima (Mag)",
+            "sourceName": "Soul Veil (Sp)",
+            "description": "Una lama velata può fondere un'arma da mischia leggera o con una mano, come se usasse il marchio fantasma dell'incantesimo, tranne che ci vuole solo un'azione veloce per manifestare o conservare l'arma. Questa abilità dura fino a quando non viene dissipata o finché la lama velata si fonde con un'arma da mischia diversa da luce o con una mano sola.",
+            "sourceDescription": "A veiled blade can merge a light or one-handed piercing melee weapon with herself, as if using the spell ghost brand, except that it takes only a swift action to manifest or store the weapon. This ability lasts until it is dispelled or until the veiled blade merges with a different light or one-handed piercing melee weapon.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler's edge",
+                "name": "Bordo di Swashbuckler"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lama volante",
+        "sourceName": "Flying Blade",
+        "description": "Mentre la maggior parte dei swashbuckler preferisce le loro battaglie da vicino, altri preferiscono trattare la morte da lontano.",
+        "sourceDescription": "While most swashbucklers prefer their battles up close, others prefer dealing death from a distance.",
+        "id": "flying_blade",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Una lama volante ottiene le seguenti azioni.",
+            "sourceDescription": "A flying blade gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Throw sottile (Str)",
+            "sourceName": "Subtle Throw (Ex)",
+            "description": "Livello 1: Una lama volante può spendere 1 punto di panache come parte di un attacco a distanza con un pugnale o un coltello stellato per farlo senza provocare attacchi di opportunità.\n\nLivello 6: Come azione veloce può spendere 1 punto di panache per compiere tutti i suoi attacchi a distanza con pugnali o acuti senza provocare attacchi di opportunità fino all'inizio del suo prossimo turno.",
+            "sourceDescription": "Level 1: A flying blade can spend 1 panache point as part of a ranged attack with a dagger or starknife to make it without provoking attacks of opportunity.\n\nLevel 6: As a swift action she can spend 1 panache point to make all of her ranged attacks with daggers or starknives without provoking attacks of opportunity until the start of her next turn.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Dodging panache",
+                "name": "Schivare il panach"
+              }
+            ]
+          },
+          {
+            "name": "Eleganza",
+            "sourceName": "Panache",
+            "description": "A differenza di altri swashbuckler, una lama volante riacquista il panico solo quando conferma un colpo critico o fa un colpo mortale con un pugnale o un coltello.",
+            "sourceDescription": "Unlike other swashbucklers, a flying blade regains panache only when she confirms a critical hit or makes a killing blow with a dagger or starknife.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Panache",
+                "name": "Eleganza",
+                "featureId": "panache-ex"
+              }
+            ]
+          },
+          {
+            "name": "Contatore di rottura (Str)",
+            "sourceName": "Disrupting Counter (Ex)",
+            "description": "Quando un avversario fa un attacco in mischia contro di lei, può spendere 1 punto di panache per fare un attacco di opportunità contro il nemico attaccante. Questo attacco di opportunità può essere fatto con un pugnale o un coltello a stella. Se l'attacco colpisce, l'avversario subisce una penalità -4 su tutti i tiri per colpire fino alla fine del suo turno.",
+            "sourceDescription": "When an opponent makes a melee attack against her, she can spend 1 panache point to make an attack of opportunity against the attacking foe. This attack of opportunity can be made with either a dagger or a starknife. If the attack hits, the opponent takes a -4 penalty on all attack rolls until the end of its turn.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Kip-up",
+                "name": "Kip-up"
+              }
+            ]
+          },
+          {
+            "name": "Tiro preciso (Str)",
+            "sourceName": "Precise Throw (Ex)",
+            "description": "Finché ha almeno 1 punto di panache, una lama volante può usare il suo colpo preciso con un pugnale lanciato o un coltello stellato finché il bersaglio è a 60 piedi da lei, e aumenta l'incremento di gamma di queste armi di 5 piedi.\n\nPuò spendere 1 punto di panache quando lancia un pugnale o un cecchino per ignorare tutte le penalità di incremento della gamma con quell'attacco a distanza.",
+            "sourceDescription": "As long as she has at least 1 panache point, a flying blade can use her precise strike with a thrown dagger or starknife as long as the target is within 60 feet of her, and she increases the range increment of these weapons by 5 feet.\n\nShe can spend 1 panache point when she throws a dagger or a starknife to ignore all range increment penalties with that ranged attack.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Formazione di lama volante (Str)",
+            "sourceName": "Flying Blade Training (Ex)",
+            "description": "Una lama volante guadagna un bonus +1 all'attacco e ai tiri dei danni quando si usano pugnali o steccate in combattimento.\n\nQuando una lama volante brandisce un pugnale o un coltello stellato, ottiene il beneficio dell'impresa Critica migliorata con quelle armi. Inoltre, una lama volante aumenta l'incremento di portata di un pugnale lanciato o di un coltello stellato di 5 piedi.\n\nL'aumento di incrementi di intervallo con quello di tiro preciso.\n\nLivello 9: il bonus di attacco e danno aumenta a +2 e l'incremento di portata è ora aumentato di 10 piedi.\n\nLivello 13: il bonus di attacco e danno aumenta a +3 e l'incremento di portata è ora aumentato di 15 piedi.\n\nLivello 17: il bonus di attacco e danno aumenta a +4 e l'incremento di portata è ora aumentato di 20 piedi.",
+            "sourceDescription": "A flying blade gains a +1 bonus on attack and damage rolls when using daggers or starknives in combat.\n\nWhen a flying blade wields a dagger or starknife, she gains the benefit of the Improved Critical feat with those weapons. Additionally, a flying blade increases the range increment of a thrown dagger or starknife by 5 feet.\n\nThe increase of range increment stacks with that of precise throw.\n\nLevel 9: The attack and damage bonus increases to +2 and the range increment is now increased by 10 feet.\n\nLevel 13: The attack and damage bonus increases to +3 and the range increment is now increased by 15 feet.\n\nLevel 17: The attack and damage bonus increases to +4 and the range increment is now increased by 20 feet.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler weapon training",
+                "name": "Addestramento nelle armi dello spadaccino",
+                "featureId": "swashbuckler-weapon-training-ex"
+              }
+            ]
+          },
+          {
+            "name": "Tiro mirato (Str)",
+            "sourceName": "Targeted Throw (Ex)",
+            "description": "Questa azione funziona come un'azione mirata del colpo del battitore, ma la lama volante può anche usare questa azione quando si effettua attacchi a distanza con un pugnale o una falce a stella purché il bersaglio sia entro 60 piedi dalla lama volante.",
+            "sourceDescription": "A flying blade can target individual body parts. This deed functions as the swashbuckler's targeted strike deed, but the flying blade can also use this deed when making ranged attacks with either a dagger or a starknife as long as the target is within 60 feet of the flying blade.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Targeted strike",
+                "name": "Sciopero mirato"
+              }
+            ]
+          },
+          {
+            "name": "Sanguinamento Ferito (Str)",
+            "sourceName": "Bleeding Wound (Ex)",
+            "description": "Questa azione funziona come un'azione di ferita sanguinante del battitore, ma la lama volante può anche usare questa azione quando si effettua attacchi a distanza con un pugnale o un coltello a stella purché il bersaglio sia entro 60 piedi dalla lama volante.",
+            "sourceDescription": "A flying blade can deal bleed damage as part of an attack. This deed functions as the swashbuckler's bleeding wound deed, but the flying blade can also use this deed when making ranged attacks with either a dagger or a starknife as long as the target is within 60 feet of the flying blade.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          },
+          {
+            "name": "Tiro perfetto (Str)",
+            "sourceName": "Perfect Throw (Ex)",
+            "description": "Una lama volante può unire tutto il suo potenziale di attacco in un singolo attacco. Questo atto funziona come l'atto di spinta perfetto del swashbuckler, ma la lama volante deve utilizzare questo atto quando effettua attacchi a distanza con un pugnale o un coltello stellato, e può utilizzare questo atto solo su bersagli entro 60 piedi da lei.",
+            "sourceDescription": "A flying blade can pool all of her attack potential into a single attack. This deed functions as the swashbuckler's perfect thrust deed, but the flying blade must use this deed when making ranged attacks with either a dagger or a starknife, and she can use this deed only on targets within 60 feet of her.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Perfect thrust",
+                "name": "Spinta perfetta"
+              }
+            ]
+          },
+          {
+            "name": "Maestra di Lama Volante (Str)",
+            "sourceName": "Flying Blade Mastery (Ex)",
+            "description": "Quando un attacco che una lama volante fa con un pugnale o una falce di stelle minaccia un colpo critico, quel colpo critico viene confermato automaticamente. Inoltre, i modificatori critici di pugnali e stereknives aumentano di 1 ( ×2 diventa  ×3 e così via).",
+            "sourceDescription": "When an attack that a flying blade makes with a dagger or starknife threatens a critical hit, that critical hit is automatically confirmed. Furthermore, the critical modifiers of daggers and starknives increase by 1 (×2 becomes ×3, and so on).",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler weapon mastery",
+                "name": "Padronanza delle armi dello spadaccino",
+                "featureId": "swashbuckler-weapon-mastery-ex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Misterioso Vendicatore",
+        "sourceName": "Mysterious Avenger",
+        "description": "Mentre alcuni swashbuckler lottano per la regina e la campagna, e altri per la moneta, la gloria, o semplicemente per la valorizzazione della propria reputazione, il misterioso vendicatore combatte direttamente per una causa. Invece di guadagnare gloria personale per le sue azioni eroiche, mantiene la sua identità nascosta per combattere per coloro che non possono combattere per se stessi.",
+        "sourceDescription": "While some swashbucklers fight for queen and country, and others for coin, glory, or just the enhancement of their own reputations, the mysterious avenger fights directly for a cause. Instead of gaining personal glory for her heroic deeds, she keeps her identity hidden in order to fight for those who cannot fight for themselves.",
+        "id": "mysterious_avenger",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Allineamento",
+            "sourceName": "Alignment",
+            "description": "Un vendicatore misterioso deve essere di buon allineamento, e deve essere dedicato alla protezione del bene e degli impotenti sotto la sua cura. Se cessa di essere buona o tradisce la fiducia di coloro che ha giurato di proteggere, perde la sua identità segreta e più affascinanti privilegi di classe vita. Può recuperarli se espia le sue violazioni con alcuni mezzi che il GM ritiene opportuno (forse a titolo dell'incantesimo di espiazione se il vendicatore misterioso è particolarmente religioso).",
+            "sourceDescription": "A mysterious avenger must be of a good alignment, and must be dedicated to the protection of the good and the powerless under her care. If she ceases to be good or betrays the trust of those she was sworn to protect, she loses her secret identity and greater charmed life class features. She can regain them if she atones for her violations by some means that the GM sees fit (possibly by way of the atonement spell if the mysterious avenger is especially religious).",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: dis",
+            "sourceDescription": "Additional class skills: dis",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Avenger Finesse (Str)",
+            "sourceName": "Avenger Finesse (Ex)",
+            "description": "Un vendicatore misterioso ottiene tutti i vantaggi della classe di finezza swashbuckler e guadagna la capacità di usare una frusta al posto di un'arma da mischia leggera o piercing con una mano per tutte le caratteristiche e le azioni della classe swashbuckler.",
+            "sourceDescription": "A mysterious avenger gains all of the benefits of the swashbuckler finesse class feature, and gains the ability to use a whip in place of a light or one-handed piercing melee weapon for all swashbuckler class features and deeds.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Swashbuckler finesse",
+                "name": "Accuratezza dello spadaccino",
+                "featureId": "swashbuckler-finesse-ex"
+              }
+            ]
+          },
+          {
+            "name": "Competenze in armi e armature",
+            "sourceName": "Weapon and Armor Proficiency",
+            "description": "Un misterioso vendicatore perde la sua abilità con i fibbie, ma guadagna competenza nell'arma esotica della frusta.",
+            "sourceDescription": "A mysterious avenger loses her proficiency with bucklers, but gains proficiency in the whip exotic weapon.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Weapon and armor proficiency",
+                "name": "Competenze in armi e armature",
+                "featureId": "weapon-and-armor-proficiency"
+              }
+            ]
+          },
+          {
+            "name": "Identità segreta (Sop)",
+            "sourceName": "Secret Identity (Su)",
+            "description": "La forza della personalità e la dedizione alla sua causa le danno la capacità di mantenere segreta la sua vera identità, anche da una magia indiscreta.\n\nOttiene un bonus di +4 sui controlli di mascheramento in un singolo travestimento di sua scelta, in genere il suo personaggio vendicatore. Una volta scelto questo travestimento, non può essere modificato. Inoltre guadagna un bonus di +4 sui tiri salvezza contro l'effetto divinazione.\n\nLivello 11: diventa immune da tutti gli effetti scriba e altri effetti magici utilizzati nel tentativo di scoprire la sua identità segreta.",
+            "sourceDescription": "A mysterious avenger's force of personality and dedication to her cause give her the ability to keep her true identity secret, even from magical prying.\n\nShe gains a +4 bonus on Disguise checks in a single disguise of her choice, typically her avenger persona. Once this disguise has been chosen, it can't be changed. She also gains a +4 bonus on saving throws against divination effect.\n\nLevel 11: She becomes immune to all scrying effects and other magical effects used in attempts to uncover her secret identity.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Nimble",
+                "name": "Agilità",
+                "featureId": "nimble-ex"
+              }
+            ]
+          },
+          {
+            "name": "Vita più affascinante (Str)",
+            "sourceName": "Greater Charmed Life (Ex)",
+            "description": "Il misterioso vendicatore ottiene tre usi extra di vita incantata.\n\nAzione immediata: può spendere un solo uso della vita incantata per ottenere un bonus alla sua CA pari al suo modificatore di Carisma (minimo 1). Deve scegliere di farlo prima che il tiro per colpire sia fatto contro di lei.",
+            "sourceDescription": "The mysterious avenger gains three extra uses of charmed life.\n\nImmediate action: She can expend one use of charmed life to gain a bonus to her AC equal to her Charisma modifier (minimum 1). She must choose to do this before the attack roll is made against her.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "4th-level bonus feat",
+                "name": "4° livello bonus feat"
+              }
+            ]
+          },
+          {
+            "name": "Il bersaglio di Avenger (Str)",
+            "sourceName": "Avenger's Target (Ex)",
+            "description": "Un vendicatore misterioso ottiene un bonus +1 all'attacco e ai danni con armi da mischia e fruste leggere o con una sola mano.\n\nAzione di movimento: Un vendicatore misterioso può studiare un avversario che può vedere. Il vendicatore misterioso ottiene quindi un bonus +1 su Raggirare, Conoscenza, Percezione, Motivo di Senso e Sopravvivenza contro quell'avversario, un bonus +1 su un attacco d'arma e danni rotola contro di esso, e un bonus +1 a CD di qualsiasi azione usata contro quell'avversario. Un vendicatore misterioso può mantenere questi bonus contro un solo avversario alla volta; questi bonus rimangono in vigore fino a quando l'avversario non è morto.\n\nLivello 10: un vendicatore misterioso può scartare questa connessione con un bersaglio studiato come azione gratuita, permettendole di studiare un altro bersaglio al suo posto. Infine, un vendicatore misterioso può studiare un avversario come una mossa o un'azione veloce.\n\nLivello 10: I bonus contro bersagli studiati diventano +2. Inoltre, può mantenere questi bonus contro 2 bersagli studiati allo stesso tempo. Un vendicatore misterioso può scartare questa connessione a un bersaglio studiato come azione gratuita, permettendole di studiare un altro bersaglio al suo posto. Infine, un vendicatore misterioso può studiare un avversario come mossa o azione veloce.\n\nLivello 15: I bonus contro obiettivi studiati diventano +3. Inoltre, può mantenere questi bonus contro 3 obiettivi studiati allo stesso tempo.\n\nLivello 20: I bonus contro obiettivi studiati diventano +4. Inoltre, può mantenere questi bonus contro 4 obiettivi studiati allo stesso tempo.",
+            "sourceDescription": "A mysterious avenger gains a +1 bonus on attack and damage rolls with light or one-handed piercing melee weapons and whips.\n\nMove action: A mysterious avenger can study an opponent she can see. The mysterious avenger then gains a +1 bonus on Bluff, Knowledge, Perception, Sense Motive, and Survival checks against that opponent, a +1 bonus on weapon attack and damage rolls against it, and a +1 bonus to DCs of any deeds used against that opponent. A mysterious avenger can maintain these bonuses against only one opponent at a time; these bonuses remain in effect until either the opponent is dead or the mysterious avenger studies a new target.\n\nLevel 10: A mysterious avenger can discard this connection to a studied target as a free action, allowing her to study another target in its place. Finally, a mysterious avenger can study an opponent as a move or swift action.\n\nLevel 10: The bonuses against studied targets become +2. In addition, she can maintain these bonuses against 2 studied targets at the same time. A mysterious avenger can discard this connection to a studied target as a free action, allowing her to study another target in its place. Finally, a mysterious avenger can study an opponent as a move or swift action.\n\nLevel 15: The bonuses against studied targets become +3. In addition, she can maintain these bonuses against 3 studied targets at the same time.\n\nLevel 20: The bonuses against studied targets become +4. In addition, she can maintain these bonuses against 4 studied targets at the same time.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler weapon training",
+                "name": "Addestramento nelle armi dello spadaccino",
+                "featureId": "swashbuckler-weapon-training-ex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Moschettiere",
+        "sourceName": "Musketeer",
+        "description": "Un certo numero di organizzazioni e regni cercano guerrieri che sono abbastanza coraggiosi (o stolti) da impugnare armi da fuoco sul campo di battaglia. La natura audace dei falchi spesso li rende i candidati ideali per tale servizio.",
+        "sourceDescription": "A number of organizations and kingdoms search for warriors who are brave (or foolish) enough to wield firearms on the battlefield. The daring nature of swashbucklers often makes them ideal candidates for such service.",
+        "id": "musketeer",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Competenza nelle armi",
+            "sourceName": "Weapon Proficiency",
+            "description": "Un moschettiere acquisisce competenza con tutte le armi semplici e le armi marziali, nonché con armi da fuoco con una mano e due mani.",
+            "sourceDescription": "A musketeer gains proficiency with all simple weapons and martial weapons, as well as one-handed and two-handed firearms.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Weapon proficiencies",
+                "name": "Competenze in materia di armi"
+              }
+            ]
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Il moschettiere ottiene il seguente atto.",
+            "sourceDescription": "The musketeer gains the following deed.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Istruzioni Musketeer (Str)",
+            "sourceName": "Musketeer Instruction (Ex)",
+            "description": "Un moschettiere ottiene i vantaggi della funzione Finesse dell'arma con lo stupratore (questo conta come avere l'impresa Finesse dell'arma per soddisfare i prerequisiti dell'impresa), così come i talenti di ricarica rapida (musket) e di lavorazione delle armi come imprese bonus.",
+            "sourceDescription": "A musketeer gains the benefits of the Weapon Finesse feature with the rapier (this counts as having the Weapon Finesse feat for purposes of meeting feat prerequisites), as well as both Rapid Reload (musket) and Gunsmithing feats as bonus feats.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler finesse",
+                "name": "Accuratezza dello spadaccino",
+                "featureId": "swashbuckler-finesse-ex"
+              }
+            ]
+          },
+          {
+            "name": "Cancellazione rapida (Str)",
+            "sourceName": "Quick Clear (Ex)",
+            "description": "Azione standard: il moschettiere può spendere 1 punto di panache per rimuovere la condizione rotta da una singola arma da fuoco che sta attualmente brandendo, purché l'arma da fuoco abbia guadagnato quella condizione attraverso un fuoco sbagliato.",
+            "sourceDescription": "Standard action: The musketeer can spend 1 panache point to remove the broken condition from a single firearm he is currently wielding, as long as the firearm gained that condition through a misfire.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Dodging panache",
+                "name": "Schivare il panach"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cacciatopi",
+        "sourceName": "Mouser",
+        "description": "Nelle mani di un guerriero addestrato, una lama ben affilata è mortale indipendentemente dalle dimensioni. Un mouser si muove in stretto contatto, usando le sue dimensioni e abilità come vantaggio.",
+        "sourceDescription": "In the hands of a trained warrior, a well-sharpened blade is deadly regardless of size. A mouser moves in close, using her size and skill as an advantage.",
+        "id": "mouser",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Il mouser ottiene le seguenti azioni.",
+            "sourceDescription": "The mouser gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Attacco sotto i piedi (Str)",
+            "sourceName": "Underfoot Assault (Ex)",
+            "description": "Azione immediata: Se un nemico di dimensioni maggiori di quelle del mouser è adiacente a lei e la manca con un attacco in mischia, il mouser può spendere 1 punto di mal di testa per spostare 5 piedi in un'area dello spazio dell'attaccante. Questo movimento non conta contro il movimento del mouser il turno successivo, e non provoca attacchi di opportunità. Mentre il mouser è all'interno dello spazio del nemico, si considera che occupi lo spazio del suo avversario.\n\nMentre il mouser è all'interno dello spazio del suo nemico, il nemico subisce una penalità -4 su tutti i tiri per colpire e prove di manovra in combattimento non effettuati contro il mouser, e tutti gli alleati del mouser che sono adiacenti sia al nemico che al mouser sono considerati affiancare il nemico. Il mouser non può provocare il movimento del mouse più a fianco del suo spazio se è adiacente a un alleato che è anche adiacente al nemico.",
+            "sourceDescription": "Immediate action: If a foe whose size is larger than the mouser's is adjacent to her and misses her with a melee attack, the mouser can spend 1 panache point to move 5 feet into an area of the attacker's space. This movement does not count against the mouser's movement the next round, and it doesn't provoke attacks of opportunity. While the mouser is within a foe's space, she is considered to occupy her square within that foe's space.\n\nWhile the mouser is within her foe's space, the foe takes a -4 penalty on all attack rolls and combat maneuver checks not made against the mouser, and all of the mouser's allies that are adjacent to both the foe and the mouser are considered to be flanking the foe. The mouser is considered to be flanking the foe whose space she is within if she is adjacent to an ally who is also adjacent to the foe. The mouser can move within her foe's space and leave the foe's space unhindered and without provoking attacks of opportunity, but if the foe attempts to move to a position where the mouser is no longer in its space, the movement provokes an attack of opportunity from the mouser.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Opportune parry and riposte",
+                "name": "Parry e riposte opportuni"
+              }
+            ]
+          },
+          {
+            "name": "Scaldare rapidamente (Str)",
+            "sourceName": "Quick Steal (Ex)",
+            "description": "Azione veloce: il mouser può spendere 1 punto di panache quando colpisce un nemico più grande della sua dimensione con un'arma da mischia leggera o con una mano sola per tentare una prova di manovra in combattimento contro la creatura che ha colpito.",
+            "sourceDescription": "Swift action: The mouser can spend 1 panache point when she hits a foe larger than her size with a light or one-handed piercing melee weapon to attempt a steal combat maneuver check against the creature she hit. Using this deed does not provoke an attack of opportunity.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Hamstring (Str)",
+            "sourceName": "Hamstring (Ex)",
+            "description": "Azione veloce: Finché un mouser ha almeno 1 punto di panache quando colpisce un nemico la cui dimensione è più grande del suo con un'arma da mischia leggera o con una mano sola, può tentare una prova di manovra in combattimento con trucco sporco. Invece delle normali condizioni che possono essere applicate con trucco sporco, questo atto può scaglionare il bersaglio solo se il controllo ha successo.",
+            "sourceDescription": "Swift action: As long as a mouser has at least 1 panache point when she hits a foe whose size is larger than her own with a light or one-handed piercing melee weapon, she can attempt a dirty trick combat maneuver check. Instead of the normal conditions that can be applied with dirty trick, this deed can only stagger the target if the check is successful.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Targeted strike",
+                "name": "Sciopero mirato"
+              }
+            ]
+          },
+          {
+            "name": "Carica del gatto (Str)",
+            "sourceName": "Cat's Charge (Ex)",
+            "description": "Finché un mouser ha almeno 1 punto di panache, quando carica un nemico la cui dimensione è più grande del suo, il mouser può terminare la sua carica in qualsiasi spazio che può raggiungere, non solo lo spazio più vicino. Tutti gli altri requisiti della carica devono ancora essere soddisfatti.",
+            "sourceDescription": "As long as a mouser has at least 1 panache point, when she charges a foe whose size is larger than her own, the mouser can end her charge in any space she can reach, not just the closest space. All other requirements of the charge must still be satisfied.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Nobile Fencer",
+        "sourceName": "Noble Fencer",
+        "description": "Il nobile recintore è un aristocratico o un altro socialite di classe superiore che si è formato a duellare fin dalla giovane età. Nobili recintori combattono con il proprio stile, con differenze distinte da quelle di bravos vicolo o duellanti gladiatori. Usano il loro ingegno veloce e panache in scontri fisici e sociali, e si basano sulla loro formazione e disciplina per emergere vittoriosi, piuttosto che semplicemente fidarsi di fortuna.",
+        "sourceDescription": "The noble fencer is an aristocrat or other upper-class socialite who trained in dueling from a young age. Noble fencers fight with their own style, with distinct differences from those of alley bravos or gladiatorial duelists. They use their quick wits and panache in both physical and social confrontations, and they rely on their training and discipline to emerge victorious, rather than merely trusting to luck.",
+        "id": "noble_fencer",
+        "sources": [
+          "Ultimate Intrigue"
+        ],
+        "features": [
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un nobile recintore ottiene le seguenti azioni.",
+            "sourceDescription": "A noble fencer gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Social Panache (Str)",
+            "sourceName": "Social Panache (Ex)",
+            "description": "Un nobile recintore può spendere 1 punto di panache quando tenta un Raggirare, Diplomazia, Intimidato, o Intuizione check per rotolare 1d6 e aggiungere il risultato al controllo. Può farlo dopo aver rotolato il controllo, ma prima che il risultato venga rivelato. Se il risultato del rotolo d6 è un naturale 6, rotola un altro 1d6 e lo aggiunge al controllo. Può continuare a farlo finché il numero di rolli è uguale a 6 naturali.\n\nPoco prima di un duello verbale, un nobile recintore può spendere fino a 4 punti di panache. Per ogni punto che spende, sceglie una tattica per la quale ha scelto Raggirare, Diplomazia, Intimidato o Motivo del Sense come abilità associata e guadagna un vantaggio che può usare solo con quella tattica.",
+            "sourceDescription": "A noble fencer can spend 1 panache point when he attempts a Bluff, Diplomacy, Intimidate, or Sense Motive check to roll 1d6 and add the result to the check. He can do this after he rolls the check but before the result is revealed. If the result of the d6 roll is a natural 6, he rolls another 1d6 and adds it to the check. He can continue to do this as long as he rolls natural 6s, up to a number of times equal to his Charisma modifier (minimum 1).\n\nJust before a verbal duel, a noble fencer can spend up to 4 panache points. For each point he spends, he selects a tactic for which he has chosen Bluff, Diplomacy, Intimidate, or Sense Motive as an associated skill and gains an edge he can only use with that tactic.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Dodging panache",
+                "name": "Schivare il panach"
+              }
+            ]
+          },
+          {
+            "name": "Disciplina aristocratica (Str)",
+            "sourceName": "Aristocratic Discipline (Ex)",
+            "description": "Un nobile recintore si affida al suo allenamento e alla sua disciplina estremamente affinati per proteggere la sua mente, piuttosto che alla fortuna.\n\nIl nobile recintore ottiene un bonus +1 su Will salva contro gli effetti che colpiscono la mente.\n\nLivello 6: Questo bonus diventa +2.\n\nLivello 10: Questo bonus aumenta a +3.\n\nLivello 14: Questo bonus diventa +4.\n\nLivello 18: Questo bonus aumenta a +5.",
+            "sourceDescription": "A noble fencer relies on his extremely honed training and discipline to protect his mind, rather than luck.\n\nThe noble fencer gains a +1 bonus on Will saves against mind-affecting effects.\n\nLevel 6: This bonus becomes +2.\n\nLevel 10: This bonus increases to +3.\n\nLevel 14: This bonus becomes +4.\n\nLevel 18: This bonus increases to +5.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Charmed life",
+                "name": "Vita fortunata",
+                "featureId": "charmed-life-ex"
+              }
+            ]
+          },
+          {
+            "name": "Aspirazioni incredibili (Str)",
+            "sourceName": "Incredible Aspirations (Ex)",
+            "description": "Un nobile recintore si sforza di ottenere risultati davvero sorprendenti quando usa le sue azioni di derring-do e di panache sociale. Finché ha 1 punto di panache, la prima volta che tira un naturale 5 sul 1d6 per quelle azioni, può rotolare un altro 1d6, soggetto alle altre limitazioni delle rispettive azioni. Può ancora riroll come molti rotoli di 6 come normale.",
+            "sourceDescription": "A noble fencer strives for truly amazing results when he uses his derring-do and social panache deeds. As long as he has 1 panache point, the first time he rolls a natural 5 on the 1d6 for those deeds, he can roll another 1d6, subject to the other limitations of the respective deeds. He can still reroll as many rolls of 6 as normal.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Superior feint",
+                "name": "Pittura superiore"
+              }
+            ]
+          },
+          {
+            "name": "Presenza incrollabile (Str)",
+            "sourceName": "Unshakable Presence (Ex)",
+            "description": "Un nobile recintore si veste nel bravado combinato di un imbranatoio e di un nobile, cingendosi contro tutto ciò che tenta di scuotere la sua impossibile fiducia.\n\nSebbene abbia almeno 1 punto di panache, non può essere demoralizzato dall'abilità Intimidita.",
+            "sourceDescription": "A noble fencer cloaks himself in the combined bravado of a swashbuckler and a noble, girding himself against anything that attempts to shake his impossible confidence.\n\nWhile he has at least 1 panache point, he cannot be demoralized by the Intimidate skill.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Subtle blade",
+                "name": "Lama sottile"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Corsaro okayo",
+        "sourceName": "Okayo Corsair",
+        "description": "Un corso d'oro Okayo pratica un'arte marziale acrobatica unica che trae ispirazione sia dal misticismo delle tradizioni monastiche di combattimento che dall'estro di un imbroglione. Questo stile è nato tra i pirati degli imperi del drago e da allora si è diffuso e diventato popolare nelle falde.",
+        "sourceDescription": "An Okayo corsair practices a unique acrobatic martial art that draws inspiration from both the mysticism of monastic combat traditions and the flair of a swashbuckler. This style originated among pirates of the Dragon Empires and has since spread and become popular in the Shackles.",
+        "id": "okayo_corsair",
+        "sources": [
+          "Martial Arts Handbook"
+        ],
+        "features": [
+          {
+            "name": "Competenze in armi e armature",
+            "sourceName": "Weapon and Armor Proficiency",
+            "description": "I corsari Okayo sono abili con armi semplici e tutte le armi dei gruppi di armi monache, così come armature leggere e fibbie.\n\nI corsari Okayo sono esperti con armi semplici e tutte le armi del gruppo di armi monache, così come armature leggere e fibbie.",
+            "sourceDescription": "Okayo corsairs are proficient with simple weapons and all weapons from the monk weapon groups, as well as light armor and bucklers.\n\nOkayo corsairs are proficient with simple weapons and all weapons from the monk weapon group, as well as light armor and bucklers.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Weapon and armor proficiency",
+                "name": "Competenze in armi e armature",
+                "featureId": "weapon-and-armor-proficiency"
+              }
+            ]
+          },
+          {
+            "name": "Okayo Finesse (Str)",
+            "sourceName": "Okayo Finesse (Ex)",
+            "description": "Un corsoro Okayo trae i benefici dell'impresa di Fintezza dell'Arma con armi da mischia leggere o con una mano del gruppo di armi monache, e può usare il suo punteggio di Carisma al posto dell'Intelligenza e della Saggezza allo scopo di soddisfare i prerequisiti per i talenti di combattimento. Questa abilità conta come l'impresa di Fintezza dell'Arma allo scopo di soddisfare i prerequisiti dell'impresa.",
+            "sourceDescription": "An Okayo corsair gains the benefits of the Weapon Finesse feat with light or one-handed melee weapons from the monk weapon group, and she can use her Charisma score in place of Intelligence and Wisdom for the purpose of meeting prerequisites for combat feats. This ability counts as the Weapon Finesse feat for the purpose of meeting feat prerequisites.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler finesse",
+                "name": "Accuratezza dello spadaccino",
+                "featureId": "swashbuckler-finesse-ex"
+              }
+            ]
+          },
+          {
+            "name": "Il mio amico (Str)",
+            "sourceName": "Okayo Panache (Ex)",
+            "description": "Un corsaro Okayo recupera il panico solo quando conferma un colpo critico o fa un colpo mortale con un'arma leggera o con una mano del gruppo di armi monache. Inoltre, il corsaro Okayo ottiene la capacità di utilizzare un'arma monaca leggera o con una mano sola per le sue privilegi di classe, azioni e imprese, anche se l'arma non è un'arma penetrante, ma non può usare altre armi leggere o con una mano sola con le sue privilegi di classe.",
+            "sourceDescription": "An Okayo corsair regains panache only when she confirms a critical hit or makes a killing blow with a light or one-handed weapon from the monk weapon group. Additionally, the Okayo corsair gains the ability to use a light or one-handed monk weapon for her swashbuckler class features, deeds, and feats, even if the weapon is not a piercing weapon, but she can't use other light or one-handed weapons with her class features or deeds.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Panache",
+                "name": "Eleganza",
+                "featureId": "panache-ex"
+              }
+            ]
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un corsor Okayo ottiene le seguenti azioni.",
+            "sourceDescription": "An Okayo corsair gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Ki Panache (Sop)",
+            "sourceName": "Ki Panache (Su)",
+            "description": "Un potere simile al ki di un monaco si risveglia all'interno del corso d'aria Okayo.\n\nAzione veloce: può spendere 1 punto di panache per ottenere uno dei seguenti tre vantaggi: può fare un attacco aggiuntivo al suo bonus di attacco più alto quando effettua un attacco completo, può aumentare la sua velocità di 20 piedi per 1 round, o può darsi un bonus di schivare +4 ad CA per 1 round.",
+            "sourceDescription": "A power similar to a monk's ki awakens within the Okayo corsair.\n\nSwift action: She can spend 1 panache point to gain one of the following three benefits: she can make one additional attack at her highest attack bonus when making a full attack, she can increase her speed by 20 feet for 1 round, or she can give herself a +4 dodge bonus to AC for 1 round.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Talenti bonus",
+            "sourceName": "Bonus Feats",
+            "description": "I livelli di un corsaro Okayo sono considerati sia livelli di combattimento che livelli di monaci allo scopo di soddisfare i prerequisiti di combattimento.",
+            "sourceDescription": "An Okayo corsair's swashbuckler levels are considered both fighter levels and monk levels for the purpose of meeting combat feat prerequisites.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Bonus feats",
+                "name": "Talenti bonus",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Caduta lenta (Sop)",
+            "sourceName": "Slow Fall (Su)",
+            "description": "Il corsaro Okayo può spendere 1 punto di panache per rallentare la sua discesa come per caduta di piume, trattando il suo livello di swashbuckler come il suo livello di rotelle, a condizione che sia adiacente a un muro.",
+            "sourceDescription": "The Okayo corsair can spend 1 panache point to slow her descent as per feather fall, treating her swashbuckler level as her caster level, provided that she is adjacent to a wall.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Superior feint",
+                "name": "Pittura superiore"
+              }
+            ]
+          },
+          {
+            "name": "Salto sublime (Sop)",
+            "sourceName": "High Jump (Su)",
+            "description": "Finché il corsoir Okayo ha almeno 1 punto di panache, aggiunge il suo livello come bonus alle prove di Acrobazia per saltare e conta sempre come avere un inizio in esecuzione.\n\nAzione veloce: può spendere 1 punto di panache per ottenere un bonus di +20 sulle prove di Acrobazia per saltare per 1 round.",
+            "sourceDescription": "So long as the Okayo corsair has at least 1 panache point, she adds her level as a bonus on Acrobatics checks to jump and always counts as having a running start.\n\nSwift action: She can spend 1 panache point to gain a +20 bonus on Acrobatics checks to jump for 1 round.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          },
+          {
+            "name": "Passo abbondante (Sop)",
+            "sourceName": "Abundant Step (Su)",
+            "description": "Spostare azione: Un corsoir Okayo può spendere 2 punti di panache per muoversi magicamente tra gli spazi, come porta di dimensione. Il suo livello dell’incantatore per questo effetto è uguale al suo livello swashbuckler. Non può prendere altre creature con lei quando usa questa capacità.",
+            "sourceDescription": "Move action: An Okayo corsair can spend 2 panache points to move magically between spaces, as dimension door. Her caster level for this effect is equal to her swashbuckler level. She can't take other creatures with her when she uses this ability.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Dizzying defense",
+                "name": "Distorsione della difesa"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Filibustiere armato",
+        "sourceName": "Picaroon",
+        "description": "Mentre alcuni swashbuckler sono orgogliosi della loro capacità di logorare un avversario con grande abilità alle armi e posizionamento intelligente, ci sono quelli che usano le armi da fuoco per avvicinarsi e colpire duramente.",
+        "sourceDescription": "While some swashbucklers take pride in their ability to wear down an opponent with great skill at arms and clever positioning, there are those who use firearms to get in close and hit hard.",
+        "id": "picaroon",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Competenza nelle armi",
+            "sourceName": "Weapon Proficiency",
+            "description": "Un picaroon acquisisce competenza con tutte le armi semplici e le armi marziali, così come le armi da fuoco con una sola mano.",
+            "sourceDescription": "A picaroon gains proficiency with all simple weapons and martial weapons, as well as one-handed firearms.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Weapon proficiency",
+                "name": "Armi di competenza"
+              }
+            ]
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Il picaroon ottiene le seguenti azioni.",
+            "sourceDescription": "The picaroon gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Due-Weapon Finesse (Str)",
+            "sourceName": "Two-Weapon Finesse (Ex)",
+            "description": "Un picaroon ottiene i benefici dell'impresa di arma finesse con armi da mischia leggere o piercing a una mano. Guadagna anche gli effetti dell'impresa di combattimento a due mani finché brandisce un'arma da mischia leggera o a piercing a una mano in una mano e un'arma da fuoco con una mano nell'altra. Questa abilità conta sia come avere l'arma finesse che come due punte di combattimento ai fini di soddisfare i requisiti di impresa.",
+            "sourceDescription": "A picaroon gains the benefits of the Weapon Finesse feat with light or one-handed piercing melee weapons. She also gains the effects of the Two-Weapon Fighting feat as long as she is wielding a light or one-handed piercing melee weapon in one hand and one-handed firearm in the other hand. This ability counts as having both the Weapon Finesse and Two-Weapon Fighting feats for the purposes of meeting feat requirements.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler finesse",
+                "name": "Accuratezza dello spadaccino",
+                "featureId": "swashbuckler-finesse-ex"
+              }
+            ]
+          },
+          {
+            "name": "Eleganza",
+            "sourceName": "Panache",
+            "description": "A differenza di altri swashbuckler, un picaroon riacquista il panico quando conferma un colpo critico o fa un colpo mortale con un'arma da mischia leggera o con una sola mano o un'arma da fuoco con una sola mano.",
+            "sourceDescription": "Unlike other swashbucklers, a picaroon regains panache when she confirms a critical hit or makes a killing blow with a light or one-handed piercing melee weapon or a one-handed firearm.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Panache",
+                "name": "Eleganza",
+                "featureId": "panache-ex"
+              }
+            ]
+          },
+          {
+            "name": "Sparatutto in mischia (Str)",
+            "sourceName": "Melee Shooter (Ex)",
+            "description": "Azione veloce: quando impugna un'arma da mischia leggera o con una sola mano e un'arma da fuoco con una sola mano, il picaroon può spendere 1 punto di mal di testa per evitare di provocare attacchi di opportunità con il primo attacco a distanza effettuato dall'arma da fuoco con una sola mano durante il suo turno.",
+            "sourceDescription": "Swift action: When wielding both a light or one-handed piercing melee weapon and a one-handed firearm, the picaroon can spend 1 panache point to avoid provoking attacks of opportunity with the first ranged attack made by the one-handed firearm during her turn.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Opportune parry and riposte",
+                "name": "Parry e riposte opportuni"
+              }
+            ]
+          },
+          {
+            "name": "Cancellazione rapida (Str)",
+            "sourceName": "Quick Clear (Ex)",
+            "description": "Azione standard: il picaroon può spendere 1 punto di panache per rimuovere la condizione rotta da una singola arma da fuoco con una sola mano che sta attualmente brandendo, purché l'arma da fuoco abbia guadagnato quella condizione attraverso un fuoco sbagliato.",
+            "sourceDescription": "Standard action: The picaroon can spend 1 panache point to remove the broken condition from a single one-handed firearm she is currently wielding, as long as the firearm gained that condition through a misfire.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Kip-up",
+                "name": "Kip-up"
+              }
+            ]
+          },
+          {
+            "name": "Pistola Feint (Str)",
+            "sourceName": "Gun Feint (Ex)",
+            "description": "Un picaroon può usare la feroce reputazione delle armi da fuoco a suo vantaggio.\n\nUn picaroon con almeno 1 punto di panache può fingere invece di attaccare con la sua arma da fuoco come parte di un attacco completo. Può spendere 1 punto di panache per ottenere un bonus +5 su questo assegno.",
+            "sourceDescription": "A picaroon can use the ferocious reputation of firearms to her advantage.\n\nA picaroon with at least 1 panache point can feint instead of attacking with her firearm as part of a full attack. She can spend 1 panache point to gain a +5 bonus on this check.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Superior feint",
+                "name": "Pittura superiore"
+              }
+            ]
+          },
+          {
+            "name": "Ricarica di fulmini (Str)",
+            "sourceName": "Lightning Reload (Ex)",
+            "description": "Azione veloce: Una volta per round il picaroon può spendere 1 punto di panache per ricaricare un singolo barile di un'arma da fuoco con una sola mano. Se ha l'impresa di ricarica rapida o sta usando una cartuccia alchemica, può invece ricaricare un singolo barile dell'arma come azione gratuita ogni round. Usando questo atto non provoca attacchi di opportunità.",
+            "sourceDescription": "Swift action: Once per round the picaroon can spend 1 panache point to reload a single barrel of a one-handed firearm. If she has the Rapid Reload feat or is using an alchemical cartridge, she can instead reload a single barrel of the weapon as a free action each round. Using this deed doesn't provoke attacks of opportunity.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Intrepido rondelero",
+        "sourceName": "Rondelero Swashbuckler",
+        "description": "I rondelero swashbuckler sono specialisti Taldan in uno stile di combattimento aggressivo e leggermente corazzato che utilizza la falcata e il fibbier.",
+        "sourceDescription": "Rondelero swashbucklers are Taldan specialists in an aggressive, lightly armored fighting style that utilizes the falcata and buckler.",
+        "id": "rondelero_swashbuckler",
+        "sources": [
+          "Weapon Master's Handbook"
+        ],
+        "features": [
+          {
+            "name": "Rondelero Deeds (Str)",
+            "sourceName": "Rondelero Deeds (Ex)",
+            "description": "Un rondelero swashbuckler ottiene le seguenti azioni ai livelli appropriati.",
+            "sourceDescription": "A rondelero swashbuckler gains the following deeds at the appropriate levels.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Falcata Enfasi (Str)",
+            "sourceName": "Falcata Emphasis (Ex)",
+            "description": "Un rondelero swashbuckler è abile con le falcate e può trattare una falcata come un'arma da mischia piercing con una sola mano ai fini della finezza swashbuckler così come tutti i talenti e le abilità di classe che si riferiscono a tale arma.",
+            "sourceDescription": "A rondelero swashbuckler is proficient with falcatas and can treat a falcata as a one-handed piercing melee weapon for the purposes of swashbuckler finesse as well as all feats and class abilities that refer to such a weapon.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Derring-do",
+                "name": "Derring-do"
+              }
+            ]
+          },
+          {
+            "name": "Fibbia Bash (Str)",
+            "sourceName": "Buckler Bash (Ex)",
+            "description": "Un rondelero swashbuckler può eseguire una bash scudo con un fibbieler (usare lo stesso danno e moltiplicatore critico come per uno scudo di legno leggero). Può trattare un fibbieler come un'arma da mischia piercing con una mano per scopi di finezza swashbuckler e tutti i talenti e abilità di classe che si riferiscono a tale arma.",
+            "sourceDescription": "A rondelero swashbuckler can perform a shield bash with a buckler (use the same damage and critical multiplier as for a light wooden shield). He can treat a buckler as a one-handed piercing melee weapon for the purposes of swashbuckler finesse and all feats and class abilities that refer to such a weapon.",
+            "level": 2,
+            "relations": []
+          },
+          {
+            "name": "Vita fortunata (Str)",
+            "sourceName": "Charmed Life (Ex)",
+            "description": "Livello 10: Un rondelero swashbuckler non guadagna vita incantata fino al 10° livello, a quel punto può usare l'abilità solo una volta al giorno.\n\nLivello 14: può usarlo due volte al giorno.\n\nLivello 18: può usarlo tre volte al giorno.",
+            "sourceDescription": "Level 10: A rondelero swashbuckler does not gain charmed life until 10th level, at which point he can use the ability only once per day.\n\nLevel 14: He can use it twice a day.\n\nLevel 18: He can use this three times per day.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Charmed life",
+                "name": "Vita fortunata",
+                "featureId": "charmed-life-ex"
+              }
+            ]
+          },
+          {
+            "name": "Scatto dello scudo (Str)",
+            "sourceName": "Shield Catch (Ex)",
+            "description": "Mentre ha almeno 1 punto di panache, il rondelero swashbuckler ottiene un bonus di +4 su tutte le prove di manovra in combattimento per disarmare che tenta con il suo fibbier.",
+            "sourceDescription": "While he has at least 1 panache point, the rondelero swashbuckler gains a +4 bonus on all combat maneuver checks to disarm that he attempts with his buckler.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Kip-up",
+                "name": "Kip-up"
+              }
+            ]
+          },
+          {
+            "name": "Rondelero Flessibilità (Str)",
+            "sourceName": "Rondelero Flexibility (Ex)",
+            "description": "Come azione di attacco completo, un rondelero che brandisce una falcata in una mano e un fibbler nell'altra può alternarsi tra l'uso della sua falcata e il suo fibbler per ogni attacco. Questo non concede ulteriori attacchi o incorrere in sanzioni come fa il combattimento a due armi, e non le fa perdere il bonus della Classe Armatura dal suo fibbler.",
+            "sourceDescription": "As a full-attack action, a rondelero swashbuckler wielding a falcata in one hand and a buckler in the other can alternate between using his falcata and his buckler for each attack. This does not grant additional attacks or incur penalties as two-weapon fighting does, and does not cause her to lose his Armor Class bonus from her buckler.",
+            "level": 6,
+            "relations": []
+          },
+          {
+            "name": "Rondelero Chop (Str)",
+            "sourceName": "Rondelero Chop (Ex)",
+            "description": "Azione immediata: Quando il rondelero colpisce con un attacco in mischia usando un'arma da mischia leggera o con una mano, può spendere 1 punto di dolore per tentare una prova di manovra in combattimento contro il bersaglio del suo attacco senza provocare attacchi di opportunità.",
+            "sourceDescription": "Immediate action: When the rondelero swashbuckler hits with a melee attack using a light or one-handed slashing melee weapon, he can spend 1 panache point to attempt a sunder combat maneuver check against the target of his attack without provoking attacks of opportunity.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          },
+          {
+            "name": "Taglio di taglio (Str)",
+            "sourceName": "Shattering Chop (Ex)",
+            "description": "Azione a tutto tondo: Mentre il rondelero swashbuckler ha almeno 1 punto di panache, può tentare una braciola frantumante, mettendo insieme tutto il suo potenziale di attacco in una singola manovra di combattimento con un solee sunder con un'arma da taglio leggera o con una mano. Quando lo fa, ottiene un bonus di +4 sulla sua prova di manovra in combattimento e ignora metà della durezza dell'oggetto che affonda.",
+            "sourceDescription": "Full-round action: While the rondelero swashbuckler has at least 1 panache point, he can attempt a shattering chop, pooling all of his attack potential into a single melee sunder combat maneuver with a light or one-handed slashing weapon. When he does, he gains a +4 bonus on his combat maneuver check and ignores half of the hardness of the item he sunders.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Perfect thrust",
+                "name": "Spinta perfetta"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Spadaccino del Rostland",
+        "sourceName": "Rostland Bravo",
+        "description": "La città libera di Restov ospita numerose scuole di duello, dalla rinomata Accademia Aldori ai piccoli campi di addestramento nelle case dei maestri di lama. Gli studenti di queste scuole sono notoriamente competitivi, e i duelli di strada all'alba e al tramonto sono una costante della vita di Restov. Nella maggior parte dei casi, mentre questi \"studenti di meno\" non insegnano le tecniche ufficiali Aldori, i loro metodi si mescolano bene con quello stile caratteristico. Non sorprende che molti studenti alla fine si allenino con lo stile di Restov. Le tecniche più avanzate portano nomi a tema drago come un tacco per i tradizionalisti Aldori, che non hanno mai dimenticato la loro schiacciante sconfitta da parte dei draghi del Conquistatore nella Valle del Fuoco.",
+        "sourceDescription": "The Free City of Restov is host to numerous dueling schools, from the renowned Aldori Academy to tiny training grounds in blademasters' homes. Students of these schools are notoriously competitive, and street-corner duels at dawn and dusk are a constant of Restov life. In most cases, while these \"lesser schools\" do not teach official Aldori techniques, their methods mesh well with that signature style. Unsurprisingly, many students eventually train in the Aldori style, whether because they aspire to join the swordlords' ranks or simply for the challenge of mastering the legendary weapon. While some favor more technical approaches, others study flashier maneuvers, wielding the curved blade with artful flair. Disdainfully called \"bravos\" by classically trained rivals, students of this approach have claimed the label with pride. The Rostland bravos' most advanced techniques bear dragon-themed names as a snub to traditionalist Aldori swordlords, who have never forgotten their crushing defeat by Choral the Conqueror's dragons at the Valley of Fire.",
+        "id": "rostland_bravo",
+        "sources": [
+          "Adventurer's Guide"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Abilità della classe rimosse: Scalare, Nuotare",
+            "sourceDescription": "Removed class skills: Climb, Swim",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Aldori Swashbuckler (Str)",
+            "sourceName": "Aldori Swashbuckler (Ex)",
+            "description": "Un bravo Rostland si concentra sulla spada duellante Aldori, disprezzando i fibbiers utilizzati da duellanti di altri stili. Inoltre, la relativa sicurezza e comfort creatura consentito dalla vita nella città tentacolare di Restov riduce il suo bisogno di atletica. Un bravo Rostland guadagna Exotic Weapon Proficiency (Aldori duellante spada) come un talento bonus.\n\nIl bravo Rostland non è esperto con i fibbie.",
+            "sourceDescription": "A Rostland bravo focuses on the Aldori dueling sword, scorning the bucklers used by duelists of other styles. In addition, the relative safety and creature comforts allowed by life in the sprawling city of Restov reduces her need for athleticism. A Rostland bravo gains Exotic Weapon Proficiency (Aldori dueling sword) as a bonus feat.\n\nThe Rostland bravo is not proficient with bucklers.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Armor proficiencies",
+                "name": "Proficienze di armatura"
+              }
+            ]
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "L'allenamento e la personalità di un bravo Rostland la distinguevano dal tipico swashbuckler e, a causa di queste differenze (così come l'impatto del suo allenamento Aldori), ottiene le seguenti azioni.\n\nQueste azioni funzionano solo quando il bravo brandisce solo una spada da duello Aldori.",
+            "sourceDescription": "A Rostland bravo's training and personality set her apart from the typical swashbuckler, and as a result of these differences (as well as the impact of her Aldori training), she gains the following deeds.\n\nThese deeds function only when the bravo is wielding just an Aldori dueling sword.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Vittoria inevitabile (Str)",
+            "sourceName": "Inevitable Victory (Ex)",
+            "description": "La tecnica del Bravo Rostland è tutta una questione di stile; una dimostrazione della sua abilità è sufficiente per far sì che qualsiasi rissa Restov riconsidera la scelta di una lotta.\n\nLivello 3: Il Bravo di Rostland ottiene il Dazzling Display come un'impresa bonus. Può attivare il suo effetto solo mentre impugna una spada duellante Aldori, e deve spendere 1 punto di panache per farlo.",
+            "sourceDescription": "The Rostland bravo's technique is all about flair; a display of her skill is enough to make any Restov brawler reconsider picking a fight.\n\nLevel 3: The Rostland bravo gains Dazzling Display as a bonus feat. She can activate its effect only while wielding an Aldori dueling sword, and she must spend 1 panache point to do so.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Menacing swordplay",
+                "name": "Minacciante spadaccino"
+              }
+            ]
+          },
+          {
+            "name": "Sensazione di vento spazzante (Str)",
+            "sourceName": "Sweeping Wind Feint (Ex)",
+            "description": "Il bravo Rostland padroneggia uno stile esotico, lanciando la lama all'altra mano ed eseguendo un attacco radicale o una barra verso l'alto prima che l'avversario reagisca.\n\nAzione veloce: una volta per round, può spendere 1 punto di panache per tentare una finzione.",
+            "sourceDescription": "The Rostland bravo masters an exotic feinting style, tossing her blade to the other hand and performing a sweeping attack or upward slash before the opponent reacts.\n\nSwift action: Once per round, she can spend 1 point of panache to attempt a feint.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Superior feint",
+                "name": "Pittura superiore"
+              }
+            ]
+          },
+          {
+            "name": "La rabbia del drago (Str)",
+            "sourceName": "Dragon's Rage (Ex)",
+            "description": "Il bravo Rostland può mettere da parte la moderazione a favore di un attacco accecante e veloce di attacchi imprevedibili ispirati in parte dalla travolgente brutalità di un drago in combattimento.\n\nUna volta per round come parte di un attacco completo, il bravo può spendere 1 punto di panache per fare un attacco aggiuntivo con la sua spada duello Aldori al suo bonus di attacco più alto. Se riduce una creatura a 0 o meno punti ferita con questo attacco aggiuntivo, riconquista 2 punti di panache piuttosto che il normale 1 punto che guadagnerebbe colpendo un colpo mortale.",
+            "sourceDescription": "The Rostland bravo can cast aside restraint in favor of a blindingly fast assault of unpredictable strikes inspired in part by the overwhelming brutality of a dragon in combat.\n\nOnce per round as part of a full attack, the bravo can spend 1 panache point to make an additional attack with her Aldori dueling sword at her highest attack bonus. If she reduces a creature to 0 or fewer hit points with this additional attack, she regains 2 panache points rather than the normal 1 point she would gain from striking a killing blow.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          },
+          {
+            "name": "Il terrore del grande Wyrm (Str)",
+            "sourceName": "Terror of the Great Wyrm (Ex)",
+            "description": "Il Bravo Rostland può usare il suo inevitabile atto di vittoria come parte di un attacco completo o della rabbia del drago. Se una creatura demoralizzata in questo modo sarebbe scossa per 3 o più round, il Bravo Rostland può rendere il bersaglio spaventato per 1 round prima di essere scosso per la durata appropriata.",
+            "sourceDescription": "The Rostland bravo can use her inevitable victory deed as part of a full attack or dragon's rage. If a creature demoralized in this way would be shaken for 3 or more rounds, the Rostland bravo can make the target frightened for 1 round before becoming shaken for the appropriate duration.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Swashbuckler's edge",
+                "name": "Bordo di Swashbuckler"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Rotenna Derviscio",
+        "sourceName": "Whirling Dervish",
+        "description": "A Qadira e in tutto l'Impero Padishah, gli adoratori di Sarenrae lodano il Fiore d'Alba attraverso la danza. I suoi seguaci più bellicosi adattarono queste danze in forme marziali aggraziate, e il loro stile di swashbuckling è temuto in tutta la regione del Mar Interno e oltre per la sua capacità di devastare i nemici con uno scimitaro attraverso il movimento e l'agilità indipendentemente dalla forza delle armi.",
+        "sourceDescription": "In Qadira and throughout the Padishah Empire, Sarenrae's worshipers praise the Dawnflower through dance. Her more warlike followers adapted these dances into graceful martial forms, and their swashbuckling style is feared throughout the Inner Sea region and beyond for its ability to devastate foes with a scimitar through motion and agility regardless of strength of arms.",
+        "id": "whirling_dervish",
+        "sources": [
+          "Advanced Class Origins"
+        ],
+        "features": [
+          {
+            "name": "Dervish Finesse (Str)",
+            "sourceName": "Dervish Finesse (Ex)",
+            "description": "Un derviscio vorticoso può trattare uno scimitaro come un'arma da mischia piercing con una sola mano ai fini della finezza del weshbuckler e di tutti i talenti e le abilità di classe che si riferiscono a tale arma. Non deve portare un'arma o uno scudo in mano per ottenere questo beneficio.",
+            "sourceDescription": "A whirling dervish can treat a scimitar as a one-handed piercing melee weapon for the purposes of swashbuckler finesse and all feats and class abilities that refer to such a weapon. She must not be carrying a weapon or shield in her off hand to gain this benefit.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Swashbuckler finesse",
+                "name": "Accuratezza dello spadaccino",
+                "featureId": "swashbuckler-finesse-ex"
+              }
+            ]
+          },
+          {
+            "name": "La misericordia dei fiori di alba (Str)",
+            "sourceName": "Dawnflower's Mercy (Ex)",
+            "description": "Mentre la violenza è talvolta necessaria per purificare il male, il desiderio di redenzione di Sarenrae impedisce ai suoi dervisci di riverire nella sconfitta di un nemico.\n\nUn derviscio vorticoso non guadagna alcun dolore per aver lasciato cadere un nemico al di sotto di 0 punti ferita a meno che quel nemico non sia un malvagio estraneo o non morto, o se il danno che ha inflitto era non letale.\n\nInoltre, guadagna 1 punto di panache se causa un malfattore con un numero di dadi colpiti pari ad almeno 1/2 del suo livello di personaggio per arrendersi a lei. Può ottenere questo beneficio non più di una volta per round, anche se più nemici si arrendono.",
+            "sourceDescription": "While violence is sometimes necessary to cleanse evil, Sarenrae's desire for redemption prevents her dervishes from reveling in a foe's defeat.\n\nA whirling dervish does not gain any panache for dropping a foe below 0 hit points unless that foe is an evil outsider or undead, or if the damage she dealt was nonlethal.\n\nAdditionally, she gains 1 panache point if she causes an evildoer with a number of Hit Dice equal to at least 1/2 her character level to surrender to her. She can gain this benefit no more than once per round, even if multiple enemies surrender.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Panache",
+                "name": "Eleganza",
+                "featureId": "panache-ex"
+              }
+            ]
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un derviscio vorticoso ottiene le seguenti azioni.",
+            "sourceDescription": "A whirling dervish gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "La danza del derviscio (Str)",
+            "sourceName": "Dervish Dance (Ex)",
+            "description": "Un derviscio vorticoso può usare il suo modificatore di Destrezza invece del suo modificatore di Forza sui tiri per i danni in mischia quando usa la sua finezza da swashbuckler. Conta come avere l'impresa di Danza Derviscio per soddisfare i prerequisiti di prodezza.",
+            "sourceDescription": "A whirling dervish can use her Dexterity modifier instead of her Strength modifier on melee damage rolls when using her swashbuckler finesse. She counts as having the Dervish Dance feat for purposes of meeting feat prerequisites.",
+            "level": 4,
+            "relations": []
+          },
+          {
+            "name": "Il canto della notte (Str)",
+            "sourceName": "Whirlwind Dance (Ex)",
+            "description": "Un derviscio vorticoso può spazzare attraverso le linee dei suoi avversari come un ciclone.\n\nAzione a tutto tondo: può spendere 1 punto di panache per muoversi fino alla sua velocità. Può effettuare attacchi contro creature con la sua portata durante questo movimento, fino al numero di attacchi a cui ha diritto con un attacco completo. Ogni attacco viene effettuato al suo bonus di attacco più alto e deve colpire una creatura diversa. Questo movimento provoca attacchi di opportunità come normale.",
+            "sourceDescription": "A whirling dervish can sweep through her opponents' lines like a cyclone.\n\nFull-round action: She can spend 1 panache point to move up to her speed. She can make attacks against creatures with her reach during this movement, up to the number of attacks she's entitled to with a full attack. Each attack is made at her highest attack bonus, and must target a different creature. This movement provokes attacks of opportunity as normal.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Superior feint, targeted strike",
+                "name": "Feint superiore, sciopero mirato"
+              }
+            ]
+          },
+          {
+            "name": "Danza dell'alba (Str)",
+            "sourceName": "Dance of Dawn (Ex)",
+            "description": "Ogni volta che un derviscio vorticoso è in condizioni di scarsa luminosità o più luminoso e colpisce con un attacco in mischia, può spendere 1 punto di mal di testa per riflettere la luce dalla sua lama negli occhi del suo bersaglio. Quell'avversario è accecato per 1 round. Un successo Fortitude save (CD = 10 + 1/2 il livello di classe del derviscio vorticoso + il suo modificatore di Destrezza) nega questo effetto.",
+            "sourceDescription": "Whenever a whirling dervish is in conditions of dim light or brighter and hits with a melee attack, she can spend 1 panache point to reflect the light off her blade into the eyes of her target. That opponent is blinded for 1 round. A successful Fortitude save (DC = 10 + 1/2 the whirling dervish's class level + her Dexterity modifier) negates this effect.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bleeding wound",
+                "name": "Ferita da sanguinamento"
+              }
+            ]
+          },
+          {
+            "name": "Danza della Misericordia (Str)",
+            "sourceName": "Dance of Mercy (Ex)",
+            "description": "Quando un derviscio vorticoso conferma un colpo critico con un'arma da mischia leggera o con una sola mano, oltre al danno normale, può spendere 1 punto di dolore per infliggere una pugnalata mortale. Il bersaglio deve riuscire a un tiro salvezza sulla Tempra (CD = 10 + 1/2 livello di classe del derviscio + il suo modificatore di Destrezza) o prendere una quantità di danno non letale pari ai suoi punti di attacco attuali + 1, come pure il dewash di 1 ora diventa il deperformato.",
+            "sourceDescription": "When a whirling dervish confirms a critical hit with a light or one-handed piercing melee weapon, in addition to the normal damage, she can spend 1 panache point to inflict a deadly stab. The target must succeed at a Fortitude saving throw (DC = 10 + 1/2 the dervish's class level + her Dexterity modifier) or take an amount of nonlethal damage equal to its current hit points + 1, as well as becomes paralyzed for 1 hour. Performing this deed doesn't grant the swashbuckler a panache point.",
+            "level": 19,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Deadly stab",
+                "name": "Colpo mortale"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Viandante delle terre selvagge",
+        "sourceName": "Wildstrider",
+        "description": "La maggior parte dei falchi chiama le città la loro casa, ma alcuni preferiscono deserti, paludi, montagne o boschi, dove il terreno accidentato garantisce loro un vantaggio e hanno poco interesse per i comfort di uno stile di vita urbano.",
+        "sourceDescription": "Most swashbucklers call cities their home, but some prefer deserts, marshlands, mountains, or woods, where the rough terrain grants them an advantage, and have little interest in the comforts of an urban lifestyle.",
+        "id": "wildstrider",
+        "sources": [
+          "Ultimate Wilderness"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Conoscenza (natura), Furtività, Sopravvivenza\n\nAbilità di classe rimosse: Conoscenza (nobilità), Motivo del senso, Sleeting of Hand",
+            "sourceDescription": "Additional class skills: Knowledge (nature), Stealth, Survival\n\nRemoved class skills: Knowledge (nobility), Sense Motive, Sleight of Hand",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Gesta",
+            "sourceName": "Deeds",
+            "description": "Un selvaggio ottiene le seguenti azioni.",
+            "sourceDescription": "A wildstrider gains the following deeds.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Sotterfugio (Str)",
+            "sourceName": "Subterfuge (Ex)",
+            "description": "Livello 1: Un Wildstrider aggiunge Furtività alla lista delle abilità a cui si applica l'atto di derring-do.\n\nLivello 15: aggiunge Furtività alla lista delle abilità su cui può prendere 10 usando l'azione del rompiscatole.",
+            "sourceDescription": "Level 1: A wildstrider adds Stealth to the list of skills to which the derring-do deed applies.\n\nLevel 15: She adds Stealth to the list of skills on which she can take 10 using the swashbuckler's edge deed.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Derring-do, swashbuckler's edge",
+                "name": "Derring-do, bordo di swashbuckler"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Dodging panache",
+                "name": "Schivare il panach"
+              }
+            ]
+          },
+          {
+            "name": "Passo di Adroit (Str)",
+            "sourceName": "Adroit Step (Ex)",
+            "description": "Azione veloce: Un wildstrider può trattare un terreno di 5 piedi quadrati di terreno difficile come se fosse un terreno normale. Se spende anche un punto di panach, può trattare tutti i terreni difficili come se fosse un terreno normale fino alla fine del suo turno.",
+            "sourceDescription": "Swift action: A wildstrider can treat a 5-foot square of difficult terrain as if it were normal terrain. If she also spends a panache point, she can treat all difficult terrain as though it were normal terrain until the end of her turn.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Kip-up",
+                "name": "Kip-up"
+              }
+            ]
+          },
+          {
+            "name": "Il mio amico (Str)",
+            "sourceName": "Keen Gaze (Ex)",
+            "description": "Mentre uno stregone ha almeno 1 punto di panache, può ignorare la possibilità di perdere l'occultamento (ma non l'occultamento totale) causato da nebbia normale e magica, fumo e sottobosco, ma non altre fonti di occultamento o un'occasione mancata, come la sfocatura.",
+            "sourceDescription": "While a wildstrider has at least 1 panache point, she can ignore the miss chance from concealment (but not total concealment) caused by normal and magical fog, smoke, and undergrowth, but not other sources of concealment or a miss chance, such as blur.",
+            "level": 11,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Subtle blade",
+                "name": "Lama sottile"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

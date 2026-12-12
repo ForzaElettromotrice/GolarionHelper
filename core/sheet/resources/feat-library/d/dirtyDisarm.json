@@ -1,0 +1,91 @@
+{
+  "id": "dirtyDisarm",
+  "name": "Disarma sporca",
+  "description": "Puoi tirare trucchi sporchi mentre disarma i tuoi nemici.\n\nPuoi provare a eseguire un trucco sporco e una manovra di disarmo insieme contro un singolo bersaglio come azione a tutto tondo. Si tenta un singolo controllo di manovra di combattimento per entrambe le manovre. Se il tuo CMB è diverso per i due tipi di manovre, usa il più basso dei due bonus. Se la CMD del tuo bersaglio è diversa rispetto ai due tipi di manovre, usa la CMD più alta. Se si riesce al controllo, si esegue con successo entrambe le manovre di combattimento.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Sporco Trucco Migliorato",
+      "feat": {
+        "id": "improvedDirtyTrick"
+      }
+    },
+    {
+      "description": "Disarmare Migliorato",
+      "feat": {
+        "id": "improvedDisarm"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dirty Disarm",
+    "summary": "Puoi tirare trucchi sporchi mentre disarma i tuoi nemici.",
+    "sourceSummary": "You can pull dirty tricks while disarming your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Migliorato",
+            "sourceText": "Improved Dirty Trick",
+            "featId": "improvedDirtyTrick"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi provare a eseguire un trucco sporco e una manovra di disarmo insieme contro un singolo bersaglio come azione a tutto tondo. Si tenta una singola prova di manovra in combattimento per entrambe le manovre. Se il tuo BMC è diverso per i due tipi di manovre, usa il più basso dei due bonus. Se la DMC del tuo bersaglio è diversa rispetto ai due tipi di manovre, usa la DMC più alta. Se si riesce al controllo, si esegue con successo entrambe le manovre di combattimento.",
+    "sourceDescription": "You can attempt to perform a dirty trick and a disarm maneuver together against a single target as a full-round action. You attempt a single combat maneuver check for both maneuvers. If your CMB is different for the two types of maneuvers, use the lower of the two bonuses. If your target's CMD is different against the two types of maneuvers, use the higher CMD. If you succeed at the check, you successfully perform both combat maneuvers."
+  }
+}

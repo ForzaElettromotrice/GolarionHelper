@@ -1,0 +1,57 @@
+{
+  "id": "uncivilizedTactics",
+  "name": "Tattica incivile",
+  "description": "Non hai mai avuto il lusso di permettere ai tuoi nemici una lotta equa, poiché combattere in natura spesso combatte per la tua stessa sopravvivenza.\n\nCome azione standard, puoi provare un controllo di manovra di combattimento contro una creatura non più di una categoria di dimensioni più grande di te. Questo provoca un attacco di opportunità dal bersaglio della manovra. Se il controllo ha successo, puoi impedire al bersaglio di usare un braccio (o un arto simile) o un attacco naturale a tua scelta per 1 round. Per ogni 5 con cui il risultato del controllo supera il CMD del bersaglio, il braccio interessato o l'attacco naturale è inutilizzabile per 1 round aggiuntivo. Il bersaglio può riprendere l'uso del suo arto disabile o attacco naturale prendendo un'azione standard per farlo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Uncivilized Tactics",
+    "summary": "Non hai mai avuto il lusso di permettere ai tuoi nemici una lotta equa, poiché combattere in natura spesso combatte per la tua stessa sopravvivenza.",
+    "sourceSummary": "You've never had the luxury of allowing your enemies a fair fight, as fighting in the wild is often fighting for your very survival.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi provare una prova di manovra in combattimento contro una creatura non più di una categoria di dimensioni più grande di te. Questo provoca un attacco di opportunità dal bersaglio della manovra. Se il controllo ha successo, puoi impedire al bersaglio di usare un braccio (o un arto simile) o un attacco naturale a tua scelta per 1 round. Per ogni 5 con cui il risultato del controllo supera il DMC del bersaglio, il braccio interessato o l'attacco naturale è inutilizzabile per 1 round aggiuntivo. Il bersaglio può riprendere l'uso del suo arto disabile o attacco naturale prendendo un'azione standard per farlo.",
+    "sourceDescription": "As a standard action, you can attempt a combat maneuver check against a creature no more than one size category larger than yourself. This provokes an attack of opportunity from the target of the maneuver. If the check is successful, you can prevent the target from using one arm (or similar limb) or one natural attack of your choice for 1 round. For every 5 by which your check result exceeds the target's CMD, the affected arm or natural attack is unusable for 1 additional round. The target can regain the use of its disabled limb or natural attack by taking a standard action to do so."
+  }
+}

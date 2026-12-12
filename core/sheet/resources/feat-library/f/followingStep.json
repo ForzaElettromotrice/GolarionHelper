@@ -25,5 +25,39 @@
       "message": "Applicare manualmente le regole di Ancora un Passo: https://golarion.altervista.org/wiki/Talenti/Ancora_un_Passo. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Following Step",
+    "summary": "È possibile chiudere ripetutamente la distanza quando i nemici cercano di allontanarsi, senza ostacolare il normale movimento.",
+    "sourceSummary": "You can repeatedly close the distance when foes try to move away, without impeding your normal movement.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Inseguire",
+            "sourceText": "Step Up",
+            "featId": "stepUp"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza l'impresa Step Up per seguire un nemico adiacente, è possibile spostare fino a 10 piedi. Puoi ancora fare un passo di 5 piedi durante il tuo turno successivo e qualsiasi movimento che fai usando questo talento non sottrae alcuna distanza dal tuo movimento durante il tuo turno successivo.\n\nNormale:\n\nPuoi fare solo un passo di 5 piedi per seguire un avversario usando Step Up.",
+    "sourceDescription": "When using the Step Up feat to follow an adjacent foe, you may move up to 10 feet. You may still take a 5-foot step during your next turn, and any movement you make using this feat does not subtract any distance from your movement during your next turn.\n\nNormal:\n\nYou can only take a 5-foot step to follow an opponent using Step Up."
+  }
 }

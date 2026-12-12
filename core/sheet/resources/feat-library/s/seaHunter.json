@@ -26,5 +26,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento; Prerequisito da verificare manualmente: Marinide Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sea Hunter",
+    "summary": "I tuoi colpi buttano fuori equilibrio gli avversari del nuoto.",
+    "sourceSummary": "Your blows knock swimming opponents off balance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", merfolk.",
+            "sourceText": ", merfolk."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua un attacco in mischia di successo contro un bersaglio da nuoto, come azione gratuita si può tentare di battere il bersaglio fuori equilibrio. Trattalo come una manovra di combattimento di viaggio. Se si riesce, il bersaglio è considerato fuori equilibrio fino a quando non recupera il suo equilibrio, di solito facendo un controllo Nuota sul suo turno. Questo talento non ha alcun effetto sulle creature con una velocità di nuoto, quelle che usano la magia come la libertà di movimento e le creature che non possono essere inciampate.",
+    "sourceDescription": "When you make a successful melee attack against a swimming target, as a free action you can attempt to knock the target off balance. Treat this as a trip combat maneuver. If you succeed, the target is considered off-balance until it recovers its balance, usually by making a Swim check on its turn. This feat has no effect on creatures with a swim speed, those using magic such as freedom of movement, and creatures that can't be tripped."
+  }
 }

@@ -35,5 +35,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 3 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mounted Blade",
+    "summary": "Puoi usare lo slancio della tua cavalcatura per portare la tua arma attraverso un nemico e in un altro.",
+    "sourceSummary": "You can use the momentum of your mount to carry your weapon through one foe and into another.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ", Ride 3 ranghi.",
+            "sourceText": ", Ride 3 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi l'impresa Ride-By Attack, se il tuo attacco colpisce, puoi anche effettuare un attacco contro un bersaglio adiacente al tuo bersaglio originale. Si prende una penalità -5 su questo attacco aggiuntivo, che non beneficia di alcun effetto di una carica.",
+    "sourceDescription": "When you use the Ride-By Attack feat, if your attack hits, you can also make an attack against a target adjacent to your original target. You take a -5 penalty on this additional attack, which does not benefit from any effects of a charge."
+  }
 }

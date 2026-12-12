@@ -1,0 +1,53 @@
+{
+  "id": "takeTheHit",
+  "name": "Prendi il colpo",
+  "description": "Puoi proteggere il corpo del tuo partner con il tuo.\n\nFinché un alleato con l'impresa di Bonded Mind è adiacente a te, puoi scegliere di assorbire fino alla metà del danno del punto ferita da qualsiasi attacco che lo colpisce, come se fosse soggetto a uno scudo altro incantesimo. L'uso di questa capacità è un'azione immediata e si applica solo a un attacco, anche se l'alleato viene colpito da più attacchi come parte della stessa azione.",
+  "types": [
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Mente legata",
+      "feat": {
+        "id": "bondedMind"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Take the Hit",
+    "summary": "Puoi proteggere il corpo del tuo partner con il tuo.",
+    "sourceSummary": "You can shield your partner's body with your own.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Squadra",
+        "sourceDescription": "Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Mente legata",
+            "sourceText": "Bonded Mind",
+            "featId": "bondedMind"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Finché un alleato con l'impresa di Bonded Mind è adiacente a te, puoi scegliere di assorbire fino alla metà del danno del punto ferita da qualsiasi attacco che lo colpisce, come se fosse soggetto a uno scudo altro incantesimo. L'uso di questa capacità è un'azione immediata e si applica solo a un attacco, anche se l'alleato viene colpito da più attacchi come parte della stessa azione.",
+    "sourceDescription": "As long as an ally with the Bonded Mind feat is adjacent to you, you can choose to absorb up to half of the hit point damage from any attack that strikes him, as if subject to a shield other spell. Using this ability is an immediate action, and it only applies to one attack, even if the ally is hit by multiple attacks as part of the same action."
+  }
+}

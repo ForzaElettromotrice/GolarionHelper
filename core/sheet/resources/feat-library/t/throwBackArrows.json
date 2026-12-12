@@ -1,0 +1,87 @@
+{
+  "id": "throwBackArrows",
+  "name": "Rimetti le frecce",
+  "description": "Quando si cattura frecce e altre munizioni a distanza, è possibile immediatamente lanciarli contro i nemici.\n\nQuando si utilizza l'impresa Frecce di snatch, è possibile lanciare un pezzo catturato di munizioni a distanza (come una freccia, un bullone o un proiettile a fionda, ma non un proiettile da arma da fuoco) come se fosse un'arma lanciata con un incremento di portata di 20 piedi (anche se non è il tuo turno). Le munizioni lanciate infligge la normale quantità di danni per il suo tipo più il tuo modificatore di forza, e non si prende una penalità per aver lanciato un'arma che non è progettata per essere lanciata. Questo attacco provoca attacchi di opportunità come normale.\n\nDevi avere almeno una mano libera (non tenere nulla) per usare questo talento.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 17",
+      "expression": "@dex >= 17"
+    },
+    {
+      "description": "Deviare Frecce",
+      "feat": {
+        "id": "deflectArrows"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Afferrare Frecce",
+      "feat": {
+        "id": "snatchArrows"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Throw Back Arrows",
+    "summary": "Quando si cattura frecce e altre munizioni a distanza, è possibile immediatamente lanciarli contro i nemici.",
+    "sourceSummary": "When you catch arrows and other ranged ammunition, you can immediately hurl them at your enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, ",
+            "sourceText": "Dex 17, "
+          },
+          {
+            "text": "Deviare Frecce",
+            "sourceText": "Deflect Arrows",
+            "featId": "deflectArrows"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Afferrare Frecce",
+            "sourceText": "Snatch Arrows",
+            "featId": "snatchArrows"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza l'impresa Frecce di snatch, è possibile lanciare un pezzo catturato di munizioni a distanza (come una freccia, un bullone o un proiettile a fionda, ma non un proiettile da arma da fuoco) come se fosse un'arma lanciata con un incremento di portata di 20 piedi (anche se non è il tuo turno). Le munizioni lanciate infligge la normale quantità di danni per il suo tipo più il tuo modificatore di forza, e non si prende una penalità per aver lanciato un'arma che non è progettata per essere lanciata. Questo attacco provoca attacchi di opportunità come normale.\n\nDevi avere almeno una mano libera (non tenere nulla) per usare questo talento.",
+    "sourceDescription": "When using the Snatch Arrows feat, you can throw a caught piece of ranged ammunition (such as an arrow, bolt, or sling bullet, but not a firearm bullet) as though it were a thrown weapon with a range increment of 20 feet (even though it isn't your turn). The thrown ammunition deals the normal amount of damage for its type plus your Strength modifier, and you don't take a penalty for throwing a weapon that isn't designed to be thrown. This attack provokes attacks of opportunity as normal.\n\nYou must have at least one hand free (holding nothing) to use this feat."
+  }
+}

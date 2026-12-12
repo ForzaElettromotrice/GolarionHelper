@@ -23,5 +23,40 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Carisma 13, Costituzione 13, Assorbire Spirito, Diplomazia 5 gradi, occorre essere morti almeno una volta o essere stati posseduti da una creatura non morta. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spirit Speaker",
+    "summary": "Assorbendo gli spiriti, puoi imparare a liberarli.",
+    "sourceSummary": "By absorbing spirits, you can learn how to set them free.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 13, Cos 13, ",
+            "sourceText": "Cha 13, Con 13, "
+          },
+          {
+            "text": "Assorbire Spirito",
+            "sourceText": "Absorb Spirit",
+            "featId": "absorbSpirit"
+          },
+          {
+            "text": ", Diplomazia 5 gradi, deve essere morto almeno una volta o essere stato posseduto da una creatura non morta.",
+            "sourceText": ", Diplomacy 5 ranks, must have died at least once or been possessed by an undead creature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando assorbite uno spirito con l’impresa dello Spirito Assorbitore, potete conversare con esso attraverso un dialogo interno nella vostra mente. Mentre conversate con lo spirito, potete tentare le prove di Diplomazia per cambiare il suo atteggiamento verso di voi, come un normale uso di quella abilità. Se sei un medium con la funzione di classe di canalizzazione di ritrovo, ottieni un bonus di +4 su queste prove di Diplomazia. Una volta che l'atteggiamento dello spirito è indifferente o migliore, puoi chiedere di sapere cosa deve essere fatto per porre lo spirito a riposo, anche se la CD per farlo è la CD a cambiare il suo atteggiamento attuale +15. Questo tiene conto dei modificatori di circostanze per la richiesta in una situazione tipica, anche se potrebbe essere più alto o più basso in una circostanza insolita.\n\nL’atteggiamento iniziale dello spirito è di solito ostile poiché l’hai distrutto e imprigionato dentro di te, interferendo con il suo ringiovanimento. Se è lo spirito di una creatura non morta, ha lo stesso bonus di Carisma che aveva mentre si manifestava completamente. Se lo spirito è quello di un ritrovo, ha un carisma efficace basato sulla sua CR utilizzando la seguente tabella.\n\n| Haunt CR | Carisma efficace | (Modifier) |\n| --- | --- | --- |\n| 1-4 | 12 | (+1) |\n| 5-8 | 16 | (+3) |\n| 9-12 | 20 | (+5) |\n| 13-16 | 24 | (+7) |\n| 17-20 | 28 | (+9) |\n| 21+ | 32 | (+11) |\n\nConversare con uno spirito in questo modo sconvolge la mente. Ogni volta che si tenta una prova di Diplomazia utilizzando questa capacità di influenzare l'atteggiamento dello spirito o fare una richiesta, si prende 1 punto di danno Saggezza. Nessun effetto può prevenire o ridurre il danno di abilità, né il danno di abilità può essere guarito o soppresso con qualsiasi mezzo fino a quando non si rilascia lo spirito.\n\nSpeciale:\n\nSe si utilizza il sistema di sanità mentale, quando si tenta una prova di Diplomazia utilizzando questa capacità, si prendono 1d6 punti di danno di sanità mentale invece di 1 punto di danno di Saggezza. Nessun effetto può prevenire o ridurre il danno, né il danno può essere guarito o soppresso con qualsiasi mezzo fino a quando non si rilascia lo spirito.",
+    "sourceDescription": "When you absorb a spirit with the Absorb Spirit feat, you can converse with it through an internal dialogue in your mind. While conversing with the spirit, you can attempt Diplomacy checks to change its attitude toward you, as a normal use of that skill. If you are a medium with the haunt channeler class feature, you gain a +4 bonus on these Diplomacy checks. Once the spirit's attitude is indifferent or better, you can request to know what must be done to lay the spirit to rest, though the DC to do so is the DC to change its current attitude + 15. This takes into account the circumstance modifiers for the request in a typical situation, though it could be higher or lower in an unusual circumstance.\n\nThe spirit's starting attitude is usually hostile since you destroyed it and imprisoned it within you, interfering with its rejuvenation. If it's the spirit of an undead creature, it has the same Charisma bonus it had while fully manifested. If the spirit is that of a haunt, it has an effective Charisma based on its CR using the following table.\n\n| Haunt CR | Effective Charisma | (Modifier) |\n| --- | --- | --- |\n| 1-4 | 12 | (+1) |\n| 5-8 | 16 | (+3) |\n| 9-12 | 20 | (+5) |\n| 13-16 | 24 | (+7) |\n| 17-20 | 28 | (+9) |\n| 21+ | 32 | (+11) |\n\nConversing with a spirit in this manner unsettles the mind. Each time you attempt a Diplomacy check using this ability to influence the spirit's attitude or make a request, you take 1 point of Wisdom damage. No effect can prevent or reduce the ability damage, nor can the ability damage be healed or suppressed by any means until you release the spirit.\n\nSpecial:\n\nIf you are using the sanity system, when you attempt a Diplomacy check using this ability, you take 1d6 points of sanity damage instead of 1 point of Wisdom damage. No effect can prevent or reduce the damage, nor can the damage be healed or suppressed by any means until you release the spirit.",
+    "descriptionFormat": "markdown"
+  }
 }

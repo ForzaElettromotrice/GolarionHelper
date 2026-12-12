@@ -23,5 +23,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento; Attacco Furtivo +3d6 o Colpo Studiato +3d6. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Surprise Maneuver",
+    "summary": "Le tue manovre sono devastanti contro i nemici svantaggiati.",
+    "sourceSummary": "Your maneuvers are devastating against disadvantaged foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "attacco di nascosto",
+            "sourceText": "sneak attack"
+          },
+          {
+            "text": " +3d6 o sciopero studiato +3d6.",
+            "sourceText": " +3d6 or studied strike +3d6."
+          }
+        ]
+      }
+    ],
+    "description": "Se hai un attacco di subdolo, quando tenti una prova di manovra in combattimento contro una creatura che stai fiancheggiando o che viene negato il suo bonus di Destrezza alla CA contro il tuo attacco, ottieni un bonus sulla prova di manovra in combattimento che è pari al numero di dadi di attacco di subdolo che giri.\n\nSe hai la privilegio di classe di combattimento studiata, puoi usare lo sciopero studiato su una prova di manovra in combattimento. Quando lo fai, ottieni un bonus sul controllo delle manovre di combattimento pari al numero di dadi da sciopero studiati.",
+    "sourceDescription": "If you have sneak attack, when you attempt a combat maneuver check against a creature that you are flanking or that is denied its Dexterity bonus to AC against your attack, you gain a bonus on the combat maneuver check that's equal to the number of sneak attack dice you roll.\n\nIf you have the studied combat class feature, you can use studied strike on a combat maneuver check. When you do so, you gain a bonus on the combat maneuver check equal to your number of studied strike dice."
+  }
 }

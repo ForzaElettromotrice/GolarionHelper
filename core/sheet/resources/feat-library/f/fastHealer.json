@@ -31,5 +31,48 @@
       "message": "Applicare manualmente le regole di Guarire Rapidamente: https://golarion.altervista.org/wiki/Talenti/Guarire_Rapidamente. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Fast Healer",
+    "summary": "Beneficia molto della tua guarigione, sia che si tratti di incantesimi o di guarigione naturale.",
+    "sourceSummary": "You benefit greatly from your healing, be it from spells or natural healing.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, ",
+            "sourceText": "Con 13, "
+          },
+          {
+            "text": "Duro a Morire",
+            "sourceText": "Diehard",
+            "featId": "diehard"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Resistenza Fisica",
+            "sourceText": "Endurance",
+            "featId": "endurance"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si riguadagnano punti ferita riposando o attraverso la guarigione magica, si recuperano punti ferita aggiuntivi pari alla metà del modificatore della Costituzione (minimo +1).",
+    "sourceDescription": "When you regain hit points by resting or through magical healing, you recover additional hit points equal to half your Constitution modifier (minimum +1)."
+  }
 }

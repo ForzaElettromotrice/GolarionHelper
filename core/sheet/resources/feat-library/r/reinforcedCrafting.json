@@ -1,0 +1,62 @@
+{
+  "id": "reinforcedCrafting",
+  "name": "Artigianato rinforzato",
+  "description": "Le tue creazioni magiche sono più dure di molte altre.\n\nQuando si crea un'arma magica, un'armatura magica o uno scudo magico, è possibile aggiungere un elemento fortificante all'oggetto. Ciò aumenta il costo totale di costruzione dell'articolo del 10%. Se si tratta di un'arma, quando si rompe, la penalità per attaccare e danneggiare i rotoli viene ridotta a -1 (questo non può mai ridurre la penalità di un'arma rotta per attaccare e danneggiare a 0 o un numero positivo). Se si tratta di un'armatura o di uno scudo, quando si rompe, il bonus che concede alla CA viene ridotto di un quarto, arrotondando verso il basso. Altri inconvenienti della condizione rotta per armi, armature e scudi si applicano ancora normalmente.\n\nNormale:\n\nUn'arma rotta impone una penalità di -2 ai tiri per colpire e danni. Il bonus di un vestito rotto di armatura o di uno scudo rotto concede ad CA è dimezzato.",
+  "types": [
+    "itemCreation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Creare Armi e Armature Magiche, Capacità di lanciare rendere intero oppure rasatura. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Reinforced Crafting",
+    "summary": "Le tue creazioni magiche sono più dure di molte altre.",
+    "sourceSummary": "Your magical creations are hardier than most.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Creazione oggetto",
+        "sourceDescription": "Item Creation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Creare Armi e Armature Magiche",
+            "sourceText": "Craft Magic Arms and Armor",
+            "featId": "craftMagicArmsAndArmor"
+          },
+          {
+            "text": ", Capacità di lanciare ",
+            "sourceText": ", ability to cast "
+          },
+          {
+            "text": "rendere intero",
+            "sourceText": "make whole"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "rasatura",
+            "sourceText": "mending"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si crea un'arma magica, un'armatura magica o uno scudo magico, è possibile aggiungere un elemento fortificante all'oggetto. Ciò aumenta il costo totale di costruzione dell'articolo del 10%. Se si tratta di un'arma, quando si rompe, la penalità per i tiri per colpire e per i danni viene ridotta a -1 (questo non può mai ridurre la penalità di un'arma rotta per attaccare e danneggiare a 0 o un numero positivo). Se si tratta di un'armatura o di uno scudo, quando si rompe, il bonus che concede alla CA viene ridotto di un quarto, arrotondando verso il basso. Altri inconvenienti della condizione rotta per armi, armature e scudi si applicano ancora normalmente.\n\nNormale:\n\nUn'arma rotta impone una penalità di -2 ai tiri per colpire e danni. Il bonus di un vestito rotto di armatura o di uno scudo rotto concede ad CA è dimezzato.",
+    "sourceDescription": "When you craft a magic weapon, magic armor, or magic shield, you can add a fortifying element to the item. This increases the item's total construction cost by 10%. If it's a weapon, when it becomes broken, the penalty to attack and damage rolls is reduced to -1 (this can never reduce a broken weapon's penalty to attack and damage to 0 or a positive number). If it's a suit of armor or a shield, when it becomes broken, the bonus it grants to AC is reduced by one-quarter, rounding down. Other drawbacks of the broken condition to weapons, armor, and shields still apply as normal.\n\nNormal:\n\nA broken weapon imposes a -2 penalty on attack and damage rolls. The bonus a broken suit of armor or a broken shield grants to AC is halved."
+  }
+}

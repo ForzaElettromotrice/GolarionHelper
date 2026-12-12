@@ -1,0 +1,53 @@
+{
+  "id": "greaterSerpentLash",
+  "name": "Serpente maggiore Lash",
+  "description": "La tua capacità di disarmare e tirare i nemici fuori equilibrio con la tua frusta è impressionante.\n\nQuando si effettua una manovra di disarmo o di viaggio con successo utilizzando l'impresa Serpent Lash, è possibile effettuare il vostro ulteriore tentativo di disarmo o di viaggio contro qualsiasi bersaglio alla portata della vostra frusta. Con una manovra di riposizionamento, puoi spostare la creatura bersaglio in qualsiasi punto alla portata della tua frusta.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Sferzata del Serpente",
+      "feat": {
+        "id": "serpentLash"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Serpent Lash",
+    "summary": "La tua capacità di disarmare e tirare i nemici fuori equilibrio con la tua frusta è impressionante.",
+    "sourceSummary": "Your ability to disarm and pull foes off balance with your whip is impressive.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sferzata del Serpente",
+            "sourceText": "Serpent Lash",
+            "featId": "serpentLash"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua una manovra di disarmo o di viaggio con successo utilizzando l'impresa Serpent Lash, è possibile effettuare il vostro ulteriore tentativo di disarmo o di viaggio contro qualsiasi bersaglio alla portata della vostra frusta. Con una manovra di riposizionamento, puoi spostare la creatura bersaglio in qualsiasi punto alla portata della tua frusta.",
+    "sourceDescription": "When you make a successful disarm or trip maneuver using the Serpent Lash feat, you can make your additional disarm or trip attempt against any target within your whip's reach. With a reposition maneuver, you can move the target creature to any point within your whip's reach."
+  }
+}

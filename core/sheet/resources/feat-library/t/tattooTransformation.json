@@ -1,0 +1,64 @@
+{
+  "id": "tattooTransformation",
+  "name": "Trasformazione del tatuaggio",
+  "description": "Hai imparato ad assumere parte della resistenza di una creatura convocata quando la assorbi come un tatuaggio.\n\nQuando usi l'Attitude del tatuaggio su una creatura che hai convocato, puoi ottenere la resistenza elementare di quella creatura finché è in forma di tatuaggio. Se la creatura ha resistenza a più tipi elementali, ne ottieni solo uno. Se la creatura è immune a un tipo elementare, si ottiene resistenza 20 a quel tipo. Ad esempio, se la creatura ha resistenza 10 sia al fuoco che al freddo e immunità all'elettricità, è possibile ottenere resistenza 10 al fuoco o al freddo o resistenza 20 all'elettricità finché la creatura è in forma di tatuaggio.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tracciare Tatuaggio Magico oppure Tatuaggio Varisiano; Sintonizzazione del tatuaggio; Spellcraft 9 ranghi. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tattoo Transformation",
+    "summary": "Hai imparato ad assumere parte della resistenza di una creatura convocata quando la assorbi come un tatuaggio.",
+    "sourceSummary": "You've learned to take on some of the resistance of a summoned creature when you absorb it as a tattoo.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tracciare Tatuaggio Magico",
+            "sourceText": "Inscribe Magical Tattoo",
+            "featId": "inscribeMagicalTattoo"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Tatuaggio Varisiano",
+            "sourceText": "Varisian Tattoo",
+            "featId": "varisianTattoo"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Sintonizzazione del tatuaggio",
+            "sourceText": "Tattoo Attunement",
+            "featId": "tattooAttunement"
+          },
+          {
+            "text": "; Spellcraft 9 ranghi.",
+            "sourceText": "; Spellcraft 9 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi l'Attitude del tatuaggio su una creatura che hai convocato, puoi ottenere la resistenza elementare di quella creatura finché è in forma di tatuaggio. Se la creatura ha resistenza a più tipi elementali, ne ottieni solo uno. Se la creatura è immune a un tipo elementare, si ottiene resistenza 20 a quel tipo. Ad esempio, se la creatura ha resistenza 10 sia al fuoco che al freddo e immunità all'elettricità, è possibile ottenere resistenza 10 al fuoco o al freddo o resistenza 20 all'elettricità finché la creatura è in forma di tatuaggio.",
+    "sourceDescription": "When you use Tattoo Attunement on a creature you've summoned, you can gain that creature's elemental resistance as long as it is in tattoo form. If the creature has resistance to multiple elemental types, you gain only one of them. If the creature is immune to an elemental type, you gain resistance 20 to that type. For example, if the creature has resistance 10 to both fire and cold and immunity to electricity, you can gain resistance 10 to either fire or cold or resistance 20 to electricity as long as the creature is in tattoo form."
+  }
+}

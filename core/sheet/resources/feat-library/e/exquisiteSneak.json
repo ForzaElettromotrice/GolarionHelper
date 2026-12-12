@@ -33,5 +33,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Furtività 6 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Exquisite Sneak",
+    "summary": "Sai come muoverti silenziosamente anche indossando qualche armatura.",
+    "sourceSummary": "You know how to move silently even while wearing some forms of armor.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Furtivo Attento",
+            "sourceText": "Careful Sneak",
+            "featId": "carefulSneak"
+          },
+          {
+            "text": ", Stealth 6 gradi.",
+            "sourceText": ", Stealth 6 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Non applicare la penalità di controllo armatura per armature leggere e medie sulle prove di abilità Furtività, non importa quanto velocemente ti muovi. Non è ancora possibile utilizzare Furtività durante l'esecuzione o la ricarica.",
+    "sourceDescription": "You do not apply the armor check penalty for light and medium armor on Stealth skill checks no matter how fast you move. You still cannot use Stealth while running or charging."
+  }
 }

@@ -38,5 +38,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata con l'arma preferita della propria divinità; Prerequisito da verificare manualmente: si deve venerare e ricevere incantesimi da una divinità Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Weapon of the Chosen",
+    "summary": "La tua divinità ti guida la mano quando combatti con la sua arma preferita.",
+    "sourceSummary": "Your deity guides your hand when you fight with her favored weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma del Prescelto Migliorata",
+            "sourceText": "Improved Weapon of the Chosen",
+            "featId": "improvedWeaponOfTheChosen"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con l'arma preferita della divinità, ",
+            "sourceText": " with deity's favored weapon, "
+          },
+          {
+            "text": "Arma del Prescelto",
+            "sourceText": "Weapon of the Chosen",
+            "featId": "weaponOfTheChosen"
+          },
+          {
+            "text": ", adorare e ricevere incantesimi da una divinità.",
+            "sourceText": ", worship and receive spells from a deity."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi l'arma preferita della tua divinità per tentare un singolo attacco con l'azione di attacco, tiri due dadi per il tuo tiro per colpire e prendi il risultato più alto. Non è necessario utilizzare la tua arma del talento scelto per ottenere il beneficio di questo talento. Come al solito, il reroll non si applica a nessun rotolo di conferma.",
+    "sourceDescription": "When you use your deity's favored weapon to attempt a single attack with the attack action, you roll two dice for your attack roll and take the higher result. You do not need to use your Weapon of the Chosen feat to gain this feat's benefit. As usual, the reroll does not apply to any confirmation rolls."
+  }
 }

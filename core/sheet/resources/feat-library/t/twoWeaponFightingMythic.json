@@ -1,0 +1,49 @@
+{
+  "id": "twoWeaponFightingMythic",
+  "name": "Combattere con Due Armi (mitico)",
+  "description": "Con colpi abili, si ottiene un vantaggio sui nemici oltre il semplice danno.\n\nCome azione immediata, puoi spendere un solo uso del potere mitico per negare le sanzioni ai tiri per colpire per due armi che combattono per un numero di round pari al tuo livello.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Combattere con Due Armi",
+      "feat": {
+        "id": "twoWeaponFighting"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Two-Weapon Fighting, Mythic",
+    "summary": "Con colpi abili, si ottiene un vantaggio sui nemici oltre il semplice danno.",
+    "sourceSummary": "With deft strikes, you gain an advantage over your foes beyond mere damage.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione immediata, puoi spendere un solo uso del potere mitico per negare le sanzioni ai tiri per colpire per due armi che combattono per un numero di round pari al tuo livello.",
+    "sourceDescription": "As an immediate action, you can expend one use of mythic power to negate the penalties on attack rolls for two-weapon fighting for a number of rounds equal to your tier."
+  }
+}

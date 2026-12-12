@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, due o più Talenti di Stile, Bonus di Attacco Base +6 o Monaco di 5° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Combat Style Master",
+    "summary": "Si passa da uno stile di combattimento all'altro, combinandoli per ottenere un effetto maggiore.",
+    "sourceSummary": "You shift between combat styles, combining them to increased effect.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", due o più talenti di stile, bonus di attacco base +6 o livello monaco 5°.",
+            "sourceText": ", two or more style feats, base attack bonus +6 or monk level 5th."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi cambiare il tuo stile come azione gratuita. All'inizio del combattimento, scegli uno dei tuoi stili. Si inizia il combattimento in quello stile, anche nel round a sorpresa.\n\nNormale:\n\nCi vuole una rapida azione per iniziare o cambiare i tuoi stili.",
+    "sourceDescription": "You can switch your style as a free action. At the start of combat, pick one of your styles. You start the combat in that style, even in the surprise round.\n\nNormal:\n\nIt takes a swift action to begin or switch your styles."
+  }
 }

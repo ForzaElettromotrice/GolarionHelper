@@ -27,5 +27,44 @@
       "message": "Applicare manualmente le regole di Laccio Furioso: https://golarion.altervista.org/wiki/Talenti/Laccio_Furioso. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Fury's Snare",
+    "summary": "Hai incastrato il tuo nemico nella tua arma.",
+    "sourceSummary": "You entangle your foe in your weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Caduta Furiosa",
+            "sourceText": "Fury's Fall",
+            "featId": "furysFall"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Se usi con successo una frusta per inciampare un nemico, puoi scegliere di far cadere la frusta. Il tuo bersaglio inciampato guadagna la condizione entangled. Il bersaglio può liberarsi dalla frusta facendo una prova di Forza CD 10 o una prova di Artista della Fuga CD 15 (aggiungere il bonus di potenziamento della frusta a questi CD), o utilizzando un'azione a tutto tondo per districare se stesso. Eludere la frusta facendo una prova di Forza significa che la frusta ottiene la condizione rotta. Se la frusta ha una qualità magica come il fuoco, applica i danni di questa qualità al bersaglio ogni round al tuo turno.",
+    "sourceDescription": "If you successfully use a whip to trip a foe, you can choose to drop your whip. Your tripped target gains the entangled condition. The target can break free of the whip by making a DC 10 Strength check or a DC 15 Escape Artist check (add the enhancement bonus of the whip to these DCs), or by using a full-round action to disentangle himself. Escaping the whip by making a Strength check means the whip gains the broken condition. If the whip has a magical quality such as flaming, apply this quality's damage to the target every round on your turn."
+  }
 }

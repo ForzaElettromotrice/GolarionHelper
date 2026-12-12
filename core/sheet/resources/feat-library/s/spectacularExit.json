@@ -34,5 +34,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Acrobazia 7 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spectacular Exit",
+    "summary": "Hai imparato le manovre acrobatiche che trasformano anche i tuoi ritiri in imprese mozzafiato di abilità.",
+    "sourceSummary": "You have mastered acrobatic maneuvers that turn even your retreats into breathtaking feats of skill.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Esibizione",
+        "sourceDescription": "Combat, Performance"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", Acrobatics 7 gradi.",
+            "sourceText": ", Acrobatics 7 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Quando devi provare un controllo di combattimento delle prestazioni perché hai usato l'azione di ritiro, puoi provare una prova di Acrobazia contro il DMC del tuo avversario prima del controllo di combattimento delle prestazioni. Il successo ti consente di ritirarti senza prendere la penalità standard -5 sul tuo assegno. Inoltre, per ogni 5 punti con cui il risultato della prova di Acrobazia supera la DMC del tuo avversario, ottieni un bonus +1 su tutti i controlli Esegui effettuati per il resto del round.",
+    "sourceDescription": "When you must attempt a performance combat check because you used the withdraw action, you can attempt an Acrobatics check against your opponent's CMD before the performance combat check. Success allows you to withdraw without taking the standard -5 penalty on your check. In addition, for every 5 points by which your Acrobatics check result exceeds your opponent's CMD, you gain a +1 bonus on all Perform checks you make for the remainder of the round."
+  }
 }

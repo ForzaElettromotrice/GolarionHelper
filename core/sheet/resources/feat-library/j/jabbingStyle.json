@@ -24,5 +24,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Bonus di Attacco Base +6, privilegio di classe Raffica dell'Attaccabrighe o Raffica di Colpi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Jabbing Style",
+    "summary": "Un gruppo di colpi rapidi infligge più danni di un singolo swing a gironi.",
+    "sourceSummary": "A cluster of quick strikes deals more damage than a single roundhouse swing.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": "; bonus di attacco base +6, la funzione classe di raffica di rissa, o la raffica di colpi.",
+            "sourceText": "; base attack bonus +6, brawler's flurry class feature, or flurry of blows class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando colpisci un bersaglio con un attacco disarmato e hai colpito quel bersaglio con un attacco disarmato in precedenza, infliggi 1d6 punti di danno extra a quel bersaglio.",
+    "sourceDescription": "When you hit a target with an unarmed strike and you have hit that target with an unarmed strike previously that round, you deal an extra 1d6 points of damage to that target."
+  }
 }

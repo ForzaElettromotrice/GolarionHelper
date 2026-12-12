@@ -35,5 +35,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Fetore Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pungent Stench",
+    "summary": "Il tuo fetore è nauseante.",
+    "sourceSummary": "Your stench is overwhelmingly nauseating.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Stench",
+            "sourceText": "Stench"
+          },
+          {
+            "text": " abilità universale mostro, ",
+            "sourceText": " universal monster ability, "
+          },
+          {
+            "text": "Fetore Migliorato",
+            "sourceText": "Improved Stench",
+            "featId": "improvedStench"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tempra Possente",
+            "sourceText": "Great Fortitude",
+            "featId": "greatFortitude"
+          }
+        ]
+      }
+    ],
+    "description": "Il primo round di una creatura è influenzato dal tuo fetore, è nauseato oltre ad essere disgustato. Alla fine del turno di una creatura colpita dopo il primo round, può fare un nuovo salvataggio contro la CD del fetore per rimuovere la condizione nauseata, ma la condizione dilatata dura fino a quando normale.",
+    "sourceDescription": "The first round a creature is affected by your stench, it is nauseated in addition to being sickened. At the end of an affected creature's turn after the first round, it can make a new save against the stench's DC to remove the nauseated condition, but the sickened condition lasts as long as normal."
+  }
 }

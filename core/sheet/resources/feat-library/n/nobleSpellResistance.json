@@ -40,5 +40,47 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: personaggio di 13° livello; Prerequisito da verificare manualmente: Drow Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Noble Spell Resistance",
+    "summary": "La tua ascensione è completa; hai la resistenza magica che si avvicina a quella di un demone.",
+    "sourceSummary": "Your ascension is complete; you have the spell resistance approaching that of a demon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 13, Sag 13, ",
+            "sourceText": "Cha 13, Wis 13, "
+          },
+          {
+            "text": "Nobiltà Drow Superiore",
+            "sourceText": "Greater Drow Nobility",
+            "featId": "greaterDrowNobility"
+          },
+          {
+            "text": ", livello del personaggio 13, ",
+            "sourceText": ", character level 13th, "
+          },
+          {
+            "text": "drow",
+            "sourceText": "drow"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "La resistenza all'incantesimo è pari a 11 + il livello del personaggio.\n\nSpeciale:\n\nRiceverai un bonus di +1 circostanza su Diplomazia e Intimidire controlli effettuati contro qualsiasi drow.",
+    "sourceDescription": "Your spell resistance is equal to 11 + your character level.\n\nSpecial:\n\nYou receive a +1 circumstance bonus on Diplomacy and Intimidate checks made against any drow."
+  }
 }

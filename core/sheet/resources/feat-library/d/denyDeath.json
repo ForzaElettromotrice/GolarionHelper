@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Riserva Ki Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Deny Death",
+    "summary": "Il tuo ki è così forte che può negare la morte.",
+    "sourceSummary": "Your ki is so strong that it can deny death.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Ki pool, ",
+            "sourceText": "Ki pool, "
+          },
+          {
+            "text": "Resistenza Fisica",
+            "sourceText": "Endurance",
+            "featId": "endurance"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Finché hai 1 punto ki nella tua piscina ki, quando fallisci la tua prova di Costituzione per stabilizzarti, non perdi 1 punto ferita. Se si riesce a controllare, si può spendere 1 punto ki per guarire 1d6 punti ferita. Se si tira un naturale 20 sul controllo per stabilizzare, è possibile spendere 1 punto ki per guarire 2d6 punti ferita di danno, invece.",
+    "sourceDescription": "As long as you have 1 ki point in your ki pool, when you fail your Constitution check to stabilize, you do not lose 1 hit point. If you succeed at the check, you can spend 1 ki point to heal 1d6 hit points. If you roll a natural 20 on the check to stabilize, you can spend 1 ki point to heal 2d6 hit points of damage instead."
+  }
 }

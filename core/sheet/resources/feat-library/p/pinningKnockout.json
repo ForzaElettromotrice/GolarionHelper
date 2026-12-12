@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Destrezza 13, Colpo Senz'Armi Migliorato, Lottare Migliorato, Lottare Superiore, Bonus di Attacco Base +9 o Monaco di 9° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pinning Knockout",
+    "summary": "Un avversario che hai bloccato è facile da eliminare.",
+    "sourceSummary": "An opponent you have pinned is easy for you to knock out.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lottare Superiore",
+            "sourceText": "Greater Grapple",
+            "featId": "greaterGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus base attacco +9 o livello monaco 9.",
+            "sourceText": ", base attack bonus +9 or monk level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre hai un avversario bloccato, quando riesci a una prova di manovra in combattimento per infliggere un danno non letale avversario usando un attacco disarmato o un'arma leggera o con una mano, raddoppia il risultato del danno. Qualsiasi creatura immune ai colpi critici è immune agli effetti di questo talento.",
+    "sourceDescription": "While you have an opponent pinned, when you succeed at a grapple combat maneuver check to deal an opponent nonlethal damage using an unarmed strike or a light or one-handed weapon, double your damage result. Any creature that is immune to critical hits is immune to the effects of this feat."
+  }
 }

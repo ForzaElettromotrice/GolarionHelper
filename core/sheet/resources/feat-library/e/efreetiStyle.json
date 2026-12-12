@@ -24,5 +24,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Costituzione 13, Saggezza 15, Colpo Senz'Armi Migliorato, Pugno Elementale, Bonus di Attacco Base +9 o Monaco di 5° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Efreeti Style",
+    "summary": "La vostra padronanza dell'imprevedibile potere delle fiamme vi permette di scatenare colpi cocenti che bruciano i vostri nemici anche quando non riuscite a prendere contatto.",
+    "sourceSummary": "Your mastery of the unpredictable power of flames allows you to unleash scorching strikes that burn your enemies even when you fail to make contact.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, Sag 15, ",
+            "sourceText": "Con 13, Wis 15, "
+          },
+          {
+            "text": "Pugno Elementale",
+            "sourceText": "Elemental Fist",
+            "featId": "elementalFist"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +9 o livello monaco 5°.",
+            "sourceText": ", base attack bonus +9 or monk level 5th."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un ulteriore tentativo di pugno elementare al giorno. Mentre usi questo stile e il Pugno Elementale per infliggere danni da fuoco, ottieni un bonus sui colpi di danno da fuoco pari al tuo bonus Saggezza. Inoltre, se il tuo attacco in mischia Elemental Fist manca mentre lo stai usando per infliggere danni da fuoco, infliggi ancora 1d6 danni da fuoco al tuo bersaglio.",
+    "sourceDescription": "You gain one additional Elemental Fist attempt per day. While using this style and Elemental Fist to deal fire damage, you gain a bonus on fire damage rolls equal to your Wisdom bonus. Further, if your Elemental Fist melee attack misses while you are using it to deal fire damage, you still deal 1d6 points of fire damage to your target."
+  }
 }

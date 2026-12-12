@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Intelligenza 13, Colpo del Kirin, Colpo Senz'Armi Migliorato, Stile del Kirin, Conoscenze (arcane) 12 gradi, Conoscenze (dungeon, locali, natura, piani o religione) 5 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Kirin Path",
+    "summary": "Trasformate la conoscenza del vostro nemico in una difesa impeccabile.",
+    "sourceSummary": "You turn knowledge of your enemy into a flawless defense.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Colpo del Kirin",
+            "sourceText": "Kirin Strike",
+            "featId": "kirinStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile del Kirin",
+            "sourceText": "Kirin Style",
+            "featId": "kirinStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Conoscenza (arcana) 12 ranghi, Conoscenza (dungeoneering, locale, natura, piani, o religione) 5 ranghi.",
+            "sourceText": ", Knowledge (arcana) 12 ranks, Knowledge (dungeoneering, local, nature, planes, or religion) 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che fai una prova di Conoscenze per identificare una creatura, anche quando usi Kirin Style, puoi prenderne 10 anche se lo stress e le distrazioni normalmente ti impediscono di farlo. Mentre usi Kirin Style contro una creatura che hai identificato usando quell'impresa, se la creatura termina il suo turno nella tua area minacciata, puoi spendere un uso dei tuoi attacchi di opportunità quel round per muoverti fino a 5 piedi per il tuo modificatore di Intelligenza (minimo 1). Devi terminare la tua mossa in un quadrato minacciato dalla creatura. Questa mossa non provoca attacchi di opportunità.",
+    "sourceDescription": "Whenever you make a Knowledge check to identify a creature, even when using Kirin Style, you can take 10 even if stress and distractions would normally prevent you from doing so. While using Kirin Style against a creature you have identified using that feat, if the creature ends its turn within your threatened area, you can spend a use of your attacks of opportunity that round to move up to 5 feet times your Intelligence modifier (minimum 1). You must end your move in a square threatened by the creature. This move does not provoke attacks of opportunity."
+  }
 }

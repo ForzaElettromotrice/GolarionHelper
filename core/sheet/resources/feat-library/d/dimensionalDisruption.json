@@ -1,0 +1,82 @@
+{
+  "id": "dimensionalDisruption",
+  "name": "Disruption dimensionale",
+  "description": "Sei diventato così abile nel combattere le creature evocate che puoi interrompere le energie magiche che li chiamano al tuo piano.\n\nQuando usi la Consapevolezza Dimensionale per fare un attacco di opportunità contro una creatura che viene chiamata in un quadrato che minacci, puoi anche usare un'azione immediata per tentare di rimandare la creatura al suo piano di casa. Tenta un controllo di Spellcraft (CD = 15 + il CR della creatura [minimo 1] + il livello di incantesimo dell'incantesimo che ha convocato la creatura). Se ci riesci, la creatura non riesce ad agire e viene immediatamente rimandata al suo piano di casa.\n\nNormale:\n\nUn incantesimo di convocazione o di chiamata può essere interrotto solo da un controllo di concentrazione fallito o contrastando l'incantesimo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Colpo Arcano oppure Dirompente; Critico Esiliante; Riflessi in Combattimento; Consapevolezza dimensionale; Spellcraft 8 gradi; caratteristica di classe arcana piscina. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dimensional Disruption",
+    "summary": "Sei diventato così abile nel combattere le creature evocate che puoi interrompere le energie magiche che li chiamano al tuo piano.",
+    "sourceSummary": "You've become so adept at combating summoned creatures that you can interrupt the magical energies that summon them to your plane.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Arcano",
+            "sourceText": "Arcane Strike",
+            "featId": "arcaneStrike"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Dirompente",
+            "sourceText": "Disruptive",
+            "featId": "disruptive"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Critico Esiliante",
+            "sourceText": "Banishing Critical",
+            "featId": "banishingCritical"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Consapevolezza dimensionale",
+            "sourceText": "Dimensional Awareness",
+            "featId": "dimensionalAwareness"
+          },
+          {
+            "text": "; Spellcraft 8 gradi; privilegio di classe arcana piscina.",
+            "sourceText": "; Spellcraft 8 ranks; arcane pool class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi la Consapevolezza Dimensionale per fare un attacco di opportunità contro una creatura che viene chiamata in un quadrato che minacci, puoi anche usare un'azione immediata per tentare di rimandare la creatura al suo piano di casa. Tenta una prova di Sapienza Magica (CD = 15 + il CR della creatura [minimo 1] + il livello di incantesimo dell'incantesimo che ha convocato la creatura). Se ci riesci, la creatura non riesce ad agire e viene immediatamente rimandata al suo piano di casa.\n\nNormale:\n\nUn incantesimo di convocazione o di chiamata può essere interrotto solo da una prova di concentrazione fallito o contrastando l'incantesimo.",
+    "sourceDescription": "When you use Dimensional Awareness to make an attack of opportunity against a creature being summoned or called into a square you threaten, you can additionally use an immediate action to attempt to send the creature back to its home plane. Attempt a Spellcraft check (DC = 15 + the creature's CR [minimum 1] + the spell level of the spell that summoned the creature). If you succeed, the creature does not get to act and is immediately sent back to its home plane.\n\nNormal:\n\nA summoning or calling spell can be disrupted only by a failed concentration check or by countering the spell."
+  }
+}

@@ -26,5 +26,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata; Prerequisito da verificare manualmente: Competenza nelle Armi (arma scelta) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dazzling Display",
+    "summary": "La tua abilità con la tua arma preferita può spaventare i nemici.",
+    "sourceSummary": "Your skill with your favored weapon can frighten enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", competenza con l'arma selezionata.",
+            "sourceText": ", proficiency with the selected weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre brandisci l'arma in cui hai messo a fuoco le armi, puoi eseguire uno spettacolo sconcertante di abilità come azione a tutto tondo. Fai una prova di Intimidire per demoralizzare tutti i nemici entro 30 piedi che possono vedere il tuo display.",
+    "sourceDescription": "While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display."
+  }
 }

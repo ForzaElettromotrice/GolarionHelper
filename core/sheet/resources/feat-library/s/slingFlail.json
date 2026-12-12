@@ -27,5 +27,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (fionda) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sling Flail",
+    "summary": "Puoi usare la tua fionda carica per colpire efficacemente i nemici vicini.",
+    "sourceSummary": "You can use your loaded sling to effectively strike at nearby foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (sling), bonus di attacco base +1.",
+            "sourceText": " (sling), base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi effettuare attacchi ravvicinati usando la tua imbracatura carica, usando le normali statistiche di quell'arma ma trattandola come una fiala. L'uso di una fionda in questo modo non consuma munizioni banali, ma munizioni magiche o magistrali perdono le sue proprietà speciali dopo un singolo colpo.\n\nSpeciale:\n\nQualsiasi impresa che hai che si applica quando usi una fiala si applica anche quando usi una fionda carica come arma da mischia.",
+    "sourceDescription": "You can make melee attacks using your loaded sling, using that weapon's normal statistics but treating it as a flail. Using a sling in this way does not expend mundane ammunition, but magical or masterwork ammunition loses its special properties after a single hit.\n\nSpecial:\n\nAny feats you have that apply when you use a flail also apply when you use a loaded sling as a melee weapon."
+  }
 }

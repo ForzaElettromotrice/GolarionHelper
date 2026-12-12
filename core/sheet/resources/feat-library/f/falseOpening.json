@@ -23,5 +23,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Destrezza 13, Arma Focalizzata con l'arma a distanza selezionata, Colpo Ravvicinato o Maestro Ravvicinato, Schivare. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "False Opening",
+    "summary": "Quando si effettua un attacco a distanza mentre minacciato, si può ingannare il vostro avversario a pensare che ha un'apertura.",
+    "sourceSummary": "When you make a ranged attack while threatened, you can fool your opponent into thinking he has an opening.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Ravvicinato",
+            "sourceText": "Close Quarters Thrower",
+            "featId": "closeQuartersThrower"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Maestro Ravvicinato",
+            "sourceText": "Point-Blank Master",
+            "featId": "pointBlankMaster"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con armi a distanza selezionate.",
+            "sourceText": " with selected ranged weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un'arma a distanza o un'arma lanciata. Quando si effettua un attacco a distanza utilizzando quell'arma, è possibile scegliere di provocare un attacco di opportunità da uno o più avversari che ti minacciano. Ottieni un bonus di schivare +4 contro tali attacchi. Un avversario che fa un tale attacco e perde perde il suo bonus Destrezza contro di te fino alla fine del tuo turno.",
+    "sourceDescription": "Choose a ranged weapon or a thrown weapon. When you make a ranged attack using that weapon, you can choose to provoke an attack of opportunity from one or more opponents who threaten you. You gain a +4 dodge bonus against such attacks. An opponent that makes such an attack and misses you loses his Dexterity bonus to AC against you until the end of your turn."
+  }
 }

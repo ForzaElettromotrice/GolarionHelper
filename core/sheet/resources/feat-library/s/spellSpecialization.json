@@ -32,5 +32,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incantesimi Focalizzati Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spell Specialization",
+    "summary": "Seleziona un incantesimo. Hai lanciato quell'incantesimo con un potere superiore al normale.",
+    "sourceSummary": "Select one spell. You cast that spell with greater than normal power.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          }
+        ]
+      }
+    ],
+    "description": "Seleziona un incantesimo di una scuola per la quale hai preso l'impresa Spell Focus. Tratta il tuo livello di incantatore come due più alti per tutti gli effetti variabili di livello dell'incantesimo.\n\nOgni volta che si guadagna un livello pari nella classe di incantesimo da cui si sceglie l'incantesimo, è possibile scegliere un nuovo incantesimo per sostituire l'incantesimo selezionato con questo talento, e quell'incantesimo diventa il tuo incantesimo specializzato.\n\nSpeciale:\n\nPuoi ottenere questo talento più volte. I suoi effetti non si accumulano. Ogni volta che si prende l'impresa, si applica a un incantesimo diverso.",
+    "sourceDescription": "Select one spell of a school for which you have taken the Spell Focus feat. Treat your caster level as being two higher for all level-variable effects of the spell.\n\nEvery time you gain an even level in the spellcasting class you chose your spell from, you can choose a new spell to replace the spell selected with this feat, and that spell becomes your specialized spell.\n\nSpecial:\n\nYou can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different spell."
+  }
 }

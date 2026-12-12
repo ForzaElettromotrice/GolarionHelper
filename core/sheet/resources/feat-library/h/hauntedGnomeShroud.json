@@ -42,5 +42,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: tratto razziale Magia Gnomesca; Prerequisito da verificare manualmente: Conoscenze (arcane) 6 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Haunted Gnome Shroud",
+    "summary": "Il tuo glamer inquietante si espande per rendere la tua posizione esatta difficile da individuare.",
+    "sourceSummary": "Your disturbing glamer expands to make your exact location hard to pinpoint.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 13, tratto razziale magico di gnome, ",
+            "sourceText": "Cha 13, gnome magic racial trait, "
+          },
+          {
+            "text": "Gnomo Stregato",
+            "sourceText": "Haunted Gnome",
+            "featId": "hauntedGnome"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Assalto dello Gnomo Stregato",
+            "sourceText": "Haunted Gnome Assault",
+            "featId": "hauntedGnomeAssault"
+          },
+          {
+            "text": ", Conoscenza (arcana) 6 gradi.",
+            "sourceText": ", Knowledge (arcana) 6 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un altro uso indipendente della tua magia gnome come quello che Haunted Gnome Assault concede. Inoltre, mentre sei sotto l'effetto dell'aspetto fey infestato, hai anche occultamento (20% di possibilità di perdere) contro un avversario fino a quando quell'avversario non ti infligge danni.",
+    "sourceDescription": "You gain another independent use of your gnome magic like that which Haunted Gnome Assault grants. Further, while you are under the effect of haunted fey aspect, you also have concealment (20% miss chance) against an opponent until that opponent deals you damage."
+  }
 }

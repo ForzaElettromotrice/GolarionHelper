@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 1 grado Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Ride-By Attack",
+    "summary": "Durante il montaggio e la ricarica, puoi muoverti, colpire un nemico e quindi continuare a muoverti.",
+    "sourceSummary": "While mounted and charging, you can move, strike at a foe, and then continue moving.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Ride 1 rango, ",
+            "sourceText": "Ride 1 rank, "
+          },
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si è montati e si utilizza l'azione di carica, è possibile spostarsi e attaccare come se con una carica standard e quindi spostarsi di nuovo (continuando la linea retta della carica). Il tuo movimento totale per il round non può superare il doppio della velocità montata. Tu e la tua cavalcatura non provocate un attacco di opportunità da parte dell'avversario che attaccate.",
+    "sourceDescription": "When you are mounted and use the charge action, you may move and attack as if with a standard charge and then move again (continuing the straight line of the charge). Your total movement for the round can't exceed double your mounted speed. You and your mount do not provoke an attack of opportunity from the opponent that you attack."
+  }
 }

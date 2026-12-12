@@ -29,5 +29,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Professione (Ingegnere d'Assedio) 5 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Siege Gunner",
+    "summary": "Mirare a armi d'assedio fuori misura pone poche difficoltà per te.",
+    "sourceSummary": "Aiming outsized siege weapons poses little difficulty for you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Ingegnere d'Assedio",
+            "sourceText": "Siege Engineer",
+            "featId": "siegeEngineer"
+          },
+          {
+            "text": ", Professione (ingegnere di montaggio) 5 ranghi.",
+            "sourceText": ", Profession (siege engineer) 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Non si prende nessuna penalità di grandezza per mirare un'arma d'assedio a fuoco diretto più grande di te. Se si opera un'arma di assedio a fuoco indiretto e si perde, si sbaglia il fuoco di 1 quadrato per incremento di gamma.\n\nNormale:\n\nLe armi a fuoco diretto impongono una penalità di lancio di attacco -2 per categoria di dimensione con la quale l'arma è più grande della creatura che la mira. Un'arma a fuoco indiretto che manca di dirigere erroneamente il fuoco di 1d4 quadrati per incremento di gamma.",
+    "sourceDescription": "You take no size penalty for aiming a direct-fire siege weapon larger than yourself. If you operate an indirect-fire siege weapon and miss, you misdirect fire by 1 square per range increment.\n\nNormal:\n\nDirect-fire weapons impose a -2 attack roll penalty per size category by which the weapon is larger than the creature aiming it. An indirect-fire weapon that misses misdirects fire by 1d4 squares per range increment."
+  }
 }

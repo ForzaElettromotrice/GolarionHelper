@@ -24,5 +24,51 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Critico Focalizzato, capacità di lanciare Maledizione Maggiore o Scagliare Maledizione, incantatore di 9° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Accursed Critical",
+    "summary": "I tuoi incantesimi portano una maledizione incorporata che si manifesta quando colpiscono la verità.",
+    "sourceSummary": "Your spells carry an embedded curse that manifests when they strike true.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Critico",
+        "sourceDescription": "Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", Capacità di lanciare ",
+            "sourceText": ", ability to cast "
+          },
+          {
+            "text": "maledizioni",
+            "sourceText": "bestow curse"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "maledizione maggiore",
+            "sourceText": "major curse"
+          },
+          {
+            "text": ", livello spellcaster 9.",
+            "sourceText": ", caster level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando confermi un colpo critico con un incantesimo o un'abilità simile a un incantesimo, puoi lanciare una maledizione o una maledizione maggiore su quel bersaglio come azione immediata. Funziona anche con incantesimi a distanza. Devi avere una maledizione di conferimento o una maledizione maggiore preparata o altrimenti disponibile per il lancio, e usando questa abilità lancia l'incantesimo corrispondente.",
+    "sourceDescription": "When you confirm a critical hit with a spell or spell-like ability, you may cast bestow curse or major curse on that target as an immediate action. This works even with ranged spells. You must have bestow curse or major curse prepared or otherwise available to cast, and using this ability casts the corresponding spell."
+  }
 }

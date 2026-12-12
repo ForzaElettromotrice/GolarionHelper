@@ -36,5 +36,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata; Prerequisito da verificare manualmente: competenza con l'arma selezionata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disheartening Display",
+    "summary": "La tua dimostrazione di abilità demoralizza ulteriormente gli altri.",
+    "sourceSummary": "Your show of prowess further demoralizes others.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria Intimorente",
+            "sourceText": "Dazzling Display",
+            "featId": "dazzlingDisplay"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +6, competenza con arma scelta.",
+            "sourceText": ", base attack bonus +6, proficiency with chosen weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi con successo il Dazzling Display contro qualsiasi avversario scosso, spaventato o preso dal panico, la loro paura aumenta di un passo. Una creatura già in preda al panico demoralizzata da questo feat bower. Una volta che questo talento è stata colpita, una creatura non può essere influenzata da essa di nuovo (da te o da chiunque altro) per 24 ore.",
+    "sourceDescription": "When you successfully use Dazzling Display against any shaken, frightened, or panicked opponents, their fear increases by one step. An already panicked creature demoralized by this feat cowers. Once affected by this feat, a creature cannot be affected by it again (by you or anyone else) for 24 hours."
+  }
 }

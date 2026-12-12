@@ -25,5 +25,39 @@
       "message": "Applicare manualmente le regole di Scudo Contro Proiettili: https://golarion.altervista.org/wiki/Talenti/Scudo_Contro_Proiettili. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Missile Shield",
+    "summary": "Sei abile a deviare gli attacchi a distanza con il tuo scudo.",
+    "sourceSummary": "You are skilled at deflecting ranged attacks with your shield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Per usare questo talento, devi usare uno scudo leggero, pesante o a torre. Una volta per round, quando normalmente si sarebbe colpito con un attacco da un'arma a distanza (non compresi gli effetti di magia, attacchi naturali, o armi a distanza massicce), si può deviare in modo da non prendere alcun danno, come se si disponesse del Deflect Arrows feat. Devi essere consapevole dell'attacco e non a piedi piatti.",
+    "sourceDescription": "You must be using a light, heavy, or tower shield to use this feat. Once per round when you would normally be hit with an attack from a ranged weapon (not including spell effects, natural attacks, or massive ranged weapons), you may deflect it so that you take no damage, as if you had the Deflect Arrows feat. You must be aware of the attack and not flat-footed."
+  }
 }

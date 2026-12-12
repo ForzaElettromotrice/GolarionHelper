@@ -1,0 +1,91 @@
+{
+  "id": "numbingBlow",
+  "name": "Colpo di intorpidimento",
+  "description": "Colpisci le armi dei tuoi avversari così con forza che non sono in grado di recuperare rapidamente o contrattaccare.\n\nOgni volta che si riesce a un controllo di manovra di combattimento per disarmare un avversario, l'avversario deve avere successo a un risparmio di fortezza (CD = 10 + il tuo bonus di attacco base) o essere ostacolato dal dolore del colpo. Per 1 round, se il bersaglio della tua manovra di combattimento disarmato non è riuscito a salvarsi, non può usare l'arto o gli arti che avevano impugnato l'arma disarmata per impugnare un'arma o uno scudo, fornire componenti somatici per incantesimi o manipolare oggetti. Questo è un effetto di dolore.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Disarmare Migliorato",
+      "feat": {
+        "id": "improvedDisarm"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Numbing Blow",
+    "summary": "Colpisci le armi dei tuoi avversari così con forza che non sono in grado di recuperare rapidamente o contrattaccare.",
+    "sourceSummary": "You strike the weapons of your opponents so forcefully that they are unable to quickly recover or counterattack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, For 13, ",
+            "sourceText": "Int 13, Str 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si riesce a una prova di manovra in combattimento per disarmare un avversario, l'avversario deve avere successo a un risparmio di fortezza (CD = 10 + il tuo bonus di attacco base) o essere ostacolato dal dolore del colpo. Per 1 round, se il bersaglio della tua manovra di combattimento disarmato non è riuscito a salvarsi, non può usare l'arto o gli arti che avevano impugnato l'arma disarmata per impugnare un'arma o uno scudo, fornire componenti somatici per incantesimi o manipolare oggetti. Questo è un effetto di dolore.",
+    "sourceDescription": "Whenever you succeed at a combat maneuver check to disarm an opponent, the opponent must succeed at a Fortitude save (DC = 10 + your base attack bonus) or be hampered by the pain of the blow. For 1 round, if the target of your disarm combat maneuver failed its save, it can't use the limb or limbs that had been wielding the disarmed weapon to wield a weapon or shield, provide somatic components for spells, or manipulate objects. This is a pain effect."
+  }
+}

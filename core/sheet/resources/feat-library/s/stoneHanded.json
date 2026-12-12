@@ -1,0 +1,57 @@
+{
+  "id": "stoneHanded",
+  "name": "Pietra-Handed",
+  "description": "Attingendo alle tecniche per combattere le creature animate, si porta uno sciopero come una valanga di pietra.\n\nPrima di fare un attacco in mischia con un attacco disarmato, puoi spendere un uso di Stunning Fist per dichiarare un attacco a mano di pietra. Risolvere l'attacco normalmente, tranne che il tuo attacco ignora una quantità di durezza del bersaglio pari al tuo livello monaco o un quarto del bonus di attacco base (minimo 1), a seconda di quale sia più alto. Questo effetto sostituisce altri effetti o condizioni che sarebbero causati dal tuo Stunning Fist.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Pugno Stordente",
+      "feat": {
+        "id": "stunningFist"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stone-Handed",
+    "summary": "Attingendo alle tecniche per combattere le creature animate, si porta uno sciopero come una valanga di pietra.",
+    "sourceSummary": "Drawing upon techniques to combat animated creatures, you bring a strike like an avalanche of stone.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Pugno Stordente",
+            "sourceText": "Stunning Fist",
+            "featId": "stunningFist"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Prima di fare un attacco in mischia con un attacco disarmato, puoi spendere un uso di Stunning Fist per dichiarare un attacco a mano di pietra. Risolvere l'attacco normalmente, tranne che il tuo attacco ignora una quantità di durezza del bersaglio pari al tuo livello monaco o un quarto del bonus di attacco base (minimo 1), a seconda di quale sia più alto. Questo effetto sostituisce altri effetti o condizioni che sarebbero causati dal tuo Stunning Fist.",
+    "sourceDescription": "Before making a melee attack with an unarmed strike, you can expend one use of Stunning Fist to declare a stone-handed strike. Resolve the attack normally, except your attack ignores an amount of the target's hardness equal to your monk level or one-quarter your base attack bonus (minimum 1), whichever is higher. This effect replaces other effects or conditions that would be caused by your Stunning Fist."
+  }
+}

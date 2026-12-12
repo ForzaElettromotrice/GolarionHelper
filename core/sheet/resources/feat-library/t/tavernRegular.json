@@ -1,0 +1,42 @@
+{
+  "id": "tavernRegular",
+  "name": "Taverna Regolare",
+  "description": "Sei molto popolare nei pub che frequenti e i baristi ti ricordano.\n\nSi riceve uno sconto del 10% in qualsiasi taverna dopo aver speso un cumulativo di 500 gp lì. Inoltre, se si verifica una lotta bar in quella taverna, si ottiene un bonus +2 sui controlli per utilizzare l'azione di reindirizzamento. In un round in cui non si tenta l'azione di reindirizzamento, la folla riduce la tenacia di solo 1d4 (invece della quantità normale).",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Carisma 14",
+      "expression": "@cha >= 14"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tavern Regular",
+    "summary": "Sei molto popolare nei pub che frequenti e i baristi ti ricordano.",
+    "sourceSummary": "You are quite popular at the pubs you frequent and the bartenders remember you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 14.",
+            "sourceText": "Cha 14."
+          }
+        ]
+      }
+    ],
+    "description": "Si riceve uno sconto del 10% in qualsiasi taverna dopo aver speso un cumulativo di 500 gp lì. Inoltre, se si verifica una lotta bar in quella taverna, si ottiene un bonus +2 sui controlli per utilizzare l'azione di reindirizzamento. In un round in cui non si tenta l'azione di reindirizzamento, la folla riduce la tenacia di solo 1d4 (invece della quantità normale).",
+    "sourceDescription": "You receive a 10% discount at any tavern after you have spent a cumulative 500 gp there. In addition, if a bar fight occurs in that tavern, you gain a +2 bonus on your checks to use the redirect action. On a round in which you don't attempt the redirect action, the crowd reduces your tenacity by only 1d4 (instead of by the normal amount)."
+  }
+}

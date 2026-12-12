@@ -40,5 +40,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Riduzione del Danno; Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Rebuffing Reduction",
+    "summary": "La riduzione del danno può far tornare la forza dei colpi sui nemici.",
+    "sourceSummary": "Your damage reduction can turn the force of blows back on your enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, riduzione del danno, ",
+            "sourceText": "Str 13, damage reduction, "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un avversario adiacente a te non riesce a penetrare il tuo RD con un attacco in mischia, puoi passare un'azione immediata per tentare una manovra di combattimento bull rush contro quell'avversario. Se ci riesci, non puoi muoverti con l'avversario.\n\nNormale:\n\nUna manovra di combattimento bull rush è un'azione standard.",
+    "sourceDescription": "Whenever an opponent that is adjacent to you fails to penetrate your DR with a melee attack, you can spend an immediate action to attempt a bull rush combat maneuver against that opponent. If you succeed, you cannot move with the opponent.\n\nNormal:\n\nA bull rush combat maneuver is a standard action."
+  }
 }

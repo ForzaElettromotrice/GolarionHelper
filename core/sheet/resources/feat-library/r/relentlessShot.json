@@ -1,0 +1,53 @@
+{
+  "id": "relentlessShot",
+  "name": "Colpo inesorabile",
+  "description": "Mantieni il tuo obiettivo fermo su un nemico abbattuto.\n\nQuando inciampi con successo un avversario entro 30 piedi con un attacco a distanza, minacci quell'avversario fino al tuo prossimo turno. Puoi fare attacchi di opportunità contro quell'avversario con armi a distanza. Questo effetto termina se si attacca un altro bersaglio o l'avversario si muove dal suo quadrato corrente.\n\nNormale:\n\nMentre brandisci un'arma a distanza, non minacci i quadrati e non puoi fare attacchi di opportunità con quell'arma.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tiro Ravvicinato",
+      "feat": {
+        "id": "pointBlankShot"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Relentless Shot",
+    "summary": "Mantieni il tuo obiettivo fermo su un nemico abbattuto.",
+    "sourceSummary": "You keep your aim steady on a downed foe.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando inciampi con successo un avversario entro 30 piedi con un attacco a distanza, minacci quell'avversario fino al tuo prossimo turno. Puoi fare attacchi di opportunità contro quell'avversario con armi a distanza. Questo effetto termina se si attacca un altro bersaglio o l'avversario si muove dal suo quadrato corrente.\n\nNormale:\n\nMentre brandisci un'arma a distanza, non minacci i quadrati e non puoi fare attacchi di opportunità con quell'arma.",
+    "sourceDescription": "When you successfully trip an opponent within 30 feet with a ranged attack, you threaten that opponent until your next turn. You can make attacks of opportunity against that opponent with ranged weapons. This effect ends if you attack another target or the opponent moves from its current square.\n\nNormal:\n\nWhile wielding a ranged weapon, you threaten no squares and cannot make attacks of opportunity with that weapon."
+  }
+}

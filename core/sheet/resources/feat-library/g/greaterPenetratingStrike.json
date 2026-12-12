@@ -29,5 +29,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata; Prerequisito da verificare manualmente: Colpo Penetrante; Prerequisito da verificare manualmente: Guerriero di 16° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Penetrating Strike",
+    "summary": "I tuoi attacchi penetrano nelle difese della maggior parte dei nemici.",
+    "sourceSummary": "Your attacks penetrate the defenses of most foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Penetrante",
+            "sourceText": "Penetrating Strike",
+            "featId": "penetratingStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", Combattente di 16° livello.",
+            "sourceText": ", 16th-level fighter."
+          }
+        ]
+      }
+    ],
+    "description": "I tuoi attacchi con armi selezionate con Armi Focalizzate ignorano fino a 10 punti di riduzione del danno. Questa quantità è ridotta a 5 punti per la riduzione del danno senza un tipo (come RD 10 /-).",
+    "sourceDescription": "Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/-)."
+  }
 }

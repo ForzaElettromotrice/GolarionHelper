@@ -30,5 +30,51 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Pistolero liv. 3; Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (Armi da Fuoco); Prerequisito da verificare manualmente: Gesta Schivata del Pistolero Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Musketeer's Dodge",
+    "summary": "Si schiva gli attacchi a distanza con maggiore competenza rispetto alla maggior parte.",
+    "sourceSummary": "You dodge ranged attacks with greater proficiency than most.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Grinta",
+        "sourceDescription": "Combat, Grit"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (armi da fuoco), ",
+            "sourceText": " (firearms), "
+          },
+          {
+            "text": "pistolero",
+            "sourceText": "gunslinger"
+          },
+          {
+            "text": " livello 3, ",
+            "sourceText": " level 3rd, "
+          },
+          {
+            "text": "schivata del pistolero",
+            "sourceText": "gunslinger's dodge"
+          },
+          {
+            "text": " atto.",
+            "sourceText": " deed."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza l'atto di schivata del pistolero per muoversi, il movimento concesso da quell'atto non provoca attacchi di opportunità, e si ottiene un bonus di schivare +4 alla classe Armatura.",
+    "sourceDescription": "When you use the gunslinger's dodge deed to move, the movement granted by that deed does not provoke attacks of opportunity, and you gain a +4 dodge bonus to your Armor Class."
+  }
 }

@@ -40,5 +40,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Sottotipo Gigante Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Giant's Crush",
+    "summary": "Quando colpisci forte, colpisci i nemici più piccoli dai loro piedi.",
+    "sourceSummary": "When you strike hard, you knock smaller foes off their feet.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": ", bonus di attacco base +6, sottotipo gigante.",
+            "sourceText": ", base attack bonus +6, giant subtype."
+          }
+        ]
+      }
+    ],
+    "description": "Se colpisci una creatura di almeno una categoria di dimensioni più piccola di te con un attacco in mischia mentre usi sia Attacco di Potere che Attacco Vitale, anche la creatura che hai attaccato viene messa a terra. Un successo Reflex salva nega questo effetto (CD = 10 + il bonus di attacco base). Devi scegliere di usare questo talento prima di fare il lancio dell'attacco.\n\nSpeciale:\n\nQuesto effetto si accumula con l'effetto di Giant's Wallop.",
+    "sourceDescription": "If you hit a creature at least one size category smaller than you with a melee attack while using both Power Attack and Vital Strike, the creature that you attacked is also knocked prone. A successful Reflex save negates this effect (DC = 10 + your base attack bonus). You must choose to use this feat before making the attack roll.\n\nSpecial:\n\nThis effect stacks with the effect of Giant's Wallop."
+  }
 }

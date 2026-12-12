@@ -34,5 +34,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Specializzata con l'arma da mischia perforante selezionata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Impaling Critical",
+    "summary": "I tuoi colpi critici possono distorcere i tuoi nemici.",
+    "sourceSummary": "Your critical hits can skewer your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Specializzata",
+            "sourceText": "Weapon Specialization",
+            "featId": "weaponSpecialization"
+          },
+          {
+            "text": " con l'arma di mischia piercing selezionata, bonus di attacco base +11.",
+            "sourceText": " with selected piercing melee weapon, base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico con l'arma di mischia piercing selezionata, è possibile impalare il tuo avversario sulla vostra arma. Mentre il tuo avversario è impalato in questo modo, ogni volta che inizia il suo turno, infliggi danni pari ai dadi di danno della tua arma più i dadi di danno extra dalle proprietà della tua arma. Come azione immediata, puoi estrarre la tua arma dal tuo avversario. Se il tuo avversario è mai fuori dalla tua portata, devi spendere un'azione gratuita per lasciar andare la tua arma o tirarla fuori da lui. Il tuo avversario può anche spendere un'azione di movimento per tirare fuori la tua arma. Quando l'arma esce, il tuo avversario subisce danni come se iniziasse il suo turno impalato. Mentre impalerai il tuo avversario con la tua arma, non puoi usarla per attaccare e devi tenerla.",
+    "sourceDescription": "Whenever you score a critical hit with the selected piercing melee weapon, you can impale your opponent on your weapon. While your opponent is impaled in this way, each time he starts his turn, you deal damage equal to your weapon's damage dice plus the extra damage dice from your weapon's properties. As an immediate action, you can pull your weapon out of your opponent. If your opponent is ever outside your reach, you must spend a free action to let go of your weapon or pull it out of him. Your opponent can also spend a move action to pull your weapon out. When the weapon comes out, your opponent takes damage as if starting his turn impaled. While you impale your opponent with your weapon, you cannot use it to attack, and you must hold on to it."
+  }
 }

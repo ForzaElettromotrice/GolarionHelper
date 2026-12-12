@@ -1,0 +1,60 @@
+{
+  "id": "outslugStyle",
+  "name": "Stile Outslug",
+  "description": "Sei entrato e uscito dal combattimento.\n\nScegli un'arma dal gruppo di armi da combattimento vicino. Durante l'utilizzo di questo stile, quando si prende un passo di 5 piedi, si ottiene un bonus di schivata +1 per CA e un bonus di +1 sui danni dell'arma rotola con l'arma scelta fino all'inizio del tuo turno successivo.\n\nSpeciale:\n\nOltre all'arma scelta, un personaggio con l'arma che si allena (chiudere) o la caratteristica di classe di padronanza dell'arma vicina del brawler può usare Outslug Style con qualsiasi arma vicina.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Int 13; Maestria in Combattimento o la caratteristica di classe astuta di brawler; Arma Focalizzata con l'arma scelta. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Outslug Style",
+    "summary": "Sei entrato e uscito dal combattimento.",
+    "sourceSummary": "You dart in and out of combat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13; ",
+            "sourceText": "Int 13; "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": " o la privilegio di classe astuta di brawler; ",
+            "sourceText": " or brawler's cunning class feature; "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con l'arma scelta.",
+            "sourceText": " with the chosen weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un'arma dal gruppo di armi da combattimento vicino. Durante l'utilizzo di questo stile, quando si prende un passo di 5 piedi, si ottiene un bonus di schivare +1 per CA e un bonus di +1 sui danni dell'arma rotola con l'arma scelta fino all'inizio del tuo turno successivo.\n\nSpeciale:\n\nOltre all'arma scelta, un personaggio con l'arma che si allena (chiudere) o la privilegio di classe di padronanza dell'arma vicina del brawler può usare Outslug Style con qualsiasi arma vicina.",
+    "sourceDescription": "Choose one weapon from the close fighter weapon group. While using this style, when you take a 5-foot step, you gain a +1 dodge bonus to AC and a +1 bonus on weapon damage rolls with the chosen weapon until the beginning of your next turn.\n\nSpecial:\n\nIn addition to the chosen weapon, a character with the weapon training (close) or the brawler's close weapon mastery class feature can use Outslug Style with any close weapon."
+  }
+}

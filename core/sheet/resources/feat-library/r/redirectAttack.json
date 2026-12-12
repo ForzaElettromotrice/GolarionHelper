@@ -1,0 +1,61 @@
+{
+  "id": "redirectAttack",
+  "name": "Redirect Attacco",
+  "description": "Quando schiva un attacco, puoi deviarlo verso un altro avversario.\n\nUna volta per turno, quando un avversario solo tu minacci fallisce un attacco contro di te, puoi reindirizzare l'attacco per colpire un altro nemico. Il nuovo bersaglio deve essere adiacente a te e a portata di mano dell'avversario che ti ha mancato. Provare un controllo di manovra di combattimento; se il risultato supera sia la Difesa di Manovra di Combattimento dell'avversario che ha mancato te e la Classe Armatura del nuovo bersaglio, l'attacco colpisce e infligge il suo danno normale.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 15",
+      "expression": "@dex >= 15"
+    },
+    {
+      "description": "Intelligenza 15",
+      "expression": "@int >= 15"
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Redirect Attack",
+    "summary": "Quando schiva un attacco, puoi deviarlo verso un altro avversario.",
+    "sourceSummary": "When you dodge an attack, you can deflect it toward another opponent.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, Int 15, ",
+            "sourceText": "Dex 15, Int 15, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta per turno, quando un avversario solo tu minacci fallisce un attacco contro di te, puoi reindirizzare l'attacco per colpire un altro nemico. Il nuovo bersaglio deve essere adiacente a te e a portata di mano dell'avversario che ti ha mancato. Provare una prova di manovra in combattimento; se il risultato supera sia la Difesa di Manovra di Combattimento dell'avversario che ha mancato te e la Classe Armatura del nuovo bersaglio, l'attacco colpisce e infligge il suo danno normale.",
+    "sourceDescription": "Once per turn, when an opponent only you threaten fails an attack against you, you can redirect the attack to target another foe. The new target must be adjacent to you and within reach of the opponent that missed you. Attempt a combat maneuver check; if the result exceeds both the Combat Maneuver Defense of the opponent who missed you and the Armor Class of the new target, the attack strikes and deals its normal damage."
+  }
+}

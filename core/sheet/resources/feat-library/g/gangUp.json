@@ -27,5 +27,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Gang Up",
+    "summary": "Siete abili a usare numeri maggiori contro i nemici.",
+    "sourceSummary": "You are adept at using greater numbers against foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Si è considerati di fianco a un avversario se almeno due dei tuoi alleati stanno minacciando quell'avversario, indipendentemente dal tuo posizionamento effettivo.\n\nNormale:\n\nDevi essere posizionato di fronte a un alleato per affiancare un avversario.",
+    "sourceDescription": "You are considered to be flanking an opponent if at least two of your allies are threatening that opponent, regardless of your actual positioning.\n\nNormal:\n\nYou must be positioned opposite an ally to flank an opponent."
+  }
 }

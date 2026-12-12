@@ -51,5 +51,67 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: 1 creatura/livello, i quali non devono essere distanti più di 9 m l'uno dall'altro. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Crime Wave",
+    "description": "Instillare avarizia travolgente nei bersagli e spingerli verso una selvaggia sfregamento di larceny. Le creature colpite da un'onda del crimine devono lanciare dadi percentili ogni round per determinare quale azione intraprendono.\n\n| d% | Comportamento |\n| --- | --- |\n| 01-25 | Agire normalmente, ma con sospetto verso gli altri. Il bersaglio non beneficia o fornisce benefici con i talenti di lavoro di squadra e l'aiuto un'altra azione. Se una creatura tenta di utilizzare un incantesimo innocuo o un effetto sul bersaglio, c'è una probabilità del 50% che il bersaglio cerchi di evitare tale effetto nel miglior modo possibile (prendendo un attacco di opportunità contro un incantatore, richiedendo un tiro per colpire riuscito su un incantesimo touch, o tentando un tiro salvezza). |\n| 26-50 | Tenta una manovra di combattimento per rubare un oggetto di valore casuale dalla creatura più vicina (o da un oggetto non sorvegliato, se ovviamente di grande valore), muovendosi adiacente a quella creatura o oggetto, se necessario. Una volta che una creatura colpita ha rubato un oggetto, ulteriori risultati di 26-50 fanno fuggire la creatura colpita, concentrando tutti i suoi sforzi sulla fuga con il suo bottino e lottando per evitare che l'oggetto rubato venga preso. |\n| 51-75 | Tentativo di rompere, distruggere o deturpare l'oggetto o la struttura fabbricati incustoditi più vicini. Se l'oggetto o la struttura è troppo difficile da danneggiare, la creatura colpita invece vandalizza o altrimenti deturpa il suo aspetto. |\n| 76-100 | Attacca la creatura più vicina (a questo scopo, un familiare conta come parte del sé della creatura colpita). |\n\nUn personaggio colpito da un'onda del crimine che non è in grado di eseguire l'azione indicata si muove verso la fonte di copertura o occultamento più vicina e tenta un assegno Furtività per nascondersi. Le creature colpite con la capacità di diventare invisibili (anche attraverso l'uso di oggetti magici o incantesimi) lo fanno invece di tentare una prova di Furtività.",
+    "sourceDescription": "You instill overwhelming avarice in the targets and impel them toward a wild spree of larceny. Creatures affected by a crime wave must roll percentile dice each round to determine what action they take.\n\n| d% | Behavior |\n| --- | --- |\n| 01-25 | Act normally, but with suspicion toward others. The target doesn't benefit from or provide benefits with teamwork feats and the aid another action. If a creature attempts to use a harmless spell or effect on the target, there is a 50% chance the target tries to avoid that effect as best as possible (taking an attack of opportunity against a spellcaster, requiring a successful attack roll on a touch spell, or attempting a saving throw). |\n| 26-50 | Attempt a steal combat maneuver or Sleight of Hand check to steal a random valuable object from the nearest creature (or a nearby unattended object, if obviously of great value), moving adjacent to that creature or object as needed. Once an affected creature has stolen an item, further results of 26-50 cause the affected creature to flee, focusing all of its efforts on escaping with its loot and fighting to prevent the stolen object from being taken. |\n| 51-75 | Attempt to break, destroy, or deface the nearest unattended manufactured object or structure. If the object or structure is too difficult to damage, the affected creature instead vandalizes or otherwise defaces its appearance. |\n| 76-100 | Attack the nearest creature (for this purpose, a familiar counts as part of the affected creature's self). |\n\nA character affected by a crime wave who is unable to carry out the indicated action moves toward the nearest source of cover or concealment and attempts a Stealth check to hide. Affected creatures with the ability to turn invisible (including through the use of magic items or spells) do so instead of attempting a Stealth check.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Ammaliamento (compulsione) [influenza mentale]",
+        "sourceDescription": "Enchantment (compulsion) [mind affecting]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Antipaladino 4, Arcanista 7, Bardo 5, Mago 7, Mesmerista 5, Parapsichico 7, Stregone 7",
+        "sourceDescription": "Antipaladin 4, Arcanist 7, Bard 5, Mesmerist 5, Psychic 7, Sorcerer 7, Wizard 7"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 Azione Standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, M (una moneta macchiata)",
+        "sourceDescription": "V, S, M (a tarnished coin)"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "medio (30 m + 3 m/livello)",
+        "sourceDescription": "medium (100 ft. + 10 ft./level)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "1 creatura/livello, i quali non devono essere distanti più di 9 m l'uno dall'altro",
+        "sourceDescription": "one creature/level, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "1 round/livello (I)",
+        "sourceDescription": "1 round/level (D)"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega",
+        "sourceDescription": "Will negates"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "si",
+        "sourceDescription": "yes"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

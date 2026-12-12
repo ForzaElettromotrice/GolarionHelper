@@ -49,5 +49,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Overrun",
+    "summary": "Sei abile a sconfiggere i tuoi nemici.",
+    "sourceSummary": "You are skilled at running down your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Non si provoca un attacco di opportunità quando si esegue una manovra di combattimento in eccedenza. Inoltre, si riceve un bonus +2 sui controlli effettuati per far cadere un nemico. Riceverai anche un bonus di +2 alla tua Difesa Maneuver Combat ogni volta che un avversario cerca di invaderti. Gli obiettivi del tuo tentativo di superamento potrebbero non aver scelto di evitarti.\n\nNormale:\n\nProvocate un attacco di opportunità quando eseguite una manovra di combattimento in eccedenza.",
+    "sourceDescription": "You do not provoke an attack of opportunity when performing an overrun combat maneuver. In addition, you receive a +2 bonus on checks made to overrrun a foe. You also receive a +2 bonus to your Combat Maneuver Defense whenever an opponent tries to overrun you. Targets of your overrun attempt may not chose to avoid you.\n\nNormal:\n\nYou provoke an attack of opportunity when performing an overrun combat maneuver."
+  }
 }

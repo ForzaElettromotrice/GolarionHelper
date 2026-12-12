@@ -1,0 +1,102 @@
+{
+  "id": "illusiveGnomeSurprise",
+  "name": "Illusivo sorpresa Gnome",
+  "description": "Puoi usare le armi gnome in modi insoliti.\n\nDurante l'utilizzo di Gnome Style Illusivo, si ottiene un bonus +2 sui controlli di manovra di combattimento per eseguire trucchi sporchi e sui controlli Bluff per fingere. Inoltre, quando si utilizza con successo Bluff per fingere contro un nemico, invece di negare che il suo bonus Destrezza alla CA, è possibile trattare un'arma \"gnomo\" che si sta brandendo come se avesse una delle seguenti caratteristiche speciali arma: blocco, parentesi graffa, disarmare, distrarre, prestazioni, affondare, o viaggio. Questo beneficio si applica solo contro quel nemico e dura per un numero di round pari al modificatore di Carisma (minimo 1).",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Arma Focalizzata Gnomesca",
+      "feat": {
+        "id": "gnomeWeaponFocus"
+      }
+    },
+    {
+      "description": "Stile Gnome Illusivo",
+      "feat": {
+        "id": "illusiveGnomeStyle"
+      }
+    },
+    {
+      "description": "Fintare Migliorato",
+      "feat": {
+        "id": "improvedFeint"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Illusive Gnome Surprise",
+    "summary": "Puoi usare le armi gnome in modi insoliti.",
+    "sourceSummary": "You can use gnome weapons in unusual ways.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata Gnomesca",
+            "sourceText": "Gnome Weapon Focus",
+            "featId": "gnomeWeaponFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile Gnome Illusivo",
+            "sourceText": "Illusive Gnome Style",
+            "featId": "illusiveGnomeStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fintare Migliorato",
+            "sourceText": "Improved Feint",
+            "featId": "improvedFeint"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Gnome Style Illusivo, si ottiene un bonus +2 sulle prove di manovra in combattimento per eseguire trucchi sporchi e sulle prove di Raggirare per fingere. Inoltre, quando si utilizza con successo Raggirare per fingere contro un nemico, invece di negare che il suo bonus Destrezza alla CA, è possibile trattare un'arma \"gnomo\" che si sta brandendo come se avesse una delle seguenti caratteristiche speciali arma: blocco, parentesi graffa, disarmare, distrarre, prestazioni, affondare, o viaggio. Questo beneficio si applica solo contro quel nemico e dura per un numero di round pari al modificatore di Carisma (minimo 1).",
+    "sourceDescription": "While using Illusive Gnome Style, you gain a +2 bonus on combat maneuver checks to perform dirty tricks and on Bluff checks to feint. In addition, when you successfully use Bluff to feint against a foe, instead of denying that foe its Dexterity bonus to AC, you can treat one \"gnome\" weapon that you are wielding as if it had one of the following weapon special features: blocking, brace, disarm, distracting, performance, sunder, or trip. This benefit applies only against that foe and lasts for a number of rounds equal to your Charisma modifier (minimum 1)."
+  }
+}

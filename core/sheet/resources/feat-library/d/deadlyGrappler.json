@@ -1,0 +1,72 @@
+{
+  "id": "deadlyGrappler",
+  "name": "Lottatore letale",
+  "description": "Mentre sei alle prese, diventi ancora più pericoloso.\n\nHai imparato a sfruttare il peso di una creatura che lotta contro di essa. Mentre sei alle prese, attacchi che fai contro il lottatore usando punte di armatura, un'arma leggera o con una sola mano, un'arma naturale o un danno inflitto da un attacco disarmato come se l'attacco o l'arma fossero di una categoria di dimensioni più grande di quanto non sia in realtà.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Deadly Grappler",
+    "summary": "Mentre sei alle prese, diventi ancora più pericoloso.",
+    "sourceSummary": "While you're grappled, you become even more dangerous.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Hai imparato a sfruttare il peso di una creatura che lotta contro di essa. Mentre sei alle prese, attacchi che fai contro il lottatore usando punte di armatura, un'arma leggera o con una sola mano, un'arma naturale o un danno inflitto da un attacco disarmato come se l'attacco o l'arma fossero di una categoria di dimensioni più grande di quanto non sia in realtà.",
+    "sourceDescription": "You have learned to leverage a grappling creature's weight against it. While you're grappled, attacks you make against the grappler using armor spikes, a light or one-handed weapon, a natural weapon, or an unarmed strike deal damage as if the strike or weapon were one size category larger than it actually is."
+  }
+}

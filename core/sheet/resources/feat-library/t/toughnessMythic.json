@@ -1,0 +1,49 @@
+{
+  "id": "toughnessMythic",
+  "name": "Robustezza (mitico)",
+  "description": "Hai una resistenza e una durata leggendarie.\n\nLa durezza ti fornisce il doppio dei punti ferita. Inoltre, quando sei al di sotto di 0 punti ferita, guadagni DR 10 / epic. Questo DR si impila con qualsiasi altro DR / epic che si potrebbe possedere.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Robustezza",
+      "feat": {
+        "id": "toughness"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Toughness, Mythic",
+    "summary": "Hai una resistenza e una durata leggendarie.",
+    "sourceSummary": "You have legendary resilience and durability.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Robustezza",
+            "sourceText": "Toughness",
+            "featId": "toughness"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "La durezza ti fornisce il doppio dei punti ferita. Inoltre, quando sei al di sotto di 0 punti ferita, guadagni RD 10 / epic. Questo RD si impila con qualsiasi altro RD / epic che si potrebbe possedere.",
+    "sourceDescription": "Toughness provides you twice as many hit points. In addition, when you're below 0 hit points, you gain DR 10/epic. This DR stacks with any other DR/epic you might possess."
+  }
+}

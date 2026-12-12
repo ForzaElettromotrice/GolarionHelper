@@ -1,0 +1,68 @@
+{
+  "id": "stickFightingManeuver",
+  "name": "Manovra di lotta con bastone",
+  "description": "I tuoi attacchi con bastoni sono diventati alla cieca veloce, e si può gettare in una manovra di combattimento tra i vostri attacchi.\n\nQuando si effettua un attacco completo utilizzando solo club, un quarterstaff, dan bong, saps o tonfa, è possibile eseguire una manovra di combattimento come attacco aggiuntivo utilizzando il bonus di attacco base completo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Contatore di combattimento bastone",
+      "feat": {
+        "id": "stickFightingCounter"
+      }
+    },
+    {
+      "description": "Stick-combattimento stile",
+      "feat": {
+        "id": "stickFightingStyle"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stick-Fighting Maneuver",
+    "summary": "I tuoi attacchi con bastoni sono diventati alla cieca veloce, e si può gettare in una manovra di combattimento tra i vostri attacchi.",
+    "sourceSummary": "Your attacks with sticks have become blindingly fast, and you can throw in a combat maneuver between your attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Contatore di combattimento bastone",
+            "sourceText": "Stick-Fighting Counter",
+            "featId": "stickFightingCounter"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stick-combattimento stile",
+            "sourceText": "Stick-Fighting Style",
+            "featId": "stickFightingStyle"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua un attacco completo utilizzando solo club, un quarterstaff, dan bong, saps o tonfa, è possibile eseguire una manovra di combattimento come attacco aggiuntivo utilizzando il bonus di attacco base completo.",
+    "sourceDescription": "When making a full attack using only clubs, a quarterstaff, dan bongs, saps, or tonfas, you can perform a combat maneuver as an extra attack using your full base attack bonus."
+  }
+}

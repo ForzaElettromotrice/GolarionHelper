@@ -1,0 +1,72 @@
+{
+  "id": "painfulCollision",
+  "name": "Collisione dolorosa",
+  "description": "Infilate i vostri avversari l'uno nell'altro, causando collisioni dolorose e dannose.\n\nQuando si lancia un nemico in un'altra creatura, entrambe le creature prendono 1d6 punti di danno da abbattimento, più 1d6 punti aggiuntivi di danno da abbattimento per ogni 5 piedi il bersaglio originale si è mosso a causa della tua corsa al toro. Ad esempio, se si preme con successo un goblin di 10 piedi e poi si scontra con un altro goblin, entrambe le creature avrebbero 3d6 punti di danni da bledgeoning.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Spingere Migliorato",
+      "feat": {
+        "id": "improvedBullRush"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Painful Collision",
+    "summary": "Infilate i vostri avversari l'uno nell'altro, causando collisioni dolorose e dannose.",
+    "sourceSummary": "You shove your opponents into each other, causing painful and damaging collisions.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si lancia un nemico in un'altra creatura, entrambe le creature prendono 1d6 punti di danno da abbattimento, più 1d6 punti aggiuntivi di danno da abbattimento per ogni 5 piedi il bersaglio originale si è mosso a causa della tua corsa al toro. Ad esempio, se si preme con successo un goblin di 10 piedi e poi si scontra con un altro goblin, entrambe le creature avrebbero 3d6 punti di danni da bledgeoning.",
+    "sourceDescription": "When you bull rush an enemy into another creature, both creatures take 1d6 points of bludgeoning damage, plus an additional 1d6 points of bludgeoning damage for every 5 feet your original target has moved as a result of your bull rush. For instance, if you successfully bull rush a goblin 10 feet and it then collides with another goblin, both creatures would take 3d6 points of bludgeoning damage."
+  }
+}

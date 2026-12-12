@@ -25,5 +25,39 @@
       "message": "Applicare manualmente le regole di Tiro Rapido: https://golarion.altervista.org/wiki/Talenti/Tiro_Rapido. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Rapid Shot",
+    "summary": "Puoi effettuare un attacco a distanza aggiuntivo.",
+    "sourceSummary": "You can make an additional ranged attack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando compi un attacco completo con un’arma a distanza, puoi effettuare un attacco aggiuntivo in quel round con il tuo bonus di attacco più alto. Se usi Tiro Rapido, tutti i tuoi tiri per colpire subiscono penalità −2.",
+    "sourceDescription": "When making a full-attack action with a ranged weapon, you can fire one additional time this round at your highest bonus. All of your attack rolls take a -2 penalty when using Rapid Shot."
+  }
 }

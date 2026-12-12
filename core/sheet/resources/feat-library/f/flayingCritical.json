@@ -1,0 +1,54 @@
+{
+  "id": "flayingCritical",
+  "name": "Sfumatura critica",
+  "description": "I tuoi colpi critici indeboliscono le difese degli avversari.\n\nOgni volta che si segna un colpo critico, il tuo avversario prende una penalità -1 al suo bonus armatura naturale per la durata dell'incontro. Questa penalità è cumulativa, ma non può ridurre il bonus di armatura naturale di un avversario inferiore a 0.",
+  "types": [
+    "combat",
+    "critical"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Critico Focalizzato",
+      "feat": {
+        "id": "criticalFocus"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +11",
+      "expression": "@bab >= 11"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Flaying Critical",
+    "summary": "I tuoi colpi critici indeboliscono le difese degli avversari.",
+    "sourceSummary": "Your critical hits weaken your opponents' defenses.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico, il tuo avversario prende una penalità -1 al suo bonus armatura naturale per la durata dell'incontro. Questa penalità è cumulativa, ma non può ridurre il bonus di armatura naturale di un avversario inferiore a 0.",
+    "sourceDescription": "Whenever you score a critical hit, your opponent takes a -1 penalty to its natural armor bonus for the duration of the encounter. This penalty is cumulative, but cannot reduce an opponent's natural armor bonus below 0."
+  }
+}

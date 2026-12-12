@@ -33,5 +33,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Gorgon's Fist",
+    "summary": "Con un colpo ben piazzato, lasci il tuo bersaglio a roteare.",
+    "sourceSummary": "With one well-placed blow, you leave your target reeling.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile dello Scorpione",
+            "sourceText": "Scorpion Style",
+            "featId": "scorpionStyle"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, effettuare un singolo attacco in mischia disarmato contro un nemico la cui velocità è ridotta (come da Scorpion Style). Se l'attacco colpisce, infliggi danni normalmente e il bersaglio viene scagliato fino alla fine del tuo turno successivo a meno che non effettui un tiro salvezza in Forza (CD 10 +1/2 il tuo livello di personaggio + il tuo modificatore Sag). Questo talento non ha effetto sugli obiettivi che sono scaglionati.",
+    "sourceDescription": "As a standard action, make a single unarmed melee attack against a foe whose speed is reduced (such as from Scorpion Style). If the attack hits, you deal damage normally and the target is staggered until the end of your next turn unless it makes a Fortitude saving throw (DC 10 + 1/2 your character level + your Wis modifier). This feat has no effect on targets that are staggered."
+  }
 }

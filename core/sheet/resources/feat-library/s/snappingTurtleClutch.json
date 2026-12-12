@@ -23,5 +23,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, Lottare Migliorato, Stile della Tartaruga Azzannatrice, Bonus di Attacco Base +3 o Monaco di 3° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Snapping Turtle Clutch",
+    "summary": "Il tuo stile disarmato ti consente di trasformare l'attacco del tuo avversario in un'opportunità.",
+    "sourceSummary": "Your unarmed style allows you to turn your opponent's attack into an opportunity.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Stile della Tartaruga Azzannatrice",
+            "sourceText": "Snapping Turtle Style",
+            "featId": "snappingTurtleStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +3 o livello monaco 3°.",
+            "sourceText": ", base attack bonus +3 or monk level 3rd."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre si utilizza lo Snapping Turtle Style, lo scudo bonus che lo stile concede alla propria CA si applica alla DMC e tocca CA. Ogni volta che un avversario ti manca con un attacco in mischia mentre stai usando l'impresa Snapping Turtle Style, puoi usare un'azione immediata per tentare una manovra di combattimento contro quell'avversario, ma con una penalità di -2.",
+    "sourceDescription": "While you are using the Snapping Turtle Style feat, the shield bonus the style grants to your AC applies to your CMD and touch AC. Whenever an opponent misses you with a melee attack while you are using the Snapping Turtle Style feat, you can use an immediate action to attempt a grapple combat maneuver against that opponent, but with a -2 penalty."
+  }
 }

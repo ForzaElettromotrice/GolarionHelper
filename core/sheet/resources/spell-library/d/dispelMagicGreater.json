@@ -57,5 +57,72 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: 1 incantatore, 1 creatura o 1 oggetto; oppure un'esplosione con raggio di 6 m. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Greater Dispel Magic",
+    "description": "Funziona come Dissolvi Magie, tranne che può terminare più di un incantesimo su un bersaglio e può essere utilizzato per colpire più creature.\n\nSi sceglie di utilizzare una magia di dissipazione maggiore in uno dei tre modi: un dissipazione mirato, un dissipazione dell'area o un controincantesimo:\n\nDispersione mirata: questo funziona come magia di dissipazione mirata, ma può dissipare un incantesimo per ogni quattro livelli dell’incantatore che possiedi, a partire dagli incantesimi di livello più alto e procedendo a incantesimi di livello inferiore.\n\nInoltre, una magia di dissipazione maggiore ha la possibilità di dissipare qualsiasi effetto che rimuova la maledizione, anche se la magia di dissipazione non può dissipare tale effetto. La CD di questo assegno è uguale alla CD della maledizione.\n\nArea Dispel: Quando si usa una magia di dissipazione maggiore in questo modo, l'incantesimo influenza tutto entro un'esplosione di 6 m di raggio. Rotola un controllo di dissipazione e applica quel controllo a ogni creatura nella zona, come se fosse preso di mira dalla magia di dissipazione. Per ogni oggetto all'interno dell'area che è il bersaglio di uno o più incantesimi, applicare il controllo di dissipazione come con le creature. Gli oggetti magici non sono influenzati da un'area dissipare.\n\nPer ogni area in corso o incantesimo effetto il cui punto di origine si trova all'interno dell'area dell'incantesimo magia dissipa maggiore, applicare il controllo dissipa per dissipare l'incantesimo. Per ogni incantesimo in corso la cui area si sovrappone a quella dell'incantesimo di dissipazione maggiore, applicare il controllo di dissipazione per terminare l'effetto, ma solo all'interno dell'area di sovrapposizione.\n\nSe un oggetto o una creatura che è l'effetto di un incantesimo in corso (come un mostro convocato da un mostro evocativo) si trova nell'area, applicare il controllo di dissipazione per terminare l'incantesimo che ha evocato quell'oggetto o creatura (riportandolo da dove è venuto) oltre a tentare di dissipare un incantesimo che ha come bersaglio la creatura o l'oggetto.\n\nPuoi scegliere di riuscire automaticamente a dissipare i controlli contro qualsiasi incantesimo che hai lanciato.\n\nCounterspell: Funziona come Dissolvi Magie, ma ricevi un bonus di +4 sul tuo controllo di dissipazione per contrastare l'incantesimo dell'altro incantatore.",
+    "sourceDescription": "This spell functions like dispel magic, except that it can end more than one spell on a target and it can be used to target multiple creatures.\n\nYou choose to use greater dispel magic in one of three ways: a targeted dispel, area dispel, or a counterspell:\n\nTargeted Dispel: This functions as a targeted dispel magic, but it can dispel one spell for every four caster levels you possess, starting with the highest level spells and proceeding to lower level spells.\n\nAdditionally, greater dispel magic has a chance to dispel any effect that remove curse can remove, even if dispel magic can't dispel that effect. The DC of this check is equal to the curse's DC.\n\nArea Dispel: When greater dispel magic is used in this way, the spell affects everything within a 20-foot-radius burst. Roll one dispel check and apply that check to each creature in the area, as if targeted by dispel magic. For each object within the area that is the target of one or more spells, apply the dispel check as with creatures. Magic items are not affected by an area dispel.\n\nFor each ongoing area or effect spell whose point of origin is within the area of the greater dispel magic spell, apply the dispel check to dispel the spell. For each ongoing spell whose area overlaps that of the greater dispel magic spell, apply the dispel check to end the effect, but only within the overlapping area.\n\nIf an object or creature that is the effect of an ongoing spell (such as a monster summoned by summon monster) is in the area, apply the dispel check to end the spell that conjured that object or creature (returning it whence it came) in addition to attempting to dispel one spell targeting the creature or object.\n\nYou may choose to automatically succeed on dispel checks against any spell that you have cast.\n\nCounterspell: This functions as dispel magic, but you receive a +4 bonus on your dispel check to counter the other spellcaster's spell.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Abiurazione",
+        "sourceDescription": "Abjuration"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 6, Bardo 5, Cacciatore 6, Chierico 6, Convocatore 5, Convocatore Rivisitato 5, Druido 6, Fattucchiere 6, Inquisitore 6, Mago 6, Magus 6, Occultista 5, Oracolo 6, Parapsichico 6, Sacerdote Guerriero 6, Scaldo 5, Sciamano 6, Spiritista 6, Stregone 6",
+        "sourceDescription": "Arcanist 6, Bard 5, Cleric 6, Druid 6, Hunter 6, Inquisitor 6, Magus 6, Occultist 5, Oracle 6, Psychic 6, Shaman 6, Skald 5, Sorcerer 6, Spiritualist 6, Summoner 5, Unchained summoner 5, Warpriest 6, Witch 6, Wizard 6"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Liberazione 6",
+        "sourceDescription": "Liberation 6"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S",
+        "sourceDescription": "V, S"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "medio (30 m + 3 m/livello)",
+        "sourceDescription": "medium (100 ft. + 10 ft./level)"
+      },
+      {
+        "name": "Bersaglio o area",
+        "sourceName": "Target or area",
+        "description": "1 incantatore, 1 creatura o 1 oggetto; oppure un'esplosione con raggio di 6 m",
+        "sourceDescription": "one spellcaster, creature, object, or a 20-ft.-radius burst"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantanea",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "nessuno",
+        "sourceDescription": "none"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "no",
+        "sourceDescription": "no"
+      }
+    ]
+  }
 }

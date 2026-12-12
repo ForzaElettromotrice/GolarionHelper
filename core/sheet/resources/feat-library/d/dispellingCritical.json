@@ -33,5 +33,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: capacità di lanciare Dissolvi Magie Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dispelling Critical",
+    "summary": "I tuoi colpi attaccano le forme fisiche e arcane dei tuoi nemici allo stesso tempo.",
+    "sourceSummary": "Your blows attack the physical and arcane forms of your enemies at the same time.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Critico",
+        "sourceDescription": "Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Arcano",
+            "sourceText": "Arcane Strike",
+            "featId": "arcaneStrike"
+          },
+          {
+            "text": ", bonus di attacco base +11, capacità di lanciare ",
+            "sourceText": ", base attack bonus +11, ability to cast "
+          },
+          {
+            "text": "dissipa la magia",
+            "sourceText": "dispel magic"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Se hai già preparato la magia o puoi lanciarla spontaneamente, quando punti un colpo critico contro un avversario, puoi usare un'azione veloce per lanciare la magia per fare un colpo mirato contro quell'avversario.",
+    "sourceDescription": "If you have dispel magic prepared or can cast it spontaneously, when you score a critical hit against an opponent, you may use a swift action to cast dispel magic to make a targeted dispel against that opponent."
+  }
 }

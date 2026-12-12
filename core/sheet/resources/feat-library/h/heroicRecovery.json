@@ -35,5 +35,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Tiro Salvezza Base su Tempra +4 Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Heroic Recovery",
+    "summary": "Puoi eliminare gli effetti delle condizioni paralizzanti.",
+    "sourceSummary": "You can throw off the effects of crippling conditions.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Duro a Morire",
+            "sourceText": "Diehard",
+            "featId": "diehard"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Resistenza Fisica",
+            "sourceText": "Endurance",
+            "featId": "endurance"
+          },
+          {
+            "text": ", base Fortitude risparmiare +4.",
+            "sourceText": ", base Fortitude save +4."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta al giorno come azione standard puoi tentare un nuovo tiro salvezza contro una condizione o un'afflizione dannosa che richiede un tiro salvezza sulla Tempra che ti sta colpendo. Se questo salvo contro l'afflizione fallisce, non c'è effetto aggiuntivo, ma un salvataggio riuscito conta per curare un'afflizione come veleno o malattia. Non è possibile utilizzare questo talento per recuperare da effetti istantanei, effetti che non consentono un tiro salvezza o effetti che non richiedono un tiro salvezza sulla Tempra.",
+    "sourceDescription": "Once per day as a standard action you may attempt a new saving throw against a harmful condition or affliction requiring a Fortitude save that is affecting you. If this save against the affliction fails, there is no additional effect, but a successful save counts toward curing an affliction such as poison or disease. You cannot use this feat to recover from instantaneous effects, effects that do not allow a saving throw, or effects that do not require a Fortitude save."
+  }
 }

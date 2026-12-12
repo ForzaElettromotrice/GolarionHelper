@@ -1,0 +1,110 @@
+{
+  "id": "wristGrab",
+  "name": "Polso Grab",
+  "description": "Quando un nemico si estende troppo per attaccarti, prendi rapidamente il suo braccio e metti a segno la sua arma.\n\nQuando l'attacco di un avversario ti manca di 5 o più, puoi provare un controllo di manovra di combattimento disarmato contro quel nemico come azione immediata.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Riflessi in Combattimento",
+      "feat": {
+        "id": "combatReflexes"
+      }
+    },
+    {
+      "description": "Disarmare Migliorato",
+      "feat": {
+        "id": "improvedDisarm"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Wrist Grab",
+    "summary": "Quando un nemico si estende troppo per attaccarti, prendi rapidamente il suo braccio e metti a segno la sua arma.",
+    "sourceSummary": "When an enemy overextends to attack you, you quickly catch its arm and knock its weapon loose.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, Int 13, ",
+            "sourceText": "Dex 13, Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando l'attacco di un avversario ti manca di 5 o più, puoi provare una prova di manovra in combattimento disarmato contro quel nemico come azione immediata.",
+    "sourceDescription": "When an opponent's attack misses you by 5 or more, you can attempt a disarm combat maneuver check against that foe as an immediate action."
+  }
+}

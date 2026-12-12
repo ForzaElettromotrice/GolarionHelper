@@ -41,5 +41,48 @@
       "message": "Applicare manualmente le regole di Mira Inesorabile: https://golarion.altervista.org/wiki/Talenti/Mira_Inesorabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pinpoint Targeting",
+    "summary": "Puoi scegliere come bersaglio i punti deboli dell'armatura del tuo avversario.",
+    "sourceSummary": "You can target the weak points in your opponent's armor.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 19, ",
+            "sourceText": "Dex 19, "
+          },
+          {
+            "text": "Tiro Preciso Migliorato",
+            "sourceText": "Improved Precise Shot",
+            "featId": "improvedPreciseShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ", bonus di attacco base +16.",
+            "sourceText": ", base attack bonus +16."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, effettuare un singolo attacco a distanza. Il bersaglio non ottiene alcuna armatura, armatura naturale o bonus di scudo per la sua Classe Armatura. Non si ottiene il beneficio di questo talento se si sposta questo round.",
+    "sourceDescription": "As a standard action, make a single ranged attack. The target does not gain any armor, natural armor, or shield bonuses to its Armor Class. You do not gain the benefit of this feat if you move this round."
+  }
 }

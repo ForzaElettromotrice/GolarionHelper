@@ -40,5 +40,66 @@
       "message": "Verificare e applicare manualmente le regole di Azione Condizionata: https://golarion.altervista.org/wiki/Incantesimi/Azione_Condizionata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "1"
+  "maxTargetsExpression": "1",
+  "wikiArticle": {
+    "sourceName": "Contingent Action",
+    "description": "L'obiettivo ottiene un'azione extra che diventa disponibile quando viene soddisfatta una condizione che si detta. Al momento del lancio, si detta la condizione e l'obiettivo specifica un'azione preparata che si verifica quando viene attivata da questa condizione.\n\nLa condizione necessaria per innescare l'azione preparata deve essere chiara, anche se può essere generale. Se viene prescritta una condizione complicata o contorta, l'intera combinazione potrebbe fallire quando innescata. Ad esempio, supponiamo che il grilletto e l'azione siano indicati come \"Se il bersaglio viene attaccato mentre non tiene in mano un'arma, disegna un'arma\". Se il bersaglio non ha un'arma da disegnare quando si verifica il grilletto, l'azione fallisce. Se il grilletto e l'azione sono \"Se un alleato entro 6 m cade incosciente, il bersaglio si sposta in uno spazio adiacente a quell'alleato\", ma il bersaglio è incatenato a un muro quando si verifica il grilletto e non può raggiungere l'alleato inconscio, l'azione fallisce.\n\nL'azione preparata deve essere un'azione standard, mossa o rapida - non può essere utilizzata per lanciare un incantesimo o utilizzare un'capacità soprannaturale. Questa azione conta come azione preparata e non conta per il numero di azioni che la creatura può compiere in un round. Quando si verifica la condizione, il bersaglio può decidere di non utilizzare l'azione preparata. Una volta che la condizione viene attivata, l'incantesimo viene scaricato, indipendentemente dal fatto che il bersaglio utilizzi o meno l'azione preparata o l'azione abbia successo.\n\nQuesto incantesimo conta come un incantesimo di contingenza allo scopo di avere più effetti contingenti su una creatura allo stesso tempo.",
+    "sourceDescription": "The target gains an extra action that becomes available when a condition which you dictate is met. At the time of casting, you dictate the condition, and the target specifies a readied action that occurs when triggered by this condition.\n\nThe condition needed to trigger the readied action must be clear, although it can be general. If a complicated or convoluted condition is prescribed, the whole combination might fail when triggered. For example, suppose the trigger and the action are stated as \"If the target is attacked while he is not holding a weapon, he draws a weapon.\" If the target has no weapon to draw when the trigger occurs, the action fails. If the trigger and the action are \"If an ally within 20 feet falls unconscious, the target moves to a space adjacent to that ally\" but the target is chained to a wall when the trigger occurs and can't reach the unconscious ally, the action fails.\n\nThe readied action must be a standard, move, or swift action - it cannot be used to cast a spell or use a supernatural ability. This action counts as a readied action and doesn't count toward the number of actions the creature can take in a round. When the condition occurs, the target can decide not to use the readied action. Once the condition is triggered, the spell is discharged - whether or not the target uses the readied action or the action is successful.\n\nThis spell counts as a contingency spell for the purpose of having multiple contingent effects on a creature at the same time.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Invocazione",
+        "sourceDescription": "Evocation"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 3, Bardo 3, Mago 3, Parapsichico 3, Scaldo 3, Stregone 3",
+        "sourceDescription": "Arcanist 3, Bard 3, Psychic 3, Skald 3, Sorcerer 3, Wizard 3"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 minuto",
+        "sourceDescription": "1 minute"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S",
+        "sourceDescription": "V, S"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "1 creatura consenziente",
+        "sourceDescription": "one willing creature"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "1 minuto/livello (I) o finché non viene scaricato",
+        "sourceDescription": "1 minute/level (d) or until discharged"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (innocuo)",
+        "sourceDescription": "Will negates (harmless)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì (innocuo)",
+        "sourceDescription": "yes (harmless)"
+      }
+    ]
+  }
 }

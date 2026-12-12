@@ -45,5 +45,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Panther Parry",
+    "summary": "I tuoi attacchi viziosi compromettono la capacità del tuo nemico di attaccarti quando ti muovi.",
+    "sourceSummary": "Your vicious strikes impair your foe's ability to attack you when you move.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Artigli della Pantera",
+            "sourceText": "Panther Claw",
+            "featId": "pantherClaw"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile della Pantera",
+            "sourceText": "Panther Style",
+            "featId": "pantherStyle"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Panther Style, i tuoi attacchi di rappresaglia disarmati vengono risolti prima degli attacchi scatenanti. Se il tuo attacco disarmato di ritorsione infligge danni a un avversario, quell'avversario subisce una penalità di -2 all'attacco e il danno viene tirato con l'attacco di attivazione dell'opportunità.",
+    "sourceDescription": "While using Panther Style, your retaliatory unarmed strikes are resolved before the triggering attacks. If your retaliatory unarmed strike deals damage to an opponent, that opponent takes a -2 penalty on attack and damage rolls with the triggering attack of opportunity."
+  }
 }

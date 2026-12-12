@@ -1,0 +1,49 @@
+{
+  "id": "counteringLoophole",
+  "name": "Controstante Loophole",
+  "description": "È possibile individuare le lacune nei comandi magici, sfuggire al loro effetto e legare il lanciatore a sua volta.\n\nQuando si contrasta con successo un incantesimo di fascino o di compulsione, si reindirizza immediatamente l'incantesimo contro il lanciatore come se tu fossi il lanciatore dell'incantesimo e il lanciatore fosse il bersaglio (a patto che tu possa lanciare un incantesimo di quel livello). Anche se l'incantesimo originariamente ha preso di mira più creature, il lanciatore diventa l'unico bersaglio dell'incantesimo reindirizzato. La CD salvatrice dell'incantesimo rimane la stessa, ma si prendono decisioni sugli effetti dell'incantesimo (ad esempio, rivedendo un suggerimento o le condizioni di un gea minore).\n\nNormale:\n\nSe si contrasta con successo un incantesimo, entrambi gli incantesimi si negano automaticamente a vicenda senza altri risultati.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Controincantesimo Migliorato",
+      "feat": {
+        "id": "improvedCounterspell"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Countering Loophole",
+    "summary": "È possibile individuare le lacune nei comandi magici, sfuggire al loro effetto e legare il lanciatore a sua volta.",
+    "sourceSummary": "You can spot loopholes in magical commands, escape their effect, and bind the caster in turn.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Controincantesimo Migliorato",
+            "sourceText": "Improved Counterspell",
+            "featId": "improvedCounterspell"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si contrasta con successo un incantesimo di fascino o di compulsione, si reindirizza immediatamente l'incantesimo contro il lanciatore come se tu fossi il lanciatore dell'incantesimo e il lanciatore fosse il bersaglio (a patto che tu possa lanciare un incantesimo di quel livello). Anche se l'incantesimo originariamente ha preso di mira più creature, il lanciatore diventa l'unico bersaglio dell'incantesimo reindirizzato. La CD salvatrice dell'incantesimo rimane la stessa, ma si prendono decisioni sugli effetti dell'incantesimo (ad esempio, rivedendo un suggerimento o le condizioni di un gea minore).\n\nNormale:\n\nSe si contrasta con successo un incantesimo, entrambi gli incantesimi si negano automaticamente a vicenda senza altri risultati.",
+    "sourceDescription": "When you successfully counter a charm or compulsion spell, you immediately redirect the spell against the caster as though you were the caster of the spell and the caster were the target (as long as you can cast a spell of that level). Even if the spell originally targeted multiple creatures, the caster becomes the sole target of the redirected spell. The spell's save DC remains the same, but you make any decisions about the effects of the spell (revising a suggestion or the conditions of a lesser geas, for example).\n\nNormal:\n\nIf you successfully counter a spell, both spells automatically negate each other with no other results."
+  }
+}

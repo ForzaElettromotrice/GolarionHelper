@@ -1,0 +1,49 @@
+{
+  "id": "elementalFocusMythic",
+  "name": "Elemento Focalizzato (mitico)",
+  "description": "I tuoi incantesimi elementali sono potenti ed efficaci.\n\nScegli un tipo di energia in cui hai già Focus Elementale. L'aumento per salvare CD fornito da Elemental Focus e Greater Elemental Focus per gli incantesimi del tipo di energia selezionato è 1 superiore. Quando si lancia un incantesimo con il descrittore di questo tipo di energia, è possibile spendere un uso del potere mitico come parte del lancio per costringere gli obiettivi dell'incantesimo a tirare i loro tiri di risparmio due volte, prendendo il risultato inferiore.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Elemento Focalizzato",
+      "feat": {
+        "id": "elementalFocus"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Elemental Focus, Mythic",
+    "summary": "I tuoi incantesimi elementali sono potenti ed efficaci.",
+    "sourceSummary": "Your elemental spells are potent and effective.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Elemento Focalizzato",
+            "sourceText": "Elemental Focus",
+            "featId": "elementalFocus"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un tipo di energia in cui hai già Focus Elementale. L'aumento per salvare CD fornito da Elemental Focus e Greater Elemental Focus per gli incantesimi del tipo di energia selezionato è 1 superiore. Quando si lancia un incantesimo con il descrittore di questo tipo di energia, è possibile spendere un uso del potere mitico come parte del lancio per costringere gli obiettivi dell'incantesimo a tirare i loro tiri salvezza due volte, prendendo il risultato inferiore.",
+    "sourceDescription": "Choose an energy type in which you already have Elemental Focus. The increase to save DC provided by Elemental Focus and Greater Elemental Focus for spells of the selected energy type is 1 higher. When casting a spell with this energy type's descriptor, you can expend one use of mythic power as part of the casting to force the spell's targets to roll their saving throws twice, taking the lower result."
+  }
+}

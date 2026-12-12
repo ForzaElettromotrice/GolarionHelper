@@ -29,5 +29,39 @@
       "message": "Applicare manualmente le regole di Posizione Velata: https://golarion.altervista.org/wiki/Talenti/Posizione_Velata. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Wind Stance",
+    "summary": "I tuoi movimenti irregolari rendono difficile per i nemici individuare la tua posizione.",
+    "sourceSummary": "Your erratic movements make it difficult for enemies to pinpoint your location.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Se si spostano più di 5 piedi in questo turno, si ottiene il 20% di occultamento per 1 round contro gli attacchi a distanza.",
+    "sourceDescription": "If you move more than 5 feet this turn, you gain 20% concealment for 1 round against ranged attacks."
+  }
 }

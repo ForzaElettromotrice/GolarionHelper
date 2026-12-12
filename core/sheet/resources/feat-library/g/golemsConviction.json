@@ -1,0 +1,68 @@
+{
+  "id": "golemsConviction",
+  "name": "La convinzione di Golem",
+  "description": "Altri sussurrano che sei poco più di un golem che obbedisce agli ordini. Si sbagliano, ma la tua dedizione è chiara.\n\nQuando fallisci un salvataggio di Volontà contro un effetto che ti infastidisce la mente e che ti farebbe perdere il controllo delle tue azioni (come dominare la persona o ridere orrendo), puoi invece scegliere di seguire una programmazione rudimentale. Per un numero di round pari alla metà del tuo livello (minimo 1), ottieni la condizione sfalsata e devi attaccare un bersaglio designato entro 60 piedi o mantenere la posizione. Se si mantiene la posizione, si prende l'azione di difesa totale invece di prendere qualsiasi azione l'effetto di influsso mentale vi costringerebbe a prendere. Se si sceglie di attaccare un bersaglio, è necessario effettuare un attacco a distanza, effettuare un attacco in mischia o avvicinarsi al bersaglio designato. Se l'effetto di interferenza mentale non è stato risolto nel momento in cui gli effetti di questo talento finiscono, allora sei soggetto all'effetto come normale.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Volontà di Ferro Migliorata",
+      "feat": {
+        "id": "improvedIronWill"
+      }
+    },
+    {
+      "description": "Volontà di Ferro",
+      "feat": {
+        "id": "ironWill"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Golem's Conviction",
+    "summary": "Altri sussurrano che sei poco più di un golem che obbedisce agli ordini. Si sbagliano, ma la tua dedizione è chiara.",
+    "sourceSummary": "Others whisper that you're little more than a golem obeying orders. They're wrong, but your dedication is clear.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Volontà di Ferro Migliorata",
+            "sourceText": "Improved Iron Will",
+            "featId": "improvedIronWill"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Volontà di Ferro",
+            "sourceText": "Iron Will",
+            "featId": "ironWill"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Quando fallisci un tiro salvezza sulla Volontà contro un effetto che ti infastidisce la mente e che ti farebbe perdere il controllo delle tue azioni (come dominare la persona o ridere orrendo), puoi invece scegliere di seguire una programmazione rudimentale. Per un numero di round pari alla metà del tuo livello (minimo 1), ottieni la condizione sfalsata e devi attaccare un bersaglio designato entro 60 piedi o mantenere la posizione. Se si mantiene la posizione, si prende l'azione di difesa totale invece di prendere qualsiasi azione l'effetto di influsso mentale vi costringerebbe a prendere. Se si sceglie di attaccare un bersaglio, è necessario effettuare un attacco a distanza, effettuare un attacco in mischia o avvicinarsi al bersaglio designato. Se l'effetto di interferenza mentale non è stato risolto nel momento in cui gli effetti di questo talento finiscono, allora sei soggetto all'effetto come normale.",
+    "sourceDescription": "When you fail a Will save against a mind-affecting effect that would cause you to lose control of your actions (such as dominate person or hideous laughter), you can instead opt to follow a rudimentary programming. For a number of rounds equal to half your level (minimum 1) you gain the staggered condition and must either attack a designated target within 60 feet or hold position. If you hold position, you take the total defense action instead of taking whatever action the mind-affecting effect would force you to take. If you choose to attack a target, you must either make a ranged attack, make a melee attack, or move closer to the designated target. If the mind-affecting effect has not been resolved by the time the effects of this feat end, then you are subject to the effect as normal."
+  }
+}

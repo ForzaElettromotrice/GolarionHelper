@@ -35,5 +35,44 @@
       "message": "Applicare manualmente le regole di Grinfie dell'Hamatula: https://golarion.altervista.org/wiki/Talenti/Grinfie_dell%27Hamatula. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Hamatula Grasp",
+    "summary": "Infliggi danni terribili ai nemici impalati.",
+    "sourceSummary": "You deal terrible damage to impaled foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo dell'Hamatula",
+            "sourceText": "Hamatula Strike",
+            "featId": "hamatulaStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", Forza 13, bonus di attacco base +9.",
+            "sourceText": ", Strength 13, base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Quando attacchi un avversario impalato con l'arma che li impala, subisci solo una penalità di -2 al tuo controllo di lotta. Se l'assegno ha successo, si infligge un danno extra di 1d6.",
+    "sourceDescription": "When attacking an impaled opponent with the weapon that impales them, you only suffer a -2 penalty to your grapple check. If the check succeeds, you deal an extra 1d6 damage."
+  }
 }

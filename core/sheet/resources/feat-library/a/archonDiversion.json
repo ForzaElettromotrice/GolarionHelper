@@ -23,5 +23,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, Maestria in Combattimento, Stile dell'Arconte, BAB +4 o Monaco di 4° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Archon Diversion",
+    "summary": "Ti getti di fronte a colpi destinati agli alleati, dando a questi alleati la possibilità di contrattaccare contro il nemico una volta che ti hanno attaccato.",
+    "sourceSummary": "You throw yourself in front of blows meant for allies, giving those allies a chance to strike back against the enemy once they have attacked you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Stile dell'Arconte",
+            "sourceText": "Archon Style",
+            "featId": "archonStyle"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": "; Bonus attacco base +4 o livello monaco 3°.",
+            "sourceText": "; base attack bonus +4 or monk level 3rd."
+          }
+        ]
+      }
+    ],
+    "description": "La penalità per CA per aver usato Archon Style per concedere agli alleati vicini un bonus di CA contro un singolo avversario diminuisce a -1. Una volta per round mentre usi Archon Style, quando hai almeno una mano libera o quando brandisci uno scudo, puoi deviare un attacco con un'arma da mischia contro un alleato adiacente a te stesso. Dopo aver risolto l'attacco, l'alleato che hai protetto può fare un attacco di opportunità contro l'avversario deviato. Non spendi nessuna azione per deviare l'attacco, ma devi esserne consapevole e non devi essere a piedi piatti. Devi scegliere di deviare l'attacco dopo che l'avversario ha dichiarato l'attacco in mischia, ma prima che il tiro per colpire sia lanciato.",
+    "sourceDescription": "The penalty to AC for using Archon Style to grant nearby allies a bonus to AC against a single opponent decreases to -1. Once per round while using Archon Style, when you have at least one hand free or when wielding a shield, you can divert one melee weapon attack targeting an adjacent ally to yourself. After resolving the attack, the ally you protected can make an attack of opportunity against the diverted opponent. You expend no action to divert the attack, but you must be aware of it and must not be flat-footed. You must choose to divert the attack after the opponent has declared the melee attack, but before the attack roll is rolled."
+  }
 }

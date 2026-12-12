@@ -1571,5 +1571,2219 @@
         "optionSet": "medium.spirits"
       }
     }
-  ]
+  ],
+  "wikiArticle": {
+    "name": "Medium",
+    "sourceName": "Medium",
+    "description": "Canalizzatore che accoglie spiriti per ottenerne le capacità. Con una seduta invita uno spirito leggendario a condividere il suo corpo, ottenendone capacità e influenze.",
+    "sourceDescription": "Mediums channel spirits into themselves, using their own bodies as vessels for astral entities spawned from myths and legends. A medium balances his need for the spirits' power with the danger of allowing such beings influence over his mind.",
+    "role": {
+      "name": "Ruolo",
+      "sourceName": "Role",
+      "description": "Cambia ruolo scegliendo lo spirito da ospitare. Coinvolgendo gli alleati nella seduta può estendere loro parte dei benefici.",
+      "sourceDescription": "Mediums are very versatile, filling whatever role the party needs at the moment by channeling the right spirit."
+    },
+    "facts": [
+      {
+        "name": "Allineamento",
+        "sourceName": "Alignment",
+        "description": "Qualsiasi",
+        "sourceDescription": "Any"
+      },
+      {
+        "name": "Ricchezza iniziale",
+        "sourceName": "Starting wealth",
+        "description": "4d6 × 10 mo (media 140 mo)",
+        "sourceDescription": "4d6 × 10 gp (average 140 gp)"
+      },
+      {
+        "name": "Abilità di classe",
+        "sourceName": "Class skills",
+        "description": "Artigianato, Conoscenze (arcane), Conoscenze (piani), Conoscenze (religioni), Diplomazia, Guarire, Intimidire, Intrattenere, Intuizione, Linguistica, Percezione, Professione, Raggirare, Sapienza Magica, Utilizzare Congegni Magici, Volare",
+        "sourceDescription": "Bluff, Craft, Diplomacy, Fly, Heal, Intimidate, Knowledge (arcana), Knowledge (planes), Knowledge (religion), Linguistics, Perception, Perform, Profession, Sense Motive, Spellcraft, Use Magic Device"
+      }
+    ],
+    "spellTables": [
+      {
+        "name": "Incantesimi al giorno",
+        "sourceName": "Spells per Day",
+        "firstSpellLevel": 1,
+        "rows": [
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            1,
+            1,
+            null,
+            null
+          ],
+          [
+            1,
+            1,
+            null,
+            null
+          ],
+          [
+            2,
+            1,
+            null,
+            null
+          ],
+          [
+            2,
+            1,
+            1,
+            null
+          ],
+          [
+            2,
+            1,
+            1,
+            null
+          ],
+          [
+            2,
+            2,
+            1,
+            null
+          ],
+          [
+            3,
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            2,
+            2,
+            1
+          ],
+          [
+            3,
+            3,
+            2,
+            1
+          ],
+          [
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            4,
+            3,
+            2,
+            2
+          ],
+          [
+            4,
+            3,
+            3,
+            2
+          ],
+          [
+            4,
+            4,
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "Incantesimi conosciuti",
+        "sourceName": "Spells Known",
+        "firstSpellLevel": 0,
+        "rows": [
+          [
+            2,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            4,
+            null,
+            null,
+            null
+          ],
+          [
+            6,
+            4,
+            2,
+            null,
+            null
+          ],
+          [
+            6,
+            4,
+            3,
+            null,
+            null
+          ],
+          [
+            6,
+            5,
+            4,
+            null,
+            null
+          ],
+          [
+            6,
+            5,
+            4,
+            2,
+            null
+          ],
+          [
+            6,
+            5,
+            4,
+            3,
+            null
+          ],
+          [
+            6,
+            6,
+            5,
+            4,
+            null
+          ],
+          [
+            6,
+            6,
+            5,
+            4,
+            2
+          ],
+          [
+            6,
+            6,
+            5,
+            4,
+            3
+          ],
+          [
+            6,
+            6,
+            6,
+            5,
+            4
+          ],
+          [
+            6,
+            6,
+            6,
+            5,
+            4
+          ],
+          [
+            6,
+            6,
+            6,
+            5,
+            4
+          ],
+          [
+            6,
+            6,
+            6,
+            6,
+            5
+          ],
+          [
+            6,
+            6,
+            6,
+            6,
+            5
+          ],
+          [
+            6,
+            6,
+            6,
+            6,
+            5
+          ]
+        ]
+      }
+    ],
+    "specialByLevel": {
+      "1": [
+        {
+          "name": "Facoltà",
+          "sourceName": "Knacks",
+          "featureId": "knacks"
+        },
+        {
+          "name": "Spirito",
+          "sourceName": "spirit",
+          "featureId": "spirit-su"
+        },
+        {
+          "name": "Bonus dello spirito +1",
+          "sourceName": "spirit bonus +1",
+          "featureId": "spirit-bonus-su"
+        },
+        {
+          "name": "Potere dello spirito (minore)",
+          "sourceName": "spirit power (lesser)",
+          "featureId": "spirit-su"
+        },
+        {
+          "name": "Impeto dello spirito 1d6",
+          "sourceName": "spirit surge 1d6",
+          "featureId": "spirit-surge-su"
+        }
+      ],
+      "2": [
+        {
+          "name": "Seduta condivisa",
+          "sourceName": "Shared seance",
+          "featureId": "shared-seance-su"
+        },
+        {
+          "name": "Tabù",
+          "sourceName": "taboo",
+          "featureId": "taboo-ex"
+        }
+      ],
+      "3": [
+        {
+          "name": "Incanalare infestazioni",
+          "sourceName": "Haunt channeler",
+          "featureId": "haunt-channeler-su"
+        }
+      ],
+      "4": [
+        {
+          "name": "Bonus dello spirito +2",
+          "sourceName": "Spirit bonus +2",
+          "featureId": "spirit-bonus-su"
+        }
+      ],
+      "5": [
+        {
+          "name": "Incanalare luoghi",
+          "sourceName": "Location channel",
+          "featureId": "location-channel-sp"
+        }
+      ],
+      "6": [
+        {
+          "name": "Potere dello spirito (intermedio)",
+          "sourceName": "Spirit power (intermediate)",
+          "featureId": "spirit-su"
+        }
+      ],
+      "7": [
+        {
+          "name": "Incanalare connessioni",
+          "sourceName": "Connection channel",
+          "featureId": "connection-channel-sp"
+        }
+      ],
+      "8": [
+        {
+          "name": "Bonus dello spirito +3",
+          "sourceName": "Spirit bonus +3",
+          "featureId": "spirit-bonus-su"
+        }
+      ],
+      "9": [
+        {
+          "name": "Propiziazione",
+          "sourceName": "Propitiation",
+          "featureId": "propitiation-su"
+        }
+      ],
+      "10": [
+        {
+          "name": "Impeto dello spirito 1d8",
+          "sourceName": "Spirit surge 1d8",
+          "featureId": "spirit-surge-su"
+        }
+      ],
+      "11": [
+        {
+          "name": "Potere dello spirito (superiore)",
+          "sourceName": "Spirit power (greater)",
+          "featureId": "spirit-su"
+        }
+      ],
+      "12": [
+        {
+          "name": "Bonus dello spirito +4",
+          "sourceName": "Spirit bonus +4",
+          "featureId": "spirit-bonus-su"
+        }
+      ],
+      "13": [
+        {
+          "name": "Interrogare gli spiriti",
+          "sourceName": "Ask the spirits",
+          "featureId": "ask-the-spirits-sp"
+        }
+      ],
+      "14": [
+        {
+          "name": "Viaggio astrale",
+          "sourceName": "Astral journey",
+          "featureId": "astral-journey-sp"
+        }
+      ],
+      "15": [
+        {
+          "name": "Trance dei tre",
+          "sourceName": "Trance of three",
+          "featureId": "trance-of-three-su"
+        }
+      ],
+      "16": [
+        {
+          "name": "Bonus dello spirito +5",
+          "sourceName": "Spirit bonus +5",
+          "featureId": "spirit-bonus-su"
+        }
+      ],
+      "17": [
+        {
+          "name": "Potere dello spirito (supremo)",
+          "sourceName": "Spirit power (supreme)",
+          "featureId": "spirit-su"
+        }
+      ],
+      "18": [
+        {
+          "name": "Anima spaziosa",
+          "sourceName": "Spacious soul",
+          "featureId": "spacious-soul-su"
+        }
+      ],
+      "19": [
+        {
+          "name": "Padronanza degli spiriti",
+          "sourceName": "Spirit mastery",
+          "featureId": "spirit-mastery-ex"
+        }
+      ],
+      "20": [
+        {
+          "name": "Faro astrale",
+          "sourceName": "Astral beacon",
+          "featureId": "astral-beacon-su"
+        },
+        {
+          "name": "Bonus dello spirito +6",
+          "sourceName": "spirit bonus +6",
+          "featureId": "spirit-bonus-su"
+        },
+        {
+          "name": "Impeto dello spirito 1d10",
+          "sourceName": "spirit surge 1d10",
+          "featureId": "spirit-surge-su"
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Spirito (Sop)",
+        "sourceName": "Spirit (Su)",
+        "description": "Ospita uno spirito scelto durante una seduta per riceverne poteri e influenze.",
+        "sourceDescription": "A medium serves as a vessel to channel spirits - astral echoes of powerful souls from ages past that live on in myth and legend. After 24 hours, you lose contact with the channeled spirit and can perform another seance. Each day, you can channel a spirit through a ritual known as a seance. Seances take 1 hour to perform and require your concentration. At the end of a seance, you invite a local spirit to inhabit you and serve as your spirit for that day. You gain the spirit's listed seance boon and lesser spirit power for 24 hours. Though you can choose the legend to which the spirit you channel belongs, you must channel that spirit from an appropriate location. Each spirit has a favored location it usually inhabits, though spirits may also be present at other locations appropriate to their legends; such locations are listed in each legend's Favored Locations entry. You can invite your allies to participate in your seance: shared seance and certain spirit powers affect other participants. A character counts as participating so long as she maintains physical contact with another participating character and willfully opens herself to the spirit; unlike you, other participating characters can take other actions during this time. Only creatures with an Intelligence score of at least 3 can participate in a seance. In addition to granting power to you, a channeled spirit can influence you. By channeling a spirit, you allow the spirit to gain 1 point of influence over you. If you lose that 1 point of influence, you lose contact with the spirit, though you are still unable to perform a new seance until the normal 24 hour period has elapsed since your last seance. When the spirit leaves after the 24-hour duration and before the next seance, the spirit's influence over you resets to 0. Certain abilities allow you to gain additional power in exchange for allowing the spirit more influence over you. When a spirit gains at least 3 points of influence over you, the dual impulses housed within the same body cause you to meld with your spirit's consciousness. The resulting muddled sense of self and struggle for control causes you to take a -2 penalty on initiative checks as well as a specific additional penalty listed in each spirit's entry. However, the spirit's mental presence grants you a +4 bonus against possession effects and a +2 bonus on saving throws against mind-affecting effects that are not related to possession. If a spirit ever attains 5 or more points of influence over you, you completely lose control to the spirit. You effectively become an NPC under the GM's control until after you awaken the next day with the spirit gone. During your seance, you can choose to channel a weaker spirit to gain its help without incurring as much of its influence. If you do so, you can forgo any number of spirit powers, starting with your most powerful spirit power. For each spirit power you forgo, you can use your spirit surge ability twice without incurring influence. Level 6: You also gain the spirit's intermediate spirit power. Level 11: You also gain its greater spirit power. Level 17: You also gain its supreme spirit power.",
+        "id": "spirit-su",
+        "level": 1,
+        "optionLinks": [
+          {
+            "optionSet": "medium.spirits",
+            "text": "spirito",
+            "sourceText": "spirits"
+          }
+        ]
+      },
+      {
+        "name": "Bonus dello spirito (Sop)",
+        "sourceName": "Spirit Bonus (Su)",
+        "description": "Riceve un bonus alle prove associate allo spirito ospitato.",
+        "sourceDescription": "When you channel a spirit, you gain a bonus on certain checks and to certain statistics, depending on the spirit..",
+        "id": "spirit-bonus-su",
+        "level": 1
+      },
+      {
+        "name": "Impeto dello spirito (Sop)",
+        "sourceName": "Spirit Surge (Su)",
+        "description": "Può lasciare che lo spirito influenzi una prova fallita aggiungendovi un dado.",
+        "sourceDescription": "After failing a d20 roll that was modified by your spirit bonus, you can allow your spirit to gain 1 additional point of influence over you in order to add 1d6 to the check's result without taking an action. This can cause the check to succeed instead of fail. You must be conscious and aware to use this ability, and you can use this ability at most once per round. Level 10: Your spirit surge die increases to 1d8. Level 20: You spirit surge die increases to 1d10.",
+        "id": "spirit-surge-su",
+        "level": 1
+      },
+      {
+        "name": "Competenze in armi e armature",
+        "sourceName": "Weapon and Armor Proficiency",
+        "description": "La classe è competente con armi semplici, armature leggere e armature medie.",
+        "sourceDescription": "Proficient with simple weapons, light armor, medium armor.",
+        "id": "weapon-and-armor-proficiency",
+        "level": 1
+      },
+      {
+        "name": "Incantesimi",
+        "sourceName": "Spellcasting",
+        "description": "Lancia spontaneamente gli incantesimi psichici che conosce. Per lanciare un incantesimo occorre Carisma pari almeno a 10 + il suo livello. La CD è 10 + livello dell’incantesimo + modificatore di Carisma. Un punteggio elevato concede slot bonus.",
+        "sourceDescription": "Casts known psychic spells spontaneously. Casting requires Charisma of at least 10 + the spell level. The save DC is 10 + the spell level + the Charisma modifier. A high score grants bonus spells per day.",
+        "id": "spellcasting",
+        "level": 1
+      },
+      {
+        "name": "Facoltà",
+        "sourceName": "Knacks",
+        "description": "Lancia ripetutamente le magie psichiche di livello 0 senza consumare slot.",
+        "sourceDescription": "These level-zero spells can be cast repeatedly without expending a spell slot.",
+        "id": "knacks",
+        "level": 1
+      },
+      {
+        "name": "Seduta condivisa (Sop)",
+        "sourceName": "Shared Seance (Su)",
+        "description": "Può coinvolgere gli alleati nella seduta.",
+        "sourceDescription": "All allies who participate in your seance gain the channeled spirit's seance boon for 24 hours.",
+        "id": "shared-seance-su",
+        "level": 2
+      },
+      {
+        "name": "Tabù (Str)",
+        "sourceName": "Taboo (Ex)",
+        "description": "Accetta un tabù dello spirito in cambio di benefici.",
+        "sourceDescription": "If a spirit attains 5 points of influence because of a violated taboo, instead of possessing you, the spirit leaves your body entirely, and you lose access to your spirit powers, spirit bonus, and spirit surge abilities until the next time you can perform a seance. Banishing a spirit in this way damages your connection to that spirit's legend; you cannot channel spirits of that legend for 1 week, and the next time you channel a spirit of that legend, it starts with 2 points of influence over you instead of 1. During your daily seance, you can accept a taboo in order to appease your spirit. Each spirit lists example taboos, and the GM may allow additional taboos as well. Accepting a taboo allows you to use your spirit surge ability twice without incurring influence. You can select only a single taboo. You are not magically prevented from breaking your taboo, but if you break the taboo for any reason, you take a -2 penalty on attack rolls, damage rolls, ability checks, skill checks, and saving throws for 1 hour and your spirit gains 1 point of influence over you. If you continue violating the taboo while taking the penalty, the duration of the penalty extends, but the spirit doesn't gain additional influence over you.",
+        "id": "taboo-ex",
+        "level": 2
+      },
+      {
+        "name": "Incanalare infestazioni (Sop)",
+        "sourceName": "Haunt Channeler (Su)",
+        "description": "Può usare le sue capacità per interagire con le infestazioni.",
+        "sourceDescription": "You can always act on the surprise round against a haunt. Your touch funnels a portion of the haunt into yourself, dealing 1d6 points of damage to the haunt per 2 medium levels you possess as if via positive energy and allowing you to ask the haunt a single question. The haunt can answer the question however it chooses.",
+        "id": "haunt-channeler-su",
+        "level": 3
+      },
+      {
+        "name": "Incanalare luoghi (Mag)",
+        "sourceName": "Location Channel (Sp)",
+        "description": "Si collega agli spiriti associati a un luogo.",
+        "sourceDescription": "You can perform a special seance at the site of a person's death - or a location that was precious to that person in life - to call forth that person's spirit into your body so your allies can ask it questions. The effects are similar to the spell call spirit, except that the duration is 1 round per medium level and the spirit possesses your body instead of appearing in a wispy form. The other participants of the seance must ask the questions. Once you attempt to call a spirit, you cannot attempt to call the same spirit again for 24 hours. Once per round, you can attempt to end the seance early by succeeding at a Will save (DC = 20 + 1/2 your medium level).",
+        "id": "location-channel-sp",
+        "level": 5
+      },
+      {
+        "name": "Incanalare connessioni (Mag)",
+        "sourceName": "Connection Channel (Sp)",
+        "description": "Può stabilire un legame tramite persone o oggetti connessi allo spirito.",
+        "sourceDescription": "You can use your location channel ability at any location, so long as you possess some connection to the deceased. If another participant in the seance is more familiar with the deceased than you, you can substitute that participant's familiarity in place of your own to determine the DC of the call spirit effect.",
+        "id": "connection-channel-sp",
+        "level": 7
+      },
+      {
+        "name": "Propiziazione (Sop)",
+        "sourceName": "Propitiation (Su)",
+        "description": "Può ridurre l’influenza dello spirito tramite un rituale.",
+        "sourceDescription": "You have learned hidden techniques and rites that allow you to mollify your channeled spirit once per day, reducing its influence over you by 1 point (to a minimum of 1 point of influence). The details of the propitiation ritual vary based on the individual spirit, but the process always takes around 10 minutes to perform and it never requires any additional cost (such as an offering of wealth or a live sacrifice).",
+        "id": "propitiation-su",
+        "level": 9
+      },
+      {
+        "name": "Interrogare gli spiriti (Mag)",
+        "sourceName": "Ask the Spirits (Sp)",
+        "description": "Consulta gli spiriti per ottenere informazioni.",
+        "sourceDescription": "You can send your consciousness to the Astral Plane any number of times per day to ask the spirits for advice, as if using contact other plane to contact the Astral Plane. You automatically succeed at the Intelligence check to avoid the possible decrease to your Intelligence and Charisma.",
+        "id": "ask-the-spirits-sp",
+        "level": 13
+      },
+      {
+        "name": "Viaggio astrale (Mag)",
+        "sourceName": "Astral Journey (Sp)",
+        "description": "Può viaggiare sul Piano Astrale.",
+        "sourceDescription": "You can enter a deep coma in order to project yourself onto the Astral Plane as astral projection, except you can project only yourself, you can't enter other planes, and your projected gear has no magical properties.",
+        "id": "astral-journey-sp",
+        "level": 14
+      },
+      {
+        "name": "Trance dei tre (Sop)",
+        "sourceName": "Trance of Three (Su)",
+        "description": "Attinge contemporaneamente a capacità di più spiriti.",
+        "sourceDescription": "Swift action: You can allow your spirit to gain 1 point of influence over you in order to allow a portion of a legendary spirit from another legend to enter you for 1 round per level, granting you the intermediate spirit power from another legend. Free action: You can end the trance of three early. If the granted power has a limited number of uses per day, you must keep track of the remaining uses even after the secondary spirit is gone; if you call the secondary spirit again that day, it can grant the remaining uses of that power. If you use an ability that incurs influence, your primary spirit gains that amount of influence over you, not the secondary spirit. You don't gain the benefits of your spirit bonus from the secondary spirit.",
+        "id": "trance-of-three-su",
+        "level": 15
+      },
+      {
+        "name": "Anima spaziosa (Sop)",
+        "sourceName": "Spacious Soul (Su)",
+        "description": "La sua anima può accogliere ulteriori presenze spirituali.",
+        "sourceDescription": "A medium's soul is spacious enough to provide a foothold for his fallen allies, if he so chooses. Immediate action: If one of the allies who participated in your seance that day dies within line of effect and line of sight of you, you can accept that ally's spirit within you. Since the ally inhabits the portion of your soul normally reserved for a spirit, this suppresses your spirit, spirit bonus, and spirit surge abilities as long as you maintain this ability. If the ally returns to life, this ability immediately ends. Otherwise, you can maintain this ability indefinitely. The ally's spirit and you share the your body and can decide each round on the your turn which of you will take the you actions for that round. If you don't agree on who should act, you attempt opposed Charisma checks to determine who is dominant for the next hour, and the dominant character decides who acts on each round. The ally's spirit has all the spells and limited use abilities (such as uses of channel energy, ki, and panache) that it possessed at the time of death, but it is incapable of regaining any abilities, points, spells, or uses of abilities it expends. When the ally's spirit acts, it uses the ally's base attack bonus, caster level, and special abilities (such as weapon proficiency), but uses your physical ability scores. Standard action: You can end this effect early, though if the ally is unwilling to depart, you must succeed at a Will saving throw (DC = 10 + 1/2 the ally's hit dice + the ally's Charisma modifier) or the attempt fails and the ally becomes dominant for 24 hours.",
+        "id": "spacious-soul-su",
+        "level": 18
+      },
+      {
+        "name": "Padronanza degli spiriti (Str)",
+        "sourceName": "Spirit Mastery (Ex)",
+        "description": "Ottiene maggiore controllo sugli spiriti che incanala.",
+        "sourceDescription": "The medium become a legend among spirits, particularly lesser spirits. You can use your spirit surge ability an additional two times per day without incurring influence, regardless of whether you accept a taboo or channels a weaker spirit. When channeling a weaker spirit, you can use your spirit surge ability an additional four times per day for each power you forgo, instead of an additional two times.",
+        "id": "spirit-mastery-ex",
+        "level": 19
+      },
+      {
+        "name": "Faro astrale (Sop)",
+        "sourceName": "Astral Beacon (Su)",
+        "description": "La sua presenza diventa un punto di riferimento per gli spiriti.",
+        "sourceDescription": "A medium is an open connection to the Astral Plane and a shining beacon for spirits. Free action: You can channel spirits of any of the five legends you did not contact via your seance. This ability lasts for 1 round and grants access to the intermediate, greater, and supreme spirit powers of the chosen spirits. Unlike trance of three, astral beacon allows spirits of the chosen legends (for instance, archmage) to gain influence over you until 24 hours from when you contacted your primary spirit. Also unlike trance of three, if you would incur influence by using one of the new spirits' abilities, that influence is added to your total influence from that spirit rather than from your primary spirit.",
+        "id": "astral-beacon-su",
+        "level": 20
+      }
+    ],
+    "archetypes": [
+      {
+        "name": "Canale esterno",
+        "sourceName": "Outer Channeler",
+        "description": "Invece di invitare strane entità e anime abbandonate nei loro corpi, i canalizzatori esterni invitano entità extraplanari ad abitarle, consentendo a persone come angeli e demoni di usarli come vasi in cambio di potere. Tuttavia, questo legame ha sempre un costo.",
+        "sourceDescription": "Rather than invite strange entities and departed souls into their bodies, outer channelers invite extraplanar entities to inhabit them, allowing the likes of angels and demons to use them as vessels in exchange for power. However, this bond always comes with a cost.",
+        "id": "outer_channeler",
+        "sources": [
+          "Psychic Anthology"
+        ],
+        "features": [
+          {
+            "name": "Invocazione esterna (Sop)",
+            "sourceName": "Outsider Invocation (Su)",
+            "description": "Un estraneo invocato agisce come spirito per tutti gli altri effetti, compresa la trance di tre e le caratteristiche della classe dei beacon astrali.\n\nUn canalizzatore esterno sceglie un sottotipo di outsider tra quelli elencati di seguito. Il suo allineamento deve essere entro un passo dall'allineamento dell'outsider per sceglierlo, e una volta scelto non può essere modificato. Invece di canalizzare gli spiriti, un canalizzatore esterno invoca estranei del suo sottotipo scelto durante la sua seduta.\n\nUn canalizzatore esterno può invocare creature provenienti dai seguenti sottotipi di outsider: eone, agation, angelo, arconte, azata, demone, demone, diavolo e psicopompa. Gli outsider associati a ciascun spirito non forniscono alcun beneficio meccanico e sono solo suggerimenti basati sui temi e gli interessi di ogni creatura. A discrezione del GM, può scambiare quali outsider sono associati a ciascun spirito e possono anche utilizzare al di fuori dei sottotipi che non sono normalmente indicati come sottotipi.\n\nOgni sottotipo elenca sei estranei che, quando invocato, forniscono al canalizzatore esterno gli stessi benefici dello spirito associato dell'esterna; ad esempio, un canalizzatore esterno con angelo come sottotipo scelto può invocare rispettivamente il deva astrale, il balisse, l'empireo, il deva movanico, il planetar e l'esterna solare, che funzionano come il trickster, il gerofante, l'armago, il campione, il maresciallo e gli spiriti guardiani.\n\nUn canalizzatore esterno non ottiene il potere intermedio normalmente concesso dallo spirito associato del suo esterno invocato. Invece, guadagna il potere intermedio notato nel sottotipo del suo esterno invocato, indipendentemente dallo spirito a cui è associato l'esterna invocata. Inoltre, il canalista esterno ottiene un dono al 13° livello, come notato nel suo sottotipo esterno invocato.",
+            "sourceDescription": "An invoked outsider acts as a spirit for all other effects, including the trance of three and astral beacon class features.\n\nAn outer channeler chooses one outsider subtype from among those listed below. His alignment must be within one step of the outsider's alignment in order to choose it, and once chosen it cannot be changed. Instead of channeling spirits, an outer channeler invokes outsiders of his chosen subtype during his seance.\n\nAn outer channeler can invoke creatures from the following outsider subtypes: aeon, agathion, angel, archon, azata, daemon, demon, devil, and psychopomp. The outsiders associated with each spirit provide no mechanical benefit and are merely suggestions based on the themes and interests of each creature. At the GM's discretion, he can swap which outsiders are associated with each spirit and can even use outsiders of the indicated subtype that aren't listed, though outsiders capable of serving as an improved familiars and outsiders of CR 20 or higher typically do not answer an outer channeler's calls.\n\nEach subtype lists six outsiders that, when invoked, provide the outer channeler with the same benefits as the outsider's associated spirit. For example, an outer channeler with angel as his chosen subtype can invoke the astral deva, balisse, empyrean, movanic deva, planetar, and solar outsiders, which function like the trickster, hierophant, archmage, champion, marshal, and guardian spirits, respectively.\n\nAn outer channeler doesn't gain the intermediate power normally granted by his invoked outsider's associated spirit. Instead, he gains the intermediate power noted in his invoked outsider's subtype, regardless of which spirit that invoked outsider is associated with. Furthermore, the outer channeler gains a gift at 13th level, as noted in his invoked outsider subtype.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              },
+              {
+                "kind": "alter",
+                "sourceName": "spirit power (intermediate)",
+                "name": "spirit power (intermediate)"
+              }
+            ]
+          },
+          {
+            "name": "Tabù (Str)",
+            "sourceName": "Taboo (Ex)",
+            "description": "Ogni volta che invoca un estraneo, un canalizzatore esterno deve accettare un tabù tra quelli elencati dal sottotipo del suo esterno prescelto prima che l'esterna entri nel suo corpo. Accettando questo tabù, il canalizzatore esterno non ha altri benefici che quelli ottenuti dalla canalizzazione di uno spirito; se vuole ottenere ulteriori usi della sua abilità di epurazione spirituale come descritto dalla privilegio di classe tabù, deve accettare un secondo tabù tra quelli elencati dalla leggenda che il suo canale esterno scelto come esterno lascia immediatamente.",
+            "sourceDescription": "Whenever he invokes an outsider, an outer channeler must accept one taboo from among those listed by his chosen outsider's subtype before the outsider will enter his body. Accepting this taboo provides the outer channeler with no benefits other than those gained from channeling a spirit; if he wishes to gain additional uses of his spirit purge ability as described by the taboo class feature, he must accept a second taboo from among those listed by the legend that his chosen outsider subtype functions as. If the outer channeler breaks this mandatory taboo, the outsider immediately leaves and the outer channeler can't invoke a new outsider until he atones (as per atonement).",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Taboo",
+                "name": "Tabù",
+                "featureId": "taboo-ex"
+              }
+            ]
+          },
+          {
+            "name": "Seduta condivisa (Sop)",
+            "sourceName": "Shared Seance (Su)",
+            "description": "Un alleato esterno di un canalizzatore non può ottenere il vantaggio della seance dallo spirito esterno di un canalizzatore esterno se l'allineamento di quell'alleato è più di un passo dall'allineamento dell'esterno.",
+            "sourceDescription": "An outer channeler's ally cannot gain the seance boon from an outer channeler's outsider spirit if that ally's alignment is more than one step away from the outsider's alignment.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Shared seance",
+                "name": "Seduta condivisa",
+                "featureId": "shared-seance-su"
+              }
+            ]
+          },
+          {
+            "name": "Servitore (Str)",
+            "sourceName": "Servitor (Ex)",
+            "description": "Un canalizzatore esterno può evocare lo spirito di un estraneo del suo sottotipo scelto e ospitarlo nel corpo di un animale ordinario. L'esterna prende la forma di questo animale e agisce in tutti i modi come un ordinario familiare di quel tipo.\n\nLivello 7: L'animale si trasforma in un estraneo, prendendo la forma di un familiare migliorato con il sottotipo esterno scelto dal canalizzatore esterno (come un casisian per un mezzo che invoca un angelo). Il canalizzatore esterno non ha bisogno di soddisfare i prerequisiti per ottenere questo familiare migliorato, e il familiare migliorato guadagna la capacità di cambiare forma tra la sua forma esterna e la sua forma animale a piacimento (come per la forma animale II).\n\nLivello 7: L'animale si trasforma in un estraneo, prendendo la forma di una migliore familiarità con il sottotipo esterno scelto dal canalizzatore esterno (come un Cassisiano per un mezzo che invoca un angelo). Il canalizzatore esterno non ha bisogno di soddisfare i prerequisiti per ottenere questo miglioramento familiare, e il familiare migliorato guadagna la capacità di cambiare forma tra la sua forma esterna e la sua forma animale a volontà (come per la forma animale II).",
+            "sourceDescription": "An outer channeler can summon the spirit of an outsider of his chosen subtype and house it within the body of an ordinary animal. The outsider takes the form of this animal and acts in all ways as an ordinary familiar of that type.\n\nLevel 7: The animal transforms into an outsider, taking the form of an improved familiars with the outer channeler's chosen outsider subtype (such as a cassisian for an angel-invoking medium). The outer channeler doesn't need to meet the prerequisites to gain this improved familiar, and the improved familiar gains the ability to change shape between its outsider form and its animal form at will (as per beast shape II).\n\nLevel 7: The animal transforms into an outsider, taking the form of an improved familiar with the outer channeler's chosen outsider subtype (such as a cassisian for an angel-invoking medium). The outer channeler doesn't need to meet the prerequisites to gain this improved familiar, and the improved familiar gains the ability to change shape between its outsider form and its animal form at will (as per beast shape II).",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              }
+            ]
+          },
+          {
+            "name": "Canalizzazione del sito (Sun)",
+            "sourceName": "Site Channeling (Su)",
+            "description": "Un canalizzatore esterno può invocare estranei da qualsiasi sito collegato a uno dei seguenti: creature del suo sottotipo scelto, divinità che concedono il suo sottotipo scelto come sottodominio chierico, o piani a cui sono nati creature del suo sottotipo scelto. Questo è in aggiunta al consueto elenco di siti da cui può canalizzare i suoi estranei.",
+            "sourceDescription": "An outer channeler can invoke outsiders from any site tied to any of the following: creatures of his chosen subtype, deities that grant his chosen subtype as a cleric subdomain, or planes that creatures of his chosen subtype are native to. This is in addition to the usual list of sites from which he can channel his outsiders.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              }
+            ]
+          },
+          {
+            "name": "Chiedi agli aerei (Mag)",
+            "sourceName": "Ask the Planes (Sp)",
+            "description": "Un canalizzatore esterno ottiene l'abilità di chiedere agli spiriti del mezzo standard, tranne che invia la sua coscienza su un piano nativo del suo sottotipo di outsider scelto (il Cielo per gli arconti, l'Inferno per i diavoli, qualsiasi piano allineato per gli angeli, e così via).",
+            "sourceDescription": "An outer channeler gains the ask the spirits ability of the standard medium, except he sends his consciousness to a native plane of his chosen outsider subtype (Heaven for archons, Hell for devils, any good-aligned plane for angels, and so on).",
+            "level": 14,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Ask the spirits",
+                "name": "Interrogare gli spiriti",
+                "featureId": "ask-the-spirits-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Astral journey",
+                "name": "Viaggio astrale",
+                "featureId": "astral-journey-sp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Custode del Fido",
+        "sourceName": "Fiend Keeper",
+        "description": "Tra i ruoli più sacri che un grippli può svolgere è quello di guardiano del demonio, un vaso per contenere uno degli spiriti maligni del mondo in modo che non possa infliggere ulteriori danni. Come l'ospite compie buone azioni, lentamente purifica lo spirito, continuando questo processo per molte generazioni, fino a quando la viltà dell'entità non è più. A sua volta, lo spirito tenta il guardiano del diavolo con potere blasfemo che un buon servitore può portare avanti il loro fedele.\n\nPrerequisito: Grippli",
+        "sourceDescription": "Among the most sacred roles a grippli can play is that of fiend keeper, a vessel to contain one of the world's evil spirits so that it cannot inflict further harm. As the host performs goodly acts, he slowly cleanses the spirit, continuing this process over many generations, until the entity's vileness is no more. In turn, the spirit tempts the fiend keeper with blasphemous power that a cautious medium can direct toward righteous ends. Many tribes boast a resident fiend keeper who bears this local burden and trains replacements who might take over when their mentor dies.\n\nPrerequisite: Grippli",
+        "id": "fiend_keeper",
+        "sources": [
+          "Blood of the Beast"
+        ],
+        "features": [
+          {
+            "name": "Spirito maligno (Sop)",
+            "sourceName": "Evil Spirit (Su)",
+            "description": "Un guardiano diabolico serve come nave per un potente spirito malvagio che combatte e contratta per il dominio. Le leggende un guardiano diabolico canali sono tutti gli aspetti di questa presenza malvagia. volontariamente eseguire un atto malvagio concede automaticamente allo spirito maligno 1 punto di influenza su di lui. La protezione dal male si oppone temporaneamente a tutti i benefici dello spirito, mentre il guardiano diabolico è sotto gli effetti dell'incantesimo. Quando lo spirito guadagna almeno 3 punti di influenza sul malvagio, la sua malvagità si riduce temporaneamente a causa.",
+            "sourceDescription": "A fiend keeper serves as the vessel for a powerful evil spirit that fights and bargains for dominance. The legends a fiend keeper channels are all aspects of this evil presence. Willingly performing an evil act automatically grants the evil spirit 1 point of influence over him. Protection from evil temporarily suppresses all the spirit's benefits while the fiend keeper is under the spell's effects. When the spirit gains at least 3 points of influence over the fiend keeper, in addition to the penalties associated with each legend, he gains an evil aura as per a cleric of his level and treats his alignment as evil for the purposes of resisting or being vulnerable to spells and abilities (such as unholy blight or a paladin's smite evil class ability).",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Potere Oscuro",
+            "sourceName": "Dark Power",
+            "description": "Il guardiano del demonio ottiene un bonus profano +1 su colpi di attacco e danni, e un bonus profano +1 su CA.\n\nLivello 13: Questi bonus aumentano a +2.",
+            "sourceDescription": "The fiend keeper gains a +1 profane bonus on attack and damage rolls, and a +1 profane bonus to AC.\n\nLevel 13: These bonuses increase to +2.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Forma diabolica",
+            "sourceName": "Fiendish Form",
+            "description": "Il guardiano del diavolo guadagna darkvision 60 piedi.\n\nLivello 7: Cresce ali diaboliche e guadagna una velocità di volo pari alla sua velocità di base (manovrabilità media).\n\nLivello 13: La sua velocità di volo è invece il doppio della sua velocità di base (buona manovrabilità).",
+            "sourceDescription": "The fiend keeper gains darkvision 60 feet.\n\nLevel 7: He grows fiendish wings and gains a fly speed equal to his base speed (average maneuverability).\n\nLevel 13: His fly speed instead equals double his base speed (good maneuverability).",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Attacchi naturali",
+            "sourceName": "Natural Attacks",
+            "description": "Il guardiano del demonio ottiene due attacchi di artiglio e un attacco di morso. Questi sono attacchi primari che infliggono 1d4 punti di danno (1d6 se il guardiano del diavolo è Medio).\n\nLivello 13: Il danno aumenta a 1d6 (1d8 se medio).",
+            "sourceDescription": "The fiend keeper gains two claw attacks and a bite attack. These are primary attacks that each deal 1d4 points of damage (1d6 if the fiend keeper is Medium).\n\nLevel 13: The damage increases to 1d6 (1d8 if Medium).",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Potere dello Spirito",
+            "sourceName": "Spirit Power",
+            "description": "Il bonus spirituale del guardiano del demonio aumenta di 1.\n\nLivello 13: Il bonus spirituale aumenta invece di 2.",
+            "sourceDescription": "The fiend keeper's spirit bonus increases by 1.\n\nLevel 13: The spirit bonus instead increases by 2.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Resilienza sacrilega",
+            "sourceName": "Unholy Resilience",
+            "description": "Il custode del demonio ottiene resistenza 5 a due dei seguenti tipi di energia: acido, freddo, elettricità, fuoco o sonico.\n\nLivello 7: la resistenza diventa 10.\n\nLivello 13: la resistenza aumenta a 20.",
+            "sourceDescription": "The fiend keeper gains resistance 5 to two of the following energy types: acid, cold, electricity, fire, or sonic.\n\nLevel 7: The resistance becomes 10.\n\nLevel 13: The resistance increases to 20.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Ex custodi del fuoco",
+            "sourceName": "Ex-Fiend Keepers",
+            "description": "Un guardiano malvagio che diventa permanentemente malvagio perde il controllo dello spirito dopo 1d4+1 giorni, a quel punto diventa un NPC sotto il pieno controllo del GM. Cercare un incantesimo di espiazione prima di allora può cambiare l'allineamento del mezzo. Questo effetto può anche essere annullato con un desiderio limitato, miracolo o incantesimo dei desideri.",
+            "sourceDescription": "A fiend keeper who becomes permanently evil loses control of the spirit after 1d4+1 days, at which point he becomes an NPC under the GM's full control. Seeking an atonement spell before then can change the medium's alignment. This effect also can be undone with a limited wish, miracle, or wish spell.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "La comunione oscura (Sop)",
+            "sourceName": "Dark Communion (Su)",
+            "description": "Livello 5: La conoscenza del demonio diventa quella di un semidio. Quando si richiede il potere, il guardiano del demonio ottiene anche un numero di punti ferita temporanei pari al suo livello medio per 1 minuto.\n\nLivello 7: La conoscenza del demone diventa equivalente a una divinità minore. La CD dell'opzione \"richiedi potere\" diventa 12, e il guardiano del demonio può ora selezionare due poteri dalla lista sottostante.\n\nLivello 13: La conoscenza del demone diventa equivalente a una divinità intermedia. La CD dell'opzione \"richiedi potere\" diventa 14.\n\nUn guardiano può invogliare lo spirito maligno a prestargli la sua conoscenza o il suo potere un numero di volte al giorno pari al suo livello di classe.\n\nSe il guardiano malvagio cerca la conoscenza, questo si comporta come un contatto con un altro piano usando il suo livello medio come livello dell’incantatore, ma se fallisce il controllo dell'Intelligenza o del Carisma, il suo spirito guadagna 1 punto di influenza su di lui invece di ridurre i suoi punteggi di abilità.\n\nSe il guardiano del demonio richiede il potere, deve invece riuscire a una prova di Intelligenza o carisma (CD 10), o il suo spirito guadagna 1 punto di influenza su di lui. Indipendentemente dal risultato, guadagna uno dei poteri sottostanti per 1 minuto.",
+            "sourceDescription": "Level 5: The fiend's knowledge becomes that of a demigod. When requesting power, the fiend keeper also gains a number of temporary hit points equal to his medium level for 1 minute.\n\nLevel 7: The fiend's knowledge becomes equivalent to a lesser deity. The DC of the \"request power\" option becomes 12, and the fiend keeper can now select two powers from the list below.\n\nLevel 13: The fiend's knowledge becomes equivalent to an intermediate deity. The DC of the \"request power\" option becomes 14.\n\nA fiend keeper can entice the evil spirit to lend him its knowledge or its power a number of times per day equal to his class level.\n\nIf the fiend keeper seeks knowledge, this behaves as contact other plane using his medium level as his caster level, but if he fails the Intelligence or Charisma check, his spirit gains 1 point of influence over him instead of reducing his ability scores. Treat the spirit as an entity from the Astral Plane for this ability.\n\nIf the fiend keeper requests power, he must instead succeed at an Intelligence or Charisma check (DC 10), or his spirit gains 1 point of influence over him. Regardless of the outcome, he gains one of the powers below for 1 minute.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "ask the spirits",
+                "name": "Interrogare gli spiriti",
+                "featureId": "ask-the-spirits-sp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Il mezzo del maestro",
+        "sourceName": "Medium of the Master",
+        "description": "Un medium del maestro rinuncia a un legame con la maggior parte degli spiriti per formare un legame con gli spiriti dei grandi artisti marziali.",
+        "sourceDescription": "A medium of the master forgoes a connection with most spirits to form a bond with the spirits of great martial artists.",
+        "id": "medium_of_the_master",
+        "sources": [
+          "Martial Arts Handbook"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Acrobazia\n\nAbilità della classe rimosse: Usa dispositivo magico",
+            "sourceDescription": "Additional class skills: Acrobatics\n\nRemoved class skills: Use Magic Device",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Competenza nelle armature",
+            "sourceName": "Armor Proficiency",
+            "description": "Un medium del maestro è abile con solo armatura leggera.",
+            "sourceDescription": "A medium of the master is proficient with only light armor.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Armor proficiency",
+                "name": "Abilità armatura"
+              }
+            ]
+          },
+          {
+            "name": "Colpo senz’armi",
+            "sourceName": "Unarmed Strike",
+            "description": "Un medium del maestro guadagna Migliorato Sciopero senza armi come un'impresa bonus.\n\nLivello 1: Il tuo attacco disarmato infligge danni 1d4 (piccolo), 1d6 (medio) o 1d8 (grande).\n\nLivello 4: Il tuo attacco disarmato infligge ora 1d6 (piccolo), 1d8 (medio) o 2d6 (grande).\n\nLivello 8: Il tuo attacco disarmato infligge ora 1d8 (piccolo), 1d10 (medio) o 2d8 (grande).\n\nLivello 12: Il tuo attacco disarmato infligge ora 1d10 (piccolo), 2d6 (medio) o 3d6 (grande).\n\nLivello 16: Il tuo attacco disarmato infligge ora 2d6 (piccolo), 2d8 (medio) o 3d8 (grande).\n\nLivello 20: Il tuo attacco disarmato infligge ora 2d8 (piccolo), 2d10 (medio) o 4d8 (grande).",
+            "sourceDescription": "A medium of the master gains Improved Unarmed Strike as a bonus feat.\n\nLevel 1: Your unarmed strike deals 1d4 (Small), 1d6 (Medium), or 1d8 (Large) damage.\n\nLevel 4: Your unarmed strike now deals 1d6 (Small), 1d8 (Medium), or 2d6 (Large) damage.\n\nLevel 8: Your unarmed strike now deals 1d8 (Small), 1d10 (Medium), or 2d8 (Large) damage.\n\nLevel 12: Your unarmed strike now deals 1d10 (Small), 2d6 (Medium), or 3d6 (Large) damage.\n\nLevel 16: Your unarmed strike now deals 2d6 (Small), 2d8 (Medium), or 3d8 (Large) damage.\n\nLevel 20: Your unarmed strike now deals 2d8 (Small), 2d10 (Medium), or 4d8 (Large) damage.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Spirito dedicato (Sop)",
+            "sourceName": "Dedicated Spirit (Su)",
+            "description": "Un medium del maestro può incanalare solo uno spirito da campione. Un medium del maestro può incanalare quello spirito in luoghi di introspezione tranquilla, come una grotta delle Terre Oscure, radura pacifica, o picco spazzato dal vento, oltre a luoghi preferiti di uno spirito da campione.",
+            "sourceDescription": "A medium of the master can channel only a champion spirit. A medium of the master can channel that spirit in places of quiet introspection, such as a Darklands grotto, peaceful glade, or windswept peak, in addition to a champion spirit's favored locations.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Surge dedicato (Sop)",
+            "sourceName": "Dedicated Surge (Su)",
+            "description": "Un medium del maestro può usare la sua abilità di impulso spirituale due volte al giorno senza incorrere in alcuna influenza (questo stack con qualsiasi uso aggiuntivo che guadagna dall'accettazione di un tabù, a partire dal 2° livello). Inoltre, quando usa l'impulso spirituale, il dado che rotola è un passo più grande (1d8 al 1° livello, 1d10 al 10° livello e 2d6 al 20° livello).",
+            "sourceDescription": "A medium of the master can use her spirit surge ability twice per day without incurring any influence (this stacks with any additional uses she gains from accepting a taboo, starting at 2nd level). In addition, when she uses spirit surge, the die she rolls is one step larger (1d8 at 1st level, 1d10 at 10th level, and 2d6 at 20th level).",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit surge",
+                "name": "Impeto dello spirito",
+                "featureId": "spirit-surge-su"
+              }
+            ]
+          },
+          {
+            "name": "Chiamata spirituale (Sop)",
+            "sourceName": "Spirit Call (Su)",
+            "description": "Il mezzo del legame unico del maestro le permette di invocare brevemente uno spirito da campione senza eseguire una seduta spiritica.\n\nAzione standard: può permettere a uno spirito di guadagnare 1 punto di influenza su di lei per incanalarlo per un numero di minuti pari al suo livello. Questa influenza rimane per 24 ore, impilando con qualsiasi influenza i guadagni medi utilizzando questa capacità più volte o canalizzando uno spirito in una seduta di seduta durante quel periodo.",
+            "sourceDescription": "The medium of the master's unique bond allows her to briefly call on a champion spirit without performing a seance.\n\nStandard action: She can allow a spirit to gain 1 point of influence over her to channel it for a number of minutes equal to her level. This influence remains for 24 hours, stacking with any influence the medium gains by using this ability multiple times or by channeling a spirit in a seance during that time.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Potere del Maestro (Sop)",
+            "sourceName": "Master's Power (Su)",
+            "description": "Quando un medium del maestro incanala uno spirito da campione, tratta il suo danno da colpo disarmato come quello di un monaco del suo livello. Al fine di determinare il danno, questi livelli si impilano con livelli di qualsiasi altra classe che concede un danno maggiore agli attacchi disarmati.",
+            "sourceDescription": "When a medium of the master channels a champion spirit, she treats her unarmed strike damage as that of a monk of her level. For the purpose of determining damage, these levels stack with levels from any other class that grants increased damage to unarmed strikes.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit power (lesser)",
+                "name": "Potere spirituale (minore)"
+              }
+            ]
+          },
+          {
+            "name": "Colpo senz’armi",
+            "sourceName": "Unarmed Strike",
+            "description": "Testo rilevante dalla capacità di classe monaca.\n\nLivello 1: Il tuo attacco disarmato infligge danni 1d4 (piccolo), 1d6 (medio) o 1d8 (grande).\n\nLivello 4: Il tuo attacco disarmato infligge ora 1d6 (piccolo), 1d8 (medio) o 2d6 (grande).\n\nLivello 8: Il tuo attacco disarmato infligge ora 1d8 (piccolo), 1d10 (medio) o 2d8 (grande).\n\nLivello 12: Il tuo attacco disarmato infligge ora 1d10 (piccolo), 2d6 (medio) o 3d6 (grande).\n\nLivello 16: Il tuo attacco disarmato infligge ora 2d6 (piccolo), 2d8 (medio) o 3d8 (grande).\n\nLivello 20: Il tuo attacco disarmato infligge ora 2d8 (piccolo), 2d10 (medio) o 4d8 (grande).",
+            "sourceDescription": "Relevant text from the monk class ability.\n\nLevel 1: Your unarmed strike deals 1d4 (Small), 1d6 (Medium), or 1d8 (Large) damage.\n\nLevel 4: Your unarmed strike now deals 1d6 (Small), 1d8 (Medium), or 2d6 (Large) damage.\n\nLevel 8: Your unarmed strike now deals 1d8 (Small), 1d10 (Medium), or 2d8 (Large) damage.\n\nLevel 12: Your unarmed strike now deals 1d10 (Small), 2d6 (Medium), or 3d6 (Large) damage.\n\nLevel 16: Your unarmed strike now deals 2d6 (Small), 2d8 (Medium), or 3d8 (Large) damage.\n\nLevel 20: Your unarmed strike now deals 2d8 (Small), 2d10 (Medium), or 4d8 (Large) damage.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Prodezza condivisa (Sop)",
+            "sourceName": "Shared Prowess (Su)",
+            "description": "Un medium dello spirito del maestro le conferisce una maggiore competenza marziale.\n\nOttiene un bonus schivata di CA pari al suo spirito bonus finché lei indossa luce o nessuna armatura.",
+            "sourceDescription": "A medium of the master's spirit endows her with greater martial expertise.\n\nShe gains a dodge bonus to AC equal to her spirit bonus as long as she is wearing light or no armor.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Shared seance",
+                "name": "Seduta condivisa",
+                "featureId": "shared-seance-su"
+              }
+            ]
+          },
+          {
+            "name": "Sciopero del Maestro (Sop)",
+            "sourceName": "Master's Strike (Su)",
+            "description": "Quando un medium del maestro ottiene il potere intermedio concesso dal suo spirito campione, impara anche un tipo di scioperi di stile. Ogni volta che ottiene un attacco aggiuntivo da un attacco improvviso, può designare uno dei colpi come uno sciopero di stile finché lo fa con un colpo disarmato. Può selezionare un colpo di stile diverso ogni volta che canalizza uno spirito campione.\n\nQuando un medium del maestro ottiene il potere intermedio concesso dal suo spirito campione, impara anche un tipo di sciopero di stile. Ogni volta che ottiene un attacco aggiuntivo da un attacco improvviso, può designare uno dei colpi come uno sciopero di stile purché lo faccia con un colpo disarmato. Può selezionare un colpo di stile diverso ogni volta che canalizza uno spirito campione.",
+            "sourceDescription": "When a medium of the master gains the intermediate power granted by her champion spirit, she also learns one type of style strikes. Whenever she gains an additional attack from sudden attack, she can designate one of the blows as a style strike as long as she makes it with an unarmed strike. She can select a different style strike each time she channels a champion spirit.\n\nWhen a medium of the master gains the intermediate power granted by her champion spirit, she also learns one type of style strike. Whenever she gains an additional attack from sudden attack, she can designate one of the blows as a style strike as long as she makes it with an unarmed strike. She can select a different style strike each time she channels a champion spirit.",
+            "level": 6,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit power (intermediate)",
+                "name": "Potere dello Spirito (intermedio)"
+              }
+            ]
+          },
+          {
+            "name": "Ki Contatto (Sop)",
+            "sourceName": "Ki Contact (Su)",
+            "description": "Azione veloce: un medium del maestro può permettere al suo spirito di guadagnare 1 punto di influenza su di lei per ottenere un ki poteri e un numero di punti ki pari al suo modificatore di Carisma (minimo 1) fino a quando lo spirito lascia il suo corpo. Utilizza i suoi livelli medi come livelli monaci per soddisfare i prerequisiti del ki potere e tutti i benefici del livello dipendenti dal potere.",
+            "sourceDescription": "Swift action: A medium of the master can allow her spirit to gain 1 point of influence over her in order to gain a ki powers and a number of ki points equal to her Charisma modifier (minimum 1) until the spirit leaves her body. She uses her medium levels as monk levels for the purposes of meeting the ki power's prerequisites and any level-dependent benefits of the power. Multiple uses of this ability stack, allowing her to select one power to serve as a prerequisite for another.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Trance of three",
+                "name": "Trance dei tre",
+                "featureId": "trance-of-three-su"
+              }
+            ]
+          },
+          {
+            "name": "Stile del maestro (Sop)",
+            "sourceName": "Master's Style (Su)",
+            "description": "Quando un medium del maestro canalizza uno spirito campione, ottiene un'impresa in stile bonus e le due imprese nel percorso di prodezza di quello stile. Non deve soddisfare i prerequisiti per questi talenti.",
+            "sourceDescription": "When a medium of the master channels a champion spirit, she gains a bonus style feat and the two feats in that style's feat path. She does not have to meet the prerequisites for these feats.",
+            "level": 17,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit power (supreme)",
+                "name": "Potere dello Spirito (supreme)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Medium dei kami",
+        "sourceName": "Kami Medium",
+        "description": "Alcuni media incanalano il potere degli spiriti della natura chiamati kami piuttosto che gli spiriti della leggenda.",
+        "sourceDescription": "Some mediums channel the power of nature spirits called kami rather than the spirits of legend.",
+        "id": "kami_medium",
+        "sources": [
+          "Occult Adventures"
+        ],
+        "features": [
+          {
+            "name": "Kami Channeler (Sop)",
+            "sourceName": "Kami Channeler (Su)",
+            "description": "Un mezzo kami canalizza il kami in luoghi diversi da dove un mezzo normale canalizza i suoi spiriti. Il mezzo kami canalizza il dosojin (che funge da trickster) al crocevia e altre pietre miliari della carreggiata; il fukujin (che funge da maresciallo) a cespugli ornamentali e alberi di bonsai; il kaminari (che funge da campione) nel mezzo delle tempeste; il suijin (che funge da ierofante)",
+            "sourceDescription": "A kami medium channels the kami at locations different from where a normal medium channels his spirits. The kami medium channels the dosojin (which acts as the trickster) at crossroads and other major roadway milestones; the fukujin (which acts as the marshal) at ornamental shrubs and bonsai trees; the kaminari (which acts as the champion) in the midst of storms; the suijin (which acts as the hierophant) at pure lakes, ponds, springs, and wells; and the zuishin (which acts as the guardian) at significant gates, doorways, and torii. The kami medium does not have access to the archmage legend.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Taboo naturale (Str)",
+            "sourceName": "Natural Taboo (Ex)",
+            "description": "Un mezzo kami guadagna l'abilità tabù al 1° livello.\n\nIndipendentemente da quale kami canalizza, ogni giorno deve accettare il tabù hierophant per venerare fortemente la natura ed evitare armature metalliche. Il mezzo kami guadagna due usi liberi di impulso spirituale da accettare questo tabù, come normale.",
+            "sourceDescription": "A kami medium gains the taboo ability at 1st level.\n\nRegardless of which kami he channels, each day he must accept the hierophant taboo to strongly revere nature and avoid metal armor. The kami medium gains two free uses of spirit surge from accepting this taboo, as normal.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Taboo",
+                "name": "Tabù",
+                "featureId": "taboo-ex"
+              }
+            ]
+          },
+          {
+            "name": "Ofuda (Sop)",
+            "sourceName": "Ofuda (Su)",
+            "description": "Un mezzo kami usa i rotoli di preghiera di ofuda - carica psichicamente - per focalizzare i suoi incantesimi. Ognuno dei suoi incantesimi guadagna un ofuda come componente materiale extra-economico, e l'ofuda sostituisce il fuoco divino per gli incantesimi il mezzo kami guadagna attraverso il potere spirituale di surge divino. A meno che l'incantesimo non comporti un attacco touch o un attacco touch a distanza, il mezzo kami non ha bisogno di tentare un tiro per colpire per posizionare un bersaglio di durata non voluta.\n\nGli incantesimi di un medium kami non possono essere dissipati dissipando la magia o una magia maggiore, ma rimuovendo o distruggendo la durata di un ofuda, immediatamente. Un ofuda deve essere visualizzato in modo prominente e non può essere nascosto (anche se una creatura che porta un ofuda può nascondersi normalmente). Un colpo riuscito o un attacco di punti di attacco per rimuovere un oggetto è sufficiente per rimuovere un ofuda da un bersaglio non voluto, e un'azione standard lo rimuove automaticamente da un bersaglio se desiderato.",
+            "sourceDescription": "A kami medium uses ofudas - psychically charged prayer scrolls - to focus his spells. Each of his spells gains an ofuda as an additional inexpensive material component, and the ofuda replaces the divine focus for spells the kami medium gains via the divine surge spirit power. Unless the spell involves a touch attack or ranged touch attack, the kami medium doesn't need to attempt an attack roll to place an ofuda on an unwilling target; the ofuda simply appears on affected targets. For instantaneous spells, the ofuda is consumed during the casting, but for spells with any other duration, the ofuda remains on the target or targets throughout the duration and then disintegrates when the duration expires.\n\nA kami medium's spells can't be dispelled by dispel magic or greater dispel magic, but removing or destroying the ofuda ends the duration immediately. An ofuda must be displayed prominently and can't be hidden (though a creature bearing an ofuda can hide normally). A successful steal or grapple combat maneuver check to remove an item is sufficient to remove an ofuda from an unwilling target, and a standard action automatically removes it from a willing target. An ofuda counts as an object made of paper with 5 hit points per medium level. The target of the spell can't see, harm, or remove the ofuda attached to her, though her allies can do so. If the spell is harmless, the target can see her ofuda.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spellcasting",
+                "name": "Incantesimi",
+                "featureId": "spellcasting"
+              }
+            ]
+          },
+          {
+            "name": "Shikigami (Str)",
+            "sourceName": "Shikigami (Ex)",
+            "description": "Un mezzo kami impara a piegare un animale origami per servire come reparto temporaneo per un minore shikigami. Inizialmente, lo shikigami minore unito non può lasciare il corpo di carta e agisce in tutti i modi come un animale ordinario familiare del tipo di animale origami, anche se sembra ancora essere fatto di carta.\n\nLivello 5: Guadagna le abilità di un shikigami migliorato familiari, anche se il mezzo kami non soddisfa i prerequisiti per avere uno shikigami come un familiare. Lo shikigami tratta il mezzo kami come il suo rione. Inoltre, guadagna la capacità di utilizzare la forma del cambiamento per cambiare tra la sua forma completa shikigami e la sua forma origami a volontà (come forma di bestia II).\n\nLivello 5: guadagna le abilità di uno shikigami migliorato familiare, anche se il mezzo kami non soddisfa i prerequisiti per avere uno shikigami come un familiare. Lo shikigami tratta il mezzo kami come il suo rione. Inoltre, guadagna la capacità di usare la forma del cambiamento per cambiare tra la sua forma completa shikigami e la sua forma origami a volontà (come forma di bestia II).",
+            "sourceDescription": "A kami medium learns to fold an origami animal to serve as a temporary ward for a minor shikigami. Initially, the merged minor shikigami can't leave the paper body and acts in all ways as an ordinary animal familiar of the origami animal's type, although it still appears to be made of paper.\n\nLevel 5: It gains the abilities of a shikigami improved familiars, even if the kami medium doesn't meet the prerequisites for having a shikigami as a familiar. The shikigami treats the kami medium as its ward. Additionally, it gains the ability to use change shape to change between its full shikigami form and its origami form at will (as beast shape II).\n\nLevel 5: It gains the abilities of a shikigami improved familiar, even if the kami medium doesn't meet the prerequisites for having a shikigami as a familiar. The shikigami treats the kami medium as its ward. Additionally, it gains the ability to use change shape to change between its full shikigami form and its origami form at will (as beast shape II).",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              }
+            ]
+          },
+          {
+            "name": "Chiedi al Kami (Sop)",
+            "sourceName": "Ask the Kami (Su)",
+            "description": "Un mezzo kami può chiedere al kami locale informazioni, come comune con la natura. Mentre può farlo un numero qualsiasi di volte al giorno, può porre domande del kami in una particolare area solo una volta al giorno. In seguito, deve spostarsi in un'area non sovrapposta per utilizzare di nuovo questa capacità.",
+            "sourceDescription": "A kami medium can ask the local kami for information, as commune with nature. While he can do so any number of times per day, he can ask questions of the kami in any particular area only once per day. Afterward, he must move to a non-overlapping area to use this ability again.",
+            "level": 13,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Ask the spirits",
+                "name": "Interrogare gli spiriti",
+                "featureId": "ask-the-spirits-sp"
+              }
+            ]
+          },
+          {
+            "name": "Ward (Sop)",
+            "sourceName": "Ward (Su)",
+            "description": "Un mezzo kami può dichiarare un'area o un oggetto che è un luogo appropriato per contattare il suo kami canalizzato come suo rione. Ciò concede al mezzo kami il rione e si fonde con le abilità del rione del sottotipo kami. Per aree di grandi dimensioni come laghi o tempeste, il rione di un mezzo kami comprende un raggio fino a 5 piedi per livello medio.",
+            "sourceDescription": "A kami medium can declare an area or object that's an appropriate place to contact his channeled kami as his ward. This grants the kami medium the ward and merge with ward abilities of the kami subtype. For large areas such as lakes or storms, a kami medium's ward encompasses a radius of up to 5 feet per medium level.",
+            "level": 14,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Astral journey",
+                "name": "Viaggio astrale",
+                "featureId": "astral-journey-sp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "La nave del fallito",
+        "sourceName": "Vessel of the Failed",
+        "description": "Un vaso del fallito canalizza gli spiriti di coloro che hanno tentato la Prova della Pietra Stellare ma hanno fallito; questi spiriti garantiscono le abilità medie causate dalle carenze finali degli spiriti. Un vaso del fallito comprende intimamente la linea tra il successo e il fallimento e abbraccia camminando quella linea per ottenere potere dagli spiriti che chiama.",
+        "sourceDescription": "A vessel of the failed channels the spirits of those who attempted the Test of the Starstone but failed; these spirits grant the medium abilities wrought from the spirits' ultimate shortcomings. A vessel of the failed intimately understands the shaky line between success and failure and embraces walking that line to gain power from the spirits he calls.",
+        "id": "vessel_of_the_failed",
+        "sources": [
+          "Disciple's Doctrine"
+        ],
+        "features": [
+          {
+            "name": "La volontà del fallito (Sop)",
+            "sourceName": "Will of the Failed (Su)",
+            "description": "Un vaso del fallito non può incanalare uno spirito più debole.\n\nUn vascello del fallito ha una profonda familiarità con la testardaggine soprannaturale degli eroi sfacciati che hanno incontrato la loro morte perseguendo la Prova della Pietra Stellare, e può attingere a questa forza quando ne ha più bisogno.\n\nQuando uno spirito raggiunge 5 o più punti di influenza sulla nave del fallito, la nave può tentare un tiro salvezza sulla Volontà (CD = 15 + metà del livello di classe della nave) per evitare di perdere completamente il controllo dello spirito. La prima volta in un singolo periodo di 24 ore di seduta che la nave riesce a questo tiro salvezza, egli è assordante fino a quando non si sveglia il giorno successivo con lo spirito andato. La seconda volta che la nave riesce anche in questo tempo di salvataggio è anche lui ha perso.\n\nLa quarta volta in un singolo periodo di seduta spiritica che uno spirito guadagna 5 o più punti di influenza sulla nave del fallito, la nave deve riuscire a un Will save o perde il controllo dello spirito e diventa effettivamente un NPC sotto il controllo del GM fino a quando non si sveglia il giorno successivo con lo spirito andato.\n\nSe uno spirito raggiunge 7 o più punti di influenza sulla nave, la nave perde automaticamente il controllo dello spirito e diventa effettivamente un NPC sotto il controllo del GM fino a quando non si sveglia il giorno successivo con lo spirito andato.",
+            "sourceDescription": "A vessel of the failed cannot channel a weaker spirit.\n\nA vessel of the failed is intimately familiar with the supernatural stubbornness of the brash heroes who have met their demise pursuing the Test of the Starstone, and he can tap into this strength when he needs it the most.\n\nWhen a spirit attains 5 or more points of influence over the vessel of the failed, the vessel can attempt a Will saving throw (DC = 15 + half the vessel's class level) to avoid completely losing control to the spirit. The first time in a single 24-hour seance period that the vessel succeeds at this saving throw, he is deafened until he awakens the next day with the spirit gone. The second time the vessel succeeds at this saving throw during that period, he is also blinded. The third time, he is also staggered. These conditions are unavoidable and cannot be removed through magic or any other method. (If he wishes, the vessel of the failed can choose to forgo this saving throw and lose control to the spirit as normal.)\n\nThe fourth time in a single seance period that a spirit gains 5 or more influence points over the vessel of the failed, the vessel must succeed at a Will save or he loses control to the spirit and effectively becomes an NPC under the GM's control until after he awakens the next day with the spirit gone.\n\nIf a spirit ever attains 7 or more points of influence over the vessel, the vessel automatically loses control to the spirit and effectively becomes an NPC under the GM's control until after he awakens the next day with the spirit gone.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              },
+              {
+                "kind": "alter",
+                "sourceName": "spirit mastery",
+                "name": "Padronanza degli spiriti",
+                "featureId": "spirit-mastery-ex"
+              }
+            ]
+          },
+          {
+            "name": "Impulso senza riposo (Sop)",
+            "sourceName": "Reckless Surge (Su)",
+            "description": "Una nave del fallito può tentare di attingere al suo spirito di spavalderia - anche se sfruttare tale moxie non è mai garantito. Se la nave permette al suo spirito di guadagnare 2 punti di influenza aggiuntivi su di lui dopo aver fallito un rotolo d20 che è stato modificato dal suo spirito bonus, c'è una probabilità del 75% (1-75 punti su un d%) che egli può aggiungere 3d6 al risultato del controllo senza intraprendere un'azione. (Al 10° livello, questi dadi sono aumentati di un bonus di 75% di 1-100 punti su un d'altro) che non riesce invece di ottenere il risultato di un risultato di controllo prima di azione.\n\nLivello 10: invece di 3d6, il mezzo può aggiungere 3d8.\n\nLivello 20: Invece di 3d8, il mezzo può aggiungere 3d10.\n\nTuttavia, l'uso di un'impennata spericolata nel modo descritto sopra richiede sempre che il suo spirito possa guadagnare 2 punti di influenza aggiuntivi su di lui, indipendentemente dalle capacità che gli consentono di utilizzare l'aumento di spirito senza incorrere in influenza (come tabù o maestria spirituale).",
+            "sourceDescription": "A vessel of the failed can attempt to tap into his spirit's bravado - though harnessing such moxie is never guaranteed. If the vessel allows his spirit to gain 2 additional points of influence over him after failing a d20 roll that was modified by his spirit bonus, there is a 75% chance (1-75 on a d%) that he can add 3d6 to the check's result without taking an action. (At 10th level, these dice increase to 3d8, and at 20th level, they increase to 3d10.) However, there is a 25% chance (76-100 on a d%) that the vessel instead gains no bonus from this ability. The vessel of the failed must allow his spirit to gain the 2 points of influence over him before determining whether he receives any bonus.\n\nLevel 10: Instead of 3d6, the medium can add 3d8.\n\nLevel 20: Instead of 3d8, the medium can add 3d10.\n\nThe vessel of the failed can use the spirit surge ability as normal. However, using reckless surge in the way described above always requires the vessel to allow his spirit to gain 2 additional points of influence over him, regardless of abilities that allow him to otherwise use spirit surge without incurring influence (such as taboo or spirit mastery).",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit surge",
+                "name": "Impeto dello spirito",
+                "featureId": "spirit-surge-su"
+              }
+            ]
+          },
+          {
+            "name": "Eccezioni eroiche (Str)",
+            "sourceName": "Heroic Exceptions (Ex)",
+            "description": "Ogni volta che un vaso del fallito rompe un tabù che ha accettato, può permettere al suo spirito di guadagnare 1 ulteriore punto di influenza su di lui. Quando lo fa, la penalità che prende sui tiri per colpire, tiri per i danni, prove di abilità, prove di abilità e tiri salvezza cambia da -2 a -1. Questa influenza è in aggiunta all'influenza che lo spirito normalmente guadagna per rompere il tabù in primo luogo.\n\nSe la nave continua a violare il tabù mentre subisce una penalità ridotta, la durata della penalità ridotta si estende, ma lo spirito non ottiene ulteriore influenza sulla nave.",
+            "sourceDescription": "Each time a vessel of the failed breaks a taboo he has accepted, he can allow his spirit to gain 1 additional point of influence over him. When he does so, the penalty he takes on attack rolls, damage rolls, ability checks, skill checks, and saving throws changes from -2 to -1. This influence is in addition to the influence the spirit normally gains for breaking the taboo in the first place.\n\nIf the vessel continues violating the taboo while taking a reduced penalty, the duration of the reduced penalty extends, but the spirit doesn't gain additional influence over the vessel.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Taboo",
+                "name": "Tabù",
+                "featureId": "taboo-ex"
+              }
+            ]
+          },
+          {
+            "name": "Arcimago",
+            "sourceName": "Archmage",
+            "description": "La nave del fallito può lanciare il fulmine a catena, sfera di congelamento, o scirocco come un'abilità magica. La nave deve scegliere quale quando guadagna un uso di questa capacità. Se guadagna molteplici usi di questa capacità in un singolo periodo di seduta, la nave del fallito può fare una scelta diversa ogni volta.",
+            "sourceDescription": "The vessel of the failed can cast chain lightning, freezing sphere, or sirocco as a spell-like ability. The vessel must choose which one when he gains a use of this ability. If he gains multiple uses of this ability in a single seance period, the vessel of the failed can make a different choice each time.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Campione",
+            "sourceName": "Champion",
+            "description": "Il vaso del fallito può lanciare la barriera della lama come un'abilità magica.",
+            "sourceDescription": "The vessel of the failed can cast blade barrier as a spell-like ability.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Guardiano",
+            "sourceName": "Guardian",
+            "description": "Il vaso del fallito può lanciare il campo antimagia come un'abilità magica.",
+            "sourceDescription": "The vessel of the failed can cast antimagic field as a spell-like ability.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Ierofante",
+            "sourceName": "Hierophant",
+            "description": "Il vaso del fallito può lanciare ferite moderate cura di massa o massa infliggere ferite moderate come un incantesimo-come abilità. Il vaso deve scegliere quale di questi due può utilizzare quando guadagna un uso di questa capacità. Se il vaso del fallito guadagna molteplici usi di questa capacità in un singolo periodo di seduta, egli può scegliere una differenza magia-come abilità ogni volta.",
+            "sourceDescription": "The vessel of the failed can cast mass cure moderate wounds or mass inflict moderate wounds as a spell-like ability. The vessel must choose which of these two he can use when he gains a use of this ability. If the vessel of the failed gains multiple uses of this ability in a single seance period, he can choose a difference spell-like ability each time.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Maresciallo",
+            "sourceName": "Marshal",
+            "description": "Il vaso del fallito può lanciare un maggiore eroismo come un'abilità magica.",
+            "sourceDescription": "The vessel of the failed can cast greater heroism as a spell-like ability.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Trickster",
+            "sourceName": "Trickster",
+            "description": "Il vaso del fallito può lanciare il vero vedere come un'abilità magica.",
+            "sourceDescription": "The vessel of the failed can cast true seeing as a spell-like ability.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Canzone del Cigno Spirituale (Mag)",
+            "sourceName": "Spiritual Swan Song (Sp)",
+            "description": "Quando le circostanze sono giuste, il vaso del fallito può diventare un condotto per il pennello del suo spirito con la divinità.\n\nOgni volta che la nave effettua un tiro salvezza riuscito attraverso la volontà della capacità fallita di evitare di perdere completamente il controllo del suo spirito, la nave ottiene un uso di un'abilità magica legata alla leggenda dello spirito, come indicato di seguito.\n\nQuando si ottiene un uso di un'abilità magica, il vaso del fallito può spenderlo in qualsiasi momento prima della sua prossima seduta. (Un vaso potrebbe ottenere molteplici usi di queste abilità magiche, a seconda di quante volte si salva con successo per evitare di perdere il controllo di uno spirito.) Tuttavia, se perde il contatto con uno spirito durante quel periodo, perde anche tutti gli usi dell'abilità magica acquisita evitando di perdere il controllo di quello spirito. Se il vaso non perde il suo nuovo contatto quando perde la sua abilità quando perde quella nuova.",
+            "sourceDescription": "When the circumstances are right, the vessel of the failed can become a conduit for his spirit's brush with divinity.\n\nWhenever the vessel makes a successful saving throw via the will of the failed ability to avoid completely losing control to his spirit, the vessel gains one use of a spell-like ability tied to the spirit's legend, as noted below.\n\nWhen he gains a use of a spell-like ability, the vessel of the failed can expend it anytime before his next seance. (A vessel might gain multiple uses of these spell-like abilities, depending on how many times he successfully saves to avoid losing control to a spirit.) However, if he loses contact with a spirit during that time, he also loses all uses of the spell-like ability gained from avoiding losing control to that spirit. If the vessel does not expend his uses of these abilities, they disappear when he loses contact with that spirit or when he starts a new seance, whichever comes first.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Trance of three",
+                "name": "Trance dei tre",
+                "featureId": "trance-of-three-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "La voce del vuoto",
+        "sourceName": "Voice of the Void",
+        "description": "Alcuni medium scavano profondamente nel mondo degli spiriti e entrano in contatto con entità che esistono al di fuori dei confini del multiverso sano di mente. Senza età e in attesa per sempre, questi esseri offrono un potere immenso, ma i rischi sono anche grandi.",
+        "sourceDescription": "Some mediums delve deeply into the spirit world and make contact with entities that exist outside the boundaries of the sane multiverse. Ageless and forever waiting, these beings offer immense power, but the risks are also great.",
+        "id": "voice_of_the_void",
+        "sources": [
+          "Villain Codex"
+        ],
+        "features": [
+          {
+            "name": "Emissario (Sop)",
+            "sourceName": "Emissary (Su)",
+            "description": "Una voce dei canali vuoti entità chiamate emissari, che emulano le sei leggende, ma possiedono un diverso tipo di imperscrutabile, potere alieno. Hanno origine in un luogo che nessuna mente mortale può comprendere, e il loro potere passa semplicemente attraverso il regno astrale per raggiungere il mezzo. Per ogni punto di influenza un emissario guadagna su un mezzo, il mezzo prende una penalità -1 su Will salva, prove di Saggezza, e prove di abilità basati sulla Saggezza, oltre ad altre sanzioni imposte.",
+            "sourceDescription": "A voice of the void channels entities called emissaries, which emulate the six legends but possess a different kind of inscrutable, alien power. They originate in a place that no mortal mind can comprehend, and their power merely passes through the astral realm to reach the medium. For each point of influence an emissary gains over a medium, the medium takes a -1 penalty on Will saves, Wisdom checks, and Wisdom-based skill checks, in addition to the other penalties imposed by the emissary's influence. If an emissary gains enough influence to take control of him, when the medium awakens, in addition to performing the bidding of the alien entity, he retains faint memories of horrible things in dark places and takes 2d4 points of Wisdom damage.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Il risveglio del Vuoto (Sop)",
+            "sourceName": "Surge of the Void (Su)",
+            "description": "La voce del vuoto può usare l'impulso spirituale più volte al giorno senza incorrere in influenza, ma ogni volta che lo fa, è confuso per 1 round. Se questa confusione lo farebbe balbettare, può invece agire normalmente, ma il suo emissario guadagna 1 punto di influenza su di lui. La voce del vuoto non può usare questa capacità se è immune alla confusione, ma può rimuovere la condizione confusa quando ne è influenzato.\n\nQuesta confusione temporanea indica chiaramente che la voce del vuoto non è completamente sotto controllo, quindi se usa questo potere su una prova di Diplomazia in una negoziazione, per esempio, potrebbe pregiudicare l'altra parte contro di lui indipendentemente dal suo risultato di controllo.",
+            "sourceDescription": "The voice of the void can use spirit surge additional times per day without incurring influence, but each time he does, he is confused for 1 round. If this confusion would cause him to babble, he can instead act normally, but his emissary gains 1 point of influence over him. The voice of the void can't use this ability if he is immune to confusion, but he can remove the confused condition when he is affected by it.\n\nThis temporary confusion clearly indicates the voice of the void isn't fully in control, so if he uses this power on a Diplomacy check in a negotiation, for example, it might prejudice the other party against him regardless of his check result.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit surge",
+                "name": "Impeto dello spirito",
+                "featureId": "spirit-surge-su"
+              }
+            ]
+          },
+          {
+            "name": "Blasfemia (Str)",
+            "sourceName": "Blasphemy (Ex)",
+            "description": "Gli emissari chiedono che un medium esegua atti che attirano i loro capricci alieni. Questi funzionano proprio come tabù per un medium ordinario, ma oltre al tabù di base, richiedono atti bizzarri e alieni che distanziano la voce del vuoto dalla sua stessa umanità. Queste bestemmie fanno sì che il medium subisca una penalità di -1 sulle prove di Carisma e sulle prove di abilità basati su Carisma ogni volta che accetta un tabù. La maggiore devozione richiesta per mantenere una bestemmia è comunque maggiore.\n\nLivello 10: il dado di sovratensione diventa 1d10.\n\nLivello 20: il dado di sovratensione diventa 1d12.",
+            "sourceDescription": "Emissaries demand that a medium perform acts appealing to their alien whims. These work just like taboos for an ordinary medium, but in addition to the base taboo, they require bizarre and alien acts that distance the voice of the void from his own humanity. These blasphemies cause the medium to take a -1 penalty on Charisma checks and Charisma-based skill checks whenever he accepts a taboo. The increased devotion required to maintain a blasphemy reaps a greater reward, however. If the voice of the void is under a blasphemy, the die for his spirit surge changes from 1d6 to 1d8.\n\nLevel 10: The surge die becomes 1d10.\n\nLevel 20: The surge die becomes 1d12.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Taboo",
+                "name": "Tabù",
+                "featureId": "taboo-ex"
+              }
+            ]
+          },
+          {
+            "name": "Canalere vuoto (Sop)",
+            "sourceName": "Void Channeler (Su)",
+            "description": "La voce del vuoto può convogliare l'energia dal regno degli emissari attraverso se stesso.\n\nIl mezzo può scatenare una raffica di energia che danneggia tutte le altre creature tranne le aberrazioni entro 30 piedi da lui. Il scoppio infligge 1d6 punti di danno. Le creature ricevono un tiro salvezza sulla Volontà per dimezzare il danno (CD = 10 + 1/2 livello del mezzo + modificatore Charisma del mezzo). Le creature con meno DV di metà livello del mezzo che falliscono il tiro salvezza sulla Volontà sono anche confuse per 1d4 round.\n\nUtilizzo: Charisma modificatore volte / giorno\n\nLivello 5: Il danno diventa 2d6.\n\nLivello 7: il danno aumenta a 3d6.\n\nLivello 9: Il danno diventa 4d6.\n\nLivello 11: Il danno aumenta a 5d6.\n\nLivello 13: Il danno diventa 6d6.\n\nLivello 15: il danno aumenta a 7d6.\n\nLivello 17: il danno diventa 8d6.\n\nLivello 19: il danno aumenta a 9d6.",
+            "sourceDescription": "The voice of the void can funnel energy from the emissaries' realm through himself.\n\nThe medium can unleash a burst of energy that damages all other creatures except aberrations within 30 feet of him. The burst deals 1d6 points of damage. Creatures receive a Will save to halve the damage (DC = 10 + 1/2 the medium's level + the medium's Charisma modifier). Creatures with fewer HD than half the medium's level who fail the Will save are also confused for 1d4 rounds.\n\nUsage: Charisma modifier times/day\n\nLevel 5: The damage becomes 2d6.\n\nLevel 7: The damage increases to 3d6.\n\nLevel 9: The damage becomes 4d6.\n\nLevel 11: The damage increases to 5d6.\n\nLevel 13: The damage becomes 6d6.\n\nLevel 15: The damage increases to 7d6.\n\nLevel 17: The damage becomes 8d6.\n\nLevel 19: The damage increases to 9d6.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Incanalatore di Nex",
+        "sourceName": "Nexian Channeler",
+        "description": "Normalmente, figure storiche che semplicemente scompaiono non formano spiriti leggendari, ma l'arcimago Nex molto tempo fa ha creato un riflesso astrale di se stesso da cui può trarre ulteriore potere. Questa eco ora serve come uno spirito appropriato per mezzi ben addestrati da canalizzare. Lo spirito leggendario di Nex è più potente e volenteroso della maggior parte degli spiriti leggendari, tuttavia; abbraccia solo i medium che visitano luoghi distinti e padroneggiano l'apertura dei loro tre occhi.",
+        "sourceDescription": "Normally, storied figures who simply disappear don't form legendary spirits, but the archmage Nex long ago created an astral reflection of himself from which he can draw additional power. This echo now serves as an appropriate spirit for well-trained mediums to channel. Nex's legendary spirit is more powerful and willful than most legendary spirits, however; it embraces only mediums who visit distinct locations and master opening their third eyes.",
+        "id": "nexian_channeler",
+        "sources": [
+          "Occult Origins"
+        ],
+        "features": [
+          {
+            "name": "La leggenda di Nex (Sop)",
+            "sourceName": "Legend of Nex (Su)",
+            "description": "Un canaler Nexian ottiene l'accesso allo spirito leggendario Nex invece di uno spirito arcaico.",
+            "sourceDescription": "A Nexian channeler gains access to the Nex legendary spirit instead of an archmage spirit.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Terzo occhio (Sp, Su)",
+            "sourceName": "Third Eye (Sp, Su)",
+            "description": "Un canaler Nexian sa che un talento in meno di quello che il suo livello normalmente indica, ma guadagna il Terzo Occhio come un'impresa bonus.\n\nLivello 2: Quando seleziona un tabù, il canalizzatore Nexian può usare il suo terzo occhio per 2 minuti per livello di personaggio ogni giorno, invece di ottenere usi gratuiti di impulso spirituale.",
+            "sourceDescription": "A Nexian channeler knows one fewer knack than his level would normally indicate, but he gains Third Eye as a bonus feat.\n\nLevel 2: When he selects a taboo, the Nexian channeler can use his third eye for 2 minutes per character level each day, instead of gaining free uses of spirit surge.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Knacks",
+                "name": "Facoltà",
+                "featureId": "knacks"
+              },
+              {
+                "kind": "alter",
+                "sourceName": "taboo",
+                "name": "Tabù",
+                "featureId": "taboo-ex"
+              }
+            ]
+          },
+          {
+            "name": "Occhio impossibile (Sop)",
+            "sourceName": "Impossible Eye (Su)",
+            "description": "Un canaler Nexian ottiene ulteriori poteri dal suo terzo occhio.\n\nLivello 3: Mentre il suo terzo occhio è aperto, il suo livello dell’incantatore per incantesimi di divinazione aumenta di 1 e guadagna visione oscura con una gamma di 60 piedi.\n\nLivello 5: Mentre il suo terzo occhio è aperto, ottiene costante rilevare la magia.\n\nLivello 7: Mentre il suo terzo occhio è aperto, ottiene una vista arcana costante invece di rilevare la magia.\n\nLivello 9: Mentre il suo terzo occhio è aperto, il suo bonus sulle prove di Percezione contro creature invisibili migliora per vedere l'invisibilità.\n\nLivello 13: può concentrarsi per 1 minuto per inviare il suo terzo occhio dal suo corpo, come per occhio arcano (questa durata conta contro la durata quotidiana per la quale può aprire il suo terzo occhio, e se l'occhio arcano viene distrutto, perde tutti i minuti rimanenti della sua capacità del terzo occhio per quel giorno).\n\nLivello 14: Come azione standard mentre il suo terzo occhio è aperto, può trascorrere 1 minuto della durata in cui può aprire il suo terzo occhio per utilizzare dweomer di analisi su un singolo bersaglio.\n\nLivello 15: Mentre il suo terzo occhio è aperto, guadagna la vera vista.\n\nLivello 18: Mentre il suo terzo occhio è aperto, la sua vista arcana migliora fino a raggiungere una maggiore vista arcana.",
+            "sourceDescription": "A Nexian channeler gains additional powers from his third eye.\n\nLevel 3: While his third eye is open, his caster level for divination spells increases by 1 and he gains darkvision with a range of 60 feet.\n\nLevel 5: While his third eye is open, he gains constant detect magic.\n\nLevel 7: While his third eye is open, he gains constant arcane sight instead of detect magic.\n\nLevel 9: While his third eye is open, his bonus on Perception checks against invisible creatures improves to see invisibility.\n\nLevel 13: He can concentrate for 1 minute to send his third eye from his body, as per arcane eye (this duration counts against the daily duration for which he can open his third eye, and if the arcane eye is destroyed, he loses all remaining minutes of his third eye ability for that day).\n\nLevel 14: As a standard action while his third eye is open, he can spend 1 minute of the duration he can open his third eye to use analyze dweomer on a single target.\n\nLevel 15: While his third eye is open, he gains true seeing.\n\nLevel 18: While his third eye is open, his arcane sight improves to greater arcane sight.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "propitiation",
+                "name": "Propiziazione",
+                "featureId": "propitiation-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "ask the spirits",
+                "name": "Interrogare gli spiriti",
+                "featureId": "ask-the-spirits-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "astral journey",
+                "name": "Viaggio astrale",
+                "featureId": "astral-journey-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "trance of three",
+                "name": "Trance dei tre",
+                "featureId": "trance-of-three-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "spacious soul",
+                "name": "Anima spaziosa",
+                "featureId": "spacious-soul-su"
+              }
+            ]
+          },
+          {
+            "name": "La Maestra del Terzo Occhio (Sop)",
+            "sourceName": "Third Eye Mastery (Su)",
+            "description": "Un canale Nexian può aprire il suo terzo occhio più a lungo del normale.\n\nPuò aprire il suo terzo occhio per 5 minuti per livello medio (aumentare a 10 minuti per livello medio se seleziona un tabù); questa durata deve essere utilizzata in incrementi di 5 minuti. Gli usi di dweomer di analisi gli costano incrementi di 5 minuti invece di incrementi di 1 minuto, e può usare l'abilità occulta di lettura sblocca con il suo terzo occhio più volte al giorno; ogni uso richiede solo 1 minuto ma costa 5 minuti della durata che può tenere il suo terzo occhio aperto.",
+            "sourceDescription": "A Nexian channeler can open his third eye for longer than normal.\n\nHe can open his third eye for 5 minutes per medium level (increasing to 10 minutes per medium level if he selects a taboo); this duration must be used in 5-minute increments. Uses of analyze dweomer cost him 5-minute increments instead of 1-minute increments, and he can use the read aura occult skill unlock with his third eye multiple times per day; each use takes only 1 minute but costs 5 minutes of the duration he can keep his third eye open.",
+            "level": 19,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Spirit mastery",
+                "name": "Padronanza degli spiriti",
+                "featureId": "spirit-mastery-ex"
+              }
+            ]
+          },
+          {
+            "name": "Terzo occhio vivente (Sop)",
+            "sourceName": "Living Third Eye (Su)",
+            "description": "Un canale Nexian è come uno con il suo terzo occhio.\n\nIl suo terzo occhio è aperto in ogni momento, può usare dweomer analizzato e l'abilità occulta dell'aura di lettura si sblocca a volontà, e la distruzione del suo occhio arcano non lo influenza negativamente.",
+            "sourceDescription": "A Nexian channeler is as one with his third eye.\n\nHis third eye is open at all times, he can use analyze dweomer and the read aura occult skill unlock at will, and the destruction of his arcane eye does not adversely affect him.",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Astral beacon",
+                "name": "Faro astrale",
+                "featureId": "astral-beacon-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Incanalatore di reliquie",
+        "sourceName": "Relic Channeler",
+        "description": "Un canalizzatore di reliquie porta con sé reliquie di leggende, non ha bisogno di fare affidamento sulla localizzazione degli spiriti specifici che cerca, ma le reliquie limitano il numero di spiriti unici che può canalizzare.",
+        "sourceDescription": "A relic channeler carries relics of legend around with her. She need not rely on locating the specific spirits that she seeks, but the relics limit the number of unique spirits she can channel.",
+        "id": "relic_channeler",
+        "sources": [
+          "Occult Adventures"
+        ],
+        "features": [
+          {
+            "name": "Reliquie (Sop)",
+            "sourceName": "Relics (Su)",
+            "description": "Un canalizzatore di reliquie inizia con una reliquia per ciascuna delle sei leggende spirituali. Ogni reliquia corrisponde a uno spirito specifico, e potrebbe essere qualsiasi tipo di oggetto psichicamente risonante: da una rune con un simbolo legato a quello spirito a un residuo osseo da un eroe leggendario. Una volta che un canalizzatore di reliquie perde una scelta per tabù e poteri spirituali (come arcani arcani arcani e campioni leggendari), quelle scelte rimangono in vigore ogni momento in cui lei può scegliere un canale di canale normale. - Sì.\n\nSe la reliquia viene distrutta, il canalizzatore della reliquia può usare il suo forte legame con lo spirito di quella reliquia per forgiare una nuova reliquia per quello spirito dalla sua stessa essenza. Il processo richiede 1 settimana di intense sedute e 500 gp per livello medio che possiede.",
+            "sourceDescription": "A relic channeler begins with one relic for each of the six spirit legends. Each relic corresponds to a specific spirit, and could be any type of psychically resonant item: from a runestone with a symbol related to that spirit to a bone remnant from a legendary hero. Once a relic channeler selects a choice for taboos and spirit powers (such as archmage arcana and legendary champion), those choices remain in effect every time she channels that legend; unlike normal mediums, she can't select a different option each time. A relic channeler can't choose to channel a weaker spirit to reduce her influence from spirit surge. She doesn't need to find an appropriate location to channel her spirits, since she can simply use her relics. If she loses one of her relics, she is incapable of channeling that legend until she recovers the relic.\n\nIf the relic is destroyed, the relic channeler can use her strong bond with the spirit of that relic to forge a new relic for that spirit from her own essence. The process takes 1 week of intense seances and 500 gp per medium level she possesses.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Potente Bond (Sop)",
+            "sourceName": "Powerful Bond (Su)",
+            "description": "A causa della canalizzazione abituale degli stessi spiriti e del possesso di legami fisici con le precedenti vite e leggende degli spiriti, un canalizzatore di reliquie possiede un forte legame con il suo spirito. Riceve il beneficio dell'impresa di allerta ogni volta che subisce la penalità di influenza di uno spirito.\n\nSceglie due incantesimi di ogni livello con gli arcani dell'arcata e i poteri spirituali dell'onda divina invece di uno, due abilità di armi esotiche con abilità di campione invece di uno, tre imprese di combattimento con campione leggendario invece di due e tre abilità con il bordo del trickster invece di due.",
+            "sourceDescription": "Because of habitually channeling the same spirits and possessing physical links to the spirits' former lives and legends, a relic channeler possesses a strong bond with her spirits. She receives the benefit of the Alertness feat whenever she is suffering a spirit's influence penalty.\n\nShe chooses two spells of each level with the archmage arcana and divine surge spirit powers instead of one, two exotic weapon proficiencies with champion's prowess instead of one, three combat feats with legendary champion instead of two, and three skills with trickster's edge instead of two.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Lettura degli oggetti (Sop)",
+            "sourceName": "Object Reading (Su)",
+            "description": "Testo della classe occultista\n\nSi impara a leggere le informazioni dagli articoli che si esaminano. Esaminare un oggetto in questo modo richiede di spendere 1 minuto per gestire l'oggetto. Se l'oggetto è un oggetto magico, si imparano le sue proprietà e la parola di comando come se si fosse esaminato con successo l'oggetto utilizzando rilevare la magia e riuscito a una prova di Sapienza Magica. Questa abilità potrebbe non rivelare se l'oggetto è maledetto a meno che il livello di classe è uguale o superiore al livello dell’incantatore dell'oggetto. Se l'oggetto ha avuto successo con un elemento storico passato. Questa informazione. item. Il GM determina quali informazioni vengono acquisite in questo modo. Questo funziona come l'abilità occulta psicometrica sblocca, ma non richiede un controllo delle abilità e può essere utilizzato a piacimento.",
+            "sourceDescription": "Text from the occultist class\n\nYou learn how to read information from items you examine. Examining an item in this way requires you to spend 1 minute handling the item. If the item is a magic item, you learn its properties and command word as if you had successfully examined the item using detect magic and succeeded at a Spellcraft check. This ability does not reveal whether the item is cursed unless your class level is equal to or greater than the caster level of the item. If the item has any historical significance, you learn one piece of information about its past (as determined by the GM). Finally, if the item was last used no longer than 1 day ago per your class level, you learn one piece of information about the last creature to use the item. This information might be a glimpse of the creature's appearance, a brief vision of what it saw while using the item, or perhaps its emotional state when it last used the item. The GM determines what information is gained in this way. This functions like the psychometry occult skill unlock, but doesn't require a skill check and can be used at will.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Lettura degli oggetti (Sop)",
+            "sourceName": "Object Reading (Su)",
+            "description": "Un canalizzatore di reliquie ottiene l'abilità di lettura degli oggetti dell'occultista, sostituendo il suo livello medio per il suo livello occultista per questa capacità.\n\nSi impara a leggere le informazioni dagli articoli che si esaminano. Esaminare un oggetto in questo modo richiede di spendere 1 minuto per gestire l'oggetto. Se l'oggetto è un oggetto magico, si imparano le sue proprietà e la parola di comando come se si fosse esaminato con successo l'oggetto utilizzando rilevare la magia e riuscito a una prova di Sapienza Magica. Questa abilità potrebbe non rivelare se l'oggetto è maledetto a meno che il livello di classe è uguale o superiore al livello dell’incantatore dell'oggetto. Se l'oggetto ha avuto successo con un elemento storico passato. Questa informazione. item. Il GM determina quali informazioni vengono acquisite in questo modo. Questo funziona come l'abilità occulta psicometrica sblocca, ma non richiede un controllo delle abilità e può essere utilizzato a piacimento.",
+            "sourceDescription": "A relic channeler gains the occultist's object reading ability, substituting her medium level for her occultist level for this ability.\n\nYou learn how to read information from items you examine. Examining an item in this way requires you to spend 1 minute handling the item. If the item is a magic item, you learn its properties and command word as if you had successfully examined the item using detect magic and succeeded at a Spellcraft check. This ability does not reveal whether the item is cursed unless your class level is equal to or greater than the caster level of the item. If the item has any historical significance, you learn one piece of information about its past (as determined by the GM). Finally, if the item was last used no longer than 1 day ago per your class level, you learn one piece of information about the last creature to use the item. This information might be a glimpse of the creature's appearance, a brief vision of what it saw while using the item, or perhaps its emotional state when it last used the item. The GM determines what information is gained in this way. This functions like the psychometry occult skill unlock, but doesn't require a skill check and can be used at will.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              }
+            ]
+          },
+          {
+            "name": "Reliquia di assegnazione (Sop)",
+            "sourceName": "Apport Relic (Su)",
+            "description": "Un canalizzatore di reliquie può chiamarla una volta al giorno come se avesse lanciato un oggetto di apport su di esso e stesse mentalmente completando l'incantesimo. Inoltre, se il canalizzatore di reliquie ottiene l'incantesimo di oggetto di apport, può usarlo per ricevere le sue reliquie senza gettarle su di loro in anticipo nello stesso modo. La portata a cui il canalizzatore di reliquie può apport le sue reliquie (sia con questa abilità che con l'incantesimo) aumenta di 5 metri aggiuntivi.",
+            "sourceDescription": "A relic channeler can call one of her relics to her once per day as though she had cast apport object on it and was mentally completing the spell. Furthermore, if the relic channeler gains the apport object spell, she can use it to receive her relics without casting it on them in advance in the same way. The range at which the relic channeler can apport her relics (both with this ability and the spell) increases by an additional 5 feet for every 2 levels she possesses beyond 5th.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              }
+            ]
+          },
+          {
+            "name": "Specialità di connessione (Mag)",
+            "sourceName": "Connection Specialty (Sp)",
+            "description": "Un canalizzatore di reliquie acquisisce un canale di connessione e può utilizzare tale capacità come mezzo normale, nonostante non possieda un canale di localizzazione. Richiede familiarità per utilizzare questa capacità, anche se si trova in un luogo appropriato.",
+            "sourceDescription": "A relic channeler gains connection channel and can use that ability as a normal medium, despite not possessing location channel. She requires familiarity to use this ability, even if she is in an appropriate location.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Rianimato Medio",
+        "sourceName": "Reanimated Medium",
+        "description": "A volte un'anima defunta destinata alla leggenda ottiene una seconda possibilità di vita possedendo il proprio corpo rianimato.",
+        "sourceDescription": "Sometimes a departed soul destined for legend gains a second chance at life by possessing his own revived body.",
+        "id": "reanimated_medium",
+        "sources": [
+          "Occult Adventures"
+        ],
+        "features": [
+          {
+            "name": "Canale Self (Sop)",
+            "sourceName": "Channel Self (Su)",
+            "description": "Un medium rianimato è essenzialmente uno spirito senza corpo che usa l'influenza per possedere il proprio corpo senza spirito. \"Il medium rianimato\" si riferisce a questo spirito. A differenza di un medium normale, un medium rianimato diventa più potente più influenza ha sul suo corpo.\n\nOgni giorno, il mezzo rianimato può eseguire una seduta in un luogo come normale per concentrarsi su una delle sue potenziali leggende future. Incanala quel potenziale leggendario il più fortemente possibile nel suo corpo. Lo spirito guadagna 3 punti di influenza sul suo corpo, per un massimo di 6 punti. Poiché è il suo stesso punto di forza, non perde il controllo su 5 o più punti di influenza, anche se soffre ancora la penalità di influenza della leggenda come normale a 3 o più punti. Il corpo di un medium rianimato che raggiunge 0 punti di influenza entra in un coma mortale ed è indifeso per 24 ore, dopo di che il medium rianimato ritorna a 1 punto di influenza se il corpo è ancora vivo, ma non può eseguire una seduta spiritica per altre 24 ore.\n\nUn personaggio che seleziona l'archetipo mediale rianimato dopo il 1° livello può farlo solo dopo la morte; a discrezione del GM, un personaggio morto di un'altra classe con un corpo intatto che ha guadagnato abbastanza punti esperienza per salire di livello può prendere un livello mediano e ottenere l'archetipo mediale rianimato, e un mezzo morto potrebbe essere in grado di ottenere questo archetipo. In ogni caso, essere rianimato dal guadagnare il rianimato media non conferisce alcun altro livello negativo.",
+            "sourceDescription": "A reanimated medium is essentially a bodiless spirit using influence to possess his own spiritless body. \"The reanimated medium\" refers to this spirit. Unlike a normal medium, a reanimated medium becomes more powerful the more influence it has over its body.\n\nEach day, the reanimated medium can perform a seance at a location as normal to focus on one of his potential future legends. He channels that legendary potential as strongly as possible into his body. The spirit gains 3 points of influence over his body, to a maximum of 6 points. Since he is his own possessing spirit, he doesn't lose control at 5 or more points of influence, though he still suffers the legend's influence penalty as normal at 3 or more points of influence. All effects and abilities that normally increase or decrease influence (such as spirit surge and spirit powers) have the opposite effect on a reanimated medium (for instance, propitiation increases influence by 1 point and spirit surge reduces influence by 1 point); this does not apply to the new abilities from the reanimated medium archetype. A reanimated medium can't choose to channel a weaker spirit to avoid losing influence from using spirit surge. The body of a reanimated medium who reaches 0 points of influence enters a deathlike coma and is helpless for 24 hours, after which the reanimated medium reverts to 1 point of influence if the body is still alive, but can't perform a seance for another 24 hours.\n\nA character who selects the reanimated medium archetype after 1st level can do so only after dying; at the GM's discretion, a dead character of another class with an intact body who has earned enough experience points to level up can take a level in medium and gain the reanimated medium archetype, and a dead medium might be able to gain this archetype. In any case, being revived from gaining the reanimated medium archetype does not impart any negative levels or other ill effects.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Niente è tabù (Str)",
+            "sourceName": "Nothing Is Taboo (Ex)",
+            "description": "Un medium rianimato non ottiene la privilegio di classe tabù.",
+            "sourceDescription": "A reanimated medium doesn't gain the taboo class feature.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Facilità di passaggio (Sop)",
+            "sourceName": "Ease Passage (Su)",
+            "description": "Finché il corpo di un medium rianimato è intatto, è facile per lui tornare ad esso. Prende solo 1 livello negativo invece di 2 da risuscitato morto.",
+            "sourceDescription": "As long as a reanimated medium's body is intact, it's easy for him to return to it. He takes only 1 negative level instead of 2 from raise dead.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              }
+            ]
+          },
+          {
+            "name": "Spirito di Lingering (Sop)",
+            "sourceName": "Lingering Spirit (Su)",
+            "description": "Lo spirito di un medium rianimato si ferma fino a 1 round dopo la morte prima di partire se il medium spende 1 punto di influenza. Se il medium rianimato muore di danno da punto di attacco, la guarigione funziona sul suo corpo durante il round intermedio e può riportarlo in vita. Una volta che lo spirito si allontana, l'incantesimo del respiro della vita continua a lavorare per 1 round aggiuntivo, anche se il medium rianimato è morto da più di 1 round.",
+            "sourceDescription": "A reanimated medium's spirit lingers for up to 1 round after death before departing if the medium spends 1 point of influence. If the reanimated medium died of hit point damage, healing works on his body during the intervening round and can bring him back to life. Once the spirit departs, the breath of life spell continues to work for 1 additional round, even though the reanimated medium has been dead for more than 1 round.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              }
+            ]
+          },
+          {
+            "name": "Il ritorno di Spirit Warding (Sop)",
+            "sourceName": "Spirit Warding (Su)",
+            "description": "Il medium rianimato può allontanarsi dagli altri spiriti e dalla chiamata della tomba.\n\nGuadagna un bonus di +4 sui tiri salvezza contro il possesso, gli effetti della morte e l'energia negativa. Questo si accumula con il bonus per resistere al possesso che i media guadagnano dall'influenza elevata.\n\nLivello 18: diventa immune al possesso, agli effetti della morte e all’energia negativa.",
+            "sourceDescription": "The reanimated medium can ward himself from other spirits and the grave's call.\n\nHe gains a +4 bonus on saving throws against possession, death effects, and negative energy. This stacks with the bonus to resist possession that mediums gain from having high influence.\n\nLevel 18: He becomes immune to possession, death effects, and negative energy.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "spacious soul",
+                "name": "Anima spaziosa",
+                "featureId": "spacious-soul-su"
+              }
+            ]
+          },
+          {
+            "name": "Leggenda vivente (Sop)",
+            "sourceName": "Living Legend (Su)",
+            "description": "Il mezzo rianimato raggiunge il potenziale leggendario da cui ha preso in prestito tanto tempo fa e diventa un'incarnazione vivente della sua leggenda. Ogni alleato nella presenza del mezzo rianimato può eseguire una seduta per incanalare il mezzo rianimato (la seduta può durare 1 ora ed è soggetta alle altre regole per la seduta di un mezzo). Ogni alleato può vedere questo solo una volta al giorno. Alla fine della seduta, il rianimato può esercitare una tale influenza se il mezzo rianimato può scegliere la sua influenza.",
+            "sourceDescription": "The reanimated medium reaches the legendary potential from which he borrowed so long ago and becomes a living embodiment of his legend. Any ally in the reanimated medium's presence can perform a seance to channel the reanimated medium (the seance takes 1 hour and is subject to the other rules for a medium's seance). Each ally can do this only once per day. At the end of the seance, the reanimated medium can choose to reduce his influence by 1 point. If the reanimated medium does so, some of his spirit seeps into that ally, which can then spend that 1 point of influence to use any of the reanimated medium's abilities that decrease influence.",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Astral beacon",
+                "name": "Faro astrale",
+                "featureId": "astral-beacon-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Incanalatore di spiriti rivethun",
+        "sourceName": "Rivethun Spirit Channeler",
+        "description": "I canalizzatori spirituali di Rivethun sono medium che praticano l'antica filosofia nanistica del rivethun, che insegna che il potere risiede nella connessione tra corpi fisici e anime immateriali. La maggior parte dei canalizzatori di spirito di rivethun sono nani aderenti a questa antica filosofia, ma i medium di altre razze sono accettati con uguale fervore, poiché gli insegnamenti di rivethun affermano che la discordia e l'erità sono il modo più sicuro per aprire i propri sensi al mondo spirituale.",
+        "sourceDescription": "Rivethun spirit channelers are mediums who practice the ancient dwarven philosophy of the rivethun, which teaches that power lies in the connection between physical bodies and immaterial souls. Most rivethun spirit channelers are dwarven adherents of this ancient philosophy, but mediums of other races are accepted with equal fervor, for the rivethun teachings state that discord and heterogeneousness are the most surefire way to open one's senses to the spiritual world. Rivethun spirit channelers act as ambassadors and negotiators between the denizens of the natural and supernatural worlds.",
+        "id": "rivethun_spirit_channeler",
+        "sources": [
+          "Haunted Heroes Handbook"
+        ],
+        "features": [
+          {
+            "name": "Invocazione spirituale (Sop)",
+            "sourceName": "Spiritual Invocation (Su)",
+            "description": "Piuttosto che incanalare la leggenda di un singolo spirito per 24 ore, un canalizzatore di spiriti rivettati può invitare uno spirito locale vicino nel suo corpo per 24 ore. Questo funziona esattamente come la capacità di danza spirituale dello spirito archetipo medio danzatore, tranne il canalizzatore di spiriti rivettati non ha bisogno di trovare un luogo appropriato per incanalare i suoi spiriti poiché invita gli spiriti vicini nel suo corpo invece di incanalare una leggenda.",
+            "sourceDescription": "Rather than channel the legend of a single spirit for 24 hours, a rivethun spirit channeler can invite a nearby local spirit into her body for 24 hours. This functions exactly like the spirit dance ability of the spirit dancer medium archetype, except the rivethun spirit channeler doesn't need to find an appropriate location to channel her spirits since she invites nearby spirits into her body instead of channeling a legend.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Spirit bonus",
+                "name": "Bonus dello spirito",
+                "featureId": "spirit-bonus-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "spirit surge",
+                "name": "Impeto dello spirito",
+                "featureId": "spirit-surge-su"
+              }
+            ]
+          },
+          {
+            "name": "Testo dall'abilità Spirit Dancer",
+            "sourceName": "Text from the Spirit Dancer ability",
+            "description": "Ogni giorno, durante la sua seduta spiritica, un danzatore spirituale fa tutte le sue scelte di potere spirituale come se stesse canalizzando uno spirito di ciascuna delle sei leggende. Non può scegliere di canalizzare uno spirito più debole per ridurre la sua influenza da un'ondata spiritica. Non sempre possiede il beneficio della seduta spiritica, il bonus spiritico, i poteri spirituali o l'abilità di un'ondata spiritica da uno qualsiasi di questi sei spiriti.\n\nInvece, può entrare in una danza spirituale come azione gratuita per ottenere le abilità di cui sopra da uno dei sei spiriti che ha preparato durante la sua seduta spiritica per tutta la durata della sua danza spirituale. Può ballare spirito per un numero totale di giri al giorno pari al suo modificatore Carisma + il doppio del suo livello medio; questi giri non devono essere consecutivi.\n\nDopo la fine della sua danza spirituale, il ballerino spirituale subisce una penalità di -2 sui tiri per colpire, sui tiri salvezza e sulle prove di abilità per 1 minuto e non può entrare in una danza spirituale di nuovo durante quel periodo. Inoltre non può entrare in una danza spirituale mentre è scosso, spaventato o preso dal panico.\n\nCombina tutte le influenze subite durante le danze spiritiche in una singola piscina. A 3 punti di influenza o superiore, subisce una penalità di -2 sulle prove di iniziativa anche quando non è in una danza spiritica, e a 5 punti di influenza o superiore, il suo spirito attuale prende il controllo come farebbe per un normale mezzo (questo controllo non è limitato da giri di danza spiritica). Un ballerino spirituale può accettare 1 punto di influenza per recuperare 4 giri di danza spiritica, fino al suo normale massimo quotidiano.\n\nUn danzatore spirituale continua a seguire gli usi quotidiani delle abilità di ciascuno dei suoi spiriti anche quando non è in una danza spirituale. Un danzatore spirituale con la suprema abilità spirituale può usare una sola abilità una volta al giorno dal potere spirituale supremo ogni giorno; non può usare il potere spirituale supremo di qualsiasi altro spirito una volta al giorno fino a dopo la sua prossima seduta spiritica.",
+            "sourceDescription": "Each day during his seance, a spirit dancer makes all his spirit power choices as if he were channeling one spirit of each of the six legends. He can't choose to channel a weaker spirit to reduce his influence from spirit surge. He does not always possess the seance boon, spirit bonus, spirit powers, or spirit surge ability from any of these six spirits.\n\nInstead, he can enter a spirit dance as a free action to gain the aforementioned abilities from one of the six spirits he prepared during his seance for the duration of his spirit dance. He can spirit dance for a total number of rounds per day equal to his Charisma modifier + double his medium level; these rounds don't need to be consecutive.\n\nAfter his spirit dance ends, the spirit dancer takes a -2 penalty on attack rolls, saving throws, and skill checks for 1 minute and can't enter a spirit dance again during that time. He also can't enter a spirit dance while shaken, frightened, or panicked.\n\nHe combines all influence incurred during spirit dances into a single pool. At 3 points of influence or higher, he takes a -2 penalty on initiative checks even when he's not in a spirit dance, and at 5 points of influence or higher, his current spirit takes control as it would for a normal medium (this control is not limited by rounds of spirit dance). A spirit dancer can accept 1 point of influence to recover 4 rounds of spirit dance, up to his normal daily maximum.\n\nA spirit dancer continues to track daily uses of abilities from each of his spirits even while he is not in a spirit dance. A spirit dancer with the supreme spirit power ability can use only one once-per-day ability from the supreme spirit power each day; he can't use any other spirit's once-per-day supreme spirit power until after his next seance.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Mente e anima (Str)",
+            "sourceName": "Mind and Soul (Ex)",
+            "description": "Un canalizzatore di spiriti di rivettatura sceglie se usare il suo punteggio Saggezza o Carisma per determinare gli effetti delle sue abilità di classe media (comprese le abilità di questo archetipo). Questo include (ma non è limitato a) il punteggio minimo di abilità necessario per imparare o lanciare un incantesimo medio, il salvataggio CD dei suoi incantesimi medi, il numero di incantesimi bonus (se presenti) che riceve per avere un punteggio di abilità elevato, il numero di volte al giorno che può usare.\n\nRispetto a un medium normale, un canalizzatore di spiriti di rivettatura conosce un incantesimo in meno di ogni livello di magia che può lanciare.",
+            "sourceDescription": "A rivethun spirit channeler chooses whether she uses her Wisdom or Charisma score to determine the effects of her medium class abilities (including this archetype's abilities). This includes (but is not limited to) the minimum ability score needed to learn or cast a medium spell, the save DC of her medium spells, the number of bonus spells (if any) she receives for having a high ability score, the number of times per day she can use her medium abilities, and the effects of her spirit's abilities. This choice is made at 1st level, and once made, it can't be changed.\n\nCompared to a regular medium, a rivethun spirit channeler knows one fewer spell of each spell level that she can cast.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spellcasting",
+                "name": "Incantesimi",
+                "featureId": "spellcasting"
+              }
+            ]
+          },
+          {
+            "name": "Il mio amico (Str)",
+            "sourceName": "Spiritual Parley (Ex)",
+            "description": "Un canalizzatore di spiriti di rivettatura aggiunge 1/2 il suo livello medio alle prove di Diplomazia tentati contro fey, elementali, estranei (eccetto gli estranei nativi) e creature non morte, così come alle prove di Diplomazia tentati come parte dell'abilità di condizione di wrangle (vedi sotto).",
+            "sourceDescription": "A rivethun spirit channeler adds 1/2 her medium level to Diplomacy checks attempted against fey, elementals, outsiders (except native outsiders), and undead creatures, as well as on Diplomacy checks attempted as part of the wrangle condition ability (see below).",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Taboo",
+                "name": "Tabù",
+                "featureId": "taboo-ex"
+              }
+            ]
+          },
+          {
+            "name": "Testo dall'abilità animista",
+            "sourceName": "Text from the Animist ability",
+            "description": "Livello 5: L'animista può usare questa capacità per esorcizzare condizioni minori senza dover tentare una prova di Diplomazia.\n\nLivello 9: può spedire le condizioni importanti senza un rotolo.\n\nLivello 13: può rimuovere condizioni gravi senza rotolare.\n\nLivello 17: può inviare automaticamente condizioni terribili.\n\nAnche se non ha bisogno di rotolare, la rimozione di una condizione richiede ancora un uso di questa capacità per condizione.\n\nL'animista interagisce direttamente con gli spiriti non salutari dei mali che disturbano lui o il suo popolo. Per l'animista, le condizioni negative si manifestano come spiriti antropomorfi o sono causate da tali spiriti (visitati sulla creatura da cattiva magia). In entrambi i casi, l'animista può tentare di persuadere lo spirito a lasciare la sua vittima da solo, eseguendo così una guarigione miracolosa. Man mano che l'animista cresce in potere, può semplicemente informare questi spiriti incomidi.\n\nL'animista può tentare una prova di Diplomazia per persuadere lo spirito della condizione a lasciare. Le condizioni che l'animista può influenzare sono classificate da minore a terribile, con ogni categoria che ha una Diplomazia CD (vedi sotto). L'animista non può prendere 10 o 20 al controllo o ricevere aiuto da qualsiasi creatura tranne un altro sciamano. Fallimento di 5 o meno mezzi lo spirito della condizione è disposto a lasciare il bersaglio e trasferire all'animista solo per il resto della condizione.\n\n- Condizioni minori (CD 15): Faticato, scosso e disgustato.\n\n- Condizioni principali (CD 20): stordito e stordito.\n\n- Condizioni gravi (CD 25): Esausto, spaventato e nauseato.\n\n- Condizioni disperate (CD 30): accecanti, sordi, paralizzati e storditi.\n\nL'animista può usare questa capacità un numero di volte al giorno pari alla metà del suo livello sciamano + il suo modificatore di Saggezza. L'uso di questa capacità è un'azione standard che non richiede alcun contatto o linguaggio condiviso con il bersaglio, ma si basa su componenti udibili e il bersaglio deve essere entro 30 piedi. Se un bersaglio è afflitto da più condizioni, l'animista bersaglia una condizione alla volta (di sua scelta). L'animista non può usare questa capacità su se stesso.",
+            "sourceDescription": "Level 5: The animist can use this ability to exorcise minor conditions without needing to attempt a Diplomacy check.\n\nLevel 9: He can dispatch major conditions without a roll.\n\nLevel 13: He can remove severe conditions without rolling.\n\nLevel 17: He can dispatch dire conditions automatically.\n\nEven if he doesn't need to roll, removing a condition still requires one use of this ability per condition.\n\nThe animist interacts directly with unwholesome spirits of the ills that trouble him or his people. To the animist, negative conditions manifest as anthropomorphic spirits or are caused by such spirits (visited upon the creature by bad magic). Either way, the animist can attempt to persuade the spirit to leave its victim alone, thus performing a miraculous healing. As the animist grows in power, he can simply inform these spirits that they are unwelcome and command them to depart.\n\nThe animist can attempt a Diplomacy check to persuade the condition's spirit to leave. Conditions the animist can affect are ranked from minor to dire, with each category having an accompanying Diplomacy DC (see below). The animist cannot take 10 or 20 on the check or receive aid from any creature except another shaman. Failure by 5 or less means the condition spirit is willing to leave the target and transfer to the animist for the rest of the duration or until cured; this happens only if the animist is willing. Failure by 10 or more means that not only is the target inflicted with the condition, but the animist is as well (whether or not he is willing) for the remaining duration or until cured.\n\n- Minor Conditions (DC 15): Fatigued, shaken, and sickened.\n\n- Major Conditions (DC 20): Dazed and staggered.\n\n- Severe Conditions (DC 25): Exhausted, frightened, and nauseated.\n\n- Dire Conditions (DC 30): Blinded, deafened, paralyzed, and stunned.\n\nThe animist can use this ability a number of times per day equal to half his shaman level + his Wisdom modifier. Using this ability is a standard action that requires no contact or shared language with the target, but it relies on audible components and the target must be within 30 feet. If a target is afflicted with multiple conditions, the animist targets one condition at a time (of her choosing). The animist cannot use this ability on himself.",
+            "level": 2,
+            "relations": []
+          },
+          {
+            "name": "Condizione della Wrangle (Sop)",
+            "sourceName": "Wrangle Condition (Su)",
+            "description": "Un canalizzatore di spiriti di rivettatura può interagire direttamente con gli spiriti malsani dei mali che disturbano i suoi alleati. Questo funziona come l'abilità dello sciamano animista di condizioni di wrangle.",
+            "sourceDescription": "A rivethun spirit channeler can interact directly with unwholesome spirits of the ills that trouble her or her allies. This functions like the animist shaman's wrangle condition ability.",
+            "level": 3,
+            "relations": []
+          },
+          {
+            "name": "Incanalare infestazioni",
+            "sourceName": "Haunt Channeler",
+            "description": "Un canalizzatore spirito rivettato riceve questa capacità al 7° livello invece che al 3° livello.",
+            "sourceDescription": "A rivethun spirit channeler receives this ability at 7th level instead of at 3rd level.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Spirito Danzatore",
+        "sourceName": "Spirit Dancer",
+        "description": "Un ballerino spirituale mette in scena una danza esuberante agli spiriti, accettando molti ruoli nella danza mutevole e cambiando rapidamente i partner di danza.",
+        "sourceDescription": "A spirit dancer enacts an exuberant dance to the spirits, accepting many roles in the shifting dance and changing dance partners quickly.",
+        "id": "spirit_dancer",
+        "sources": [
+          "Occult Adventures"
+        ],
+        "features": [
+          {
+            "name": "Il mio amico (Sop)",
+            "sourceName": "Spirit Dance (Su)",
+            "description": "Ogni giorno, durante la sua seduta spiritica, un danzatore spirituale fa tutte le sue scelte di potere spirituale come se stesse canalizzando uno spirito di ciascuna delle sei leggende. Non può scegliere di canalizzare uno spirito più debole per ridurre la sua influenza da un'ondata spiritica. Non sempre possiede il beneficio della seduta spiritica, il bonus spiritico, i poteri spirituali o l'abilità di un'ondata spiritica da uno qualsiasi di questi sei spiriti.\n\nInvece, può entrare in una danza spirituale come azione gratuita per ottenere le abilità di cui sopra da uno dei sei spiriti che ha preparato durante la sua seduta spiritica per tutta la durata della sua danza spirituale. Può ballare spirito per un numero totale di giri al giorno pari al suo modificatore Carisma + il doppio del suo livello medio; questi giri non devono essere consecutivi.\n\nDopo la fine della sua danza spirituale, il ballerino spirituale subisce una penalità di -2 sui tiri per colpire, sui tiri salvezza e sulle prove di abilità per 1 minuto e non può entrare in una danza spirituale di nuovo durante quel periodo. Inoltre non può entrare in una danza spirituale mentre è scosso, spaventato o preso dal panico.\n\nCombina tutte le influenze subite durante le danze spiritiche in una singola piscina. A 3 punti di influenza o superiore, subisce una penalità di -2 sulle prove di iniziativa anche quando non è in una danza spiritica, e a 5 punti di influenza o superiore, il suo spirito attuale prende il controllo come farebbe per un normale mezzo (questo controllo non è limitato da giri di danza spiritica). Un ballerino spirituale può accettare 1 punto di influenza per recuperare 4 giri di danza spiritica, fino al suo normale massimo quotidiano.\n\nUn danzatore spirituale continua a seguire gli usi quotidiani delle abilità di ciascuno dei suoi spiriti anche quando non è in una danza spirituale. Un danzatore spirituale con la suprema abilità spirituale può usare una sola abilità una volta al giorno dal potere spirituale supremo ogni giorno; non può usare il potere spirituale supremo di qualsiasi altro spirito una volta al giorno fino a dopo la sua prossima seduta spiritica.",
+            "sourceDescription": "Each day during his seance, a spirit dancer makes all his spirit power choices as if he were channeling one spirit of each of the six legends. He can't choose to channel a weaker spirit to reduce his influence from spirit surge. He does not always possess the seance boon, spirit bonus, spirit powers, or spirit surge ability from any of these six spirits.\n\nInstead, he can enter a spirit dance as a free action to gain the aforementioned abilities from one of the six spirits he prepared during his seance for the duration of his spirit dance. He can spirit dance for a total number of rounds per day equal to his Charisma modifier + double his medium level; these rounds don't need to be consecutive.\n\nAfter his spirit dance ends, the spirit dancer takes a -2 penalty on attack rolls, saving throws, and skill checks for 1 minute and can't enter a spirit dance again during that time. He also can't enter a spirit dance while shaken, frightened, or panicked.\n\nHe combines all influence incurred during spirit dances into a single pool. At 3 points of influence or higher, he takes a -2 penalty on initiative checks even when he's not in a spirit dance, and at 5 points of influence or higher, his current spirit takes control as it would for a normal medium (this control is not limited by rounds of spirit dance). A spirit dancer can accept 1 point of influence to recover 4 rounds of spirit dance, up to his normal daily maximum.\n\nA spirit dancer continues to track daily uses of abilities from each of his spirits even while he is not in a spirit dance. A spirit dancer with the supreme spirit power ability can use only one once-per-day ability from the supreme spirit power each day; he can't use any other spirit's once-per-day supreme spirit power until after his next seance.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Spirit bonus",
+                "name": "Bonus dello spirito",
+                "featureId": "spirit-bonus-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "spirit surge",
+                "name": "Impeto dello spirito",
+                "featureId": "spirit-surge-su"
+              }
+            ]
+          },
+          {
+            "name": "Niente è tabù (Str)",
+            "sourceName": "Nothing Is Taboo (Ex)",
+            "description": "Un ballerino spirituale non ottiene la privilegio di classe tabù.",
+            "sourceDescription": "A spirit dancer doesn't gain the taboo class feature.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Spirit Aura (Sop)",
+            "sourceName": "Spirit Aura (Su)",
+            "description": "Le forme di tessitura di un ballerino spirituale creano un'aura che concede il suo attuale vantaggio di seance a tutti gli alleati entro 30 piedi.\n\nQuando concede una manna per la sega che richiede una decisione, ogni alleato prende la decisione appropriata la prima volta che quell'alleato riceve l'aura di quello spirito ogni giorno. Quella decisione rimane in vigore se l'alleato è influenzato dall'aura di quello spirito di nuovo più tardi quel giorno.",
+            "sourceDescription": "A spirit dancer's weaving forms create an aura that grants his current seance boon to all allies within 30 feet.\n\nWhen he grants a seance boon that requires a decision, each ally makes the appropriate decision the first time that ally receives that spirit's aura each day. That decision remains in effect if the ally is affected by that spirit's aura again later that day.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Shared seance",
+                "name": "Seduta condivisa",
+                "featureId": "shared-seance-su"
+              }
+            ]
+          },
+          {
+            "name": "Spirit Troika (Sop)",
+            "sourceName": "Spirit Troika (Su)",
+            "description": "Quando si usa la danza dello spirito, può scegliere di trascorrere 3 giri di danza spirituale per ogni round per accedere alle abilità di uno dei sei spiriti che ha preparato durante la sua seduta spiritica per 1 round.",
+            "sourceDescription": "A spirit dancer learns to dance with two partners. When using spirit dance, he can choose to spend 3 rounds of spirit dance each round to gain access to the abilities of any two of the six spirits he prepared during his seance for 1 round.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Trance of three",
+                "name": "Trance dei tre",
+                "featureId": "trance-of-three-su"
+              }
+            ]
+          },
+          {
+            "name": "Attacca (Sop)",
+            "sourceName": "Attacca (Su)",
+            "description": "Un danzatore spirituale impara a muoversi rapidamente nel movimento successivo della sua danza. Non subisce più penalità dopo la fine della sua danza spirituale e può entrare immediatamente in un'altra danza spirituale.",
+            "sourceDescription": "A spirit dancer learns how to shift rapidly into the next movement of his dance. He no longer takes a penalty after his spirit dance ends and can enter another spirit dance immediately.",
+            "level": 18,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Spacious soul",
+                "name": "Anima spaziosa",
+                "featureId": "spacious-soul-su"
+              }
+            ]
+          },
+          {
+            "name": "Danza delle forme infinite (Sop)",
+            "sourceName": "Dance of Infinite Forms (Su)",
+            "description": "Un danzatore spirituale ha perfezionato la sua danza. Ora può usare ciascuna delle sue abilità spirituali supreme una volta al giorno, invece di una sola abilità. Può usare la sua troika spirituale spendendo 2 giri di danza spirituale invece di 3. Infine, può entrare in una danza spirituale con tutti e sei i suoi spiriti preparati contemporaneamente spendendo 4 giri di danza spirituale ogni round.",
+            "sourceDescription": "A spirit dancer has perfected his dance. He can now use each of his supreme spirit powers' once-per-day abilities one time each day, instead of just one ability. He can use his spirit troika by spending 2 rounds of spirit dance instead of 3. Finally, he can enter a spirit dance with all six of his prepared spirits at once by spending 4 rounds of spirit dance each round.",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Astral beacon",
+                "name": "Faro astrale",
+                "featureId": "astral-beacon-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Spirito mangiatore",
+        "sourceName": "Spirit Eater",
+        "description": "Shenmen è una nazione infestata da fantasmi intrappolata all'ombra dei monti Gossamer e tenuta sotto il giogo delle streghe jorogumo. I medium di Shenmen affrontano la brazen yokai che ha fame di vivi, e questi medium hanno imparato a divorarli invece. Guardiani delle loro comunità, i mangiatori di spiriti assorbono i morti per incanalare il loro potere e servono come una linea di difesa contro ogni sorta di yokai incorporei.",
+        "sourceDescription": "Shenmen is a ghost-haunted nation trapped in the shadow of the Gossamer Mountains and held beneath the yoke of jorogumo witches. The mediums of Shenmen face brazen yokai that hunger for the living, and these mediums have learned to devour them instead. Guardians of their communities, spirit eaters absorb the dead to channel their power and serve as a line of defense against all manner of incorporeal yokai.",
+        "id": "spirit_eater",
+        "sources": [
+          "Heroes of Golarion"
+        ],
+        "features": [
+          {
+            "name": "Scioperi ectoplasmatici (Sop)",
+            "sourceName": "Ectoplasmic Strikes (Su)",
+            "description": "Un medium mangia-spiriti tratta i suoi attacchi come se avessero la proprietà dell'arma del tocco fantasma.",
+            "sourceDescription": "A spirit eater medium treats his attacks as if they had the ghost touch weapon property.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              }
+            ]
+          },
+          {
+            "name": "Consumare Spirito (Sop)",
+            "sourceName": "Consume Spirit (Su)",
+            "description": "Un mangiatore di spiriti può tentare di consumare una creatura incorporea e di ospitarla nel suo corpo. Se riduce una creatura incorporea a 0 punti ferita o meno, può invece lasciare la creatura a 1 punto ferita e consumare la creatura come azione immediata. Una creatura consumata è contenuta nel corpo del mangiatore di spiriti e gli concede un bonus +1 su tiri per colpire, tiri salvezza o prove di abilità, scelti dal mangiatore di spirito e un numero di punti ferita temporanei.\n\nUn corpo di un mangiatore di spirito può contenere un numero di creature pari al suo bonus spirituale. Se tenta di consumare un'altra creatura dopo questo punto, rilascia la creatura che è stata contenuta nel suo corpo più a lungo. Può rilasciare una creatura consumata come azione gratuita. Una creatura consumata tenta di fuggire dopo 24 ore. Il mangiatore di spirito può tentare di mantenere una creatura consumata nel suo corpo tentando un tiro salvezza sulla Volontà (CD = 10 + metà del numero di spiriti che ha consumato, se il suo corpo è rimasto in grado di punti di punti di punti di punto di successo se il giocatore di spirito è rimasto in più).",
+            "sourceDescription": "A spirit eater can attempt to consume an incorporeal creature and house it within his body. If he reduces an incorporeal creature to 0 hit points or fewer, he can instead leave the creature at 1 hit point and consume the creature as an immediate action. A consumed creature is contained in the spirit eater's body and grants him a +1 bonus on either attack rolls, saving throws, or skill checks, chosen by the spirit eater, and a number of temporary hit points equal to the consumed creature's Hit Dice.\n\nA spirit eater's body can hold a number of creatures equal to his spirit bonus. If he attempts to consume another creature after this point, he releases the creature that has been contained in his body longest. He can release a consumed creature as a free action. A consumed creature attempts to escape after 24 hours. The spirit eater can attempt to keep a consumed creature in his body by attempting a Will save (DC = 10 + half the spirit eater's level + twice the number of the creatures he has contained in his body). If he succeeds, the consumed creatures remain, but they grant the spirit eater's channeled spirit 1 point of influence over him. A released creature is destroyed as if it were reduced to 0 hit points and can reconstitute again later, if able.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sognatore delle tempeste",
+        "sourceName": "Storm Dreamer",
+        "description": "I sognatori di tempeste servono i Kindler di tempesta comunicando con i loro predecessori mistici. Servono come consulenti spirituali per l'organizzazione e sono apprezzati per la tradizione e la saggezza che ottengono durante le loro trance. Durante una tale trance, un singolo sognatore di tempesta può facilmente proteggere e difendere un tempio - o almeno, fornire display difensivi adeguatamente minacciosi.\n\nI medium che diventano sognatori di tempeste scelgono normalmente i loro spiriti, ma gli spiriti con cui si legano sono resti soprannaturali dei primi Tempesta Kindlers - quegli esploratori spericolati che hanno stabilito la tradizione ma hanno ceduto alla propria arroganza e sono stati consumati dall'Occhio di Abendego.\n\nAlcuni sognatori di tempesta diventano incapaci di mantenere la propria personalità e valori, e di trasformarsi in forze imprevedibili della natura. I sognatori di tempesta si riferiscono a questa condizione come \"tempesta\" e vedere questi fratelli e sorelle persi con un mix di pietà e orrore. I tormentati non mantengono legami con i Kindlers Tempesta, e in molti casi la loro partenza dall'organizzazione è violenta e distruttiva. Non sono visti come eretici di Gozreh come i loro stessi sogni distanti. la \"mente addormentata\" dell'Occhio di Abendego, mentre altri teorizzano che le anime dei medium semplicemente si siano allontanate e sostituite con alcuni dei frammenti semi-matti con cui i sognatori parlano in trance. La verità, qualunque essa sia, potrebbe non essere mai pienamente compresa.",
+        "sourceDescription": "Storm dreamers serve the Storm Kindlers by communing with their mystical predecessors. They serve as spiritual advisors for the organization, and are valued for the lore and wisdom they gain during their trances. During such a trance, a single storm dreamer can easily protect and defend a temple - or at the very least, provide suitably threatening defensive displays.\n\nMediums who become storm dreamers select their spirits normally, but the spirits with which they bond are supernatural remnants of the first Storm Kindlers - those reckless explorers who established the tradition but succumbed to their own arrogance and were consumed by the Eye of Abendego.\n\nSome storm dreamers, though, become incapable of retaining their own personality and values, and transform into unpredictable forces of nature. Storm dreamers refer to this condition as being \"stormcursed\" and view these lost brothers and sisters with a mix of pity and horror. The stormcursed do not maintain ties with the Storm Kindlers, and in many cases their departure from the organization is violent and destructive. They are not viewed as heretics of Gozreh by the Storm Kindlers, but neither are they sought after as allies. They are typically treated as dangerous and unpredictable agents of the storm and allowed to dwell in relative peace in the remote locations where the stormcursed dreamers choose to dwell in. The exact cause of this condition is hotly debated among the storm dreamers themselves, for it seems to afflict their members almost randomly. Some believe these storm dreamers brushed too close to the \"slumbering mind\" of the Eye of Abendego, while others theorize that the mediums' souls simply got pulled away and replaced with some of the half-mad fragments the dreamers speak to in trance. The truth, whatever it is, may never be fully understood.",
+        "id": "storm_dreamer",
+        "sources": [
+          "Adventurer's Guide"
+        ],
+        "features": [
+          {
+            "name": "Dominio di Gozreh (Sop)",
+            "sourceName": "Gozreh's Domain (Su)",
+            "description": "Tutti i sognatori di tempeste sono profondamente religiosi e selezionano uno dei domini concessi da Gozreh: Aria, Animale, Pianta, Acqua o Meteo. Il sognatore di tempeste ottiene il primo livello di potere concesso dal suo dominio scelto, ma non guadagna mai il secondo potere a livello superiore. Nel determinare l'effetto del potere concesso, il livello chierico effettivo del sognatore di tempesta è uguale al suo livello di sognatore di tempesta.\n\nGli incantesimi bonus di primo e sesto livello di questo dominio vengono aggiunti alla sua lista di incantesimi. Nonostante la sua fede, questi incantesimi vengono lanciati normalmente, come incantesimi psichici, dal mezzo.",
+            "sourceDescription": "All storm dreamers are deeply religious and select one of the domains granted by Gozreh: Air, Animal, Plant, Water, or Weather. The storm dreamer gains the 1st-level granted power from her chosen domain, but never gains the second power at higher level. When determining the effect of the granted power, the storm dreamer's effective cleric level is equal to her storm dreamer level.\n\nThe 1st- through 6th-level bonus spells from this domain are added to her spell list. Despite her faith, these spells are cast normally, as psychic spells, by the medium.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Spirit surge",
+                "name": "Impeto dello spirito",
+                "featureId": "spirit-surge-su"
+              }
+            ]
+          },
+          {
+            "name": "Trance di tempesta (Sop)",
+            "sourceName": "Storm Trance (Su)",
+            "description": "Un sognatore di tempesta può entrare in una trance meditativa durante la quale fonde la sua mente all'occhio di Abendego, diventando mentalmente uno con la grande tempesta. Entrare nella trance è un'azione a tutto tondo che non provoca attacchi di opportunità, ma una volta in una trance tempesta consecutiva, il sognatore di tempesta può mantenere la trance come azione gratuita per un numero di minuti al giorno pari al suo livello di classe sognatore di tempesta + il suo charisma non ha bisogno di minuti.\n\nMentre è in trance, il sognatore della tempesta ottiene resistenza energetica 5 contro il freddo e l'elettricità, tratta il vento come un passo meno grave e guadagna un bonus pari al suo modificatore di Carisma su tutti i tiri salvezza contro gli effetti del vento, incantesimi con i descrittori di aria o elettricità ed effetti che infliggono danni all'elettricità.",
+            "sourceDescription": "A storm dreamer can enter a meditative trance during which she fuses her mind to the Eye of Abendego, mentally becoming one with the great storm. Entering the trance is a full-round action that doesn't provoke attacks of opportunity, but once in a storm trance, the storm dreamer can maintain the trance as a free action for a number of minutes per day equal to her storm dreamer class level + her Charisma modifier. These minutes need not be consecutive, but they must be spent in 1-minute increments.\n\nWhile in a storm trance, the storm dreamer gains energy resistance 5 against cold and electricity, treats wind as one step less severe, and gains a bonus equal to her Charisma modifier on all saving throws against wind effects, spells with the air or electricity descriptors, and effects that deal electricity damage.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              }
+            ]
+          },
+          {
+            "name": "Tempesta dei sogni (Mag)",
+            "sourceName": "Dream Storm (Sp)",
+            "description": "Mentre in una trance temporale, può lanciare il fulmine, tempesta di nevischio e parete del vento come abilità magiche (CL = il suo livello di personaggio). Ogni volta che lancia una di queste abilità simili a quelle magiche, riduce il numero di minuti rimanenti per la sua trance temporale di 1 minuto; non può usare queste abilità magiche se ha meno di 1 minuto per il giorno rimanente.",
+            "sourceDescription": "A storm dreamer's thoughts can cause magical weather effects to manifest. While in a storm trance, she can cast call lightning, sleet storm, and wind wall as spell-like abilities (CL = her character level). Each time she casts one of these spell-like abilities, she reduces the number of remaining minutes for her storm trance by 1 minute; she can't use these spell-like abilities if she has less than 1 minute remaining for the day to use her storm trance.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              }
+            ]
+          },
+          {
+            "name": "Veggente della tempesta (Sop)",
+            "sourceName": "Storm Seer (Su)",
+            "description": "Un sognatore di tempesta ottiene un legame soprannaturale con il tempo e può percepire il suo ambiente più chiaramente. Mentre nella sua trance tempesta, lei ottiene blindsense 10 piedi e non può essere affiancato. Se le condizioni meteorologiche sono tempestose, questi sensi diventano visione cieca con una gamma di 30 piedi.",
+            "sourceDescription": "A storm dreamer gains a supernatural link to the weather and can sense her surroundings more clearly. While in her storm trance, she gains blindsense 10 feet and cannot be flanked. If the weather conditions are stormy, these senses become blindsight with a range of 30 feet.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Narratore",
+        "sourceName": "Storyteller",
+        "description": "Mentre tutti i medium si collegano a spiriti leggendari, i medium narratori portano la loro ossessione per le leggende all'estremo, soffocando le loro vite con racconti epici a costo di parte del loro potere spirituale.",
+        "sourceDescription": "While all mediums connect to legendary spirits, storyteller mediums take their obsession with legends to the extreme, suffusing their lives with epic tales at the cost of some of their spiritual power.",
+        "id": "storyteller",
+        "sources": [
+          "Occult Adventures"
+        ],
+        "features": [
+          {
+            "name": "Spiriti Diminuiti (Str)",
+            "sourceName": "Diminished Spirits (Ex)",
+            "description": "Un narratore non riceve il dono della segatura del suo spirito. Non può scegliere di incanalare uno spirito più debole per ridurre la sua influenza da un'ondata di spiriti. A causa della sua ossessione per le leggende, inizia con 2 punti di influenza dopo una sega piuttosto che 1.",
+            "sourceDescription": "A storyteller does not receive his spirit's seance boon. He can't choose to channel a weaker spirit to reduce his influence from spirit surge. Because of his obsession with legends, he begins with 2 points of influence after a seance rather than 1.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "Conoscenza dei racconti (Str)",
+            "sourceName": "Knowledge of Tales (Ex)",
+            "description": "Un narratore ottiene un bonus su tutte le prove di abilità di conoscenza con abilità di conoscenza in cui è addestrato. Il bonus è pari a 1 + 1/4 del livello medio.",
+            "sourceDescription": "A storyteller gains a bonus on all Knowledge skill checks with Knowledge skills in which he's trained. The bonus equals 1 + 1/4 of the medium level.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Spirit bonus",
+                "name": "Bonus dello spirito",
+                "featureId": "spirit-bonus-su"
+              }
+            ]
+          },
+          {
+            "name": "Surge versatile (Sop)",
+            "sourceName": "Versatile Surge (Su)",
+            "description": "L'impulso spirituale di un narratore può essere utilizzato dopo che il narratore fallisce qualsiasi prova di abilità, prova di abilità o tiro salvezza.",
+            "sourceDescription": "A storyteller's spirit surge can be used after the storyteller fails any ability check, skill check, or saving throw.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit surge",
+                "name": "Impeto dello spirito",
+                "featureId": "spirit-surge-su"
+              }
+            ]
+          },
+          {
+            "name": "Impara la storia (Mag)",
+            "sourceName": "Learn the Story (Sp)",
+            "description": "Livello 7: Un narratore diventa un maestro nell'apprendimento dei racconti di un luogo. Può esibirsi per un minuto intero, spendendo 10 round di performance del narratore, per ottenere gli effetti della retrocognizione.\n\nLivello 10: può spendere 1d4 × 10 minuti e 10 giri di performance del narratore per ottenere gli effetti della leggenda. Il soggetto deve essere a portata di mano per la leggenda di tradizione di funzionare.\n\nLivello 19: Il narratore può spendere un'azione standard e 1 round di performance del narratore per ottenere gli effetti della visione su qualsiasi argomento.",
+            "sourceDescription": "Level 7: A storyteller becomes a master at learning a place's tales. He can perform for a full minute, spending 10 rounds of storyteller's performance, to gain the effects of retrocognition.\n\nLevel 10: He can spend 1d4 × 10 minutes and 10 rounds of storyteller's performance to gain the effects of legend lore. The subject must be at hand for the legend lore to function.\n\nLevel 19: The storyteller can spend a standard action and 1 round of storyteller's performance to gain the effects of vision on any subject.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "spirit mastery",
+                "name": "Padronanza degli spiriti",
+                "featureId": "spirit-mastery-ex"
+              }
+            ]
+          },
+          {
+            "name": "La performance del narratore (Sop)",
+            "sourceName": "Storyteller's Performance (Su)",
+            "description": "Un narratore acquisisce la capacità di ricordare frammenti di storie che sono rilevanti per la situazione attuale. Questa abilità è simile a tutti gli aspetti alla performance bardica utilizzata da un bardo del livello medio del narratore (comprese le interazioni con imprese, incantesimi e altre abilità), e utilizza Perform (atto), Perform (commedia), o Perform (oratorio) come abilità di performance del narratore. Tuttavia, un narratore solo il livello di abilità di esecuzione (il livello di abilità di esecuzione).",
+            "sourceDescription": "A storyteller gains the ability to recall snippets of tales that are relevant to the current situation. This ability is similar in all respects to bardic performance as used by a bard of the storyteller's medium level (including interactions with feats, spells, and other abilities), and uses Perform (act), Perform (comedy), or Perform (oratory) as the storyteller's performance skill. However, a storyteller gains only the following types of bardic performance: inspire courage (2nd level), inspire competence (3rd level), inspire greatness (9th level), and inspire heroics (15th level).",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Shared seance",
+                "name": "Seduta condivisa",
+                "featureId": "shared-seance-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "taboo",
+                "name": "Tabù",
+                "featureId": "taboo-ex"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "propitiation",
+                "name": "Propiziazione",
+                "featureId": "propitiation-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "trance of three",
+                "name": "Trance dei tre",
+                "featureId": "trance-of-three-su"
+              }
+            ]
+          },
+          {
+            "name": "Storia vivente (Mag)",
+            "sourceName": "Living Story (Sp)",
+            "description": "Un narratore ottiene la capacità di spazzare via gli altri in una storia della sua creazione. Deve esibirsi per 1 round completo, raccontando una storia per impostare il laccio per la sua storia vivente e trascorrere 1 round della performance del suo narratore. Alla fine di quel round, può influenzare fino a 30 Dadi di Hit di ascoltatori a portata di microcosmo. A differenza di un normale microcosmo, questa è anche una creatura sonica e dipendente dalla storia.",
+            "sourceDescription": "A storyteller gains the ability to sweep others away into a story of his own making. He must perform for 1 full round, telling a tale to set the snare for his living story and spending 1 round of his storyteller's performance. At the end of that round, he can affect up to 30 Hit Dice of listeners within range with microcosm. Unlike with a normal microcosm, this is also a sonic and language-dependent ability, and a creature with 16 or more Hit Dice that succeeds at its save is immune to the storyteller's living story ability for 24 hours.",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Astral beacon",
+                "name": "Faro astrale",
+                "featureId": "astral-beacon-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Uda Wendo",
+        "sourceName": "Uda Wendo",
+        "description": "Principalmente trovato tra le varie tribù del Mwangi Expanse, uda wendo sono potenti mezzi che sono sensibili alla presenza e ai desideri del wendo, potenti e misteriose entità che camminano Golarion mentre modellano il destino e guidano il destino. Piuttosto che semplicemente comunicare con il wendo come fanno alcuni oracoli, un uda wendo invita il wendo a usare il suo corpo come un vaso, guadagnando poteri fantastici anche mentre lotta contro il controllo della presenza del wendo potrebbe mantenere il corpo.",
+        "sourceDescription": "Primarily found among the various tribes of the Mwangi Expanse, uda wendo are powerful mediums who are sensitive to the presence and desires of the wendo, powerful and mysterious entities that walk Golarion while shaping fate and guiding destiny. Rather than simply communing with the wendo like some oracles do, an uda wendo invites the wendo to use his body as a vessel, gaining fantastic powers even while struggling to maintain control of his body against the crushing might of the wendo's presence.",
+        "id": "uda_wendo",
+        "sources": [
+          "Haunted Heroes Handbook"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Conoscenza (geografia), Conoscenza (natura)\n\nAbilità di classe rimosse: eseguire",
+            "sourceDescription": "Additional class skills: Knowledge (geography), Knowledge (nature)\n\nRemoved class skills: Perform",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Wendo (Sop)",
+            "sourceName": "Wendo (Su)",
+            "description": "Un uda wendo non può invitare alleati a una seduta spiritica per convocare un wendo, e incanalando un wendo, l'uda wendo permette all'entità di guadagnare 2 punti di influenza su di lui. Se una creatura senziente che non pratica juju testimonia la seduta spiritica dell'uda wendo, entrambe le creature vengono permanentemente maledette con una penalità di -2 su tutti i d20 rotoli e controlli (come per maledizione di conferimento) e il tentativo fallisce.\n\nPiuttosto che incanalare gli spiriti, un uda wendo canalizza il wendo, entità ultraterrene che camminano tra i mortali. Questo funziona come incanalare uno spirito, tranne che invece di richiedere una posizione preferita per incanalare un wendo, un uda wendo deve offrire al wendo un sacrificio del valore di almeno 50 gp per Hit Die che ha l'uda wendo. In alternativa, l'uda wendo può invece accettare 1 punto di abilità cinetica, come classe di bruciatura.\n\nDurante la canalizzazione di un wendo, l'incantesimo uda wendo ottiene il potere di dominio di 1° livello di un animale o terreno druido, o il potere di dominio di 1° livello di uno dei seguenti domini chierico: Aria, Animale, Comunità, Tenebra, Morte, Distruzione, Terra, Fuoco, Guarigione, Conoscenza, Protezione, Runa, Forza, Sole, Trickery, Guerra, Acqua o Meteo. il loro livello di dominio.",
+            "sourceDescription": "An uda wendo cannot invite allies to a seance to summon a wendo, and by channeling a wendo, the uda wendo allows the entity to gain 2 points of influence over him. If any sentient creature that doesn't practice juju witnesses the uda wendo's seance, both creatures become permanently cursed with a -2 penalty on all d20 rolls and checks (as per bestow curse) and the attempt fails.\n\nRather than channeling spirits, an uda wendo channels the wendo, otherworldly entities that walk among mortals. This functions like channeling a spirit, except instead of requiring a favored location to channel a wendo, an uda wendo must offer the wendo a sacrifice worth at least 50 gp per Hit Die the uda wendo has. Alternatively, the uda wendo can instead accept 1 point of burn, as per the kineticist class ability, instead of sacrificing material wealth.\n\nWhile channeling a wendo, the uda wendo gains the 1st-level domain power of one druid animal or terrain domains, or the 1st-level domain power of one of the following cleric domains: Air, Animal, Community, Darkness, Death, Destruction, Earth, Fire, Healing, Knowledge, Protection, Rune, Strength, Sun, Trickery, War, Water, or Weather. The uda wendo has an effective cleric or druid level equal to 1/2 his medium level (minimum 1st) for the purpose of this ability. In addition, he adds all spells from his chosen domain that are of a spell level he can cast (including modifications to the uda wendo's spellcasting from the archmage arcana or divine surge lesser spirit powers) to his medium spell list and medium spells known as medium spells of their domain spell level.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spirit",
+                "name": "Spirito",
+                "featureId": "spirit-su"
+              }
+            ]
+          },
+          {
+            "name": "La lingua (Sop)",
+            "sourceName": "Wendo Tongue (Su)",
+            "description": "Livello 3: Un uda wendo può invocare il wendo per comunicare con gli spiriti vicini. Il uda wendo può usare questa capacità per parlare con i cadaveri (come si dice parlando con i morti).\n\nLivello 5: L'uda wendo può parlare con animali e piante (come si dice parlando con animali o parlando con piante).\n\nLivello 7: L'uda wendo può parlare con gli umanoidi (come per lingue).\n\nUso: 1 minuto/giorno per livello medio; questi minuti non devono essere consecutivi, ma devono essere spesi in incrementi di 1 minuto",
+            "sourceDescription": "Level 3: An uda wendo can invoke the wendo to commune with nearby spirits. The uda wendo can use this ability to speak with corpses (as per speak with dead).\n\nLevel 5: The uda wendo can speak with animals and plants (as per speak with animals or speak with plants).\n\nLevel 7: The uda wendo can speak with humanoids (as per tongues).\n\nUsage: 1 minute/day per medium level; these minutes need not be consecutive, but they must be spent in 1-minute increments",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Haunt channeler",
+                "name": "Incanalare infestazioni",
+                "featureId": "haunt-channeler-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "location channel",
+                "name": "Incanalare luoghi",
+                "featureId": "location-channel-sp"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "connection channel",
+                "name": "Incanalare connessioni",
+                "featureId": "connection-channel-sp"
+              }
+            ]
+          },
+          {
+            "name": "I segreti di Wendo (Str)",
+            "sourceName": "Wendo's Secrets (Ex)",
+            "description": "Un uda wendo apprende la maggior parte delle sue informazioni attraverso racconti e segreti sussurratigli dal wendo. Aggiunge il suo bonus Carisma (se presente) a tutte le prove di Conoscenze che tenta in aggiunta al suo modificatore di Intelligenza.",
+            "sourceDescription": "An uda wendo learns most of his information through tales and secrets whispered to him by the wendo. He adds his Charisma bonus (if any) to all Knowledge checks that he attempts in addition to his Intelligence modifier.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Shared seance",
+                "name": "Seduta condivisa",
+                "featureId": "shared-seance-su"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

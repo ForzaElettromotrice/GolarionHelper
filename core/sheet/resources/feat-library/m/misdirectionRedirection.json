@@ -42,5 +42,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento; Prerequisito da verificare manualmente: Raggirare 10 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Misdirection Redirection",
+    "summary": "Dopo aver indirizzato male l'attacco con le armi del tuo avversario, lo ingannerai nel colpire qualcun altro.",
+    "sourceSummary": "After misdirecting your opponent's weapon attack, you trick it into striking someone else.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tattiche di Depistaggio",
+            "sourceText": "Misdirection Tactics",
+            "featId": "misdirectionTactics"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ingannevole",
+            "sourceText": "Deceitful",
+            "featId": "deceitful"
+          },
+          {
+            "text": ", Bluff 10 gradi.",
+            "sourceText": ", Bluff 10 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi con successo l'impresa di Misdirection Tactics per negare un attacco con un'arma da mischia, devia l'attacco del tuo nemico e inganni il tuo nemico a colpire un'altra creatura di tua scelta alla portata del nemico. Per risolvere questo attacco, il tuo nemico deve fare un nuovo tiro per colpire contro il nuovo bersaglio.",
+    "sourceDescription": "When you successfully use the Misdirection Tactics feat to negate a melee weapon attack, you redirect your foe's attack and trick your foe into striking another creature of your choice within the foe's melee reach. To resolve this attack, your foe must make a new attack roll against the new target."
+  }
 }

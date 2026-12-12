@@ -31,5 +31,48 @@
       "message": "Applicare manualmente le regole di Rotolare per Terra: https://golarion.altervista.org/wiki/Talenti/Rotolare_per_Terra. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Landing Roll",
+    "summary": "Hai imparato la tecnica di rotolare in modo sicuro quando un nemico ti fa un giro.",
+    "sourceSummary": "You have learned the technique of rolling safely away when an enemy trips you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Se sei inciampato, puoi passare un'azione immediata per muoverti di 5 piedi senza provocare un attacco di opportunità. Questo non conta come fare un passo di 5 piedi. Si cade inclini dopo questo movimento.",
+    "sourceDescription": "If you are tripped, you can spend an immediate action to move 5 feet without provoking an attack of opportunity. This does not count as taking a 5-foot step. You fall prone after this movement."
+  }
 }

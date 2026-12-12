@@ -251,7 +251,35 @@ ApplicationWindow {
                     text: qsTr("Razze")
                     Layout.fillHeight: false
                     Layout.preferredHeight: 72
-                    onClicked: navigation.push(wikiRacesPage, StackView.Immediate)
+                    onClicked: navigation.push(wikiIndexPage, {category: "race"}, StackView.Immediate)
+                }
+                HomeTile {
+                    objectName: "openWikiClasses"
+                    text: qsTr("Classi")
+                    Layout.fillHeight: false
+                    Layout.preferredHeight: 72
+                    onClicked: navigation.push(wikiIndexPage, {category: "class"}, StackView.Immediate)
+                }
+                HomeTile {
+                    objectName: "openWikiArchetypes"
+                    text: qsTr("Archetipi")
+                    Layout.fillHeight: false
+                    Layout.preferredHeight: 72
+                    onClicked: navigation.push(wikiIndexPage, {category: "wikiArchetype"}, StackView.Immediate)
+                }
+                HomeTile {
+                    objectName: "openWikiSpells"
+                    text: qsTr("Incantesimi")
+                    Layout.fillHeight: false
+                    Layout.preferredHeight: 72
+                    onClicked: navigation.push(wikiIndexPage, {category: "spell"}, StackView.Immediate)
+                }
+                HomeTile {
+                    objectName: "openWikiFeats"
+                    text: qsTr("Talenti")
+                    Layout.fillHeight: false
+                    Layout.preferredHeight: 72
+                    onClicked: navigation.push(wikiIndexPage, {category: "feat"}, StackView.Immediate)
                 }
                 Item { Layout.fillHeight: true }
             }
@@ -259,32 +287,38 @@ ApplicationWindow {
     }
 
     Component {
-        id: wikiRacesPage
+        id: wikiIndexPage
         Page {
-            id: raceIndex
-            readonly property var catalog: window.catalogEditor.entries("race")
-            readonly property var races: catalog.entries ?? []
+            id: articleIndex
+            required property string category
+            readonly property bool archetypes: category === "wikiArchetype"
+            readonly property bool classes: category === "class"
+            readonly property bool feats: category === "feat"
+            readonly property bool spells: category === "spell"
+            readonly property string prefix: archetypes ? "wikiArchetype" : feats ? "wikiFeat" : spells ? "wikiSpell" : classes ? "wikiClass" : "wikiRace"
+            readonly property var catalog: window.catalogEditor.entries(category)
+            readonly property var articles: (catalog.entries ?? []).filter(entry => archetypes || category === "race" || entry.hasWikiArticle)
             readonly property string query: search.text.trim().toLocaleLowerCase()
             readonly property var matches: query.length
-                ? races.filter(race => race.name.toLocaleLowerCase().includes(query)) : races
+                ? articles.filter(entry => entry.name.toLocaleLowerCase().includes(query) || (archetypes && [entry.sourceName, entry.className].some(value => value.toLocaleLowerCase().includes(query)))) : articles
             padding: width < 500 ? 16 : 32
             ColumnLayout {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: Math.min(parent.width, 760)
                 height: parent.height
                 spacing: 12
-                Label { text: qsTr("Razze"); font.pixelSize: 28; font.weight: Font.DemiBold }
+                Label { text: articleIndex.archetypes ? qsTr("Archetipi") : articleIndex.feats ? qsTr("Talenti") : articleIndex.spells ? qsTr("Incantesimi") : articleIndex.classes ? qsTr("Classi") : qsTr("Razze"); font.pixelSize: 28; font.weight: Font.DemiBold }
                 TextField {
                     id: search
-                    objectName: "wikiRaceSearch"
+                    objectName: articleIndex.prefix + "Search"
                     Layout.fillWidth: true
-                    visible: raceIndex.races.length > 0
-                    placeholderText: qsTr("Cerca una razza…")
+                    visible: articleIndex.articles.length > 0
+                    placeholderText: articleIndex.archetypes ? qsTr("Cerca un archetipo o una classe…") : articleIndex.feats ? qsTr("Cerca un talento…") : articleIndex.spells ? qsTr("Cerca un incantesimo…") : articleIndex.classes ? qsTr("Cerca una classe…") : qsTr("Cerca una razza…")
                     Accessible.name: placeholderText
                 }
                 Label {
                     Layout.fillWidth: true
-                    text: raceIndex.catalog.error || raceIndex.catalog.warning || ""
+                    text: articleIndex.catalog.error || articleIndex.catalog.warning || ""
                     visible: text.length > 0
                     wrapMode: Text.Wrap
                     textFormat: Text.PlainText
@@ -294,39 +328,48 @@ ApplicationWindow {
                     Layout.fillHeight: true
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    objectName: "wikiRaceEmpty"
-                    visible: !raceList.count && !raceIndex.catalog.error
-                    text: raceIndex.races.length ? qsTr("Nessuna razza corrisponde alla ricerca.")
+                    objectName: articleIndex.prefix + "Empty"
+                    visible: !articleList.count && !articleIndex.catalog.error
+                    text: articleIndex.archetypes ? qsTr("Nessun archetipo corrisponde alla ricerca.") : articleIndex.feats ? (articleIndex.articles.length ? qsTr("Nessun talento corrisponde alla ricerca.") : qsTr("Nessun talento nella Wiki."))
+                             : articleIndex.spells ? (articleIndex.articles.length ? qsTr("Nessun incantesimo corrisponde alla ricerca.") : qsTr("Nessun incantesimo nella Wiki."))
+                             : articleIndex.classes ? (articleIndex.articles.length ? qsTr("Nessuna classe corrisponde alla ricerca.") : qsTr("Nessuna classe nella Wiki."))
+                             : articleIndex.articles.length ? qsTr("Nessuna razza corrisponde alla ricerca.")
                                                 : qsTr("Nessuna razza nel catalogo.")
                 }
                 ListView {
-                    id: raceList
-                    objectName: "wikiRaceList"
+                    id: articleList
+                    objectName: articleIndex.prefix + "List"
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     visible: count > 0
                     clip: true
                     spacing: 2
-                    model: raceIndex.matches
+                    model: articleIndex.matches
                     ScrollBar.vertical: ScrollBar {}
                     delegate: Column {
                         required property int index
                         required property var modelData
                         readonly property string initial: modelData.name.charAt(0).toLocaleUpperCase()
-                        width: raceList.width - 12
+                        width: articleList.width - 12
                         Label {
-                            visible: index === 0 || initial !== raceIndex.matches[index - 1]?.name.charAt(0).toLocaleUpperCase()
+                            visible: index === 0 || initial !== articleIndex.matches[index - 1]?.name.charAt(0).toLocaleUpperCase()
                             text: initial
                             color: "#315b83"
                             font.weight: Font.Bold
                             padding: 6
                         }
                         ItemDelegate {
-                            objectName: "wikiRace_" + modelData.id
+                            objectName: articleIndex.prefix + "_" + (articleIndex.archetypes ? modelData.classId + "_" : "") + modelData.id
                             width: parent.width
                             padding: 12
-                            text: modelData.name
-                            onClicked: navigation.push(wikiRaceDetail, {raceId: modelData.id}, StackView.Immediate)
+                            text: articleIndex.archetypes ? modelData.name + " · " + modelData.className : modelData.name
+                            onClicked: articleIndex.archetypes
+                                ? navigation.push(wikiArchetypeDetail, {classId: modelData.classId, archetypeId: modelData.id}, StackView.Immediate)
+                                : articleIndex.spells || articleIndex.feats
+                                ? navigation.push(wikiRulesDetail, {category: articleIndex.category, entryId: modelData.id, featArticles: articleIndex.feats ? articleIndex.articles : []}, StackView.Immediate)
+                                : articleIndex.classes
+                                ? navigation.push(wikiClassDetail, {classId: modelData.id}, StackView.Immediate)
+                                : navigation.push(wikiRaceDetail, {raceId: modelData.id}, StackView.Immediate)
                             contentItem: Label {
                                 text: parent.text
                                 textFormat: Text.PlainText
@@ -341,6 +384,53 @@ ApplicationWindow {
                     }
                 }
             }
+        }
+    }
+
+    Component {
+        id: wikiRulesDetail
+        WikiRulesArticlePage {
+            editor: window.catalogEditor
+            onFeatRequested: (featId, english) => navigation.push(wikiRulesDetail, {
+                category: "feat", entryId: featId, initiallyEnglish: english, featArticles: featArticles
+            }, StackView.Immediate)
+        }
+    }
+
+    Component {
+        id: wikiArchetypeDetail
+        WikiArchetypePage {
+            editor: window.catalogEditor
+            onFeatureRequested: featureId => {
+                const previous = navigation.depth > 1 ? navigation.get(navigation.depth - 2) : null
+                if (previous && previous.classId === classId && typeof previous.jumpToFeature === "function") {
+                    navigation.pop(StackView.Immediate)
+                    Qt.callLater(() => previous.jumpToFeature(featureId))
+                } else {
+                    const owner = navigation.push(wikiClassDetail, {classId: classId, initiallyEnglish: english}, StackView.Immediate)
+                    Qt.callLater(() => owner.jumpToFeature(featureId))
+                }
+            }
+        }
+    }
+
+    Component {
+        id: wikiClassDetail
+        WikiClassPage {
+            editor: window.catalogEditor
+            onRelatedClassRequested: relatedId => navigation.push(wikiClassDetail, {classId: relatedId, initiallyEnglish: english}, StackView.Immediate)
+            onArchetypeRequested: archetypeId => navigation.push(wikiArchetypeDetail, {
+                classId: classId, archetypeId: archetypeId, initiallyEnglish: english, classDocument: definition
+            }, StackView.Immediate)
+            onOptionSetRequested: setId => navigation.push(wikiOptionSetDetail, {setId}, StackView.Immediate)
+        }
+    }
+
+    Component {
+        id: wikiOptionSetDetail
+        WikiOptionSetPage {
+            editor: window.catalogEditor
+            onOptionSetRequested: nextId => navigation.push(wikiOptionSetDetail, {setId: nextId}, StackView.Immediate)
         }
     }
 

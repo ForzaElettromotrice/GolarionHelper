@@ -1,0 +1,58 @@
+{
+  "id": "openUp",
+  "name": "Apri",
+  "description": "Tiri lo scudo di un avversario, aprendo il tuo nemico ad un attacco senza ostacoli da parte di un alleato.\n\nQuando si utilizza con successo l'aiuto un'altra azione per migliorare il prossimo tiro per colpire contro un avversario da un alleato che ha anche questo talento, quell'attacco ignora anche qualsiasi bonus di Classe Armatura concesso dallo scudo dell'avversario. Questo beneficio influisce solo sugli scudi fisici, non sui bonus di scudo da incantesimi o altre fonti.\n\nSpeciale:\n\nSe sia tu che il tuo alleato avete anche l'impresa di squadra di Harrying Partners, tutti gli attacchi del tuo alleato fatti prima del tuo prossimo turno ignorano il bonus della Classe Armatura dell'avversario da uno scudo.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Open Up",
+    "summary": "Tiri lo scudo di un avversario, aprendo il tuo nemico ad un attacco senza ostacoli da parte di un alleato.",
+    "sourceSummary": "You pull an opponent's shield, opening your foe up to an unobstructed attack by an ally.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza con successo l'aiuto un'altra azione per migliorare il prossimo tiro per colpire contro un avversario da un alleato che ha anche questo talento, quell'attacco ignora anche qualsiasi bonus di Classe Armatura concesso dallo scudo dell'avversario. Questo beneficio influisce solo sugli scudi fisici, non sui bonus di scudo da incantesimi o altre fonti.\n\nSpeciale:\n\nSe sia tu che il tuo alleato avete anche l'impresa di squadra di Harrying Partners, tutti gli attacchi del tuo alleato fatti prima del tuo prossimo turno ignorano il bonus della Classe Armatura dell'avversario da uno scudo.",
+    "sourceDescription": "When you successfully use the aid another action to improve the next attack roll against an opponent by an ally who also has this feat, that attack also ignores any Armor Class bonus granted by the opponent's shield. This benefit affects only physical shields, not shield bonuses from spells or other sources.\n\nSpecial:\n\nIf both you and your ally also have the Harrying Partners teamwork feat, all of your ally's attacks made before your next turn ignore the opponent's Armor Class bonus from a shield."
+  }
+}

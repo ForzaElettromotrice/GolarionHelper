@@ -46,5 +46,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Disarm",
+    "summary": "Puoi colpire le armi lontano dalla presa di un nemico.",
+    "sourceSummary": "You can knock weapons far from an enemy's grasp.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ", bonus di attacco base +6, Int 13.",
+            "sourceText": ", base attack bonus +6, Int 13."
+          }
+        ]
+      }
+    ],
+    "description": "Riceverai un bonus di +2 sui controlli effettuati per disarmare un nemico. Questo bonus si accumula con il bonus concesso da Disarma migliorata. Ogni volta che disarmate con successo un avversario, l'arma si allontana di 15 piedi dal suo precedente possessore, in una direzione casuale.\n\nNormale:\n\nArmi e attrezzi disarmati atterrano ai piedi della creatura disarmata.",
+    "sourceDescription": "You receive a +2 bonus on checks made to disarm a foe. This bonus stacks with the bonus granted by Improved Disarm. Whenever you successfully disarm an opponent, the weapon lands 15 feet away from its previous wielder, in a random direction.\n\nNormal:\n\nDisarmed weapons and gear land at the feet of the disarmed creature."
+  }
 }

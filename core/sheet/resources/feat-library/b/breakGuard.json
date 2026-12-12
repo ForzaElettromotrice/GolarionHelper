@@ -43,5 +43,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Break Guard",
+    "summary": "Puoi usare una delle tue due armi per occupare le difese del tuo avversario mentre attacchi con l'altro.",
+    "sourceSummary": "You can use one of your two weapons to occupy your opponent's defenses while attacking with the other.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, Int 13, ",
+            "sourceText": "Dex 15, Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre brandisci due armi, ogni volta che usi con successo un'arma per disarmare un avversario, puoi passare un'azione veloce per attaccare l'avversario che hai tentato di disarmare usando l'altra arma.",
+    "sourceDescription": "While wielding two weapons, whenever you successfully use one weapon to disarm an opponent, you can spend a swift action to attack the opponent you attempted to disarm using your other weapon."
+  }
 }

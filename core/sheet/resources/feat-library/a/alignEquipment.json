@@ -32,5 +32,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Benedire Equipaggiamento; Prerequisito da verificare manualmente: Incanalare Allineamento; Prerequisito da verificare manualmente: incantatore di 3° livello; Prerequisito da verificare manualmente: privilegio di classe Incanalare Energia Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Align Equipment",
+    "summary": "Si guadagna la capacità di benedire le attrezzature con abilità che li rendono più efficaci contro gli estranei.",
+    "sourceSummary": "You gain the ability to bless equipment with abilities that make them more effective against outsiders.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incanalare Allineamento",
+            "sourceText": "Alignment Channel",
+            "featId": "alignmentChannel"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Benedire Equipaggiamento",
+            "sourceText": "Bless Equipment",
+            "featId": "blessEquipment"
+          },
+          {
+            "text": ", livello spellcaster 3, ",
+            "sourceText": ", caster level 3rd, "
+          },
+          {
+            "text": "energia del canale",
+            "sourceText": "channel energy"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Oltre alle benedizioni fornite da Benedetti Attrezzature, puoi infondere armi, scudi e armature con le abilità speciali elencate nella tabella seguente. Se un'abilità speciale è seguita da un allineamento impostato tra parentesi, è necessario essere in grado di canalizzare l'energia in grado di guarire o danneggiare gli estranei di quel sottotipo di allineamento con Alignment Channel. Per esempio, un chierico deve avere un canale di allineamento (buono) per benedire un’arma con la sacra abilità speciale, un canale di allineamento (legge) per benedire uno scudo con la capacità speciale vigile, e così via. Le benedizioni delle attrezzature allineate seguono altrimenti tutte le stesse regole delle benedizioni delle attrezzature concesse da Benedizioni.\n\nAllineato attrezzature benedizioni\n\n| Benedizione delle armi allineate | Utilizzo di Channel Energy | Livello di spellcaster richiesto |\n| --- | --- | --- |\n| Anarchico (caos) | 3 | 6 |\n| Axiomatic (legge) | 3 | 6 |\n| Santo (buono) | 3 | 6 |\n| Unholy (male) | 3 | 6 |\n| Allineato Armatura/Shield Benedizioni | Utilizzo di Channel Energy | Livello di spellcaster richiesto |\n| --- | --- | --- |\n| Campione (buono) | 2 | 3° |\n| Dastard (male) | 2 | 3° |\n| Defiant (solo per chi è caotico, malvagio, buono o legittimo)[N] | 2 | 3° |\n| Giusto (buono) | 6 | 10 |\n| Svincolato (caotico) | 6 | 10 |\n| Ingiusto (male) | 6 | 10 |\n| Vigilant (legale) | 6 | 10 |\n\n[N]: Devi essere capace di canalizzare energia che guarisce o danneggia gli estranei del sottotipo di allineamento scelto.",
+    "sourceDescription": "In addition to the blessings provided by Bless Equipment, you can imbue weapons, shields, and suits of armor with the special abilities listed in the following table. If a special ability is followed by an alignment set in parentheses, you must be able to channel energy capable of healing or harming outsiders of that alignment subtype with Alignment Channel. For example, a cleric must have Alignment Channel (good) to bless a weapon with the holy special ability, Alignment Channel (law) to bless a shield with the vigilant special ability, and so on. Aligned equipment blessings otherwise follow all the same rules as the equipment blessings granted by Bless Equipment.\n\nAligned Equipment Blessings\n\n| Aligned Weapon Blessings | Uses of Channel Energy | Caster Level Required |\n| --- | --- | --- |\n| Anarchic (chaos) | 3 | 6th |\n| Axiomatic (law) | 3 | 6th |\n| Holy (good) | 3 | 6th |\n| Unholy (evil) | 3 | 6th |\n| Aligned Armor/Shield Blessings | Uses of Channel Energy | Caster Level Required |\n| --- | --- | --- |\n| Champion (good) | 2 | 3rd |\n| Dastard (evil) | 2 | 3rd |\n| Defiant (chaotic, evil, good, or lawful outsiders only)[N] | 2 | 3rd |\n| Righteous (good) | 6 | 10th |\n| Unbound (chaotic) | 6 | 10th |\n| Unrighteous (evil) | 6 | 10th |\n| Vigilant (lawful) | 6 | 10th |\n\n[N]: You must be capable of channeling energy that heals or harms outsiders of the chosen alignment subtype.",
+    "descriptionFormat": "markdown"
+  }
 }

@@ -1,0 +1,68 @@
+{
+  "id": "tangledLimbs",
+  "name": "Sgabelli intrecciati",
+  "description": "Ti giri la tua arma lunga tra le gambe del tuo bersaglio, facendo cadere il tuo nemico dall'equilibrio.\n\nScegli un'arma con la qualità speciale di portata. Quando si tenta un controllo di manovra di combattimento di viaggio con l'arma scelta, il bersaglio non riceve un bonus alla sua CMD contro il tentativo di viaggio per avere più di due gambe.\n\nNormale:\n\nUna creatura con più di due gambe riceve un bonus di +2 alla sua CMD contro i tentativi di viaggio per ogni gamba aggiuntiva che ha.\n\nSpeciale:\n\nOltre all'arma scelta, un personaggio con la caratteristica di classe di addestramento all'arma può usare i tamburi con qualsiasi arma da mischia di qualsiasi gruppo di armi da combattimento che ha selezionato con l'addestramento all'arma e che ha la qualità speciale di portata.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Int 13, Maestria in Combattimento, Sbilanciare Migliorato, Arma Focalizzata con l'arma scelta. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tangled Limbs",
+    "summary": "Ti giri la tua arma lunga tra le gambe del tuo bersaglio, facendo cadere il tuo nemico dall'equilibrio.",
+    "sourceSummary": "You twist your long weapon among your target's legs, knocking your foe off-balance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con l'arma scelta.",
+            "sourceText": " with the chosen weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un'arma con la qualità speciale di portata. Quando si tenta una prova di manovra in combattimento di viaggio con l'arma scelta, il bersaglio non riceve un bonus alla sua DMC contro il tentativo di viaggio per avere più di due gambe.\n\nNormale:\n\nUna creatura con più di due gambe riceve un bonus di +2 alla sua DMC contro i tentativi di viaggio per ogni gamba aggiuntiva che ha.\n\nSpeciale:\n\nOltre all'arma scelta, un personaggio con la privilegio di classe di addestramento all'arma può usare i tamburi con qualsiasi arma da mischia di qualsiasi gruppo di armi da combattimento che ha selezionato con l'addestramento all'arma e che ha la qualità speciale di portata.",
+    "sourceDescription": "Choose one weapon with the reach special quality. When you attempt a trip combat maneuver check with the chosen weapon, your target doesn't receive a bonus to its CMD against your trip attempt for having more than two legs.\n\nNormal:\n\nA creature with more than two legs receives a +2 bonus to its CMD against trip attempts for each additional leg it has.\n\nSpecial:\n\nIn addition to the chosen weapon, a character with the weapon training class feature can use Tangled Limbs with any melee weapon from any fighter weapon group that he has selected with weapon training and that has the reach special quality."
+  }
+}

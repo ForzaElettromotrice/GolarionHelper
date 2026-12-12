@@ -1,0 +1,49 @@
+{
+  "id": "weaponFocusMythic",
+  "name": "Arma Focalizzata (mitico)",
+  "description": "Sei un maestro di un tipo di arma.\n\nRaddoppia i bonus sui tiri per colpire da Armi Concentrati e Armi Maggiore Concentrati. Come azione rapida, puoi spendere un uso del potere mitico per ottenere un bonus sui tiri per colpire con l'arma selezionata pari alla metà del tuo livello fino alla fine del tuo turno.\n\nSpeciale:\n\nSe hai preso più volte il fuoco non mitico, devi scegliere quale di queste imprese migliora. Puoi fare questo talento più volte. Gli effetti non si accumulano. Ogni volta che prendi questo talento, si applica a un'altra impresa non mitica che hai.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Arma Focalizzata",
+      "feat": {
+        "id": "weaponFocus"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Weapon Focus, Mythic",
+    "summary": "Sei un maestro di un tipo di arma.",
+    "sourceSummary": "You're a master of one type of weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Raddoppia i bonus sui tiri per colpire da Armi Concentrati e Armi Maggiore Concentrati. Come azione veloce, puoi spendere un uso del potere mitico per ottenere un bonus sui tiri per colpire con l'arma selezionata pari alla metà del tuo livello fino alla fine del tuo turno.\n\nSpeciale:\n\nSe hai preso più volte il fuoco non mitico, devi scegliere quale di questi talenti migliora. Puoi fare questo talento più volte. Gli effetti non si accumulano. Ogni volta che prendi questo talento, si applica a un altro talento non mitica che hai.",
+    "sourceDescription": "Double the bonuses on your attack rolls from Weapon Focus and Greater Weapon Focus. As a swift action, you can expend one use of mythic power to gain a bonus on attack rolls with your selected weapon equal to half your tier until the end of your turn.\n\nSpecial:\n\nIf you have taken non-mythic Weapon Focus multiple times, you must choose which of those feats this enhances. You can take this feat multiple times. The effects do not stack. Each time you take this feat, it applies to a different non-mythic Weapon Focus feat you have."
+  }
+}

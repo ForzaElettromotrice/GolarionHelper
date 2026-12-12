@@ -1,5 +1,6 @@
 set(sheet_qml_files
     SheetView.qml
+    components/DieLabel.qml
     components/ActionCostIcon.qml
     components/AttackDetails.qml
     components/DefenseShield.qml

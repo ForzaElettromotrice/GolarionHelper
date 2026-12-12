@@ -23,5 +23,56 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Forza 13, Destrezza 15, Agile Attaccante, Bonus di Attacco Base +10, Felinide, tratto razziale Artigli del Gatto o talento Aspetto della Bestia (manifestazione artigli della bestia). Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Claw Pounce",
+    "summary": "Puoi caricare e fare un attacco con le tue zampe.",
+    "sourceSummary": "You can charge and make an attack with your paws.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, Des 15, ",
+            "sourceText": "Str 13, Dex 15, "
+          },
+          {
+            "text": "Agile Attaccante",
+            "sourceText": "Nimble Striker",
+            "featId": "nimbleStriker"
+          },
+          {
+            "text": ", bonus di attacco base +10, ",
+            "sourceText": ", base attack bonus +10, "
+          },
+          {
+            "text": "gatta",
+            "sourceText": "catfolk"
+          },
+          {
+            "text": ", artigli del gatto tratto razziale o ",
+            "sourceText": ", cat's claws racial trait or "
+          },
+          {
+            "text": "Aspetto della Bestia",
+            "sourceText": "Aspect of the Beast",
+            "featId": "aspectOfTheBeast"
+          },
+          {
+            "text": " (artigli della manifestazione bestia).",
+            "sourceText": " (claws of the beast manifestation)."
+          }
+        ]
+      }
+    ],
+    "description": "Quando fai una carica, puoi fare un attacco completo con i tuoi artigli.\n\nNormale:\n\nLa ricarica è un'azione speciale a tutto tondo che ti limita a un singolo attacco.",
+    "sourceDescription": "When you make a charge, you can make a full attack with your claws.\n\nNormal:\n\nCharging is a special full-round action that limits you to a single attack."
+  }
 }

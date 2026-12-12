@@ -63,5 +63,72 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: 1 creatura o 1 oggetto fino a 27 dm3/livello toccato. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Neutralize Poison",
+    "description": "Detossificate qualsiasi tipo di veleno nella creatura o nell’oggetto toccato. Se il bersaglio è una creatura, è necessario effettuare un controllo di livello incantatore (1d20 + livello incantatore) contro la CD di ogni veleno che colpisce il bersaglio. Il successo significa che il veleno viene neutralizzato. Una creatura guarita non subisce effetti aggiuntivi dal veleno, e gli effetti temporanei sono terminati, ma l'incantesimo non inverte gli effetti istantanei, come danni da punto di attacco, danni da abilità temporanea o effetti che non vanno via da soli.\n\nQuesto incantesimo può invece neutralizzare il veleno in una creatura o oggetto velenoso per 10 minuti per livello, a scelta del lanciatore. Se lanciato su una creatura, la creatura riceve un tiro salvezza sulla Volontà per negare l'effetto.",
+    "sourceDescription": "You detoxify any sort of venom in the creature or object touched. If the target is a creature, you must make a caster level check (1d20 + caster level) against the DC of each poison affecting the target. Success means that the poison is neutralized. A cured creature suffers no additional effects from the poison, and any temporary effects are ended, but the spell does not reverse instantaneous effects, such as hit point damage, temporary ability damage, or effects that don't go away on their own.\n\nThis spell can instead neutralize the poison in a poisonous creature or object for 10 minutes per level, at the caster's option. If cast on a creature, the creature receives a Will save to negate the effect.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Evocazione (guarigione)",
+        "sourceDescription": "Conjuration (healing)"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Adepto 3, Alchimista 4, Bardo 4, Cacciatore 3, Chierico 4, Druido 3, Fattucchiere 4, Inquisitore 4, Investigatore 4, Oracolo 4, Paladino 4, Ranger 3, Sacerdote Guerriero 4, Scaldo 4, Sciamano 4, Spiritista 4",
+        "sourceDescription": "Adept 3, Alchemist 4, Bard 4, Cleric 4, Druid 3, Hunter 3, Inquisitor 4, Investigator 4, Oracle 4, Paladin 4, Ranger 3, Shaman 4, Skald 4, Spiritualist 4, Warpriest 4, Witch 4"
+      },
+      {
+        "name": "Sottodominio",
+        "sourceName": "Subdomain",
+        "description": "Guarigione 4",
+        "sourceDescription": "Healing 4"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, M/FD (carbone)",
+        "sourceDescription": "V, S, M/DF (charcoal)"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "contatto",
+        "sourceDescription": "touch"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "1 creatura o 1 oggetto fino a 27 dm3/livello toccato",
+        "sourceDescription": "creature or object of up to 1 cu. ft./level touched"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo o 10 minuti/livello; vedi testo",
+        "sourceDescription": "instantaneous or 10 min./level; see text"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (innocuo, oggetto)",
+        "sourceDescription": "Will negates (harmless) (object)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì (innocuo, oggetto)",
+        "sourceDescription": "yes (harmless) (object)"
+      }
+    ]
+  }
 }

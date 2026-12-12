@@ -1,0 +1,136 @@
+{
+  "id": "greaterSpringAttack",
+  "name": "Attacco di primavera maggiore",
+  "description": "Sei un vento che taglia il campo di battaglia mentre rompi i tuoi nemici.\n\nQuando si utilizza Spring Attack, è possibile selezionare tre bersagli da attaccare durante il movimento invece di uno. Il secondo attacco fatto in questo modo è fatto al tuo bonus di attacco base completa -5, e il terzo attacco fatto in questo modo è fatto al tuo bonus di attacco base completa -10. Tutte le restrizioni di Spring Attack si applicano a ciascun bersaglio e il tuo movimento non provoca attacchi di opportunità da nessuno dei tuoi obiettivi. Non puoi colpire la stessa creatura più di una volta.\n\nSpeciale:\n\nUn monaco di almeno 18° livello può selezionare questo talento come un'impresa bonus del monaco, ma solo se ha migliorato l'attacco di primavera e l'attacco di primavera.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 17",
+      "expression": "@dex >= 17"
+    },
+    {
+      "description": "Passo Acrobatico",
+      "feat": {
+        "id": "acrobaticSteps"
+      }
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Attacco di primavera migliorato",
+      "feat": {
+        "id": "improvedSpringAttack"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    },
+    {
+      "description": "Passo Leggero",
+      "feat": {
+        "id": "nimbleMoves"
+      }
+    },
+    {
+      "description": "Attacco Rapido",
+      "feat": {
+        "id": "springAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +16",
+      "expression": "@bab >= 16"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Spring Attack",
+    "summary": "Sei un vento che taglia il campo di battaglia mentre rompi i tuoi nemici.",
+    "sourceSummary": "You are a scything wind cutting through the battlefield as you topple your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, ",
+            "sourceText": "Dex 17, "
+          },
+          {
+            "text": "Passo Acrobatico",
+            "sourceText": "Acrobatic Steps",
+            "featId": "acrobaticSteps"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco di primavera migliorato",
+            "sourceText": "Improved Spring Attack",
+            "featId": "improvedSpringAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Passo Leggero",
+            "sourceText": "Nimble Moves",
+            "featId": "nimbleMoves"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Rapido",
+            "sourceText": "Spring Attack",
+            "featId": "springAttack"
+          },
+          {
+            "text": ", bonus di attacco base +16.",
+            "sourceText": ", base attack bonus +16."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Spring Attack, è possibile selezionare tre bersagli da attaccare durante il movimento invece di uno. Il secondo attacco fatto in questo modo è fatto al tuo bonus di attacco base completa -5, e il terzo attacco fatto in questo modo è fatto al tuo bonus di attacco base completa -10. Tutte le restrizioni di Spring Attack si applicano a ciascun bersaglio e il tuo movimento non provoca attacchi di opportunità da nessuno dei tuoi obiettivi. Non puoi colpire la stessa creatura più di una volta.\n\nSpeciale:\n\nUn monaco di almeno 18° livello può selezionare questo talento come un'impresa bonus del monaco, ma solo se ha migliorato l'attacco di primavera e l'attacco di primavera.",
+    "sourceDescription": "When you use Spring Attack, you can select three targets to attack during your movement instead of one. The second attack made this way is made at your full base attack bonus - 5, and the third attack made this way is made at your full base attack bonus - 10. All restrictions of Spring Attack apply to each target, and your movement does not provoke attacks of opportunity from any of your targets. You can't target the same creature more than once.\n\nSpecial:\n\nA monk of at least 18th level can select this feat as a monk bonus feat, but only if he has Improved Spring attack and Spring Attack."
+  }
+}

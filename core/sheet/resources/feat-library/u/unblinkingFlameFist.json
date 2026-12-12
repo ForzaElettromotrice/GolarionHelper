@@ -24,5 +24,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Int 13, Sag 13, Finta della Fiamma Costante, Maestria in Combattimento, Pugno Stordente, Stile Perfetto, BAB +13 o Monaco di 13º livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Unblinking Flame Fist",
+    "summary": "Puoi sfruttare le debolezze nelle difese dei tuoi avversari, come una fiamma che cerca carburante per il consumo.",
+    "sourceSummary": "You can exploit the weaknesses in your opponents' defenses, like a flame seeking fuel to consume.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13; Sag 13; ",
+            "sourceText": "Int 13; Wis 13; "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Stile Perfetto",
+            "sourceText": "Perfect Style",
+            "featId": "perfectStyle"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Pugno Stordente",
+            "sourceText": "Stunning Fist",
+            "featId": "stunningFist"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Finta della Fiamma Costante",
+            "sourceText": "Unblinking Flame Feint",
+            "featId": "unblinkingFlameFeint"
+          },
+          {
+            "text": "; Bonus base attacco +13 o livello monaco 13.",
+            "sourceText": "; base attack bonus +13 or monk level 13th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Perfect Style, la CD salva del tuo attacco pugno aumenta di 2 contro bersagli a piedi piatti. Quando si spende 1 ki punto per ottenere i benefici di Improved Feint per 1 round, è possibile tentare una finzione come parte del movimento durante la ricarica.",
+    "sourceDescription": "When using Perfect Style, the save DC of your stunning fist attack increases by 2 against flat-footed targets. When you spend 1 ki point to gain the benefits of Improved Feint for 1 round, you can attempt a feint as part of your movement when charging."
+  }
 }

@@ -50,5 +50,67 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: 1 oggetto di peso non superiore a 2,5 kg/livello. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Trade Items",
+    "description": "L'oggetto di destinazione e l'oggetto utilizzato come punto focale per l'incantesimo vengono immediatamente scambiati. L'oggetto bersaglio appare nella tua mano (o cade a terra nel tuo quadrato se non sei in grado di tenerlo). Più forte è la connessione tra i due oggetti, più difficile è resistere all'incantesimo, come indicato nella tabella sottostante. I modificatori sono cumulativi.\n\n| Somiglianza | CD |\n| --- | --- |\n| I due oggetti sono dello stesso tipo di oggetto (come \"chiavi\", \"spade\", \"scrolli\") | +1 |\n| I due oggetti sono fatti dello stesso materiale | +1 |\n| I due oggetti hanno lo stesso peso (preciso all'oncia più vicina) | +1 |\n| I due oggetti fanno parte dello stesso set o realizzati nello stesso stampo | +2 |\n| L'oggetto di destinazione ha un valore mo più elevato rispetto all'elemento di messa a fuoco | -2 |\n| L'oggetto bersaglio è legato al suo supporto, come un elemento legato | -2 |",
+    "sourceDescription": "You cause the target object and the object used as a focus for the spell to immediately swap places. The target object appears in your hand (or falls to the ground in your square if you are unable to hold it). The stronger the connection between the two objects, the more difficult the spell is to resist, as indicated on the table below. The modifiers are cumulative.\n\n| Similarity | DC |\n| --- | --- |\n| The two objects are the same type of object (such as \"keys,\" \"swords,\" \"scrolls\") | +1 |\n| The two objects are made of the same material | +1 |\n| The two objects have the same weight (accurate to the nearest ounce) | +1 |\n| The two objects are part of the same set or made in the exact same mold | +2 |\n| The target object has a higher gp value than the focus item | -2 |\n| The target object is tied its holder, such as a bonded item | -2 |",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Evocazione (teletrasporto)",
+        "sourceDescription": "Conjuration (teleportation)"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 4, Bardo 3, Convocatore 3, Convocatore Rivisitato 3, Mago 4, Mesmerista 3, Scaldo 3, Stregone 4",
+        "sourceDescription": "Arcanist 4, Bard 3, Mesmerist 3, Skald 3, Sorcerer 4, Summoner 3, Unchained summoner 3, Wizard 4"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 Azione Standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, F (qualsiasi oggetto tenuto in mano di peso non superiore a 2,5 kg/livello)",
+        "sourceDescription": "V, S, F (any held object weighing no more than 5 lbs./level)"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m/ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "1 oggetto di peso non superiore a 2,5 kg/livello",
+        "sourceDescription": "one object weighing no more than 5 lbs./level"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (oggetto)",
+        "sourceDescription": "Will negates (object)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì (oggetto)",
+        "sourceDescription": "yes (object)"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

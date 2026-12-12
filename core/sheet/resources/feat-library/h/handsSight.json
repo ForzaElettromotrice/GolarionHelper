@@ -1,0 +1,49 @@
+{
+  "id": "handsSight",
+  "name": "La vista della mano",
+  "description": "Mostrando un occhio inquietante e spirituale, la tua mano posseduta può \"vedere\" per conto tuo.\n\nMentre la tua mano posseduta non porta nulla, ottieni la visione oscura con un raggio di 60 piedi e non può essere fiancheggiata.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Possesso di mano",
+      "feat": {
+        "id": "possessedHand"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Hand's Sight",
+    "summary": "Mostrando un occhio inquietante e spirituale, la tua mano posseduta può \"vedere\" per conto tuo.",
+    "sourceSummary": "By manifesting an eerie, spiritual eye of its own, your possessed hand can \"see\" on your behalf.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Possesso di mano",
+            "sourceText": "Possessed Hand",
+            "featId": "possessedHand"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre la tua mano posseduta non porta nulla, ottieni la visione oscura con un raggio di 60 piedi e non può essere fiancheggiata.",
+    "sourceDescription": "While your possessed hand isn't carrying anything, you gain darkvision with a range of 60 feet and cannot be flanked."
+  }
+}

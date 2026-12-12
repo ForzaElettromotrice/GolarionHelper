@@ -34,5 +34,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (Catena Chiodata); Prerequisito da verificare manualmente: Conoscenze (piani) 3 gradi; Prerequisito da verificare manualmente: privilegio di classe riserva ki Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Kyton Style",
+    "summary": "Il tuo stile di combattimento emula la natura disciplinata dei kyton, con passione e dolore tenuti strettamente in catene.",
+    "sourceSummary": "Your fighting style emulates the disciplined nature of the kytons, with passion and pain held tightly in chains.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (catena spiked), Conoscenza (piani) 3 ranghi, ki pool classe caratteristica.",
+            "sourceText": " (spiked chain), Knowledge (planes) 3 ranks, ki pool class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza questo stile, si trattano le catene a spillo come se avessero la caratteristica arma speciale monaco. Inoltre, se hai Stunning Fist, puoi spendere 1 punto dalla tua piscina ki per effettuare un attacco Stunning Fist con la tua catena a spillo invece di un attacco disarmato. Questo costa ancora un uso di Stunning Fist come normale.",
+    "sourceDescription": "When using this style, you treat spiked chains as if they had the monk special weapon feature. Additionally, if you have Stunning Fist, you can spend 1 point from your ki pool to make a Stunning Fist attack with your spiked chain instead of an unarmed strike. This still costs a use of Stunning Fist as normal."
+  }
 }

@@ -1,0 +1,54 @@
+{
+  "id": "improvedOutflank",
+  "name": "Outflank migliorato",
+  "description": "Puoi facilmente trovare aperture nelle difese dei tuoi nemici.\n\nOgni volta che tu e un alleato che ha anche questo talento state minacciando lo stesso nemico, siete considerati affiancare quel nemico se siete adiacenti a un quadrato non occupato da cui si sarebbe in grado di affiancare il nemico con il vostro alleato.\n\nNormale:\n\nDevi essere posizionato di fronte a un alleato per affiancare un avversario.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Grande Fiancheggiatore",
+      "feat": {
+        "id": "outflank"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Outflank",
+    "summary": "Puoi facilmente trovare aperture nelle difese dei tuoi nemici.",
+    "sourceSummary": "You can easily find openings in your enemies' defenses.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Grande Fiancheggiatore",
+            "sourceText": "Outflank",
+            "featId": "outflank"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che tu e un alleato che ha anche questo talento state minacciando lo stesso nemico, siete considerati affiancare quel nemico se siete adiacenti a un quadrato non occupato da cui si sarebbe in grado di affiancare il nemico con il vostro alleato.\n\nNormale:\n\nDevi essere posizionato di fronte a un alleato per affiancare un avversario.",
+    "sourceDescription": "Whenever you and an ally who also has this feat are threatening the same foe, you are considered to be flanking that foe if you are adjacent to an unoccupied square from which you would be able to flank the foe with your ally.\n\nNormal:\n\nYou must be positioned opposite an ally to flank an opponent."
+  }
+}

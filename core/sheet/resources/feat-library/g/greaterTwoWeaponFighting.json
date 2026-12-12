@@ -35,5 +35,48 @@
       "message": "Applicare manualmente le regole di Combattere con Due Armi Superiore: https://golarion.altervista.org/wiki/Talenti/Combattere_con_Due_Armi_Superiore. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Two-Weapon Fighting",
+    "summary": "Sei incredibilmente abile a combattere con due armi allo stesso tempo.",
+    "sourceSummary": "You are incredibly skilled at fighting with two weapons at the same time.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 19, ",
+            "sourceText": "Dex 19, "
+          },
+          {
+            "text": "Combattere con Due Armi Migliorato",
+            "sourceText": "Improved Two-Weapon Fighting",
+            "featId": "improvedTwoWeaponFighting"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un terzo attacco con l'arma fuori mano, anche se con una penalità di -10.",
+    "sourceDescription": "You get a third attack with your off-hand weapon, albeit at a -10 penalty."
+  }
 }

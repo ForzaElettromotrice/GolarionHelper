@@ -29,5 +29,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Guerriero di 11° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pin Down",
+    "summary": "Blocca facilmente le fughe nemiche.",
+    "sourceSummary": "You easily block enemy escapes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "combattente",
+            "sourceText": "fighter"
+          },
+          {
+            "text": " Livello 11.",
+            "sourceText": " level 11th."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un avversario che minacci fa un passo di 5 piedi o usa l'azione di ritiro, quell'avversario provoca un attacco di opportunità da parte tua. Se l'attacco colpisce, non infliggi danni, ma alla creatura bersaglio viene impedito di compiere l'azione di movimento che ha concesso un passo di 5 piedi o l'azione di ritiro e non si muove.",
+    "sourceDescription": "Whenever an opponent you threaten takes a 5-foot step or uses the withdraw action, that opponent provokes an attack of opportunity from you. If the attack hits, you deal no damage, but the targeted creature is prevented from making the move action that granted a 5-foot step or the withdraw action and does not move."
+  }
 }

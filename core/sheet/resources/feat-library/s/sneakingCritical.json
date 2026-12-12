@@ -1,0 +1,55 @@
+{
+  "id": "sneakingCritical",
+  "name": "Critico furtivo",
+  "description": "I tuoi colpi critici sono particolarmente mortali.\n\nOgni volta che confermi un colpo critico su un attacco di sneak, puoi lanciare un numero aggiuntivo di dadi di attacco di sneak pari al modificatore critico della tua arma.\n\nSpeciale:\n\nPuoi applicare gli effetti di una sola impresa critica a un determinato colpo critico a meno che tu non possieda la Maestria Critica.",
+  "types": [
+    "combat",
+    "critical"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Critico Focalizzato, bonus di attacco base +9, attacco di nascosto caratteristica di classe. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sneaking Critical",
+    "summary": "I tuoi colpi critici sono particolarmente mortali.",
+    "sourceSummary": "Your critical hits are particularly deadly.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", bonus di attacco base +9, ",
+            "sourceText": ", base attack bonus +9, "
+          },
+          {
+            "text": "attacco di nascosto",
+            "sourceText": "sneak attack"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che confermi un colpo critico su un attacco di sneak, puoi lanciare un numero aggiuntivo di dadi di attacco di sneak pari al modificatore critico della tua arma.\n\nSpeciale:\n\nPuoi applicare gli effetti di un solo talento critica a un determinato colpo critico a meno che tu non possieda la Maestria Critica.",
+    "sourceDescription": "Whenever you confirm a critical hit on a sneak attack, you can roll an additional number of sneak attack dice equal to your weapon's critical modifier.\n\nSpecial:\n\nYou can apply the effects of only one critical feat to a given critical hit unless you possess Critical Mastery."
+  }
+}

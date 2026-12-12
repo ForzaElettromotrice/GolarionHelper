@@ -120,7 +120,7 @@ var forms = {
 };
 
 var enumValues = {
-    featType: "general combat critical itemCreation metamagic teamwork style achievement channeling grit panache performance racial story mythic monster stare heroPoint alignment",
+    featType: "general combat critical itemCreation metamagic teamwork style achievement channeling grit panache performance racial story mythic monster stare heroPoint alignment conduit itemMastery weaponMastery faction meditation shieldMastery armorMastery origin esoteric bloodHex familiar combination betrayal trick targeting damnation gathlainCourtTitle coven",
     repeatability: "once differentChoices unlimited",
     modifierType: "bonus penalty",
     bonusType: "generic alchemical armor naturalArmor circumstance insight competence deflection luck inherent morale enhancement profane racial resistance sacred dodge shield size",
@@ -161,6 +161,7 @@ var valueLabels = {
     general:"Generale", combat:"Combattimento", critical:"Critico", itemCreation:"Creazione oggetto", metamagic:"Metamagia",
     teamwork:"Squadra", style:"Stile", achievement:"Impresa", channeling:"Incanalare", grit:"Grinta", panache:"Eleganza",
     performance:"Esibizione", racial:"Razziale", story:"Storia", mythic:"Mitico", monster:"Mostruoso", stare:"Occhiata",
+    origin:"Origine", conduit:"Condotto", itemMastery:"Padronanza degli oggetti", weaponMastery:"Padronanza delle armi", faction:"Fazione", meditation:"Meditazione", shieldMastery:"Padronanza degli scudi", armorMastery:"Padronanza delle armature", esoteric:"Esoterico", bloodHex:"Fattura di sangue", familiar:"Famiglio", combination:"Combinazione", betrayal:"Tradimento", trick:"Trucco", targeting:"Mira", damnation:"Dannazione", gathlainCourtTitle:"Titolo di corte dei gathlain", coven:"Congrega",
     heroPoint:"Punto eroe", alignment:"Allineamento", once:"Una volta", differentChoices:"Con scelte diverse", unlimited:"Illimitata",
     bonus:"Bonus", penalty:"Penalità", generic:"Senza tipo", alchemical:"Alchemico", armor:"Armatura", naturalArmor:"Armatura naturale",
     circumstance:"Circostanza", insight:"Cognitivo", competence:"Competenza", deflection:"Deviazione", luck:"Fortuna",

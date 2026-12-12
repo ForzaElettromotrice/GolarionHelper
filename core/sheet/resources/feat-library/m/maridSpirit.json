@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Costituzione 15, Saggezza 15, Colpo Senz'Armi Migliorato, Pugno Elementale, Stile del Marid, Bonus di Attacco Base +11 o Monaco di 9° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Marid Spirit",
+    "summary": "Puoi manipolare l'energia fredda per proteggerti e congelare i tuoi nemici.",
+    "sourceSummary": "You can manipulate cold energy to protect yourself and freeze your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 15, Sag 15, ",
+            "sourceText": "Con 15, Wis 15, "
+          },
+          {
+            "text": "Pugno Elementale",
+            "sourceText": "Elemental Fist",
+            "featId": "elementalFist"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile del Marid",
+            "sourceText": "Marid Style",
+            "featId": "maridStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +11 o livello monaco 9.",
+            "sourceText": ", base attack bonus +11 or monk level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un ulteriore tentativo di pugno elementare al giorno. Durante l'utilizzo di Maride Style, si ottiene resistenza al freddo pari al bonus di attacco base, o livello monaco più bonus di attacco base guadagnato da livelli in classi diverse da monaco, a seconda di quale sia superiore. Mentre negato il bonus Destrezza a CA si è anche negato questa resistenza. Le creature che subiscono danni da freddo dal tuo attacco di Pugno Elementale devono riuscire a un Tiro salvezza in Forza (CD 10 +1/2 il tuo livello di personaggio + il tuo modificatore Sag) o rimanere impigliate nel ghiaccio per 1d4 round. Il ghiaccio ha punti ferita pari a tre volte il tuo livello di attacco base o di livello monaco, a seconda di quale sia più alto, e una CC di rottura di 15 + il tuo bonus di attacco base o livello monaco, a seconda di quale sia più alto. Distruggere o rompere il ghiaccio pone fine alla condizione di impigliamento.",
+    "sourceDescription": "You gain one additional Elemental Fist attempt per day. While using Marid Style, you gain cold resistance equal to your base attack bonus, or monk level plus base attack bonus gained from levels in classes other than monk, whichever is higher. While denied your Dexterity bonus to AC you are also denied this resistance. Creatures that take cold damage from your Elemental Fist attack must succeed at a Fortitude save (DC 10 + 1/2 your character level + your Wis modifier) or become entangled in ice for 1d4 rounds. The ice has hit points equal to three times your base attack bonus or monk level, whichever is higher, and a break DC of 15 + your base attack bonus or monk level, whichever is higher. Destroying or breaking the ice ends the entangled condition."
+  }
 }

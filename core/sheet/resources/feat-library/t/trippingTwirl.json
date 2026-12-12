@@ -49,5 +49,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (bastone ferrato); Prerequisito da verificare manualmente: Arma Specializzata (bastone ferrato); Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tripping Twirl",
+    "summary": "Puoi effettuare un attacco di viaggio con un quarterstaff su tutti i nemici adiacenti.",
+    "sourceSummary": "You can make a trip attack with a quarterstaff on all adjacent enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Bastone Sbilanciante",
+            "sourceText": "Tripping Staff",
+            "featId": "trippingStaff"
+          },
+          {
+            "text": ", bonus di attacco base +12.",
+            "sourceText": ", base attack bonus +12."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione a tutto tondo, mentre brandendo un quarto di staff a due mani, è possibile tentare una manovra di combattimento di viaggio contro ogni nemico adiacente a voi.\n\nSpeciale:\n\nSe sei un mago con il magus archetipo del personale, puoi usare lo strike incantesimo su qualsiasi manovra di combattimento di un viaggio che fai con il personale.",
+    "sourceDescription": "As a full-round action, while wielding a quarterstaff two-handed, you can attempt a trip combat maneuver against each enemy adjacent to you.\n\nSpecial:\n\nIf you are a magus with the staff magus archetype, you can use spellstrike on any one trip combat maneuver you make with the staff."
+  }
 }

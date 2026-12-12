@@ -33,5 +33,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Cleaving Finish",
+    "summary": "Quando colpisci un avversario, puoi continuare il tuo swing in un altro bersaglio.",
+    "sourceSummary": "When you strike down an opponent, you can continue your swing into another target.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Incalzare",
+            "sourceText": "Cleave",
+            "featId": "cleave"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Se si effettua un attacco in mischia, e il bersaglio scende a 0 o meno punti ferita a seguito del tuo attacco, è possibile effettuare un altro attacco in mischia utilizzando il bonus di attacco base più alto contro un altro avversario a portata di mano. Puoi fare solo un attacco extra per round con questo talento.",
+    "sourceDescription": "If you make a melee attack, and your target drops to 0 or fewer hit points as a result of your attack, you can make another melee attack using your highest base attack bonus against another opponent within reach. You can make only one extra attack per round with this feat."
+  }
 }

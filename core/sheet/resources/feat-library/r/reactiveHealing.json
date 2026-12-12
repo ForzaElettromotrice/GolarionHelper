@@ -23,5 +23,60 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incanalare Rapido o Incantesimi Rapidi; privilegio di classe Incanalare Energia o Imposizione delle Mani. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Reactive Healing",
+    "summary": "Puoi incanalare l'energia di guarigione in risposta a un attacco che ti farebbe cadere incosciente.",
+    "sourceSummary": "You can channel healing energy in response to an attack that would knock you unconscious.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incanalare Rapido",
+            "sourceText": "Quick Channel",
+            "featId": "quickChannel"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Incantesimi Rapidi",
+            "sourceText": "Quicken Spell",
+            "featId": "quickenSpell"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "energia del canale",
+            "sourceText": "channel energy"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "posare sulle mani",
+            "sourceText": "lay on hands"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando il danno causato da un attacco o da un effetto ti ridurrebbe a 0 o meno punti ferita, puoi spendere un uso dell'energia del canale (di una forma che ti guarirebbe) o mettere le mani come azione immediata per guarire te stesso. La guarigione colpisce solo te, anche se normalmente colpisce gli altri.",
+    "sourceDescription": "When the damage from an attack or an effect would reduce you to 0 or fewer hit points, you can expend one use of channel energy (of a form that would heal you) or lay on hands as an immediate action to heal yourself. The healing affects only you, even if it would normally affect others."
+  }
 }

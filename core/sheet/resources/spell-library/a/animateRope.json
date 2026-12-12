@@ -50,5 +50,72 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: una corda od oggetto simile, della lunghezza massima di 15 m + 1,5 m/livello; vedi testo. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Animate Rope",
+    "description": "È possibile animare un oggetto non vivente simile a una corda. La lunghezza massima assume una corda con un diametro di 1 pollice. Ridurre la lunghezza massima del 50% per ogni pollice aggiuntivo di spessore e aumentarla del 50% per ogni riduzione del diametro della corda della metà.\n\nI possibili comandi sono \"bobina\" (formare una pila ordinata e arrotolata), \"bobina e nodo\", \"loop\", \"loop e nodo\", \"lega e nodo\" e gli opposti di tutto quanto sopra (\"sganciare\" e così via). Puoi dare un comando ad ogni round come azione di movimento, come se dirigesse un incantesimo attivo.\n\nLa corda può avvolgere solo una creatura o un oggetto entro 0,3 m da esso - non serpente verso l'esterno - quindi deve essere gettato vicino al bersaglio previsto. In questo modo è necessario un lancio di attacco di contatto a distanza di successo (intervallo di incremento di 3 m). Una tipica corda di canapa da 1 pollice di diametro ha 2 punti ferita, CA 10, e richiede una prova di Forza CD 23 per farlo scoppiare. La corda non infligge danni, ma può essere utilizzata come linea di viaggio o per causare un singolo avversario che fallisce un tiro salvezza sui Riflessi per diventare intralciato. Una creatura in grado di lanciare incantesimi vincolati da questo incantesimo deve effettuare una prova di concentrazione con una CD di 15 + il livello dell'incantesimo per lanciare un incantesimo. Una creatura entangled può scivolare via con un controllo CD 20 Artista della Fuga.\n\nLa corda stessa e tutti i nodi legati in essa non sono magici.\n\nL'incantesimo non può influenzare gli oggetti portati o indossati da una creatura.",
+    "sourceDescription": "You can animate a nonliving rope-like object. The maximum length assumes a rope with a 1-inch diameter. Reduce the maximum length by 50% for every additional inch of thickness, and increase it by 50% for each reduction of the rope's diameter by half.\n\nThe possible commands are \"coil\" (form a neat, coiled stack), \"coil and knot,\" \"loop,\" \"loop and knot,\" \"tie and knot,\" and the opposites of all of the above (\"uncoil,\" and so forth). You can give one command each round as a move action, as if directing an active spell.\n\nThe rope can enwrap only a creature or an object within 1 foot of it - it does not snake outward - so it must be thrown near the intended target. Doing so requires a successful ranged touch attack roll (range increment 10 feet). A typical 1-inch-diameter hemp rope has 2 hit points, AC 10, and requires a DC 23 Strength check to burst it. The rope does not deal damage, but it can be used as a trip line or to cause a single opponent that fails a Reflex saving throw to become entangled. A creature capable of spellcasting that is bound by this spell must make a concentration check with a DC of 15 + the spell's level to cast a spell. An entangled creature can slip free with a DC 20 Escape Artist check.\n\nThe rope itself and any knots tied in it are not magical.\n\nThe spell cannot affect objects carried or worn by a creature.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Trasmutazione",
+        "sourceDescription": "Transmutation"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 1, Assassino della Mantide Rossa 1, Bardo 1, Mago 1, Mesmerista 1, Parapsichico 1, Scaldo 1, Stregone 1",
+        "sourceDescription": "Arcanist 1, Bard 1, Mesmerist 1, Psychic 1, Red mantis assassin 1, Skald 1, Sorcerer 1, Wizard 1"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Artificio 1",
+        "sourceDescription": "Artifice 1"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S",
+        "sourceDescription": "V, S"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "medio (30 m + 3 m/livello)",
+        "sourceDescription": "medium (100 ft. + 10 ft./level)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "una corda od oggetto simile, della lunghezza massima di 15 m + 1,5 m/livello; vedi testo",
+        "sourceDescription": "one rope-like object, length up to 50 ft. + 5 ft./level; see text"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "1 round/livello",
+        "sourceDescription": "1 round/level"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "nessuno",
+        "sourceDescription": "none"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "no",
+        "sourceDescription": "no"
+      }
+    ]
+  }
 }

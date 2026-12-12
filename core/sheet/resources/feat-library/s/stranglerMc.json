@@ -1,0 +1,55 @@
+{
+  "id": "stranglerMc",
+  "name": "Strangolatore (MC)",
+  "description": "Puoi soffocare i nemici con un lazo.\n\nQuando si e' infilato con successo una creatura con un lasso e ha battuto il bersaglio di 5 o più CMD, l'obiettivo non puo' parlare sopra un sussurro e deve avere successo a un controllo di concentrazione (CD = 20 + il livello di incantesimo) per lanciare un incantesimo con un componente verbale, usare un articolo di parola di comando, o usare qualsiasi magia che richieda il discorso. Inoltre, la CD di un Escape Artist controlla di scivolare via da un lazo che stai usando è uguale a 15 o la tua CMD, a seconda di quale sia più alta.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Competenza nelle Armi Esotiche (lasso), Arma Focalizzata (lasso). Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Strangler (MC)",
+    "summary": "Puoi soffocare i nemici con un lazo.",
+    "sourceSummary": "You can choke foes with a lasso.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (lasso), ",
+            "sourceText": " (lasso), "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (lasso).",
+            "sourceText": " (lasso)."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si e' infilato con successo una creatura con un lasso e ha battuto il bersaglio di 5 o più DMC, l'obiettivo non puo' parlare sopra un sussurro e deve avere successo a una prova di concentrazione (CD = 20 + il livello di incantesimo) per lanciare un incantesimo con un componente verbale, usare un articolo di parola di comando, o usare qualsiasi magia che richieda il discorso. Inoltre, la CD di un Artista della Fuga controlla di scivolare via da un lazo che stai usando è uguale a 15 o la tua DMC, a seconda di quale sia più alta.",
+    "sourceDescription": "When you successfully entangle a creature with a lasso and beat the target's CMD by 5 or more, the target cannot speak above a whisper and must succeed at a concentration check (DC = 20 + your CMB + the spell level) to cast a spell with a verbal component, use a command word item, or use any magic requiring speech. Additionally, the DC of an Escape Artist check to slip free of a lasso you are using equals 15 or your CMD, whichever is higher."
+  }
+}

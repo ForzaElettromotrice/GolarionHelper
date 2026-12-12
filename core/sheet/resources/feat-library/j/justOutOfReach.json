@@ -1,0 +1,72 @@
+{
+  "id": "justOutOfReach",
+  "name": "Appena fuori portata",
+  "description": "Più un attaccante è lontano da te, più facilmente eviti i suoi attacchi da combattimento ravvicinato.\n\nQuando un nemico a più di 5 piedi di distanza da te fa un attacco in mischia contro di te usando la portata, ottieni un bonus di schivata +4 alla tua CA contro l'attacco.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Just Out of Reach",
+    "summary": "Più un attaccante è lontano da te, più facilmente eviti i suoi attacchi da combattimento ravvicinato.",
+    "sourceSummary": "The farther an attacker is from you, the more easily you avoid its melee attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando un nemico a più di 5 piedi di distanza da te fa un attacco in mischia contro di te usando la portata, ottieni un bonus di schivare +4 alla tua CA contro l'attacco.",
+    "sourceDescription": "When a foe more than 5 feet away from you makes a melee attack against you using reach, you gain a +4 dodge bonus to your AC against the attack."
+  }
+}

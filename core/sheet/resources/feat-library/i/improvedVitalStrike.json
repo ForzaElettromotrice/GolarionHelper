@@ -25,5 +25,35 @@
       "message": "Applicare manualmente le regole di Colpo Vitale Migliorato: https://golarion.altervista.org/wiki/Talenti/Colpo_Vitale_Migliorato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Vital Strike",
+    "summary": "Puoi fare un singolo attacco che infligge una grande quantità di danni.",
+    "sourceSummary": "You can make a single attack that deals a large amount of damage.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza l'azione di attacco, è possibile effettuare un attacco al bonus di attacco base più alto che infligge danni aggiuntivi. Lanciare i dadi di danno dell'arma per l'attacco tre volte e aggiungere i risultati insieme prima di aggiungere bonus da Forza, abilità dell'arma (come fiammante), danni basati sulla precisione e altri bonus di danno. Questi dadi di danno extra non si moltiplicano su un colpo critico, ma vengono aggiunti al totale.",
+    "sourceDescription": "When you use the attack action, you can make one attack at your highest base attack bonus that deals additional damage. Roll the weapon's damage dice for the attack three times and add the results together before adding bonuses from Strength, weapon abilities (such as flaming), precision based damage, and other damage bonuses. These extra weapon damage dice are not multiplied on a critical hit, but are added to the total."
+  }
 }

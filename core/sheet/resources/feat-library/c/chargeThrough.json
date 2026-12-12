@@ -34,5 +34,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Oltrepassare Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Charge Through",
+    "summary": "Puoi sconfiggere i nemici quando carichi.",
+    "sourceSummary": "You can overrun enemies when charging.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Oltrepassare Migliorato",
+            "sourceText": "Improved Overrun",
+            "featId": "improvedOverrun"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua una carica, è possibile tentare di superare una creatura nel percorso della carica come azione gratuita. Se si riesce a superare quella creatura, è possibile completare la carica. Se il superamento non ha successo, la carica termina nello spazio direttamente davanti a quella creatura.\n\nNormale:\n\nDevi avere un percorso chiaro verso l'obiettivo della tua carica.",
+    "sourceDescription": "When making a charge, you can attempt to overrun one creature in the path of the charge as a free action. If you successfully overrun that creature, you can complete the charge. If the overrun is unsuccessful, the charge ends in the space directly in front of that creature.\n\nNormal:\n\nYou must have a clear path toward the target of your charge."
+  }
 }

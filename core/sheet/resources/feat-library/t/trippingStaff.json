@@ -40,5 +40,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (bastone ferrato); Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tripping Staff",
+    "summary": "Puoi fare un attacco di viaggio con il tuo staff di quarti.",
+    "sourceSummary": "You can make a trip attack with your quarterstaff.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Trattate le quarti come se avessero la caratteristica speciale del viaggio.\n\nSpeciale:\n\nSe sei un mago con il magus archetipo del personale, puoi usare lo strike incantesimo su qualsiasi manovra di combattimento di viaggio che fai con il personale.",
+    "sourceDescription": "You treat quarterstaves as if they had the trip special feature.\n\nSpecial:\n\nIf you are a magus with the staff magus archetype, you can use spellstrike on any trip combat maneuver you make with the staff."
+  }
 }

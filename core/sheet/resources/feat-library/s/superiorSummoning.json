@@ -29,5 +29,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: incantatore di 3° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Superior Summoning",
+    "summary": "Puoi evocare più creature.",
+    "sourceSummary": "You can summon more creatures.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Aumentare Evocazione",
+            "sourceText": "Augment Summoning",
+            "featId": "augmentSummoning"
+          },
+          {
+            "text": ", livello spellcaster 3.",
+            "sourceText": ", caster level 3rd."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si lancia un incantesimo di citazione che evoca più di una creatura, aggiungerne una al numero totale di creature convocate.",
+    "sourceDescription": "Each time you cast a summoning spell that conjures more than one creature, add one to the total number of creatures summoned."
+  }
 }

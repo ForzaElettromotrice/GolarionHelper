@@ -32,5 +32,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata con l'arma preferita della propria divinità; Prerequisito da verificare manualmente: si deve venerare e ricevere incantesimi da una divinità Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Weapon of the Chosen",
+    "summary": "Otterrai un favore ancora maggiore quando userai l'arma preferita della tua divinità.",
+    "sourceSummary": "You gain even greater favor when you use your deity's favored weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con l'arma preferita della tua divinità, ",
+            "sourceText": " with your deity's favored weapon, "
+          },
+          {
+            "text": "Arma del Prescelto",
+            "sourceText": "Weapon of the Chosen",
+            "featId": "weaponOfTheChosen"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Questo talento agisce come arma del prescelto, tranne che si ottiene i benefici su tutti gli attacchi fino all'inizio del tuo prossimo turno. I tuoi attacchi ottengono un singolo componente di allineamento della tua divinità - caotica, malvagia, buona o legittima - allo scopo di superare la riduzione del danno. Se la tua divinità è neutrale senza altri componenti di allineamento, i tuoi attacchi invece superano la riduzione del danno come se la tua arma fosse sia ferro freddo che argento.",
+    "sourceDescription": "This feat acts as Weapon of the Chosen, except you gain the benefits on all attacks until the start of your next turn. Your attacks gain a single alignment component of your deity - either chaotic, evil, good, or lawful - for the purpose of overcoming damage reduction. If your deity is neutral with no other alignment components, your attacks instead overcome damage reduction as though your weapon were both cold iron and silver."
+  }
 }

@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Called Shot",
+    "summary": "Puoi fare più colpi chiamati in cui altri potrebbero atterrare ma uno.",
+    "sourceSummary": "You can make multiple called shots where others could land but one.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Chiamato Shot",
+        "sourceDescription": "Called Shot"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Mirato Migliorato",
+            "sourceText": "Improved Called Shot",
+            "featId": "improvedCalledShot"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si effettua un attacco, è possibile scegliere di sostituire quell'attacco con un colpo chiamato. Puoi fare più colpi chiamati in un singolo round. Ogni tiro aggiuntivo chiamato dopo il primo fatto nello stesso round richiede una penalità di -5. Inoltre, un colpo chiamato che infligge metà dei danni alla salute della creatura (minimo 40) è un colpo debilitante.\n\nNormale:\n\nPuoi fare solo un tiro chiamato in un round come azione a tutto tondo. Un colpo chiamato che infligge 50 punti di danno è un colpo debilitante.",
+    "sourceDescription": "Whenever you make an attack, you can choose to replace that attack with a called shot. You can make multiple called shots in a single round. Each additional called shot after the first made in the same round takes a -5 penalty. In addition, a called shot that deals half the creature's hit points of damage (minimum 40) is a debilitating blow.\n\nNormal:\n\nYou can make only one called shot in a round as a full-round action. A called shot that deals 50 points of damage is a debilitating blow."
+  }
 }

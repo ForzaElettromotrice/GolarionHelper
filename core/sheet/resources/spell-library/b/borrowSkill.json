@@ -37,5 +37,66 @@
       "message": "Verificare e applicare manualmente le regole di Abilità in Prestito: https://golarion.altervista.org/wiki/Incantesimi/Abilit%C3%A0_in_Prestito Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "1"
+  "maxTargetsExpression": "1",
+  "wikiArticle": {
+    "sourceName": "Borrow Skill",
+    "description": "Prendi in prestito una delle abilità conosciute del bersaglio. Dopo aver toccato il soggetto, è possibile effettuare un singolo controllo con l'abilità scelta utilizzando i ranghi di abilità del soggetto, ma modificato dalla propria abilità chiave. Se si impiega più tempo della durata dell'incantesimo per effettuare l'assegno o l'assegno richiede più tempo, allora fallisce e si deve utilizzare il proprio rango di abilità (se presente). Se l'abilità presa in prestito è un'abilità di classe per te, ottieni il bonus +3 sui controlli usando quell'abilità.",
+    "sourceDescription": "You borrow one of the target's known skills. After touching the subject, you can make a single check with the chosen skill using the subject's skill ranks, but modified by your own key ability. If you take longer than the spell's duration to make the check or the check requires more time, then it fails and you must use your own skill ranks (if any). If the borrowed skill is a class skill for you, you gain the +3 bonus on checks using that skill.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Trasmutazione",
+        "sourceDescription": "Transmutation"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Bardo 1, Medium 1, Parapsichico 1, Scaldo 1",
+        "sourceDescription": "Bard 1, Medium 1, Psychic 1, Skald 1"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "S",
+        "sourceDescription": "S"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "contatto",
+        "sourceDescription": "touch"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "1 creatura toccata",
+        "sourceDescription": "creature touched"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "fino a 1 round/livello (vedi descrizione)",
+        "sourceDescription": "up to 1 round/level (see description)"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (innocuo)",
+        "sourceDescription": "Will negates (harmless)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì (innocuo)",
+        "sourceDescription": "yes (harmless)"
+      }
+    ]
+  }
 }

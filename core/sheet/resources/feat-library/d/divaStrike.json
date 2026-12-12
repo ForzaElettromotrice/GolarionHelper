@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Carisma 15, BAB +7 o Bardo di 7° livello, Fintare Migliorato, Maestria in Combattimento, Stile della Diva. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Diva Strike",
+    "summary": "Quelli distratti dalla tua performance si lasciano aperti ad attacchi feroci.",
+    "sourceSummary": "Those distracted by your performance leave themselves open to vicious attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 15; ",
+            "sourceText": "Cha 15; "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Stile della Diva",
+            "sourceText": "Diva Style",
+            "featId": "divaStyle"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Fintare Migliorato",
+            "sourceText": "Improved Feint",
+            "featId": "improvedFeint"
+          },
+          {
+            "text": "; Bonus attacco base +7 o livello bardo 7°.",
+            "sourceText": "; base attack bonus +7 or bard level 7th."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Diva Style, la prima volta che colpisci con un'arma da mischia in un round, infliggi un'ulteriore quantità di danni pari al modificatore di Carisma a un bersaglio a cui viene negato il bonus di Destrezza in CA. Questo danno è basato sulla precisione e non si moltiplica su un colpo critico.",
+    "sourceDescription": "While using Diva Style, the first time you hit with a melee weapon in a round, you deal an additional amount of damage equal to your Charisma modifier to a target that is denied its Dexterity bonus to AC. This damage is precision-based, and is not multiplied on a critical hit."
+  }
 }

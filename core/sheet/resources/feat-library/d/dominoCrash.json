@@ -1,0 +1,87 @@
+{
+  "id": "dominoCrash",
+  "name": "Caduta a catena",
+  "description": "Si mettono i vostri avversari l'uno nell'altro, usando un nemico per mettere da parte un altro.\n\nQuando si posiziona con successo un avversario, se si tenta di riposizionarlo in un quadrato già occupato da un'altra creatura, è possibile tentare un controllo di manovra di combattimento come azione immediata per riposizionare quella creatura. Si prende una penalità -4 su questo assegno. Se hai successo, la seconda creatura viene spinta di 5 piedi nella direzione del movimento del tuo bersaglio originale. Puoi spostare il bersaglio secondario di altri 5 piedi per ogni 5 con cui superi la CMD del bersaglio secondario. Il bersaglio secondario non provoca attacchi di opportunità a causa di questo movimento a meno che non si abbia l'impresa di Riposizionamento Superiore. Se non riesci a controllare la tua manovra di combattimento, il movimento del tuo bersaglio originale termina davanti al bersaglio secondario.\n\nNormale:\n\nNon è possibile riposizionare una creatura in un quadrato occupato da un oggetto solido o un ostacolo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Riposizionare Migliorato",
+      "feat": {
+        "id": "improvedReposition"
+      }
+    },
+    {
+      "description": "Whipcrack",
+      "feat": {
+        "id": "whipcrack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Domino Crash",
+    "summary": "Si mettono i vostri avversari l'uno nell'altro, usando un nemico per mettere da parte un altro.",
+    "sourceSummary": "You knock your opponents into each other, using one enemy to shove aside another.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riposizionare Migliorato",
+            "sourceText": "Improved Reposition",
+            "featId": "improvedReposition"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schiocco di frusta",
+            "sourceText": "Whipcrack",
+            "featId": "whipcrack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si posiziona con successo un avversario, se si tenta di riposizionarlo in un quadrato già occupato da un'altra creatura, è possibile tentare una prova di manovra in combattimento come azione immediata per riposizionare quella creatura. Si prende una penalità -4 su questo assegno. Se hai successo, la seconda creatura viene spinta di 5 piedi nella direzione del movimento del tuo bersaglio originale. Puoi spostare il bersaglio secondario di altri 5 piedi per ogni 5 con cui superi la DMC del bersaglio secondario. Il bersaglio secondario non provoca attacchi di opportunità a causa di questo movimento a meno che non si abbia l'impresa di Riposizionamento Superiore. Se non riesci a controllare la tua manovra di combattimento, il movimento del tuo bersaglio originale termina davanti al bersaglio secondario.\n\nNormale:\n\nNon è possibile riposizionare una creatura in un quadrato occupato da un oggetto solido o un ostacolo.",
+    "sourceDescription": "When you successfully reposition an opponent, if you attempt to reposition it into a square already occupied by another creature, you can attempt a combat maneuver check as an immediate action to reposition that creature. You take a -4 penalty on this check. If you are successful, the second creature is pushed 5 feet in the direction of your original target's movement. You can move the secondary target an additional 5 feet for every 5 by which you exceed the secondary target's CMD. The secondary target does not provoke attacks of opportunity because of this movement unless you have the Greater Reposition feat. If you fail your combat maneuver check, the movement of your original target ends in front of the secondary target.\n\nNormal:\n\nYou can't reposition a creature into a square that is occupied by a solid object or obstacle."
+  }
+}

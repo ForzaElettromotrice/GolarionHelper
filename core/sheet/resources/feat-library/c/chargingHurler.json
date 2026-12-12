@@ -21,5 +21,35 @@
       "message": "Applicare manualmente le regole di Lanciare in Carica: https://golarion.altervista.org/wiki/Talenti/Lanciare_in_Carica. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Charging Hurler",
+    "summary": "Sai come usare il tuo slancio per migliorare i tuoi attacchi con le armi lanciate.",
+    "sourceSummary": "You know how to use your momentum to enhance your thrown weapon attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile utilizzare le regole di carica per effettuare un attacco di arma lanciata. Si applicano tutti i parametri di una carica, tranne che devi solo avvicinarti al tuo avversario e devi terminare il tuo movimento entro 30 piedi da quell'avversario. Se lo fai, puoi effettuare un singolo attacco con arma lanciata contro quell'avversario, ottenendo il bonus +2 sul tiro per colpire e prendendo una penalità di -2 alla tua CA fino all'inizio del tuo prossimo turno.",
+    "sourceDescription": "You can use the charge rules to make a thrown weapon attack. All the parameters of a charge apply, except that you must only move closer to your opponent, and you must end your movement within 30 feet of that opponent. If you do, you can make a single thrown weapon attack against that opponent, gaining the +2 bonus on the attack roll and taking a -2 penalty to your AC until the start of your next turn."
+  }
 }

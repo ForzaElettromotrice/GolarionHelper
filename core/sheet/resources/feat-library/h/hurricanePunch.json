@@ -1,0 +1,87 @@
+{
+  "id": "hurricanePunch",
+  "name": "Uragano Punch",
+  "description": "I tuoi colpi veloci colpiscono con la forza di un uragano, spingendo via i tuoi nemici.\n\nQuando colpisci la stessa creatura con colpi disarmati almeno due volte nello stesso round, puoi tentare una manovra di combattimento di corsa contro quella creatura come azione rapida. Puoi anche muoverti con il bersaglio anche se non hai più movimento, ma la distanza che ti muovi non può superare la metà della tua velocità.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Spingere Migliorato",
+      "feat": {
+        "id": "improvedBullRush"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Hurricane Punch",
+    "summary": "I tuoi colpi veloci colpiscono con la forza di un uragano, spingendo via i tuoi nemici.",
+    "sourceSummary": "Your fast strikes hit with the force of a hurricane, pushing your foes away.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando colpisci la stessa creatura con colpi disarmati almeno due volte nello stesso round, puoi tentare una manovra di combattimento di corsa contro quella creatura come azione veloce. Puoi anche muoverti con il bersaglio anche se non hai più movimento, ma la distanza che ti muovi non può superare la metà della tua velocità.",
+    "sourceDescription": "When you hit the same creature with unarmed strikes at least twice in the same round, you can attempt a bull rush combat maneuver against that creature as a swift action. You can also move with the target even if you have no movement remaining, but the distance you move can't exceed half your speed."
+  }
+}

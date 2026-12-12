@@ -24,5 +24,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Bonus di Attacco Base +6, privilegio di classe Raffica dell'Attaccabrighe o Raffica di Colpi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pummeling Style",
+    "summary": "I tuoi colpi disarmati si intrecciano in una combinazione senza sforzo, concentrandosi sui punti che hai indebolito con l'ultimo colpo.",
+    "sourceSummary": "Your unarmed strikes weave together in an effortless combo, focusing on the spots you've weakened with the last hit.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": "; bonus di attacco base +6, la funzione classe di raffica di rissa, o la raffica di colpi.",
+            "sourceText": "; base attack bonus +6, brawler's flurry class feature, or flurry of blows class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si utilizza un'azione di attacco completo o una raffica di colpi per effettuare più attacchi contro un singolo avversario con colpi disarmati, il totale dei danni da tutti i colpi prima di applicare la riduzione del danno. Questa abilità funziona solo con colpi disarmati, non importa quali altre abilità si potrebbero possedere.",
+    "sourceDescription": "Whenever you use a full-attack action or flurry of blows to make multiple attacks against a single opponent with unarmed strikes, total the damage from all hits before applying damage reduction. This ability works only with unarmed strikes, no matter what other abilities you might possess."
+  }
 }

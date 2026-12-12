@@ -1,0 +1,42 @@
+{
+  "id": "traditionalWeapons",
+  "name": "Armi tradizionali",
+  "description": "Sei un maestro nell'utilizzare armi semplici e affidabili nel tempo contro armi strane o tecnologiche.\n\nRiceverai un bonus di +2 sui controlli di manovra di combattimento contro creature che impugnano armi esotiche, armi da fuoco o armi tecnologiche. Riceverai anche un bonus di +2 alla tua CMD ogni volta che un avversario tenta una manovra di combattimento contro di te mentre impugna una tale arma. Otterrai questi bonus solo se non stai brandendo un'arma esotica, un'arma da fuoco o un'arma tecnologica.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Traditional Weapons",
+    "summary": "Sei un maestro nell'utilizzare armi semplici e affidabili nel tempo contro armi strane o tecnologiche.",
+    "sourceSummary": "You're a master of utilizing simple, time-trusted arms against strange or technological weapons.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13.",
+            "sourceText": "Int 13."
+          }
+        ]
+      }
+    ],
+    "description": "Riceverai un bonus di +2 sulle prove di manovra in combattimento contro creature che impugnano armi esotiche, armi da fuoco o armi tecnologiche. Riceverai anche un bonus di +2 alla tua DMC ogni volta che un avversario tenta una manovra di combattimento contro di te mentre impugna una tale arma. Otterrai questi bonus solo se non stai brandendo un'arma esotica, un'arma da fuoco o un'arma tecnologica.",
+    "sourceDescription": "You receive a +2 bonus on combat maneuver checks against creatures wielding exotic weapons, firearms, or technological weapons. You also receive a +2 bonus to your CMD whenever an opponent attempts any combat maneuver against you while wielding such a weapon. You gain these bonuses only if you are not wielding an exotic weapon, firearm, or technological weapon."
+  }
+}

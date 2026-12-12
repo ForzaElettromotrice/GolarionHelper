@@ -39,5 +39,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disengaging Flourish",
+    "summary": "Distrarre i tuoi avversari ti dà l'opportunità di fare un rapido ritiro.",
+    "sourceSummary": "Distracting your opponents gives you the opportunity to make a swift retreat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fintare Disimpegnante",
+            "sourceText": "Disengaging Feint",
+            "featId": "disengagingFeint"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fintare Migliorato",
+            "sourceText": "Improved Feint",
+            "featId": "improvedFeint"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, fai una prova di Raggirare contro ogni avversario che attualmente ti minaccia. Se riesci contro almeno un avversario, puoi passare alla tua velocità. Questo movimento non provoca attacchi di opportunità da parte di qualsiasi avversario contro cui sei riuscito a fingere.",
+    "sourceDescription": "As a standard action, make a Bluff check against each opponent that currently threatens you. If you succeed against at least one opponent, you can move up to your speed. This movement does not provoke attacks of opportunity from any opponent you succeeded at feinting against."
+  }
 }

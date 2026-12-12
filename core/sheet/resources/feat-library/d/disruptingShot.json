@@ -33,5 +33,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Guerriero di 6° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disrupting Shot",
+    "summary": "Con un tiro ben piazzato, renderai più difficile per un avversario vicino lanciare incantesimi.",
+    "sourceSummary": "With a well-placed shot, you make it harder for a nearby opponent to cast spells.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", livello combattente 6.",
+            "sourceText": ", fighter level 6th."
+          }
+        ]
+      }
+    ],
+    "description": "Se si prepara un'azione per sparare un avversario che lancia un incantesimo entro 30 piedi e colpire con successo l'avversario con un attacco a distanza, la concentrazione CD per lanciare con successo l'incantesimo è aumentata di +4.",
+    "sourceDescription": "If you ready an action to shoot an opponent casting a spell within 30 feet and successfully hit that opponent with a ranged attack, the concentration DC to successfully cast the spell is increased by +4."
+  }
 }

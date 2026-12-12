@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcatura Mostruosa, livello del personaggio pari o superiore a quello indicato nella voce “Padronanza” della propria Cavalcatura. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Monstrous Mount Mastery",
+    "summary": "La tua mostruosa cavalcatura ha sviluppato un'abilità che normalmente possiederebbe solo la sua famiglia selvaggia.",
+    "sourceSummary": "Your monstrous mount has developed an ability that only its wild kin would normally possess.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cavalcatura Mostruosa",
+            "sourceText": "Monstrous Mount",
+            "featId": "monstrousMount"
+          },
+          {
+            "text": ", livello del personaggio uguale o superiore a quello elencato nella voce Mastery della tua cavalcatura.",
+            "sourceText": ", character level equal to or higher than that listed in your mount's Mastery entry."
+          }
+        ]
+      }
+    ],
+    "description": "La tua mostruosa cavalcata guadagna le abilità e i bonus elencati sotto Mastery nel suo blocco di stati. Devi essere almeno del livello indicato per la montatura per utilizzare queste abilità, quindi se si respinge una montatura e si ottiene una nuova montatura di un tipo diverso, si mantiene l'impresa ma potrebbe non essere ancora di livello sufficiente per la nuova montatura per ottenere i suoi vantaggi di Maestria.\n\nNormale:\n\nUn monte mostruoso non è in grado di usare le sue abilità di Maestria indipendentemente dal suo avanzamento.",
+    "sourceDescription": "Your monstrous mount gains the abilities and bonuses listed under Mastery in its stat block. You must be of at least the indicated level for the mount to use these abilities, so if you dismiss a mount and gain a new mount of a different type, you retain the feat but might not yet be of sufficient level for the new mount to gain its Mastery benefits.\n\nNormal:\n\nA monstrous mount is unable to use its Mastery abilities regardless of its advancement."
+  }
 }

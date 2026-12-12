@@ -32,5 +32,44 @@
       "message": "Applicare manualmente le regole di Critico Inesorabile: https://golarion.altervista.org/wiki/Talenti/Critico_Inesorabile. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Exhausting Critical",
+    "summary": "I tuoi colpi critici fanno sì che gli avversari si esauriscano.",
+    "sourceSummary": "Your critical hits cause opponents to become exhausted.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Critico Affaticante",
+            "sourceText": "Tiring Critical",
+            "featId": "tiringCritical"
+          },
+          {
+            "text": ", bonus di attacco base +15.",
+            "sourceText": ", base attack bonus +15."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si segna un colpo critico su un nemico, il bersaglio si esaurisce immediatamente. Questo talento non ha effetto sulle creature esauste.\n\nSpeciale:\n\nPuoi applicare gli effetti di un'impresa critica a un determinato successo critico solo a meno che tu non possieda l'impresa di Maestria Critica.",
+    "sourceDescription": "When you score a critical hit on a foe, your target immediately becomes exhausted. This feat has no effect on exhausted creatures.\n\nSpecial:\n\nYou can only apply the effects of one critical feat to a given critical hit unless you possess the Critical Mastery feat."
+  }
 }

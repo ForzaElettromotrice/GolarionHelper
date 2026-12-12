@@ -1,0 +1,54 @@
+{
+  "id": "improvedDisarmPartner",
+  "name": "Partner di disarmo migliorato",
+  "description": "Sei sempre l'opportunista.\n\nQuando un alleato con questo talento fallisce un controllo di manovra di combattimento disarmato fatto al suo turno contro un nemico che è a portata di mano, puoi fare un attacco di opportunità contro quel nemico. Se quell'attacco di opportunità colpisce il nemico, puoi anche tentare un controllo di manovra di combattimento disarmato contro quell'avversario come parte di quell'attacco di opportunità.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Partner di disarmo",
+      "feat": {
+        "id": "disarmPartner"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +5",
+      "expression": "@bab >= 5"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Disarm Partner",
+    "summary": "Sei sempre l'opportunista.",
+    "sourceSummary": "You are ever the opportunist.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Partner di disarmo",
+            "sourceText": "Disarm Partner",
+            "featId": "disarmPartner"
+          },
+          {
+            "text": ", bonus di attacco base +5.",
+            "sourceText": ", base attack bonus +5."
+          }
+        ]
+      }
+    ],
+    "description": "Quando un alleato con questo talento fallisce una prova di manovra in combattimento disarmato fatto al suo turno contro un nemico che è a portata di mano, puoi fare un attacco di opportunità contro quel nemico. Se quell'attacco di opportunità colpisce il nemico, puoi anche tentare una prova di manovra in combattimento disarmato contro quell'avversario come parte di quell'attacco di opportunità.",
+    "sourceDescription": "When an ally with this feat fails a disarm combat maneuver check made on his turn against a foe that's within your melee reach, you can make an attack of opportunity against that foe. If that attack of opportunity hits the foe, you can also attempt a disarm combat maneuver check against that opponent as part of that attack of opportunity."
+  }
+}

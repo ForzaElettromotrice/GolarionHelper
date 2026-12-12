@@ -36,5 +36,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Privilegio di classe Attacco Furtivo; Prerequisito da verificare manualmente: un qualsiasi Talento di Critico Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sneaking Precision",
+    "summary": "La tua conoscenza dei punti vulnerabili dei tuoi nemici è particolarmente punitiva.",
+    "sourceSummary": "Your knowledge of your enemies' vulnerable spots is especially punishing.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco in sneak",
+            "sourceText": "Sneak attack"
+          },
+          {
+            "text": " +6d6, ",
+            "sourceText": " +6d6, "
+          },
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", qualsiasi impresa critica, bonus di attacco base +9.",
+            "sourceText": ", any critical feat, base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che attacchi con successo un avversario per la seconda volta al tuo turno, puoi passare un'azione veloce per applicare gli effetti di un'impresa critica che conosci a quell'avversario.",
+    "sourceDescription": "Whenever you successfully sneak attack an opponent for a second time on your turn, you can spend a swift action to apply the effects of one critical feat you know to that opponent."
+  }
 }

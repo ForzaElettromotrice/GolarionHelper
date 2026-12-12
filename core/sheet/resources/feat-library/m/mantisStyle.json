@@ -30,5 +30,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Pugno Stordente; Prerequisito da verificare manualmente: Guarire 3 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mantis Style",
+    "summary": "Hai imparato a colpire le aree vitali con precisione paralizzante.",
+    "sourceSummary": "You have learned to target vital areas with crippling accuracy.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Pugno Stordente",
+            "sourceText": "Stunning Fist",
+            "featId": "stunningFist"
+          },
+          {
+            "text": ", Curare 3 gradi.",
+            "sourceText": ", Heal 3 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un ulteriore Stunning Fist tentativo al giorno. Durante l'utilizzo di questo stile, si ottiene un bonus +2 alla CD di effetti che si consegna con il pugno Stunning.",
+    "sourceDescription": "You gain one additional Stunning Fist attempt per day. While using this style, you gain a +2 bonus to the DC of effects you deliver with your Stunning Fist."
+  }
 }

@@ -40,5 +40,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Specializzata con l'arma da mischia perforante selezionata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Impaling Critical",
+    "summary": "Quando si impalare un bersaglio, si ostacola il suo movimento e può causare gravi emorragie.",
+    "sourceSummary": "When you impale a target, you hinder its movement and can cause severe bleeding.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Impalante",
+            "sourceText": "Impaling Critical",
+            "featId": "impalingCritical"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Specializzata",
+            "sourceText": "Weapon Specialization",
+            "featId": "weaponSpecialization"
+          },
+          {
+            "text": " con arma da mischia piercing selezionata, bonus di attacco base +13.",
+            "sourceText": " with selected piercing melee weapon, base attack bonus +13."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre si utilizza Impaling Critical per impalare un avversario, e si sta ancora tenendo su quell'arma, che l'avversario deve riuscire a una prova di manovra in combattimento lotta contro di voi per tirare fuori la vostra arma. Se hai lasciato andare la tua arma, l'avversario impalato deve spendere un'azione standard per rimuovere l'arma. Fino a quando l'avversario non tira fuori l'arma, la sua velocità in tutte le modalità è dimezzata e la sua manovrabilità, se presente, è ridotta di un passo. Quando l'arma esce, invece di infliggere il danno normale per Impaling Critical, puoi infliggere danni da sanguinamento pari al risultato dei dadi danni della tua arma una volta per round all'inizio del turno di quell'avversario.",
+    "sourceDescription": "While you are using Impaling Critical to impale an opponent, and you are still holding onto that weapon, that opponent must succeed at a grapple combat maneuver check against you to pull your weapon out. If you have let go of your weapon, the impaled opponent must spend a standard action to remove the weapon. Until the opponent pulls the weapon out, his speed in all modes is halved and his maneuverability, if any, is reduced by one step. When the weapon comes out, instead of dealing the damage normal for Impaling Critical, you can deal bleed damage equal to your weapon's damage dice result once per round at the start of that opponent's turn."
+  }
 }

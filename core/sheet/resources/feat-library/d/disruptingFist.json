@@ -36,5 +36,52 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: incanalare energia positiva 4d6 Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disrupting Fist",
+    "summary": "I tuoi potenti pugni possono ridurre i nemici non morti alla polvere.",
+    "sourceSummary": "Your powerful fists can reduce undead foes to dust.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incanalare Punizione",
+            "sourceText": "Channel Smite",
+            "featId": "channelSmite"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +9, ",
+            "sourceText": ", base attack bonus +9, "
+          },
+          {
+            "text": "energia positiva del canale",
+            "sourceText": "channel positive energy"
+          },
+          {
+            "text": " 4d6.",
+            "sourceText": " 4d6."
+          }
+        ]
+      }
+    ],
+    "description": "Su un colpo critico confermato usando un attacco disarmato contro una creatura non morta, puoi spendere due usi della tua abilità energetica del canale come azione veloce per distruggere quella creatura non morta. La creatura non morta può negare questo effetto con un tiro salvezza di successo (CD = 10 + il bonus di attacco base).",
+    "sourceDescription": "On a confirmed critical hit using an unarmed strike against an undead creature, you can expend two uses of your channel energy ability as a swift action to destroy that undead creature. The undead creature can negate this effect with a successful Will saving throw (DC = 10 + your base attack bonus)."
+  }
 }

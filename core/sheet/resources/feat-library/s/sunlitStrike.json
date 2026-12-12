@@ -29,5 +29,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: capacità di lanciare Luce Diurna Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sunlit Strike",
+    "summary": "I colpi di mischia infliggono danni extra alle creature sensibili alla luce, rendendoti abile a caccia di mostri cattivi della notte.",
+    "sourceSummary": "Your melee blows deal extra damage to creatures sensitive to light, making you adept at hunting foul monsters of the night.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Arcano",
+            "sourceText": "Arcane Strike",
+            "featId": "arcaneStrike"
+          },
+          {
+            "text": ", in grado di preparare o lanciare la luce del giorno.",
+            "sourceText": ", able to prepare or cast daylight."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che colpisci con successo un nemico vulnerabile alla luce (come la cecità alla luce, la sensibilità alla luce o le regole universali del mostro di impotenza alla luce solare) con un'arma da mischia che hai intriso con la tua impresa di Attacco Arcano, infliggi 1d6 danni aggiuntivi al bersaglio del tuo attacco. La creatura colpita deve anche riuscire a un tiro salvezza sulla Tempra (CD 10 + il tuo livello di personaggio + il tuo modificatore di Forza) o diventare sfalsato per 1 round.",
+    "sourceDescription": "Whenever you successfully hit an enemy that is vulnerable to light (such as by the light blindness, light sensitivity, or sunlight powerlessness universal monster rules) with a melee weapon you've imbued with your Arcane Strike feat, you deal an additional 1d6 points of damage to the target of your attack. The struck creature must also succeed at a Fortitude saving throw (DC 10 + your character level + your Strength modifier) or become staggered for 1 round."
+  }
 }

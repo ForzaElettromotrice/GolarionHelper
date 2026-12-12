@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Combattente da Esibizione o almeno tre Talenti di Esibizione, Bonus di Attacco Base +6. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Master Combat Performer",
+    "summary": "Sei un maestro delle tecniche e delle armi dell'arena e del palcoscenico.",
+    "sourceSummary": "You are a master of the techniques and weapons of the arena and the stage.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattente da Esibizione",
+            "sourceText": "Performing Combatant",
+            "featId": "performingCombatant"
+          },
+          {
+            "text": " o almeno tre imprese di prestazione, bonus di attacco base +6.",
+            "sourceText": " or at least three performance feats, base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile effettuare controlli di combattimento prestazioni come azione gratuita. Sei abile in tutte le armi con la qualità speciale delle prestazioni.",
+    "sourceDescription": "You can make performance combat checks as a free action. You are proficient in all weapons with the performance special quality."
+  }
 }

@@ -25,5 +25,35 @@
       "message": "Applicare manualmente le regole di Afferrare la Lama: https://golarion.altervista.org/wiki/Talenti/Afferrare_la_Lama. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Hold the Blade",
+    "summary": "Puoi prendere l'arma del tuo avversario dopo essere stato pugnalato alla schiena.",
+    "sourceSummary": "You can take your opponent's weapon after being stabbed in the back.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ", bonus di attacco base +10.",
+            "sourceText": ", base attack bonus +10."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un nemico infligge danni a voi con un'arma da mischia come parte di un attacco di fianco o attacco di furtività, è possibile effettuare una prova di manovra in combattimento per disarmare contro quell'avversario come azione immediata. Devi avere almeno una mano libera quando usi questo talento. Quando usi questo talento, corri una penalità di -4 sulla tua CA fino al tuo prossimo turno. Puoi usare questa prodezza solo una volta per round.",
+    "sourceDescription": "Whenever an enemy deals damage to you with a melee weapon as part of a flanking attack or sneak attack, you can make a combat maneuver check to disarm against that opponent as an immediate action. You must have at least one hand free when you use this feat. When you use this feat, you take a -4 penalty to your AC until your next turn. You can only use this feat once per round."
+  }
 }

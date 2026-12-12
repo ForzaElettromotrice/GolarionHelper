@@ -1,0 +1,60 @@
+{
+  "id": "aceTrip",
+  "name": "Viaggio Ace",
+  "description": "Puoi far volare avversari con i tuoi attacchi a distanza.\n\nNon si prende la penalità -2 per aver fatto tentativi di viaggio con un'arma a distanza utilizzando il Trip a distanza, e si può tentare speciali controlli di manovra di combattimento a distanza contro creature volanti. Se la manovra di combattimento ha successo, il bersaglio cade ad un tasso di fino a 100 piedi per round (supponendo che sia cosciente e che tenti di rimanere in volo; altrimenti, cade ad un tasso di 500 piedi per round) fino a quando non colpisce il suolo. All'impatto, cade incline e subisce danni da caduta (metà del danno normale se è caduto 100 piedi per round; altrimenti, danni normali per la distanza caduta). Una creatura cadente è considerata impigliata fino a quando non colpisce il terreno, ma può tentare un controllo Fly all'inizio del suo turno per smettere di cadere prima che colpisca il terreno (CD = 15 + il tuo bonus di attacco base); altrimenti, non è in grado di muoversi (oltre alla caduta) ma può agire normalmente.",
+  "types": [
+    "targeting",
+    "weaponMastery"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Des 13, Mira Letale, Gita a distanza, bonus di attacco base +6, classe di addestramento con un'arma a distanza. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Ace Trip",
+    "summary": "Puoi far volare avversari con i tuoi attacchi a distanza.",
+    "sourceSummary": "You can trip flying opponents with your ranged attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mira, Padronanza delle armi",
+        "sourceDescription": "Targeting, Weapon Mastery"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Mira Letale",
+            "sourceText": "Deadly Aim",
+            "featId": "deadlyAim"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Gita a distanza",
+            "sourceText": "Ranged Trip",
+            "featId": "rangedTrip"
+          },
+          {
+            "text": ", bonus di attacco base +6, classe di addestramento con un'arma a distanza.",
+            "sourceText": ", base attack bonus +6, weapon training class feature with a ranged weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Non si prende la penalità -2 per aver fatto tentativi di viaggio con un'arma a distanza utilizzando il Trip a distanza, e si può tentare speciali prove di manovra in combattimento a distanza contro creature volanti. Se la manovra di combattimento ha successo, il bersaglio cade ad un tasso di fino a 100 piedi per round (supponendo che sia cosciente e che tenti di rimanere in volo; altrimenti, cade ad un tasso di 500 piedi per round) fino a quando non colpisce il suolo. All'impatto, cade incline e subisce danni da caduta (metà del danno normale se è caduto 100 piedi per round; altrimenti, danni normali per la distanza caduta). Una creatura cadente è considerata impigliata fino a quando non colpisce il terreno, ma può tentare una prova di Volare all'inizio del suo turno per smettere di cadere prima che colpisca il terreno (CD = 15 + il tuo bonus di attacco base); altrimenti, non è in grado di muoversi (oltre alla caduta) ma può agire normalmente.",
+    "sourceDescription": "You don't take the -2 penalty for making trip attempts with a ranged weapon using Ranged Trip, and you can attempt special ranged trip combat maneuver checks against flying creatures. If the combat maneuver succeeds, the target falls at a rate of up to 100 feet per round (assuming it is conscious and attempting to remain airborne; otherwise, it falls at a rate of 500 feet per round) until it hits the ground. Upon impact, it falls prone and takes falling damage (half the normal damage if it fell 100 feet per round; otherwise, normal damage for the distance fallen). A falling creature is considered entangled until it hits the ground, but it can attempt a Fly check at the start of its turn to stop falling before it hits the ground (DC = 15 + your base attack bonus); otherwise, it is unable to move (other than falling) but can act normally."
+  }
+}

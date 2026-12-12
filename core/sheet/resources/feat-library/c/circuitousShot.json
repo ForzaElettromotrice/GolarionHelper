@@ -47,5 +47,66 @@
       "message": "Applicare manualmente le regole di Tiro Tortuoso: https://golarion.altervista.org/wiki/Talenti/Tiro_Tortuoso. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Circuitous Shot",
+    "summary": "Puoi rimbalzare gli attacchi a distanza dagli oggetti per oscurare il loro punto di origine e sorprendere i nemici.",
+    "sourceSummary": "You can bounce ranged attacks off objects to obscure their point of origin and surprise foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 19, ",
+            "sourceText": "Dex 19, "
+          },
+          {
+            "text": "Combattere alla Cieca",
+            "sourceText": "Blind-Fight",
+            "featId": "blindFight"
+          },
+          {
+            "text": " ",
+            "sourceText": " "
+          },
+          {
+            "text": "Tiro Preciso Migliorato",
+            "sourceText": "Improved Precise Shot",
+            "featId": "improvedPreciseShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi scegliere di prendere una penalità -2 su un attacco con arma a distanza per ricochettarlo da una superficie di pietra o metallo e risolvere l'attacco come se fosse originato dal punto di ricochet scelto allo scopo di determinare la copertura (ma non per determinare l'occultamento). Aggiungere l'intera distanza l'arma o le munizioni percorse per determinare le penalità di distanza per l'attacco. Affiancare un tiro in questo modo può potenzialmente consentire di effettuare attacchi a distanza contro nemici che hanno una copertura totale contro di te andando in giro per ostacoli, ma un tale nemico ha ancora un occultamento totale contro il tuo attacco.",
+    "sourceDescription": "You can choose to take a -2 penalty on a ranged weapon attack to ricochet it off a stone or metal surface and resolve the attack as if it originated from the chosen ricochet point for the purpose of determining cover (but not for determining concealment). Add the entire distance the weapon or ammunition traveled to determine range penalties for the attack. Bouncing a shot this way can potentially enable you to make ranged attacks against foes who have total cover against you by going around obstacles, but such a foe still has total concealment against your attack."
+  }
 }

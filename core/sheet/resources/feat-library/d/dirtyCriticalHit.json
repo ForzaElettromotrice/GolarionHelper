@@ -1,0 +1,92 @@
+{
+  "id": "dirtyCriticalHit",
+  "name": "Colpo critico sporco",
+  "description": "I tuoi colpi non sono solo mortali, ma anche debilitanti.\n\nOgni volta che confermi un colpo critico, puoi anche influenzare il bersaglio come se fossi riuscito a un controllo di manovra di combattimento con trucco sporco. In questo modo normalmente il bersaglio soffre per 1 round una delle condizioni applicate da un trucco sporco, a meno che non si dispone di imprese o abilità che ti danno più opzioni di trucco sporco.\n\nSpeciale:\n\nPuoi applicare gli effetti di una sola impresa critica a un determinato colpo critico a meno che tu non possieda la Maestria Critica.",
+  "types": [
+    "combat",
+    "critical"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Critico Focalizzato",
+      "feat": {
+        "id": "criticalFocus"
+      }
+    },
+    {
+      "description": "Sporco Trucco Migliorato",
+      "feat": {
+        "id": "improvedDirtyTrick"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +11",
+      "expression": "@bab >= 11"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dirty Critical Hit",
+    "summary": "I tuoi colpi non sono solo mortali, ma anche debilitanti.",
+    "sourceSummary": "Your blows are not only deadly, but debilitating as well.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Migliorato",
+            "sourceText": "Improved Dirty Trick",
+            "featId": "improvedDirtyTrick"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che confermi un colpo critico, puoi anche influenzare il bersaglio come se fossi riuscito a una prova di manovra in combattimento con trucco sporco. In questo modo normalmente il bersaglio soffre per 1 round una delle condizioni applicate da un trucco sporco, a meno che non si dispone di imprese o abilità che ti danno più opzioni di trucco sporco.\n\nSpeciale:\n\nPuoi applicare gli effetti di un solo talento critica a un determinato colpo critico a meno che tu non possieda la Maestria Critica.",
+    "sourceDescription": "Whenever you confirm a critical hit, you can also affect the target as if you had succeeded at a dirty trick combat maneuver check. Doing so normally causes the target to suffer for 1 round one of the conditions applied by a dirty trick, unless you have feats or abilities that give you more dirty trick options.\n\nSpecial:\n\nYou can apply the effects of only one critical feat to a given critical hit unless you possess Critical Mastery."
+  }
+}

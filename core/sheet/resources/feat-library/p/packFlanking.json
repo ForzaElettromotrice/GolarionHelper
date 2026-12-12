@@ -31,5 +31,47 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento; Prerequisito da verificare manualmente: capacità di acquisire un Compagno Animale Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pack Flanking",
+    "summary": "Tu e la tua creatura compagna siete abili a combattere insieme contro i nemici.",
+    "sourceSummary": "You and your companion creature are adept at fighting together against foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Squadra",
+        "sourceDescription": "Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", Capacità di acquisire un ",
+            "sourceText": ", ability to acquire an "
+          },
+          {
+            "text": "animale compagno",
+            "sourceText": "animal companion"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando tu e la tua creatura compagna avete questo talento, la tua creatura compagna è adiacente a te o condivide il tuo quadrato, ed entrambi minacciate lo stesso avversario, siete entrambi considerati affiancare quell'avversario, indipendentemente dal vostro posizionamento effettivo.\n\nNormale:\n\nDevi essere posizionato di fronte a un alleato per affiancare un avversario.",
+    "sourceDescription": "When you and your companion creature have this feat, your companion creature is adjacent to you or sharing your square, and you both threaten the same opponent, you are both considered to be flanking that opponent, regardless of your actual positioning.\n\nNormal:\n\nYou must be positioned opposite an ally to flank an opponent."
+  }
 }

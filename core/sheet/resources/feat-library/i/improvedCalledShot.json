@@ -27,5 +27,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Called Shot",
+    "summary": "Sei abile a fare i colpi proprio dove vuoi.",
+    "sourceSummary": "You are skilled at landing blows right where you want to.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Chiamato Shot",
+        "sourceDescription": "Called Shot"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Si riceve un bonus +2 sui tiri per colpire quando si effettua un tiro chiamato. Quando si intraprende un'azione di round completo o standard che dà più attacchi, è possibile sostituire un singolo attacco con un tiro chiamato. Puoi tentare solo un colpo chiamato per round.\n\nNormale:\n\nPuoi fare un tiro chiamato per round come azione a tutto tondo.",
+    "sourceDescription": "You receive a +2 bonus on attack rolls when making a called shot. When taking a full-round or standard action that gives you multiple attacks, you can replace a single attack with a called shot. You may only attempt one called shot per round.\n\nNormal:\n\nYou can make one called shot per round as a full-round action."
+  }
 }

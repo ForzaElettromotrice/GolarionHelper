@@ -32,5 +32,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Raggirare 1 grado; Prerequisito da verificare manualmente: Rapidità di Mano 1 grado Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "False Casting",
+    "summary": "Quando si utilizza un oggetto magico, è possibile ingannare gli spettatori a pensare che hai usato incantesimo invece.",
+    "sourceSummary": "When using a magic item, you can trick onlookers into thinking you used spellcasting instead.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Vocazione Magica",
+            "sourceText": "Magical Aptitude",
+            "featId": "magicalAptitude"
+          },
+          {
+            "text": ", Bluff 1 rango, Slitta della mano 1 rango.",
+            "sourceText": ", Bluff 1 rank, Sleight of Hand 1 rank."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi un oggetto magico o un'abilità magica per creare un effetto magico, puoi aggiungere parole e gesti di mano che sembrano magici aggiuntivi per ingannare gli spettatori a credere che tu abbia lanciato l'incantesimo da solo. Se si utilizza un oggetto che è riconoscibile come un attrezzo magico (come una bacchetta o un anello), è possibile ingannare gli spettatori a pensare che si sta solo utilizzando l'oggetto come componente di messa a fuoco. Gli spettatori che non hanno gradi in Sapienza Magica non hanno conoscenza di ciò che è autentico incantamento, e automaticamente credono che si sta lanciando un incantesimo.\n\nSe un osservatore tenta una prova di Sapienza Magica per identificare il tuo \"casting\", il suo controllo è opposto dal tua prova di Raggirare. Se riesce, si rende conto dell'inganno. Se fallisce, crede che tu abbia lanciato l'incantesimo. Indipendentemente dal risultato di tale verifica opposta, egli utilizza il risultato di tale verifica Sapienza Magica per identificare la \"magia\" che si lancia, tranne che la CD è 20 + il livello dell'incantesimo invece di 15 + il livello dell'incantesimo.",
+    "sourceDescription": "When you use a magic item or a spell-like ability to create a magical effect, you may add additional magic-seeming words and hand gestures to trick onlookers into believing you cast the spell yourself. If using an item that is recognizable as a magical implement (such as a wand or ring), you can trick viewers into thinking you are just using the item as a focus component. Onlookers who have no ranks in Spellcraft have no knowledge of what is genuine spellcasting, and automatically believe you are casting a spell.\n\nIf an onlooker attempts a Spellcraft check to identify your \"casting,\" his check is opposed by your Bluff check. If he succeeds, he realizes the deception. If he fails, he believes you cast the spell. Regardless of the result of that opposed check, he uses the result of that Spellcraft check to identify the \"spell\" you cast, except the DC is 20 + the spell's level instead of 15 + the spell's level."
+  }
 }

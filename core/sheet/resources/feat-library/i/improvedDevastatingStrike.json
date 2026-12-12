@@ -31,5 +31,44 @@
       "message": "Applicare manualmente le regole di Colpo Devastante Migliorato: https://golarion.altervista.org/wiki/Talenti/Colpo_Devastante_Migliorato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Devastating Strike",
+    "summary": "La furia e il potere canalizzati attraverso il tuo attacco è sufficiente per uccidere un essere minore.",
+    "sourceSummary": "The fury and power channeled through your attack is enough to kill a lesser being outright.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Devastante",
+            "sourceText": "Devastating Strike",
+            "featId": "devastatingStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": ", bonus di attacco base +13.",
+            "sourceText": ", base attack bonus +13."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi Vital Strike, Migliorato Vital Strike o Maggiore Vital Strike, ottieni un bonus sui tiri per colpire per confermare un colpo critico pari al bonus sui tiri per i danni che guadagni da Devastating Strike.",
+    "sourceDescription": "Whenever you use Vital Strike, Improved Vital Strike, or Greater Vital Strike, you gain a bonus on attack rolls to confirm a critical hit equal to the bonus on damage rolls you gain from Devastating Strike."
+  }
 }

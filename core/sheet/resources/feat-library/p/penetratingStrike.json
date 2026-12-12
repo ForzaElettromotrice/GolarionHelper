@@ -33,5 +33,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata; Prerequisito da verificare manualmente: Competenza nelle Armi (arma scelta); Prerequisito da verificare manualmente: Guerriero di 12° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Penetrating Strike",
+    "summary": "I tuoi attacchi sono in grado di penetrare le difese di alcune creature.",
+    "sourceSummary": "Your attacks are capable of penetrating the defenses of some creatures.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", +1, combattente di 12° livello, abilità con l'arma.",
+            "sourceText": ", base attack bonus +1, 12th-level fighter, proficiency with weapon."
+          }
+        ]
+      }
+    ],
+    "description": "I tuoi attacchi con armi selezionate con Armi Focalizzate ignorano fino a 5 punti di riduzione del danno. Questo talento non si applica alla riduzione del danno senza un tipo (come RD 10 /-).",
+    "sourceDescription": "Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/-)."
+  }
 }

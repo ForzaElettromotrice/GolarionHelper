@@ -46,5 +46,73 @@
       "message": "Verificare e applicare manualmente le regole di Infondere Capacità Magiche: https://golarion.altervista.org/wiki/Incantesimi/Infondere_Capacit%C3%A0_Magiche Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "1"
+  "maxTargetsExpression": "1",
+  "wikiArticle": {
+    "sourceName": "Imbue with Spell Ability",
+    "description": "Trasferisci alcuni dei tuoi incantesimi attualmente preparati e la capacità di lanciarli ad un'altra creatura. Solo una creatura con un punteggio di Intelligenza di almeno 5 e un punteggio di Saggezza di almeno 9 può ricevere questo vantaggio. Possono essere trasferiti solo gli incantesimi di chierico delle scuole di abiura, divinazione e congiura (guarigione). Il numero e il livello di incantesimi che il soggetto può essere concesso dipende dai suoi Dadi Vita; anche più getti di imbue con abilità di magia non possono superare questo limite.\n\n| DV del destinatario | Incantesimi conferiti |\n| --- | --- |\n| 2 o inferiore | Un incantesimo di 1° livello |\n| 3-4 | Uno o due incantesimi di 1° livello |\n| 5 o superiore | Uno o due incantesimi di primo livello e uno di secondo livello |\n\nLe caratteristiche variabili dell'incantesimo trasferito (intervallo, durata, area e simili) funzionano in base al tuo livello, non al livello del destinatario.\n\nUna volta che si lancia infuso con abilità di magia, non è possibile preparare un nuovo incantesimo di 4° livello per sostituirlo fino a quando il destinatario utilizza gli incantesimi infuso o viene ucciso, o fino a quando non si respinge l'infuso con incantesimo di abilità di incantesimo. Nel frattempo, rimani responsabile della tua divinità o dei tuoi principi per l'uso a cui viene messo l'incantesimo. Se il numero di incantesimi di 4° livello che puoi lanciare diminuisce, e quel numero scende al di sotto del tuo numero attuale di incantesimi con abilità di magia, gli incantesimi più recentemente lanciati vengono dissipati.\n\nPer lanciare un incantesimo con una componente verbale, il soggetto deve essere in grado di parlare. Per lanciare un incantesimo con una componente somatica, deve essere in grado di muoversi liberamente. Per lanciare un incantesimo con una componente materiale o messa a fuoco, deve avere i materiali o messa a fuoco.",
+    "sourceDescription": "You transfer some of your currently prepared spells, and the ability to cast them, to another creature. Only a creature with an Intelligence score of at least 5 and a Wisdom score of at least 9 can receive this boon. Only cleric spells from the schools of abjuration, divination, and conjuration (healing) can be transferred. The number and level of spells that the subject can be granted depends on its Hit Dice; even multiple castings of imbue with spell ability can't exceed this limit.\n\n| HD of Recipient | Spells Imbued |\n| --- | --- |\n| 2 or lower | One 1st-level spell |\n| 3-4 | One or two 1st-level spells |\n| 5 or higher | One or two 1st-level spells and one 2nd-level spell |\n\nThe transferred spell's variable characteristics (range, duration, area, and the like) function according to your level, not the level of the recipient.\n\nOnce you cast imbue with spell ability, you cannot prepare a new 4th-level spell to replace it until the recipient uses the imbued spells or is slain, or until you dismiss the imbue with spell ability spell. In the meantime, you remain responsible to your deity or your principles for the use to which the spell is put. If the number of 4th-level spells you can cast decreases, and that number drops below your current number of active imbue with spell ability spells, the more recently cast imbued spells are dispelled.\n\nTo cast a spell with a verbal component, the subject must be able to speak. To cast a spell with a somatic component, it must be able to move freely. To cast a spell with a material component or focus, it must have the materials or focus.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Invocazione",
+        "sourceDescription": "Evocation"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Chierico 4, Oracolo 4, Sacerdote Guerriero 4, Sciamano 4, Spiritista 4",
+        "sourceDescription": "Cleric 4, Oracle 4, Shaman 4, Spiritualist 4, Warpriest 4"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Comunità 4, Magia 4",
+        "sourceDescription": "Community 4, Magic 4"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "10 minuti",
+        "sourceDescription": "10 minutes"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, FD",
+        "sourceDescription": "V, S, DF"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "contatto",
+        "sourceDescription": "touch"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "1 creatura toccata; vedi testo",
+        "sourceDescription": "creature touched; see text"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "permanente finché non viene scaricato (I)",
+        "sourceDescription": "permanent until discharged (D)"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (innocuo)",
+        "sourceDescription": "Will negates (harmless)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì (innocuo) DV del Ricevente Incantesimi Trasferiti 2 o inferiore Un incantesimo di 1° livello 3–4 Uno o due incantesimi di 1° livello 5 o superiore Uno o due incantesimi di 1° livello e uno di 2° livello",
+        "sourceDescription": "yes (harmless)"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

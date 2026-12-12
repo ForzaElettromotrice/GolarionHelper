@@ -1,0 +1,95 @@
+{
+  "id": "unfairGrip",
+  "name": "Grip ingiusto",
+  "description": "Hai imparato a combattere in luoghi che non hanno regole di ingaggio, come i vicoli posteriori di Absalom o le fosse di combattimento delle Terre Sodden, e puoi afferrare i nemici in modi difficili da sfuggire.\n\nQuando si esegue una manovra di combattimento, si ottiene un bonus +1 sui controlli per mantenere la vostra lotta, e i vostri nemici alle prese prendere una penalità -1 sui controlli per sfuggire la vostra lotta.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Unfair Grip",
+    "summary": "Hai imparato a combattere in luoghi che non hanno regole di ingaggio, come i vicoli posteriori di Absalom o le fosse di combattimento delle Terre Sodden, e puoi afferrare i nemici in modi difficili da sfuggire.",
+    "sourceSummary": "You learned to fight in places that have no rules of engagement, such as the back alleys of Absalom or the fighting pits of the Sodden Lands, and you can grab foes in ways that are difficult to escape.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, Des 13, ",
+            "sourceText": "Str 13, Dex 13, "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si esegue una manovra di combattimento, si ottiene un bonus +1 sui controlli per mantenere la vostra lotta, e i vostri nemici alle prese prendere una penalità -1 sui controlli per sfuggire la vostra lotta.",
+    "sourceDescription": "When you perform a grapple combat maneuver, you gain a +1 bonus on checks to maintain your grapple, and your grappled foes take a -1 penalty on checks to escape your grapple."
+  }
+}

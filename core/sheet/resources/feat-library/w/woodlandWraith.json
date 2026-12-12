@@ -1,0 +1,61 @@
+{
+  "id": "woodlandWraith",
+  "name": "Spettro dei boschi",
+  "description": "Metti il terreno tra te e i tuoi avversari per evitare attacchi.\n\nSe si compiono due azioni per muoversi o un'azione di ritiro in un turno mentre si inizia o si termina il movimento in un terreno difficile naturale (busher, rovi, ecc.) o in uno spazio con un oggetto naturale che fornisce una copertura almeno parziale (un albero, una roccia, ecc.), si ottiene occultamento fino ad attaccare, fino a quando non ci si sposta fuori da quello spazio, o fino alla fine del turno successivo, a seconda di quale si verifica per primo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 15",
+      "expression": "@dex >= 15"
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Woodland Wraith",
+    "summary": "Metti il terreno tra te e i tuoi avversari per evitare attacchi.",
+    "sourceSummary": "You put the terrain between yourself and your opponents to avoid attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Se si compiono due azioni per muoversi o un'azione di ritiro in un turno mentre si inizia o si termina il movimento in un terreno difficile naturale (busher, rovi, ecc.) o in uno spazio con un oggetto naturale che fornisce una copertura almeno parziale (un albero, una roccia, ecc.), si ottiene occultamento fino ad attaccare, fino a quando non ci si sposta fuori da quello spazio, o fino alla fine del turno successivo, a seconda di quale si verifica per primo.",
+    "sourceDescription": "If you take two actions to move or a withdrawal action in a turn while starting or ending your movement in either naturally occurring difficult terrain (bushes, brambles, etc.) or a space with a natural object providing at least partial cover (a tree, rock, etc.), you gain concealment until you attack, until you move out of that space, or until the end of your next turn, whichever occurs first."
+  }
+}

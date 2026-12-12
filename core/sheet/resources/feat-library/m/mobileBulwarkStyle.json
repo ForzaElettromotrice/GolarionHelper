@@ -1,0 +1,77 @@
+{
+  "id": "mobileBulwarkStyle",
+  "name": "Stile Bulwark mobile",
+  "description": "Siete in grado di oscillare il vostro scudo torre in giro rapidamente.\n\nMentre usi uno scudo a torre, aggiungi il bonus dello scudo alla CA (incluso il bonus di potenziamento) alla tua CMD contro la corsa al toro e le manovre di combattimento in eccedenza. Durante l'utilizzo di questo stile, è possibile utilizzare uno scudo torre per garantire copertura totale lungo un bordo del vostro spazio come azione di movimento.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Scudo Focalizzato",
+      "feat": {
+        "id": "shieldFocus"
+      }
+    },
+    {
+      "description": "Competenza negli Scudi Torre",
+      "feat": {
+        "id": "towerShieldProficiency"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mobile Bulwark Style",
+    "summary": "Siete in grado di oscillare il vostro scudo torre in giro rapidamente.",
+    "sourceSummary": "You are able to swing your tower shield around quickly.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza negli Scudi Torre",
+            "sourceText": "Tower Shield Proficiency",
+            "featId": "towerShieldProficiency"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre usi uno scudo a torre, aggiungi il bonus dello scudo alla CA (incluso il bonus di potenziamento) alla tua DMC contro la corsa al toro e le manovre di combattimento in eccedenza. Durante l'utilizzo di questo stile, è possibile utilizzare uno scudo torre per garantire copertura totale lungo un bordo del vostro spazio come azione di movimento.",
+    "sourceDescription": "While using a tower shield, add the shield's bonus to AC (including its enhancement bonus) to your CMD against bull rush and overrun combat maneuvers. While using this style, you can use a tower shield to grant you total cover along one edge of your space as a move action."
+  }
+}

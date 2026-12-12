@@ -34,5 +34,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Acrobazia 5 gradi; Prerequisito da verificare manualmente: Scalare 5 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Monkey Style",
+    "summary": "Il tuo stile di combattimento disarmato è agile e imprevedibile, pieno di rotoli di terra e brevi salti.",
+    "sourceSummary": "Your unarmed fighting style is nimble and unpredictable, full of ground rolls and short leaps.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Acrobatics 5 ranghi, Scalare 5 gradi.",
+            "sourceText": ", Acrobatics 5 ranks, Climb 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Aggiungi il tuo bonus Wisdom alle prove di Acrobazia. Durante l'utilizzo di questo stile, non si prende alcuna penalità sui tiri per colpire in mischia o in CA mentre si è inclini. Inoltre, puoi strisciare e stare in piedi senza provocare attacchi di opportunità e puoi alzarti in piedi come azione veloce se riesci a una prova di Acrobazia CD 20.\n\nNormale:\n\nSi prende una penalità -4 sui tiri per colpire e CA contro gli attacchi di combattimento ravvicinato mentre è prona. In piedi è un'azione standard che provoca attacchi di opportunità.",
+    "sourceDescription": "You add your Wisdom bonus on Acrobatics checks. While using this style, you take no penalty on melee attack rolls or to AC while prone. Further, you can crawl and stand up from lying prone without provoking attacks of opportunity, and you can stand up as a swift action if you succeed at a DC 20 Acrobatics check.\n\nNormal:\n\nYou take a -4 penalty on attack rolls and AC against melee attacks while prone. Standing up is a standard action that provokes attacks of opportunity."
+  }
 }

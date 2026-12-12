@@ -49,5 +49,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Sunder",
+    "summary": "Sei abile a danneggiare le armi e le armature dei tuoi nemici.",
+    "sourceSummary": "You are skilled at damaging your foes' weapons and armor.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Non si provoca un attacco di opportunità quando si esegue una manovra di combattimento a massa. Inoltre, si riceve un bonus +2 sui controlli effettuati per affondare un oggetto. Riceverai anche un bonus di +2 alla tua Difesa di Combat Maneuver ogni volta che un avversario cerca di affondare la tua attrezzatura.\n\nNormale:\n\nProvocate un attacco di opportunità quando eseguite una manovra di combattimento.",
+    "sourceDescription": "You do not provoke an attack of opportunity when performing a sunder combat maneuver. In addition, you receive a +2 bonus on checks made to sunder an item. You also receive a +2 bonus to your Combat Maneuver Defense whenever an opponent tries to sunder your gear.\n\nNormal:\n\nYou provoke an attack of opportunity when performing a sunder combat maneuver."
+  }
 }

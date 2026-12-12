@@ -1,0 +1,88 @@
+{
+  "id": "chargingStagStyle",
+  "name": "Stile di ricarica",
+  "description": "Questo stile è nato tra i monaci sciamanici che hanno trascorso la loro vita in natura, permettendo loro di sottomettere rapidamente sia il gioco che i bracconieri usando l'elemento della sorpresa. I praticanti di Charging Stag Style possono caricare fluidamente intorno agli alberi, prendendo i nemici di sorpresa nella natura selvaggia.\n\nQuando si utilizza questo stile e non montato, è possibile caricare attraverso terreni difficili e spazi contenenti alleati. Puoi anche fare un singolo giro fino a 90 gradi durante la carica. Devi vedere il tuo bersaglio all'inizio della tua carica e puoi effettuare solo un singolo attacco alla fine, anche se normalmente saresti in grado di effettuare più attacchi (come con l'abilità di rimbalzo).\n\nNormale:\n\nNon puoi caricare attraverso gli spazi degli alleati o terreno difficile.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Charging Stag Style",
+    "summary": "Questo stile è nato tra i monaci sciamanici che hanno trascorso la loro vita in natura, permettendo loro di sottomettere rapidamente sia il gioco che i bracconieri usando l'elemento della sorpresa. I praticanti di Charging Stag Style possono caricare fluidamente intorno agli alberi, prendendo i nemici di sorpresa nella natura selvaggia.",
+    "sourceSummary": "This style originated among shamanic monks who spent their lives in the wild, allowing them to quickly subdue both game and poachers using the element of surprise. Practitioners of Charging Stag Style can charge fluidly around trees, taking enemies by surprise in the wilderness.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza questo stile e non montato, è possibile caricare attraverso terreni difficili e spazi contenenti alleati. Puoi anche fare un singolo giro fino a 90 gradi durante la carica. Devi vedere il tuo bersaglio all'inizio della tua carica e puoi effettuare solo un singolo attacco alla fine, anche se normalmente saresti in grado di effettuare più attacchi (come con l'abilità di rimbalzo).\n\nNormale:\n\nNon puoi caricare attraverso gli spazi degli alleati o terreno difficile.",
+    "sourceDescription": "When using this style and not mounted, you can charge through difficult terrain and spaces containing allies. You can also make a single turn of up to 90 degrees during your charge. You must see your target at the beginning of your charge, and can make only a single attack at the end, even if you would normally be able to make multiple attacks (such as with the pounce ability).\n\nNormal:\n\nYou can't charge through allies' spaces or difficult terrain."
+  }
+}

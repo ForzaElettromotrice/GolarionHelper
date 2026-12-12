@@ -30,5 +30,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: privilegio di classe Raffica di Colpi; Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Feinting Flurry",
+    "summary": "I tuoi sottili fiori ingannano il tuo nemico, ingannandolo per cambiarne il punto di partenza.",
+    "sourceSummary": "Your subtle flourishes mislead your enemy, tricking it into changing its footing.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, raffica di colpi di classe caratteristica, ",
+            "sourceText": "Dex 15, flurry of blows class feature, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre usi la raffica di colpi per effettuare attacchi di combattimento ravvicinato, puoi rinunciare al tuo primo attacco per fare una prova di Raggirare per fingere.",
+    "sourceDescription": "While using flurry of blows to make melee attacks, you can forgo your first attack to make a Bluff check to feint."
+  }
 }

@@ -46,5 +46,66 @@
       "message": "Costo materiale variabile o alternativo: determinarlo dalla descrizione dei componenti, non da un importo fisso. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Forbiddance",
+    "description": "La proibizione sigilla un'area contro tutti i viaggi planari dentro o dentro di essa. Questo include tutti gli incantesimi di teletrasporto (come la porta delle dimensioni e il teletrasporto), lo spostamento del piano, il viaggio astrale, il viaggio etereo e tutti gli incantesimi di citazione. Tali effetti semplicemente falliscono automaticamente.\n\nInoltre, danneggia l'ingresso di creature i cui allineamenti sono diversi dai tuoi. L'effetto su coloro che tentano di entrare nell'area protetta si basa sul loro allineamento rispetto al tuo (vedi sotto). Una creatura all'interno dell'area in cui viene lanciato l'incantesimo non subisce danni a meno che non esca dall'area e tenti di rientrare, a quel punto viene colpita normalmente.\n\nAllineamenti identici: nessun effetto. La creatura può entrare liberamente nell'area (anche se non per viaggi planari).\n\nAllineamenti diversi rispetto a legge/caos o bene/male: la creatura subisce 6d6 danni. Un tiro salvezza riuscito su Volontà dimezza il danno e si applica la resistenza agli incantesimi.\n\nAllineamenti diversi sia rispetto alla legge/caos che al bene/male: la creatura subisce 12d6 danni. Un tiro salvezza riuscito su Volontà dimezza il danno e si applica la resistenza agli incantesimi.\n\nA tua scelta, l'abiuration può includere una password, nel qual caso le creature di allineamenti diversi dal tuo possono evitare il danno parlando la password mentre entrano nell'area. È necessario selezionare questa opzione (e la password) al momento del casting. L'aggiunta di una password richiede la masterizzazione di incensi rari aggiuntivi del valore di almeno 1.000 mo, più 1.000 mo per cubo di 18 m.\n\nLa magia del disgelo non dissipa un effetto di proibizione a meno che il livello del dissipatore non sia alto almeno quanto il livello del tuo incantatore.\n\nNon puoi avere più effetti di proibizione sovrapposti. In tal caso, l'effetto più recente si ferma al confine dell'effetto più vecchio.",
+    "sourceDescription": "Forbiddance seals an area against all planar travel into or within it. This includes all teleportation spells (such as dimension door and teleport), plane shifting, astral travel, ethereal travel, and all summoning spells. Such effects simply fail automatically.\n\nIn addition, it damages entering creatures whose alignments are different from yours. The effect on those attempting to enter the warded area is based on their alignment relative to yours (see below). A creature inside the area when the spell is cast takes no damage unless it exits the area and attempts to reenter, at which time it is affected as normal.\n\nAlignments identical: No effect. The creature may enter the area freely (although not by planar travel).\n\nAlignments different with respect to either law/chaos or good/evil: The creature takes 6d6 points of damage. A successful Will save halves the damage, and spell resistance applies.\n\nAlignments different with respect to both law/chaos and good/evil: The creature takes 12d6 points of damage. A successful Will save halves the damage, and spell resistance applies.\n\nAt your option, the abjuration can include a password, in which case creatures of alignments different from yours can avoid the damage by speaking the password as they enter the area. You must select this option (and the password) at the time of casting. Adding a password requires the burning of additional rare incenses worth at least 1,000 gp, plus 1,000 gp per 60-foot cube.\n\nDispel magic does not dispel a forbiddance effect unless the dispeller's level is at least as high as your caster level.\n\nYou can't have multiple overlapping forbiddance effects. In such a case, the more recent effect stops at the boundary of the older effect.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Abiurazione",
+        "sourceDescription": "Abjuration"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Chierico 6, Inquisitore 6, Occultista 6, Oracolo 6, Sacerdote Guerriero 6",
+        "sourceDescription": "Cleric 6, Inquisitor 6, Occultist 6, Oracle 6, Warpriest 6"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "6 round",
+        "sourceDescription": "6 rounds"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, M (acquasanta e incensi rari del valore di almeno 1.500 mo, più 1.500 mo per ogni cubo con spigolo di 18 metri), FD",
+        "sourceDescription": "V, S, M (holy water and incense worth 1,500 gp, plus 1,500 gp per 60-foot cube), DF"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "medio (30 m + 3 m/livello)",
+        "sourceDescription": "medium (100 ft. + 10 ft./level)"
+      },
+      {
+        "name": "Area",
+        "sourceName": "Area",
+        "description": "cubo con spigolo di 18 m/livello (F)",
+        "sourceDescription": "60-ft. cube/level (S)"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "permanente",
+        "sourceDescription": "permanent"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "nessuno",
+        "sourceDescription": "see text"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì",
+        "sourceDescription": "yes"
+      }
+    ]
+  }
 }

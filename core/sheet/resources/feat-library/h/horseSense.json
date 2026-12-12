@@ -1,0 +1,57 @@
+{
+  "id": "horseSense",
+  "name": "Sense cavallo",
+  "description": "Prendi a cuore l'insistenza del Gran Principe Beldam sulla resilienza delle creature semplici, emulandole per proteggerti da complessi effetti mentali.\n\nQuando si tenta un tiro salvezza contro un effetto di incanto che non può influenzare un animale (come una persona di fascino), è possibile tirare il tiro salvezza due volte e prendere il risultato migliore.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 15",
+      "expression": "@wis >= 15"
+    },
+    {
+      "description": "Volontà di Ferro",
+      "feat": {
+        "id": "ironWill"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Horse Sense",
+    "summary": "Prendi a cuore l'insistenza del Gran Principe Beldam sulla resilienza delle creature semplici, emulandole per proteggerti da complessi effetti mentali.",
+    "sourceSummary": "You take Grand Prince Beldam I's insistence upon the resilience of simple creatures to heart, emulating them to shield yourself from complex mental effects.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Volontà di Ferro",
+            "sourceText": "Iron Will",
+            "featId": "ironWill"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si tenta un tiro salvezza contro un effetto di incanto che non può influenzare un animale (come una persona di fascino), è possibile tirare il tiro salvezza due volte e prendere il risultato migliore.",
+    "sourceDescription": "When you attempt a saving throw against an enchantment effect that cannot affect an animal (such as charm person), you can roll the saving throw twice and take the better result."
+  }
+}

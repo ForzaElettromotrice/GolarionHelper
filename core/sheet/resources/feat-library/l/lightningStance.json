@@ -35,5 +35,48 @@
       "message": "Applicare manualmente le regole di Andatura Fulminea: https://golarion.altervista.org/wiki/Talenti/Andatura_Fulminea. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Lightning Stance",
+    "summary": "La velocità con cui ti muovi rende quasi impossibile per gli avversari colpirti.",
+    "sourceSummary": "The speed at which you move makes it nearly impossible for opponents to strike you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, ",
+            "sourceText": "Dex 17, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Posizione Velata",
+            "sourceText": "Wind Stance",
+            "featId": "windStance"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Se si eseguono due azioni per spostare o utilizzare un'azione di prelievo in un turno, si ottiene il 50% di occultamento per 1 round.",
+    "sourceDescription": "If you take two actions to move or use a withdraw action in a turn, you gain 50% concealment for 1 round."
+  }
 }

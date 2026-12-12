@@ -37,5 +37,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza negli Scudi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shield Focus",
+    "summary": "Sei abile a deviare i colpi con il tuo scudo.",
+    "sourceSummary": "You are skilled at deflecting blows with your shield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza negli Scudi",
+            "sourceText": "Shield Proficiency",
+            "featId": "shieldProficiency"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Aumenta il bonus CA concesso da qualsiasi scudo che stai usando da 1.",
+    "sourceDescription": "Increase the AC bonus granted by any shield you are using by 1."
+  }
 }

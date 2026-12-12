@@ -1,0 +1,50 @@
+{
+  "id": "burrowingShot",
+  "name": "Colpo di pallottola",
+  "description": "Tu metti le tue armi a distanza nel corpo del tuo bersaglio.\n\nQuando colpisci con successo una creatura con un attacco a distanza, come azione rapida, puoi avere l'arma (o le sue munizioni, per le armi da proiettile) nel corpo della creatura, causando la penalità di -2 sui controlli di abilità, sui tiri per colpire, sui tiri salvezza e sui controlli di abilità a causa del dolore intenso. Le sanzioni da più armi depositate non si accumulano. Se la creatura è un incantatore, ottiene una probabilità di fallimento del 25% con tutti gli incantesimi che lancia che includono componenti somatici. Questa penalità può essere rimossa con l'uso di ferite mortali del trattamento dell'abilità di Guarigione o rimuovendo l'arma presentata come azione standard, che pone fine alle penalità e fa sì che la creatura subisca un danno pari al danno di base dell'arma (senza bonus).",
+  "types": [
+    "weaponMastery"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Des 13, Mira Letale, Bonus base attacco +9, classe di addestramento arma caratteristica con un'arma a distanza. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Burrowing Shot",
+    "summary": "Tu metti le tue armi a distanza nel corpo del tuo bersaglio.",
+    "sourceSummary": "You lodge your ranged weapons within your target's body.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Padronanza delle armi",
+        "sourceDescription": "Weapon Mastery"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Mira Letale",
+            "sourceText": "Deadly Aim",
+            "featId": "deadlyAim"
+          },
+          {
+            "text": ", Bonus base attacco +9, classe di addestramento arma caratteristica con un'arma a distanza.",
+            "sourceText": ", base attack bonus +9, weapon training class feature with a ranged weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Quando colpisci con successo una creatura con un attacco a distanza, come azione veloce, puoi avere l'arma (o le sue munizioni, per le armi da proiettile) nel corpo della creatura, causando la penalità di -2 sulle prove di abilità, sui tiri per colpire, sui tiri salvezza e sulle prove di abilità a causa del dolore intenso. Le sanzioni da più armi depositate non si accumulano. Se la creatura è un incantatore, ottiene una probabilità di fallimento del 25% con tutti gli incantesimi che lancia che includono componenti somatici. Questa penalità può essere rimossa con l'uso di ferite mortali del trattamento dell'abilità di Guarigione o rimuovendo l'arma presentata come azione standard, che pone fine alle penalità e fa sì che la creatura subisca un danno pari al danno di base dell'arma (senza bonus).",
+    "sourceDescription": "When you successfully hit a creature with a ranged attack, as a swift action, you can have the weapon (or its ammunition, for projectile weapons) lodge itself within the creature's body, causing the creature to take a -2 penalty on ability checks, attack rolls, saving throws, and skill checks as a result of the intense pain. Penalties from multiple lodged weapons do not stack. If the creature is a spellcaster, it gains a 25% spell failure chance with all spells it casts that include somatic components. This penalty can be removed with the treat deadly wounds use of the Heal skill or by removing the lodged weapon as a standard action, which ends the penalties and causes the creature to take an amount of damage equal to the weapon's base damage (without any bonuses)."
+  }
+}

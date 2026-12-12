@@ -30,5 +30,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Frusta); Prerequisito da verificare manualmente: Maestria con la Frusta Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Whip Mastery",
+    "summary": "Siete in grado di coinvolgere gli avversari con le bobine della vostra frusta.",
+    "sourceSummary": "You are able to entangle opponents with the coils of your whip.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (frusta), ",
+            "sourceText": " (whip), "
+          },
+          {
+            "text": "Maestria con la Frusta",
+            "sourceText": "Whip Mastery",
+            "featId": "whipMastery"
+          },
+          {
+            "text": ", bonus di attacco base +5.",
+            "sourceText": ", base attack bonus +5."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre brandisci una frusta, minacci l'area della tua portata naturale più 5 piedi. Puoi anche usare una frusta per afferrare un oggetto piccolo o minuscolo non custodito alla portata della frusta e tirare quell'oggetto nel tuo quadrato. Per farlo, devi colpire CA 10 con un attacco touch in mischia. Inoltre, puoi usare la frusta per afferrare un oggetto alla portata della frusta, usando 5 piedi della frusta come se fosse un gancio da grattare, permettendoti di usare il resto della frusta per oscillare come una corda. Come azione gratuita, puoi rilasciare l'oggetto che la tua frusta sta afferrando, ma non puoi usare la frusta per attaccare mentre la frusta sta afferrando un oggetto.",
+    "sourceDescription": "While wielding a whip, you threaten the area of your natural reach plus 5 feet. You can also use a whip to grasp an unattended Small or Tiny object within your whip's reach and pull that object into your square. To do so, you must hit AC 10 with a melee touch attack. Further, you can use the whip to grasp onto an object within your whip's reach, using 5 feet of your whip as if it were a grappling hook, allowing you to use the rest of your whip to swing on like a rope. As a free action, you can release the object your whip is grasping, but you cannot use the whip to attack while the whip is grasping an object."
+  }
 }

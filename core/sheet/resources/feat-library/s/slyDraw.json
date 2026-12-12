@@ -1,0 +1,49 @@
+{
+  "id": "slyDraw",
+  "name": "Estrazione furtiva",
+  "description": "Puoi disegnare la tua arma con una tale velocità e finezza che i tuoi avversari non si rendono conto che sono minacciati.\n\nQuando disegni un'arma leggera, puoi fare un controllo di Sleight of Hand invece di un controllo Bluff per fingere in combattimento. Altre imprese e abilità che influenzano una finzione si applicano ancora alla tua finzione.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Estrazione Rapida",
+      "feat": {
+        "id": "quickDraw"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sly Draw",
+    "summary": "Puoi disegnare la tua arma con una tale velocità e finezza che i tuoi avversari non si rendono conto che sono minacciati.",
+    "sourceSummary": "You can draw your weapon with such speed and finesse that your opponents don't realize they're threatened.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Estrazione Rapida",
+            "sourceText": "Quick Draw",
+            "featId": "quickDraw"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando disegni un'arma leggera, puoi fare una prova di Rapidità di Mano invece di una prova di Raggirare per fingere in combattimento. Altri talenti e abilità che influenzano una finzione si applicano ancora alla tua finzione.",
+    "sourceDescription": "When you draw a light weapon, you may make a Sleight of Hand check instead of a Bluff check to feint in combat. Other feats and abilities that affect a feint still apply to your feint."
+  }
+}

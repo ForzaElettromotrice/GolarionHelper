@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Percezione 10 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Blind-Fight",
+    "summary": "I tuoi sensi acuti guidano la tua mano contro nemici nascosti.",
+    "sourceSummary": "Your keen senses guide your hand against hidden foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Percezione 10 gradi, ",
+            "sourceText": "Perception 10 ranks, "
+          },
+          {
+            "text": "Combattere alla Cieca",
+            "sourceText": "Blind-Fight",
+            "featId": "blindFight"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "I tuoi attacchi da combattimento ravvicinato ignorano la possibilità di perdere per meno di totale occultamento. Si può ancora rifare il vostro rotolo percentile occasione perdere per occultamento totale.\n\nSe si individua con successo un attaccante invisibile o nascosto entro 30 piedi, l'attaccante non ottiene vantaggi relativi a colpire con attacchi a distanza. Cioè, non perdi il tuo bonus Destrezza alla Classe Armatura, e l'attaccante non ottiene il solito bonus +2 per essere invisibile.\n\nSpeciale:\n\nL'impresa di combattimento cieco migliorato non serve a nulla contro un personaggio che è oggetto di un incantesimo di battito di ciglia.",
+    "sourceDescription": "Your melee attacks ignore the miss chance for less than total concealment. You may still reroll your miss chance percentile roll for total concealment.\n\nIf you successfully pinpoint an invisible or hidden attacker within 30 feet, that attacker gets no advantages related to hitting you with ranged attacks. That is, you don't lose your Dexterity bonus to Armor Class, and the attacker doesn't get the usual +2 bonus for being invisible.\n\nSpecial:\n\nThe Improved Blind-Fight feat is of no use against a character who is the subject of a blink spell."
+  }
 }

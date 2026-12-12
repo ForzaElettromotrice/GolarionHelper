@@ -25,5 +25,35 @@
       "message": "Applicare manualmente le regole di Vigoria Extra: https://golarion.altervista.org/wiki/Talenti/Vigoria_Extra. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Extra Stamina",
+    "summary": "Puoi spingerti a limiti più alti.",
+    "sourceSummary": "You can push yourself to higher limits.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Vigoria in Combattimento",
+            "sourceText": "Combat Stamina",
+            "featId": "combatStamina"
+          },
+          {
+            "text": ", bonus di attacco base +5.",
+            "sourceText": ", base attack bonus +5."
+          }
+        ]
+      }
+    ],
+    "description": "Il tuo pool di resistenza aumenta di 3 punti.\n\nSpeciale:\n\nPuoi selezionare questa prodezza fino a tre volte. Ogni volta che lo fai, la tua piscina di resistenza cresce di 3 punti.",
+    "sourceDescription": "Your stamina pool increases by 3 points.\n\nSpecial:\n\nYou can select this feat up to three times. Each time you do, your stamina pool grows by 3 points."
+  }
 }

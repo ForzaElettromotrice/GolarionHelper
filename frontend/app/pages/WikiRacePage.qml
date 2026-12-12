@@ -15,32 +15,6 @@ Page {
 
     readonly property bool original: languageSwitch.checked
 
-    component ExpandableText: ColumnLayout {
-        id: disclosure
-        required property string body
-        property bool expanded: false
-        spacing: 2
-        onBodyChanged: expanded = false
-        Label {
-            id: preview
-            Layout.fillWidth: true
-            text: disclosure.body
-            textFormat: Text.PlainText
-            font.pixelSize: 16
-            wrapMode: Text.Wrap
-            maximumLineCount: disclosure.expanded ? 2147483647 : 3
-            elide: Text.ElideRight
-        }
-        Button {
-            objectName: disclosure.objectName + "Toggle"
-            visible: disclosure.expanded || preview.truncated
-            flat: true
-            text: disclosure.expanded ? qsTr("Leggi di meno") : qsTr("Leggi di più")
-            font.underline: true
-            onClicked: disclosure.expanded = !disclosure.expanded
-        }
-    }
-
     function article(entry) {
         return {name: (original && entry.sourceName) || entry.name,
                 description: (original && entry.sourceDescription) || entry.description}
@@ -114,7 +88,7 @@ Page {
                 ToolTip.visible: hovered
                 ToolTip.text: qsTr("Le traduzioni italiane importate automaticamente sono in revisione.")
             }
-            ExpandableText {
+            WikiExpandableText {
                 objectName: "wikiRaceIntroduction"
                 Layout.fillWidth: true
                 visible: body.length > 0

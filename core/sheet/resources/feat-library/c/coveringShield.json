@@ -1,0 +1,72 @@
+{
+  "id": "coveringShield",
+  "name": "Scudo di copertura",
+  "description": "Puoi usare lo scudo per proteggere le parti più vulnerabili dagli effetti dell'area.\n\nDurante l'utilizzo di uno scudo del tipo a cui si applica la tua impresa Shield Focus, ottieni un bonus su Reflex salva contro un'area di attacco effetto pari al bonus di base dello scudo alla classe di armatura più eventuali bonus concessi da imprese o abilità di classe. Questo non trasferisce alcun bonus di miglioramento su uno scudo ai salvataggi Reflex.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Scudo Focalizzato",
+      "feat": {
+        "id": "shieldFocus"
+      }
+    },
+    {
+      "description": "Competenza negli Scudi",
+      "feat": {
+        "id": "shieldProficiency"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Covering Shield",
+    "summary": "Puoi usare lo scudo per proteggere le parti più vulnerabili dagli effetti dell'area.",
+    "sourceSummary": "You can use your shield to protect your most vulnerable parts from area effects.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza negli Scudi",
+            "sourceText": "Shield Proficiency",
+            "featId": "shieldProficiency"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di uno scudo del tipo a cui si applica la tua impresa Shield Focus, ottieni un bonus su Reflex salva contro un'area di attacco effetto pari al bonus di base dello scudo alla Classe Armatura più eventuali bonus concessi da imprese o abilità di classe. Questo non trasferisce alcun bonus di miglioramento su uno scudo ai tiri salvezza sui Riflessi.",
+    "sourceDescription": "While using a shield of the type to which your Shield Focus feat applies, you gain a bonus on Reflex saves against area of effect attacks equal to your shield's base bonus to armor class plus any bonuses granted by feats or class abilities. This does not transfer any enhancement bonuses on a shield to Reflex saves."
+  }
+}

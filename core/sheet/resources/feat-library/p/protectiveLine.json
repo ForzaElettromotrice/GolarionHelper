@@ -24,5 +24,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (Armi da Fuoco) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Protective Line",
+    "summary": "I tuoi compagni di squadra ti guardano mentre ti ricaricano.",
+    "sourceSummary": "Your teammates look out for you while you reload.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (armi da fuoco).",
+            "sourceText": " (firearms)."
+          }
+        ]
+      }
+    ],
+    "description": "Quando sei adiacente a un alleato che ha anche questo talento, non provochi attacchi di opportunità durante il caricamento di un'arma da fuoco.",
+    "sourceDescription": "When you are adjacent to an ally who also has this feat, you do not provoke attacks of opportunity while loading a firearm."
+  }
 }

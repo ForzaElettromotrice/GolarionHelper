@@ -23,5 +23,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Intelligenza o Carisma 19, Presenza Occultata, capacità di lanciare Possessione o Possessione Superiore Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Manipulative Presence",
+    "summary": "Quando si scarta il vostro ospite, si altera o cancellare la sua memoria del vostro lavoro.",
+    "sourceSummary": "When you discard your host, you alter or obliterate its memory of your handiwork.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int o Car 19, ",
+            "sourceText": "Int or Cha 19, "
+          },
+          {
+            "text": "Presenza Occultata",
+            "sourceText": "Hidden Presence",
+            "featId": "hiddenPresence"
+          },
+          {
+            "text": ", capacità di gettare possesso o maggiore possesso.",
+            "sourceText": ", ability to cast possession or greater possession."
+          }
+        ]
+      }
+    ],
+    "description": "Al termine del tuo possesso, puoi modificare fino a 5 minuti dei ricordi del tuo ospite come ritieni opportuno. Questo funziona come l'incantesimo di memoria di modifica. La consapevolezza del possesso da parte del tuo ospite non influisce su questa capacità e, se il controllo dell'host è durato meno di 5 minuti, puoi farlo dimenticare completamente il possesso. L'host può tentare un tiro salvezza sulla Volontà con una CD uguale a quella dell'effetto di possesso originale per resistere a questa alterazione.",
+    "sourceDescription": "Upon completion of your possession, you can alter up to 5 minutes of your host's memories as you see fit. This functions as the modify memory spell. Your host's awareness of the possession doesn't impact this ability, and if your control of the host lasted less than 5 minutes, you can cause it to forget the possession entirely. The host can attempt a Will save with a DC equal to that of the original possession effect to resist this alteration."
+  }
 }

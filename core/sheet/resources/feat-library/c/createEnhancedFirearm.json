@@ -1,0 +1,55 @@
+{
+  "id": "createEnhancedFirearm",
+  "name": "Crea arma da fuoco migliorata",
+  "description": "Puoi creare armi da fuoco superiori.\n\nQuando si costruisce un'arma da fuoco o un'arma magica, è possibile utilizzare componenti rinforzati per rendere l'arma più affidabile. Ciò aumenta il costo totale di costruzione dell'articolo del 10%. La probabilità di incendio dell'arma è ridotta di 1. Questo non può mai ridurre la probabilità di fuoco di un'arma da fuoco di più di 1.",
+  "types": [
+    "itemCreation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Creare Armi e Armature Magiche; Craft (armi) 1 rango o Armaiolo. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Create Enhanced Firearm",
+    "summary": "Puoi creare armi da fuoco superiori.",
+    "sourceSummary": "You can craft superior firearms.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Creazione oggetto",
+        "sourceDescription": "Item Creation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Creare Armi e Armature Magiche",
+            "sourceText": "Craft Magic Arms and Armor",
+            "featId": "craftMagicArmsAndArmor"
+          },
+          {
+            "text": "; Craft (armi) 1 rango o ",
+            "sourceText": "; Craft (weapons) 1 rank or "
+          },
+          {
+            "text": "Armaiolo",
+            "sourceText": "Gunsmithing",
+            "featId": "gunsmithing"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si costruisce un'arma da fuoco o un'arma magica, è possibile utilizzare componenti rinforzati per rendere l'arma più affidabile. Ciò aumenta il costo totale di costruzione dell'articolo del 10%. La probabilità di incendio dell'arma è ridotta di 1. Questo non può mai ridurre la probabilità di fuoco di un'arma da fuoco di più di 1.",
+    "sourceDescription": "When you craft a firearm or magical firearm, you can use reinforced components to make the weapon more reliable. This increases the item's total construction cost by 10%. The misfire chance of the weapon is reduced by 1. This can never reduce a firearm's misfire chance by more than 1."
+  }
+}

@@ -29,5 +29,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incanalare Energia 3d6 Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Lingering Smite",
+    "summary": "Puoi incanalare la tua energia divina attraverso un'arma da mischia per causare danni persistenti alle creature non morte.",
+    "sourceSummary": "You can channel your divine energy through a melee weapon to cause lingering damage to undead creatures.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incanalare Punizione",
+            "sourceText": "Channel Smite",
+            "featId": "channelSmite"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "energia del canale",
+            "sourceText": "channel energy"
+          },
+          {
+            "text": " 3d6.",
+            "sourceText": " 3d6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi Channel Smite contro una creatura vivente (se incanali energia negativa) o una creatura non morta (se incanali energia positiva), puoi danneggiare il tuo bersaglio lentamente per una durata più lunga, piuttosto che infliggere i normali effetti di Channel Smite. Invece dei normali effetti di colpire con successo con Channel Smite, è possibile scegliere il seguente effetto. A partire dal prossimo turno del tuo bersaglio, ci vogliono 1d8 punti di danno ogni round all'inizio del suo turno. Questo effetto dura per un numero di round pari al numero di dadi di danno che usi per far rotolare la tua capacità energetica del canale. Il tuo bersaglio può tentare un tiro salvezza sulla Volontà ogni round, come se risparmiasse contro la tua energia canalizzata, per negare il danno inflittogli da questo talento in quel round. Se il tuo attacco iniziale non riesce, l'uso dell'energia del canale viene comunque speso senza alcun effetto. Gli usi multipli di Lingering Smite (compresi quelli provenienti da più fonti) non si impilano e invece ripristinano la durata dell'effetto.",
+    "sourceDescription": "When you use Channel Smite against a living creature (if you channel negative energy) or an undead creature (if you channel positive energy), you can damage your target slowly over a longer duration, rather than inflicting the normal effects of Channel Smite. Instead of the normal effects of successfully hitting with Channel Smite, you may choose the following effect. Starting on your target's next turn, it takes 1d8 points of damage each round at the beginning of its turn. This effect lasts for a number of rounds equal to the number of damage dice you use to roll your channel energy ability. Your target can attempt a Will save each round, as if saving against your channeled energy, to negate the damage dealt to it by this feat on that round. If your initial attack misses, the use of channel energy is still expended with no effect. Multiple uses of Lingering Smite (including those from multiple sources) do not stack, and instead reset the duration of the effect."
+  }
 }

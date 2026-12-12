@@ -35,5 +35,39 @@
       "message": "Applicare manualmente le regole di Tiro Multiplo: https://golarion.altervista.org/wiki/Talenti/Tiro_Multiplo. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Manyshot",
+    "summary": "Puoi lanciare più frecce su un singolo bersaglio.",
+    "sourceSummary": "You can fire multiple arrows at a single target.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, ",
+            "sourceText": "Dex 17, "
+          },
+          {
+            "text": "Tiro Rapido",
+            "sourceText": "Rapid Shot",
+            "featId": "rapidShot"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua un'azione di attacco completo con un arco, il primo attacco spara due frecce. Se l'attacco colpisce, entrambe le frecce colpiscono. Applicare danni basati sulla precisione (come attacchi di sneak) e danni critici solo una volta per questo attacco. I bonus danni derivanti dall'utilizzo di un arco composito con un bonus ad alta resistenza si applicano a ciascuna freccia, così come altri bonus danni, come il bonus nemico preferito di un ranger. La riduzione del danno e le resistenze si applicano separatamente a ciascuna freccia.",
+    "sourceDescription": "When making a full-attack action with a bow, your first attack fires two arrows. If the attack hits, both arrows hit. Apply precision-based damage (such as sneak attack) and critical hit damage only once for this attack. Damage bonuses from using a composite bow with a high Strength bonus apply to each arrow, as do other damage bonuses, such as a ranger's favored enemy bonus. Damage reduction and resistances apply separately to each arrow."
+  }
 }

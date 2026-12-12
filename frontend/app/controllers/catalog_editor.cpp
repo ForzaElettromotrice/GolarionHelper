@@ -7,6 +7,7 @@
 #include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLockFile>
@@ -283,7 +284,8 @@ QVariantMap CatalogEditor::entries(const QString &key) const
 {
     try
     {
-        const auto &type = category(key);
+        const bool archetypeArticles = key == "wikiArchetype";
+        const auto &type = category(archetypeArticles ? QStringLiteral("class") : key);
         QVariantList entries;
         QStringList unreadable;
         const auto roots = definitionRoots(type);
@@ -296,7 +298,20 @@ QVariantMap CatalogEditor::entries(const QString &key) const
                 const auto id = json.value(type.idField).toString();
                 if (definitionPath(type, it.value(), id) != path) fail(tr("Il percorso non corrisponde all’identificativo."));
                 const auto name = json.value("name").toString().trimmed();
-                entries.push_back(QVariantMap{{"id", id}, {"name", name.isEmpty() ? id : name}});
+                if (archetypeArticles)
+                {
+                    const auto articles = json.value("wikiArticle").toObject().value("archetypes").toArray();
+                    for (const auto &value : articles)
+                    {
+                        const auto article = value.toObject();
+                        entries.push_back(QVariantMap{{"id", article.value("id").toString()}, {"name", article.value("name").toString()},
+                            {"sourceName", article.value("sourceName").toString()}, {"classId", id}, {"className", name}});
+                    }
+                    continue;
+                }
+                QVariantMap entry{{"id", id}, {"name", name.isEmpty() ? id : name}};
+                if (json.value("wikiArticle").isObject()) entry.insert("hasWikiArticle", true);
+                entries.push_back(entry);
             }
             catch (const std::exception &) { unreadable << QFileInfo(path).fileName(); }
         }

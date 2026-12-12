@@ -1,0 +1,109 @@
+{
+  "id": "stagSubmission",
+  "name": "Presentazione di stag",
+  "description": "Puoi sottomettere rapidamente un avversario che hai caricato utilizzando una speciale stiva di sottomissione.\n\nQuando sei in stile Charging Stag e riesci a un controllo di manovra di combattimento per bloccare un nemico, puoi scegliere di colpire anche il nemico incline o di infliggere danni da attacco disarmato al nemico.\n\nNormale:\n\nDopo aver mantenuto con successo una lotta su un bersaglio, è possibile scegliere di spostare, danneggiare o perforare il bersaglio.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Stile di ricarica",
+      "feat": {
+        "id": "chargingStagStyle"
+      }
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    },
+    {
+      "description": "Cerniera",
+      "feat": {
+        "id": "stagHorns"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stag Submission",
+    "summary": "Puoi sottomettere rapidamente un avversario che hai caricato utilizzando una speciale stiva di sottomissione.",
+    "sourceSummary": "You can quickly subdue an opponent you've charged using a special submission hold.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Stile di ricarica",
+            "sourceText": "Charging Stag Style",
+            "featId": "chargingStagStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Cerniera",
+            "sourceText": "Stag Horns",
+            "featId": "stagHorns"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando sei in stile Charging Stag e riesci a una prova di manovra in combattimento per bloccare un nemico, puoi scegliere di colpire anche il nemico incline o di infliggere danni da attacco disarmato al nemico.\n\nNormale:\n\nDopo aver mantenuto con successo una lotta su un bersaglio, è possibile scegliere di spostare, danneggiare o perforare il bersaglio.",
+    "sourceDescription": "When you are in Charging Stag Style and succeed at a combat maneuver check to pin a foe, you can choose to also knock the foe prone or to deal your unarmed attack damage to the foe.\n\nNormal:\n\nAfter successfully maintaining a grapple on a target, you can choose to move, damage, or pin the target."
+  }
+}

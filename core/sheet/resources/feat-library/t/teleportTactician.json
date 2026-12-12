@@ -33,5 +33,53 @@
       "message": "Applicare manualmente le regole di Tattico del Teletrasporto: https://golarion.altervista.org/wiki/Talenti/Tattico_del_Teletrasporto. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Teleport Tactician",
+    "summary": "Siete molto attenti ai nemici che usano il teletrasporto per avvicinarvi o fuggire da voi.",
+    "sourceSummary": "You are highly alert for enemies using teleportation to approach you or flee from you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Dirompente",
+            "sourceText": "Disruptive",
+            "featId": "disruptive"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spezzaincantesimi",
+            "sourceText": "Spellbreaker",
+            "featId": "spellbreaker"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Qualsiasi creatura che usi un effetto di teletrasporto per entrare o lasciare un quadrato minacciato da te provoca un attacco di opportunità, anche se lancia in difesa o utilizza un'capacità soprannaturale.",
+    "sourceDescription": "Any creature using a teleportation effect to enter or leave a square threatened by you provokes an attack of opportunity, even if casting defensively or using a supernatural ability."
+  }
 }

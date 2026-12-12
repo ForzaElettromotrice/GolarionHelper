@@ -1,0 +1,64 @@
+{
+  "id": "savageSlam",
+  "name": "Schianto selvaggio",
+  "description": "Usando la serratura sul corpo del nemico, scagli con forza il tuo avversario a terra.\n\nQuando inizi il tuo turno di lotta con un avversario, invece di tentare un controllo di manovra di combattimento per mantenere la lotta, puoi provare a sbattere brutalmente il tuo avversario verso il basso. Come azione standard, puoi provare un controllo di manovra di combattimento contro l'avversario. Se ci riesci, rilasci la tua lotta e l'avversario cade prona in un quadrato non occupato di tua scelta adiacente a te. Se si tenta di gettare il nemico in un luogo pericoloso, come un muro di fuoco o un pozzo, il bersaglio riceve un bonus di +4 alla sua CMD contro il tentativo. Finché l'avversario atterra su un terreno solido o su un oggetto solido, subisce danni pari ai danni del tuo attacco disarmato.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Savage Slam",
+    "summary": "Usando la serratura sul corpo del nemico, scagli con forza il tuo avversario a terra.",
+    "sourceSummary": "Using your lock on the enemy's body, you forcefully hurl your opponent to the ground.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando inizi il tuo turno di lotta con un avversario, invece di tentare una prova di manovra in combattimento per mantenere la lotta, puoi provare a sbattere brutalmente il tuo avversario verso il basso. Come azione standard, puoi provare una prova di manovra in combattimento contro l'avversario. Se ci riesci, rilasci la tua lotta e l'avversario cade prona in un quadrato non occupato di tua scelta adiacente a te. Se si tenta di gettare il nemico in un luogo pericoloso, come un muro di fuoco o un pozzo, il bersaglio riceve un bonus di +4 alla sua DMC contro il tentativo. Finché l'avversario atterra su un terreno solido o su un oggetto solido, subisce danni pari ai danni del tuo attacco disarmato.",
+    "sourceDescription": "When you begin your turn grappling an opponent, instead of attempting a combat maneuver check to maintain the grapple, you can try to viciously slam your opponent down. As a standard action, you can attempt a grapple combat maneuver check against the opponent. If you succeed, you release your grapple and the opponent falls prone in an unoccupied square of your choice adjacent to you. If you attempt to throw your foe into a hazardous location, such as a wall of fire or a pit, the target receives a +4 bonus to its CMD against your attempt. As long as the opponent lands on solid ground or a solid object, it takes damage equal to your unarmed strike's damage."
+  }
+}

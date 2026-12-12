@@ -25,5 +25,39 @@
       "message": "Applicare manualmente le regole di Difendere con Due Armi: https://golarion.altervista.org/wiki/Talenti/Difendere_con_Due_Armi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Two-Weapon Defense",
+    "summary": "Sei abile a difenderti mentre sei in doppio possesso.",
+    "sourceSummary": "You are skilled at defending yourself while dual-wielding.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando impugnate una doppia arma o due armi (non incluse armi naturali o attacchi disarmati), otterrete un bonus di scudo +1 alla vostra CA. Quando si combatte in difesa o si utilizza l'azione di difesa totale, questo bonus scudo aumenta a +2.",
+    "sourceDescription": "When wielding a double weapon or two weapons (not including natural weapons or unarmed strikes), you gain a +1 shield bonus to your AC. When you are fighting defensively or using the total defense action, this shield bonus increases to +2."
+  }
 }

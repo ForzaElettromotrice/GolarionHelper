@@ -1,0 +1,53 @@
+{
+  "id": "aquadynamicShot",
+  "name": "Colpo Aquadinamico",
+  "description": "Si utilizzano proiettili e colpi speciali che perdono meno precisione quando si è sott'acqua.\n\nI tuoi attacchi di proiettili richiedono una penalità di -1 per 5 piedi d'acqua tra te e il bersaglio. Non è ancora possibile utilizzare armi lanciate efficacemente sott'acqua, tranne in circostanze speciali.\n\nNormale:\n\nGli attacchi di proiettili sott'acqua subiscono una penalità di -2 per ogni metro d'acqua tra il tiratore e il bersaglio.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tiro Lontano",
+      "feat": {
+        "id": "farShot"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Aquadynamic Shot",
+    "summary": "Si utilizzano proiettili e colpi speciali che perdono meno precisione quando si è sott'acqua.",
+    "sourceSummary": "You use projectiles and special trick shots that lose less accuracy when underwater.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Lontano",
+            "sourceText": "Far Shot",
+            "featId": "farShot"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "I tuoi attacchi di proiettili richiedono una penalità di -1 per 5 piedi d'acqua tra te e il bersaglio. Non è ancora possibile utilizzare armi lanciate efficacemente sott'acqua, tranne in circostanze speciali.\n\nNormale:\n\nGli attacchi di proiettili sott'acqua subiscono una penalità di -2 per ogni metro d'acqua tra il tiratore e il bersaglio.",
+    "sourceDescription": "Your projectile attacks take a -1 penalty per 5 feet of water between you and the target. You still can't use thrown weapons effectively underwater except in special circumstances.\n\nNormal:\n\nProjectile attacks underwater take a -2 penalty per 5 feet of water between the shooter and the target."
+  }
+}

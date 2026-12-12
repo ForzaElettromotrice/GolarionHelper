@@ -37,5 +37,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Feint",
+    "summary": "Sei abile nel far reagire i nemici ai tuoi attacchi.",
+    "sourceSummary": "You are skilled at making foes overreact to your attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fintare Migliorato",
+            "sourceText": "Improved Feint",
+            "featId": "improvedFeint"
+          },
+          {
+            "text": ", bonus di attacco base +6, Int 13.",
+            "sourceText": ", base attack bonus +6, Int 13."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi la finta per far perdere il bonus Destrezza a un avversario, perde quel bonus fino all'inizio del tuo turno successivo, oltre a perdere il bonus Destrezza contro il tuo prossimo attacco.\n\nNormale:\n\nUna creatura che fingete perde il suo bonus di Destrezza contro il vostro prossimo attacco.",
+    "sourceDescription": "Whenever you use feint to cause an opponent to lose his Dexterity bonus, he loses that bonus until the beginning of your next turn, in addition to losing his Dexterity bonus against your next attack.\n\nNormal:\n\nA creature you feint loses its Dexterity bonus against your next attack."
+  }
 }

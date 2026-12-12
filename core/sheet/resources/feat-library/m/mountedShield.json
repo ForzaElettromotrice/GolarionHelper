@@ -27,5 +27,44 @@
       "message": "Applicare manualmente le regole di Scudo in Sella: https://golarion.altervista.org/wiki/Talenti/Scudo_in_Sella. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mounted Shield",
+    "summary": "Le tue tattiche difensive difendono sia te che la tua cavalcatura.",
+    "sourceSummary": "Your defensive tactics defend both you and your mount.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi aggiungere il bonus dello scudo base (incluso il bonus di Shield Focus ma non i bonus di potenziamento) alla CA del tuo monte. Inoltre, è possibile aggiungere questo bonus quando si effettua un controllo di corsa per negare un colpo contro la vostra cavalcatura utilizzando l'impresa di combattimento montato.",
+    "sourceDescription": "You may add your base shield bonus (including the bonus from Shield Focus but not including enhancement bonuses) to your mount's AC. In addition, you may add this bonus when making a Ride check to negate a hit against your mount using the Mounted Combat feat."
+  }
 }

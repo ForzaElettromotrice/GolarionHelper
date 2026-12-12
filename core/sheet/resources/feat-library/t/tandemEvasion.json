@@ -1,0 +1,58 @@
+{
+  "id": "tandemEvasion",
+  "name": "Evasione Tandem",
+  "description": "Tu e i tuoi alleati vi aiutate a vicenda a evitare attacchi mortali.\n\nQuando adiacente a un alleato che ha anche questo talento, si ottiene l'evasione contro l'arma del respiro di un drago e la coda spazzare attacchi speciali. Se hai già l'evasione, ottieni invece un'evasione migliore.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tandem Evasion",
+    "summary": "Tu e i tuoi alleati vi aiutate a vicenda a evitare attacchi mortali.",
+    "sourceSummary": "You and your allies help each other evade deadly attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando adiacente a un alleato che ha anche questo talento, si ottiene l'evasione contro l'arma del respiro di un drago e la coda spazzare attacchi speciali. Se hai già l'evasione, ottieni invece un'evasione migliore.",
+    "sourceDescription": "When adjacent to an ally who also has this feat, you gain evasion against a dragon's breath weapon and tail sweep special attacks. If you already have evasion, you gain improved evasion instead."
+  }
+}

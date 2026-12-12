@@ -23,5 +23,62 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, Diversivo dell'Arconte, Maestria in Combattimento, Stile dell'Arconte, BAB +8 o Monaco di 7° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Archon Justice",
+    "summary": "Attaccarti durante il periodo di vigilanza apre i nemici agli attacchi degli alleati.",
+    "sourceSummary": "Attacking you during your period of vigilance opens foes up to allies' strikes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Diversivo dell'Arconte",
+            "sourceText": "Archon Diversion",
+            "featId": "archonDiversion"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Stile dell'Arconte",
+            "sourceText": "Archon Style",
+            "featId": "archonStyle"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": "; Bonus base attacco +8 o livello monaco 7°.",
+            "sourceText": "; base attack bonus +8 or monk level 7th."
+          }
+        ]
+      }
+    ],
+    "description": "Non si prende più una penalità per CA per l'utilizzo di Archon Style per concedere agli alleati vicini un bonus per CA, e si può attivare questo effetto come un'azione veloce o un'azione di movimento. Ogni volta che subisci danni da un attacco deviato a te stesso usando la Diversione degli Arconti, ogni alleato che minaccia la creatura attaccante può fare un attacco di opportunità contro quella creatura.",
+    "sourceDescription": "You no longer take a penalty to AC for using Archon Style to grant nearby allies a bonus to AC, and you can activate this effect as a swift action or a move action. Whenever you take damage from an attack you diverted to yourself using Archon Diversion, each ally threatening the attacking creature can make an attack of opportunity against that creature."
+  }
 }

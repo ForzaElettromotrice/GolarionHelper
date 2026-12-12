@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incantesimi Focalizzati (trasmutazione) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tenacious Transmutation",
+    "summary": "La tua padronanza della magia del cambiamento rende le tue trasmutazioni più durature.",
+    "sourceSummary": "Your mastery of the magic of changing makes your transmutations more durable.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (trasmutazione).",
+            "sourceText": " (transmutation)."
+          }
+        ]
+      }
+    ],
+    "description": "La CD dei controlli di livello degli incantatori per dissipare o rimuovere le trasmutazioni aumenta di 2; anche se l'incantesimo viene negato, i suoi effetti persistono per 1 round aggiuntivo prima di dissiparsi.",
+    "sourceDescription": "The DC of caster level checks to dispel or remove your transmutations increases by 2; even if the spell is negated, its effects persist for 1 additional round before dissipating."
+  }
 }

@@ -1,0 +1,73 @@
+{
+  "id": "kitsuneStyle",
+  "name": "Stile Kitsune",
+  "description": "Il tuo movimento rapido e l'inganno ti consentono di catturare gli avversari alla sprovvista.\n\nDurante l'utilizzo di questo stile, è possibile tentare di eseguire un trucco sporco al posto di un attacco alla fine di una carica.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Sporco Trucco Migliorato",
+      "feat": {
+        "id": "improvedDirtyTrick"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Kitsune Style",
+    "summary": "Il tuo movimento rapido e l'inganno ti consentono di catturare gli avversari alla sprovvista.",
+    "sourceSummary": "Your quick movement and trickery allow you to catch opponents off guard.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Migliorato",
+            "sourceText": "Improved Dirty Trick",
+            "featId": "improvedDirtyTrick"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di questo stile, è possibile tentare di eseguire un trucco sporco al posto di un attacco alla fine di una carica.",
+    "sourceDescription": "While using this style, you can attempt to perform a dirty trick in place of an attack at the end of a charge."
+  }
+}

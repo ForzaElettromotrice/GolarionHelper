@@ -50,5 +50,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Diplomazia 5 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Entreating Critical",
+    "summary": "Il tuo colpo critico ti consente di far vedere brevemente ai tuoi nemici la ragione.",
+    "sourceSummary": "Your critical hit allows you a chance to make your foes briefly see reason.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 15, ",
+            "sourceText": "Cha 15, "
+          },
+          {
+            "text": "Chiamare Tregua",
+            "sourceText": "Call Truce",
+            "featId": "callTruce"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Persuasivo",
+            "sourceText": "Persuasive",
+            "featId": "persuasive"
+          },
+          {
+            "text": ", bonus di attacco base +11, Diplomazia 5 gradi.",
+            "sourceText": ", base attack bonus +11, Diplomacy 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che confermi un colpo critico, lo shock dell'attacco apre momentaneamente l'opportunità di porre fine alle ostilità con una rapida supplica. Come azione immediata subito dopo aver confermato il colpo critico, puoi provare una prova di Diplomazia per migliorare l'atteggiamento del bersaglio come se avessi trascorso 1 round completo usando l'impresa Call Truce. Si applicano tutte le altre condizioni e limitazioni della feat di Call Truce.",
+    "sourceDescription": "Whenever you confirm a critical hit, the shock of the attack momentarily opens an opportunity to end hostilities with a quick entreaty. As an immediate action immediately after confirming the critical hit, you can attempt a Diplomacy check to improve the target's attitude as though you had spent 1 full round using the Call Truce feat. All other conditions and limitations of the Call Truce feat apply."
+  }
 }

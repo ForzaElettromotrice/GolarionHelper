@@ -21,5 +21,35 @@
       "message": "Applicare manualmente le regole di Impedire il Movimento: https://golarion.altervista.org/wiki/Talenti/Impedire_il_Movimento. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stand Still",
+    "summary": "Puoi fermare i nemici che cercano di passare oltre di te.",
+    "sourceSummary": "You can stop foes that try to move past you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando un nemico provoca un attacco di opportunità a causa di muoversi attraverso i quadrati adiacenti, è possibile effettuare una prova di manovra in combattimento come il vostro attacco di opportunità. Se il successo, il nemico non può muoversi per il resto del suo turno. Un nemico può ancora prendere il resto della sua azione, ma non può muoversi. Questo talento si applica anche a qualsiasi creatura che tenta di spostarsi da un quadrato adiacente a te se tale movimento provoca un attacco di opportunità.",
+    "sourceDescription": "When a foe provokes an attack of opportunity due to moving through your adjacent squares, you can make a combat maneuver check as your attack of opportunity. If successful, the enemy cannot move for the rest of his turn. An enemy can still take the rest of his action, but cannot move. This feat also applies to any creature that attempts to move from a square that is adjacent to you if such movement provokes an attack of opportunity."
+  }
 }

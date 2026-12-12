@@ -1,0 +1,79 @@
+{
+  "id": "monstrousCrafter",
+  "name": "Mostruoso Artigiano",
+  "description": "Puoi tessere pezzi di bestie nei tuoi oggetti magici.\n\nOgni volta che usi l'impresa di Ornamento Grisly, sei in grado di integrare permanentemente un ornamento che hai realizzato usando le parti della creatura raccolte in un oggetto meraviglioso. L'ornamento non garantisce benefici in corso, ma una volta al giorno è possibile attivare un ornamento integrato come azione gratuita per ottenere i suoi benefici completi per 1 minuto. È possibile integrare un ornamento in un elemento meraviglioso (o sostituire l'ornamento esistente di un oggetto) spendendo 8 ore di lavoro e 100 gp × il CR della creatura.",
+  "types": [
+    "itemCreation"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Creare Oggetti Meravigliosi",
+      "feat": {
+        "id": "craftWondrousItem"
+      }
+    },
+    {
+      "description": "Ornamento orribile",
+      "feat": {
+        "id": "grislyOrnament"
+      }
+    },
+    {
+      "description": "Parti di raccolta",
+      "feat": {
+        "id": "harvestParts"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Monstrous Crafter",
+    "summary": "Puoi tessere pezzi di bestie nei tuoi oggetti magici.",
+    "sourceSummary": "You can weave pieces of beasts into your magic items.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Creazione oggetto",
+        "sourceDescription": "Item Creation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Creare Oggetti Meravigliosi",
+            "sourceText": "Craft Wondrous Item",
+            "featId": "craftWondrousItem"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ornamento orribile",
+            "sourceText": "Grisly Ornament",
+            "featId": "grislyOrnament"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Parti di raccolta",
+            "sourceText": "Harvest Parts",
+            "featId": "harvestParts"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi l'impresa di Ornamento Grisly, sei in grado di integrare permanentemente un ornamento che hai realizzato usando le parti della creatura raccolte in un oggetto meraviglioso. L'ornamento non garantisce benefici in corso, ma una volta al giorno è possibile attivare un ornamento integrato come azione gratuita per ottenere i suoi benefici completi per 1 minuto. È possibile integrare un ornamento in un elemento meraviglioso (o sostituire l'ornamento esistente di un oggetto) spendendo 8 ore di lavoro e 100 gp × il CR della creatura.",
+    "sourceDescription": "Whenever you use the Grisly Ornament feat, you are able to permanently integrate one ornament you have crafted using the harvested creature parts into a wondrous item. The ornament grants no ongoing benefits, but once per day you can activate an integrated ornament as a free action to gain its full benefits for 1 minute. You can integrate an ornament into a wondrous item (or replace an item's existing ornament) by spending 8 hours of work and 100 gp × the creature's CR."
+  }
+}

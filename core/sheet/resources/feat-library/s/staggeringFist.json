@@ -35,5 +35,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Staggering Fist",
+    "summary": "Quando ti impegni in un combattimento disarmato, sai esattamente dove colpire per scagliare il tuo nemico.",
+    "sourceSummary": "When you engage in unarmed combat, you know just where to strike to stagger your foe.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, Sag 13, ",
+            "sourceText": "Dex 13, Wis 13, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +2.",
+            "sourceText": ", base attack bonus +2."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si danneggia un nemico con il tuo attacco disarmato, si può anche causare per essere scagliato per 1 round (fino a poco prima del tuo turno successivo). L'obiettivo può evitare questo con un tiro salvezza sulla Tempra di successo (CD = 10 +1/2 il livello del tuo personaggio + il tuo Modificatore di Saggezza). Devi dichiarare che stai usando questo talento prima di lanciare il tuo attacco; quindi, un lancio di attacco fallito rovina il tentativo. Puoi provare a usare questo talento una volta al giorno per ogni 4 livelli del personaggio che hai, ma non più di una volta per round. I costrutti, le creature incorporee, le piante, i non morti e le creature immuni ai colpi critici non possono essere influenzati da questa capacità.",
+    "sourceDescription": "When you damage a foe with your unarmed attack, you can also cause it to be staggered for 1 round (until just before your next turn). The target can avoid this with a successful Fortitude saving throw (DC = 10 + 1/2 your character level + your Wisdom modifier). You must declare that you are using this feat before you make your attack roll; thus, a failed attack roll ruins the attempt. You can attempt to use this feat once per day for every 4 character levels you have, but no more than once per round. Constructs, incorporeal creatures, plants, undead, and creatures that are immune to critical hits cannot be affected by this ability."
+  }
 }

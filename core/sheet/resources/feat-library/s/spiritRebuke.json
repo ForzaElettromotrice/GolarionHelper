@@ -23,5 +23,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Saggezza 17, Faro Spirituale, Volontà di Ferro, 5 gradi in Diplomazia o Intimidire. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spirit Rebuke",
+    "summary": "La tua intuizione e la tua forza di volontà possono domare gli spiriti pericolosi.",
+    "sourceSummary": "Your insight and force of will can tame dangerous spirits.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 17; ",
+            "sourceText": "Wis 17; "
+          },
+          {
+            "text": "Volontà di Ferro",
+            "sourceText": "Iron Will",
+            "featId": "ironWill"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Faro Spirituale",
+            "sourceText": "Spirit Beacon",
+            "featId": "spiritBeacon"
+          },
+          {
+            "text": "; Diplomazia 5 gradi o Intimidato 5 gradi.",
+            "sourceText": "; Diplomacy 5 ranks or Intimidate 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Selezionare una categoria specifica di spirito (fey, outsider o non morti). Una volta al giorno come azione standard, puoi condannare questi spiriti con tale forza di volontà che puoi scacciarli dagli ospiti, svelare la loro magia o danneggiarli fisicamente. Un rimprovero prende di mira un singolo spirito che puoi vedere (o uno che possiede una creatura che puoi vedere) entro 30 piedi.\n\nRipresa di uno spirito funziona come un bersaglio dissipa magia o canali dannosi energia direttamente nella creatura, simile a un chierico di canali di energia. Per dissipare la magia di uno spirito, tentare un controllo disfatta, utilizzando il livello del tuo personaggio come livello dell’incantatore (CD = 11 + livello di incantesimo); se hai successo, quell'effetto viene respinto. Puoi dissipare solo incantesimi e abilità magiche che influenzano lo spirito stesso o una creatura che attualmente possiede. Se usi questo effetto di dissipazione per porre fine al possesso di una creatura o di un oggetto da parte di uno spirito, otterrai un bonus di +2 su questo controllo. Canalizzare energia dannosa invece infligge 1d6 punti di danno per ogni 2 livelli del personaggio che hai. Un successo Will risparmio getto (CD = 10 + metà del livello del tuo personaggio + il tuo Charisma modifier) ha questo danno.\n\nSpeciale:\n\nPuoi selezionare questa prodezza fino a tre volte. Ogni volta che lo fai, devi selezionare una diversa categoria di spirito che il tuo rimprovero può influenzare, e puoi usare l'impresa una volta in più ogni giorno.",
+    "sourceDescription": "Select one specific category of spirit (fey, outsiders, or undead). Once per day as a standard action, you can condemn these spirits with such force of will that you can drive them from hosts, unravel their magic, or damage them physically. A rebuke targets a single spirit you can see (or one that is possessing a creature you can see) within 30 feet.\n\nRebuking a spirit either functions as a targeted dispel magic spell or channels damaging energy directly into the creature, similar to a cleric's channel energy ability. To dispel a spirit's magic, attempt a dispel check, using your character level as your caster level (DC = 11 + spell level); if you're successful, that effect is dispelled. You can dispel only spells and spell-like abilities affecting the spirit itself or a creature it is currently possessing. If you use this dispel effect to end a spirit's possession of a creature or object, you gain a +2 bonus on this check. Channeling damaging energy instead deals 1d6 points of damage for every 2 character levels you have. A successful Will saving throw (DC = 10 + half your character level + your Charisma modifier) halves this damage.\n\nSpecial:\n\nYou can select this feat up to three times. Each time you do, you must select a different category of spirit your rebuke can affect, and you can use the feat one additional time each day."
+  }
 }

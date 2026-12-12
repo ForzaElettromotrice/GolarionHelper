@@ -1,0 +1,49 @@
+{
+  "id": "vaporousPotion",
+  "name": "Pozione Vaporosa",
+  "description": "Sai come preparare pozioni che possono essere consegnate come una nuvola gassosa.\n\nQuando si prepara una pozione, si può fermentare in modo tale che, quando esposto improvvisamente all’aria e alla forza, si diffonde in una nuvola di vapore che può essere inalata. La pozione può ancora essere consumata normalmente, ma può anche essere consegnata lanciandola contro un'altra creatura come arma da spruzzi. Il flaconcino di pozione ha un incremento di portata di 10 piedi ed è considerato un'arma improvvisata. All'impatto, il flaconcino si rompe e una nuvola di vapore di pozione appena visibile riempie il quadrato in cui atterra (questo vapore non oscura in alcun modo la vista normale). Se una creatura è in quel quadrato, ottiene immediatamente i benefici della pozione come se avesse assorbito la pozione.\n\nAltrimenti, il vapore persiste per 1d3+1 round solo in quel quadrato prima di dissiparsi, e la prima creatura ad entrare nel quadrato prima che il vapore si dissipa ottiene i benefici della pozione. Una creatura che entra nello spazio del vapore può trattenere il respiro per astenersi dall'inalare la pozione. Non più di una creatura può beneficiare del vapore di una pozione, e se più di una creatura è nello spazio della pozione dopo che è stata lanciata, la pozione è sprecata e non ha effetto. La pozione lanciata non infligge danni alle creature o agli oggetti che colpisce. Un incantesimo preparato in una pozione in questo modo non utilizza uno slot di livello superiore rispetto al livello effettivo dell'incantesimo.\n\nVersatile Brewing\n\nL'impresa di cui sopra consente ai birrai di creare variazioni insolite nelle loro pozioni, alterando gli effetti delle pozioni in modi strani e utili. Questa prodezza funziona in modo simile alle talenti di metamagia, anche se influisce sulla creazione di pozioni invece del normale lancio di incantesimi. I limiti di livello per le pozioni si applicano al loro livello dopo l'applicazione di qualsiasi prodezza metamagica pertinente (se l'impresa influisce sul livello dell'incantesimo del componente).\n\nAltre imprese versatili bewing: Pozione ritardata, Pozione di guarigione, Pozione lunga.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Mescere Pozioni",
+      "feat": {
+        "id": "brewPotion"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Vaporous Potion",
+    "summary": "Sai come preparare pozioni che possono essere consegnate come una nuvola gassosa.",
+    "sourceSummary": "You know how to brew potions that can be delivered as a gaseous cloud.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Mescere Pozioni",
+            "sourceText": "Brew Potion",
+            "featId": "brewPotion"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si prepara una pozione, si può fermentare in modo tale che, quando esposto improvvisamente all’aria e alla forza, si diffonde in una nuvola di vapore che può essere inalata. La pozione può ancora essere consumata normalmente, ma può anche essere consegnata lanciandola contro un'altra creatura come arma da spruzzi. Il flaconcino di pozione ha un incremento di portata di 10 piedi ed è considerato un'arma improvvisata. All'impatto, il flaconcino si rompe e una nuvola di vapore di pozione appena visibile riempie il quadrato in cui atterra (questo vapore non oscura in alcun modo la vista normale). Se una creatura è in quel quadrato, ottiene immediatamente i benefici della pozione come se avesse assorbito la pozione.\n\nAltrimenti, il vapore persiste per 1d3+1 round solo in quel quadrato prima di dissiparsi, e la prima creatura ad entrare nel quadrato prima che il vapore si dissipa ottiene i benefici della pozione. Una creatura che entra nello spazio del vapore può trattenere il respiro per astenersi dall'inalare la pozione. Non più di una creatura può beneficiare del vapore di una pozione, e se più di una creatura è nello spazio della pozione dopo che è stata lanciata, la pozione è sprecata e non ha effetto. La pozione lanciata non infligge danni alle creature o agli oggetti che colpisce. Un incantesimo preparato in una pozione in questo modo non utilizza uno slot di livello superiore rispetto al livello effettivo dell'incantesimo.\n\nVersatile Brewing\n\nL'impresa di cui sopra consente ai birrai di creare variazioni insolite nelle loro pozioni, alterando gli effetti delle pozioni in modi strani e utili. Questa prodezza funziona in modo simile alle talenti di metamagia, anche se influisce sulla creazione di pozioni invece del normale lancio di incantesimi. I limiti di livello per le pozioni si applicano al loro livello dopo l'applicazione di qualsiasi prodezza metamagica pertinente (se l'impresa influisce sul livello dell'incantesimo del componente).\n\nAltri talenti versatili bewing: Pozione ritardata, Pozione di guarigione, Pozione lunga.",
+    "sourceDescription": "When you brew a potion, you can brew it in such a way that when exposed suddenly to air and force, it diffuses into a cloud of vapor that can be inhaled. The potion can still be consumed normally, but it can also be delivered by throwing it at another creature as a splash weapon. The potion vial has a range increment of 10 feet and is considered an improvised weapon. On impact, the vial breaks and a cloud of barely visible potion vapor fills the square it lands in (this vapor does not obscure normal sight in any way). If a creature is in that square, it gains the benefits of the potion immediately as though it had imbibed the potion.\n\nOtherwise, the vapor persists for 1d3+1 rounds in only that square before dissipating, and the first creature to enter the square before the vapor dissipates gains the potion's benefits. A creature entering the vapor's space can hold its breath to refrain from inhaling the potion. No more than one creature can benefit from a potion's vapor, and if more than one creature is in the potion's space after it is thrown, the potion is wasted and has no effect. The thrown potion deals no damage to creatures or objects it hits. A spell brewed into a potion this way does not use up a higher-level spell slot than the spell's actual level.\n\nVersatile Brewing\n\nThe above feat allows potion brewers to concoct unusual variations in their potions, altering the potions' effects in strange and useful ways. This feat functions similarly to metamagic feats, though it affects the creation of potions instead of the normal casting of spells. Level limits for potions apply to their level after the application of any relevant metamagic feats (if the feat affects the component spell's level).\n\nOther versatile bewing feats: Delayed Potion, Healing Potion, Lengthy Potion."
+  }
+}

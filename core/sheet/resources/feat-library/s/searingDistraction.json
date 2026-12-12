@@ -1,0 +1,49 @@
+{
+  "id": "searingDistraction",
+  "name": "Distrazione di taglio",
+  "description": "Hai preso i tuoi nemici con la luce e il calore della tua arma.\n\nQuando si effettua un attacco utilizzando una sorgente luminosa come una sundrod o torcia come arma improvvisata, il bersaglio deve riuscire a un salvataggio di Forza o essere abbagliato per 1 round. Su un colpo critico, il bersaglio viene invece accecato per 1 round. La CD dell'effetto è 10 + metà del livello del personaggio + il modificatore di Destrezza. I bersagli ciechi sono immuni a questo effetto.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Cogliere di Sorpresa",
+      "feat": {
+        "id": "catchOffGuard"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Searing Distraction",
+    "summary": "Hai preso i tuoi nemici con la luce e il calore della tua arma.",
+    "sourceSummary": "You harry your foes with the light and heat of your weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cogliere di Sorpresa",
+            "sourceText": "Catch Off-Guard",
+            "featId": "catchOffGuard"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua un attacco utilizzando una sorgente luminosa come una sundrod o torcia come arma improvvisata, il bersaglio deve riuscire a un tiro salvezza sulla Tempra o essere abbagliato per 1 round. Su un colpo critico, il bersaglio viene invece accecato per 1 round. La CD dell'effetto è 10 + metà del livello del personaggio + il modificatore di Destrezza. I bersagli ciechi sono immuni a questo effetto.",
+    "sourceDescription": "When you make an attack using a light source such as a sunrod or torch as an improvised weapon, the target must succeed at a Fortitude save or be dazzled for 1 round. On a critical hit, the target is instead blinded for 1 round. The DC of the effect is 10 + half your character level + your Dexterity modifier. Blind targets are immune to this effect."
+  }
+}

@@ -32,5 +32,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Abilità Focalizzata (Furtività); Prerequisito da verificare manualmente: Attacco Furtivo +2d6 Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Hellcat Pounce",
+    "summary": "Attaccate due volte ignari nemici.",
+    "sourceSummary": "You attack unsuspecting foes twice.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Furtività del Gatto Infernale",
+            "sourceText": "Hellcat Stealth",
+            "featId": "hellcatStealth"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "attacco di nascosto",
+            "sourceText": "sneak attack"
+          },
+          {
+            "text": " +2d6.",
+            "sourceText": " +2d6."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che attacchi e danneggi un avversario nel round a sorpresa, puoi immediatamente effettuare un secondo attacco contro lo stesso avversario utilizzando lo stesso bonus di attacco. Il bersaglio non è considerato a piedi piatti contro questo secondo attacco.\n\nSpeciale:\n\nQuesta capacità funziona solo quando si trasporta un carico leggero o meno.",
+    "sourceDescription": "Whenever you attack and damage an opponent in the surprise round, you may immediately make a second attack against the same opponent using the same attack bonus. The target is not considered flat-footed against this second attack.\n\nSpecial:\n\nThis ability only functions when carrying a light load or less."
+  }
 }

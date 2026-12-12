@@ -42,5 +42,62 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata; Prerequisito da verificare manualmente: Arma Focalizzata Superiore; Prerequisito da verificare manualmente: Competenza nelle Armi (arma scelta); Prerequisito da verificare manualmente: Spezzare le Difese Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Deadly Stroke",
+    "summary": "Con un colpo ben piazzato, puoi porre fine rapidamente e dolorosamente alla maggior parte dei nemici.",
+    "sourceSummary": "With a well-placed strike, you can bring a swift and painful end to most foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria Intimorente",
+            "sourceText": "Dazzling Display",
+            "featId": "dazzlingDisplay"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata Superiore",
+            "sourceText": "Greater Weapon Focus",
+            "featId": "greaterWeaponFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spezzare le Difese",
+            "sourceText": "Shatter Defenses",
+            "featId": "shatterDefenses"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", competenza con l'arma selezionata, bonus di attacco base +11.",
+            "sourceText": ", proficiency with the selected weapon, base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, effettuare un singolo attacco con l'arma per la quale si dispone di Maggiore Armi di fuoco contro un avversario stordito o a piedi piatti. Se colpisci, infliggi il doppio del danno normale e il bersaglio prende 1 punto di sangue costituzionale. Il danno e il sanguinamento aggiuntivi non vengono moltiplicati in caso di colpo critico.",
+    "sourceDescription": "As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed. The additional damage and bleed is not multiplied on a critical hit."
+  }
 }

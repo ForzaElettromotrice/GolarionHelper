@@ -38,5 +38,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Intimidire 9 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Boar Shred",
+    "summary": "Le ferite che infliggi con i tuoi colpi disarmati sanguinano, dandoti un rinnovato vigore.",
+    "sourceSummary": "The wounds you inflict with your unarmed strikes bleed, giving you renewed vigor.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Ferocia del Cinghiale",
+            "sourceText": "Boar Ferocity",
+            "featId": "boarFerocity"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile del Cinghiale",
+            "sourceText": "Boar Style",
+            "featId": "boarStyle"
+          },
+          {
+            "text": ", Intimidato 9 ranghi.",
+            "sourceText": ", Intimidate 9 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi fare una prova di Intimidire per demoralizzare un avversario come azione di movimento. Durante l'utilizzo di Boar Style, ogni volta che si strappa la carne di un avversario, una volta per round all'inizio del turno di quell'avversario subisce 1d6 danni da sanguinamento. I danni da sanguinamento inflitti durante l'utilizzo di Boar Style persistono anche se in seguito si passa a uno stile diverso.",
+    "sourceDescription": "You can make an Intimidate check to demoralize an opponent as a move action. While using Boar Style, whenever you tear an opponent's flesh, once per round at the start of that opponent's turn he takes 1d6 bleed damage. The bleed damage dealt while using Boar Style persist even if you later switch to a different style."
+  }
 }

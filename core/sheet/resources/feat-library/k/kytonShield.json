@@ -43,5 +43,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (Catena Chiodata); Prerequisito da verificare manualmente: Conoscenze (piani) 3 gradi; Prerequisito da verificare manualmente: privilegio di classe riserva ki Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Kyton Shield",
+    "summary": "Sia in mano che avvolta intorno al corpo, la catena a spillo funge sia da arma che da scudo.",
+    "sourceSummary": "Whether in your hand or draped around your body, the spiked chain serves as both weapon and shield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (catena spighed), ",
+            "sourceText": " (spiked chain), "
+          },
+          {
+            "text": "Stile del Kyton",
+            "sourceText": "Kyton Style",
+            "featId": "kytonStyle"
+          },
+          {
+            "text": ", bonus base attacco +5, Conoscenza (piani) 3 ranghi, ki pool classe caratteristica.",
+            "sourceText": ", base attack bonus +5, Knowledge (planes) 3 ranks, ki pool class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi Kyton Style, ottieni un bonus di scudo +1 alla tua Classe Armatura finché stai brandendo una catena a spillo. Se la catena a spillo è magica, aggiungi 1/2 del suo bonus di potenziamento a questo bonus scudo. Se la catena a spillo ha l'abilità malvagia, aggiungi invece il suo bonus di potenziamento completo al bonus dello scudo.",
+    "sourceDescription": "When using Kyton Style, you gain a +1 shield bonus to your Armor Class as long as you are wielding a spiked chain. If the spiked chain is magical, add 1/2 its enhancement bonus to this shield bonus. If the spiked chain has the vicious ability, instead add its full enhancement bonus to the shield bonus."
+  }
 }

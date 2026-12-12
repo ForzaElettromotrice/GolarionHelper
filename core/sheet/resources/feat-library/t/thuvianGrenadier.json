@@ -23,5 +23,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Lanciare Oggetti o Tiro Preciso. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Thuvian Grenadier",
+    "summary": "Allenarsi con alleati alchemicamente inclinati aiuta a evitare il fuoco amico.",
+    "sourceSummary": "Training with alchemically inclined allies helps you avoid friendly fire.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Squadra",
+        "sourceDescription": "Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Lanciare Oggetti",
+            "sourceText": "Throw Anything",
+            "featId": "throwAnything"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che colpisci una creatura con un'arma da spruzzi, puoi scegliere di escludere una creatura all'interno dell'area di spruzzi dell'arma dal danno da spruzzi. Se una creatura all'interno dell'area di schizzi ha anche questo talento, ignora automaticamente i danni da schizzi delle tue armi di schizzi su un colpo riuscito.\n\nInoltre, se ti manca un'arma splash e l'arma errata atterra in un quadrato occupato o adiacente a un alleato con questo talento, il tuo alleato può tentare un salvataggio CD 20 Reflex. Se l'alleato riesce, è in grado di catturare l'arma. Se il tuo alleato ha anche l'impresa Snatch Arrows, può lanciare l'arma splash indietro a voi come azione immediata.",
+    "sourceDescription": "Whenever you hit a creature with a splash weapon, you may choose to exclude one creature within the weapon's splash area from taking splash damage. If a creature within the splash area also has this feat, it automatically ignores splash damage from your splash weapons on a successful hit.\n\nIn addition, if you miss with a splash weapon and the errant weapon lands in a square occupied or adjacent to an ally with this feat, your ally can attempt a DC 20 Reflex save. If the ally succeeds, he is able to catch the weapon. If your ally also has the Snatch Arrows feat, he can toss the splash weapon back to you as an immediate action."
+  }
 }

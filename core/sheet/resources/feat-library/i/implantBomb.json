@@ -26,5 +26,38 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Guarire 5 gradi; Prerequisito da verificare manualmente: Scoperta Bomba Ritardata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Implant Bomb",
+    "summary": "È possibile attaccare una bomba a una creatura che esplode quando la creatura muore o dopo 24 ore.",
+    "sourceSummary": "You can attach a bomb to a creature that explodes when the creature dies or after 24 hours.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cura 5 ranghi, ",
+            "sourceText": "Heal 5 ranks, "
+          },
+          {
+            "text": "bomba ritardata",
+            "sourceText": "delayed bomb"
+          },
+          {
+            "text": " scoperta alchimista.",
+            "sourceText": " alchemist discovery."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi impiantare una bomba in una creatura disposta o indifesa (una creatura senza cervello sotto il tuo controllo, come uno zombie, conta come disposto per questo scopo). Questo richiede 1 ora e spende 1 uso della tua capacità di bomba per il giorno. Quando la creatura impiantata muore o viene distrutta, la bomba esplode nel quadrato della creatura come se fosse una bomba ritardata impostata da te (anche se puoi impostare il danno della bomba a meno del normale danno della bomba). È possibile utilizzare qualsiasi scoperta bomba-affecting su questa bomba impiantata (bomba acida, bomba al gelo, bomba fumo, e così via) come normale. La bomba esplode automaticamente 24 ore dopo che l'hai impiantata nella creatura.\n\nSe si spendono 150 gp di reagenti alchemici per ogni morte del danno della bomba (ad esempio, 750 gp per una bomba 5d6), la bomba non detona automaticamente dopo 24 ore e esplode solo se la creatura muore o viene distrutta (24 ore dopo l'impianto, questa bomba non conta più per il totale giornaliero).\n\nL’impianto di una bomba è invasivo come l’uso dell’abilità di guarire per curare ferite mortali e lascia cicatrici chirurgiche a meno che la creatura non sia guarita dalla magia o da abilità come la rigenerazione o la guarigione veloce. Alcune creature (come ozi, elementali e creature con la qualità incorporea) non possono avere bombe impiantate in esse. La rimozione di una bomba impiantata richiede una prova di Guarire per trattare ferite mortali, seguito da un incantesimo dispel magia o Disabilita il controllo del dispositivo per neutralizzare la bomba (CD = 11 + livello dell’incantatore alchimista).",
+    "sourceDescription": "You may implant a bomb in a willing or helpless creature (a mindless creature under your control, such as a zombie, counts as willing for this purpose). This takes 1 hour and expends 1 use of your bomb ability for the day. When the implanted creature dies or is destroyed, the bomb detonates in the creature's square as if it were a delayed bomb set by you (though you can set the bomb's damage to less than your normal bomb damage). You can use any bomb-affecting discoveries on this implanted bomb (acid bomb, frost bomb, smoke bomb, and so on) as normal. The bomb automatically detonates 24 hours after you implant it in the creature.\n\nIf you expend 150 gp worth of alchemical reagents per die of the bomb's damage (for example, 750 gp for a 5d6 bomb), the bomb does not automatically detonate after 24 hours, and only detonates if the creature dies or is destroyed (24 hours after implantation, this bomb no longer counts toward your daily total).\n\nImplanting a bomb is as invasive as using the Heal skill to treat deadly wounds and leaves surgical scars unless the creature is healed by magic or abilities such as regeneration or fast healing. Some creatures (such as oozes, elementals, and creatures with the incorporeal quality) cannot have bombs implanted in them. Removing an implanted bomb requires a Heal check to treat deadly wounds, followed by a dispel magic spell or Disable Device check to neutralize the bomb (DC = 11 + alchemist's caster level)."
+  }
 }

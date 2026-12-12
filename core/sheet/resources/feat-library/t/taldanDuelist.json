@@ -33,5 +33,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (falcata); Prerequisito da verificare manualmente: Competenza negli Scudi (Buckler); Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (falcata) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Taldan Duelist",
+    "summary": "Ti sei formato in una delle scuole di combattimento d'élite di Taldor e sei abile a rondelero, l'arte di combattere con la falcata e la fibbia.",
+    "sourceSummary": "You trained at one of Taldor's elite fighting schools and are skilled at rondelero, the art of fighting with the falcata and buckler.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (falcata), ",
+            "sourceText": " (falcata), "
+          },
+          {
+            "text": "Competenza negli Scudi",
+            "sourceText": "Shield Proficiency",
+            "featId": "shieldProficiency"
+          },
+          {
+            "text": " (fibbie), ",
+            "sourceText": " (buckler), "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (falcata).",
+            "sourceText": " (falcata)."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si combatte con la falcata e il fibbler, il bonus dello scudo alla CA aumenta di +1 e si ottiene un bonus di +2 sulle prove di Acrobazia.",
+    "sourceDescription": "When fighting with the falcata and buckler, your shield bonus to AC increases by +1 and you gain a +2 bonus on Acrobatics checks."
+  }
 }

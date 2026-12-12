@@ -46,5 +46,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Bull Rush",
+    "summary": "I tuoi attacchi di bull rush buttano i nemici fuori equilibrio.",
+    "sourceSummary": "Your bull rush attacks throw enemies off balance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +6, For 13.",
+            "sourceText": ", base attack bonus +6, Str 13."
+          }
+        ]
+      }
+    ],
+    "description": "Si riceve un bonus di +2 sui controlli effettuati per spingere il toro a correre un nemico. Questo bonus si accumula con il bonus concesso da Improved Bull Rush. Ogni volta che corri un avversario, il suo movimento provoca attacchi di opportunità da parte di tutti i tuoi alleati (ma non tu).\n\nNormale:\n\nLe creature mosse dalla corsa al toro non provocano attacchi di opportunità.",
+    "sourceDescription": "You receive a +2 bonus on checks made to bull rush a foe. This bonus stacks with the bonus granted by Improved Bull Rush. Whenever you bull rush an opponent, his movement provokes attacks of opportunity from all of your allies (but not you).\n\nNormal:\n\nCreatures moved by bull rush do not provoke attacks of opportunity."
+  }
 }

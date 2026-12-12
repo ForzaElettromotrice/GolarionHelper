@@ -21,5 +21,35 @@
       "message": "Applicare manualmente le regole di Duro a Morire: https://golarion.altervista.org/wiki/Talenti/Duro_a_Morire. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Diehard",
+    "summary": "Sei particolarmente difficile da uccidere. Non solo le tue ferite si stabilizzano automaticamente quando sono gravemente ferite, ma puoi rimanere cosciente e continuare ad agire anche alla porta della morte.",
+    "sourceSummary": "You are especially hard to kill. Not only do your wounds automatically stabilize when grievously injured, but you can remain conscious and continue to act even at death's door.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Resistenza Fisica",
+            "sourceText": "Endurance",
+            "featId": "endurance"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando il totale del tuo punto di successo è inferiore a 0, ma non sei morto, ti stabilizzi automaticamente. Non è necessario fare una prova di Costituzione ogni round per evitare di perdere ulteriori punti ferita. Puoi scegliere di agire come se fossi disabile, piuttosto che morire. Devi prendere questa decisione non appena sei ridotto a punti negativi per la salute (anche se non è il tuo turno). Se non scegli di agire come se fossi disabile, cadi immediatamente incosciente.\n\nQuando usi questo talento, sei sfalsato. Puoi intraprendere un'azione di movimento senza farti più del male, ma se esegui un'azione standard (o qualsiasi altra azione ritenuta faticosa, incluse alcune azioni veloci, come lanciare un incantesimo accelerato) subisci 1 punto di danno dopo aver completato l'azione. Se i tuoi punti negativi di salute sono uguali o superiori al tuo punteggio di Costituzione, morirai immediatamente.\n\nNormale:\n\nUn personaggio senza questo talento che è ridotto a punti ferita negativi è incosciente e morente.",
+    "sourceDescription": "When your hit point total is below 0, but you are not dead, you automatically stabilize. You do not need to make a Constitution check each round to avoid losing additional hit points. You may choose to act as if you were disabled, rather than dying. You must make this decision as soon as you are reduced to negative hit points (even if it isn't your turn). If you do not choose to act as if you were disabled, you immediately fall unconscious.\n\nWhen using this feat, you are staggered. You can take a move action without further injuring yourself, but if you perform any standard action (or any other action deemed as strenuous, including some swift actions, such as casting a quickened spell) you take 1 point of damage after completing the act. If your negative hit points are equal to or greater than your Constitution score, you immediately die.\n\nNormal:\n\nA character without this feat who is reduced to negative hit points is unconscious and dying."
+  }
 }

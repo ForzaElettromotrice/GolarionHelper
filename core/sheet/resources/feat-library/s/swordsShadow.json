@@ -1,0 +1,49 @@
+{
+  "id": "swordsShadow",
+  "name": "L'ombra della spada",
+  "description": "Attaccate con un secondo colpo prima che il vostro avversario possa riprendersi dal primo.\n\nQuando si danneggia con successo un nemico con il primo attacco di un attacco completo, è possibile tentare un controllo di Sleight of Hand contro la CMD di quel nemico come azione immediata. Se ci riesci, puoi trattare quel nemico come un bersaglio piatto per il prossimo attacco che fai come parte dell'azione di attacco completa.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Manolesta",
+      "feat": {
+        "id": "deftHands"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sword's Shadow",
+    "summary": "Attaccate con un secondo colpo prima che il vostro avversario possa riprendersi dal primo.",
+    "sourceSummary": "You attack with a second strike before your opponent can recover from the first.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Manolesta",
+            "sourceText": "Deft Hands",
+            "featId": "deftHands"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si danneggia con successo un nemico con il primo attacco di un attacco completo, è possibile tentare una prova di Rapidità di Mano contro la DMC di quel nemico come azione immediata. Se ci riesci, puoi trattare quel nemico come un bersaglio piatto per il prossimo attacco che fai come parte dell'azione di attacco completa.",
+    "sourceDescription": "When you successfully damage an enemy with the first attack of a full attack, you can attempt a Sleight of Hand check against that enemy's CMD as an immediate action. If you succeed, you can treat that enemy as flat-footed for the next attack you make as part of the full attack action."
+  }
+}

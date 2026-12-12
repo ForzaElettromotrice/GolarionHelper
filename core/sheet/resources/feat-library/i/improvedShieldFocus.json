@@ -1,0 +1,53 @@
+{
+  "id": "improvedShieldFocus",
+  "name": "Miglioramento dello Shield Focus",
+  "description": "La tua maestria sfrutta al massimo il tuo scudo.\n\nRiduci la penalità di controllo dell'armatura di qualsiasi scudo che stai usando di 1. Usate anche il vostro livello di personaggio al posto del bonus di attacco base per i prerequisiti di abilità di padronanza dello scudo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Scudo Focalizzato",
+      "feat": {
+        "id": "shieldFocus"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Shield Focus",
+    "summary": "La tua maestria sfrutta al massimo il tuo scudo.",
+    "sourceSummary": "Your mastery makes the most of your shield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Riduci la penalità di armatura alla prova di qualsiasi scudo che stai usando di 1. Usate anche il vostro livello di personaggio al posto del bonus di attacco base per i prerequisiti di abilità di padronanza dello scudo.",
+    "sourceDescription": "You reduce the armor check penalty of any shield you are using by 1. You also use your character level in place of your base attack bonus for the purpose of shield mastery feat prerequisites."
+  }
+}

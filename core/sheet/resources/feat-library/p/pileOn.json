@@ -1,0 +1,72 @@
+{
+  "id": "pileOn",
+  "name": "Pile su",
+  "description": "Puoi tenere un nemico tremante nella paura.\n\nUna volta per round quando si danneggia una creatura che è scossa, spaventata o presa dal panico, è possibile scegliere di infliggere metà del danno normale per prolungare la durata della sua condizione di paura di 1 round.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Uffato",
+      "feat": {
+        "id": "hurtful"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pile On",
+    "summary": "Puoi tenere un nemico tremante nella paura.",
+    "sourceSummary": "You can keep a foe shuddering in fear.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Uffato",
+            "sourceText": "Hurtful",
+            "featId": "hurtful"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta per round quando si danneggia una creatura che è scossa, spaventata o presa dal panico, è possibile scegliere di infliggere metà del danno normale per prolungare la durata della sua condizione di paura di 1 round.",
+    "sourceDescription": "Once per round when you damage a creature that is shaken, frightened, or panicked, you can choose to deal half your normal damage in order to extend the duration of its fear condition by 1 round."
+  }
+}

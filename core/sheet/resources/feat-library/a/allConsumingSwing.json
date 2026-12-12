@@ -43,5 +43,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "All-Consuming Swing",
+    "summary": "Fornisci distruzione incontrollata quando ti trovi contro più nemici, a volte a tuo danno.",
+    "sourceSummary": "You deliver unchecked destruction when you stand against multiple foes, sometimes to your own detriment.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Incalzare",
+            "sourceText": "Cleave",
+            "featId": "cleave"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi leve o grandi fenditure, puoi applicare il danno aggiuntivo che guadagneresti da attacco vitale, attacco vitale migliorato o attacco vitale maggiore al bersaglio iniziale del tuo attacco. Quando lo fai, lo sforzo sul tuo corpo ti fa subire una quantità di danni pari al danno extra inflitto dalla tua impresa Vital Strike. Questo danno autoinflitto non viene ridotto dalla riduzione del danno.",
+    "sourceDescription": "Whenever you use Cleave or Great Cleave, you can apply the additional damage you would gain from Vital Strike, Improved Vital Strike, or Greater Vital Strike to the initial target of your attack. When you do so, the strain on your body causes you to take an amount of damage equal to the extra damage dealt by your Vital Strike feat. This self-inflicted damage is not reduced by damage reduction."
+  }
 }

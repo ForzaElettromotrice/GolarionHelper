@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Specializzata con l'arma a distanza selezionata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Point-Blank Master",
+    "summary": "Sei abile a sparare armi a distanza in quartieri vicini.",
+    "sourceSummary": "You are adept at firing ranged weapons in close quarters.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Specializzata",
+            "sourceText": "Weapon Specialization",
+            "featId": "weaponSpecialization"
+          },
+          {
+            "text": " con armi a distanza selezionate.",
+            "sourceText": " with selected ranged weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un tipo di arma a distanza. Non si provocano attacchi di opportunità quando si spara l'arma selezionata mentre si è minacciati.\n\nNormale:\n\nUsare un'arma a distanza mentre si è minacciati provoca attacchi di opportunità.\n\nSpeciale:\n\nA partire dal 6° livello, un ranger con lo stile di combattimento con tiro con l'arco può selezionare Point Blank Master come un'impresa in stile di combattimento, ma deve avere Arma Focus invece di Specializzazione dell'arma nell'arma selezionata.",
+    "sourceDescription": "Choose one type of ranged weapon. You do not provoke attacks of opportunity when firing the selected weapon while threatened.\n\nNormal:\n\nUsing a ranged weapon while you are threatened provokes attacks of opportunity.\n\nSpecial:\n\nStarting at 6th level, a ranger with the archery combat style may select Point Blank Master as a combat style feat, but he must have Weapon Focus instead of Weapon Specialization in the selected weapon."
+  }
 }

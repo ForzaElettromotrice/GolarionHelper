@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Destrezza 15, Combattere con Due Armi, Estrazione Rapida, Stile delle Zanne Gemelle, Bonus di Attacco Base +6 o Monaco di 6° livello, Acrobazia 6 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Twin Fang Strike",
+    "summary": "Colpisci i tuoi nemici con entrambe le armi contemporaneamente.",
+    "sourceSummary": "You strike at your enemies with both weapons simultaneously.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15; ",
+            "sourceText": "Dex 15; "
+          },
+          {
+            "text": "Estrazione Rapida",
+            "sourceText": "Quick Draw",
+            "featId": "quickDraw"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Stile delle Zanne Gemelle",
+            "sourceText": "Twin Fang Style",
+            "featId": "twinFangStyle"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": "; Acrobatica 6 gradi; bonus di attacco base +6 o livello monaco 6.",
+            "sourceText": "; Acrobatics 6 ranks; base attack bonus +6 or monk level 6th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi Twin Fang Style, quando fai un'azione di attacco mentre brandisci due pugnali o due kama, puoi colpire con le tue armi primarie e off-hand. Se lo fai, entrambi gli attacchi subiscono una penalità di -4 e si applicano danni ed effetti di precisione che si verificano quando si colpisce una sola volta, anche se si colpisce con entrambi gli attacchi.",
+    "sourceDescription": "While using Twin Fang Style, when you take an attack action while wielding two daggers or two kama, you can strike with both your primary and off-hand weapons. If you do so, both attacks take a -4 penalty and you apply precision damage and effects that occur when you hit only once, even if you hit with both attacks."
+  }
 }

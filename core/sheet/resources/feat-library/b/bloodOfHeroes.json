@@ -22,5 +22,35 @@
       "message": "Applicare manualmente le regole di Sangue dell'Eroe: https://golarion.altervista.org/wiki/Talenti/Sangue_dell%27Eroe. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Blood of Heroes",
+    "summary": "Hai un senso del destino su di te e sembri sempre avere successo, anche quando le probabilità sono contro di te.",
+    "sourceSummary": "You have a sense of destiny about you and always seem to succeed, even when the odds are against you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Punto eroe",
+        "sourceDescription": "Hero Point"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Destino dell'Eroe",
+            "sourceText": "Hero's Fortune",
+            "featId": "herosFortune"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si guadagna un livello, si guadagnano 2 punti eroe invece di 1.\n\nNormale:\n\nOgni volta che si guadagna un livello, si guadagna 1 punto eroe.",
+    "sourceDescription": "Whenever you gain a level, you gain 2 hero points instead of 1.\n\nNormal:\n\nWhenever you gain a level, you gain 1 hero point."
+  }
 }

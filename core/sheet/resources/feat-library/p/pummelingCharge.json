@@ -23,5 +23,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato, Stile dei Pestaggi; Attaccabrighe di 8° livello o Monaco di 8° livello, Bonus di Attacco Base +12. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Pummeling Charge",
+    "summary": "La tua carica termina con un potente fienile.",
+    "sourceSummary": "Your charge ends with a mighty haymaker.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile dei Pestaggi",
+            "sourceText": "Pummeling Style",
+            "featId": "pummelingStyle"
+          },
+          {
+            "text": "; bonus di attacco base +12, livello di rissa 8° o livello monaco 8°.",
+            "sourceText": "; base attack bonus +12, brawler level 8th, or monk level 8th."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile caricare e fare un attacco completo o una raffica di colpi alla fine della carica come parte dell'azione di carica. Puoi usare Pummeling Charge in questo modo solo se tutti i tuoi attacchi si qualificano per l'utilizzo di Pummeling Style contro un singolo bersaglio.\n\nNormale:\n\nNon puoi fare un attacco completo su una carica.",
+    "sourceDescription": "You can charge and make a full attack or flurry of blows at the end of your charge as part of the charge action. You can use Pummeling Charge in this way only if all of your attacks qualify for using Pummeling Style against a single target.\n\nNormal:\n\nYou cannot make a full attack on a charge."
+  }
 }

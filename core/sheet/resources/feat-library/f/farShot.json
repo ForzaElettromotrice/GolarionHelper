@@ -21,5 +21,35 @@
       "message": "Applicare manualmente le regole di Tiro Lontano: https://golarion.altervista.org/wiki/Talenti/Tiro_Lontano. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Far Shot",
+    "summary": "Sei più preciso a intervalli più lunghi.",
+    "sourceSummary": "You are more accurate at longer ranges.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Si soffre solo una penalità -1 per ogni incremento di gamma completa tra voi e il vostro bersaglio quando si utilizza un'arma a distanza.\n\nNormale:\n\nSi soffre di una penalità di -2 per ogni incremento di gamma completa tra voi e il vostro obiettivo.",
+    "sourceDescription": "You only suffer a -1 penalty per full range increment between you and your target when using a ranged weapon.\n\nNormal:\n\nYou suffer a -2 penalty per full range increment between you and your target."
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "id": "grappledCaster",
+  "name": "Caster grappled",
+  "description": "Hai addestrato a lanciare incantesimi mentre lotta un avversario.\n\nSi ottiene un bonus di +4 sui controlli di concentrazione per lanciare incantesimi mentre si è in lotta. Questo bonus si accumula con il bonus concesso da Combat Casting.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Incantare in Combattimento",
+      "feat": {
+        "id": "combatCasting"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Grappled Caster",
+    "summary": "Hai addestrato a lanciare incantesimi mentre lotta un avversario.",
+    "sourceSummary": "You have trained to cast spells while wrestling an opponent.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantare in Combattimento",
+            "sourceText": "Combat Casting",
+            "featId": "combatCasting"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un bonus di +4 sulle prove di concentrazione per lanciare incantesimi mentre si è in lotta. Questo bonus si accumula con il bonus concesso da Combat Casting.",
+    "sourceDescription": "You gain a +4 bonus on concentration checks to cast spells while grappled. This bonus stacks with the bonus granted by Combat Casting."
+  }
+}

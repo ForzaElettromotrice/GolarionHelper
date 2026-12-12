@@ -1,0 +1,83 @@
+{
+  "id": "demonicMomentum",
+  "name": "Momentum demoniaco",
+  "description": "Sbattete contro i nemici con una forza devastante, lasciandoli vulnerabili ai vostri attacchi feroci.\n\nQuando usi lo stile demoniaco, quando corri con successo un avversario come parte di una carica, ottieni un bonus di +2 sui danni dell'arma in mischia contro quell'avversario per ogni 5 piedi è stato spostato dalla tua corsa al toro. Questo bonus dura fino alla fine del tuo prossimo turno e si accumula con il bonus danno concesso da Demoniac Style.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Stile demoniaco",
+      "feat": {
+        "id": "demonicStyle"
+      }
+    },
+    {
+      "description": "Spingere Migliorato",
+      "feat": {
+        "id": "improvedBullRush"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +5",
+      "expression": "@bab >= 5"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Demonic Momentum",
+    "summary": "Sbattete contro i nemici con una forza devastante, lasciandoli vulnerabili ai vostri attacchi feroci.",
+    "sourceSummary": "You slam into foes with devastating force, leaving them vulnerable to your vicious strikes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Stile demoniaco",
+            "sourceText": "Demonic Style",
+            "featId": "demonicStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +5.",
+            "sourceText": ", base attack bonus +5."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi lo stile demoniaco, quando corri con successo un avversario come parte di una carica, ottieni un bonus di +2 sui danni dell'arma in mischia contro quell'avversario per ogni 5 piedi è stato spostato dalla tua corsa al toro. Questo bonus dura fino alla fine del tuo prossimo turno e si accumula con il bonus danno concesso da Demoniac Style.",
+    "sourceDescription": "While using Demonic Style, when you successfully bull rush an opponent as part of a charge, you gain a +2 bonus on melee weapon damage rolls against that opponent for every 5 feet it was moved by your bull rush. This bonus lasts until the end of your next turn, and it stacks with the damage bonus granted by Demonic Style."
+  }
+}

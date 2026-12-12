@@ -35,5 +35,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Acrobazia 5 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Canny Tumble",
+    "summary": "La tua abilità acrobatica distrae i tuoi nemici.",
+    "sourceSummary": "Your acrobatic prowess distracts your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", Acrobatics 5 gradi.",
+            "sourceText": ", Acrobatics 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi Acrobatics per muoverti attraverso l'area o lo spazio minacciato di un avversario senza provocare un attacco di opportunità da quell'avversario, ottieni un bonus di circostanza +2 sul tuo prossimo tiro per colpire in mischia contro quell'avversario e a quell'avversario viene negato il suo bonus di Destrezza alla CA, purché tu faccia quell'attacco prima dell'inizio del tuo prossimo turno.",
+    "sourceDescription": "When you use Acrobatics to move through an opponent's threatened area or space without provoking an attack of opportunity from that opponent, you gain a +2 circumstance bonus on your next melee attack roll against that opponent and that opponent is denied its Dexterity bonus to AC, as long as you make that attack before the start of your next turn."
+  }
 }

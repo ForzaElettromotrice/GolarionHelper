@@ -1,0 +1,43 @@
+{
+  "id": "crowdControl",
+  "name": "Controllo della folla",
+  "description": "Tu e i tuoi alleati siete stati addestrati per impedire ai nemici di muoversi o di attraversare la vostra formazione.\n\nOttieni un bonus di competenza +2 alla tua CMD quando un nemico usa Acrobatics per spostarsi attraverso un quadrato che minacci. Per ogni alleato a portata di mano che ha anche questo talento, il bonus aumenta di un ulteriore 2.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Bonus di attacco base +3",
+      "expression": "@bab >= 3"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Crowd Control",
+    "summary": "Tu e i tuoi alleati siete stati addestrati per impedire ai nemici di muoversi o di attraversare la vostra formazione.",
+    "sourceSummary": "You and your allies have been trained to prevent enemies from moving around or through your formation.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "bonus di attacco base +3.",
+            "sourceText": "Base attack bonus +3."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un bonus di competenza +2 alla tua DMC quando un nemico usa Acrobatics per spostarsi attraverso un quadrato che minacci. Per ogni alleato a portata di mano che ha anche questo talento, il bonus aumenta di un ulteriore 2.",
+    "sourceDescription": "You gain a +2 competence bonus to your CMD when an enemy uses Acrobatics to move through a square you threaten. For each ally within your reach that also has this feat, the bonus increases by an additional 2."
+  }
+}

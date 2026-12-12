@@ -1,0 +1,76 @@
+{
+  "id": "improvedPunishingStep",
+  "name": "Migliorato Punizione Passo",
+  "description": "Sai come sfruttare una carica devastante.\n\nIl bonus alla CA dell'impresa Dodge aumenta a +2 contro gli attacchi di carica. Quando una creatura ti carica e perde con il suo attacco, perde il suo bonus di Destrezza contro CA contro il prossimo attacco in mischia che fai contro di esso prima della fine del tuo prossimo turno. Se una creatura manca con più attacchi (come quando si utilizza l'abilità di rimbalzo), è possibile effettuare un attacco di questo tipo contro CA a piedi piatti della creatura prima della fine del turno successivo per ciascuno degli attacchi di quella creatura che ti mancavano.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Punizione Step",
+      "feat": {
+        "id": "punishingStep"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Punishing Step",
+    "summary": "Sai come sfruttare una carica devastante.",
+    "sourceSummary": "You know how to take advantage of a devastating charge.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Punizione Step",
+            "sourceText": "Punishing Step",
+            "featId": "punishingStep"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Il bonus alla CA dell'impresa Dodge aumenta a +2 contro gli attacchi di carica. Quando una creatura ti carica e perde con il suo attacco, perde il suo bonus di Destrezza contro CA contro il prossimo attacco in mischia che fai contro di esso prima della fine del tuo prossimo turno. Se una creatura manca con più attacchi (come quando si utilizza l'abilità di rimbalzo), è possibile effettuare un attacco di questo tipo contro CA a piedi piatti della creatura prima della fine del turno successivo per ciascuno degli attacchi di quella creatura che ti mancavano.",
+    "sourceDescription": "Your bonus to AC from the Dodge feat increases to +2 against charge attacks. When a creature charges you and misses with its attack, it loses its Dexterity bonus to AC against the next melee attack you make against it before the end of your next turn. If a creature misses with multiple attacks (such as when using the pounce ability), you can make one such attack against the creature's flat-footed AC before the end of your next turn for each of that creature's attacks that missed you."
+  }
+}

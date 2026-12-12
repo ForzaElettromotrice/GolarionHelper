@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Team Up",
+    "summary": "Quando si sta facendo gruppo contro un nemico, si può aiutare un alleato con una finzione rapida.",
+    "sourceSummary": "When you are ganging up against an enemy, you can aid an ally with a quick feint.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Rissa",
+            "sourceText": "Gang Up",
+            "featId": "gangUp"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando tu e almeno due dei tuoi alleati siete adiacenti a un avversario, puoi tentare l'aiuto un'altra azione come azione di movimento.\n\nNormale:\n\nL’aiuto di un altro è un’azione standard.",
+    "sourceDescription": "When you and at least two of your allies are adjacent to an opponent, you can attempt the aid another action as a move action.\n\nNormal:\n\nAid another is a standard action."
+  }
 }

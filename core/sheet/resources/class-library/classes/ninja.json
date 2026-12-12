@@ -849,5 +849,722 @@
         "optionSet": "ninja.masterTricks"
       }
     }
-  ]
+  ],
+  "wikiArticle": {
+    "name": "Ninja",
+    "sourceName": "Ninja",
+    "description": "Infiltratore che combina furtività, inganni e disciplina ki. L’addestramento comprende travestimento, infiltrazione e tecniche segrete alimentate dal ki.",
+    "sourceDescription": "When the wealthy and the powerful need an enemy eliminated quietly and without fail, they call upon the ninja. When a general needs to sabotage the siege engines of his foes before they can reach the castle walls, he calls upon the ninja. And when fools dare to move against a ninja or her companions, they will find the ninja waiting for them while they sleep, ready to strike. These shadowy killers are masters of infiltration, sabotage, and assassination, using a wide variety of weapons, practiced skills, and mystical powers to achieve their goals.",
+    "role": {
+      "name": "Ruolo",
+      "sourceName": "Role",
+      "description": "Si avvicina inosservato, sfrutta le aperture per l’attacco furtivo e usa i trucchi per sottrarsi alla risposta.",
+      "sourceDescription": "The ninja spends almost all of her time honing her skills, practicing her art, or working on her next assignment. Even when not specifically working, the ninja is ever vigilant and ready for the situation to turn deadly. Her line of work earns her many enemies, but it is a list that she frequently reduces through assassination and misdirection. The ninja is an alternate class for the rogue core class."
+    },
+    "facts": [
+      {
+        "name": "Allineamento",
+        "sourceName": "Alignment",
+        "description": "Qualsiasi",
+        "sourceDescription": "Any"
+      },
+      {
+        "name": "Ricchezza iniziale",
+        "sourceName": "Starting wealth",
+        "description": "4d6 × 10 mo (media 140 mo)",
+        "sourceDescription": "4d6 × 10 gp (average 140 gp)"
+      },
+      {
+        "name": "Abilità di classe",
+        "sourceName": "Class skills",
+        "description": "Acrobazia, Artigianato, Artista della Fuga, Camuffare, Conoscenze (locali), Conoscenze (nobiltà), Diplomazia, Disattivare Congegni, Furtività, Intimidire, Intrattenere, Intuizione, Linguistica, Nuotare, Percezione, Professione, Raggirare, Rapidità di Mano, Scalare, Utilizzare Congegni Magici, Valutare",
+        "sourceDescription": "Acrobatics, Appraise, Bluff, Climb, Craft, Diplomacy, Disable Device, Disguise, Escape Artist, Intimidate, Knowledge (local), Knowledge (nobility), Linguistics, Perception, Perform, Profession, Sense Motive, Sleight of Hand, Stealth, Swim, Use Magic Device"
+      }
+    ],
+    "specialByLevel": {
+      "1": [
+        {
+          "name": "Uso dei veleni",
+          "sourceName": "Poison use",
+          "featureId": "poison-use"
+        },
+        {
+          "name": "Attacco furtivo +1d6",
+          "sourceName": "sneak attack +1d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "2": [
+        {
+          "name": "Riserva ki",
+          "sourceName": "Ki pool",
+          "featureId": "ki-pool-su"
+        },
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "ninja trick",
+          "featureId": "ninja-tricks"
+        }
+      ],
+      "3": [
+        {
+          "name": "Nessuna traccia +1",
+          "sourceName": "No trace +1",
+          "featureId": "no-trace-ex"
+        },
+        {
+          "name": "Attacco furtivo +2d6",
+          "sourceName": "sneak attack +2d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "4": [
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "Ninja trick",
+          "featureId": "ninja-tricks"
+        },
+        {
+          "name": "Schivare prodigioso",
+          "sourceName": "uncanny dodge",
+          "featureId": "uncanny-dodge-ex"
+        }
+      ],
+      "5": [
+        {
+          "name": "Attacco furtivo +3d6",
+          "sourceName": "Sneak attack +3d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "6": [
+        {
+          "name": "Passo leggero",
+          "sourceName": "Light steps",
+          "featureId": "light-steps-ex"
+        },
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "ninja trick",
+          "featureId": "ninja-tricks"
+        },
+        {
+          "name": "Nessuna traccia +2",
+          "sourceName": "no trace +2",
+          "featureId": "no-trace-ex"
+        }
+      ],
+      "7": [
+        {
+          "name": "Attacco furtivo +4d6",
+          "sourceName": "Sneak attack +4d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "8": [
+        {
+          "name": "Schivare prodigioso migliorato",
+          "sourceName": "Improved uncanny dodge",
+          "featureId": "improved-uncanny-dodge-ex"
+        },
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "ninja trick",
+          "featureId": "ninja-tricks"
+        }
+      ],
+      "9": [
+        {
+          "name": "Nessuna traccia +3",
+          "sourceName": "No trace +3",
+          "featureId": "no-trace-ex"
+        },
+        {
+          "name": "Attacco furtivo +5d6",
+          "sourceName": "sneak attack +5d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "10": [
+        {
+          "name": "Trucchi magistrali",
+          "sourceName": "Master tricks",
+          "featureId": "master-tricks"
+        },
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "ninja trick",
+          "featureId": "ninja-tricks"
+        }
+      ],
+      "11": [
+        {
+          "name": "Attacco furtivo +6d6",
+          "sourceName": "Sneak attack +6d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "12": [
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "Ninja trick",
+          "featureId": "ninja-tricks"
+        },
+        {
+          "name": "Nessuna traccia +4",
+          "sourceName": "no trace +4",
+          "featureId": "no-trace-ex"
+        }
+      ],
+      "13": [
+        {
+          "name": "Attacco furtivo +7d6",
+          "sourceName": "Sneak attack +7d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "14": [
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "Ninja trick",
+          "featureId": "ninja-tricks"
+        }
+      ],
+      "15": [
+        {
+          "name": "Nessuna traccia +5",
+          "sourceName": "No trace +5",
+          "featureId": "no-trace-ex"
+        },
+        {
+          "name": "Attacco furtivo +8d6",
+          "sourceName": "sneak attack +8d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "16": [
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "Ninja trick",
+          "featureId": "ninja-tricks"
+        }
+      ],
+      "17": [
+        {
+          "name": "Attacco furtivo +9d6",
+          "sourceName": "Sneak attack +9d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "18": [
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "Ninja trick",
+          "featureId": "ninja-tricks"
+        },
+        {
+          "name": "Nessuna traccia +6",
+          "sourceName": "no trace +6",
+          "featureId": "no-trace-ex"
+        }
+      ],
+      "19": [
+        {
+          "name": "Attacco furtivo +10d6",
+          "sourceName": "Sneak attack +10d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "20": [
+        {
+          "name": "Maestro nascosto",
+          "sourceName": "Hidden master",
+          "featureId": "hidden-master-su"
+        },
+        {
+          "name": "Trucchi ninja",
+          "sourceName": "ninja trick",
+          "featureId": "ninja-tricks"
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Uso dei veleni",
+        "sourceName": "Poison Use",
+        "description": "Può applicare veleno a un’arma senza rischiare di avvelenarsi.",
+        "sourceDescription": "You are trained in the use of poison and cannot accidentally poison yourself when applying poison to a weapon.",
+        "id": "poison-use",
+        "level": 1
+      },
+      {
+        "name": "Attacco furtivo",
+        "sourceName": "Sneak Attack",
+        "description": "Infligge danni aggiuntivi quando il bersaglio è privato del bonus di Destrezza alla CA o viene fiancheggiato.",
+        "sourceDescription": "You have the ability to sneak attack, the same as a rogue.",
+        "id": "sneak-attack",
+        "level": 1
+      },
+      {
+        "name": "Competenze in armi e armature",
+        "sourceName": "Weapon and Armor Proficiency",
+        "description": "La classe è competente con armi semplici, kama, katana, kusarigama, nunchaku, sai, arco corto, spada corta, shuriken, siangham, wakizashi e armature leggere.",
+        "sourceDescription": "Proficient with simple weapons, light armor, kama, katana, kusarigama, nunchaku, sai, shortbow, short sword, shuriken, siangham, wakizashi.",
+        "id": "weapon-and-armor-proficiency",
+        "level": 1
+      },
+      {
+        "name": "Riserva ki (Sop)",
+        "sourceName": "Ki Pool (Su)",
+        "description": "Dispone di punti ki per potenziare gli attacchi e le capacità della classe.",
+        "sourceDescription": "A ninja gains supernatural energy she can use to accomplish amazing feats. You gain a pool of ki points. The number of points in your ki pool is equal to half your ninja level + your Charisma modifier. As long as you have at least 1 point in your ki pool, you treat any Acrobatics skill check made to jump as if you had a running start. Swift action: By spending 1 point from your ki pool, you can do one of the following: 1) take one additional attack at your highest attack bonus when making a full attack, 2) increase your speed by 20 feet for one round, or 3) give yourself a +4 insight bonus on Stealth checks for 1 round. Level 10: As long as you have at least 1 point in your ki pool, you reduce the DC of Acrobatics skill checks made to jump by 1/2 (although you still can't move farther than your speed allows).",
+        "id": "ki-pool-su",
+        "level": 2
+      },
+      {
+        "name": "Trucchi ninja",
+        "sourceName": "Ninja Tricks",
+        "description": "Sceglie una tecnica dalla lista dei trucchi ninja.",
+        "sourceDescription": "As a ninja continues her training, she learns a number of ninja tricks that allow her to confuse her foes and grant her supernatural abilities. You gain one ninja trick. Unless otherwise noted, you cannot select an individual ninja trick more than once. If you have multiple tricks that add effects to your sneak attacks, only one may be used per attack. Level 10: You gain either a new ninja trick, or a master trick (see below).",
+        "id": "ninja-tricks",
+        "level": 2,
+        "optionLinks": [
+          {
+            "optionSet": "ninja.tricks",
+            "text": "trucchi ninja",
+            "sourceText": "ninja tricks"
+          }
+        ]
+      },
+      {
+        "name": "Nessuna traccia (Str)",
+        "sourceName": "No Trace (Ex)",
+        "description": "Diventa più difficile seguirne le tracce e individuarlo quando usa Furtività.",
+        "sourceDescription": "A ninja learns to cover her tracks, remain hidden, and conceal her presence. The DC to track you using the Survival skill increases by an amount equal to one-third of your ninja level. In addition, your training gives you a insight bonus on Disguise skill checks and on opposed Stealth checks whenever you are stationary and do not take any action for at least 1 round..",
+        "id": "no-trace-ex",
+        "level": 3
+      },
+      {
+        "name": "Schivare prodigioso (Str)",
+        "sourceName": "Uncanny Dodge (Ex)",
+        "description": "Conserva il bonus di Destrezza alla CA anche se colto alla sprovvista o attaccato da un nemico invisibile.",
+        "sourceDescription": "A ninja can react to danger before her senses would normally allow her to do so. You cannot be caught flat-footed, nor do you lose your Dexterity bonus to AC if the attacker is invisible. You still lose your Dexterity bonus to AC if immobilized, or if if an opponent successfully uses the feint action against you. If you already possess uncanny dodge from a different class, you automatically gain improved uncanny dodge, instead.",
+        "id": "uncanny-dodge-ex",
+        "level": 4
+      },
+      {
+        "name": "Passo leggero (Str)",
+        "sourceName": "Light Steps (Ex)",
+        "description": "Può attraversare superfici che normalmente non ne sosterrebbero il peso.",
+        "sourceDescription": "A ninja learns to move while barely touching the surface underneath you. Full-round action: You can move up to twice your speed, ignoring difficult terrain. While moving in this way, any surface will support you, no matter how much you weigh. This allows you to move across water, lava, or even the thinnest tree branches. You must end your move on a surface that can support you normally. You cannot move across air in this way, nor can you walk up walls or other vertical surfaces. When moving in this way, you do not take damage from surfaces or hazards that react to being touched, such as lava or caltrops, nor do you need to make Acrobatics checks to avoid falling on slippery or rough surfaces. Finally, when using light steps, you ignore any mechanical traps that use a location-based trigger.",
+        "id": "light-steps-ex",
+        "level": 6
+      },
+      {
+        "name": "Schivare prodigioso migliorato (Str)",
+        "sourceName": "Improved Uncanny Dodge (Ex)",
+        "description": "Può essere fiancheggiato solo da avversari con sufficiente esperienza nell’attacco furtivo.",
+        "sourceDescription": "You can no longer be flanked. This defense denies another ninja (or rogue) the ability to sneak attack you by flanking you, unless the attacker has at least four more ninja (or rogue) levels than you do. If you already have uncanny dodge from another class, the levels from the classes that grant uncanny dodge stack when determining the minimum ninja (or rogue) level required to flank you.",
+        "id": "improved-uncanny-dodge-ex",
+        "level": 8
+      },
+      {
+        "name": "Trucchi magistrali",
+        "sourceName": "Master Tricks",
+        "description": "Può scegliere tecniche avanzate dalla lista dei trucchi da maestro.",
+        "sourceDescription": "When you would gain a new ninja trick, you can choose a master trick instead.",
+        "id": "master-tricks",
+        "level": 10,
+        "optionLinks": [
+          {
+            "optionSet": "ninja.masterTricks",
+            "text": "trucchi da maestro",
+            "sourceText": "master trick"
+          }
+        ]
+      },
+      {
+        "name": "Maestro nascosto (Sop)",
+        "sourceName": "Hidden Master (Su)",
+        "description": "Può celare la propria presenza e sferrare un attacco mortale.",
+        "sourceDescription": "Standard action: You can cast greater invisibility on yourself. While invisible in this way, you cannot be detected by any means, and not even invisibility purge, see invisibility, and true seeing can reveal you. You use your ninja level as your caster level for this ability. Using this ability consumes 3 ki points from your ki pool. In addition, whenever you deal sneak attack damage, you can sacrifice additional damage dice to apply a penalty to one ability score of the target equal to the number of dice sacrificed for 1 minute. This penalty does not stack with itself and cannot reduce an ability score below 1.",
+        "id": "hidden-master-su",
+        "level": 20
+      }
+    ],
+    "archetypes": [
+      {
+        "name": "Bombardier polvere da sparo",
+        "sourceName": "Gunpowder Bombardier",
+        "description": "Gli assassini di ratfolk e altri ninja con affinità per la polvere da sparo dimostrano un controllo magistrale delle bombe, usando gli esplosivi per infliggere gravi danni o danneggiare i loro nemici.",
+        "sourceDescription": "Ratfolk assassins and other ninjas with an affinity for gunpowder demonstrate masterful control of bombs, using the explosives to inflict major damage or impair their foes.",
+        "id": "gunpowder_bombardier",
+        "sources": [
+          "Heroes from the Fringe"
+        ],
+        "features": [
+          {
+            "name": "Impairment esplosivo (Sop)",
+            "sourceName": "Explosive Impairment (Su)",
+            "description": "Livello 4: Una bombardiera in polvere da sparo può inflirre alle sue bombe in polvere da sparo effetti dannosi. Spendendo 1 punto ki aggiuntivo quando lancia una bomba in polvere da sparo, la bombardiera in polvere da sparo può causare la sua bomba a infliggere una delle seguenti condizioni, oltre a infliggere il suo normale danno, per un numero di colpi pari alla metà del suo livello ninja: abbagliato, assordante, impigliato o scosso.\n\nLivello 8: aggiunge nausea e stordito alla lista delle condizioni che le sue bombe possono infliggere.\n\nUna creatura che riesce a salvare il Reflex per dimezzare il danno nega anche la condizione inflitta dalla bomba a polvere da sparo.",
+            "sourceDescription": "Level 4: A gunpowder bombardier can imbue her gunpowder bombs with impairing effects. By spending 1 additional ki point when she throws a gunpowder bomb, the gunpowder bombardier can cause her bomb to inflict one of the following conditions, in addition to dealing its normal damage, for a number of rounds equal to half her ninja level: dazzled, deafened, entangled, or shaken.\n\nLevel 8: She adds nauseated and stunned to the list of conditions her bombs can inflict.\n\nA creature that succeeds at the Reflex save to halve the damage also negates the condition inflicted by the gunpowder bomb.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Uncanny dodge",
+                "name": "Schivare prodigioso",
+                "featureId": "uncanny-dodge-ex"
+              }
+            ]
+          },
+          {
+            "name": "Bomba di polvere da sparo (Str)",
+            "sourceName": "Gunpowder Bomb (Ex)",
+            "description": "Un bomber di polvere da sparo può spendere 1 ki punto per lanciare una bomba di polvere da sparo ad un incrocio a griglia come un attacco a distanza contro CA 5 con una portata di 20 piedi. La bomba di polvere da sparo infligge 1d6 punti di danno da abbattimento a tutte le creature in un raffica di 10 piedi di raggio, che può essere aumentata a 20 piedi spendendo 1 punto ki aggiuntivo. Una creatura nel raggio della bomba può tentare un missile Reflex (un raggio di sparo)\n\nLivello 5: Il danno diventa 2d6.\n\nLivello 7: il danno aumenta a 3d6.\n\nLivello 9: Il danno diventa 4d6.\n\nLivello 11: Il danno aumenta a 5d6.\n\nLivello 13: Il danno diventa 6d6.\n\nLivello 15: il danno aumenta a 7d6.\n\nLivello 17: il danno diventa 8d6.\n\nLivello 19: il danno aumenta a 9d6.",
+            "sourceDescription": "A gunpowder bombardier can expend 1 ki point to throw a gunpowder bomb at a grid intersection as a ranged attack against AC 5 with a range of 20 feet. The gunpowder bomb deals 1d6 points of bludgeoning damage to all creatures in a 10-foot-radius burst, which can be increased to 20 feet by spending 1 additional ki point. A creature in the bomb's radius can attempt a Reflex save (DC = 10 + half the gunpowder bombardier's ninja level + her Dexterity modifier) for half damage.\n\nLevel 5: The damage becomes 2d6.\n\nLevel 7: The damage increases to 3d6.\n\nLevel 9: The damage becomes 4d6.\n\nLevel 11: The damage increases to 5d6.\n\nLevel 13: The damage becomes 6d6.\n\nLevel 15: The damage increases to 7d6.\n\nLevel 17: The damage becomes 8d6.\n\nLevel 19: The damage increases to 9d6.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Ki pool",
+                "name": "Riserva ki",
+                "featureId": "ki-pool-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Ninja trick gained at 2nd level",
+                "name": "Trucchi ninja 2nd level (2° livello)",
+                "featureId": "ninja-tricks"
+              }
+            ]
+          },
+          {
+            "name": "Esplosivo ritardato (Str)",
+            "sourceName": "Delayed Explosive (Ex)",
+            "description": "Azione standard: un bomber di polvere da sparo può piazzare una bomba di polvere da sparo e ritardarne l'esplosione. Può piazzare una bomba di polvere da sparo - aggiungendo effetti come farebbe se lanciasse la bomba di polvere da sparo e spendendo i punti ki necessari - e specificare un numero di colpi dopo i quali la bomba esploderà, fino a un numero massimo di colpi pari al livello ninja del bomber di polvere da sparo.\n\nSe la bomba viene toccata o mossa da un'altra creatura, esplode immediatamente. Il bombardiere in polvere da sparo può avere solo un esplosivo in ritardo attivo alla volta; piantare un'altra bomba in polvere da sparo rende la bomba precedente inerte.",
+            "sourceDescription": "Standard action: A gunpowder bombardier can plant a gunpowder bomb and delay its explosion. She can place a gunpowder bomb - adding effects as she would if she were throwing the gunpowder bomb, and spending the requisite ki points - and specify a number of rounds after which the bomb will detonate, up to a maximum number of rounds equal to the gunpowder bombardier's ninja level.\n\nIf the bomb is touched or moved by another creature, it detonates immediately. The gunpowder bombardier can have only one delayed explosive active at a time; planting another gunpowder bomb renders the previous bomb inert.",
+            "level": 8,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Improved uncanny dodge",
+                "name": "Schivare prodigioso migliorato",
+                "featureId": "improved-uncanny-dodge-ex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Caccia serpente",
+        "sourceName": "Hunting Serpent",
+        "description": "L'ordine invia assassini appositamente addestrati per cacciare senza sosta e combattere dalle ombre.",
+        "sourceDescription": "The order dispatches specially trained killers to hunt relentlessly and fight from the shadows.",
+        "id": "hunting_serpent",
+        "sources": [
+          "Villain Codex"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Sopravvivenza\n\nAbilità di classe rimosse: Conoscenza (nobilità)",
+            "sourceDescription": "Additional class skills: Survival\n\nRemoved class skills: Knowledge (nobility)",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Inseguimento senza sosta (Str)",
+            "sourceName": "Relentless Pursuit (Ex)",
+            "description": "Un serpente da caccia ottiene un bonus sulle prove di Diplomazia per raccogliere informazioni e sulle prove di Sopravvivenza per identificare o seguire le tracce. Il bonus è pari a un terzo del suo livello ninja.",
+            "sourceDescription": "A hunting serpent gains a bonus on Diplomacy checks to gather information and on Survival checks to identify or follow tracks. The bonus is equal to one-third of her ninja level.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "No trace",
+                "name": "Nessuna traccia",
+                "featureId": "no-trace-ex"
+              }
+            ]
+          },
+          {
+            "name": "Il segno della morte (Str)",
+            "sourceName": "Death Mark (Ex)",
+            "description": "Azione veloce: una volta al giorno, un serpente da caccia può segnare un avversario danneggiato dal suo attacco di nascosto per la morte. Un serpente da caccia ottiene un bonus di competenza +1 in attacco e danni rotola contro un avversario colpito dal punto di morte e sulle prove di Sopravvivenza per tracciare la creatura segnata.\n\nGli effetti del marchio di morte durano 24 ore, fino a quando la creatura segnata viene uccisa, o fino a quando il serpente da caccia sceglie di segnare un'altra creatura, a seconda di quale viene prima.\n\nLivello 8: Il ninja può usare il punto di morte 2 volte al giorno e i bonus aumentano a +2.\n\nLivello 12: Il ninja può usare il punto di morte 3 volte al giorno e i bonus aumentano a +3.\n\nLivello 16: Il ninja può usare il punto di morte 4 volte al giorno e i bonus aumentano a +4.",
+            "sourceDescription": "Swift action: Once per day, a hunting serpent can mark an opponent damaged by her sneak attack for death. A hunting serpent gains a +1 competence bonus on attack and damage rolls against an opponent affected by death mark as well as on Survival checks to track the marked creature.\n\nThe effects of death mark last for 24 hours, until the marked creature is slain, or until the hunting serpent chooses to mark another creature, whichever comes first.\n\nLevel 8: The ninja may use death mark 2 times a day, and the bonuses increase to +2.\n\nLevel 12: The ninja may use death mark 3 times a day, and the bonuses increase to +3.\n\nLevel 16: The ninja may use death mark 4 times a day, and the bonuses increase to +4.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Uncanny dodge",
+                "name": "Schivare prodigioso",
+                "featureId": "uncanny-dodge-ex"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "improved uncanny dodge",
+                "name": "Schivare prodigioso migliorato",
+                "featureId": "improved-uncanny-dodge-ex"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "ninja tricks gained at 12th and 16th levels",
+                "name": "Trucchi ninja 12th e 16th levels (12°, 16° livello)",
+                "featureId": "ninja-tricks"
+              }
+            ]
+          },
+          {
+            "name": "Certa Demise (Str)",
+            "sourceName": "Certain Demise (Ex)",
+            "description": "Il danno d'attacco del serpente da caccia si applica al primo attacco che compie ogni round contro il bersaglio della sua capacità di punto di morte, anche se normalmente non lo farebbe.\n\nAltri effetti che si innescano su un attacco di sneak non si applicano con questa capacità.",
+            "sourceDescription": "The hunting serpent's sneak attack damage applies on the first attack she makes each round against the target of her death mark ability, even if it normally wouldn't.\n\nOther effects that trigger on a sneak attack do not apply with this ability.",
+            "level": 10,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Ninja trick gained at 10th level",
+                "name": "Trucchi ninja 10th level (10° livello)",
+                "featureId": "ninja-tricks"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Maschera del Dio Vivente",
+        "sourceName": "Mask of the Living God",
+        "description": "Quando il Dio Vivente ha bisogno di mettere a tacere le voci di quegli eretici che mettono in discussione troppo forte, questi esecutori sono gli strumenti che impiega.",
+        "sourceDescription": "When the Living God needs to silence the voices of those heretics who question too loudly, these enforcers are the tools he employs.",
+        "id": "mask_of_the_living_god",
+        "sources": [
+          "Disciple's Doctrine"
+        ],
+        "features": [
+          {
+            "name": "Competenze in armi e armature",
+            "sourceName": "Weapon and Armor Proficiencies",
+            "description": "Oltre ad avere le normali abilità di armatura e armatura del ninja, la maschera del Dio Vivente è abile con bolas, saps e fruste.",
+            "sourceDescription": "In addition to having the ninja's normal weapon and armor proficiencies, the mask of the Living God is proficient with bolas, saps, and whips.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Weapon and armor proficiency",
+                "name": "Competenze in armi e armature",
+                "featureId": "weapon-and-armor-proficiency"
+              }
+            ]
+          },
+          {
+            "name": "Maschera (Str)",
+            "sourceName": "Mask (Ex)",
+            "description": "Una maschera del Dio Vivente ha una maschera che è un simbolo della sua fede e della miriade di poteri investiti in lui. Le abilità concesse da questa classe diversa dalla fede sotto copertura funzionano solo mentre la maschera del Dio Vivente indossa la sua maschera. Indossare o rimuovere questa maschera è un'azione di movimento.",
+            "sourceDescription": "A mask of the Living God has a mask that is a symbol of his faith and the myriad powers invested in him. Abilities granted by this class other than undercover faith function only while the mask of the Living God is wearing his mask. Putting on or removing this mask is a move action.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Espurgate (Mag)",
+            "sourceName": "Expurgate (Sp)",
+            "description": "Il ruolo di una maschera del Dio Vivente è quello di mettere a tacere eretici e blasfemi, ed è un esperto nel rendere anche il più brillante dei suoi nemici in balbettii sciocchi.\n\nLivello 2: Quando infligge danni a un bersaglio, può spendere 1 punto dalla sua piscina ki per influenzare quel bersaglio come se avesse lanciato fumbletongue, usando il suo livello ninja come livello dell’incantatore. Il bersaglio può tentare un tiro salvezza sulla Volontà (CD = 10 + metà del livello del ninja + il suo modificatore Charisma) per negare questo effetto.\n\nLivello 6: L'obiettivo di questa abilità viene invece colpito completamente muto per 1d4 round a meno che non riesca a un tiro salvezza sulla Volontà.",
+            "sourceDescription": "The role of a mask of the Living God is to silence heretics and blasphemers, and he is an expert at rendering even the most glib of his foes into babbling fools.\n\nLevel 2: When he deals damage to a target, he can expend 1 point from his ki pool to affect that target as if he had cast fumbletongue, using his ninja level as his caster level. The target can attempt a Will saving throw (DC = 10 + half the ninja's level + his Charisma modifier) to negate this effect.\n\nLevel 6: The target of this ability is instead struck entirely mute for 1d4 rounds unless it succeeds at a Will saving throw.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Ki pool",
+                "name": "Riserva ki",
+                "featureId": "ki-pool-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Spend ki to make an additional attack",
+                "name": "Spendere ki per fare un attacco aggiuntivo"
+              }
+            ]
+          },
+          {
+            "name": "La fede sotto copertura (Str)",
+            "sourceName": "Undercover Faith (Ex)",
+            "description": "Quando non indossa la maschera, una maschera del Dio Vivente può assumere un’identità assolutamente banale come se fosse un vigilante con le molte forme del talento sociale. Mentre in un’identità mondana, la maschera del Dio Vivente non può indossare la sua maschera; indossarla mentre in un’identità mondana termina immediatamente l’identità mondana e i suoi effetti.\n\nIl passaggio a questa identità mondana richiede 1 minuto e deve essere fatto fuori dalla vista per preservare la maschera del segreto del Dio Vivente. Il tempo che impiega la maschera del Dio Vivente per trasformarsi in un’identità mondana non può essere diminuito.",
+            "sourceDescription": "When not wearing his mask, a mask of the Living God can take on an utterly mundane identity as if he were a vigilante with the many guises social talent. While in a mundane identity, the mask of the Living God cannot wear his mask; putting it on while in a mundane identity immediately ends the mundane identity and its effects.\n\nChanging into this mundane identity takes 1 minute and must be done out of sight to preserve the mask of the Living God's secret. The time it takes the mask of the Living God to change into a mundane identity cannot be decreased.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Poison use",
+                "name": "Uso dei veleni",
+                "featureId": "poison-use"
+              }
+            ]
+          },
+          {
+            "name": "Sguardo severo (Str)",
+            "sourceName": "Stern Gaze (Ex)",
+            "description": "Una maschera del Dio Vivente è addestrata a percepire l’inganno e a incutere paura nei cuori dei suoi nemici.\n\nOttiene un bonus morale pari alla metà del suo livello ninja sulle prove di Intimidire e Intuizione.\n\nI seguenti trucchi ninja completano la maschera dell'archetipo del Dio Vivente: trucco dimenticato, kamikaze, addestramento al combattimento disarmato, trucco che scompare, addestramento alle armi.\n\nI seguenti trucchi master completano la maschera del Dio Vivente: passo fantasma, vedere l'invisibile e divisione dell'ombra.",
+            "sourceDescription": "A mask of the Living God is trained to sense deception and strike fear into the hearts of his foes.\n\nHe gains a morale bonus equal to half his ninja level on Intimidate and Sense Motive checks.\n\nThe following ninja tricks complement the mask of the Living God archetype: forgotten trick, kamikaze, unarmed combat training, vanishing trick, weapon training.\n\nThe following master tricks complement the mask of the Living God: ghost step, see the unseen, and shadow split.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "No trace",
+                "name": "Nessuna traccia",
+                "featureId": "no-trace-ex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ombra congelata",
+        "sourceName": "Frozen Shadow",
+        "description": "Le ombre congelate appartengono a un raro clan ninja che opera in Avistan, essendo migrato nelle Terre dei Re Linnorm decenni fa. La maggior parte dei membri sono Tian, Ulfen e Varki umani, e lavorano come ladri, intermediari di potere e spie vagamente guidate da maestri segreti con agende sconosciute.",
+        "sourceDescription": "Frozen shadows belong to a rare ninja clan operating in Avistan, having migrated to the Lands of the Linnorm Kings decades ago. Most members are Tian, Ulfen, and Varki humans, and they work as thieves, power brokers, and spies loosely guided by secretive masters with unknown agendas.",
+        "id": "frozen_shadow",
+        "sources": [
+          "Inner Sea Intrigue"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Sopravvivenza\n\nAbilità di classe rimosse: diplo",
+            "sourceDescription": "Additional class skills: Survival\n\nRemoved class skills: diplo",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Hardy Killer (Str)",
+            "sourceName": "Hardy Killer (Ex)",
+            "description": "Un'ombra ghiacciata è diventata incredibilmente incurante del suo clima circostante. All'inizio di ogni giorno, l'ombra ghiacciata può spendere 1 punto dalla sua piscina ki per beneficiare degli effetti di un incantesimo di elementi di resistenza.",
+            "sourceDescription": "A frozen shadow has become incredibly inured to his surrounding climate. At the beginning of any day, the frozen shadow can spend 1 point from his ki pool to benefit from the effects of an endure elements spell.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Ki pool",
+                "name": "Riserva ki",
+                "featureId": "ki-pool-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Ability to treat Acrobatics jump checks as if he had a running start, ability to reduce Acrobatics jump checks by half",
+                "name": "Capacità di trattare i controlli di salto Acrobatici come se avesse un inizio in esecuzione, capacità di ridurre i controlli di salto Acrobatici della metà"
+              }
+            ]
+          },
+          {
+            "name": "Vittima della traccia (Str)",
+            "sourceName": "Track Victim (Ex)",
+            "description": "Un'ombra congelata aggiunge metà del suo livello ninja alle prove di Sopravvivenza per seguire le tracce e alle prove di Percezione per vedere attraverso i travestimenti. Inoltre, se l'ombra congelata vede una creatura che ha cambiato il suo aspetto usando l'abilità Travestimento, può sempre tentare una prova di Percezione per vedere attraverso il travestimento, anche se la creatura mascherata non ha fatto nulla per attirare l'attenzione su se stessa.\n\nL'ombra ghiacciata ottiene anche un bonus di +2 ai tiri salvezza sulla Volontà quando tenta di non credere a un'illusione che colpisce una creatura o creature.",
+            "sourceDescription": "A frozen shadow adds half his ninja level on Survival checks to follow tracks and on Perception checks to see through disguises. Additionally, if the frozen shadow sees a creature that has changed its appearance using the Disguise skill, he can always attempt a Perception check to see through the disguise, even if the disguised creature did nothing to draw attention to itself.\n\nThe frozen shadow also gains a +2 bonus to Will saving throws when attempting to disbelieve an illusion affecting a creature or creatures.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Uncanny dodge",
+                "name": "Schivare prodigioso",
+                "featureId": "uncanny-dodge-ex"
+              }
+            ]
+          },
+          {
+            "name": "Rapido segugio (Str)",
+            "sourceName": "Swift Tracker (Ex)",
+            "description": "Un'ombra ghiacciata può muoversi alla sua velocità normale mentre usa Survival per seguire le tracce senza prendere la normale penalità -5. Prende solo una penalità -10 (invece della normale -20) quando si muove fino a due volte la sua velocità normale durante il tracciamento.\n\nInoltre, il suo bonus su Will saving tiri per non credere illusioni che interessano una creatura o creature aumenta a +4.\n\nI seguenti trucchi ninja completano l'archetipo ombra ghiacciata: attacco sanguinante, visione oscura, gamma mortale, stealth veloce, armi nascoste, travestimento improvviso, trucco svanito e scalatore a parete.\n\nI seguenti trucchi ninja avanzati completano l'archetipo ombra ghiacciata: assassino, passo fantasma, lama invisibile, mascheramento maestro e vedere l'invisibile.",
+            "sourceDescription": "A frozen shadow can move at his normal speed while using Survival to follow tracks without taking the normal -5 penalty. He takes only a -10 penalty (instead of the normal -20) when moving up to twice his normal speed while tracking.\n\nAdditionally, his bonus on Will saving throws to disbelieve illusions affecting a creature or creatures increases to +4.\n\nThe following ninja tricks complement the frozen shadow archetype: bleeding attack, darkvision, deadly range, fast stealth, hidden weapons, sudden disguise, vanishing trick, and wall climber.\n\nThe following advanced ninja tricks complement the frozen shadow archetype: assassinate, ghost step, invisible blade, master disguise, and see the unseen.",
+            "level": 8,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Improved uncanny dodge",
+                "name": "Schivare prodigioso migliorato",
+                "featureId": "improved-uncanny-dodge-ex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ninja dei petali",
+        "sourceName": "Petal Ninja",
+        "description": "I ninja petali sono un clan segreto di infiltrati di ghoran, in contatto con la loro natura vegetale al punto da poter cambiare le loro forme, consentendo loro di accedere a luoghi che prima erano impossibili da raggiungere.\n\nPrerequisito: Ghoran",
+        "sourceDescription": "Petal ninjas are a secretive clan of ghoran infiltrators, in touch with their plant-like nature to the point where they can change their forms, allowing them access into places that were previously impossible to reach.\n\nPrerequisite: Ghoran",
+        "id": "petal_ninja",
+        "sources": [
+          "Wilderness Origins"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Abilità di classe aggiuntive: Heal\n\nAbilità di classe rimosse: valutazione",
+            "sourceDescription": "Additional class skills: Heal\n\nRemoved class skills: Appraise",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Doccia a fiori (Str)",
+            "sourceName": "Blossom Shower (Ex)",
+            "description": "Azione standard: un ninja petalo può spendere 1 ki punto per creare un'esplosione di petali di fiori in un raggio di 15 piedi centrato su un punto entro 20 piedi. Una doccia in fiore dura per un numero di round pari alla metà del livello del ninja petalo (minimo 1 round).\n\nQuando si attiva una doccia in fiore, il ninja petalo dimentica una serie di dadi attacco subdolo per determinare gli effetti della doccia, come indicato di seguito. Questi dadi attacco subdolo non sono disponibili per la durata della doccia in fiore e vengono riguadagnati quando l'effetto finisce. Se un effetto richiede un tiro salvezza, la CD è pari a 10 + il doppio del numero di dadi attacco subdolo spesi + modificatore Carisma del petalo. Il ninja petalo può scegliere di creare un tiro minore, il dado.\n\n| Sneaker Attack Dice | Effetto |\n\n| --- | --- |\n\n| 1 | Creature nel raggio di guadagno occultamento (20% perdere la possibilità). |\n\n| 2 | Come 1 attacco subdolo muore, tranne che ogni creatura nel raggio deve riuscire a un tiro salvezza sulla Volontà o essere abbagliata per 1d6 round. |\n\n| 3 | Come 2 dadi di attacco subdolo, tranne le creature sono disgustati su un salvataggio fallito. |\n\n| 4 | Come 2 dadi di attacco di nascosto, tranne le creature sono affascinati su un salvataggio fallito. |\n\n| 5 | Come 2 dadi di attacco di nascosto, tranne le creature sono scagliate su un salvataggio fallito. |\n\n| 6 | Come 2 dadi di attacco subdolo, tranne le creature sono nauseate in un salvataggio fallito. |",
+            "sourceDescription": "Standard action: A petal ninja can spend 1 ki point to create a burst of flower petals in a 15-foot radius centered on a point within 20 feet. A blossom shower lasts for a number of rounds equal to half the petal ninja's level (minimum 1 round).\n\nWhen activating a blossom shower, the petal ninja forgoes a number of sneak attack dice to determine the shower's effects, as noted below. These sneak attack dice are unavailable for the duration of the blossom shower and are regained when the effect ends. If an effect requires a saving throw, the DC is equal to 10 + twice the number of sneak attack dice expended + the petal ninja's Charisma modifier. The petal ninja can choose to create a lesser effect even if she expends more dice than required. For example, she can expend 4 sneak attack dice, but impart the effect of 3 sneak attack dice. The shower does not affect the petal ninja herself, apart from the concealment granted by using 1 sneak attack die.\n\n| Sneak Attack Dice | Effect |\n\n| --- | --- |\n\n| 1 | Creatures within the radius gain concealment (20% miss chance). |\n\n| 2 | As 1 sneak attack die, except each creature in the radius must succeed at a Will save or be dazzled for 1d6 rounds. |\n\n| 3 | As 2 sneak attack dice, except creatures are sickened on a failed save. |\n\n| 4 | As 2 sneak attack dice, except creatures are fascinated on a failed save. |\n\n| 5 | As 2 sneak attack dice, except creatures are staggered on a failed save. |\n\n| 6 | As 2 sneak attack dice, except creatures are nauseated on a failed save. |",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Ninja trick gained at 2nd level",
+                "name": "Trucchi ninja 2nd level (2° livello)",
+                "featureId": "ninja-tricks"
+              }
+            ]
+          },
+          {
+            "name": "Burst of Blossoms (Sop)",
+            "sourceName": "Burst of Blossoms (Su)",
+            "description": "Un ninja petalo guadagna la capacità di trasformarsi in una nuvola di fiori.\n\nAzione standard: spendendo 1 punto dalla sua piscina ki, un ninja petalo può assumere la forma di una nuvola di fiori, diventando inconsistente per 1 round, come forma gassosa. Mentre inconsistente ottiene anche un bonus di circostanza +4 sulle prove di Furtività.\n\nLivello 8: La durata aumenta a un numero di round pari a 1 più il modificatore Carisma del ninja petalo.",
+            "sourceDescription": "A petal ninja gains the ability to transform into a cloud of blossoms.\n\nStandard action: By spending 1 point from her ki pool, a petal ninja can take the form of a cloud of blossoms, becoming insubstantial for 1 round, as gaseous form. While insubstantial she also gains a +4 circumstance bonus on Stealth checks.\n\nLevel 8: The duration increases to a number of rounds equal to 1 plus the petal ninja's Charisma modifier.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "No trace",
+                "name": "Nessuna traccia",
+                "featureId": "no-trace-ex"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "uncanny dodge",
+                "name": "Schivare prodigioso",
+                "featureId": "uncanny-dodge-ex"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "improved uncanny dodge",
+                "name": "Schivare prodigioso migliorato",
+                "featureId": "improved-uncanny-dodge-ex"
+              }
+            ]
+          },
+          {
+            "name": "Meridiana (Sop)",
+            "sourceName": "Sundial (Su)",
+            "description": "Azione di movimento: Il ninja petalo può cambiare l'illuminazione in un'emanazione di 30 piedi-raggio centrato su se stessa. Per ogni punto ki spende, i livelli di luce cambiano di un passo (da buio a luce fioca, luce normale e luce brillante, e viceversa). Questo cambiamento rimane in vigore per 1 minuto.",
+            "sourceDescription": "Move action: The petal ninja can change the lighting in a 30-foot-radius emanation centered on herself. For every ki point she spends, the light levels change by one step (from darkness to dim light, normal light, and bright light, and vice versa). This change remains in effect for 1 minute.",
+            "level": 6,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Light steps",
+                "name": "Passo leggero",
+                "featureId": "light-steps-ex"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

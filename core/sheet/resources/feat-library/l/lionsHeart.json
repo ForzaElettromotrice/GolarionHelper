@@ -1,0 +1,57 @@
+{
+  "id": "lionsHeart",
+  "name": "Cuore di leone",
+  "description": "Ispirato dai racconti di Cyricas, il Leone che salta dal suo letto di malattia, ti rifiuti di permettere che i danni di abilità ti ostacolino.\n\nScegli una capacità. Ignori le penalità per danni di abilità a quella capacità fino a quando non hai preso una quantità di danno di abilità pari al tuo punteggio in quella capacità.\n\nSpeciale:\n\nPuoi fare questo talento più volte. Ogni volta, scegli una diversa capacità a cui si applicano i suoi benefici.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 15",
+      "expression": "@wis >= 15"
+    },
+    {
+      "description": "Tempra Possente",
+      "feat": {
+        "id": "greatFortitude"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Lion's Heart",
+    "summary": "Ispirato dai racconti di Cyricas, il Leone che salta dal suo letto di malattia, ti rifiuti di permettere che i danni di abilità ti ostacolino.",
+    "sourceSummary": "Inspired by tales of Cyricas the Leaping Lion vaulting from his sickbed, you refuse to allow ability damage to hinder you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Tempra Possente",
+            "sourceText": "Great Fortitude",
+            "featId": "greatFortitude"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli una capacità. Ignori le penalità per danni di abilità a quella capacità fino a quando non hai preso una quantità di danno di abilità pari al tuo punteggio in quella capacità.\n\nSpeciale:\n\nPuoi fare questo talento più volte. Ogni volta, scegli una diversa capacità a cui si applicano i suoi benefici.",
+    "sourceDescription": "Choose one ability. You ignore penalties from ability damage to that ability until you have taken an amount of ability damage equal to your score in that ability.\n\nSpecial:\n\nYou can take this feat multiple times. Each time, choose a different ability to which its benefits apply."
+  }
+}

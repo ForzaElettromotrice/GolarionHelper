@@ -1,0 +1,128 @@
+{
+  "id": "azataSprint",
+  "name": "Scatto dell’azata",
+  "description": "Si sposta attraverso il campo di battaglia in una sfocatura.\n\nDurante l'utilizzo di Azata Style, la velocità di base aumenta di 10 piedi e si ignorano le penalità di movimento applicate dai primi 10 piedi di terreno difficile si sposta attraverso il round.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Manovre Agili",
+      "feat": {
+        "id": "agileManeuvers"
+      }
+    },
+    {
+      "description": "Azata Mischief",
+      "feat": {
+        "id": "azataMischief"
+      }
+    },
+    {
+      "description": "Azata Style",
+      "feat": {
+        "id": "azataStyle"
+      }
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    },
+    {
+      "description": "Posizione Velata",
+      "feat": {
+        "id": "windStance"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +10",
+      "expression": "@bab >= 10"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Azata Sprint",
+    "summary": "Si sposta attraverso il campo di battaglia in una sfocatura.",
+    "sourceSummary": "You move across the battlefield in a blur.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Manovre Agili",
+            "sourceText": "Agile Maneuvers",
+            "featId": "agileManeuvers"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Dispetto dell’azata",
+            "sourceText": "Azata Mischief",
+            "featId": "azataMischief"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile dell’azata",
+            "sourceText": "Azata Style",
+            "featId": "azataStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Posizione Velata",
+            "sourceText": "Wind Stance",
+            "featId": "windStance"
+          },
+          {
+            "text": ", bonus di attacco base +10.",
+            "sourceText": ", base attack bonus +10."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Azata Style, la velocità di base aumenta di 10 piedi e si ignorano le penalità di movimento applicate dai primi 10 piedi di terreno difficile si sposta attraverso il round.",
+    "sourceDescription": "While using Azata Style, your base speed increases by 10 feet and you ignore the movement penalties applied by the first 10 feet of difficult terrain you move through in the round."
+  }
+}

@@ -23,5 +23,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Intelligenza 13, Fintare Migliorato, Maestria in Combattimento, Mobilità, Schivare, Taglia Piccola o inferiore. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Passing Trick",
+    "summary": "Passare un nemico ti dà la possibilità di fingere.",
+    "sourceSummary": "Slipping past a foe gives you the chance to feint.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Fintare Migliorato",
+            "sourceText": "Improved Feint",
+            "featId": "improvedFeint"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", Taglia piccola o piccola.",
+            "sourceText": ", size Small or smaller."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che fai una prova di Acrobazia di successo per muoverti attraverso lo spazio di un avversario, puoi passare un'azione veloce per fare una prova di Raggirare contro quell'avversario per fingere in combattimento.\n\nSpeciale:\n\nSe hai l'impresa Underfoot e l'avversario è più grande di te, ottieni un bonus +2 sulla prova di Raggirare che questo talento consente.",
+    "sourceDescription": "Whenever you make a successful Acrobatics check to move through an opponent's space, you can spend a swift action to make a Bluff check against that opponent to feint in combat.\n\nSpecial:\n\nIf you have the Underfoot feat and the opponent is larger than you, you gain a +2 bonus on the Bluff check this feat allows."
+  }
 }

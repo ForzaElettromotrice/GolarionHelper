@@ -1,0 +1,42 @@
+{
+  "id": "martialFocus",
+  "name": "Focus Marziale",
+  "description": "Hai affinato le tue abilità con un gruppo di armi correlate.\n\nScegli un gruppo di armi da combattimento. Mentre brandisci un'arma da questo gruppo con cui sei abile, ottieni un bonus +1 sui tiri dei danni.\n\nSpeciale:\n\nL'impresa di messa a fuoco marziale conta come classe di addestramento all'arma con il gruppo di armi da combattimento scelto allo scopo di prerequisiti di abilità di padronanza dell'arma e quali armi è possibile utilizzare con le imprese di padronanza dell'arma.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Bonus di attacco base +5",
+      "expression": "@bab >= 5"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Martial Focus",
+    "summary": "Hai affinato le tue abilità con un gruppo di armi correlate.",
+    "sourceSummary": "You have honed your skills with a group of related weapons.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "bonus di attacco base +5.",
+            "sourceText": "Base attack bonus +5."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli un gruppo di armi da combattimento. Mentre brandisci un'arma da questo gruppo con cui sei abile, ottieni un bonus +1 sui tiri dei danni.\n\nSpeciale:\n\nL'impresa di messa a fuoco marziale conta come classe di addestramento all'arma con il gruppo di armi da combattimento scelto allo scopo di prerequisiti di abilità di padronanza dell'arma e quali armi è possibile utilizzare con i talenti di padronanza dell'arma.",
+    "sourceDescription": "Choose one fighter weapon group. While wielding a weapon from this group with which you are proficient, you gain a +1 bonus on damage rolls.\n\nSpecial:\n\nThe Martial Focus feat counts as the weapon training class feature with the chosen fighter weapon group for the purpose of weapon mastery feat prerequisites and what weapons you can use with weapon mastery feats."
+  }
+}

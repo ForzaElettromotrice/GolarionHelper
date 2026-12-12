@@ -1,0 +1,68 @@
+{
+  "id": "shieldedStaffStyle",
+  "name": "Stile personale schermato",
+  "description": "Puoi attaccare e difendere efficacemente con uno scudo attaccato al tuo personale o lancia.\n\nQuando si entra in questo stile, si attacca il fibbier o scudo leggero al vostro cavalletto, polearm, o lancia, combinandoli in un'arma conosciuta come un personale schermato. Mentre in questo stile, è possibile impugnare il personale schermato normalmente, ma gli attacchi che si fanno con esso richiedono una penalità di -1. Finché si impugna il personale schermato con due mani, si ottiene un bonus di scudo +2 per la vostra CA (indipendentemente dallo scudo o bonus di potenziamento del fibbler). Non è possibile effettuare attacchi di bash con il fibbiera o scudo attaccato, e staccare il fibbiera o scudo dall'arma è un'azione di movimento che provoca attacchi di opportunità.\n\nL'arma e lo scudo attaccato contano come oggetti separati ai fini di abilità o effetti che prendono di mira gli oggetti, ad eccezione dei tentativi di disarmo, che trattano il personale schermato come un singolo oggetto. Chiunque non sia in questo stile che tenta di brandire il personale protetto lo tratta come un'arma improvvisata che infligge danni.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Des 15, Combattere con Due Armi, Arma Focalizzata (quarti di battaglia, qualsiasi arma del combattente delle armi da pole gruppo di armi, o qualsiasi arma del gruppo di armi da combattimento lance), competenza con fibbie e scudi leggeri. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shielded Staff Style",
+    "summary": "Puoi attaccare e difendere efficacemente con uno scudo attaccato al tuo personale o lancia.",
+    "sourceSummary": "You can attack and defend effectively with a shield attached to your staff or spear.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (quarti di battaglia, qualsiasi arma del combattente delle armi da pole ",
+            "sourceText": " (quarterstaff, any weapon from the polearms fighter "
+          },
+          {
+            "text": "gruppo di armi",
+            "sourceText": "weapon group"
+          },
+          {
+            "text": ", o qualsiasi arma del gruppo di armi da combattimento lance), competenza con fibbie e scudi leggeri.",
+            "sourceText": ", or any weapon from the spears fighter weapon group), proficiency with bucklers and light shields."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si entra in questo stile, si attacca il fibbier o scudo leggero al vostro cavalletto, polearm, o lancia, combinandoli in un'arma conosciuta come un personale schermato. Mentre in questo stile, è possibile impugnare il personale schermato normalmente, ma gli attacchi che si fanno con esso richiedono una penalità di -1. Finché si impugna il personale schermato con due mani, si ottiene un bonus di scudo +2 per la vostra CA (indipendentemente dallo scudo o bonus di potenziamento del fibbler). Non è possibile effettuare attacchi di bash con il fibbiera o scudo attaccato, e staccare il fibbiera o scudo dall'arma è un'azione di movimento che provoca attacchi di opportunità.\n\nL'arma e lo scudo attaccato contano come oggetti separati ai fini di abilità o effetti che prendono di mira gli oggetti, ad eccezione dei tentativi di disarmo, che trattano il personale schermato come un singolo oggetto. Chiunque non sia in questo stile che tenta di brandire il personale protetto lo tratta come un'arma improvvisata che infligge danni.",
+    "sourceDescription": "When you enter this style, you attach your buckler or light shield to your quarterstaff, polearm, or spear, combining them into a weapon known as a shielded staff. While in this style, you can wield the shielded staff normally, but attacks you make with it take a -1 penalty. As long as you wield the shielded staff with two hands, you gain a +2 shield bonus to your AC (regardless of the shield or buckler's enhancement bonus). You can't make shield bash attacks with the attached buckler or shield, and detaching the buckler or shield from the weapon is a move action that provokes attacks of opportunity.\n\nThe weapon and attached shield count as separate objects for the purposes of abilities or effects that target objects, except for disarm attempts, which treat the shielded staff as a single object. Anyone not in this style who attempts to wield the shielded staff treats it as an improvised weapon that deals bludgeoning damage."
+  }
+}

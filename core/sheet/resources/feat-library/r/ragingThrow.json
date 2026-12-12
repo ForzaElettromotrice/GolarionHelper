@@ -44,5 +44,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: privilegio di classe Ira; Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Raging Throw",
+    "summary": "Spendete parte della vostra rabbia per lanciare un avversario contro un altro.",
+    "sourceSummary": "You expend some of your rage to throw one opponent at another.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, Con 13, funzione di classe di rabbia, ",
+            "sourceText": "Str 13, Con 13, rage class feature, "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Durante la furia, quando si tenta una manovra di combattimento bull rush, è possibile spendere 1 round aggiuntivo della vostra rabbia come azione veloce per aggiungere il bonus Costituzione sulla vostra prova di manovra in combattimento per la corsa al toro. Inoltre, se si lancia un avversario in un quadrato che un'altra creatura occupa o in un oggetto solido, l'avversario e la creatura o l'oggetto subiscono danni discreti pari al modificatore di Forza + il modificatore di Costituzione.",
+    "sourceDescription": "While raging, when you attempt a bull rush combat maneuver, you can spend 1 additional round of your rage as a swift action to add your Constitution bonus on your combat maneuver check to the bull rush. Further, if you bull rush an opponent into a square another creature occupies or into a solid object, the opponent and the creature or object take bludgeoning damage equal to your Strength modifier + your Constitution modifier."
+  }
 }

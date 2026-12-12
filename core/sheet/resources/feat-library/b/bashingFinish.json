@@ -37,5 +37,44 @@
       "message": "Applicare manualmente le regole di Chiusura con Scudo: https://golarion.altervista.org/wiki/Talenti/Chiusura_con_Scudo. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bashing Finish",
+    "summary": "Segui un potente colpo dalla tua arma con una bash opportunista dal tuo scudo.",
+    "sourceSummary": "You follow a powerful blow from your weapon with an opportunistic bash from your shield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco con lo Scudo Migliorato",
+            "sourceText": "Improved Shield Bash",
+            "featId": "improvedShieldBash"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestria negli Scudi",
+            "sourceText": "Shield Master",
+            "featId": "shieldMaster"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico con un'arma da mischia, è possibile effettuare un attacco bash scudo contro lo stesso bersaglio utilizzando lo stesso bonus di un'azione gratuita.",
+    "sourceDescription": "Whenever you score a critical hit with a melee weapon, you can make a shield bash attack against the same target using the same bonus as a free action."
+  }
 }

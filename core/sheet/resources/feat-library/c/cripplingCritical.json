@@ -26,5 +26,35 @@
       "message": "Applicare manualmente le regole di Critico Menomante: https://golarion.altervista.org/wiki/Talenti/Critico_Menomante. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Crippling Critical",
+    "summary": "Sei in grado di mutilare un bersaglio e ostacolarne il movimento.",
+    "sourceSummary": "You are able to maim a target and hinder its movement.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", bonus di attacco base +13.",
+            "sourceText": ", base attack bonus +13."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico contro un avversario, la sua velocità è dimezzata per 1 minuto. Un risparmio di forza d'animo di successo riduce questa durata a 1d4 round. La CD di questo salvataggio è pari a 10 + il bonus di attacco base. Contro le creature con più tipi di movimento, è necessario scegliere quale tipo di movimento influenzare. Una creatura volante colpita da questo attacco deve effettuare un controllo CD 10 Fly per rimanere in volo e la sua manovrabilità è ridotta di un passo.\n\nSpeciale:\n\nPuoi applicare gli effetti di un'impresa critica a un determinato colpo critico solo a meno che tu non possieda la Maestria Critica.",
+    "sourceDescription": "Whenever you score a critical hit against an opponent, its speed is halved for 1 minute. A successful Fortitude save reduces this duration to 1d4 rounds. The DC of this save is equal to 10 + your base attack bonus. Against creatures with multiple types of movement, you must choose which movement type to affect. A flying creature hit by this attack must make a DC 10 Fly check to remain airborne, and has its maneuverability reduced by one step.\n\nSpecial:\n\nYou can only apply the effects of one critical feat to a given critical hit unless you possess Critical Mastery."
+  }
 }

@@ -1,0 +1,56 @@
+{
+  "id": "towerShieldSpecialist",
+  "name": "Specialista dello Scudo della Torre",
+  "description": "Si maneggiano scudi torre con facilità.\n\nRiduci la penalità di controllo dell'armatura per gli scudi della torre di 3, e se hai la caratteristica di classe di addestramento dell'armatura, modifichi la penalità di controllo dell'armatura e il bonus massimo di Destrezza degli scudi della torre come se fossero armature.",
+  "types": [
+    "combat",
+    "shieldMastery"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Scudo Focalizzato, Competenza negli Scudi Torre, Bonus attacco base +11 o livello combattente 8°. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tower Shield Specialist",
+    "summary": "Si maneggiano scudi torre con facilità.",
+    "sourceSummary": "You wield tower shields with ease.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Padronanza degli scudi",
+        "sourceDescription": "Combat, Shield Mastery"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza negli Scudi Torre",
+            "sourceText": "Tower Shield Proficiency",
+            "featId": "towerShieldProficiency"
+          },
+          {
+            "text": ", Bonus attacco base +11 o livello combattente 8°.",
+            "sourceText": ", base attack bonus +11 or fighter level 8th."
+          }
+        ]
+      }
+    ],
+    "description": "Riduci la penalità di armatura alla prova per gli scudi della torre di 3, e se hai la privilegio di classe di addestramento dell'armatura, modifichi la penalità di armatura alla prova e il bonus massimo di Destrezza degli scudi della torre come se fossero armature.",
+    "sourceDescription": "You reduce the armor check penalty for tower shields by 3, and if you have the armor training class feature, you modify the armor check penalty and maximum Dexterity bonus of tower shields as if they were armor."
+  }
+}

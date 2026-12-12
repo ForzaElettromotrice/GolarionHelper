@@ -24,5 +24,52 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Critico Focalizzato, capacità di lanciare Congedo o Esilio, incantatore di 9° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Banishing Critical",
+    "summary": "La tua familiarità con le creature evocatrici ti ha insegnato come mandarle via con uno sciopero ben programmato.",
+    "sourceSummary": "Your familiarity with summoning creatures has taught you how to send them away with a well-timed strike.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Critico",
+        "sourceDescription": "Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Arcano",
+            "sourceText": "Arcane Strike",
+            "featId": "arcaneStrike"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Dirompente",
+            "sourceText": "Disruptive",
+            "featId": "disruptive"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Spellcraft",
+            "sourceText": "Spellcraft"
+          },
+          {
+            "text": " 8 gradi; privilegio di classe arcana piscina.",
+            "sourceText": " 8 ranks; arcane pool class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si conferma un colpo critico contro un bersaglio durante l'utilizzo di Arcane Strike o con un'arma potenziata dal vostro pool arcano, se il bersaglio è stato convocato da un incantesimo che avete identificato utilizzando una prova di Sapienza Magica, deve avere successo a un Will save (CD = 10 +1/2 il livello del personaggio + il vostro modifier di intelligenza) o essere inviato al suo piano di casa come per l'incantesimo di licenziamento.",
+    "sourceDescription": "When you confirm a critical hit against a target while using Arcane Strike or with a weapon enhanced by your arcane pool, if the target was summoned by a spell you identified using a Spellcraft check, it must succeed at a Will save (DC = 10 + 1/2 your character level + your Intelligence modifier) or be sent back to its home plane as per the dismissal spell."
+  }
 }

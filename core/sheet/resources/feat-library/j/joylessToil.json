@@ -1,0 +1,65 @@
+{
+  "id": "joylessToil",
+  "name": "Fatica senza gioia",
+  "description": "I tuoi colpi rendono il tuo nemico distratto e incapace di concentrarsi sull'azione produttiva.\n\nJoyless Toil costringe un nemico danneggiato dal vostro attacco disarmato per tentare un tiro di salvataggio della fortezza (CD = 10 + metà del livello del vostro personaggio + il vostro modifier di Saggezza) oltre a prendere danni normalmente. Devi dichiarare che stai usando questo talento prima di lanciare il tuo attacco - quindi, un tiro per colpire fallito spreca il tentativo. Un avversario che fallisce questo tiro salvezza è nauseato per 1 round o fino a quando l'avversario viene attaccato. Puoi provare a usare Joyless Toil una volta al giorno per ogni 4 livelli di carattere che hai, ma puoi usarlo non più di una volta per round. I costrutti, le creature incorporee, le creature senza cervello, le piante, i non morti e le creature immuni ai colpi critici non possono essere influenzati da questa capacità.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Saggezza 13",
+      "expression": "@wis >= 13"
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Joyless Toil",
+    "summary": "I tuoi colpi rendono il tuo nemico distratto e incapace di concentrarsi sull'azione produttiva.",
+    "sourceSummary": "Your strikes render your enemy distracted and unable to focus on productive action.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, Sag 13, ",
+            "sourceText": "Dex 13, Wis 13, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Joyless Toil costringe un nemico danneggiato dal vostro attacco disarmato per tentare un tiro salvezza della fortezza (CD = 10 + metà del livello del vostro personaggio + il vostro modifier di Saggezza) oltre a prendere danni normalmente. Devi dichiarare che stai usando questo talento prima di lanciare il tuo attacco - quindi, un tiro per colpire fallito spreca il tentativo. Un avversario che fallisce questo tiro salvezza è nauseato per 1 round o fino a quando l'avversario viene attaccato. Puoi provare a usare Joyless Toil una volta al giorno per ogni 4 livelli del personaggio che hai, ma puoi usarlo non più di una volta per round. I costrutti, le creature incorporee, le creature senza cervello, le piante, i non morti e le creature immuni ai colpi critici non possono essere influenzati da questa capacità.",
+    "sourceDescription": "Joyless Toil forces a foe damaged by your unarmed attack to attempt a Fortitude saving throw (DC = 10 + half your character level + your Wisdom modifier) in addition to taking damage normally. You must declare that you are using this feat before you make your attack roll - thus, a failed attack roll wastes the attempt. An opponent who fails this saving throw is nauseated for 1 round or until the opponent is attacked. You can attempt to use Joyless Toil once per day for every 4 character levels you have, but you can use it no more than once per round. Constructs, incorporeal creatures, mindless creatures, plants, undead, and creatures that are immune to critical hits cannot be affected by this ability."
+  }
+}

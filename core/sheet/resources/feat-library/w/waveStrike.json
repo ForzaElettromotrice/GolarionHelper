@@ -23,5 +23,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Privilegio di classe Esperto dell'Arma o Estrazione Rapida, Raggirare 1 grado. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Wave Strike",
+    "summary": "Si presenta una facciata serena fino a quando non si disscalda l'arma e si colpisce in un movimento fluido.",
+    "sourceSummary": "You present a serene facade until you unsheathe your weapon and strike in one fluid motion.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Privilegi di classe di competenza arma o ",
+            "sourceText": "Weapon expertise class feature or "
+          },
+          {
+            "text": "Estrazione Rapida",
+            "sourceText": "Quick Draw",
+            "featId": "quickDraw"
+          },
+          {
+            "text": ", Bluff 1 rango.",
+            "sourceText": ", Bluff 1 rank."
+          }
+        ]
+      }
+    ],
+    "description": "Se al primo turno di combattimento si disegna un'arma da mischia per attaccare un avversario a portata di mano, è possibile spendere un'azione veloce per fare una prova di Raggirare per fingere contro quell'avversario.",
+    "sourceDescription": "If on your first turn of combat you draw a melee weapon to attack an opponent within your reach, you can spend a swift action to make a Bluff check to feint against that opponent."
+  }
 }

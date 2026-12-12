@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Destrezza 15, Combattere con Due Armi, Estrazione Rapida, Stile delle Zanne Gemelle, Colpo delle Zanne Gemelle, Bonus di Attacco Base +8 o Monaco di 8° livello, Acrobazia 8 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Twin Fang Lunge",
+    "summary": "Colpisci con la forza dell'affondamento di un serpente.",
+    "sourceSummary": "You strike with the force of a serpent's lunge.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15; ",
+            "sourceText": "Dex 15; "
+          },
+          {
+            "text": "Estrazione Rapida",
+            "sourceText": "Quick Draw",
+            "featId": "quickDraw"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Colpo delle Zanne Gemelle",
+            "sourceText": "Twin Fang Strike",
+            "featId": "twinFangStrike"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Stile delle Zanne Gemelle",
+            "sourceText": "Twin Fang Style",
+            "featId": "twinFangStyle"
+          },
+          {
+            "text": "; Acrobatica 8 gradi; bonus di attacco base +8 o livello monaco 8.",
+            "sourceText": "; Acrobatics 8 ranks; base attack bonus +8 or monk level 8th."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Twin Fang Style, puoi passare un'azione a tutto tondo per muoverti fino al doppio della velocità e quindi utilizzare Twin Fang Strike come se stessi intraprendendo l'azione di attacco.",
+    "sourceDescription": "While using Twin Fang Style, you can spend a full-round action to move up to twice your speed and then use Twin Fang Strike as if you were taking the attack action."
+  }
 }

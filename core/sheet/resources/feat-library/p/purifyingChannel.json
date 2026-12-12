@@ -30,5 +30,47 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incanalare Selettivo; Prerequisito da verificare manualmente: privilegio di classe Incanalare Energia Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Purifying Channel",
+    "summary": "La tua energia di guarigione danneggia anche i tuoi nemici.",
+    "sourceSummary": "Your healing energy also damages your enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 15, ",
+            "sourceText": "Cha 15, "
+          },
+          {
+            "text": "Incanalare Selettivo",
+            "sourceText": "Selective Channeling",
+            "featId": "selectiveChanneling"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "energia del canale",
+            "sourceText": "channel energy"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando incanali energia positiva per guarire, una creatura che escludiamo dalla canalizzazione prende una quantità di danni da fuoco pari al risultato della morte che rotoli per la guarigione, e viene abbagliata per 1 round dalla luce di queste fiamme. Un tiro salvezza riuscito contro l'energia del canale dimezza il danno da fuoco e nega l'effetto abbagliato.",
+    "sourceDescription": "When you channel positive energy to heal, one creature that you exclude from your channeling takes an amount of fire damage equal to the die result you roll for healing, and is dazzled for 1 round by the light of these flames. A successful saving throw against your channel energy halves the fire damage and negates the dazzled effect."
+  }
 }

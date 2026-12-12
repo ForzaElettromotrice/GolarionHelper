@@ -21,5 +21,35 @@
       "message": "Applicare manualmente le regole di Incantesimi Inarrestabili Superiore: https://golarion.altervista.org/wiki/Talenti/Incantesimi_Inarrestabili_Superiore. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Spell Penetration",
+    "summary": "I tuoi incantesimi sfondano la resistenza agli incantesimi molto più facilmente della maggior parte.",
+    "sourceSummary": "Your spells break through spell resistance much more easily than most.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Inarrestabili",
+            "sourceText": "Spell Penetration",
+            "featId": "spellPenetration"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un bonus di +2 sui controlli di livello di un incantatore (1d20 + livello di incantatore) per superare la resistenza agli incantesimi di una creatura. Questo bonus si accumula con quello di Penetration Spell.",
+    "sourceDescription": "You get a +2 bonus on caster level checks (1d20 + caster level) made to overcome a creature's spell resistance. This bonus stacks with the one from Spell Penetration."
+  }
 }

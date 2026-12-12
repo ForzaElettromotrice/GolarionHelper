@@ -1,0 +1,61 @@
+{
+  "id": "primalStrike",
+  "name": "Sciopero primordiale",
+  "description": "Hai imparato a disegnare la magia primordiale attraverso il tuo corpo per confondere i tuoi nemici.\n\nPrima di lanciare un attacco, puoi dichiarare un attacco primario. Se si fa e l'attacco colpisce, si tratta di danni normalmente e il vostro obiettivo deve tentare un tiro di risparmio di fortezza (CD = 10 + metà del livello del personaggio + il vostro Modificatore di Saggezza). Un bersaglio che fallisce questo tiro salvezza è confuso per 1 round. Se ti trovi in un'area di magia primordiale, la condizione confusa dura 1d4 round. Puoi tentare un attacco di attacco primario una volta al giorno per ogni 4 livelli di carattere che hai (vedi Speciale sotto se hai livelli di monaco), ma non più di una volta per round. Un attacco primario è un effetto compulsivo che colpisce la mente.\n\nSpeciale:\n\nSe hai livelli nella classe monaca, puoi fare un attacco primordiale un numero di volte al giorno pari al tuo livello monaco, più un'altra volta al giorno per ogni 4 livelli che hai in classi diverse dal monaco, anche se ancora non più di una volta per round.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 17",
+      "expression": "@wis >= 17"
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Primal Strike",
+    "summary": "Hai imparato a disegnare la magia primordiale attraverso il tuo corpo per confondere i tuoi nemici.",
+    "sourceSummary": "You have learned to draw primal magic through your body to befuddle your enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 17, ",
+            "sourceText": "Wis 17, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Prima di lanciare un attacco, puoi dichiarare un attacco primario. Se si fa e l'attacco colpisce, si tratta di danni normalmente e il vostro obiettivo deve tentare un tiro salvezza sulla Tempra (CD = 10 + metà del livello del personaggio + il vostro Modificatore di Saggezza). Un bersaglio che fallisce questo tiro salvezza è confuso per 1 round. Se ti trovi in un'area di magia primordiale, la condizione confusa dura 1d4 round. Puoi tentare un attacco di attacco primario una volta al giorno per ogni 4 livelli del personaggio che hai (vedi Speciale sotto se hai livelli di monaco), ma non più di una volta per round. Un attacco primario è un effetto compulsivo che colpisce la mente.\n\nSpeciale:\n\nSe hai livelli nella classe monaca, puoi fare un attacco primordiale un numero di volte al giorno pari al tuo livello monaco, più un'altra volta al giorno per ogni 4 livelli che hai in classi diverse dal monaco, anche se ancora non più di una volta per round.",
+    "sourceDescription": "Before making an attack roll, you can declare a primal strike. If you do and the attack hits, it deals damage normally and your target must attempt a Fortitude saving throw (DC = 10 + half your character level + your Wisdom modifier). A target who fails this saving throw is confused for 1 round. If you are in an area of primal magic, the confused condition lasts for 1d4 rounds. You can attempt a primal strike attack once per day for every 4 character levels you have (see Special below if you have monk levels), but no more than once per round. A primal strike is a mind-affecting compulsion effect.\n\nSpecial:\n\nIf you have levels in the monk class, you can make a primal attack a number of times per day equal to your monk level, plus one additional time per day for every 4 levels you have in classes other than monk, though still no more than once per round."
+  }
+}

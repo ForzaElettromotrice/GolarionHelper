@@ -26,5 +26,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Arma Focalizzata con l'arma naturale selezionata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Feral Combat Training",
+    "summary": "Ti è stato insegnato uno stile di arti marziali che si basa sulle armi naturali dalla tua abilità razziale o privilegio di classe.",
+    "sourceSummary": "You were taught a style of martial arts that relies on the natural weapons from your racial ability or class feature.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con armi naturali selezionate.",
+            "sourceText": " with selected natural weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Scegli una delle tue armi naturali. Durante l'utilizzo dell'arma naturale selezionata, è possibile applicare gli effetti dei talenti che hanno migliorato lo sciopero senza armi come prerequisito.\n\nSpeciale:\n\nSe sei un monaco, puoi usare l'arma naturale selezionata con la tua funzione di classe di colpi.",
+    "sourceDescription": "Choose one of your natural weapons. While using the selected natural weapon, you can apply the effects of feats that have Improved Unarmed Strike as a prerequisite.\n\nSpecial:\n\nIf you are a monk, you can use the selected natural weapon with your flurry of blows class feature."
+  }
 }

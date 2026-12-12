@@ -68,7 +68,9 @@ namespace
         std::set<std::string> optionIds;
         for (auto &option : choice.at("options"))
         {
-            keys(option, {"id", "name", "description", "progression"});
+            keys(option, {"id", "name", "description", "sourceDescription", "progression"});
+            if (option.contains("sourceDescription") && !option.at("sourceDescription").is_string())
+                throw std::invalid_argument("class option source description must be a string");
             if (!optionIds.insert(id(option.at("id"))).second) throw std::invalid_argument("duplicate class catalog option ID");
             if (!option.contains("progression")) option["progression"] = Json::array();
             array(option.at("progression"));

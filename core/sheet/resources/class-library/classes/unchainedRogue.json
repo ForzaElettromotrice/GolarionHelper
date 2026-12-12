@@ -960,5 +960,442 @@
         "optionSet": "unchainedRogue.skillUnlocks"
       }
     }
-  ]
+  ],
+  "wikiArticle": {
+    "name": "Ladro Rivisitato",
+    "sourceName": "Unchained Rogue",
+    "description": "Interpretazione rivisitata del ladro e delle sue specializzazioni. Questa versione approfondisce l’uso delle armi accurate e sblocca impieghi avanzati delle abilità.",
+    "sourceDescription": "Thief, sneak, charmer, diplomat - all of these and more describe the rogue. When not skulking in the shadows, disarming traps, and stealing from the unaware, rogues may rub shoulders with powerful nobles or plot capers with fellow crooks. The rogue is the master of many faces, using her skills and talents to get herself both into and out of trouble with rakish aplomb. While others may call them charlatans and burglars, even the most larcenous rogues tend to consider themselves consummate professionals, willing to take on any job if the price is right. While much of the unchained rogue will be familiar to those who have played the class from the Core Rulebook, there are a number of new class features that greatly enhance the power and flexibility of the rogue. Chief among these is the debilitating injury class feature. A rogue with this ability can severely hamper her foes, giving her a much-needed boost to her offense or defense, depending on the situation. In addition, with finesse training, the rogue now gains Weapon Finesse for free at 1st level. This ability also lets her add her Dexterity to damage rolls with one weapon starting at 3rd level. Finally, the rogue's edge ability ties into a new system called skill unlocks. With this feature, the rogue can master a small set of chosen skills, outperforming all those characters without access to such talents.",
+    "facts": [
+      {
+        "name": "Allineamento",
+        "sourceName": "Alignment",
+        "description": "Qualsiasi",
+        "sourceDescription": "Any"
+      },
+      {
+        "name": "Ricchezza iniziale",
+        "sourceName": "Starting wealth",
+        "description": "4d6 × 10 mo (media 140 mo)",
+        "sourceDescription": "4d6 × 10 gp (average 140 gp)"
+      },
+      {
+        "name": "Abilità di classe",
+        "sourceName": "Class skills",
+        "description": "Acrobazia, Artigianato, Artista della Fuga, Camuffare, Conoscenze (dungeon), Conoscenze (locali), Diplomazia, Disattivare Congegni, Furtività, Intimidire, Intrattenere, Intuizione, Linguistica, Nuotare, Percezione, Professione, Raggirare, Rapidità di Mano, Scalare, Utilizzare Congegni Magici, Valutare",
+        "sourceDescription": "Acrobatics, Appraise, Bluff, Climb, Craft, Diplomacy, Disable Device, Disguise, Escape Artist, Intimidate, Knowledge (dungeoneering), Knowledge (local), Linguistics, Perception, Perform, Profession, Sense Motive, Sleight of Hand, Stealth, Swim, Use Magic Device"
+      }
+    ],
+    "specialByLevel": {
+      "1": [
+        {
+          "name": "Addestramento accurato",
+          "sourceName": "Finesse training",
+          "featureId": "finesse-training-ex"
+        },
+        {
+          "name": "Attacco furtivo +1d6",
+          "sourceName": "sneak attack +1d6",
+          "featureId": "sneak-attack"
+        },
+        {
+          "name": "Scoprire trappole",
+          "sourceName": "trapfinding",
+          "featureId": "trapfinding"
+        }
+      ],
+      "2": [
+        {
+          "name": "Eludere",
+          "sourceName": "Evasion",
+          "featureId": "evasion-ex"
+        },
+        {
+          "name": "Doti da ladro",
+          "sourceName": "rogue talent",
+          "featureId": "rogue-talents"
+        }
+      ],
+      "3": [
+        {
+          "name": "Percezione del pericolo +1",
+          "sourceName": "Danger sense +1",
+          "featureId": "danger-sense-ex"
+        },
+        {
+          "name": "Addestramento accurato",
+          "sourceName": "finesse training",
+          "featureId": "finesse-training-ex"
+        },
+        {
+          "name": "Attacco furtivo +2d6",
+          "sourceName": "sneak attack +2d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "4": [
+        {
+          "name": "Ferita debilitante",
+          "sourceName": "Debilitating injury",
+          "featureId": "debilitating-injury-ex"
+        },
+        {
+          "name": "Doti da ladro",
+          "sourceName": "rogue talent",
+          "featureId": "rogue-talents"
+        },
+        {
+          "name": "Schivare prodigioso",
+          "sourceName": "uncanny dodge",
+          "featureId": "uncanny-dodge-ex"
+        }
+      ],
+      "5": [
+        {
+          "name": "Vantaggio del ladro",
+          "sourceName": "Rogue's edge",
+          "featureId": "rogue-s-edge-ex"
+        },
+        {
+          "name": "Attacco furtivo +3d6",
+          "sourceName": "sneak attack +3d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "6": [
+        {
+          "name": "Percezione del pericolo +2",
+          "sourceName": "Danger sense +2",
+          "featureId": "danger-sense-ex"
+        },
+        {
+          "name": "Doti da ladro",
+          "sourceName": "rogue talent",
+          "featureId": "rogue-talents"
+        }
+      ],
+      "7": [
+        {
+          "name": "Attacco furtivo +4d6",
+          "sourceName": "Sneak attack +4d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "8": [
+        {
+          "name": "Schivare prodigioso migliorato",
+          "sourceName": "Improved uncanny dodge",
+          "featureId": "improved-uncanny-dodge-ex"
+        },
+        {
+          "name": "Doti da ladro",
+          "sourceName": "rogue talent",
+          "featureId": "rogue-talents"
+        }
+      ],
+      "9": [
+        {
+          "name": "Percezione del pericolo +3",
+          "sourceName": "Danger sense +3",
+          "featureId": "danger-sense-ex"
+        },
+        {
+          "name": "Attacco furtivo +5d6",
+          "sourceName": "sneak attack +5d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "10": [
+        {
+          "name": "Doti avanzate",
+          "sourceName": "Advanced talents",
+          "featureId": "advanced-talents"
+        },
+        {
+          "name": "Doti da ladro",
+          "sourceName": "rogue talent",
+          "featureId": "rogue-talents"
+        },
+        {
+          "name": "Vantaggio del ladro",
+          "sourceName": "rogue's edge",
+          "featureId": "rogue-s-edge-ex"
+        }
+      ],
+      "11": [
+        {
+          "name": "Addestramento accurato",
+          "sourceName": "Finesse training",
+          "featureId": "finesse-training-ex"
+        },
+        {
+          "name": "Attacco furtivo +6d6",
+          "sourceName": "sneak attack +6d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "12": [
+        {
+          "name": "Percezione del pericolo +4",
+          "sourceName": "Danger sense +4",
+          "featureId": "danger-sense-ex"
+        },
+        {
+          "name": "Doti da ladro",
+          "sourceName": "rogue talent",
+          "featureId": "rogue-talents"
+        }
+      ],
+      "13": [
+        {
+          "name": "Attacco furtivo +7d6",
+          "sourceName": "Sneak attack +7d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "14": [
+        {
+          "name": "Doti da ladro",
+          "sourceName": "Rogue talent",
+          "featureId": "rogue-talents"
+        }
+      ],
+      "15": [
+        {
+          "name": "Percezione del pericolo +5",
+          "sourceName": "Danger sense +5",
+          "featureId": "danger-sense-ex"
+        },
+        {
+          "name": "Vantaggio del ladro",
+          "sourceName": "rogue's edge",
+          "featureId": "rogue-s-edge-ex"
+        },
+        {
+          "name": "Attacco furtivo +8d6",
+          "sourceName": "sneak attack +8d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "16": [
+        {
+          "name": "Doti da ladro",
+          "sourceName": "Rogue talent",
+          "featureId": "rogue-talents"
+        }
+      ],
+      "17": [
+        {
+          "name": "Attacco furtivo +9d6",
+          "sourceName": "Sneak attack +9d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "18": [
+        {
+          "name": "Percezione del pericolo +6",
+          "sourceName": "Danger sense +6",
+          "featureId": "danger-sense-ex"
+        },
+        {
+          "name": "Doti da ladro",
+          "sourceName": "rogue talent",
+          "featureId": "rogue-talents"
+        }
+      ],
+      "19": [
+        {
+          "name": "Addestramento accurato",
+          "sourceName": "Finesse training",
+          "featureId": "finesse-training-ex"
+        },
+        {
+          "name": "Attacco furtivo +10d6",
+          "sourceName": "sneak attack +10d6",
+          "featureId": "sneak-attack"
+        }
+      ],
+      "20": [
+        {
+          "name": "Colpo da maestro",
+          "sourceName": "Master strike",
+          "featureId": "master-strike-ex"
+        },
+        {
+          "name": "Doti da ladro",
+          "sourceName": "rogue talent",
+          "featureId": "rogue-talents"
+        },
+        {
+          "name": "Vantaggio del ladro",
+          "sourceName": "rogue's edge",
+          "featureId": "rogue-s-edge-ex"
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Attacco furtivo",
+        "sourceName": "Sneak Attack",
+        "description": "Infligge danni aggiuntivi quando il bersaglio è privato del bonus di Destrezza alla CA o viene fiancheggiato.",
+        "sourceDescription": "If a rogue can catch an opponent when he is unable to defend himself effectively from her attack, she can strike a vital spot for extra damage. Your attack deals extra damage any time your target would be denied a Dexterity bonus to AC (whether the target actually has a Dexterity bonus or not), or when you flank your target. This extra damage is a number of d6s equal to 1 + half your rogue level. (1d6 at first, 2d6 at 3rd, 3d6 at 5th, and so on.) You must be able to see the target well enough to pick out a vital spot and must be able to reach such a spot. You cannot sneak attack while striking a creature with concealment. This additional damage is precision damage and is not multiplied on a critical hit. Ranged attacks can count as sneak attacks only if the target is within 30 feet. With a weapon that deals nonlethal damage (like a sap, whip, or an unarmed strike), you can make a sneak attack that deals nonlethal damage instead of lethal damage. You cannot use a weapon that deals lethal damage to deal nonlethal damage in a sneak attack, not even with the usual -4 penalty.",
+        "id": "sneak-attack",
+        "level": 1
+      },
+      {
+        "name": "Scoprire trappole",
+        "sourceName": "Trapfinding",
+        "description": "Aggiunge metà del livello alle prove per individuare o disattivare trappole e può disattivare quelle magiche.",
+        "sourceDescription": "You add 1/2 your level to Perception skill checks made to locate traps and to Disable Device skill checks (minimum +1). You can use Disable Device to disarm magic traps.",
+        "id": "trapfinding",
+        "level": 1
+      },
+      {
+        "name": "Addestramento accurato (Str)",
+        "sourceName": "Finesse Training (Ex)",
+        "description": "Applica la Destrezza agli attacchi e successivamente ai danni con le armi scelte secondo la progressione.",
+        "sourceDescription": "You gain Weapon Finesse as a bonus feat. Level 3: You can select any one type of weapon that can be used with Weapon Finesse (such as rapiers or daggers). Once this choice is made, it cannot be changed. Whenever you make a successful melee attack with the selected weapon, you add your Dexterity modifier instead of your Strength modifier to the damage roll. If any effect would prevent you from adding your Strength modifier to the damage roll, you do not add your Dexterity modifier. Level 11: You choose a second weapon to also gain these benefits with. Level 19: You choose a third weapon to also gain these benefits with.",
+        "id": "finesse-training-ex",
+        "level": 1
+      },
+      {
+        "name": "Competenze in armi e armature",
+        "sourceName": "Weapon and Armor Proficiency",
+        "description": "La classe è competente con armi semplici, balestra a mano, stocco, manganello, arco corto, spada corta e armature leggere.",
+        "sourceDescription": "Proficient with simple weapons, light armor, hand crossbow, rapier, sap, shortbow, short sword.",
+        "id": "weapon-and-armor-proficiency",
+        "level": 1
+      },
+      {
+        "name": "Eludere (Str)",
+        "sourceName": "Evasion (Ex)",
+        "description": "Un tiro salvezza riuscito su Riflessi annulla i danni degli effetti che normalmente li dimezzano.",
+        "sourceDescription": "If you make a successful Reflex saving throw against an attack that normally deals half damage on a successful save, you instead take no damage. Evasion can be used only if the you are not helpless and are wearing light armor or no armor.",
+        "id": "evasion-ex",
+        "level": 2
+      },
+      {
+        "name": "Doti da ladro",
+        "sourceName": "Rogue Talents",
+        "description": "Sceglie una dote dalla lista da ladro.",
+        "sourceDescription": "As a rogue gains experience, she learns a number of talents that aid her and confound her foes. You gain one unchained rogue talent. You gain an additional rogue talent at every even-numbered level (4th, 6th, 8th, and so on). You cannot select an individual talent more than once. Some talents add effects to your sneak attack. Only one of these talents can be applied to an individual attack and the decision must be made before the attack roll is made.",
+        "id": "rogue-talents",
+        "level": 2,
+        "optionLinks": [
+          {
+            "optionSet": "unchainedRogue.talents",
+            "text": "dote",
+            "sourceText": "rogue talent"
+          }
+        ]
+      },
+      {
+        "name": "Percezione del pericolo (Str)",
+        "sourceName": "Danger Sense (Ex)",
+        "description": "Riceve bonus per evitare trappole e per accorgersi delle imboscate.",
+        "sourceDescription": "You gain a bonus on Reflex saves made to avoid traps and a dodge bonus to AC against attacks made by traps. In addition, you gain a bonus on Perception checks to avoid being surprised by a foe.. This ability counts as trap sense for the purpose of any feat or class prerequisite, and can be replaced by any archetype class feature that replaces trap sense. The bonuses gained from this ability stack with those gained from trap sense (from another class).",
+        "id": "danger-sense-ex",
+        "level": 3
+      },
+      {
+        "name": "Sconcertato",
+        "sourceName": "Bewildered",
+        "description": "La ferita penalizza la CA del bersaglio.",
+        "sourceDescription": "The target becomes bewildered, taking a -2 penalty to AC. The target takes an additional -2 penalty to AC against all attacks made by you (for a total of -4). Level 10: The additional penalty to AC against you becomes -4 (for a total of -6). Level 16: The additional penalty to AC against you becomes -6 (for a total of -8).",
+        "id": "bewildered",
+        "level": 4
+      },
+      {
+        "name": "Disorientato",
+        "sourceName": "Disoriented",
+        "description": "La ferita penalizza i tiri per colpire del bersaglio.",
+        "sourceDescription": "The target takes a -2 penalty on attack rolls. In addition, the target takes an additional -2 penalty on all attack rolls it makes against the rogue (for a total of -4). Level 10: The additional penalty on attacks against you becomes -4 (for a total of -6). Level 16: The additional penalty on attacks against you becomes -6 (for a total of -8).",
+        "id": "disoriented",
+        "level": 4
+      },
+      {
+        "name": "Ostacolato",
+        "sourceName": "Hampered",
+        "description": "La ferita riduce le possibilità di movimento del bersaglio.",
+        "sourceDescription": "All of the target's speeds are reduced by half (to a minimum of 5 feet). In addition, the target cannot take a 5-foot step.",
+        "id": "hampered",
+        "level": 4
+      },
+      {
+        "name": "Ferita debilitante (Str)",
+        "sourceName": "Debilitating Injury (Ex)",
+        "description": "Un attacco furtivo può imporre al bersaglio una penalità aggiuntiva.",
+        "sourceDescription": "Whenever you deal sneak attack damage to a foe, you can also debilitate the target of your attack, causing it to take a penalty for 1 round (this is in addition to any penalty caused by a rogue talent or other special ability). You can choose to apply any one of the following penalties when the damage is dealt. These penalties do not stack with themselves, but additional attacks that deal sneak attack damage extend the duration by 1 round. A creature cannot suffer from more than one penalty from this ability at a time. If a new penalty is applied, the old penalty immediately ends. Any form of healing applied to a target suffering from one of these penalties also removes the penalty.",
+        "id": "debilitating-injury-ex",
+        "level": 4
+      },
+      {
+        "name": "Schivare prodigioso (Str)",
+        "sourceName": "Uncanny Dodge (Ex)",
+        "description": "Conserva il bonus di Destrezza alla CA anche se colto alla sprovvista o attaccato da un nemico invisibile.",
+        "sourceDescription": "You cannot be caught flat-footed, nor do you lose your Dex bonus to AC if the attacker is invisible. You still lose your Dexterity bonus to AC if immobilized, or if an opponent successfully uses the feint action against you. If you already have uncanny dodge from a different class, you automatically gain improved uncanny dodge instead.",
+        "id": "uncanny-dodge-ex",
+        "level": 4
+      },
+      {
+        "name": "Vantaggio del ladro (Str)",
+        "sourceName": "Rogue's Edge (Ex)",
+        "description": "Ottiene specializzazioni che sbloccano nuovi usi delle abilità scelte.",
+        "sourceDescription": "A rogue has mastered a single skill beyond that skill's normal boundaries, gaining results that others can only dream about. Choose a skill. You gain the skill unlock powers for that skill as appropriate for your number of ranks in that skill. Skill unlocks can be found in each skill's entry under the heading Unchained Rogue Skill Unlocks.",
+        "id": "rogue-s-edge-ex",
+        "level": 5,
+        "optionLinks": [
+          {
+            "optionSet": "unchainedRogue.skillUnlocks",
+            "text": "specializzazioni",
+            "sourceText": "skill"
+          }
+        ]
+      },
+      {
+        "name": "Schivare prodigioso migliorato (Str)",
+        "sourceName": "Improved Uncanny Dodge (Ex)",
+        "description": "Può essere fiancheggiato solo da avversari con sufficiente esperienza nell’attacco furtivo.",
+        "sourceDescription": "You can no longer be flanked This defense denies another rogue the ability to sneak attack you by flanking you, unless the attacker has at least four more rogue levels than you do. If you already have uncanny dodge from another class, the levels from the classes that grant uncanny dodge stack to determine the minimum rogue level required to flank you.",
+        "id": "improved-uncanny-dodge-ex",
+        "level": 8
+      },
+      {
+        "name": "Doti avanzate",
+        "sourceName": "Advanced Talents",
+        "description": "Accede alle doti avanzate della classe.",
+        "sourceDescription": "You can choose an advanced unchained rogue talent in place of a rogue talent.",
+        "id": "advanced-talents",
+        "level": 10,
+        "optionLinks": [
+          {
+            "optionSet": "unchainedRogue.advancedTalents",
+            "text": "doti avanzate",
+            "sourceText": "advanced unchained rogue talent"
+          }
+        ]
+      },
+      {
+        "name": "Colpo da maestro (Str)",
+        "sourceName": "Master Strike (Ex)",
+        "description": "Può tentare di uccidere, paralizzare o rendere incosciente il bersaglio con un attacco furtivo.",
+        "sourceDescription": "Each time you deal sneak attack damage, you can choose one of the following three effects: the target can be put to sleep for 1d4 hours, paralyzed for 2d6 rounds, or slain. Regardless of the effect chosen, the target receives a Fortitude save to negate the additional effect. The DC of this save is equal to 10 + 1/2 your rogue level + your Intelligence modifier. Once a creature has been the target of a master strike, regardless of whether or not the save is made, that creature is immune to that rogue's master strike for 24 hours. Creatures that are immune to sneak attack damage are also immune to this ability.",
+        "id": "master-strike-ex",
+        "level": 20
+      }
+    ],
+    "role": {
+      "name": "Ruolo",
+      "sourceName": "Role",
+      "description": "L’attacco furtivo può anche infliggere una ferita debilitante, scelta per ostacolare l’attacco, la difesa o il movimento del bersaglio.",
+      "sourceDescription": "Rogues excel at moving about unseen and catching foes unaware, and tend to avoid head-to-head combat. Their varied skills and abilities allow them to be highly versatile, with great variations in expertise existing between different rogues. Most, however, excel in overcoming hindrances of all types, from unlocking doors and disarming traps to outwitting magical hazards and conning dull-witted opponents."
+    },
+    "archetypeCompatibility": {
+      "classId": "rogue",
+      "name": "Archetipi del Ladro",
+      "sourceName": "Rogue archetypes",
+      "description": "Il ladro unchained può usare un archetipo del ladro quando i privilegi che sostituisce coincidono con quelli della sua classe.",
+      "sourceDescription": "You can use rogue archetypes if the features being replaced by the archetype match those of the unchained rogue."
+    }
+  }
 }

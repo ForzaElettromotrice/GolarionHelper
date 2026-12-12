@@ -24,5 +24,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Costituzione 13, Saggezza 15, Colpo Senz'Armi Migliorato, Pugno Elementale, Bonus di Attacco Base +9 o Monaco di 5° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shaitan Style",
+    "summary": "Colpisci con le forze caustiche dall'interno della terra.",
+    "sourceSummary": "You strike with the caustic forces from within the earth.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, Sag 15, ",
+            "sourceText": "Con 13, Wis 15, "
+          },
+          {
+            "text": "Pugno Elementale",
+            "sourceText": "Elemental Fist",
+            "featId": "elementalFist"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +9 o livello monaco 5°.",
+            "sourceText": ", base attack bonus +9 or monk level 5th."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un ulteriore tentativo di pugno elementare al giorno. Mentre usi lo stile Shaitan e i talenti di Pugno Elementale per infliggere danni acidi, ottieni un bonus sui tiri per i danni acido pari al tuo bonus Saggezza. Inoltre, se il tuo attacco in mischia Elemental Fist manca mentre lo stai usando per infliggere danni acidi, infliggi ancora 1d6 danni acidi al tuo bersaglio.",
+    "sourceDescription": "You gain one additional Elemental Fist attempt per day. While using the Shaitan Style and Elemental Fist feats to deal acid damage, you gain a bonus on acid damage rolls equal to your Wisdom bonus. Further, if your Elemental Fist melee attack misses while you are using it to deal acid damage, you still deal 1d6 points of acid damage to your target."
+  }
 }

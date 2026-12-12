@@ -1,0 +1,65 @@
+{
+  "id": "topplingBash",
+  "name": "Bash di toppling",
+  "description": "Il tuo bash scudo butta i tuoi nemici fuori equilibrio.\n\nCome azione rapida quando colpisci una creatura con una bash scudo, puoi tentare una manovra di combattimento in viaggio contro quella creatura con una penalità di -5. Questo non provoca un attacco di opportunità, e se il tuo tentativo fallisce di 10 o più, non sei incline a bussare.",
+  "types": [
+    "combat",
+    "shieldMastery"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Attacco con lo Scudo Migliorato, Scudo Focalizzato, Sbattere Bash, Bonus attacco base +11 o livello combattente 8°. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Toppling Bash",
+    "summary": "Il tuo bash scudo butta i tuoi nemici fuori equilibrio.",
+    "sourceSummary": "Your shield bash throws your enemies off balance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Padronanza degli scudi",
+        "sourceDescription": "Combat, Shield Mastery"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco con lo Scudo Migliorato",
+            "sourceText": "Improved Shield Bash",
+            "featId": "improvedShieldBash"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbattere Bash",
+            "sourceText": "Stumbling Bash",
+            "featId": "stumblingBash"
+          },
+          {
+            "text": ", Bonus attacco base +11 o livello combattente 8°.",
+            "sourceText": ", base attack bonus +11 or fighter level 8th."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione veloce quando colpisci una creatura con una bash scudo, puoi tentare una manovra di combattimento in viaggio contro quella creatura con una penalità di -5. Questo non provoca un attacco di opportunità, e se il tuo tentativo fallisce di 10 o più, non sei incline a bussare.",
+    "sourceDescription": "As a swift action when you hit a creature with a shield bash, you can attempt a trip combat maneuver against that creature at a -5 penalty. This does not provoke an attack of opportunity, and if your attempt fails by 10 or more, you are not knocked prone."
+  }
+}

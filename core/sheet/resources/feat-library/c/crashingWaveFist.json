@@ -1,0 +1,121 @@
+{
+  "id": "crashingWaveFist",
+  "name": "Pugno d'onda",
+  "description": "Oltre a spostarlo semplicemente, sei in grado di colpire il tuo nemico mentre lo spingi in giro.\n\nQuando trascinate o riposizionate un avversario, in qualsiasi momento durante il movimento, potete effettuare un attacco disarmato contro l’avversario usando il vostro bonus di attacco più alto. Puoi effettuare un attacco aggiuntivo per ogni 5 piedi trascinando o riposizionando l'avversario oltre i primi 5 piedi. Si prende una penalità cumulativa di -5 su ogni attacco aggiuntivo effettuato in questo modo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 15",
+      "expression": "@wis >= 15"
+    },
+    {
+      "description": "Buffet d'onda",
+      "feat": {
+        "id": "crashingWaveBuffet"
+      }
+    },
+    {
+      "description": "Stile onda d'urto",
+      "feat": {
+        "id": "crashingWaveStyle"
+      }
+    },
+    {
+      "description": "Trascinare Migliorato",
+      "feat": {
+        "id": "improvedDrag"
+      }
+    },
+    {
+      "description": "Riposizionare Migliorato",
+      "feat": {
+        "id": "improvedReposition"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +9",
+      "expression": "@bab >= 9"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Crashing Wave Fist",
+    "summary": "Oltre a spostarlo semplicemente, sei in grado di colpire il tuo nemico mentre lo spingi in giro.",
+    "sourceSummary": "In addition to simply moving it, you are able to strike your enemy while pushing it around.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 15, ",
+            "sourceText": "Wis 15, "
+          },
+          {
+            "text": "Buffet d'onda",
+            "sourceText": "Crashing Wave Buffet",
+            "featId": "crashingWaveBuffet"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile onda d'urto",
+            "sourceText": "Crashing Wave Style",
+            "featId": "crashingWaveStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Trascinare Migliorato",
+            "sourceText": "Improved Drag",
+            "featId": "improvedDrag"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riposizionare Migliorato",
+            "sourceText": "Improved Reposition",
+            "featId": "improvedReposition"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Quando trascinate o riposizionate un avversario, in qualsiasi momento durante il movimento, potete effettuare un attacco disarmato contro l’avversario usando il vostro bonus di attacco più alto. Puoi effettuare un attacco aggiuntivo per ogni 5 piedi trascinando o riposizionando l'avversario oltre i primi 5 piedi. Si prende una penalità cumulativa di -5 su ogni attacco aggiuntivo effettuato in questo modo.",
+    "sourceDescription": "When dragging or repositioning an opponent, at any point during the movement, you can make one unarmed attack against the opponent using your highest attack bonus. You can make one additional attack for every 5 feet you drag or reposition the opponent beyond the first 5 feet. You take a cumulative -5 penalty on each additional attack made in this way."
+  }
+}

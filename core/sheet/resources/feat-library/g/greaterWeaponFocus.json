@@ -38,5 +38,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (arma scelta); Prerequisito da verificare manualmente: Competenza nelle Armi (arma scelta); Prerequisito da verificare manualmente: Guerriero di 8° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Weapon Focus",
+    "summary": "Scegli un tipo di arma (incluso un attacco disarmato o una ciurma) per la quale hai già selezionato Armi Focalizzate. Sei un maestro nella tua arma scelta.",
+    "sourceSummary": "Choose one type of weapon (including unarmed strike or grapple) for which you have already selected Weapon Focus. You are a master at your chosen weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza con l'arma selezionata, ",
+            "sourceText": "Proficiency with selected weapon, "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con arma selezionata, bonus di attacco base +1, combattente di 8° livello.",
+            "sourceText": " with selected weapon, base attack bonus +1, 8th-level fighter."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un bonus +1 sui tiri per colpire che si fanno utilizzando l'arma selezionata. Questo bonus si accumula con altri bonus sui tiri per colpire, compresi quelli di Arma Focus.\n\nSpeciale:\n\nPuoi ottenere un maggiore focus sulle armi più volte. I suoi effetti non si accumulano. Ogni volta che si prende l'impresa, si applica a un nuovo tipo di arma.",
+    "sourceDescription": "You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus.\n\nSpecial:\n\nYou can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon."
+  }
 }

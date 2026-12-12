@@ -33,5 +33,43 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Orco Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Reverse-Feint",
+    "summary": "Puoi spingere un avversario ad attaccarti per rendere il tuo contrattacco ancora più potente.",
+    "sourceSummary": "You can goad an opponent into attacking you in order to make your counter attack all the more powerful.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Robustezza",
+            "sourceText": "Toughness",
+            "featId": "toughness"
+          },
+          {
+            "text": ", bonus di attacco base +1, ",
+            "sourceText": ", base attack bonus +1, "
+          },
+          {
+            "text": "orc",
+            "sourceText": "orc"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione di movimento, puoi lasciare un vuoto nelle tue difese per un avversario adiacente da usare. Se l'avversario ti attacca al suo turno successivo, guadagna un bonus di +4 al suo tiro per colpire. Se l'avversario colpisce con successo, puoi attaccarlo come azione immediata con un singolo attacco in mischia, ottenendo un bonus di +2 sul tuo tiro per colpire.",
+    "sourceDescription": "As a move action, you can leave a gap in your defenses for one adjacent opponent to use. If the opponent attacks you on its next turn, it gains a +4 bonus on its attack roll. Whether or not the opponent successfully hits, you may attack it as an immediate action with a single melee attack, gaining a +2 bonus on your attack roll."
+  }
 }

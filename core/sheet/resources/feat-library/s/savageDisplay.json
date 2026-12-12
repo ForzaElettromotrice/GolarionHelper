@@ -1,0 +1,50 @@
+{
+  "id": "savageDisplay",
+  "name": "Visualizzazione Savage",
+  "description": "Con la tua vittoria e un ruggito, ti spingi con una maggiore ferocia.\n\nQuando spendi un'azione rapida per effettuare un controllo di combattimento delle prestazioni, ottieni un bonus di +2 sul tuo controllo di combattimento delle prestazioni e ottieni un bonus di +1d6 sui tiri dei danni fino alla fine del tuo turno successivo. Questo danno extra non è un danno di precisione.",
+  "types": [
+    "combat",
+    "performance"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Maestria Intimorente",
+      "feat": {
+        "id": "dazzlingDisplay"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Savage Display",
+    "summary": "Con la tua vittoria e un ruggito, ti spingi con una maggiore ferocia.",
+    "sourceSummary": "With your victory and a roar, you push yourself on with increased savagery.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Esibizione",
+        "sourceDescription": "Combat, Performance"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria Intimorente",
+            "sourceText": "Dazzling Display",
+            "featId": "dazzlingDisplay"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando spendi un'azione veloce per effettuare un controllo di combattimento delle prestazioni, ottieni un bonus di +2 sul tuo controllo di combattimento delle prestazioni e ottieni un bonus di +1d6 sui tiri dei danni fino alla fine del tuo turno successivo. Questo danno extra non è un danno di precisione.",
+    "sourceDescription": "When you spend a swift action to make a performance combat check, you gain a +2 bonus on your performance combat check and gain a +1d6 bonus on damage rolls until the end of your next turn. This extra damage is not precision damage."
+  }
+}

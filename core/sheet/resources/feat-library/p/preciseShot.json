@@ -21,5 +21,35 @@
       "message": "Applicare manualmente le regole di Tiro Preciso: https://golarion.altervista.org/wiki/Talenti/Tiro_Preciso. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Precise Shot",
+    "summary": "Sei abile a sparare attacchi a distanza in mischia.",
+    "sourceSummary": "You are adept at firing ranged attacks into melee.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi sparare o lanciare armi a distanza contro un avversario impegnato in mischia senza prendere la penalità standard -4 sul tuo tiro per colpire.",
+    "sourceDescription": "You can shoot or throw ranged weapons at an opponent engaged in melee without taking the standard -4 penalty on your attack roll."
+  }
 }

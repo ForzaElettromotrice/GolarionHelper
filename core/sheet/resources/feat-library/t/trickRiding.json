@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 9 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Trick Riding",
+    "summary": "Non solo sei abile nel controllare un cavallo in combattimento, ma puoi farlo sembrare un'arte.",
+    "sourceSummary": "You are not only skilled at controlling a horse in combat; you can make it look like art.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Ride 9 ranghi, ",
+            "sourceText": "Ride 9 ranks, "
+          },
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre indossate luce o nessuna armatura, non è necessario effettuare prove di abilità di corsa per qualsiasi attività elencata nell'abilità di corsa con una CD di 15 o inferiore. Non si prende una penalità -5 per la guida di un cavallo bareback. Puoi effettuare un controllo usando il combattimento montato per annullare un colpo sul tuo monte due volte per round invece di una sola volta.",
+    "sourceDescription": "While wearing light or no armor, you do not need to make Ride skill checks for any task listed in the Ride skill with a DC of 15 or lower. You do not take a -5 penalty for riding a mount bareback. You can make a check using Mounted Combat to negate a hit on your mount twice per round instead of just once."
+  }
 }

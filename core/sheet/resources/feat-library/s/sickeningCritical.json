@@ -26,5 +26,35 @@
       "message": "Applicare manualmente le regole di Critico Debilitante: https://golarion.altervista.org/wiki/Talenti/Critico_Debilitante. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sickening Critical",
+    "summary": "I tuoi colpi critici fanno sì che gli avversari si ammalino.",
+    "sourceSummary": "Your critical hits cause opponents to become sickened.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico, il tuo avversario si ammala per 1 minuto. Gli effetti di questo talento non si accumulano. Ulteriori colpi invece aggiungono alla durata dell'effetto.\n\nSpeciale:\n\nPuoi applicare gli effetti di un'impresa critica a un determinato colpo critico solo a meno che tu non possieda la Maestria Critica.",
+    "sourceDescription": "Whenever you score a critical hit, your opponent becomes sickened for 1 minute. The effects of this feat do not stack. Additional hits instead add to the effect's duration.\n\nSpecial:\n\nYou can only apply the effects of one critical feat to a given critical hit unless you possess Critical Mastery."
+  }
 }

@@ -23,5 +23,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Persuasivo o Prodezza Intimidatrice, Diplomazia 1 grado, Intimidire 1 grado. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tag-Team Interrogation",
+    "summary": "Tu e il tuo partner lavorate insieme per disorientare un bersaglio, alternando paura e gentilezza.",
+    "sourceSummary": "You and your partner work together to bewilder a target, alternating between fear and kindness.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Squadra",
+        "sourceDescription": "Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Prodezza Intimidatrice",
+            "sourceText": "Intimidating Prowess",
+            "featId": "intimidatingProwess"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Persuasivo",
+            "sourceText": "Persuasive",
+            "featId": "persuasive"
+          },
+          {
+            "text": "; Diplomazia 1 grado; Intimidato 1 grado.",
+            "sourceText": "; Diplomacy 1 rank; Intimidate 1 rank."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre usi la diplomazia o l'intimidato per spostare l'atteggiamento di una creatura, un alleato che puoi vedere chi ha anche questo talento può tentare di spostare l'atteggiamento della creatura allo stesso tempo. Tiri una prova di Diplomazia o una prova di Intimidire, e il tuo alleato tira un controllo con l'altra abilità. Se entrambi avete successo, si sceglie se applicare gli effetti della prova di Diplomazia o Intimidire; l'altro controllo non ha effetto diretto, ma invece fornisce il primo controllo un bonus di circostanza +5 al suo risultato. Se solo una persona riesce, ignorare il controllo fallito, ma l'effetto della prova di abilità di successo dura solo la metà del tempo. Se entrambi fallite, si applicano gli effetti derivanti da entrambi i controlli falliti.",
+    "sourceDescription": "While using Diplomacy or Intimidate to shift the attitude of a creature, one ally you can see who also has this feat can attempt to shift the creature's attitude at the same time. You roll either a Diplomacy check or an Intimidate check, and your ally rolls a check with the other skill. If you both succeed, you choose whether to apply the Diplomacy check's or Intimidate check's effects; the other check has no direct effect but instead provides the first check a +5 circumstance bonus to its result. If only one person succeeds, ignore the failed check, but the successful skill check's effect lasts only half as long. If you both fail, any effects resulting from both failed checks apply."
+  }
 }

@@ -35,7 +35,7 @@ var forms = {
     binding: "id classType:ownerClass featureId:featureId acquisitionIds:list.acquisitionId retainEarlierAcquisitions:boolean choice:sharedChoice",
     optionSet: "name id description options:list.sharedOption",
     sharedChoice: choiceFields + " trackOptionLevel:boolean optionSet:optionSetId options:list.sharedOption",
-    sharedOption: "name id description progression:list.sharedAcquisition",
+    sharedOption: "name id description sourceDescription progression:list.sharedAcquisition",
     sharedAcquisition: acquisitionFields + " choices:list.sharedChoice",
     spell: "name id description school:spellSchool subschool:spellSubschool descriptors:list.spellDescriptor spellLevelByClass:map.integer " +
         "spellLevelByDomain:domainLevels spellLevelByBloodline:map.integer castingTimeCategory castingTimeDescription:multiline components:list.spellComponent " +

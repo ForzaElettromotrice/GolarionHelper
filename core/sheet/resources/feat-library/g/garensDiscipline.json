@@ -36,5 +36,61 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Spada da Duello Aldori); Prerequisito da verificare manualmente: Competenza nelle Armi Esotiche (Spada da Duello Aldori) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Garen's Discipline",
+    "summary": "Hai imparato a difenderti dall'incantesimo e dalla tempesta con i fiori abbaglianti della tua arma.",
+    "sourceSummary": "You've learned to defend yourself against spell and storm with dazzling flourishes of your weapon.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Allerta",
+            "sourceText": "Alertness",
+            "featId": "alertness"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (Aldori spada duellante), ",
+            "sourceText": " (Aldori dueling sword), "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " (Aldori spada duellante), bonus di attacco base +4.",
+            "sourceText": " (Aldori dueling sword), base attack bonus +4."
+          },
+          {
+            "text": " ",
+            "sourceText": " "
+          },
+          {
+            "text": "Allarme, bonus di attacco base +4.",
+            "sourceText": "Alertness, base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che usi Combat Expertise, combatti in modo difensivo o intraprendi l'azione di difesa totale, scegli un tipo di tiro salvezza. (Puoi scegliere un tipo diverso ogni volta che agisci in questo modo.) Una volta per round prima di tentare un tiro salvezza usando il salvataggio selezionato, ottieni un bonus +2 su quel salvataggio. Se hai un bonus di attacco base di +11 o superiore, questo bonus aumenta a +3. Se hai un bonus di attacco base di +16 o superiore, il bonus aumenta invece a +4.",
+    "sourceDescription": "Whenever you use Combat Expertise, fight defensively, or take the total defense action, choose a type of saving throw. (You can choose a different type each time you take such an action.) Once per round before attempting a saving throw using the selected save, you gain a +2 bonus on that save. If you have a base attack bonus of +11 or higher, this bonus increases to +3. If you have a base attack bonus of +16 or higher, the bonus instead increases to +4."
+  }
 }

@@ -45,5 +45,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Trip",
+    "summary": "Sei abile a mandare i tuoi avversari a terra.",
+    "sourceSummary": "You are skilled at sending your opponents to the ground.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Non si provoca un attacco di opportunità quando si esegue una manovra di combattimento di viaggio. Inoltre, si riceve un bonus di +2 sui controlli effettuati per inciampare un nemico. Riceverai anche un bonus di +2 alla tua Difesa di Combat Maneuver ogni volta che un avversario tenta di farti un giro.\n\nNormale:\n\nProvocate un attacco di opportunità quando eseguite una manovra di combattimento di viaggio.",
+    "sourceDescription": "You do not provoke an attack of opportunity when performing a trip combat maneuver. In addition, you receive a +2 bonus on checks made to trip a foe. You also receive a +2 bonus to your Combat Maneuver Defense whenever an opponent tries to trip you.\n\nNormal:\n\nYou provoke an attack of opportunity when performing a trip combat maneuver."
+  }
 }

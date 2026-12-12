@@ -25,5 +25,39 @@
       "message": "Applicare manualmente le regole di Incantesimi Imita Yai: https://golarion.altervista.org/wiki/Talenti/Incantesimi_Imita_Yai. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Yai-Mimic Spell",
+    "summary": "Hai studiato la natura magica di oni giganti e puoi usare i tuoi incantesimi per imitare le loro caratteristiche esoteriche.",
+    "sourceSummary": "You have studied the magical nature of giant oni and can use your spells to imitate their esoteric features.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Metamagia",
+        "sourceDescription": "Metamagic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 15, ",
+            "sourceText": "Int 15, "
+          },
+          {
+            "text": "Incantesimi Immobili",
+            "sourceText": "Still Spell",
+            "featId": "stillSpell"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi modificare un incantesimo di raggio per emettere dal centro della fronte, dove il terzo occhio sarebbe su un yai. Questo incantesimo non richiede componenti somatici. Quando l'incantesimo viene lanciato, si ottiene la rigenerazione 1 per un numero di round pari al livello originale dell'incantesimo. Questa rigenerazione non può ricrescere parti del corpo perse o riattaccare gli arti recisi. Il danno da fuoco o acido sopprime questa rigenerazione per 1 round, che conta contro la durata totale dell'effetto di rigenerazione. Un incantesimo yai-mimico usa uno slot incantesimo 3 livelli superiori al livello effettivo dell'incantesimo.",
+    "sourceDescription": "You can modify a ray spell to issue from the center of your forehead, where the third eye would be on a yai. This spell doesn't require somatic components. When the spell is cast, you gain regeneration 1 for a number of rounds equal to the original level of the spell. This regeneration can't regrow lost body parts or reattach severed limbs. Fire or acid damage suppresses this regeneration for 1 round, which counts against the total duration of the regeneration effect. A yai-mimic spell uses up a spell slot 3 levels higher than the spell's actual level."
+  }
 }

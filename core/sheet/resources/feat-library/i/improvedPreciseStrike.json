@@ -1,0 +1,62 @@
+{
+  "id": "improvedPreciseStrike",
+  "name": "Migliorato lo sciopero preciso",
+  "description": "Il tuo preciso tempismo e il tuo lavoro di squadra ti permettono di colpire un nemico dove fa male.\n\nOgni volta che infliggi danni aggiuntivi con Precise Strike, infliggi anche 1 punto di danno da sanguinamento. Questo danno da sanguinamento non si accumula con se stesso.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Colpo Preciso",
+      "feat": {
+        "id": "preciseStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Precise Strike",
+    "summary": "Il tuo preciso tempismo e il tuo lavoro di squadra ti permettono di colpire un nemico dove fa male.",
+    "sourceSummary": "Your precise timing and smooth teamwork allow you to strike a foe where it hurts.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Colpo Preciso",
+            "sourceText": "Precise Strike",
+            "featId": "preciseStrike"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che infliggi danni aggiuntivi con Precise Strike, infliggi anche 1 punto di danno da sanguinamento. Questo danno da sanguinamento non si accumula con se stesso.",
+    "sourceDescription": "Whenever you deal additional damage with Precise Strike, you also deal 1 point of bleed damage. This bleed damage does not stack with itself."
+  }
+}

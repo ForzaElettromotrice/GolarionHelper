@@ -68,5 +68,93 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Oltrepassare Migliorato; Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Brute Assault",
+    "summary": "Con la forza bruta, puoi sventolare e paralizzare gli avversari calpestandoli.",
+    "sourceSummary": "With brute force, you can bowl over and cripple opponents by treading on them.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 23, Int 13, ",
+            "sourceText": "Str 23, Int 13, "
+          },
+          {
+            "text": "Calcio del Bruto",
+            "sourceText": "Brute Stomp",
+            "featId": "bruteStomp"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile del Bruto",
+            "sourceText": "Brute Style",
+            "featId": "bruteStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Oltrepassare Migliorato",
+            "sourceText": "Improved Overrun",
+            "featId": "improvedOverrun"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mossa Infame",
+            "sourceText": "Vicious Stomp",
+            "featId": "viciousStomp"
+          },
+          {
+            "text": ", bonus di attacco base +10.",
+            "sourceText": ", base attack bonus +10."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Brute Style, quando si esegue con successo una manovra di combattimento in overrun o in trip contro un avversario che causa che l'avversario a cadere incline, il tuo avversario prende 1d6 punti di danni di forza, e la sua velocità di base è dimezzata fino a quando il danno di forza è guarito. Un successo di risparmio di forza (CD = 10 + il bonus di attacco base) riduce il danno di resistenza a 1 punto e nega la riduzione della velocità di movimento.",
+    "sourceDescription": "While using Brute Style, when you successfully perform an overrun or trip combat maneuver against an opponent that causes that opponent to fall prone, your opponent takes 1d6 points of Strength damage, and its base speed is halved until the Strength damage is healed. A successful Fortitude save (DC = 10 + your base attack bonus) reduces the Strength damage to 1 point and negates the movement speed reduction."
+  }
 }

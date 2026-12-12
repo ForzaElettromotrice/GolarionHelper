@@ -1,0 +1,49 @@
+{
+  "id": "runMythic",
+  "name": "Correre (mitico)",
+  "description": "Si corre con velocità e resistenza preternaturali.\n\nDurante la corsa, si sposta sette volte la velocità normale se si indossa un'armatura media, leggera o assente e non si trasporta più di un carico medio, o sei volte la velocità se si indossa un'armatura pesante o si trasporta un carico pesante. Quando si effettua un salto dopo un avvio in esecuzione, si ottiene un bonus aggiuntivo pari al livello +4 sul controllo Acrobatics.\n\nPuoi correre normalmente per un numero di round pari al tuo punteggio Costituzione più il tuo livello, ma dopo devi riuscire ai controlli Costituzione per continuare a correre.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Correre",
+      "feat": {
+        "id": "run"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Run, Mythic",
+    "summary": "Si corre con velocità e resistenza preternaturali.",
+    "sourceSummary": "You run with preternatural speed and endurance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Correre",
+            "sourceText": "Run",
+            "featId": "run"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Durante la corsa, si sposta sette volte la velocità normale se si indossa un'armatura media, leggera o assente e non si trasporta più di un carico medio, o sei volte la velocità se si indossa un'armatura pesante o si trasporta un carico pesante. Quando si effettua un salto dopo un avvio in esecuzione, si ottiene un bonus aggiuntivo pari al livello +4 sulla prova di Acrobazia.\n\nPuoi correre normalmente per un numero di round pari al tuo punteggio Costituzione più il tuo livello, ma dopo devi riuscire alle prove di Costituzione per continuare a correre.",
+    "sourceDescription": "When running, you move seven times your normal speed if wearing medium, light, or no armor and carrying no more than a medium load, or six times your speed if wearing heavy armor or carrying a heavy load. When making a jump after a running start, you gain an additional bonus equal to your tier + 4 on your Acrobatics check.\n\nYou can run normally for a number of rounds equal to your Constitution score plus your tier, but after that you must succeed at Constitution checks to continue running."
+  }
+}

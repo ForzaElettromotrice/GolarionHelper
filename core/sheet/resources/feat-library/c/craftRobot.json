@@ -1,0 +1,64 @@
+{
+  "id": "craftRobot",
+  "name": "Robot artigianale",
+  "description": "Puoi costruire robot.\n\nÈ possibile creare robot, a condizione di avere accesso a un laboratorio di robotica e ai materiali necessari. Il prezzo di un robot è pari al suo CR × 20.000 gp, e il costo per creare uno è la metà di questa quantità. La creazione di un robot richiede 1 giorno per ogni 1.000 gp del suo prezzo. Alla fine del processo è necessario tentare un singolo controllo di abilità Craft (meccanico) per completare il robot. In mancanza di questo controllo significa che il robot non funziona e che i materiali e il tempo sono sprecati. Il CD per questo controllo di abilità è uguale a 20 + CR del robot (minimo 21). Un robot appena creato ha punti ferita medi per i suoi Dadi Vita.\n\nSpeciale:\n\nUn laboratorio di robotica è necessario per creare robot e utilizza 200 cariche ogni giorno che è in funzione.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Artigianato armi e armature tecnologiche, Articolo tecnologico artigianale, Tecnologo, Artigianato (meccanico) 9 gradi, Conoscenza (ingegneria) 9 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Craft Robot",
+    "summary": "Puoi costruire robot.",
+    "sourceSummary": "You can build robots.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Artigianato armi e armature tecnologiche",
+            "sourceText": "Craft Technological Arms and Armor",
+            "featId": "craftTechnologicalArmsAndArmor"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Articolo tecnologico artigianale",
+            "sourceText": "Craft Technological Item",
+            "featId": "craftTechnologicalItem"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tecnologo",
+            "sourceText": "Technologist",
+            "featId": "technologist"
+          },
+          {
+            "text": ", Artigianato (meccanico) 9 gradi, Conoscenza (ingegneria) 9 gradi.",
+            "sourceText": ", Craft (mechanical) 9 ranks, Knowledge (engineering) 9 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile creare robot, a condizione di avere accesso a un laboratorio di robotica e ai materiali necessari. Il prezzo di un robot è pari al suo CR × 20.000 gp, e il costo per creare uno è la metà di questa quantità. La creazione di un robot richiede 1 giorno per ogni 1.000 gp del suo prezzo. Alla fine del processo è necessario tentare una singola prova di abilità Craft (meccanico) per completare il robot. In mancanza di questo controllo significa che il robot non funziona e che i materiali e il tempo sono sprecati. La CD per questa prova di abilità è uguale a 20 + CR del robot (minimo 21). Un robot appena creato ha punti ferita medi per i suoi Dadi Vita.\n\nSpeciale:\n\nUn laboratorio di robotica è necessario per creare robot e utilizza 200 cariche ogni giorno che è in funzione.",
+    "sourceDescription": "You can create robots, provided you have access to a robotics lab and the necessary materials. A robot's price is equal to its CR × 20,000 gp, and the cost to create one is half this amount. Creating a robot takes 1 day for every 1,000 gp of its price. At the end of the process you must attempt a single Craft (mechanical) skill check to finish the robot. Failing this check means that the robot doesn't function and the materials and time are wasted. The DC for this skill check is equal to 20 + the robot's CR (minimum 21). A newly created robot has average hit points for its Hit Dice.\n\nSpecial:\n\nA robotics lab is required to craft robots and uses 200 charges each day it is in operation."
+  }
+}

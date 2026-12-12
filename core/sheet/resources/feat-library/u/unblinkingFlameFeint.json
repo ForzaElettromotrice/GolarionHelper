@@ -24,5 +24,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Int 13, Sag 13, Maestria in Combattimento, Stile Perfetto, BAB +9 o Monaco di 9º livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Unblinking Flame Feint",
+    "summary": "Ti muovi in modo rapido e imprevedibile come una fiamma tremolante.",
+    "sourceSummary": "You move as swiftly and unpredictably as a flickering flame.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13; Sag 13; ",
+            "sourceText": "Int 13; Wis 13; "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Stile Perfetto",
+            "sourceText": "Perfect Style",
+            "featId": "perfectStyle"
+          },
+          {
+            "text": "; Bonus base attacco +9 o livello monaco 9.",
+            "sourceText": "; base attack bonus +9 or monk level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Perfect Style, puoi usare il modificatore Wisdom al posto del modificatore Charisma quando provi a fingere le prove di Raggirare. Puoi spendere 1 ki point come azione veloce per ottenere i benefici di Improved Feint per 1 round.",
+    "sourceDescription": "While using Perfect Style, you can use your Wisdom modifier in place of your Charisma modifier when attempting Bluff checks to feint. You can spend 1 ki point as a swift action to gain the benefits of Improved Feint for 1 round."
+  }
 }

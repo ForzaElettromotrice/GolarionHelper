@@ -1,0 +1,61 @@
+{
+  "id": "rubbleSkirmisher",
+  "name": "Scimmiatrice di ciottoli",
+  "description": "Si utilizza terreno difficile a vostro vantaggio quando si eseguono manovre di combattimento.\n\nQuando ti trovi in un quadrato che ha un terreno naturale difficile (busher, macerie, sottobosco e così via), ottieni un bonus di circostanza +2 sui controlli di manovra di combattimento e sulla tua CMD.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Passo Leggero",
+      "feat": {
+        "id": "nimbleMoves"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +2",
+      "expression": "@bab >= 2"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Rubble Skirmisher",
+    "summary": "Si utilizza terreno difficile a vostro vantaggio quando si eseguono manovre di combattimento.",
+    "sourceSummary": "You use difficult terrain to your advantage when performing combat maneuvers.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Passo Leggero",
+            "sourceText": "Nimble Moves",
+            "featId": "nimbleMoves"
+          },
+          {
+            "text": ", bonus di attacco base +2.",
+            "sourceText": ", base attack bonus +2."
+          }
+        ]
+      }
+    ],
+    "description": "Quando ti trovi in un quadrato che ha un terreno naturale difficile (busher, macerie, sottobosco e così via), ottieni un bonus di circostanza +2 sulle prove di manovra in combattimento e sulla tua DMC.",
+    "sourceDescription": "When you are in a square that has naturally occurring difficult terrain (bushes, rubble, undergrowth, and so forth), you gain a +2 circumstance bonus on combat maneuver checks and to your CMD."
+  }
+}

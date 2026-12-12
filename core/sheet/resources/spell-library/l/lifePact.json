@@ -51,5 +51,66 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: 1 creatura vivente consenziente/livello, due delle quali non possono trovarsi a più di 9 metri l'una dall'altra. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Life Pact",
+    "description": "Legate le forze vitali degli obiettivi in un patto mistico. Se un bersaglio viene ridotto a meno di 0 punti ferita, tale bersaglio innesca automaticamente il potere del patto. Il bersaglio scatenante drena 1 punto ferita da tutti gli altri bersagli che hanno almeno 1 punto ferita e sono entro 9 m dal bersaglio innescante; questi punti ferita vengono applicati al bersaglio innescante come guarigione magica. Questa guarigione può impedire alla creatura scatenante di morire, se l'attacco causerebbe che il bersaglio abbia una quantità di punti ferita negativi pari al suo punteggio di Costituzione. Questa guarigione non può sollevare la creatura scatenante al di sopra di 1 punto ferita; eventuali punti ferita in eccesso drenati da altri bersagli vengono sprecati.\n\nIl patto può essere attivato una volta per round. Non è innescato da effetti di morte o effetti che non infliggono danni al punto di attacco.",
+    "sourceDescription": "You bind the life forces of the targets into a mystical pact. If any target is reduced to fewer than 0 hit points, that target automatically triggers the power of the pact. The triggering target drains 1 hit point from all other targets who have at least 1 hit point and are within 30 feet of the triggering target; these hit points are applied to the triggering target as magical healing. This healing can prevent the triggering creature from dying, if the attack would cause the target's to have an amount of negative hit points equal to its Constitution score. This healing cannot raise the triggering creature above 1 hit point; any excess hit points drained from other targets are wasted.\n\nThe pact can be triggered once per round. It's not triggered by death effects or effects that do not deal hit point damage.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Necromanzia",
+        "sourceDescription": "Necromancy"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 2, Chierico 2, Fattucchiere 2, Mago 2, Oracolo 2, Parapsichico 2, Sacerdote Guerriero 2, Sciamano 2, Spiritista 2, Stregone 2",
+        "sourceDescription": "Arcanist 2, Cleric 2, Oracle 2, Psychic 2, Shaman 2, Sorcerer 2, Spiritualist 2, Warpriest 2, Witch 2, Wizard 2"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, M/FD (una goccia di sangue da ogni bersaglio)",
+        "sourceDescription": "V, S, M/DF (a drop of blood from each target)"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersagli",
+        "sourceName": "Targets",
+        "description": "1 creatura vivente consenziente/livello, due delle quali non possono trovarsi a più di 9 metri l'una dall'altra",
+        "sourceDescription": "one willing living creature/level, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "1 minuto/livello",
+        "sourceDescription": "1 minute/level"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (innocuo)",
+        "sourceDescription": "Will negates (harmless)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì",
+        "sourceDescription": "yes"
+      }
+    ]
+  }
 }

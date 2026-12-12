@@ -26,5 +26,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Abilità Focalizzata (Furtività); Prerequisito da verificare manualmente: Furtività 6 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Hellcat Stealth",
+    "summary": "Sei difficile da vedere nella luce.",
+    "sourceSummary": "You are difficult to see in the light.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Abilità Focalizzata",
+            "sourceText": "Skill Focus",
+            "featId": "skillFocus"
+          },
+          {
+            "text": " (Stealth), Stealth 6 gradi.",
+            "sourceText": " (Stealth), Stealth 6 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Si possono fare prove di Furtività in luce normale o brillante anche se osservati, ma con una penalità di -10.\n\nNormale:\n\nNon è possibile effettuare prove di Furtività mentre osservato.",
+    "sourceDescription": "You may make Stealth checks in normal or bright light even when observed, but at a -10 penalty.\n\nNormal:\n\nYou cannot make Stealth checks while observed."
+  }
 }

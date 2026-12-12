@@ -36,5 +36,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Artigianato (alchimia) 12 gradi; Prerequisito da verificare manualmente: Stregone di 3° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Create Sanguine Elixir",
+    "summary": "Puoi condensare una frazione del potere della tua stirpe in un potente elisir.",
+    "sourceSummary": "You can condense a fraction of your bloodline's power into a powerful elixir.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 15, ",
+            "sourceText": "Cha 15, "
+          },
+          {
+            "text": "Mescere Pozioni",
+            "sourceText": "Brew Potion",
+            "featId": "brewPotion"
+          },
+          {
+            "text": ", Artigianato (alchimia) 12 ranghi, livello stregone 3°.",
+            "sourceText": ", Craft (alchemy) 12 ranks, sorcerer level 3rd."
+          }
+        ]
+      }
+    ],
+    "description": "Una volta al giorno, quando si libera la mente per recuperare slot magia, è possibile creare un elisir di sangue. Quando lo fai, scegli uno dei tuoi poteri di stirpe. Trasferisci quel potere in una piccola pozione che qualsiasi creatura può bere per ottenere temporaneamente il beneficio del tuo potere di stirpe. La creazione di un elisir di sanguine richiede 1 ora e richiede oli e distillati speciali del valore di 100 gp, e quando si crea l'elisir di sanguine, si perde l'accesso al potere della stirpe fino alla prossima volta che si svuota la mente per recuperare gli slot degli incantesimi.\n\nQuando una creatura beve un elisir di sangue, può attivare il potere della stirpe in qualsiasi momento prima della fine del suo turno successivo, come se avesse accesso a quel potere della stirpe. Una creatura che beve l'elisir non può ottenere il beneficio se il suo livello del personaggio non è uguale o superiore al livello minimo del potere della stirpe. Qualsiasi effetto dipendente dal livello usa il livello del personaggio della creatura che beve l'elisir di sangue, o il livello dello stregone, a seconda di quale sia inferiore. Bere un elisir di sanguine è come bere una pozione. Un elisir di sangue è trattato come un oggetto magico con il tuo livello di incantatore.\n\nGli elisir di sanguine sono estremamente instabili. Perdono la loro potenza 1 giorno dopo la loro creazione.",
+    "sourceDescription": "Once per day, when you clear your mind to regain spell slots, you can create a sanguine elixir. When you do, pick one of your bloodline powers. You transfer that power into a small potion that any creature can drink to temporarily gain the benefit of your bloodline power. Creating a sanguine elixir takes 1 hour, and requires special oils and distillates worth 100 gp, and when you make the sanguine elixir, you lose access to the bloodline power until the next time you clear your mind to regain spell slots.\n\nWhen a creature drinks a sanguine elixir, it can activate the bloodline power anytime before the end of its next turn, as if it had access to that bloodline power. A creature that drinks the elixir cannot gain the benefit if its character level does not equal or exceed the minimum level of the bloodline power. Any level-dependent effects use the character level of the creature that drinks the sanguine elixir, or your sorcerer level, whichever is lower. Drinking a sanguine elixir is just like drinking a potion. A sanguine elixir is treated as a magic item with your caster level.\n\nSanguine elixirs are extremely unstable. They lose their potency 1 day after they are created."
+  }
 }

@@ -42,5 +42,53 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Botta di Scudo; Prerequisito da verificare manualmente: Competenza negli Scudi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shield Master",
+    "summary": "La tua padronanza dello scudo ti permette di combatterlo senza ostacoli.",
+    "sourceSummary": "Your mastery of the shield allows you to fight with it without hindrance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco con lo Scudo Migliorato",
+            "sourceText": "Improved Shield Bash",
+            "featId": "improvedShieldBash"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza negli Scudi",
+            "sourceText": "Shield Proficiency",
+            "featId": "shieldProficiency"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Botta di Scudo",
+            "sourceText": "Shield Slam",
+            "featId": "shieldSlam"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Non subisci alcuna penalità sui tiri per colpire fatti con uno scudo mentre stai brandendo un'altra arma. Aggiungi il bonus di potenziamento del tuo scudo agli attacchi e ai tiri per i danni fatti con lo scudo come se fosse un bonus di potenziamento dell'arma.",
+    "sourceDescription": "You do not suffer any penalties on attack rolls made with a shield while you are wielding another weapon. Add your shield's enhancement bonus to attacks and damage rolls made with the shield as if it was a weapon enhancement bonus."
+  }
 }

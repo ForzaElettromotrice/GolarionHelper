@@ -1,0 +1,77 @@
+{
+  "id": "indomitableMountainStyle",
+  "name": "Stile montano indomito",
+  "description": "Come una montagna aspra, sei invalicabile e inmovibile.\n\nFinché non si prende una mossa, si ottiene un bonus morale +4 per la vostra CMD e per la CD di Bluff controlli utilizzati per finti tentativi contro di voi. Inoltre, si è considerati una categoria di dimensioni più grandi allo scopo di calcolare la CMD quando le creature tentano controlli Acrobatics per muoversi attraverso gli spazi minacciati senza provocare attacchi di opportunità.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 13",
+      "expression": "@wis >= 13"
+    },
+    {
+      "description": "Riflessi in Combattimento",
+      "feat": {
+        "id": "combatReflexes"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Indomitable Mountain Style",
+    "summary": "Come una montagna aspra, sei invalicabile e inmovibile.",
+    "sourceSummary": "Like a rugged mountain, you are impassable and unmovable.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Finché non si prende una mossa, si ottiene un bonus morale +4 per la vostra DMC e per la CD di Raggirare controlli utilizzati per finti tentativi contro di voi. Inoltre, si è considerati una categoria di dimensioni più grandi allo scopo di calcolare la DMC quando le creature tentano prove di Acrobazia per muoversi attraverso gli spazi minacciati senza provocare attacchi di opportunità.",
+    "sourceDescription": "As long as you do not take a move action, you gain a +4 morale bonus to your CMD and to the DC of Bluff checks used for feint attempts against you. Additionally, you are considered to be one size category larger for the purpose of calculating your CMD when creatures attempt Acrobatics checks to move through spaces you threaten without provoking attacks of opportunity."
+  }
+}

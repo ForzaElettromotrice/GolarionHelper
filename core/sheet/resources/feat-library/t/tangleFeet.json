@@ -23,5 +23,61 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Mobilità, Schivare, Sgattaiolare, Goblin, Taglia Piccola o inferiore Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tangle Feet",
+    "summary": "Le creature che attraversano il tuo cammino si trovano a inciampare sui loro piedi.",
+    "sourceSummary": "Creatures who cross your path find themselves tripping over their own feet.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sgattaiolare",
+            "sourceText": "Underfoot",
+            "featId": "underfoot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "goblin",
+            "sourceText": "goblin"
+          },
+          {
+            "text": ", Piccole dimensioni o più piccole.",
+            "sourceText": ", Small size or smaller."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua con successo una prova di Acrobazia per evitare di provocare un attacco di opportunità da un avversario più grande quando ci si sposta attraverso la sua area minacciata o il suo spazio, è possibile far perdere l'equilibrio a quell'avversario fino alla fine del suo turno successivo come azione gratuita. Mentre l'equilibrio di quella creatura viene perso, se tenta di muoversi, deve effettuare una prova di Acrobazia CD 15 riuscito o cadere incline, sprecando l'azione di movimento. Puoi colpire solo una creatura con questo effetto ogni round.",
+    "sourceDescription": "When you successfully make an Acrobatics check to avoid provoking an attack of opportunity from a larger opponent when you move through its threatened area or its space, you can make that opponent lose its balance until the end of its next turn as a free action. While that creature's balance is lost, if it attempts to move, it must make a successful DC 15 Acrobatics check or fall prone, wasting the move action. You can only affect one creature with this effect each round."
+  }
 }

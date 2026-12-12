@@ -1,0 +1,91 @@
+{
+  "id": "directedDisarm",
+  "name": "Disarmo diretto",
+  "description": "Un'arma che tirate fuori dalla morsa di un nemico vola verso un altro nemico.\n\nOgni volta che si utilizza con successo una manovra di combattimento per disarmare un avversario, l'arma disarmata atterra fino a 15 piedi di distanza dal suo possessore, nella direzione che si sceglie. In alternativa, puoi effettuare un attacco a distanza come azione immediata con l'arma disarmata contro un altro avversario, purché l'arma disarmata sia un'arma leggera o con una sola mano. Se l'arma non è un'arma lanciata, si prende una penalità -4 sul tiro per colpire. Si prende una penalità -4 sul tuo tiro attacco se non si dispone di una mano libera.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Disarmare Superiore",
+      "feat": {
+        "id": "greaterDisarm"
+      }
+    },
+    {
+      "description": "Disarmare Migliorato",
+      "feat": {
+        "id": "improvedDisarm"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +11",
+      "expression": "@bab >= 11"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Directed Disarm",
+    "summary": "Un'arma che tirate fuori dalla morsa di un nemico vola verso un altro nemico.",
+    "sourceSummary": "A weapon you pull from one enemy's grip flies toward another enemy.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Superiore",
+            "sourceText": "Greater Disarm",
+            "featId": "greaterDisarm"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si utilizza con successo una manovra di combattimento per disarmare un avversario, l'arma disarmata atterra fino a 15 piedi di distanza dal suo possessore, nella direzione che si sceglie. In alternativa, puoi effettuare un attacco a distanza come azione immediata con l'arma disarmata contro un altro avversario, purché l'arma disarmata sia un'arma leggera o con una sola mano. Se l'arma non è un'arma lanciata, si prende una penalità -4 sul tiro per colpire. Si prende una penalità -4 sul tuo tiro attacco se non si dispone di una mano libera.",
+    "sourceDescription": "Whenever you successfully use a combat maneuver to disarm an opponent, the disarmed weapon lands up to 15 feet away from its wielder, in the direction you choose. Alternatively, you can make a ranged attack as an immediate action with the disarmed weapon against another opponent, as long as the disarmed weapon is a light or one-handed weapon. If the weapon is not a thrown weapon, you take a -4 penalty on the attack roll. You take a -4 penalty on your attack roll if you do not have a free hand."
+  }
+}

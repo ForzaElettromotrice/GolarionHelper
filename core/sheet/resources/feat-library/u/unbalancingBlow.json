@@ -1,0 +1,65 @@
+{
+  "id": "unbalancingBlow",
+  "name": "Sbilanciamento colpo",
+  "description": "Con un colpo forte, si butta il nemico fuori equilibrio.\n\nQuando si utilizza questo talento, oltre a danneggiare normalmente, si forza un nemico danneggiato dal vostro attacco disarmato per tentare un tiro di salvataggio Reflex (CD = 10 + metà del livello del carattere + il vostro modifier di Saggezza). Una creatura che fallisce questo tiro salvezza è a piedi piatti, e se è più grande di medie dimensioni, perde qualsiasi modificatore di dimensioni speciali per la sua CMD contro effetti o manovre di combattimento che lo sposterebbero fino al suo turno successivo. Viene anche eliminato da qualsiasi posizione associata a un'impresa di stile. Devi dichiarare che stai usando questo talento prima di lanciare il tuo attacco; se il tuo tiro d'attacco fallisce, il bersaglio non è influenzato e il tuo tentativo è sprecato. Puoi provare a usare Sbilanciamento del colpo una volta al giorno per ogni 4 livelli di carattere che hai, ma non più di una volta per round. Le creature immuni all’inciampamento sono immuni a questo effetto.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Saggezza 13",
+      "expression": "@wis >= 13"
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +4",
+      "expression": "@bab >= 4"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Unbalancing Blow",
+    "summary": "Con un colpo forte, si butta il nemico fuori equilibrio.",
+    "sourceSummary": "With a forceful strike, you throw your foe off-balance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, Sag 13, ",
+            "sourceText": "Dex 13, Wis 13, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza questo talento, oltre a danneggiare normalmente, si forza un nemico danneggiato dal vostro attacco disarmato per tentare un tiro salvezza sui Riflessi (CD = 10 + metà del livello del personaggio + il vostro modifier di Saggezza). Una creatura che fallisce questo tiro salvezza è a piedi piatti, e se è più grande di medie dimensioni, perde qualsiasi modificatore di dimensioni speciali per la sua DMC contro effetti o manovre di combattimento che lo sposterebbero fino al suo turno successivo. Viene anche eliminato da qualsiasi posizione associata a un'impresa di stile. Devi dichiarare che stai usando questo talento prima di lanciare il tuo attacco; se il tuo tiro per colpire fallisce, il bersaglio non è influenzato e il tuo tentativo è sprecato. Puoi provare a usare Sbilanciamento del colpo una volta al giorno per ogni 4 livelli del personaggio che hai, ma non più di una volta per round. Le creature immuni all’inciampamento sono immuni a questo effetto.",
+    "sourceDescription": "When using this feat, in addition to dealing damage normally, you force a foe damaged by your unarmed attack to attempt a Reflex saving throw (DC = 10 + half your character level + your Wisdom modifier). A creature that fails this saving throw is flat-footed, and if it is larger than Medium size, it loses any special size modifier to its CMD against effects or combat maneuvers that would move it until its next turn. It is also knocked out of any stance associated with a style feat. You must declare that you are using this feat before you make your attack roll; if your attack roll fails, the target is unaffected and your attempt is wasted. You can attempt to use Unbalancing Blow once per day for every 4 character levels you have, but no more than once per round. Creatures immune to tripping are immune to this effect."
+  }
+}

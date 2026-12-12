@@ -24,5 +24,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Costituzione 13, Saggezza 15, Colpo Senz'Armi Migliorato, Pugno Elementale, Bonus di Attacco Base +9 o Monaco di 5° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Djinni Style",
+    "summary": "Le tue mani in un'aura di fulmini, ti muovi come il vento.",
+    "sourceSummary": "Your hands sheathed in an auras of lightning, you move like the wind.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, Sag 15, ",
+            "sourceText": "Con 13, Wis 15, "
+          },
+          {
+            "text": "Pugno Elementale",
+            "sourceText": "Elemental Fist",
+            "featId": "elementalFist"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +9 o livello monaco 5°.",
+            "sourceText": ", base attack bonus +9 or monk level 5th."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un ulteriore tentativo di pugno elementare al giorno. Mentre sei in questo stile devi usare il Pugno Elementale per infliggere danni all'elettricità e ottieni un bonus sui tiri per i danni all'elettricità pari al tuo bonus Saggezza. Inoltre, mentre si utilizza questo stile e si hanno i tentativi di pugno elementare rimanenti, si ottiene anche un bonus di schivare +2 alla Classe Armatura contro gli attacchi di opportunità. Una condizione che ti fa perdere il tuo bonus Destrezza ad CA ti fa anche perdere questo bonus schivata.",
+    "sourceDescription": "You gain one additional Elemental Fist attempt per day. While you are in this style you must use Elemental Fist to deal electricity damage and you gain a bonus on electricity damage rolls equal to your Wisdom bonus. Further, while you are using this style and have remaining Elemental Fist attempts, you also gain a +2 dodge bonus to Armor Class against attacks of opportunity. A condition that makes you lose your Dexterity bonus to AC also makes you lose this dodge bonus."
+  }
 }

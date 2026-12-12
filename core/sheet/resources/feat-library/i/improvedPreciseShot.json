@@ -35,5 +35,39 @@
       "message": "Applicare manualmente le regole di Tiro Preciso Migliorato: https://golarion.altervista.org/wiki/Talenti/Tiro_Preciso_Migliorato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Precise Shot",
+    "summary": "I tuoi attacchi a distanza ignorano tutto tranne l'occultamento e la copertura totale.",
+    "sourceSummary": "Your ranged attacks ignore anything but total concealment and cover.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 19, ",
+            "sourceText": "Dex 19, "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "I tuoi attacchi a distanza ignorano il bonus CA concesso ai bersagli da qualcosa di meno della copertura totale e la possibilità mancata concessa ai bersagli da qualcosa di meno dell'occultamento totale. La copertura totale e l'occultamento totale forniscono i loro normali benefici contro i tuoi attacchi a distanza.\n\nNormale:\n\nVedere le normali regole sugli effetti della copertura e del nascondimento in combattimento.",
+    "sourceDescription": "Your ranged attacks ignore the AC bonus granted to targets by anything less than total cover, and the miss chance granted to targets by anything less than total concealment. Total cover and total concealment provide their normal benefits against your ranged attacks.\n\nNormal:\n\nSee the normal rules on the effects of cover and concealment in Combat."
+  }
 }

@@ -31,5 +31,44 @@
       "message": "Applicare manualmente le regole di Prestante: https://golarion.altervista.org/wiki/Talenti/Prestante. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stalwart",
+    "summary": "Adottate una posizione difensiva che vi permette di assorbire e reindirizzare i colpi.",
+    "sourceSummary": "You adopt a defensive stance that allows you to absorb and redirect hits.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Duro a Morire",
+            "sourceText": "Diehard",
+            "featId": "diehard"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Resistenza Fisica",
+            "sourceText": "Endurance",
+            "featId": "endurance"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo dell'azione di difesa totale, combattendo in difesa o Combat Expertise, puoi rinunciare al bonus schivata in CA che normalmente guadagneresti per guadagnare invece un importo equivalente di RD, fino ad un massimo di RD 5 / -, fino all'inizio del tuo prossimo turno. Questa riduzione del danno si accumula con RD si guadagna da privilegi di classe, come il barbaro, ma non con RD da qualsiasi altra fonte. Se ti viene negato il bonus Destrezza a CA, ti viene anche negato questo RD.",
+    "sourceDescription": "While using the total defense action, fighting defensively action, or Combat Expertise, you can forgo the dodge bonus to AC you would normally gain to instead gain an equivalent amount of DR, to a maximum of DR 5/-, until the start of your next turn. This damage reduction stacks with DR you gain from class features, such as the barbarian's, but not with DR from any other source. If you are denied your Dexterity bonus to AC, you are also denied this DR."
+  }
 }

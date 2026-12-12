@@ -28,5 +28,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza nelle Armi (tipo di balestra scelto) o Competenza nelle Armi Esotiche (armi da fuoco). Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Rapid Reload",
+    "summary": "Scegli un tipo di balestra (mano, luce, pesante) o un singolo tipo di arma da fuoco con una mano o due mani che si sono abili con. Puoi ricaricare rapidamente un'arma del genere.",
+    "sourceSummary": "Choose a type of crossbow (hand, light, heavy) or a single type of one-handed or two-handed firearm that you are proficient with. You can reload such a weapon quickly.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Proficienza dell'arma (tipo di balestra scelto) o ",
+            "sourceText": "Weapon Proficiency (crossbow type chosen) or "
+          },
+          {
+            "text": "Competenza nelle Armi Esotiche",
+            "sourceText": "Exotic Weapon Proficiency",
+            "featId": "exoticWeaponProficiency"
+          },
+          {
+            "text": " (arma da fuoco).",
+            "sourceText": " (firearm)."
+          }
+        ]
+      }
+    ],
+    "description": "Il tempo necessario per ricaricare il tipo di arma scelto è ridotto a un'azione gratuita (per una mano o una balestra leggera), un'azione di movimento (per una balestra pesante o un'arma da fuoco con una mano) o un'azione standard (arma da fuoco a due mani). Ricaricare una balestra o un'arma da fuoco provoca ancora attacchi di opportunità.\n\nSe hai selezionato questo talento per una balestra a mano o una balestra leggera, puoi sparare quell'arma tante volte in un'azione di attacco completo quante potresti attaccare se stavi usando un arco.\n\nNormale:\n\nUn personaggio senza questo talento ha bisogno di un'azione di movimento per ricaricare una mano o una balestra leggera, un'azione standard per ricaricare un'arma da fuoco con una sola mano o un'azione a tutto tondo per caricare una balestra pesante o un'arma da fuoco a due mani.\n\nSpeciale:\n\nPuoi ottenere Ricarica Rapida più volte. Ogni volta che si prende l'impresa, si applica a un nuovo tipo di balestra o un nuovo tipo di arma da fuoco.",
+    "sourceDescription": "The time required for you to reload your chosen type of weapon is reduced to a free action (for a hand or light crossbow), a move action (for heavy crossbow or one-handed firearm), or a standard action (two-handed firearm). Reloading a crossbow or firearm still provokes attacks of opportunity.\n\nIf you have selected this feat for a hand crossbow or light crossbow, you may fire that weapon as many times in a full-attack action as you could attack if you were using a bow.\n\nNormal:\n\nA character without this feat needs a move action to reload a hand or light crossbow, a standard action to reload a one-handed firearm, or a full-round action to load a heavy crossbow or a two-handed firearm.\n\nSpecial:\n\nYou can gain Rapid Reload multiple times. Each time you take the feat, it applies to a new type of crossbow or a new type of firearm."
+  }
 }

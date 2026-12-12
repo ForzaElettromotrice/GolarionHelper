@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Privilegio di classe Uso dei Veleni; Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Artigianato (alchimia) 1 grado Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Adder Strike",
+    "summary": "È possibile applicare rapidamente veleno alle mani guantate, ai piedi protetti o ad altre parti del corpo protette, consegnando il veleno con i vostri attacchi disarmati.",
+    "sourceSummary": "You can quickly apply poison to gloved hands, protected feet, or other protected body parts, delivering the poison with your unarmed strikes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Funzione di classe di uso del veleno, Artigianato (alchimia) 1 rango, ",
+            "sourceText": "Poison use class feature, Craft (alchemy) 1 rank, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione veloce, è possibile applicare una dose di contatto o veleno da lesioni a due parti del corpo che si utilizza per attacchi disarmati. Devi comunque proteggerti dall'esposizione ai veleni da contatto che applichi in questo modo.\n\nNormale:\n\nApplicare veleno a un'arma o a un singolo pezzo di munizioni è un'azione standard.",
+    "sourceDescription": "As a swift action, you can apply one dose of contact or injury poison to two body parts that you use for unarmed strikes. You must still protect yourself against exposure to contact poisons you apply in this way.\n\nNormal:\n\nApplying poison to a weapon or single piece of ammunition is a standard action."
+  }
 }

@@ -1,0 +1,64 @@
+{
+  "id": "tracerFire",
+  "name": "Fuoco tracciante",
+  "description": "Evidenziate il percorso del vostro proiettile con la luce, permettendo ai vostri alleati di individuare meglio il bersaglio.\n\nCome azione standard, puoi effettuare un singolo attacco a distanza al tuo bonus di attacco base più alto con un'arma da lancio illuminata o un pezzo di munizioni, come uno shuriken fiammeggiante o una freccia intrisa di un magico effetto di luce. Se l'attacco colpisce il bersaglio, gli attacchi contro lo stesso bersaglio ottengono un bonus di circostanza +2 per 1 round, purché tali attacchi abbiano origine in zone di scarsa luminosità o più scure. Il bersaglio conta come essere in luce intensa fino a quando il proiettile viene rimosso o spento. La rimozione del proiettile è un'azione di movimento che provoca un attacco di opportunità.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tiro Ravvicinato",
+      "feat": {
+        "id": "pointBlankShot"
+      }
+    },
+    {
+      "description": "Tiro Preciso",
+      "feat": {
+        "id": "preciseShot"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Tracer Fire",
+    "summary": "Evidenziate il percorso del vostro proiettile con la luce, permettendo ai vostri alleati di individuare meglio il bersaglio.",
+    "sourceSummary": "You highlight the path of your projectile with light, allowing your allies to better spot the target.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi effettuare un singolo attacco a distanza al tuo bonus di attacco base più alto con un'arma da lancio illuminata o un pezzo di munizioni, come uno shuriken fiammeggiante o una freccia intrisa di un magico effetto di luce. Se l'attacco colpisce il bersaglio, gli attacchi contro lo stesso bersaglio ottengono un bonus di circostanza +2 per 1 round, purché tali attacchi abbiano origine in zone di scarsa luminosità o più scure. Il bersaglio conta come essere in luce intensa fino a quando il proiettile viene rimosso o spento. La rimozione del proiettile è un'azione di movimento che provoca un attacco di opportunità.",
+    "sourceDescription": "As a standard action, you can make a single ranged attack at your highest base attack bonus with an illuminated throwing weapon or piece of ammunition, such as a flaming shuriken or an arrow imbued with a magical light effect. If the attack hits its target, attacks against the same target gain a +2 circumstance bonus for 1 round, so long as those attacks originate in dim light or darker areas. The target counts as being in bright light until the projectile is removed or extinguished. Removing the projectile is a move action that provokes an attack of opportunity."
+  }
+}

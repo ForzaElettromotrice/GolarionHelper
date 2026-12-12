@@ -1,0 +1,106 @@
+{
+  "id": "improvedSpringAttack",
+  "name": "Attacco di primavera migliorato",
+  "description": "Si sfreccia attraverso la stampa della battaglia come una brezza, attaccando i nemici mentre si passa.\n\nQuando si utilizza Spring Attack, è possibile selezionare due bersagli da attaccare durante il movimento invece di uno. Il secondo attacco fatto in questo modo è fatto al tuo bonus di attacco base completo -5. Tutte le restrizioni di Spring Attack si applicano a entrambi i bersagli e il tuo movimento non provoca attacchi di opportunità da entrambi i bersagli. Non puoi colpire la stessa creatura due volte.\n\nSpeciale:\n\nUn monaco di almeno 14° livello può selezionare questo talento come un’impresa bonus, ma solo se ha un attacco di primavera.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 15",
+      "expression": "@dex >= 15"
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    },
+    {
+      "description": "Passo Leggero",
+      "feat": {
+        "id": "nimbleMoves"
+      }
+    },
+    {
+      "description": "Attacco Rapido",
+      "feat": {
+        "id": "springAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +9",
+      "expression": "@bab >= 9"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Spring Attack",
+    "summary": "Si sfreccia attraverso la stampa della battaglia come una brezza, attaccando i nemici mentre si passa.",
+    "sourceSummary": "You dart through the press of battle like a breeze, assaulting foes as you pass.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Passo Leggero",
+            "sourceText": "Nimble Moves",
+            "featId": "nimbleMoves"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Rapido",
+            "sourceText": "Spring Attack",
+            "featId": "springAttack"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Spring Attack, è possibile selezionare due bersagli da attaccare durante il movimento invece di uno. Il secondo attacco fatto in questo modo è fatto al tuo bonus di attacco base completo -5. Tutte le restrizioni di Spring Attack si applicano a entrambi i bersagli e il tuo movimento non provoca attacchi di opportunità da entrambi i bersagli. Non puoi colpire la stessa creatura due volte.\n\nSpeciale:\n\nUn monaco di almeno 14° livello può selezionare questo talento come un’impresa bonus, ma solo se ha un attacco di primavera.",
+    "sourceDescription": "When you use Spring Attack, you can select two targets to attack during your movement instead of one. The second attack made this way is made at your full base attack bonus - 5. All restrictions of Spring Attack apply to both targets, and your movement does not provoke attacks of opportunity from either target. You can't target the same creature twice.\n\nSpecial:\n\nA monk of at least 14th level can select this feat as a monk bonus feat, but only if he has Spring Attack."
+  }
+}

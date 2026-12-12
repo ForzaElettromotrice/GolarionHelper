@@ -24,5 +24,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Lottare Migliorato; Bonus di Attacco Base +6, privilegio di classe Raffica dell'Attaccabrighe o Raffica di Colpi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Grabbing Style",
+    "summary": "Sei abile nella presa con una sola mano.",
+    "sourceSummary": "You are adept at the one-handed grab.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": "; bonus di attacco base +6, la funzione classe di raffica di rissa, o la raffica di colpi.",
+            "sourceText": "; base attack bonus +6, brawler's flurry class feature, or flurry of blows class feature."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza questo stile, non si prende una penalità -4 sulle prove di manovra in combattimento per affrontare un nemico con una sola mano. Inoltre, non si perde il bonus Destrezza a CA mentre si blocca un avversario.\n\nNormale:\n\nSenza due mani libere, si prende una penalità -4 sul tiro di manovra di combattimento per affrontare un nemico. Mentre si attacca un nemico, si perde il bonus Destrezza a CA.",
+    "sourceDescription": "When you use this style, you do not take a -4 penalty on combat maneuver checks to grapple a foe with only one hand. Additionally, you do not lose your Dexterity bonus to AC while pinning an opponent.\n\nNormal:\n\nWithout two hands free, you take a -4 penalty on the combat maneuver roll to grapple a foe. While pinning a foe, you lose your Dexterity bonus to AC."
+  }
 }

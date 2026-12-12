@@ -1,0 +1,55 @@
+{
+  "id": "controlledPatterns",
+  "name": "Modelli controllati",
+  "description": "È possibile modificare i vostri incantesimi modello per ridurre la loro possibilità di colpire determinati obiettivi.\n\nQuando si lancia un incantesimo dalla sottoscuola modello, come azione libera, è possibile scegliere un tipo di creatura specifico o sottotipo per schermare dagli effetti completi dell'incantesimo. Le creature del tipo o sottotipo selezionato che sono interessate dall'incantesimo riducono la CD salva dell'incantesimo di 4. All'11° livello e ogni 4 livelli successivi, è possibile specificare un tipo di creatura o sottotipo aggiuntivo da proteggere (fino a quattro tipi protetti al 19° livello). Se una creatura ha più sottotipi che hai specificato durante il lancio dell'incantesimo, la riduzione delle stack CD di salvataggio dell'incantesimo per ogni tipo o sottotipo specificato. Ad esempio, se si specifica il tipo di creatura esterna e i sottotipi demone e male, la CD del vostro incantesimo modello sarebbe 12 inferiore per gli estranei con il demone e i sottotipi malefici.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Messaggio modello, Incantesimi Focalizzati (illusione), livello di incantatore 7°. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Controlled Patterns",
+    "summary": "È possibile modificare i vostri incantesimi modello per ridurre la loro possibilità di colpire determinati obiettivi.",
+    "sourceSummary": "You can modify your pattern spells to reduce their chance of affecting certain targets.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Messaggio modello",
+            "sourceText": "Pattern Message",
+            "featId": "patternMessage"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (illusione), livello di incantatore 7°.",
+            "sourceText": " (illusion), caster level 7th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si lancia un incantesimo dalla sottoscuola modello, come azione gratuita, è possibile scegliere un tipo di creatura specifico o sottotipo per schermare dagli effetti completi dell'incantesimo. Le creature del tipo o sottotipo selezionato che sono interessate dall'incantesimo riducono la CD salva dell'incantesimo di 4. All'11° livello e ogni 4 livelli successivi, è possibile specificare un tipo di creatura o sottotipo aggiuntivo da proteggere (fino a quattro tipi protetti al 19° livello). Se una creatura ha più sottotipi che hai specificato durante il lancio dell'incantesimo, la riduzione delle stack CD di salvataggio dell'incantesimo per ogni tipo o sottotipo specificato. Ad esempio, se si specifica il tipo di creatura esterna e i sottotipi demone e male, la CD del vostro incantesimo modello sarebbe 12 inferiore per gli estranei con il demone e i sottotipi malefici.",
+    "sourceDescription": "When you cast a spell from the pattern subschool, as a free action, you can choose a specific creature type or subtype to shield from the spell's full effects. Creatures of the selected type or subtype that are affected by the spell reduce the save DC of the spell by 4. At 11th level and every 4 levels thereafter, you can specify an additional creature type or subtype to protect (up to four protected types at 19th level). If a creature has multiple subtypes that you specified when casting your spell, the reduction in the spell's save DC stacks for each specified type or subtype. For example, if you specified the outsider creature type and the demon and evil subtypes, then your pattern spell's DC would be 12 lower for outsiders with the demon and evil subtypes."
+  }
+}

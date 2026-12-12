@@ -49,5 +49,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Surprise Follow-Through",
+    "summary": "Segui un attacco con una serie sorprendente di colpi spazzati.",
+    "sourceSummary": "You follow up an attack with a surprising series of sweeping blows.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Incalzare",
+            "sourceText": "Cleave",
+            "featId": "cleave"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Incalzare Potenziato",
+            "sourceText": "Great Cleave",
+            "featId": "greatCleave"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Incalzare Sorprendente",
+            "sourceText": "Surprise Follow-Through",
+            "featId": "surpriseFollowThrough"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi Great Cleave, a ogni avversario che attaccherai al tuo turno (diverso dal primo) viene negato il suo bonus di Destrezza contro di te.",
+    "sourceDescription": "When using Great Cleave, each opponent you attack on your turn (other than the first) is denied his Dexterity bonus against you."
+  }
 }

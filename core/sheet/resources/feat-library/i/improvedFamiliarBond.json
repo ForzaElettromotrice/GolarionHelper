@@ -1,0 +1,64 @@
+{
+  "id": "improvedFamiliarBond",
+  "name": "Bond Familiare Migliorato",
+  "description": "Il tuo familiare guadagna maggiore potere.\n\nIl tuo familiare guadagna tutte le normali abilità disponibili per un familiare di un mago con un livello pari al totale di Dadi Vita. Si ottiene anche l'abilità speciale normalmente acquisita da un maestro del vostro tipo di familiare.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Obbligazioni familiari",
+      "feat": {
+        "id": "familiarBond"
+      }
+    },
+    {
+      "description": "Volontà di Ferro",
+      "feat": {
+        "id": "ironWill"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Familiar Bond",
+    "summary": "Il tuo familiare guadagna maggiore potere.",
+    "sourceSummary": "Your familiar gains greater power.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Obbligazioni familiari",
+            "sourceText": "Familiar Bond",
+            "featId": "familiarBond"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Volontà di Ferro",
+            "sourceText": "Iron Will",
+            "featId": "ironWill"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Il tuo familiare guadagna tutte le normali abilità disponibili per un familiare di un mago con un livello pari al totale di Dadi Vita. Si ottiene anche l'abilità speciale normalmente acquisita da un maestro del vostro tipo di familiare.",
+    "sourceDescription": "Your familiar gains all the normal abilities available to a familiar of a wizard with a level equal to your total Hit Dice. You also gain the special ability normally gained by a master of your type of familiar."
+  }
+}

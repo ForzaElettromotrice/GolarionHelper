@@ -1,0 +1,72 @@
+{
+  "id": "reverseSomersaultThrow",
+  "name": "Rovescio Somersault Throw",
+  "description": "Trascina il tuo avversario fuori equilibrio, quindi usa il suo slancio per scagliarlo sopra la tua testa.\n\nQuando si riesce a un controllo di manovra di combattimento di resistenza, alla fine del movimento, si può cadere inclini a lanciare il bersaglio sopra la testa. Se lo fai, sposti il bersaglio della tua manovra di combattimento drag nello spazio adiacente a te che è opposto alla sua posizione alla fine del tuo movimento e il bersaglio cade incline in quel quadrato o quadrato. Non è possibile utilizzare questa capacità per spostare una creatura in un quadrato occupato da un oggetto solido o un ostacolo. Se non ci fosse abbastanza spazio per la creatura nella sua nuova posizione, l'abilità fallisce e la creatura non viene spostata.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Trascinare Migliorato",
+      "feat": {
+        "id": "improvedDrag"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Reverse Somersault Throw",
+    "summary": "Trascina il tuo avversario fuori equilibrio, quindi usa il suo slancio per scagliarlo sopra la tua testa.",
+    "sourceSummary": "You drag your opponent off balance, then use his momentum to fling him over your head.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Trascinare Migliorato",
+            "sourceText": "Improved Drag",
+            "featId": "improvedDrag"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si riesce a una prova di manovra in combattimento di resistenza, alla fine del movimento, si può cadere inclini a lanciare il bersaglio sopra la testa. Se lo fai, sposti il bersaglio della tua manovra di combattimento drag nello spazio adiacente a te che è opposto alla sua posizione alla fine del tuo movimento e il bersaglio cade incline in quel quadrato o quadrato. Non è possibile utilizzare questa capacità per spostare una creatura in un quadrato occupato da un oggetto solido o un ostacolo. Se non ci fosse abbastanza spazio per la creatura nella sua nuova posizione, l'abilità fallisce e la creatura non viene spostata.",
+    "sourceDescription": "When you succeed at a drag combat maneuver check, at the end of your movement, you can fall prone to launch your target over your head. If you do, you move the target of your drag combat maneuver into the space adjacent to you that is opposite its position at the end of your movement, and the target falls prone in that square or squares. You can't use this ability to move a creature into a square that is occupied by a solid object or obstacle. If there would not be enough room for the creature in its new position, the ability fails and the creature is not moved."
+  }
+}

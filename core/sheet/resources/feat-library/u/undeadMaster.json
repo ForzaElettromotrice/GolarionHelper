@@ -23,5 +23,51 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incantesimi Focalizzati (necromanzia), capacità di lanciare Animare Morti o Comandare Non Morti Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Undead Master",
+    "summary": "Puoi schierare vasti eserciti di non morti per servirti.",
+    "sourceSummary": "You can marshal vast armies of the undead to serve you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (necromanzia), la capacità di lanciare ",
+            "sourceText": " (necromancy), the ability to cast "
+          },
+          {
+            "text": "animate morte",
+            "sourceText": "animate dead"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "comando non morto",
+            "sourceText": "command undead"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si lancia animate morte o si usa l'impresa Command Undead, si sono considerati quattro livelli più alti quando si determina il numero di Dadi Vita che si animano. Quando si lancia il comando non morto, la durata è raddoppiata.",
+    "sourceDescription": "When you cast animate dead or use the Command Undead feat, you are considered to be four levels higher when determining the number of Hit Dice you animate. When you cast command undead, your duration is doubled."
+  }
 }

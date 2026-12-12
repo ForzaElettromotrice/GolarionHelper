@@ -30,5 +30,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: incantatore di 12° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Blighted Critical",
+    "summary": "Il tuo colpo critico da un incantesimo o abilità simile a un incantesimo affligge il bersaglio con un grande incantesimo.",
+    "sourceSummary": "Your critical hit from a spell or spell-like ability afflicts the target with a major spellblight.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Critico",
+        "sourceDescription": "Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Piagante",
+            "sourceText": "Blighted Critical",
+            "featId": "blightedCritical"
+          },
+          {
+            "text": ", livello spellcaster 12.",
+            "sourceText": ", caster level 12th."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che confermi un colpo critico con un incantesimo touch, un incantesimo touch a distanza o un'abilità simile a un incantesimo contro un avversario, la vittima ottiene un incantesimo importante casuale.\n\nSpeciale:\n\nPuoi applicare gli effetti di un'impresa critica a un determinato colpo critico solo a meno che tu non possieda la Maestria Critica.",
+    "sourceDescription": "Whenever you confirm a critical hit with a touch spell, ranged touch spell, or spell-like ability against an opponent, the victim gains a random major spellblight.\n\nSpecial:\n\nYou can only apply the effects of one critical feat to a given critical hit unless you possess Critical Mastery."
+  }
 }

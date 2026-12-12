@@ -43,5 +43,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Attacco Poderoso; Prerequisito da verificare manualmente: Oltrepassare Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Overrun",
+    "summary": "I nemici devono immergersi per evitare la tua mossa pericolosa.",
+    "sourceSummary": "Enemies must dive to avoid your dangerous move.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Oltrepassare Migliorato",
+            "sourceText": "Improved Overrun",
+            "featId": "improvedOverrun"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +6, For 13.",
+            "sourceText": ", base attack bonus +6, Str 13."
+          }
+        ]
+      }
+    ],
+    "description": "Si riceve un bonus di +2 sui controlli effettuati per superare un nemico. Questo bonus si accumula con il bonus concesso da Migliorato Overrun. Ogni volta che si invadono gli avversari, provocano attacchi di opportunità se sono colpiti inclini dal tuo invaso.\n\nNormale:\n\nLe creature che sono state messe a rischio dalla tua invasione non provocano un attacco di opportunità.",
+    "sourceDescription": "You receive a +2 bonus on checks made to overrun a foe. This bonus stacks with the bonus granted by Improved Overrun. Whenever you overrun opponents, they provoke attacks of opportunity if they are knocked prone by your overrun.\n\nNormal:\n\nCreatures knocked prone by your overrun do not provoke an attack of opportunity."
+  }
 }

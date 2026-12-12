@@ -1,0 +1,72 @@
+{
+  "id": "improvedUncivilizedTactics",
+  "name": "Tattica migliorata non civilizzata",
+  "description": "Sei abile a torcere gli arti del tuo nemico fuori dall'articolazione.\n\nNon si provoca un attacco di opportunità quando si tenta un controllo di manovra di combattimento per utilizzare Tattica incivile. Inoltre, si riceve un bonus +2 su tali controlli.\n\nNormale:\n\nProvocate un attacco di opportunità quando usate l’impresa Tattica Incivile.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Tattica incivile",
+      "feat": {
+        "id": "uncivilizedTactics"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Uncivilized Tactics",
+    "summary": "Sei abile a torcere gli arti del tuo nemico fuori dall'articolazione.",
+    "sourceSummary": "You are skilled at twisting your foe's limbs out of joint.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tattica incivile",
+            "sourceText": "Uncivilized Tactics",
+            "featId": "uncivilizedTactics"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Non si provoca un attacco di opportunità quando si tenta una prova di manovra in combattimento per utilizzare Tattica incivile. Inoltre, si riceve un bonus +2 su tali controlli.\n\nNormale:\n\nProvocate un attacco di opportunità quando usate l’impresa Tattica Incivile.",
+    "sourceDescription": "You don't provoke an attack of opportunity when attempting a combat maneuver check to use Uncivilized Tactics. In addition, you receive a +2 bonus on such checks.\n\nNormal:\n\nYou provoke an attack of opportunity when using the Uncivilized Tactics feat."
+  }
+}

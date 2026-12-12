@@ -29,5 +29,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: incantatore di 18° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Split Major Hex",
+    "summary": "Puoi dividere l'effetto di uno dei tuoi esagoni mirati, influenzando un'altra creatura che puoi vedere.",
+    "sourceSummary": "You can split the effect of one of your targeted hexes, affecting another creature you can see.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Dividere Fatture",
+            "sourceText": "Split Hex",
+            "featId": "splitHex"
+          },
+          {
+            "text": ", livello spellcaster 18.",
+            "sourceText": ", caster level 18th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza uno dei vostri esagoni maggiori (non un grande esagono) che colpisce una creatura, è possibile scegliere un'altra creatura entro 30 piedi dal primo bersaglio per essere presi di mira anche dall'esagono maggiore.",
+    "sourceDescription": "When you use one of your major hexes (not a grand hex) that targets a creature, you can choose another creature within 30 feet of the first target to also be targeted by the major hex."
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "id": "mountedCombatMythic",
+  "name": "Combattere in Sella (mitico)",
+  "description": "La tua capacità di manovrare un monte attraverso i rigori del combattimento è quasi senza precedenti.\n\nPuoi annullare un numero aggiuntivo di colpi contro il tuo monte per round pari al tuo livello. Una volta per round come azione immediata, puoi spendere un uso del potere mitico per sostituire un controllo di corsa per un singolo tiro salvezza Riflesso che la tua cavalcatura deve fare.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Combattere in Sella",
+      "feat": {
+        "id": "mountedCombat"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Mounted Combat, Mythic",
+    "summary": "La tua capacità di manovrare un monte attraverso i rigori del combattimento è quasi senza precedenti.",
+    "sourceSummary": "Your ability to maneuver a mount through the rigors of combat is nearly unparalleled.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi annullare un numero aggiuntivo di colpi contro il tuo monte per round pari al tuo livello. Una volta per round come azione immediata, puoi spendere un uso del potere mitico per sostituire un controllo di corsa per un singolo tiro salvezza sui Riflessi che la tua cavalcatura deve fare.",
+    "sourceDescription": "You can negate an additional number of hits against your mount per round equal to your tier. Once per round as an immediate action, you can expend one use of mythic power to substitute a Ride check for a single Reflex saving throw your mount must make."
+  }
+}

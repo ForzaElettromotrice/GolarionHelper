@@ -69,5 +69,78 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: fino a 1 creatura/livello, tutte entro 9 m l'una dall'altra. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Break Enchantment",
+    "description": "Questo incantesimo libera le vittime da incantesimi, trasmutazioni e maledizioni. Rompere l'incanto può invertire anche un effetto istantaneo. Per ogni effetto di questo tipo, si effettua un controllo livello incantatore (1d20 + livello incantatore, massimo +15) contro una CD di 11 + livello incantatore dell'effetto. Successo significa che la creatura è libera dall'incantesimo, dalla maledizione o dall'effetto. Per un oggetto magico maledetto, la CD è uguale alla CD della maledizione.\n\nSe l'incantesimo è uno che non può essere dissipato dissipando la magia o la pietra in carne, rompere l'incantesimo funziona solo se quell'incantesimo è di 5° livello o inferiore.\n\nSe l'effetto proviene da un oggetto magico permanente, l'incantesimo di rottura non rimuove la maledizione dall'oggetto, ma libera la vittima dagli effetti dell'oggetto.",
+    "sourceDescription": "This spell frees victims from enchantments, transmutations, and curses. Break enchantment can reverse even an instantaneous effect. For each such effect, you make a caster level check (1d20 + caster level, maximum +15) against a DC of 11 + caster level of the effect. Success means that the creature is free of the spell, curse, or effect. For a cursed magic item, the DC is equal to the DC of the curse.\n\nIf the spell is one that cannot be dispelled by dispel magic or stone to flesh, break enchantment works only if that spell is 5th level or lower.\n\nIf the effect comes from a permanent magic item, break enchantment does not remove the curse from the item, but it does free the victim from the item's effects.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Abiurazione",
+        "sourceDescription": "Abjuration"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Adepto 5, Arcanista 5, Bardo 4, Chierico 5, Fattucchiere 5, Inquisitore 5, Mago 5, Medium 4, Mesmerista 4, Occultista 4, Oracolo 5, Paladino 4, Parapsichico 4, Sacerdote Guerriero 5, Scaldo 4, Sciamano 5, Spiritista 5, Stregone 5",
+        "sourceDescription": "Adept 5, Arcanist 5, Bard 4, Cleric 5, Inquisitor 5, Medium 4, Mesmerist 4, Occultist 4, Oracle 5, Paladin 4, Psychic 4, Shaman 5, Skald 4, Sorcerer 5, Spiritualist 5, Warpriest 5, Witch 5, Wizard 5"
+      },
+      {
+        "name": "Dominio",
+        "sourceName": "Domain",
+        "description": "Fortuna 5, Liberazione 5",
+        "sourceDescription": "Liberation 5, Luck 5"
+      },
+      {
+        "name": "Sottodominio",
+        "sourceName": "Subdomain",
+        "description": "Guarigione 5",
+        "sourceDescription": "Healing 5"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 minuto",
+        "sourceDescription": "1 minute"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S",
+        "sourceDescription": "V, S"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersagli",
+        "sourceName": "Targets",
+        "description": "fino a 1 creatura/livello, tutte entro 9 m l'una dall'altra",
+        "sourceDescription": "up to one creature per level, all within 30 ft. of each other"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "nessuno",
+        "sourceDescription": "see text"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "no",
+        "sourceDescription": "no"
+      }
+    ]
+  }
 }

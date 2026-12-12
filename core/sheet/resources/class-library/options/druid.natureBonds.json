@@ -6,7 +6,7 @@
     {
       "id": "animalCompanion",
       "name": "Compagno animale",
-      "description": "Compagno animale: scegliere e gestire manualmente la creatura, le sue statistiche e il suo avanzamento; rispettare le modifiche degli archetipi. Fonte: https://golarion.altervista.org/wiki/Druido#Legame_con_la_Natura_.28Str.29 Ehi, appena hai tempo vedi di correggermi se necessario!",
+      "description": "Ottiene un compagno animale.",
       "progression": [
         {
           "id": "initial",
@@ -19,12 +19,13 @@
             }
           ]
         }
-      ]
+      ],
+      "sourceDescription": "You may begin play with any of the animals listed in Animal Companions, who becomes a loyal companion that accompanies you on your adventures. Unlike normal animals of its kind, an animal companion's Hit Dice, abilities, skills, and feats advance as you advance in level. If you receive an animal companion from more than one source, your effective druid levels stack for the purposes of determining the statistics and abilities of the companion. Most animal companions increase in size when their druid reaches 4th or 7th level, depending on the companion. If you release your companion from service, you may gain a new one by performing a ceremony requiring 24 uninterrupted hours of prayer in the environment where the new companion typically lives. This ceremony can also replace an animal companion that has perished."
     },
     {
       "id": "domain",
       "name": "Dominio",
-      "description": "Dominio. Scegliere un dominio ammesso dal privilegio, al posto del compagno animale. Poteri, incantesimi, slot riservati e progressione sono manuali e si applicano soltanto se concessi dal privilegio della classe. https://golarion.altervista.org/wiki/Druido/Domini Ehi, appena hai tempo vedi di correggermi se necessario!",
+      "description": "Sceglie un dominio e ne riceve i poteri e gli incantesimi previsti.",
       "progression": [
         {
           "id": "initial",
@@ -46,7 +47,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sourceDescription": "You gain one of the following cleric domains: Air, Animal, Earth, Fire, Plant, Water, or Weather. Alternately, you can choose a druid-specific domain. When determining the powers and bonus spells granted by this domain, your effective cleric level is equal to your druid level. A druid that selects this option also receives additional domain spell slots, just like a cleric. You must prepare the spell from your domain in this slot and this spell cannot be used to cast a spell spontaneously."
     }
   ]
 }

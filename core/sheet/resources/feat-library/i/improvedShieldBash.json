@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza negli Scudi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Shield Bash",
+    "summary": "Puoi proteggerti con il tuo scudo, anche se lo usi per attaccare.",
+    "sourceSummary": "You can protect yourself with your shield, even if you use it to attack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza negli Scudi",
+            "sourceText": "Shield Proficiency",
+            "featId": "shieldProficiency"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando esegui una bash di scudo, puoi comunque applicare il bonus di scudo dello scudo alla tua CA.\n\nNormale:\n\nSenza questo talento, un personaggio che esegue un bash scudo perde il bonus scudo dello scudo di CA fino al suo turno successivo.",
+    "sourceDescription": "When you perform a shield bash, you may still apply the shield's shield bonus to your AC.\n\nNormal:\n\nWithout this feat, a character that performs a shield bash loses the shield's shield bonus to AC until his next turn."
+  }
 }

@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disarming Strike",
+    "summary": "I tuoi colpi critici possono disarmare i tuoi nemici.",
+    "sourceSummary": "Your critical hits can disarm your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico con un attacco in mischia, è possibile disarmare il tuo avversario, oltre al danno normale inflitto dall'attacco. Se il tiro di conferma supera la DMC del tuo avversario, puoi disarmare il tuo avversario come se fosse dalla manovra di combattimento disarmante. Questo non provoca un attacco di opportunità.\n\nNormale:\n\nDevi eseguire una manovra di combattimento disarmante per disarmare un avversario.\n\nSpeciale:\n\nPuoi applicare gli effetti di una dei seguenti talenti a un determinato colpo critico: Bull Rush Strike, Disarmating Strike, Repositioning Strike, Sundering Strike o Tripping Strike. Puoi scegliere di utilizzare questo talento dopo aver effettuato il tuo tiro di conferma.",
+    "sourceDescription": "Whenever you score a critical hit with a melee attack, you can disarm your opponent, in addition to the normal damage dealt by the attack. If your confirmation roll exceeds your opponent's CMD, you may disarm your opponent as if from the disarm combat maneuver. This does not provoke an attack of opportunity.\n\nNormal:\n\nYou must perform a disarm combat maneuver to disarm an opponent.\n\nSpecial:\n\nYou can only apply the effects of one of the following feats to a given critical hit: Bull Rush Strike, Disarming Strike, Repositioning Strike, Sundering Strike, or Tripping Strike. You may choose to use this feat after you make your confirmation roll."
+  }
 }

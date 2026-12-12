@@ -29,5 +29,39 @@
       "message": "Applicare manualmente le regole di Combattere con Due Armi Migliorato: https://golarion.altervista.org/wiki/Talenti/Combattere_con_Due_Armi_Migliorato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Two-Weapon Fighting",
+    "summary": "Sei abile a combattere con due armi.",
+    "sourceSummary": "You are skilled at fighting with two weapons.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, ",
+            "sourceText": "Dex 17, "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Oltre al singolo attacco extra standard che si ottiene con un'arma fuori mano, si ottiene un secondo attacco con esso, anche se con una penalità di -5.\n\nNormale:\n\nSenza questo talento, puoi ottenere un solo attacco extra con un'arma fuori mano.",
+    "sourceDescription": "In addition to the standard single extra attack you get with an off-hand weapon, you get a second attack with it, albeit at a -5 penalty.\n\nNormal:\n\nWithout this feat, you can only get a single extra attack with an off-hand weapon."
+  }
 }

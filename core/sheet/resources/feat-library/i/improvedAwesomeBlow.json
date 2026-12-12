@@ -23,5 +23,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Forza 13; Attacco Poderoso, Colpo Terrificante o privilegio di classe Colpo Terrificante. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Awesome Blow",
+    "summary": "Sei abile a mandare i tuoi avversari in volo.",
+    "sourceSummary": "You are skilled at sending your opponents flying.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13; ",
+            "sourceText": "Str 13; "
+          },
+          {
+            "text": "Colpo Terrificante",
+            "sourceText": "Awesome Blow",
+            "featId": "awesomeBlow"
+          },
+          {
+            "text": " o impressionante funzione di classe colpo; ",
+            "sourceText": " or awesome blow class feature; "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          }
+        ]
+      }
+    ],
+    "description": "Si riceve un bonus +2 sui controlli per eseguire una manovra di combattimento colpo impressionante. Si ottiene anche un bonus +2 alla vostra difesa manovra combattimento ogni volta che un avversario cerca di eseguire un colpo impressionante combattimento manovra contro di voi. Ogni volta che esegui con successo una manovra di combattimento a colpi impressionante, il movimento del tuo avversario provoca attacchi di opportunità da parte di tutti i tuoi alleati (ma non tu).\n\nNormale:\n\nLe creature mosse da un colpo impressionante non provocano attacchi di opportunità.",
+    "sourceDescription": "You receive a +2 bonus on checks to perform an awesome blow combat maneuver. You also gain a +2 bonus to your combat maneuver defense whenever an opponent tries to perform an awesome blow combat maneuver against you. Whenever you successfully perform an awesome blow combat maneuver, your opponent's movement provokes attacks of opportunity from all your allies (but not you).\n\nNormal:\n\nCreatures moved by awesome blow do not provoke attacks of opportunity."
+  }
 }

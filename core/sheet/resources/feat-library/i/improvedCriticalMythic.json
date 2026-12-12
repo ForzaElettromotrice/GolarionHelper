@@ -1,0 +1,53 @@
+{
+  "id": "improvedCriticalMythic",
+  "name": "Critico Migliorato (mitico)",
+  "description": "I tuoi attacchi critici con l'arma scelta sono più mortali della maggior parte.\n\nIl moltiplicatore critico con l'arma scelta aumenta di 1 (fino ad un massimo di  × 6).\n\nSpeciale:\n\nPuoi ottenere questo talento più volte. Gli effetti non si accumulano. Ogni volta che prendi questo talento, si applica a un'altra prodezza critica migliorata non mitologica.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Critico Migliorato",
+      "feat": {
+        "id": "improvedCritical"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +8",
+      "expression": "@bab >= 8"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Critical, Mythic",
+    "summary": "I tuoi attacchi critici con l'arma scelta sono più mortali della maggior parte.",
+    "sourceSummary": "Your critical strikes with your chosen weapon are deadlier than most.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Migliorato",
+            "sourceText": "Improved Critical",
+            "featId": "improvedCritical"
+          },
+          {
+            "text": ", bonus di attacco base +8.",
+            "sourceText": ", base attack bonus +8."
+          }
+        ]
+      }
+    ],
+    "description": "Il moltiplicatore critico con l'arma scelta aumenta di 1 (fino ad un massimo di  × 6).\n\nSpeciale:\n\nPuoi ottenere questo talento più volte. Gli effetti non si accumulano. Ogni volta che prendi questo talento, si applica a un'altra prodezza critica migliorata non mitologica.",
+    "sourceDescription": "Your critical multiplier with your chosen weapon is increased by 1 (to a maximum of ×6).\n\nSpecial:\n\nYou can gain this feat multiple times. The effects do not stack. Each time you take this feat, it applies to a different non-mythic Improved Critical feat."
+  }
+}

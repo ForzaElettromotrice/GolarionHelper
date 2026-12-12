@@ -1,0 +1,47 @@
+{
+  "id": "shieldedMage",
+  "name": "Mago schermato",
+  "description": "Hai imparato a lanciare incantesimi da dietro la sicurezza di uno scudo.\n\nRiduci il fallimento dell'incantesimo arcano di qualsiasi scudo che usi del 15% (fino ad un minimo dello 0%). L'uso di uno scudo non impedisce di completare i componenti dell'incantesimo somatico con la mano che brandisce lo scudo.",
+  "types": [
+    "combat",
+    "shieldMastery"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Scudo Focalizzato, Bonus attacco base +3 o livello combattente 1st. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shielded Mage",
+    "summary": "Hai imparato a lanciare incantesimi da dietro la sicurezza di uno scudo.",
+    "sourceSummary": "You have learned how to cast spells from behind the safety of a shield.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Padronanza degli scudi",
+        "sourceDescription": "Combat, Shield Mastery"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", Bonus attacco base +3 o livello combattente 1st.",
+            "sourceText": ", base attack bonus +3 or fighter level 1st."
+          }
+        ]
+      }
+    ],
+    "description": "Riduci il fallimento dell'incantesimo arcano di qualsiasi scudo che usi del 15% (fino ad un minimo dello 0%). L'uso di uno scudo non impedisce di completare i componenti dell'incantesimo somatico con la mano che brandisce lo scudo.",
+    "sourceDescription": "You reduce the arcane spell failure of any shield you use by 15% (to a minimum of 0%). Using a shield does not prevent you from completing somatic spell components with the hand wielding the shield."
+  }
+}

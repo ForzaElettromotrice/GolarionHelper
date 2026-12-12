@@ -1,0 +1,43 @@
+{
+  "id": "stickFightingStyle",
+  "name": "Stick-combattimento stile",
+  "description": "Sai come usare bastoni, bastoni e bastoni in modi nuovi.\n\nQuando si combatte con un club, quarti di livello, dan bong, linfa, o tonfa con cui si è abili, si ottiene un bonus di potenziamento +1 sui tiri per colpire come se fosse un'arma da maestro. Se l'arma è in realtà un'arma da maestro, conta invece di avere le qualità di blocco, disarmo, distrazione, prestazioni e attacco dell'arma speciale, anche se l'arma normalmente non li ha.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stick-Fighting Style",
+    "summary": "Sai come usare bastoni, bastoni e bastoni in modi nuovi.",
+    "sourceSummary": "You know how to use batons, clubs, and sticks in new ways.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "bonus di attacco base +1.",
+            "sourceText": "Base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si combatte con un club, quarti di livello, dan bong, linfa, o tonfa con cui si è abili, si ottiene un bonus di potenziamento +1 sui tiri per colpire come se fosse un'arma da maestro. Se l'arma è in realtà un'arma da maestro, conta invece di avere le qualità di blocco, disarmo, distrazione, prestazioni e attacco dell'arma speciale, anche se l'arma normalmente non li ha.",
+    "sourceDescription": "When fighting with a club, quarterstaff, dan bong, sap, or tonfa with which you are proficient, you gain a +1 enhancement bonus on attack rolls as though it were a masterwork weapon. If the weapon actually is a masterwork weapon, it instead counts as having the blocking, disarm, distracting, performance, and trip special weapon qualities, even if the weapon normally doesn't have them."
+  }
+}

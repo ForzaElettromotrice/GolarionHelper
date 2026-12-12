@@ -53,5 +53,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Two-Weapon Feint",
+    "summary": "La tua arma primaria mantiene un nemico fuori equilibrio, permettendoti di far scivolare la tua arma fuori mano oltre le sue difese.",
+    "sourceSummary": "Your primary weapon keeps a foe off balance, allowing you to slip your off-hand weapon past his defenses.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 17, Int 13, ",
+            "sourceText": "Dex 17, Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre usi il combattimento a due punte per effettuare attacchi di combattimento ravvicinato, puoi rinunciare al tuo primo attacco in mischia con la mano primaria per effettuare una prova di Raggirare per fingere un avversario. Se ti fai una finta, a quell'avversario viene negato il bonus di Destrezza fino alla fine del tuo turno.",
+    "sourceDescription": "While using Two-Weapon Fighting to make melee attacks, you can forgo your first primary-hand melee attack to make a Bluff check to feint an opponent. If you successfully feint, that opponent is denied his Dexterity bonus to AC until the end of your turn."
+  }
 }

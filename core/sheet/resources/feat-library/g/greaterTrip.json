@@ -46,5 +46,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Trip",
+    "summary": "Puoi fare attacchi liberi contro i nemici che abbatti.",
+    "sourceSummary": "You can make free attacks on foes that you knock down.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sbilanciare Migliorato",
+            "sourceText": "Improved Trip",
+            "featId": "improvedTrip"
+          },
+          {
+            "text": ", bonus di attacco base +6, Int 13.",
+            "sourceText": ", base attack bonus +6, Int 13."
+          }
+        ]
+      }
+    ],
+    "description": "Ricevi un bonus di +2 sui controlli effettuati per inciampare un nemico. Questo bonus si accumula con il bonus concesso da Trip Migliorato. Ogni volta che si inciampa con successo un avversario, quell'avversario provoca attacchi di opportunità.\n\nNormale:\n\nLe creature non provocano attacchi di opportunità da essere inciampati.",
+    "sourceDescription": "You receive a +2 bonus on checks made to trip a foe. This bonus stacks with the bonus granted by Improved Trip. Whenever you successfully trip an opponent, that opponent provokes attacks of opportunity.\n\nNormal:\n\nCreatures do not provoke attacks of opportunity from being tripped."
+  }
 }

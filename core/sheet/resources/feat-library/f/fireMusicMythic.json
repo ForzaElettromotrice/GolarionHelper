@@ -1,0 +1,49 @@
+{
+  "id": "fireMusicMythic",
+  "name": "Musica della Fiamma (mitico)",
+  "description": "Tu magistralmente intesserai le antiche melodie di fuoco nei tuoi incantesimi.\n\nQuando si utilizza Fire Music per modificare qualsiasi danno inflitto da un incantesimo bardo per sparare danni, tale danno ignora la resistenza al fuoco fino al livello.\n\nSe si lancia mostro convocazione come un incantesimo bardo e si sceglie di dare alla creatura convocata un aspetto infuocato, aumentare la sua resistenza al fuoco di 5 (aggiungendo alla resistenza già concessa da Fire Music) e aggiungere 1d4 punti di danno al fuoco a tutti i suoi attacchi naturali invece dei danni da fuoco +1 normalmente concessi da Fire Music. Anche le creature con il sottotipo di fuoco ottengono questi benefici.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Musica della Fiamma",
+      "feat": {
+        "id": "fireMusic"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Fire Music, Mythic",
+    "summary": "Tu magistralmente intesserai le antiche melodie di fuoco nei tuoi incantesimi.",
+    "sourceSummary": "You masterfully weave the ancient melodies of fire into your spells.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Musica della Fiamma",
+            "sourceText": "Fire Music",
+            "featId": "fireMusic"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Fire Music per modificare qualsiasi danno inflitto da un incantesimo bardo per sparare danni, tale danno ignora la resistenza al fuoco fino al livello.\n\nSe si lancia mostro convocazione come un incantesimo bardo e si sceglie di dare alla creatura convocata un aspetto infuocato, aumentare la sua resistenza al fuoco di 5 (aggiungendo alla resistenza già concessa da Fire Music) e aggiungere 1d4 punti di danno al fuoco a tutti i suoi attacchi naturali invece dei danni da fuoco +1 normalmente concessi da Fire Music. Anche le creature con il sottotipo di fuoco ottengono questi benefici.",
+    "sourceDescription": "When you use Fire Music to change any of the damage dealt by a bard spell to fire damage, that damage ignores fire resistance up to your tier.\n\nIf you cast summon monster as a bard spell and choose to give the summoned creature a fiery appearance, increase its fire resistance by 5 (adding to the resistance already granted by Fire Music) and add 1d4 points of fire damage to all of its natural attacks instead of the +1 fire damage normally granted by Fire Music. Creatures with the fire subtype also gain these benefits."
+  }
+}

@@ -29,5 +29,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Abilità Focalizzata (Acrobazia) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Acrobatic Spellcaster",
+    "summary": "I tuoi movimenti abili impediscono ai nemici di interrompere i tuoi incantesimi.",
+    "sourceSummary": "Your skillful movements prevent foes from disrupting your spells.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantare in Combattimento",
+            "sourceText": "Combat Casting",
+            "featId": "combatCasting"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Abilità Focalizzata",
+            "sourceText": "Skill Focus",
+            "featId": "skillFocus"
+          },
+          {
+            "text": " (Acrobatica).",
+            "sourceText": " (Acrobatics)."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si riesce a una prova di Acrobazia per muoversi attraverso un quadrato minacciato senza provocare attacchi di opportunità o di muoversi attraverso lo spazio di un nemico, creature negato attacchi di opportunità dal vostro prova di Acrobazia anche non può fare attacchi di opportunità contro di voi quando si lancia incantesimi per il resto del vostro turno.\n\nNormale:\n\nLanciare un incantesimo nella portata di un nemico provoca attacchi di opportunità anche dopo aver avuto successo in una prova di Acrobazia per muoversi attraverso un quadrato minacciato.",
+    "sourceDescription": "When you succeed at an Acrobatics check to move through a threatened square without provoking attacks of opportunity or to move through an enemy's space, creatures denied attacks of opportunity by your Acrobatics check also cannot make attacks of opportunity against you when you cast spells for the remainder of your turn.\n\nNormal:\n\nCasting a spell within an enemy's reach provokes attacks of opportunity even after you succeed at an Acrobatics check to move through a threatened square."
+  }
 }

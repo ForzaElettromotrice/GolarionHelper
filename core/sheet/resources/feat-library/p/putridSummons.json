@@ -23,5 +23,51 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Incantesimi Focalizzati (evocazione), capacità di lanciare Evoca Mostri o Evoca Alleato Naturale. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Putrid Summons",
+    "summary": "Voi evocate creature la cui stessa presenza trasforma lo stomaco dei vostri nemici.",
+    "sourceSummary": "You summon creatures whose very presence turns the stomach of your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (conjuration); capacità di lanciare ",
+            "sourceText": " (conjuration); ability to cast "
+          },
+          {
+            "text": "convoca mostro",
+            "sourceText": "summon monster"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "Evocare l'alleato della natura",
+            "sourceText": "summon nature's ally"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si lancia un mostro evocativo o evoca l'incantesimo alleato della natura, è possibile scegliere di evocare una singola creatura che emana un odore putrido o infastidisce l'acqua che lo circonda, concedendogli l'abilità di un mostro universale. La durata della condizione di malattia creata da questo fetore è un numero di giri pari al livello dell'incantesimo. Quando esegui una chiamata putrida, convoca una creatura dalla lista inferiore successiva rispetto all'incantesimo che stai lanciando. Ad esempio, se si lancia il mostro di citazione IV, si evoca una creatura dalla lista del mostro di citazione III.",
+    "sourceDescription": "When you cast a summon monster or summon nature's ally spell, you can choose to summon a single creature that exudes a putrid odor or befouls the water surrounding it, granting it the stench universal monster ability. The duration of the sickened condition created by this stench is a number of rounds equal to the spell's level. When performing a putrid summon, you summon a creature from the next lower list than the spell you are casting. For instance, if you cast summon monster IV, you summon a creature from the summon monster III list."
+  }
 }

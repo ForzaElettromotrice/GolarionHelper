@@ -1,0 +1,61 @@
+{
+  "id": "vigilantCharger",
+  "name": "Caricabatterie Vigilant",
+  "description": "Puoi prepararti a scatenare un attacco contro i tuoi nemici in un attimo.\n\nÈ possibile preparare un'azione da caricare quando un nemico entra in uno spazio specifico che si designa. Devi essere in grado di caricare il quadrato sia quando si prepara la carica che quando l'azione preparata si innesca, oppure non puoi tentare l'azione preparata. Quando si effettua una carica preparata, è possibile spostare solo fino alla vostra velocità.\n\nNormale:\n\nNon puoi preparare un'azione da caricare. La ricarica ti consente di muoverti fino al doppio della velocità.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Riflessi in Combattimento",
+      "feat": {
+        "id": "combatReflexes"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Vigilant Charger",
+    "summary": "Puoi prepararti a scatenare un attacco contro i tuoi nemici in un attimo.",
+    "sourceSummary": "You can ready yourself to spring an attack against your enemies at a moment's notice.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, Des 13, ",
+            "sourceText": "Str 13, Dex 13, "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile preparare un'azione da caricare quando un nemico entra in uno spazio specifico che si designa. Devi essere in grado di caricare il quadrato sia quando si prepara la carica che quando l'azione preparata si innesca, oppure non puoi tentare l'azione preparata. Quando si effettua una carica preparata, è possibile spostare solo fino alla vostra velocità.\n\nNormale:\n\nNon puoi preparare un'azione da caricare. La ricarica ti consente di muoverti fino al doppio della velocità.",
+    "sourceDescription": "You can ready an action to charge when an enemy enters a specific space you designate. You must be able to charge the square both when you ready the charge and when the readied action triggers, or you cannot attempt the readied action. When you make a readied charge, you can move only up to your speed.\n\nNormal:\n\nYou can't ready an action to charge. Charging allows you to move up to twice your speed."
+  }
+}

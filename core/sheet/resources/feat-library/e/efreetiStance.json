@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Costituzione 15, Saggezza 15, Colpo Senz'Armi Migliorato, Pugno Elementale, Stile dell'Efreeti, Bonus di Attacco Base +11 o Monaco di 9° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Efreeti Stance",
+    "summary": "Invocando gli spiriti in fiamme della fiamma incarnata, puoi manipolare il fuoco per proteggere te stesso e immolare i tuoi nemici.",
+    "sourceSummary": "Calling upon the burning spirits of incarnate flame, you can manipulate fire to protect yourself and immolate your foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 15, Sag 15, ",
+            "sourceText": "Con 15, Wis 15, "
+          },
+          {
+            "text": "Stile dell'Efreeti",
+            "sourceText": "Efreeti Style",
+            "featId": "efreetiStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Pugno Elementale",
+            "sourceText": "Elemental Fist",
+            "featId": "elementalFist"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +11 o livello monaco 9.",
+            "sourceText": ", base attack bonus +11 or monk level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un ulteriore tentativo di pugno elementare al giorno. Durante l'utilizzo di Efreeti Style, si ottiene resistenza al fuoco pari al bonus di attacco base o al livello del monaco più qualsiasi bonus di attacco base guadagnato da livelli in classi diverse dal monaco, a seconda di quale sia più alto. Mentre negato il bonus Destrezza a CA si è anche negato questa resistenza. Le creature che subiscono danni da fuoco dal tuo attacco di Pugno Elementale devono riuscire a salvare il Riflesso (CD 10 +1/2 il tuo livello di personaggio + il tuo modificatore Sag) o prendere fuoco.",
+    "sourceDescription": "You gain one additional Elemental Fist attempt per day. While using Efreeti Style, you gain fire resistance equal to your base attack bonus or your monk level plus any base attack bonus gained from levels in classes other than monk, whichever is higher. While denied your Dexterity bonus to AC you are also denied this resistance. Creatures that take fire damage from your Elemental Fist attack must succeed at a Reflex save (DC 10 + 1/2 your character level + your Wis modifier) or catch on fire."
+  }
 }

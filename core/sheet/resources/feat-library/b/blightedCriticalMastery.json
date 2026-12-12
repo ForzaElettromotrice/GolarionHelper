@@ -30,5 +30,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: incantatore di 9° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Blighted Critical Mastery",
+    "summary": "Controlla il tipo di luce magica che i tuoi colpi critici danno al tuo avversario.",
+    "sourceSummary": "You control the type of spellblight your critical hits give your opponent.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Critico",
+        "sourceDescription": "Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Piagante",
+            "sourceText": "Blighted Critical",
+            "featId": "blightedCritical"
+          },
+          {
+            "text": ", livello spellcaster 9.",
+            "sourceText": ", caster level 9th."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che applichi un incantatore attraverso l'impresa Critica o Critica Più Grande Sbagliata, puoi scegliere il incantatore che applichi piuttosto che determinarlo casualmente.",
+    "sourceDescription": "Whenever you apply a spellblight by way of the Blighted Critical or Greater Blighted Critical feat, you can choose the spellblight you apply rather than determining it randomly."
+  }
 }

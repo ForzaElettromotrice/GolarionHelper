@@ -31,5 +31,44 @@
       "message": "Applicare manualmente le regole di Combattente di Pattuglia: https://golarion.altervista.org/wiki/Talenti/Combattente_di_Pattuglia. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Combat Patrol",
+    "summary": "Si va in tutto il campo di battaglia, affrontando le minacce ovunque si presentino.",
+    "sourceSummary": "You range across the battlefield, dealing with threats wherever they arise.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", bonus di attacco base +5.",
+            "sourceText": ", base attack bonus +5."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione a tutto tondo, puoi impostare una pattuglia di combattimento, aumentando la tua area minacciata di 5 piedi per ogni 5 punti del bonus di attacco base. Fino all'inizio del tuo prossimo turno, puoi fare attacchi di opportunità contro qualsiasi avversario in questa zona minacciata che provoca attacchi di opportunità. Puoi muoverti come parte di questi attacchi, a condizione che il tuo movimento totale prima del tuo turno successivo non superi la tua velocità. Qualsiasi movimento che fai provoca attacchi di opportunità come al solito.",
+    "sourceDescription": "As a full-round action, you may set up a combat patrol, increasing your threatened area by 5 feet for every 5 points of your base attack bonus. Until the beginning of your next turn, you may make attacks of opportunity against any opponent in this threatened area that provokes attacks of opportunity. You may move as part of these attacks, provided your total movement before your next turn does not exceed your speed. Any movement you make provokes attacks of opportunity as normal."
+  }
 }

@@ -1,0 +1,53 @@
+{
+  "id": "hornRidersCharge",
+  "name": "La carica di Horn Rider",
+  "description": "Quando l'animale ti viene inculcato, usi il suo slancio nel tuo attacco.\n\nOgni volta che ti viene inflitto un attacco a corno e si prepara un'azione per effettuare un attacco in mischia contro il bersaglio di una carica fatta dalla creatura a cui sei inflitto, si ottiene il bonus di attacco per la carica e l'attacco infligge il doppio danno (o il triplo danno con una lancia). Questo beneficio non si accumula con il beneficio della carica spirituale.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Corno Rider",
+      "feat": {
+        "id": "hornRider"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Horn Rider's Charge",
+    "summary": "Quando l'animale ti viene inculcato, usi il suo slancio nel tuo attacco.",
+    "sourceSummary": "When the animal you're lashed to charges, you use its momentum in your own attack.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Corno Rider",
+            "sourceText": "Horn Rider",
+            "featId": "hornRider"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che ti viene inflitto un attacco a corno e si prepara un'azione per effettuare un attacco in mischia contro il bersaglio di una carica fatta dalla creatura a cui sei inflitto, si ottiene il bonus di attacco per la carica e l'attacco infligge il doppio danno (o il triplo danno con una lancia). Questo beneficio non si accumula con il beneficio della carica spirituale.",
+    "sourceDescription": "Whenever you're lashed into a horn harness and you ready an action to make a melee attack against the target of a charge made by the creature you're lashed to, you gain the attack bonus for charging and your attack deals double damage (or triple damage with a lance). This benefit does not stack with the benefit of Spirited Charge."
+  }
+}

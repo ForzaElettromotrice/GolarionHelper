@@ -23,5 +23,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Manovre Agili, taglia Piccola o inferiore. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Under and Over",
+    "summary": "Puoi scivolare sotto un nemico che cerca di afferrarti, facendolo perdere l'equilibrio.",
+    "sourceSummary": "You can slip under a foe trying to grab you, knocking him off balance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Manovre Agili",
+            "sourceText": "Agile Maneuvers",
+            "featId": "agileManeuvers"
+          },
+          {
+            "text": ", Piccole dimensioni o più piccole.",
+            "sourceText": ", Small size or smaller."
+          }
+        ]
+      }
+    ],
+    "description": "Se un avversario più grande di te tenta di affrontarti e fallisce, puoi effettuare un attacco di viaggio come azione immediata contro quell'avversario con un bonus di +2. Questo non provoca un attacco di opportunità.",
+    "sourceDescription": "If an opponent larger than you attempts to grapple you and fails, you may make a trip attack as an immediate action against that opponent with a +2 bonus. This does not provoke an attack of opportunity."
+  }
 }

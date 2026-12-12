@@ -1,0 +1,51 @@
+{
+  "id": "asuraStyle",
+  "name": "Stile dell’asura",
+  "description": "La blasfemia viene da te in modo del tutto naturale. Quando interrompi gli incantesimi divini dei tuoi nemici, usi parole, simboli o gesti così ripugnanti alla loro fede che sono respinti dalle tue azioni.\n\nQuando si utilizza un'arma monaca o un colpo disarmato per attaccare una creatura che sta lanciando un incantesimo divino, il bersaglio viene disgustato per 1d4 round. Un obiettivo può tentare un risparmio di forza (CD = 10 + metà del livello del tuo carattere + il tuo modifier di Saggezza) per ridurre la durata dell'effetto sickened a 1 giro.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Sag 13, Colpo Senz'Armi Migliorato, Bonus attacco base +5 o livello monaco 5°. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Asura Style",
+    "summary": "La blasfemia viene da te in modo del tutto naturale. Quando interrompi gli incantesimi divini dei tuoi nemici, usi parole, simboli o gesti così ripugnanti alla loro fede che sono respinti dalle tue azioni.",
+    "sourceSummary": "Blasphemy comes quite naturally to you. When you interrupt your foes' divine spells, you use words, symbols, or gestures so abhorrent to their faith that they are repulsed by your deeds.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +5 o livello monaco 5°.",
+            "sourceText": ", base attack bonus +5 or monk level 5th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza un'arma monaca o un colpo disarmato per attaccare una creatura che sta lanciando un incantesimo divino, il bersaglio viene disgustato per 1d4 round. Un obiettivo può tentare un risparmio di forza (CD = 10 + metà del livello del tuo carattere + il tuo modifier di Saggezza) per ridurre la durata dell'effetto sickened a 1 giro.",
+    "sourceDescription": "When you use a monk weapon or unarmed strike to attack a creature that is casting a divine spell, the target is sickened for 1d4 rounds. A target can attempt a Fortitude save (DC = 10 + half your character level + your Wisdom modifier) to reduce the duration of the sickened effect to 1 round."
+  }
+}

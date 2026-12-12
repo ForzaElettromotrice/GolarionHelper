@@ -1554,5 +1554,2107 @@
         "optionSet": "warpriest.blessings"
       }
     }
-  ]
+  ],
+  "wikiArticle": {
+    "name": "Sacerdote Guerriero",
+    "sourceName": "Warpriest",
+    "description": "Combattente divino che consacra armi e richiama benedizioni. Unisce l’addestramento con l’arma alla devozione, invocando il potere della divinità anche nel pieno di uno scontro.",
+    "sourceDescription": "Capable of calling upon the power of the gods in the form of blessings and spells, warpriests blend divine magic with martial skill. They are unflinching bastions of their faith, shouting gospel as they pummel foes into submission, and never shy away from a challenge to their beliefs. While clerics might be subtle and use diplomacy to accomplish their aims, warpriests aren't above using violence whenever the situation warrants it. In many faiths, warpriests form the core of the church's martial forces - reclaiming lost relics, rescuing captured clergy, and defending the church's tenets from all challenges.",
+    "role": {
+      "name": "Ruolo",
+      "sourceName": "Role",
+      "description": "Si potenzia rapidamente con il fervore e combatte sfruttando arma sacra, armatura sacra e benedizioni.",
+      "sourceDescription": "Warpriests can serve as capable healers or spellcasters, calling upon their divine powers from the center of the fight, where their armor and martial skills are put to the test."
+    },
+    "facts": [
+      {
+        "name": "Allineamento",
+        "sourceName": "Alignment",
+        "description": "Entro un passo dall’allineamento della divinità.",
+        "sourceDescription": "A warpriest's alignment must be within one step of his deity's, along either the law/chaos axis or the good/evil axis."
+      },
+      {
+        "name": "Ricchezza iniziale",
+        "sourceName": "Starting wealth",
+        "description": "5d6 × 10 mo (media 175 mo)",
+        "sourceDescription": "5d6 × 10 gp (average 175 gp)"
+      },
+      {
+        "name": "Abilità di classe",
+        "sourceName": "Class skills",
+        "description": "Addestrare Animali, Artigianato, Cavalcare, Conoscenze (ingegneria), Conoscenze (religioni), Diplomazia, Guarire, Intimidire, Intuizione, Nuotare, Professione, Sapienza Magica, Scalare, Sopravvivenza",
+        "sourceDescription": "Climb, Craft, Diplomacy, Handle Animal, Heal, Intimidate, Knowledge (engineering), Knowledge (religion), Profession, Ride, Sense Motive, Spellcraft, Survival, Swim"
+      }
+    ],
+    "spellTables": [
+      {
+        "name": "Incantesimi al giorno",
+        "sourceName": "Spells per Day",
+        "firstSpellLevel": 0,
+        "rows": [
+          [
+            3,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            3,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            3,
+            1,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            4,
+            4,
+            2,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            4,
+            3,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            4,
+            3,
+            1,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            4,
+            4,
+            2,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            5,
+            4,
+            3,
+            null,
+            null,
+            null
+          ],
+          [
+            5,
+            5,
+            4,
+            3,
+            1,
+            null,
+            null
+          ],
+          [
+            5,
+            5,
+            4,
+            4,
+            2,
+            null,
+            null
+          ],
+          [
+            5,
+            5,
+            5,
+            4,
+            3,
+            null,
+            null
+          ],
+          [
+            5,
+            5,
+            5,
+            4,
+            3,
+            1,
+            null
+          ],
+          [
+            5,
+            5,
+            5,
+            4,
+            4,
+            2,
+            null
+          ],
+          [
+            5,
+            5,
+            5,
+            5,
+            4,
+            3,
+            null
+          ],
+          [
+            5,
+            5,
+            5,
+            5,
+            4,
+            3,
+            1
+          ],
+          [
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            2
+          ],
+          [
+            5,
+            5,
+            5,
+            5,
+            5,
+            4,
+            3
+          ],
+          [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            4
+          ],
+          [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        ]
+      }
+    ],
+    "specialByLevel": {
+      "1": [
+        {
+          "name": "Aura",
+          "sourceName": "Aura",
+          "featureId": "aura-ex"
+        },
+        {
+          "name": "Benedizioni (minore)",
+          "sourceName": "blessings (minor)",
+          "featureId": "blessings-su"
+        },
+        {
+          "name": "Arma focalizzata",
+          "sourceName": "focus weapon",
+          "featureId": "focus-weapon"
+        },
+        {
+          "name": "Orazioni",
+          "sourceName": "orisons",
+          "featureId": "orisons"
+        },
+        {
+          "name": "Arma sacra",
+          "sourceName": "sacred weapon",
+          "featureId": "sacred-weapon-su"
+        }
+      ],
+      "2": [
+        {
+          "name": "Fervore 1d6",
+          "sourceName": "Fervor 1d6",
+          "featureId": "fervor-su"
+        }
+      ],
+      "3": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "4": [
+        {
+          "name": "Incanalare energia",
+          "sourceName": "Channel energy",
+          "featureId": "channel-energy-su"
+        },
+        {
+          "name": "Arma sacra +1",
+          "sourceName": "sacred weapon +1",
+          "featureId": "sacred-weapon-su"
+        }
+      ],
+      "5": [
+        {
+          "name": "Fervore 2d6",
+          "sourceName": "Fervor 2d6",
+          "featureId": "fervor-su"
+        }
+      ],
+      "6": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "7": [
+        {
+          "name": "Armatura sacra +1",
+          "sourceName": "Sacred armor +1",
+          "featureId": "sacred-armor-su"
+        }
+      ],
+      "8": [
+        {
+          "name": "Fervore 3d6",
+          "sourceName": "Fervor 3d6",
+          "featureId": "fervor-su"
+        },
+        {
+          "name": "Arma sacra +2",
+          "sourceName": "sacred weapon +2",
+          "featureId": "sacred-weapon-su"
+        }
+      ],
+      "9": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "10": [
+        {
+          "name": "Benedizioni (maggiore)",
+          "sourceName": "Blessings (major)",
+          "featureId": "blessings-su"
+        },
+        {
+          "name": "Armatura sacra +2",
+          "sourceName": "sacred armor +2",
+          "featureId": "sacred-armor-su"
+        }
+      ],
+      "11": [
+        {
+          "name": "Fervore 4d6",
+          "sourceName": "Fervor 4d6",
+          "featureId": "fervor-su"
+        }
+      ],
+      "12": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        },
+        {
+          "name": "Arma sacra +3",
+          "sourceName": "sacred weapon +3",
+          "featureId": "sacred-weapon-su"
+        }
+      ],
+      "13": [
+        {
+          "name": "Armatura sacra +3",
+          "sourceName": "Sacred armor +3",
+          "featureId": "sacred-armor-su"
+        }
+      ],
+      "14": [
+        {
+          "name": "Fervore 5d6",
+          "sourceName": "Fervor 5d6",
+          "featureId": "fervor-su"
+        }
+      ],
+      "15": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "16": [
+        {
+          "name": "Armatura sacra +4",
+          "sourceName": "Sacred armor +4",
+          "featureId": "sacred-armor-su"
+        },
+        {
+          "name": "Arma sacra +4",
+          "sourceName": "sacred weapon +4",
+          "featureId": "sacred-weapon-su"
+        }
+      ],
+      "17": [
+        {
+          "name": "Fervore 6d6",
+          "sourceName": "Fervor 6d6",
+          "featureId": "fervor-su"
+        }
+      ],
+      "18": [
+        {
+          "name": "Talenti bonus",
+          "sourceName": "Bonus feat",
+          "featureId": "bonus-feats"
+        }
+      ],
+      "19": [
+        {
+          "name": "Armatura sacra +5",
+          "sourceName": "Sacred armor +5",
+          "featureId": "sacred-armor-su"
+        }
+      ],
+      "20": [
+        {
+          "name": "Aspetto della guerra",
+          "sourceName": "Aspect of war",
+          "featureId": "aspect-of-war-su"
+        },
+        {
+          "name": "Fervore 7d6",
+          "sourceName": "fervor 7d6",
+          "featureId": "fervor-su"
+        },
+        {
+          "name": "Arma sacra +5",
+          "sourceName": "sacred weapon +5",
+          "featureId": "sacred-weapon-su"
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Lancio spontaneo",
+        "sourceName": "Spontaneous Casting",
+        "description": "Può convertire incantesimi preparati in incantesimi di cura o infliggere, secondo la scelta prevista per la sua energia.",
+        "sourceDescription": "A good warpriest (or a neutral warpriest of a good deity) can channel stored spell energy into healing spells that he did not prepare ahead of time. If you are good (or a neutral warpriest of a good deity), you can \"lose\" any prepared spell that is not an orison in order to cast any cure spell of the same spell level or lower. If you are evil (or a neutral warpriest of an evil deity), you can convert spells to inflict spells. If you are neither good nor evil and your deity is neither good nor evil, you choose whether you can convert spells into either cure spells or inflict spells. Once this choice is made, it cannot be changed. This choice also determines whether you channel positive or negative energy (see below).",
+        "id": "spontaneous-casting",
+        "level": 1
+      },
+      {
+        "name": "Incantesimi caotici, malvagi, buoni e legali",
+        "sourceName": "Chaotic, Evil, Good, and Lawful Spells",
+        "description": "L’allineamento limita il lancio di incantesimi con descrittori opposti.",
+        "sourceDescription": "You can't cast spells of an alignment opposed to your own or your deity's (if you have one). Spells associated with particular alignments are indicated by the chaos, evil, good, and law descriptors in their spell descriptions.",
+        "id": "chaotic-evil-good-and-lawful-spells",
+        "level": 1
+      },
+      {
+        "name": "Linguaggi bonus",
+        "sourceName": "Bonus Languages",
+        "description": "Amplia la scelta dei linguaggi bonus iniziali.",
+        "sourceDescription": "Your bonus language options include Abyssal, Celestial, and Infernal. These choices are in addition to the bonus languages available because of your race.",
+        "id": "bonus-languages",
+        "level": 1
+      },
+      {
+        "name": "Aura (Str)",
+        "sourceName": "Aura (Ex)",
+        "description": "Emana un’aura associata all’allineamento della divinità.",
+        "sourceDescription": "If you are a warpriest of a chaotic, evil, good, or lawful deity, you have a particularly powerful aura (as a cleric) corresponding to your deity's alignment (see detect evil).",
+        "id": "aura-ex",
+        "level": 1
+      },
+      {
+        "name": "Benedizioni (Sop)",
+        "sourceName": "Blessings (Su)",
+        "description": "Sceglie benedizioni associate alla divinità e ne riceve i poteri minori e maggiori.",
+        "sourceDescription": "A warpriest's deity influences his alignment, what magic he can perform, his values, and how others see him. You can select two blessings from among those granted by your deity (each deity grants the blessings tied to its domains), obtaining each blessing's minor power. 3 times/day + half your warpriest level Standard action: Unless otherwise stated, using a blessing is a standard action that does not provoke an attack of opportunity. Each time you call upon any one of your blessings, it counts against your daily limit. You can select an alignment blessing (Chaos, Evil, Good, or Law) only if your alignment matches that domain. If you aren't devoted to a particular deity, you still select two blessings to represent your spiritual inclinations and abilities, subject to GM approval. The restriction on alignment domains still applies. Level 10: You obtain the major power of each of your blessings.",
+        "id": "blessings-su",
+        "level": 1,
+        "optionLinks": [
+          {
+            "optionSet": "warpriest.blessings",
+            "text": "benedizioni",
+            "sourceText": "blessings"
+          }
+        ]
+      },
+      {
+        "name": "Arma focalizzata",
+        "sourceName": "Focus Weapon",
+        "description": "Ottiene Arma Focalizzata come talento bonus.",
+        "sourceDescription": "You receive Weapon Focus as a bonus feat (you can choose any weapon, not just your deity's favored weapon).",
+        "id": "focus-weapon",
+        "level": 1
+      },
+      {
+        "name": "Arma sacra (Sop)",
+        "sourceName": "Sacred Weapon (Su)",
+        "description": "Può usare una progressione di danno speciale e conferire potenziamenti all’arma sacra. Danno dell’arma sacra per livello (1°–20°): 1d6, 1d6, 1d6, 1d6, 1d8, 1d8, 1d8, 1d8, 1d8, 1d10, 1d10, 1d10, 1d10, 1d10, 2d6, 2d6, 2d6, 2d6, 2d6, 2d8.",
+        "sourceDescription": "Weapons wielded by a warpriest are charged with the power of his faith. In addition to the favored weapon of your deity, you can designate a weapon as a sacred weapon by selecting that weapon with the Weapon Focus feat; if you have multiple Weapon Focus feats, this ability applies to all of them. Whenever you hit with your sacred weapon, the weapon damage is based on your size and level and not the weapon type. (Only Medium warpriest damage is listed above; see the table below if you are Small or Large.) You can decide to use the weapon's base damage instead of the sacred weapon damage - this must be declared before the attack roll is made. (If the weapon's base damage exceeds the sacred weapon damage, its damage is unchanged.) This increase in damage does not affect any other aspect of the weapon, and doesn't apply to alchemical items, bombs, or other weapons that only deal energy damage. You gain the ability to enhance one of your sacred weapons with divine power as a swift action. This power grants the weapon an enhancement bonus.; see the table below. If you have more than one sacred weapon, you can enhance another on the following round by using another swift action. You can use this ability a number of rounds per day equal to your warpriest level, but these rounds need not be consecutive. These bonuses stack with any existing bonuses the weapon might have, to a maximum of +5. You can enhance a weapon with any of the following weapon special abilities: brilliant energy, defending, disruption, flaming, frost, keen, and shock. In addition, if you are chaotic, you can add anarchic and vicious. If you are evil, you can add mighty cleaving and unholy. If you are good, you can add ghost touch and holy. If you are lawful, you can add axiomatic and merciful. If you are neutral (with no other alignment components), you can add spell storing and thundering. Adding any of these special abilities replaces an amount of bonus equal to the special ability's base cost. Duplicate abilities do not stack. The weapon must have at least a +1 enhancement bonus before any other special abilities can be added. If multiple weapons are enhanced, each one consumes rounds of use individually. The enhancement bonus and special abilities are determined the first time the ability is used each day, and cannot be changed until the next day. These bonuses do not apply if another creature is wielding the weapon, but they continue to be in effect if the weapon otherwise leaves your possession (such as if the weapon is thrown). This ability can be ended as a free action at the start of your turn (that round does not count against the total duration, unless the ability is resumed during the same round). If you use this ability on a double weapon, the effects apply to only one end of the weapon. Sacred Weapon Damage by level (1–20): 1d6, 1d6, 1d6, 1d6, 1d8, 1d8, 1d8, 1d8, 1d8, 1d10, 1d10, 1d10, 1d10, 1d10, 2d6, 2d6, 2d6, 2d6, 2d6, 2d8.",
+        "id": "sacred-weapon-su",
+        "level": 1
+      },
+      {
+        "name": "Competenze in armi e armature",
+        "sourceName": "Weapon and Armor Proficiency",
+        "description": "La classe è competente con armi semplici, armi da guerra, arma preferita della divinità, armature leggere, armature medie, armature pesanti e scudi (esclusi gli scudi torre).",
+        "sourceDescription": "Proficient with simple weapons, martial weapons, light armor, medium armor, heavy armor, shields (except tower shields), The favored weapon of your deity. If you worship a deity with unarmed strike as its favored weapon, you gain Improved Unarmed Strike as a bonus feat.",
+        "id": "weapon-and-armor-proficiency",
+        "level": 1
+      },
+      {
+        "name": "Incantesimi",
+        "sourceName": "Spellcasting",
+        "description": "Prepara ogni giorno gli incantesimi divini che intende lanciare. Per lanciare un incantesimo occorre Saggezza pari almeno a 10 + il suo livello. La CD è 10 + livello dell’incantesimo + modificatore di Saggezza. Un punteggio elevato concede slot bonus.",
+        "sourceDescription": "Prepares divine spells each day. Casting requires Wisdom of at least 10 + the spell level. The save DC is 10 + the spell level + the Wisdom modifier. A high score grants bonus spells per day.",
+        "id": "spellcasting",
+        "level": 1
+      },
+      {
+        "name": "Orazioni",
+        "sourceName": "Orisons",
+        "description": "Gli incantesimi divini di livello 0 disponibili possono essere lanciati ripetutamente senza consumare slot.",
+        "sourceDescription": "These level-zero spells can be cast repeatedly without expending a spell slot.",
+        "id": "orisons",
+        "level": 1
+      },
+      {
+        "name": "Fervore (Sop)",
+        "sourceName": "Fervor (Su)",
+        "description": "Spende fervore per curare, infliggere danni o lanciare rapidamente incantesimi su di sé.",
+        "sourceDescription": "A warpriest can draw upon the power of his faith to heal wounds or harm foes. He can also use this ability to quickly cast spells that aid in his struggles. Wis modifier times/day + 1/2 your warpriest level If you spontaneously cast cure spells, this ability harms undead (no save) and heals other creatures as positive energy. Otherwise, it heals undead and harms other creatures (no save) as negative energy. Standard action: By expending one use of this ability, you can touch a creature to heal it of 1d6 points of damage, or damage it for the same amount. Attempting to harm is a melee touch attack that provokes attacks of opportunity. Swift action: You can expend one use of this ability to either heal yourself (as if you touched a creature to heal it) or cast any one warpriest spell you have prepared with a casting time of 1 round or shorter. The spell can target only you, even if it could normally affect other or multiple targets. Spells cast in this way ignore somatic components and do not provoke attacks of opportunity. You do not need to have a free hand to cast a spell in this way.",
+        "id": "fervor-su",
+        "level": 2
+      },
+      {
+        "name": "Talenti bonus",
+        "sourceName": "Bonus Feats",
+        "description": "Riceve talenti bonus secondo la progressione di classe.",
+        "sourceDescription": "You gain a bonus combat feat in addition to those gained from normal advancement. You must meet the prerequisites for this feat, but you treat your warpriest level as your base attack bonus (in addition to base attack bonuses gained from other classes and Hit Dice) for the purpose of qualifying for this feat. Finally, for the purposes of this feat, you can select one that have a minimum number of fighter levels as a prerequisite, treating your warpriest level as your fighter level.",
+        "id": "bonus-feats",
+        "level": 3
+      },
+      {
+        "name": "Incanalare energia (Sop)",
+        "sourceName": "Channel Energy (Su)",
+        "description": "Libera energia in un’area per danneggiare o curare le creature appropriate.",
+        "sourceDescription": "You gain the ability to channel energy like a cleric, by presenting your holy (or unholy) symbol. Standard action: By expending two uses of your fervor, you cause a burst that heals (or deals damage to) all creatures in a 30-foot radius centered on you (following the same rules as your fervor). The amount of damage healed or dealt is equal to that of your fervor ability. You can choose whether or not to include yourself in this effect. Creatures that take damage from channeled energy must succeed at a Will saving throw to halve the damage. The save DC is 10 + 1/2 your warpriest level + your Wisdom modifier.",
+        "id": "channel-energy-su",
+        "level": 4
+      },
+      {
+        "name": "Armatura sacra (Sop)",
+        "sourceName": "Sacred Armor (Su)",
+        "description": "Può potenziare temporaneamente l’armatura indossata.",
+        "sourceDescription": "Swift action: You grant your armor a +1 enhancement bonus. Free action: When you grant this bonus, you can also use your sacred weapon ability by expending one use of your fervor. These bonuses stack with any existing bonuses the armor might have, to a maximum of +5. You can enhance armor any of the following armor special abilities: energy resistance (normal, improved, and greater), fortification (heavy, light, or moderate), glamered, and spell resistance (13, 15, 17, and 19). Adding any of these special abilities replaces an amount of bonus equal to the special ability's base cost. For this purpose, glamered counts as a +1 bonus, energy resistance counts as +2, improved energy resistance counts as +4, and greater energy resistance counts as +5. Duplicate abilities do not stack. The armor must have at least a +1 enhancement bonus before any other special abilities can be added. The enhancement bonus and armor special abilities are determined the first time the ability is used each day and cannot be changed until the next day. These bonuses apply only while you are wearing the armor, and end immediately if the armor is removed or leaves your possession. This ability can be ended as a free action at the start of your turn. This ability cannot be applied to a shield.",
+        "id": "sacred-armor-su",
+        "level": 7
+      },
+      {
+        "name": "Aspetto della guerra (Sop)",
+        "sourceName": "Aspect of War (Su)",
+        "description": "Assume una forma di guerra che migliora le sue capacità marziali.",
+        "sourceDescription": "The warpriest can channel an aspect of war, growing in power and martial ability. Swift action: You can treat your level as your base attack bonus, gain DR 10/-, and can move at your full speed regardless of the armor you are wearing or your encumbrance. In addition, the blessings you call upon don't count against your daily limit during this time. This ability lasts for 1 minute.",
+        "id": "aspect-of-war-su",
+        "level": 20
+      }
+    ],
+    "archetypes": [
+      {
+        "name": "Bulwark sesto ala",
+        "sourceName": "Sixth Wing Bulwark",
+        "description": "Molti sono i seguaci di Ragathiel che guidano in battaglia. Molto meno, ma non meno cruciale per una campagna di successo, sono quelli che tengono la linea e difendono contro l'incursione delle forze del male. Il baluardo della Sesta Ala si allena per fare proprio questo: fortificare se stessa e i suoi alleati per resistere forte di fronte a qualsiasi opposizione, non importa quanto terribile.",
+        "sourceDescription": "Many are the followers of Ragathiel who lead in battle. Far fewer, but no less crucial to a successful campaign, are those who hold the line and defend against the incursion of evil forces. The Sixth Wing bulwark trains to do just that: fortifying herself and her allies to stand strong in the face of any opposition, no matter how dire.",
+        "id": "sixth_wing_bulwark",
+        "sources": [
+          "Distant Realms"
+        ],
+        "features": [
+          {
+            "name": "Sesto ala giurata",
+            "sourceName": "Sixth Wing Sworn",
+            "description": "Un baluardo della Sesta Ala deve essere un adoratore di Ragathiel. Se cambia mai la sua divinità, perde questo archetipo, non può recuperarlo e diventa un normale sacerdote di guerra.",
+            "sourceDescription": "A Sixth Wing bulwark must be a worshiper of Ragathiel. If she ever changes her deity, she loses this archetype, cannot regain it, and becomes a normal warpriest.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Competenze in armi e armature",
+            "sourceName": "Weapon and Armor Proficiency",
+            "description": "Un baluardo a sesto ala guadagna competenza in scudi torre.",
+            "sourceDescription": "A Sixth Wing bulwark gains proficiency in tower shields.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Weapon and armor proficiencies",
+                "name": "Competenze in armi e armature",
+                "featureId": "weapon-and-armor-proficiency"
+              }
+            ]
+          },
+          {
+            "name": "Scudo di messa a fuoco",
+            "sourceName": "Focus Shield",
+            "description": "Un baluardo del sesto ala guadagna Shield Focus come un'impresa bonus.",
+            "sourceDescription": "A Sixth Wing bulwark gains Shield Focus as a bonus feat.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Focus weapon",
+                "name": "Arma focalizzata",
+                "featureId": "focus-weapon"
+              }
+            ]
+          },
+          {
+            "name": "Scudo Sacro (Sop)",
+            "sourceName": "Sacred Shield (Su)",
+            "description": "L'addestramento dedicato e la grazia divina consentono a un baluardo della sesta ala di ridurre il peso di uno scudo. Finché un baluardo della sesta ala sta brandendo uno scudo, riduce la sua penalità totale di controllo dell'armatura di un importo pari a 1 + un quinto del suo livello di sacerdote di guerra.\n\nLivello 4: Un baluardo della Sesta Ala può invocare la potenza di Ragathiel per benedire il suo scudo come azione veloce. Finché sta brandendo uno scudo, ottiene resistenza al fuoco 5 e RD / - pari a un quarto del suo livello di sacerdote di guerra (RD 1/- al 4° livello, RD 2 /- all'8° livello, e così via). Un baluardo della Sesta Ala può usare questa abilità un numero di round per giorno di pari livello di guerra.\n\nLivello 20: la resistenza al fuoco diventa immunità al fuoco.\n\nCome azione veloce mentre il suo scudo beneficia della benedizione di Ragathiel (o come parte dell'azione per attivare la benedizione), un baluardo della sesta ala può dirigere il suo scudo per proteggere un alleato entro 60 piedi. Lo scudo germoglia ali e mosche che bruciano per difendere l'alleato, fornendo il suo bonus scudo, riduzione del danno e resistenza al fuoco a quell'alleato invece del baluardo della sesta ala. Rotonde in cui usa il suo scudo in questo modo normale qualsiasi beneficio.\n\nLivello 8: la resistenza al fuoco diventa 10.\n\nLivello 12: la resistenza al fuoco aumenta a 15.\n\nLivello 16: la resistenza al fuoco diventa 20.",
+            "sourceDescription": "Dedicated training and divine grace allow a Sixth Wing bulwark to lessen the burden of a shield's weight. As long as a Sixth Wing bulwark is wielding a shield, she reduces her total armor check penalty by an amount equal to 1 + one-fifth of her warpriest level.\n\nLevel 4: A Sixth Wing bulwark can call upon Ragathiel's might to bless her shield as a swift action. As long as she is wielding a shield, she gains fire resistance 5 and DR/- equal to one-fourth of her warpriest level (DR 1/- at 4th level, DR 2/- at 8th level, and so on). A Sixth Wing bulwark can use this ability a number of rounds per day equal to her warpriest level; these rounds need not be consecutive.\n\nLevel 20: The fire resistance becomes immunity to fire.\n\nAs a swift action while her shield is benefitting from Ragathiel's blessing (or as part of the action to activate the blessing), a Sixth Wing bulwark can direct her shield to protect an ally within 60 feet. The shield sprouts burning wings and flies to defend the ally, providing its shield bonus, damage reduction, and fire resistance to that ally instead of the Sixth Wing bulwark. Rounds in which she uses her shield in this manner count normally against the rounds per day in which she can use this ability. As long as she has rounds of sacred shield remaining, she can recall her shield to her arm as a swift action and regain its benefits. A Sixth Wing bulwark must maintain one hand free to direct the shield; if she no longer has a hand free or if the duration of her sacred shield ability ends, the shield drops to the ground and ceases providing any benefit.\n\nLevel 8: The fire resistance becomes 10.\n\nLevel 12: The fire resistance increases to 15.\n\nLevel 16: The fire resistance becomes 20.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              }
+            ]
+          },
+          {
+            "name": "Scudo della Grazia (Sop)",
+            "sourceName": "Shield of Grace (Su)",
+            "description": "Quando un baluardo della Sesta Ala usa il suo scudo sacro per proteggere un alleato, può consegnare benedizioni, guarire dalla sua abilità di fervore e toccare incantesimi attraverso lo scudo all'alleato che beneficia della protezione dello scudo.",
+            "sourceDescription": "When a Sixth Wing bulwark uses her sacred shield to protect an ally, she can deliver blessings, healing from her fervor ability, and touch spells through the shield to the ally benefiting from the shield's protection.",
+            "level": 6,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 6th level",
+                "name": "Talenti bonus 6th level (6° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Fortificazioni sacre (Sop)",
+            "sourceName": "Sacred Fortification (Su)",
+            "description": "Quando un baluardo della Sesta Ala attiva la sua abilità di armatura sacra, può spendere un uso di fervore per attivare anche la sua abilità di scudo sacro.",
+            "sourceDescription": "When a Sixth Wing bulwark activates her sacred armor ability, she can expend one use of fervor to also activate her sacred shield ability.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Sacred armor",
+                "name": "Armatura sacra",
+                "featureId": "sacred-armor-su"
+              }
+            ]
+          },
+          {
+            "name": "Intercessione (Sop)",
+            "sourceName": "Intercession (Su)",
+            "description": "Azione veloce: Impiegando un uso di fervore, un baluardo della Sesta Ala può teletrasportarsi nella posizione di un alleato volenteroso (o inconscio) e teletrasportarlo immediatamente alla sua posizione precedente, in effetti cambiando posto con l'alleato. Un baluardo della Sesta Ala deve avere una linea di effetto sul bersaglio per usare questa abilità.",
+            "sourceDescription": "Swift action: By expending a use of fervor, a Sixth Wing bulwark can teleport to the location of a willing (or unconscious) ally and immediately teleport that ally to her own previous position, in effect switching places with the ally. A Sixth Wing bulwark must have line of effect to the target to use this ability.",
+            "level": 12,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 12th level",
+                "name": "Talenti bonus 12th level (12° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Fortificazione Riflessiva (Sop)",
+            "sourceName": "Reflexive Fortification (Su)",
+            "description": "Un baluardo della Sesta Ala può usare la sua abilità di scudo sacro come azione immediata quando viene attaccata. In alternativa, può usare questa abilità come azione immediata quando un alleato entro 30 piedi viene attaccato per inviare il suo scudo per proteggere quell'alleato. Può usare questa capacità anche se è sorpresa.",
+            "sourceDescription": "A Sixth Wing bulwark can use her sacred shield ability as an immediate action when she is attacked. Alternatively, she can use this ability as an immediate action when an ally within 30 feet is attacked to send her shield to protect that ally. She can use this ability even if she is surprised.",
+            "level": 18,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 18th level",
+                "name": "Talenti bonus 18th level (18° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Calamità chiamante",
+        "sourceName": "Calamity Caller",
+        "description": "Mentre tutti gli elfi sentono una profonda connessione con la natura, alcuni sacerdoti elfi portano questo legame più lontano, usando il loro legame per richiamare l'ira della natura sui loro nemici. Ekujae sono più inclini a sfruttare questa connessione, ma qualsiasi elfo può esercitare il loro legame con la natura in questo modo.\n\nPrerequisito: Elf",
+        "sourceDescription": "While all elves feel a deep connection to nature, some elven priests take this bond further, using their link to call down the wrath of nature upon their enemies. Ekujae are most inclined to harness this connection, but any elf can wield their bond to nature in this way.\n\nPrerequisite: Elf",
+        "id": "calamity_caller",
+        "sources": [
+          "Heroes from the Fringe"
+        ],
+        "features": [
+          {
+            "name": "Benedizione catastrofica",
+            "sourceName": "Catastrophic Blessing",
+            "description": "Un chiamante di calamità deve selezionare una benedizione di disastro (terremoto, diluvio, Tornado o fuoco selvaggio) come una delle sue due benedizioni, anche se la divinità del chiamante di calamità non concede il dominio associato della benedizione di disastro.",
+            "sourceDescription": "A calamity caller must select a disaster blessing (Earthquake, Flood, Tornado, or Wildfire) as one of his two blessings, even if the calamity caller's deity does not grant the disaster blessing's associated domain.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessings",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              }
+            ]
+          },
+          {
+            "name": "Calamità (Sop)",
+            "sourceName": "Calamity (Su)",
+            "description": "Azione standard: Un chiamante di calamità può causare un quadrato di 5 piedi entro 30 piedi a subire una calamità. Una calamità infligge 1d6 danni alle creature all'interno di quella piazza. Il tipo di calamità determina quale tipo di danno la calamità infligge (vedi sotto). Una creatura colpita può tentare un tiro salvezza per ridurre questo danno della metà (CD = 10 + metà il livello di prestigiatore di guerra del chiamante di calamità + il modificatore di Saggezza); il tipo di salvezza determinato da questa abilità di calamità.\n\nLivello 4: Un chiamante di calamità può creare una calamità potenziata quando usa questa capacità. Una calamità potenziata infligge il doppio del danno normale della calamità; inoltre, una creatura che fallisce la sua salvezza subisce un effetto aggiuntivo (vedi sotto). Una creatura deve subire danni dalla calamità per subire questi effetti aggiuntivi. Il chiamante di calamità può creare una calamità potenziata un numero di volte al giorno pari alla metà del suo livello di sacerdote di guerra.\n\nLivello 8: Gli effetti creati da una calamità potenziata che durano per 1 o più round persistono per 1 round aggiuntivo.\n\nLivello 12: gli effetti migliorati ora persistono per 2 round aggiuntivi.\n\nLivello 16: gli effetti migliorati ora persistono per 3 round aggiuntivi.\n\nLe calamità a disposizione dei chiamanti di calamità, il tipo di danno che infliggono, il tiro salvezza per resistere al danno e l'effetto secondario che causano quando vengono migliorati, sono elencati di seguito.\n\nLivello 3: L'ammontare del danno diventa 2d6.\n\nLivello 5: L'ammontare del danno aumenta a 3d6.\n\nLivello 7: l'ammontare del danno diventa 4d6.\n\nLivello 9: la quantità di danno aumenta a 5d6.\n\nLivello 11: l'ammontare del danno diventa 6d6.\n\nLivello 13: L'ammontare del danno aumenta a 7d6.\n\nLivello 15: l'ammontare del danno diventa 8d6.\n\nLivello 17: l'ammontare del danno aumenta a 9d6.\n\nLivello 19: l'ammontare del danno diventa 10d6.",
+            "sourceDescription": "Standard action: A calamity caller can cause a 5-foot square within 30 feet to suffer a calamity. A calamity deals 1d6 damage to creatures within that square. The type of calamity determines what type of damage the calamity deals (see below). An affected creature can attempt a saving throw to reduce this damage by half (DC = 10 + half the calamity caller's warpriest level + the calamity caller's Wisdom modifier); the type of save is determined by the calamity. The calamity caller can use this ability at will.\n\nLevel 4: A calamity caller can create an enhanced calamity when he uses this ability. An enhanced calamity deals twice the calamity's normal damage; in addition, a creature that fails its save suffers an additional effect (see below). A creature must take damage from the calamity to suffer these additional effects. The calamity caller can create an enhanced calamity a number of times per day equal to half of his warpriest level.\n\nLevel 8: Effects created by an enhanced calamity that last for 1 or more rounds persist for 1 additional round.\n\nLevel 12: Enhanced effects now persist for 2 additional rounds.\n\nLevel 16: Enhanced effects now persist for 3 additional rounds.\n\nThe calamities available to calamity callers, the type of damage they deal, the saving throw to resist the damage, and the secondary effect they cause when enhanced, are listed below.\n\nLevel 3: The amount of damage becomes 2d6.\n\nLevel 5: The amount of damage increases to 3d6.\n\nLevel 7: The amount of damage becomes 4d6.\n\nLevel 9: The amount of damage increases to 5d6.\n\nLevel 11: The amount of damage becomes 6d6.\n\nLevel 13: The amount of damage increases to 7d6.\n\nLevel 15: The amount of damage becomes 8d6.\n\nLevel 17: The amount of damage increases to 9d6.\n\nLevel 19: The amount of damage becomes 10d6.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Focus weapon",
+                "name": "Arma focalizzata",
+                "featureId": "focus-weapon"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "bonus feats",
+                "name": "Talenti bonus",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Pioggia acida",
+            "sourceName": "Acid Rain",
+            "description": "Una breve pioggia provoca danni acidi al quadrato bersaglio, con una forza d'animo risparmia per metà danni. Una creatura che fallisce il suo salvataggio contro la pioggia acida migliorata continua a dissolversi per 1 round, prendendo automaticamente la metà del danno originale.",
+            "sourceDescription": "A brief rain shower deals acid damage to the target square, with a Fortitude save for half damage. A creature that fails its save against enhanced acid rain continues to dissolve for 1 round, automatically taking half the original damage.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Blizzard",
+            "sourceName": "Blizzard",
+            "description": "La grandine infligge danni freddi al quadrato bersaglio, con un Fortitude risparmia per metà danni. Una creatura che fallisce il suo salvataggio contro una bufera di neve potenziata viene accecata per 1 round.",
+            "sourceDescription": "Hail deals cold damage to the target square, with a Fortitude save for half damage. A creature that fails its save against an enhanced blizzard is blinded for 1 round.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Caduta",
+            "sourceName": "Deadfall",
+            "description": "Un ramo d'albero, un masso di pietra o un altro oggetto pesante cade sul quadrato del bersaglio. Una caduta mortale infligge danni, con un Rilievo risparmia per metà danno. Una creatura che fallisce il suo salvataggio contro una caduta aumentata viene colpita prona.\n\nLivello 12: Il bersaglio viene confuso per 1 round.",
+            "sourceDescription": "A tree branch, stone boulder, or other heavy object falls on the target square. A deadfall deals bludgeoning damage, with a Reflex save for half damage. A creature that fails its save against an enhanced deadfall is knocked prone.\n\nLevel 12: The target is also confused for 1 round.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Flash Flood",
+            "sourceName": "Flash Flood",
+            "description": "Un breve aumento di acqua tempestosa infligge danni al quadrato bersaglio, con un risparmio di Riflesso per metà danni. Un'inondazione flash potenziata non causa effetti aggiuntivi; invece, un'inondazione flash potenziata colpisce le creature in un raggio di 5 piedi.\n\nLivello 12: L'area aumenta a un raggio di 10 piedi.\n\nLivello 16: L'area aumenta a un raggio di 15 piedi.",
+            "sourceDescription": "A brief surge of stormy water deals bludgeoning damage to the target square, with a Reflex save for half damage. An enhanced flash flood does not cause additional effects; instead, an enhanced flash flood targets creatures in a 5-foot radius.\n\nLevel 12: The area increases to a 10-foot radius.\n\nLevel 16: The area increases to a 15-foot radius.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Colpo di fulmine",
+            "sourceName": "Lightning Strike",
+            "description": "Un fulmine infligge danni elettrici al quadrato bersaglio, con un Reflex risparmia per metà danni. Una creatura che fallisce il suo salvataggio contro un fulmine potenziato viene scagliata per 1 round da impulsi elettrici.",
+            "sourceDescription": "A bolt of lightning deals electricity damage to the target square, with a Reflex save for half damage. A creature that fails its save against an enhanced lightning strike is staggered for 1 round by electrical impulses.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Viti spinose",
+            "sourceName": "Thorny Vines",
+            "description": "Viti ricoperte da spine spesse si avvolgono intorno al quadrato bersaglio. Le viti spinose infliggono danni piercing, con un Riflesso risparmiato per metà danni. Una creatura che non riesce a risparmiare contro le viti spinose potenziate viene impigliata per 1 round.",
+            "sourceDescription": "Vines covered with thick thorns wrap around the target square. The thorny vines deal piercing damage, with a Reflex save for half damage. A creature that fails its save against enhanced thorny vines is entangled for 1 round.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Rift vulcanico",
+            "sourceName": "Volcanic Rift",
+            "description": "Una spaccatura magmatica emette un pennacchio di fuoco nell'aria, infliggendo danni da fuoco al quadrato bersaglio, con una fortezza risparmiata per metà danni. Una spaccatura vulcanica potenziata emette anche gas velenosi e corrosivi; una creatura che fallisce il suo salvataggio contro la spaccatura vulcanica potenziata viene disgustata per 1 round.",
+            "sourceDescription": "A magmatic rift emits a plume of fire into the air, dealing fire damage to the target square, with a Fortitude save for half damage. An enhanced volcanic rift also emits poisonous and corrosive gases; a creature that fails its save against the enhanced volcanic rift is sickened for 1 round.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Aspetti del disastro (Sop)",
+            "sourceName": "Aspect of Disaster (Su)",
+            "description": "Una creatura colpita dalla calamità aumentata di un chiamante non riceve un salvataggio per ridurre il danno o evitare gli effetti della calamità.",
+            "sourceDescription": "A creature affected by a calamity caller's enhanced calamity does not receive a save to reduce the damage or avoid the calamity's effects.",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Aspect of war",
+                "name": "Aspetto della guerra",
+                "featureId": "aspect-of-war-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Campione della Fede",
+        "sourceName": "Champion of the Faith",
+        "description": "I campioni della fede sono crociati che usano il potere del loro patrono divino per annientare i nemici della fede.",
+        "sourceDescription": "Champions of the faith are crusaders who use the power of their divine patron to annihilate the faith's enemies.",
+        "id": "champion_of_the_faith",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Allineamento scelto",
+            "sourceName": "Chosen Alignment",
+            "description": "Un campione della fede deve scegliere uno dei seguenti come suo allineamento scelto: caos, male, bene, o legge. Questa scelta deve essere uno degli allineamenti condivisi dal campione della fede e la sua divinità. Campioni della fede che sono neutrali con nessun altro allineamento componenti (o di cui è divinità) può scegliere uno dei allineamenti di cui sopra a questo scopo. Inoltre, un campione della fede deve scegliere la benedizione corrispondente al suo allineamento scelto, anche se non è il suo allineamento male 'destro.",
+            "sourceDescription": "A champion of the faith must select one of the following as his chosen alignment: chaos, evil, good, or law. This choice must be one of the alignments shared by the champion of the faith and his deity. Champions of the faith who are neutral with no other alignment components (or whose deity is) can choose any of the above alignments for this purpose. Additionally, a champion of the faith must select the blessing corresponding to his chosen alignment, even if it's not on his deity's list of domains. His chosen alignment's opposite is referred to as his opposed alignment. Good and evil oppose one another, just as law and chaos oppose one another.",
+            "level": 1,
+            "relations": []
+          },
+          {
+            "name": "Arma sacra (Sop)",
+            "sourceName": "Sacred Weapon (Su)",
+            "description": "Un campione della fede ottiene la privilegio di classe arma sacra come normale. Tuttavia, questa capacità non concede la capacità di 4° livello per migliorare il campione dell'arma della fede con potere divino, né concede eventuali aumenti successivi a tale capacità.\n\nLivello 4: Ogni arma sacra impugnata da un campione della fede conta come avere il suo allineamento scelto al fine di superare la riduzione del danno.\n\nLivello 12: Una volta al giorno come azione veloce, un campione della fede può potenziare qualsiasi arma sacra con un'abilità speciale dell'arma basata sul suo allineamento scelto (anarchico per il caos, diabolico per il male, santo per il bene e assiomatico per la legge). Questo effetto dura 1 minuto.\n\nLivello 16: può usare questa capacità due volte al giorno.\n\nLivello 20: può usarlo tre volte al giorno.",
+            "sourceDescription": "A champion of the faith gains the sacred weapon class feature as normal. However, this ability does not grant the 4th-level ability to enhance the champion of the faith's weapon with divine power, nor does it grant any subsequent increases to that ability.\n\nLevel 4: Any sacred weapon wielded by a champion of the faith counts as having his chosen alignment for the purposes of overcoming damage reduction.\n\nLevel 12: Once per day as a swift action, a champion of the faith can enhance any one sacred weapon with a weapon special ability based on his chosen alignment (anarchic for chaos, unholy for evil, holy for good, and axiomatic for law). This effect lasts for 1 minute.\n\nLevel 16: He can use this ability twice a day.\n\nLevel 20: He can use this three times a day.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              }
+            ]
+          },
+          {
+            "name": "Individuazione dell’allineamento (Mag)",
+            "sourceName": "Detect Alignment (Sp)",
+            "description": "Un campione della fede può rilevare il suo allineamento opposto.\n\nAzione di movimento: Il campione della fede può concentrarsi su un singolo oggetto o creatura entro 60 piedi e determinare se possiede il suo allineamento opposto, come rilevare il caos / male / bene / legge, imparando la forza dell'aura come se l'avesse studiata per 3 round. Il campione della fede non rileva l'allineamento in qualsiasi altro oggetto o creatura quando utilizza questa capacità in questo modo.",
+            "sourceDescription": "A champion of the faith can detect his opposed alignment.\n\nMove action: The champion of the faith can focus on a single item or creature within 60 feet and determine whether it possesses his opposed alignment, as detect chaos/evil/good/law, learning the strength of the aura as if he had studied it for 3 rounds. The champion of the faith does not detect alignment in any other object or creature when using this ability in this way.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 3rd level",
+                "name": "Talenti bonus 3rd level (3° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Scimmia (Sop)",
+            "sourceName": "Smite (Su)",
+            "description": "Un campione della fede può concentrare i suoi poteri contro i suoi nemici scelti.\n\nAzione veloce: Il campione della fede sceglie un bersaglio a portata di mano per colpire. Se questo bersaglio è del suo allineamento opposto, il campione della fede aggiunge il suo bonus di Carisma (se presente) al suo assalto e aggiunge il suo livello di warpriest a tutti i colpi di danno fatti contro il bersaglio del suo insetto. Se il bersaglio del suo insetto è un estraneo con il sottotipo corrispondente al suo allineamento opposto, il bonus per danneggiare il primo bersaglio di trucchetto di trucioli. Il mite si rivolge a una creatura che non è del campione dell'allineamento opposto della fede, il mite viene sprecato senza effetto. L'effetto del mite rimane fino a quando il bersaglio del mite è morto o la prossima volta che il campione della fede riacquista incantesimi.\n\nL’uso di questa capacità consuma due usi della sua abilità di fervore.\n\nUso: 1 volta/giorno per quattro livelli di warpriest",
+            "sourceDescription": "A champion of the faith can focus his powers against his chosen foes.\n\nSwift action: The champion of the faith chooses one target within sight to smite. If this target is of his opposed alignment, the champion of the faith adds his Charisma bonus (if any) to his attack rolls and adds his warpriest level to all damage rolls made against the target of his smite. If the target of his smite is an outsider with the subtype corresponding to his opposed alignment, the bonus to damage on the first successful attack increases to 2 points of damage per warpriest level the champion of the faith possesses. Regardless of the target, smite attacks automatically bypass any DR the target possesses. In addition, while smite is in effect, the champion of the faith gains a deflection bonus equal to his Charisma modifier (if any) to his AC against attacks made by the target of the smite. If the smite targets a creature that's not of the champion of the faith's opposed alignment, the smite is wasted with no effect. The smite effect remains until the target of the smite is dead or the next time the champion of the faith regains spells.\n\nUsing this ability consumes two uses of his fervor ability.\n\nUsage: 1 time/day per four warpriest levels",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Channel energy",
+                "name": "Incanalare energia",
+                "featureId": "channel-energy-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Campione Divino",
+        "sourceName": "Divine Champion",
+        "description": "I campioni divini sono indissolubilmente devoti alle loro cause e specializzati nel portare battaglia ai nemici delle loro fedi. Sono simili ai paragoni divini in molti modi, ma tendono a concentrarsi maggiormente sulla capacità di combattimento della loro divinità piuttosto che cercare di diventare una manifestazione fisica della volontà della divinità.",
+        "sourceDescription": "Divine champions are unswervingly devoted to their causes, and specialize in bringing battle to the enemies of their faiths. They are similar to divine paragons in many ways, but tend to focus more on their deity's combat prowess rather than seeking to become a physical manifestation of the deity's will.",
+        "id": "divine_champion",
+        "sources": [
+          "Divine Anthology"
+        ],
+        "features": [
+          {
+            "name": "Devozione",
+            "sourceName": "Devotion",
+            "description": "Il potere di un campione divino deriva dalla sua stretta connessione con la sua divinità. Deve adorare una divinità e mantenere lo stesso allineamento di quella divinità.",
+            "sourceDescription": "A divine champion's power comes from his close connection to his deity. He must worship a deity, and must maintain the same alignment as that deity.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Campione Obbediente",
+            "sourceName": "Obedient Champion",
+            "description": "Il campione divino ottiene l'obbedienza divina come un'impresa bonus, anche se non soddisfa i requisiti dell'impresa. Quando un campione divino guadagna vantaggi da questo talento, ottiene il beneficio appropriato offerto dalla sua divinità, piuttosto che ottenere il vantaggio esaltato.",
+            "sourceDescription": "The divine champion gains Deific Obedience as a bonus feat, even if he doesn't meet the feat's prerequisites. When a divine champion gains boons from this feat, he gains the appropriate sentinel boon offered by his deity, rather than gaining the exalted boon.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 3rd level",
+                "name": "Talenti bonus 3rd level (3° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Conosci l'infedele (Str)",
+            "sourceName": "Know the Infidel (Ex)",
+            "description": "Il campione divino diventa un esperto nel combattere i nemici della sua fede.\n\nIl campione divino sceglie una divinità il cui allineamento si opponga a quello della propria su almeno un asse (bene e male oppure legge e caos), preferibilmente su entrambi. Se la sua divinità è neutrale, deve scegliere una divinità caotica malvagia, caotica buona, legale malvagia o legale buona. Il GM deve approvare la scelta e può consentire di scegliere una filosofia o un’organizzazione religiosa indipendente, come la Fede Verde, le reclute della Legione Pura o la Via Sussurrante, purché sia nemica della divinità del campione.\n\nIl campione divino ottiene un bonus di +2 su Raggirare, Intimidato, Conoscenza, Percezione e Senso Motivo contro i seguaci della fede nemica, così come un bonus di +2 su attacchi di armi e danni tirati fatti contro di loro. Inoltre, può provare le prove di abilità di conoscenza relativi alla divinità e alla sua chiesa non addestrata, anche se la CD è superiore a 10.\n\nEgli deve scegliere una divinità il cui allineamento è opposto all'allineamento della sua divinità in almeno un modo (bene contro male o legge contro caos); preferibilmente, egli dovrebbe scegliere una divinità il cui allineamento diametralmente si oppone a quello della sua divinità. Se il campione divino adora una divinità il cui allineamento è neutro, egli deve invece scegliere una divinità religiosa il cui allineamento è caotico male, caotico, male legale o bene legittimo. La scelta di questa discrezionalità è solo la divinità del nemico che è il cui allineamento è un campione di fede religiosa non è permesso di divinità di religione.\n\nLivello 12: Il campione divino può selezionare un'altra divinità da opporsi. Inoltre, il bonus contro i seguaci di una divinità che ha selezionato in precedenza (incluso quello appena selezionato, se lo si desidera) aumenta di +2.",
+            "sourceDescription": "The divine champion becomes an expert at combating enemies of his faith.\n\nHe must choose a deity whose alignment is opposed to his own deity's alignment in at least one way (good versus evil or law versus chaos); preferably, he should choose a deity whose alignments diametrically opposes that of his own deity. If the divine champion worships a deity whose alignment is neutral, he must instead select a deity whose alignment is chaotic evil, chaotic good, lawful evil, or lawful good. The choice of this enemy deity is subject to GM approval. At the GM's discretion, the divine champion may be allowed to choose a philosophy or religious organization that's not affiliated with a deity, such as the Green Faith, the Pure Legion recruit, or the Whispering Way, but only if that philosophy or religious organization is an enemy of the divine champion's deity.\n\nThe divine champion gains a +2 bonus on Bluff, Intimidate, Knowledge, Perception, and Sense Motive checks against followers of the enemy faith, as well as a +2 bonus on weapon attack and damage rolls made against them. Additionally, he can attempt Knowledge skill checks relating to the deity and its church untrained, even if the DC is higher than 10.\n\nHe must choose a deity whose alignment is opposed to his own deity's alignment in at least one way (good versus evil or law versus chaos); preferably, he should choose a deity whose alignment diametrically opposes that of his own deity. If the divine champion worships a deity whose alignment is neutral, he must instead select a deity whose alignment is chaotic evil, chaotic good, lawful evil, or lawful good. The choice of this enemy deity is subject to GM approval. At the GM's discretion, the divine champion may be allowed to choose a philosophy or religious organization that's not affiliated with a deity, such as the Green Faith, the Pure Legion, or the Whispering Way, but only if that philosophy or religious organization is an enemy of the divine champion's deity.\n\nLevel 12: The divine champion can select an additional deity to oppose. In addition, the bonus against the followers of any one deity he selected previously (including the one just selected, if so desired) increases by +2.",
+            "level": 6,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feats gained at 6th, 12th, and 18th levels",
+                "name": "Talenti bonus 6th, 12th, e 18th levels (6°, 12°, 18° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Fervent Boon (Mag)",
+            "sourceName": "Fervent Boon (Sp)",
+            "description": "Un campione divino può invocare la sua divinità per dei piccoli doni.\n\nSpendendo un uso del fervore, egli può lanciare una delle abilità magiche incluse nel primo boon sentinella della sua divinità. Spendendo un uso del fervore, egli può lanciare l'abilità magica che il boon normalmente concede tre usi al giorno; spendendo due usi di fervore egli può lanciare l'abilità magica che il boon normalmente concede due volte al giorno; e spendendo tre usi del fervore, egli può lanciare l'abilità magica contro qualsiasi uso del giorno.",
+            "sourceDescription": "A divine champion can call upon his deity for minor boons.\n\nBy spending fervor, he can cast one of the spell-like abilities included in his deity's first sentinel boon. By expending one use of fervor, he can cast the spell-like ability that the boon normally grants three uses of per day; by expending two uses of fervor he can cast the spell-like ability that the boon normally grants twice per day; and by expending three uses of fervor, he can cast the spell-like ability that the boon normally grants once per day. These uses don't count against any uses granted by the boon.",
+            "level": 9,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 9th level",
+                "name": "Talenti bonus 9th level (9° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Campione Feral",
+        "sourceName": "Feral Champion",
+        "description": "Quando un sacerdote di guerra si dedica a un dio del mondo naturale, a volte è benedetto da poteri soprannaturali che gli permettono di evocare potere e furia animalistica.",
+        "sourceDescription": "When a warpriest devotes himself to a god of the natural world, he is sometimes blessed with supernatural powers that allow him to evoke animalistic power and fury.",
+        "id": "feral_champion",
+        "sources": [
+          "Ultimate Wilderness"
+        ],
+        "features": [
+          {
+            "name": "Benedizione Ferale",
+            "sourceName": "Feral Blessing",
+            "description": "Un campione di selvaggi deve ricevere la benedizione Animale e non ottiene una seconda benedizione.",
+            "sourceDescription": "A feral champion must take the Animal blessing and does not gain a second blessing.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessings",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              }
+            ]
+          },
+          {
+            "name": "Artigli sacri (Sop)",
+            "sourceName": "Sacred Claws (Su)",
+            "description": "Piuttosto che potenziare un'arma fisica, un campione di artigli ferali coltiva artigli come armi naturali primarie su ogni mano. Questi artigli infliggono danni come arma sacra di un sacerdote di guerra e possono essere migliorati come tali.",
+            "sourceDescription": "Rather than empowering a physical weapon, a feral champion grows claws as primary natural weapons on each hand. These claws deal damage as a warpriest's sacred weapon and can be enhanced as such.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              }
+            ]
+          },
+          {
+            "name": "Forma selvatica (Sop)",
+            "sourceName": "Wild Shape (Su)",
+            "description": "Testo dall'abilità della classe druid.\n\nAzione standard: ottieni la capacità di trasformarti in qualsiasi animale piccolo o medio e viceversa. Le tue opzioni per nuove forme includono tutte le creature con il tipo di animale. Questa abilità funziona come la forma della bestia che incito, tranne come indicato qui. L'effetto dura 1 ora per livello di druido, o fino a quando non cambi. La forma scelta deve essere quella di un animale con cui sei familiare.\n\nPerdi la capacità di parlare mentre sei in forma animale perché sei limitato ai suoni che un animale normale e non addestrato può fare, ma puoi comunicare normalmente con altri animali dello stesso gruppo generale della tua nuova forma. (Il suono normale che un pappagallo selvatico fa è uno squawk, quindi cambiare in questa forma non consente la parola.)\n\nLivello 6: puoi formarti come bestia a forma di II, e ora puoi trasformarti in un animale grande o minuscolo.\n\nLivello 8: puoi formarti come bestia a forma di III, e ora puoi trasformarti in un animale enorme o diminutivo.",
+            "sourceDescription": "Text from the druid class ability.\n\nStandard action: You gain the ability to turn yourself into any Small or Medium animal and back again. Your options for new forms include all creatures with the animals type. This ability functions like the beast shape I spell, except as noted here. The effect lasts for 1 hour per druid level, or until you change back. The form chosen must be that of an animal with which you are familiar.\n\nYou lose your ability to speak while in animal form because you are limited to the sounds that a normal, untrained animal can make, but you can communicate normally with other animals of the same general grouping as your new form. (The normal sound a wild parrot makes is a squawk, so changing to this form does not permit speech.)\n\nLevel 6: You can wild shape as beast shape II, and you can now change into a Large or Tiny animal.\n\nLevel 8: You can wild shape as beast shape III, and you can now change into a Huge or Diminutive animal.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Forma selvatica (Sop)",
+            "sourceName": "Wild Shape (Su)",
+            "description": "Un campione di ferro guadagna forma selvaggia, come l'abilità druida con lo stesso nome, e tratta il suo livello di principe guerriero - 3 come il suo livello di druido efficace ai fini di questa capacità. Tuttavia, un campione di ferro non guadagna la capacità di assumere forme elementari o vegetali con forma selvaggia.\n\nUso: 1 tempo/giorno + 1 per quattro livelli di warpriest oltre il 7\n\nLivello 6: puoi formarti come bestia a forma di II, e ora puoi trasformarti in un animale grande o minuscolo.\n\nLivello 8: puoi formarti come bestia a forma di III, e ora puoi trasformarti in un animale enorme o diminutivo.\n\nPerdi la capacità di parlare mentre sei in forma animale perché sei limitato ai suoni che un animale normale e non addestrato può fare, ma puoi comunicare normalmente con altri animali dello stesso gruppo generale della tua nuova forma. (Il suono normale che un pappagallo selvatico fa è uno squawk, quindi cambiare in questa forma non consente la parola.)",
+            "sourceDescription": "A feral champion gains wild shape, as the druid ability of the same name, and treats his warpriest level - 3 as his effective druid level for the purposes of this ability. However, a feral champion does not gain the ability to take on elemental or plant forms with wild shape.\n\nUsage: 1 time/day + 1 per four warpriest levels beyond 7th\n\nLevel 6: You can wild shape as beast shape II, and you can now change into a Large or Tiny animal.\n\nLevel 8: You can wild shape as beast shape III, and you can now change into a Huge or Diminutive animal.\n\nYou lose your ability to speak while in animal form because you are limited to the sounds that a normal, untrained animal can make, but you can communicate normally with other animals of the same general grouping as your new form. (The normal sound a wild parrot makes is a squawk, so changing to this form does not permit speech.)",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Sacred armor",
+                "name": "Armatura sacra",
+                "featureId": "sacred-armor-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cappellano dell'Arsenale di Molthuni",
+        "sourceName": "Molthuni Arsenal Chaplain",
+        "description": "I cappellani dell'arsenale Molthuni sono sacerdoti di guerra addestrati nel distretto dell'Arsenal di Korholm, che rafforzano l'esercito della loro nazione concentrandosi sugli aspetti militanti dei loro dei.",
+        "sourceDescription": "Molthuni arsenal chaplains are warpriests trained in the Arsenal District in Korholm. They bolster their nation's military by focusing on the militant aspects of their gods.",
+        "id": "molthuni_arsenal_chaplain",
+        "sources": [
+          "Weapon Master's Handbook"
+        ],
+        "features": [
+          {
+            "name": "Benedizione di guerra (Sop)",
+            "sourceName": "War Blessing (Su)",
+            "description": "Un cappellano dell'arsenale Molthuni deve scegliere la guerra come sua benedizione, e può farlo anche se si tratta di un dominio non normalmente concesso dalla sua divinità. Non riceve una seconda benedizione.\n\nLivello 7: Un cappellano dell'arsenale Molthuni ottiene la Benedizione Rapida (Guerra) come prodezza bonus anche se non soddisfa i requisiti, ma non può concedersi una Benedizione di Guerra come azione veloce con Benedizione Rapida fino a quando non è almeno al 10° livello.\n\nLivello 13: Un cappellano dell'arsenale di Molthuni può usare la benedizione della guerra su un alleato fino a 30 piedi spendendo un ulteriore uso dell'abilità di benedizione.\n\nLivello 16: Un cappellano dell'arsenale di Molthuni può usare la benedizione della guerra su un secondo bersaglio con un solo uso dell'abilità della benedizione.\n\nLivello 19: Un cappellano dell'arsenale Molthuni può usare la benedizione della guerra su un numero qualsiasi di bersagli contemporaneamente con un solo uso della capacità di benedizione.",
+            "sourceDescription": "A Molthuni arsenal chaplain must choose War as his blessing, and can do so even if it is a domain not normally granted by his deity. He does not receive a second blessing.\n\nLevel 7: A Molthuni arsenal chaplain gains Quicken Blessing (War) as a bonus feat even if he does not meet the prerequisites, but cannot grant a War blessing to himself as a swift action with Quicken Blessing until he is at least 10th level.\n\nLevel 13: A Molthuni arsenal chaplain can use the War blessing on an ally at a range of up to 30 feet by spending an additional use of the blessing ability.\n\nLevel 16: A Molthuni arsenal chaplain can use the War blessing on a second target with a single use of the blessing ability.\n\nLevel 19: A Molthuni arsenal chaplain can use the War blessing on any number of targets at once with a single use of the blessing ability.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessing",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Sacred armor",
+                "name": "Armatura sacra",
+                "featureId": "sacred-armor-su"
+              }
+            ]
+          },
+          {
+            "name": "Addestramento nelle armi (Str)",
+            "sourceName": "Weapon Training (Ex)",
+            "description": "Testo della classe di combattimento.\n\nSeleziona un gruppo di armi. Ogni volta che attacchi con un'arma di questo gruppo, ottieni un bonus +1 sui tiri per colpire e danno. Aggiungi anche questo bonus a qualsiasi prova di manovra in combattimento effettuato con armi di questo gruppo. Questo bonus si applica anche al tuo DMC quando difendi contro i tentativi di disarmo e affondamento fatti contro le armi di questo gruppo.\n\nLivello 9: Seleziona un nuovo gruppo di armi e ottieni il bonus +1 quando usi armi di quel gruppo. Il bonus del gruppo selezionato in precedenza aumenta a +2.\n\nLivello 13: Seleziona un nuovo gruppo di armi e ottieni il bonus +1 quando usi armi di quel gruppo. I bonus dei gruppi precedentemente selezionati aumentano a +2 e +3.\n\nLivello 17: Seleziona un nuovo gruppo di armi e ottieni il bonus +1 quando usi armi di quel gruppo. I bonus dei gruppi precedentemente selezionati aumentano a +2, +3 e +4.\n\nI bonus concessi da gruppi sovrapposti non si accumulano. Prendi il bonus più alto concesso per un'arma se risiede in due o più gruppi.",
+            "sourceDescription": "Text from the fighter class ability.\n\nSelect one weapon groups. Whenever you attack with a weapon from this group, you gain a +1 bonus on attack and damage rolls. You also add this bonus to any combat maneuver checks made with weapons from this group. This bonus also applies to your CMD when defending against disarm and sunder attempts made against weapons from this group.\n\nLevel 9: You select a new weapon group and gain the +1 bonus when using weapons from that group. Your previously selected group's bonus increases to +2.\n\nLevel 13: You select a new weapon group and gain the +1 bonus when using weapons from that group. Your previously selected groups' bonuses increase to +2 and +3.\n\nLevel 17: You select a new weapon group and gain the +1 bonus when using weapons from that group. Your previously selected groups' bonuses increase to +2, +3, and +4.\n\nBonuses granted from overlapping groups do not stack. Take the highest bonus granted for a weapon if it resides in two or more groups.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Arma sacra (Sop)",
+            "sourceName": "Sacred Weapon (Su)",
+            "description": "Il danno di base dell'arma sacra di un cappellano dell'arsenale Molthuni non aumenta sopra 1d6.",
+            "sourceDescription": "The base damage of a Molthuni arsenal chaplain's sacred weapon does not increase above 1d6.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              }
+            ]
+          },
+          {
+            "name": "Addestramento nelle armi (Str)",
+            "sourceName": "Weapon Training (Ex)",
+            "description": "Un cappellano dell'arsenale Molthuni ottiene l'addestramento alle armi secondo la caratteristica della classe da combattimento, ma i benefici di questo addestramento alle armi si applicano solo alle sue armi sacre (armi con cui il sacerdote di guerra ha preso fuoco sulle armi).\n\nSeleziona un gruppo di armi. Ogni volta che attacchi con un'arma di questo gruppo, ottieni un bonus +1 sui tiri per colpire e danno. Aggiungi anche questo bonus a qualsiasi prova di manovra in combattimento effettuato con armi di questo gruppo. Questo bonus si applica anche alla tua DMC quando difendi contro i tentativi di disarmo e affondamento fatti contro le armi di questo gruppo.\n\nLivello 9: Seleziona un nuovo gruppo di armi e ottieni il bonus +1 quando usi armi di quel gruppo. Il bonus del gruppo selezionato in precedenza aumenta a +2.\n\nLivello 13: Seleziona un nuovo gruppo di armi e ottieni il bonus +1 quando usi armi di quel gruppo. I bonus dei gruppi precedentemente selezionati aumentano a +2 e +3.\n\nLivello 17: Seleziona un nuovo gruppo di armi e ottieni il bonus +1 quando usi armi di quel gruppo. I bonus dei gruppi precedentemente selezionati aumentano a +2, +3 e +4.\n\nI bonus concessi da gruppi sovrapposti non si accumulano. Prendi il bonus più alto concesso per un'arma se risiede in due o più gruppi.",
+            "sourceDescription": "A Molthuni arsenal chaplain gains weapon training as per the fighter class feature, but the benefits of this weapon training apply only to the his sacred weapons (weapons with which the warpriest has taken Weapon Focus).\n\nSelect one weapon group. Whenever you attack with a weapon from this group, you gain a +1 bonus on attack and damage rolls. You also add this bonus to any combat maneuver checks made with weapons from this group. This bonus also applies to your CMD when defending against disarm and sunder attempts made against weapons from this group.\n\nLevel 9: You select a new weapon group and gain the +1 bonus when using weapons from that group. Your previously selected group's bonus increases to +2.\n\nLevel 13: You select a new weapon group and gain the +1 bonus when using weapons from that group. Your previously selected groups' bonuses increase to +2 and +3.\n\nLevel 17: You select a new weapon group and gain the +1 bonus when using weapons from that group. Your previously selected groups' bonuses increase to +2, +3, and +4.\n\nBonuses granted from overlapping groups do not stack. Take the highest bonus granted for a weapon if it resides in two or more groups.",
+            "level": 5,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Channel energy",
+                "name": "Incanalare energia",
+                "featureId": "channel-energy-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Comandante Divino",
+        "sourceName": "Divine Commander",
+        "description": "Alcuni preti di guerra sono chiamati a guidare grandi eserciti e affrontare legioni di nemici. Questi comandanti divini vivono per la guerra e combattono per la gloria. I loro cuori si accendono alle grida di battaglia, e si caricano con il simbolo della loro divinità tenuto in alto. Questi leader di eserciti lo fanno per promuovere l'agenda della loro fede, e conducono eserciti di devoti seguaci disposti a dare la loro vita per la causa. (Diverse delle abilità del comandante divino riferimento e interagire con le regole di combattimento di massa).",
+        "sourceDescription": "Some warpriests are called to lead great armies and face legions of foes. These divine commanders live for war and fight for glory. Their hearts quicken at battle cries, and they charge forth with their deity's symbol held high. These leaders of armies do so to promote the agenda of their faith, and lead armies of devoted followers willing to give their lives for the cause. (Several of the divine commander's abilities reference and interact with the mass combat rules.)",
+        "id": "divine_commander",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Cavalcatura (Str)",
+            "sourceName": "Mount (Ex)",
+            "description": "Un comandante divino ottiene il servizio di un cavallo fedele e fidato per portarla in battaglia. Questo monte funziona come compagno di animale di un druido, usando il livello del comandante divino come suo livello efficace druido. La creatura deve essere una che è in grado di guidare e deve essere adatto come un monte. Un comandante divino medio può selezionare un cammello o un cavallo. Un piccolo comandante divino può selezionare un pony o un lupo, ma può anche selezionare un cane adatto. Questa nuova cavalcatura non ottiene il collegamento, l'evasione, la devozione o le abilità speciali di evasione migliorate fino alla prossima volta che il comandante divino guadagna un livello.",
+            "sourceDescription": "A divine commander gains the service of a loyal and trusty steed to carry her into battle. This mount functions as a druid's animal companion, using the divine commander's level as her effective druid level. The creature must be one that she is capable of riding and must be suitable as a mount. A Medium divine commander can select a camel or a horse. A Small divine commander can select a pony or wolf, but can also select a boar or a dog if she is at least 4th level. (The GM might approve other animals as suitable mounts.) A divine commander does not take an armor check penalty on Ride checks while riding this mount. The mount is always considered combat trained, and begins play with Light Armor Proficiency as a bonus feat. A divine commander's mount does not gain the share spells special ability. Should a divine commander's mount die, she can find another mount to serve her after 1 week of mourning. This new mount does not gain the link, evasion, devotion, or improved evasion special abilities until the next time the divine commander gains a level.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Blessings",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              }
+            ]
+          },
+          {
+            "name": "Tattico di battaglia (Str)",
+            "sourceName": "Battle Tactician (Ex)",
+            "description": "Un comandante divino ottiene un'impresa di lavoro di squadra come un'impresa bonus. Deve soddisfare i requisiti per questo talento.\n\nAzione standard: Il comandante divino può concedere questo talento a tutti gli alleati entro 30 piedi che possono vederla e ascoltarla. Gli alleati mantengono l'uso di questo talento bonus per 4 round. Gli alleati non hanno bisogno di soddisfare i prerequisiti di questo talento bonus.\n\nUso: 1 tempo/giorno + 1 per sei livelli di warpriest oltre 3rd\n\nLivello 5: La quantità di tempo che gli alleati guadagnano questo talento diventa 5 round.\n\nLivello 7: La quantità di tempo che gli alleati guadagnano questo talento aumenta a 6 round.\n\nLivello 9: La quantità di tempo che gli alleati guadagnano questo talento diventa 7 round.\n\nLivello 11: La quantità di tempo che gli alleati guadagnano questo talento aumenta a 8 round.\n\nLivello 13: La quantità di tempo che gli alleati guadagnano questo talento diventa 9 round.\n\nLivello 15: La quantità di tempo che gli alleati guadagnano questo talento aumenta a 10 round.\n\nLivello 17: La quantità di tempo che gli alleati guadagnano questo talento diventa 11 round.\n\nLivello 19: La quantità di tempo che gli alleati guadagnano questo talento aumenta a 12 round.",
+            "sourceDescription": "A divine commander gains a teamwork feat as a bonus feat. She must meet the prerequisites for this feat.\n\nStandard action: The divine commander can grant this feat to all allies within 30 feet who can see and hear her. Allies retain the use of this bonus feat for 4 rounds. Allies do not need to meet the prerequisites of this bonus feat.\n\nUsage: 1 time/day + 1 per six warpriest levels beyond 3rd\n\nLevel 5: The amount of time allies gain this feat becomes 5 rounds.\n\nLevel 7: The amount of time allies gain this feat increases to 6 rounds.\n\nLevel 9: The amount of time allies gain this feat becomes 7 rounds.\n\nLevel 11: The amount of time allies gain this feat increases to 8 rounds.\n\nLevel 13: The amount of time allies gain this feat becomes 9 rounds.\n\nLevel 15: The amount of time allies gain this feat increases to 10 rounds.\n\nLevel 17: The amount of time allies gain this feat becomes 11 rounds.\n\nLevel 19: The amount of time allies gain this feat increases to 12 rounds.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 3rd level",
+                "name": "Talenti bonus 3rd level (3° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Monte benedetto (Sop)",
+            "sourceName": "Blessed Mount (Su)",
+            "description": "La cavalcatura di un comandante divino diventa una creatura benedetta dalla sua divinità. La cavalcatura del comandante divino guadagna il modello celeste, entropico, diabolico o risoluto, che corrisponde all'allineamento della divinità del sacerdote guerriero (celestiale per il bene, entropico per il caotico, diabolico per il male e risoluto per il legittimo). Se la divinità riceve più di un allineamento, il comandante divino può selezionare quale dei due tipi di comando divino è il tipo di un altro. La prossima volta che il comandante divino guadagna un livello, benedetta.",
+            "sourceDescription": "A divine commander's mount becomes a creature blessed by his deity. The divine commander's mount gains either the celestial, entropic, fiendish, or resolute template, matching the alignment of the warpriest's deity (celestial for good, entropic for chaotic, fiendish for evil, and resolute for lawful). If the deity matches more than one alignment, the divine commander can select which of the two templates the mount receives. Once the type of template is selected, it cannot be changed. If the divine commander's deity is neutral with no other alignment components, the mount receives spell resistance equal to the divine commander's level + 5, as well as resistance 10 against two types of energy damage of the divine commander's choice. If a divine commander's mount dies and the divine commander finds another mount, the new mount becomes a blessed mount the next time the divine commander gains a level.",
+            "level": 6,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 6th level",
+                "name": "Talenti bonus 6th level (6° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Tattico di battaglia maggiore (Str)",
+            "sourceName": "Greater Battle Tactician (Ex)",
+            "description": "Il comandante divino ottiene un'ulteriore talento di lavoro di squadra come un'impresa bonus. Deve soddisfare i requisiti per questo talento. Il comandante divino può concedere questo talento ai suoi alleati usando l'abilità tattica di battaglia. Inoltre, usare l'abilità tattica di battaglia è ora un'azione veloce.",
+            "sourceDescription": "The divine commander gains an additional teamwork feat as a bonus feat. She must meet the prerequisites for this feat. The divine commander can grant this feat to her allies using the battle tactician ability. Additionally, using the battle tactician ability is now a swift action.",
+            "level": 12,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 12th level",
+                "name": "Talenti bonus 12th level (12° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Benedizione dell'esercito (Sop)",
+            "sourceName": "Bless Army (Su)",
+            "description": "Un comandante divino può innalzare il suo santo simbolo in alto e dare una benedizione all'esercito che sta conducendo. L'esercito del comandante divino ottiene un bonus +1 all'OM e al DV dell'esercito. Questo è un bonus sacro se il sacerdote di guerra è allineato bene o in grado di lanciare spontaneamente incantesimi di cura, ed è un bonus profano se il sacerdote di guerra è allineato male o in grado di lanciare spontaneamente incantesimi di infliggere.\n\nL'uso di questa abilità richiede al comandante divino di spendere due usi della sua abilità di fervore. Questo bonus dura 1 battaglia e deve essere eseguito durante la fase tattica della battaglia. Se questo viene eseguito quando un combattimento di massa non è imminente, il fervore viene speso senza concedere alcun bonus.",
+            "sourceDescription": "A divine commander can raise her holy symbol high and give a blessing to the army she is leading. The divine commander's army gains a +1 bonus to the army's OM and DV. This is a sacred bonus if the warpriest is good-aligned or able to spontaneously cast cure spells, and it is a profane bonus if the warpriest is evil-aligned or able to spontaneously cast inflict spells.\n\nUsing this ability requires the divine commander to expend two uses of her fervor ability. This bonus lasts for 1 battle, and it must be performed during the tactics phase of the battle. If this is performed when a mass combat is not imminent, the fervor is spent without granting any bonus.",
+            "level": 15,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 15th level",
+                "name": "Talenti bonus 15th level (15° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Disincantatore",
+        "sourceName": "Disenchanter",
+        "description": "Mentre molti preti di guerra si concentrano sulle minacce al corpo, il disincantatore si concentra sui pericoli per la mente e l'anima. Usando il potere del suo patrono, il disincantatore cerca di tenere sotto controllo i poteri della magia.",
+        "sourceDescription": "While many warpriests focus on threats to the body, the disenchanter focuses on dangers to the mind and the soul. Using the power of his patron, the disenchanter seeks to keep the powers of magic in check.",
+        "id": "disenchanter",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Talenti bonus (Str)",
+            "sourceName": "Bonus Feats (Ex)",
+            "description": "Ogni volta che un disincantatore ottiene un'impresa bonus, deve scegliere tra la seguente lista: Grande forza d'animo, Controincantesimo migliorato, Volontà di ferro, Riflessi di fulmine, Focus abilità (Sapienza Magica) o Focus incantesimo (abiura).\n\nLivello 6: aggiunge i seguenti talenti a questa lista: Dispel Synergy, Miglioramento della Grande Fortitude, Miglioramento della Volontà di Ferro e Miglioramento dei Riflessi di Fulmini.\n\nLivello 12: aggiunge i seguenti talenti a questa lista: Dispel distruttivo, Dispelling Critical, Parry Spell e Ray Shield.\n\nNon ha bisogno di soddisfare i requisiti per questi talenti.",
+            "sourceDescription": "Whenever a disenchanter gains a bonus feat, he must choose from the following list: Great Fortitude, Improved Counterspell, Iron Will, Lightning Reflexes, Skill Focus (Spellcraft), or Spell Focus (abjuration).\n\nLevel 6: He adds the following feats to this list: Dispel Synergy, Improved Great Fortitude, Improved Iron Will, and Improved Lightning Reflexes.\n\nLevel 12: He adds the following feats to this list: Destructive Dispel, Dispelling Critical, Parry Spell, and Ray Shield.\n\nHe need not meet the prerequisites for these feats.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Bonus feats",
+                "name": "Talenti bonus",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Interferenza mistica (Sop)",
+            "sourceName": "Mystic Interference (Su)",
+            "description": "Un disincantatore può incanalare un'esplosione di pura magia di abjuration per concedere protezione a se stesso e a tutti gli alleati con 30 piedi. Le creature colpite ricevono un bonus sui tiri salvezza contro incantesimi e abilità magiche per un numero di round pari al suo livello di warpriest. Il bonus è pari a un quarto del suo livello di warpriest. Questo è un bonus sacro se il warpriest è in grado di allinearsi bene o in grado di lanciare spontaneamente un bonus di incantesimo.",
+            "sourceDescription": "A disenchanter can channel a burst of pure abjuration magic to grant protection to himself and all allies with 30 feet. Affected creatures receive a bonus on saving throws against spells and spell-like abilities for a number of rounds equal to his warpriest level. The bonus is equal to one-fourth of his warpriest level. This is a sacred bonus if the warpriest is good-aligned or able to spontaneously cast cure spells, and a profane bonus if the warpriest is evil-aligned or able to spontaneously cast inflict spells. Using this ability consumes two uses of his fervor ability.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Channel energy",
+                "name": "Incanalare energia",
+                "featureId": "channel-energy-su"
+              }
+            ]
+          },
+          {
+            "name": "Incantamento Banish (Sop)",
+            "sourceName": "Banish Enchantment (Su)",
+            "description": "Un disincantatore impara a focalizzare la sua interferenza mistica.\n\nAzione standard: può consumare due usi della sua abilità di fervore per colpire una singola creatura entro 30 piedi con una magia di dissipazione mirata.",
+            "sourceDescription": "A disenchanter learns to focus his mystic interference.\n\nStandard action: He can consume two uses of his fervor ability to target a single creature within 30 feet with a targeted dispel magic.",
+            "level": 6,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 6th level",
+                "name": "Talenti bonus 6th level (6° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sacerdote della forgia",
+        "sourceName": "Forgepriest",
+        "description": "Armatori di squisita abilità, i forgepreti si ispirano alla loro divinità per produrre le armi e le armature più perfette che possono, il meglio per equipaggiare gli eserciti dei fedeli.",
+        "sourceDescription": "Armorers of exquisite skill, forgepriests take inspiration from their deity to produce the most perfect weapons and armor they can, the better to equip the armies of the faithful.",
+        "id": "forgepriest",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Gli incantesimi di Smith",
+            "sourceName": "Smith's Spells",
+            "description": "Un forgepriest aggiunge i seguenti incantesimi alla sua lista di incantesimi al livello di magia elencato.\n\nLivello 1: Giuria, scudo\n\nLivello 2: metallo di calore, frantumazione\n\nLivello 3: bordo di chiodo, tempra, arma versatile\n\nLivello 4: Involucro di lame\n\nLivello 5: Fabbricate, creazione principale\n\nLivello 6: La spada di Mago",
+            "sourceDescription": "A forgepriest adds the following spells to his spell list at the listed spell level.\n\nLevel 1: Jury rig, shield\n\nLevel 2: Heat metal, shatter\n\nLevel 3: Keen edge, quench, versatile weapon\n\nLevel 4: Wreath of blades\n\nLevel 5: Fabricate, major creation\n\nLevel 6: Mage's sword›",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Calore della Forgia (Sop)",
+            "sourceName": "Heat of the Forge (Su)",
+            "description": "Livello 6: Un forgepriest ottiene resistenza al fuoco 5.\n\nLivello 13: Questa resistenza aumenta a 10.",
+            "sourceDescription": "Level 6: A forgepriest gains fire resistance 5.\n\nLevel 13: This resistance increases to 10.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 6th level",
+                "name": "Talenti bonus 6th level (6° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Benedizioni",
+            "sourceName": "Blessings",
+            "description": "Un forgepriest sceglie una sola benedizione.",
+            "sourceDescription": "A forgepriest selects only one blessing.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessings",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              }
+            ]
+          },
+          {
+            "name": "Forge Mastery (Str)",
+            "sourceName": "Forge Mastery (Ex)",
+            "description": "Un forgepriest aggiunge un bonus pari alla metà del suo livello a tutte le prove di Artigianato per fare oggetti metallici, armature e armi.",
+            "sourceDescription": "A forgepriest adds a bonus equal to half his level to all Craft checks to make metal items, armor, and weapons.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "2nd blessing normally gained by a warpriest",
+                "name": "2° benedizione normalmente ottenuta da un sacerdote di guerra"
+              }
+            ]
+          },
+          {
+            "name": "Talenti bonus",
+            "sourceName": "Bonus Feats",
+            "description": "Un forgepriest può selezionare i talenti di creazione di oggetti oltre ai talenti di combattimento quando ottiene un'impresa bonus.",
+            "sourceDescription": "A forgepriest can select item creation feats in addition to combat feats when he gains a bonus feat.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Bonus feats",
+                "name": "Talenti bonus",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Artigianato armi magiche e armatura",
+            "sourceName": "Craft Magic Arms and Armor",
+            "description": "Un forgepriest guadagna Artigianato armi magiche e armatura come un'impresa bonus.",
+            "sourceDescription": "A forgepriest gains Craft Magic Arms and Armor as a bonus feat.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 3rd level",
+                "name": "Talenti bonus 3rd level (3° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Il legame del creatore (Sop)",
+            "sourceName": "Creator's Bond (Su)",
+            "description": "Quando un forgeprete usa la sua abilità di arma sacra con un oggetto che ha creato personalmente, può spendere due usi della sua abilità di fervore per aumentare il bonus concesso da 1.\n\nUna volta che il forgepriest ha l'abilità di armatura sacra, può anche usare questa abilità in combinazione con quella.",
+            "sourceDescription": "When a forgepriest uses his sacred weapon ability with an item he created personally, he can expend two uses of his fervor ability to increase the bonus granted by 1.\n\nOnce the forgepriest has the sacred armor ability, he can also use this ability in conjunction with that.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Channel energy",
+                "name": "Incanalare energia",
+                "featureId": "channel-energy-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Il pupazzo del Godclaw",
+        "sourceName": "Fist of the Godclaw",
+        "description": "Dedicati al controllo divino della legge, questi fanatici cercano di stabilire un ordine assoluto. Disciplinati e precisi, conducono i loro alleati contro le orde caotiche.",
+        "sourceDescription": "Devoted to the divine control of law above all else, these zealots seek to establish absolute order. Disciplined and precise, they lead their allies against the chaotic hordes.",
+        "id": "fist_of_the_godclaw",
+        "sources": [
+          "Disciple's Doctrine"
+        ],
+        "features": [
+          {
+            "name": "Deità",
+            "sourceName": "Deity",
+            "description": "Un pugno del Godclaw deve adorare Abadar, Asmodeus, Iomedae, Irori, o Torrag. In alternativa, il pugno del Godclaw deve venerare il pantheon di queste divinità conosciute come il Godclaw.",
+            "sourceDescription": "A fist of the Godclaw must worship Abadar, Asmodeus, Iomedae, Irori, or Torag. Alternatively, the fist of the Godclaw must venerate the pantheon of these deities known as the Godclaw.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Benedizioni del Godclaw (Str)",
+            "sourceName": "Blessings of the Godclaw (Ex)",
+            "description": "Un pugno del Dio-claw deve selezionare la benedizione della Legge e la benedizione del Dio-claw.",
+            "sourceDescription": "A fist of the Godclaw must select the Law blessing and the Godclaw blessing.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessings",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              }
+            ]
+          },
+          {
+            "name": "Rileva il caos (Mag)",
+            "sourceName": "Detect Chaos (Sp)",
+            "description": "Un pugno del Godclaw può rilevare il caos tre volte al giorno come un'abilità magica, usando il suo livello di sacerdote di guerra come livello dell’incantatore. Se il pugno del Godclaw ha già, o successivamente guadagna, la capacità di lanciare rileva il caos, allora può lanciare rilevare il caos a volontà come un'abilità magica.",
+            "sourceDescription": "A fist of the Godclaw can cast detect chaos three times per day as a spell-like ability, using his warpriest level as his caster level. If the fist of the Godclaw already has, or later gains, the ability to cast detect chaos, then he can cast detect chaos at will as a spell-like ability.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 3rd level",
+                "name": "Talenti bonus 3rd level (3° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Canale di allineamento (Sun)",
+            "sourceName": "Alignment Channel (Su)",
+            "description": "Un pugno del Godclaw ottiene l'allineamento come un'impresa bonus. Quando usa questo talento e spende fervore per incanalare energia, può danneggiare solo gli estranei con il sottotipo caotico. Inoltre, quando usa questo talento, spende solo un uso del suo fervore per incanalare energia e infligge 1d6 danni per ogni 2 livelli di preti di guerra che ha.\n\nLivello 12: Un pugno del Godclaw può spendere un ulteriore uso di fervore per incanalare l'energia come azione di movimento.",
+            "sourceDescription": "A fist of the Godclaw gains Alignment Channel as a bonus feat. When he uses this feat and spends fervor to channel energy, he can harm only outsiders with the chaotic subtype. Additionally, when using this feat, he expends only one use of his fervor to channel energy and deals 1d6 points of damage for every 2 warpriest levels he has.\n\nLevel 12: A fist of the Godclaw can expend an additional use of fervor to channel energy as a move action.",
+            "level": 6,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feats gained at 6th level and 12th level",
+                "name": "Talenti bonus 6th level e 12th level (6°, 12° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Aspetti di legge (Str)",
+            "sourceName": "Aspect of Law (Ex)",
+            "description": "Un pugno di Dio può incanalare un aspetto della legge, diventando ancora più inflessibile.\n\nAzione veloce: una volta al giorno, un sacerdote di guerra può trattare il suo livello come il suo bonus di attacco di base, guadagna RD 20 / caotico e diventa immune agli effetti che colpiscono la mente. Inoltre, può prendere il risultato medio su qualsiasi rullo di dado invece di rotolare normalmente. Questa capacità dura 1 minuto.",
+            "sourceDescription": "A fist of the Godclaw can channel an aspect of law, growing even more inflexible.\n\nSwift action: Once per day, a warpriest can treat his level as his base attack bonus, gains DR 20/chaotic, and becomes immune to mind-affecting effects. In addition, he can take the average result on any die roll instead of rolling normally. This ability lasts for 1 minute.",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Aspect of war",
+                "name": "Aspetto della guerra",
+                "featureId": "aspect-of-war-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "La lama della libertà",
+        "sourceName": "Liberty's Blade",
+        "description": "Ci sono alcuni che trovano nella chiamata alla libertà qualcosa di primordiale e spirituale, ancor più degli altri Andoreni. Queste lame della libertà diventano preti di guerra di divinità che diffondono la libertà, e si dirigono verso vite di avventura come cavalieri o avventurieri dell'Aquila, difendendo la libertà ovunque vadano.",
+        "sourceDescription": "There are some who find in the call to freedom something primal and spiritual, even more so than other Andorens. These liberty's blades become warpriests of deities who spread freedom, and they head to lives of adventure as Eagle Knights or adventurers, championing liberty wherever they go.",
+        "id": "libertys_blade",
+        "sources": [
+          "Advanced Class Origins"
+        ],
+        "features": [
+          {
+            "name": "Focus sulla libertà (Sop)",
+            "sourceName": "Freedom's Focus (Su)",
+            "description": "La lama di una libertà deve scegliere la benedizione di Liberazione.",
+            "sourceDescription": "A liberty's blade must select the Liberation blessing. He does not gain a second blessing.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessings",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              }
+            ]
+          },
+          {
+            "name": "Il diavolo (Sop)",
+            "sourceName": "Devilslayer (Su)",
+            "description": "La lama di una libertà aggiunge la bane del diavolo alla lista dei miglioramenti che può aggiungere alla sua arma sacra.",
+            "sourceDescription": "A liberty's blade adds devil bane to the list of enhancements he can add to his sacred weapon.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              }
+            ]
+          },
+          {
+            "name": "Canale Liberty (Sop)",
+            "sourceName": "Channel Liberty (Su)",
+            "description": "Quando la lama di una libertà incanala l'energia per guarire, gli effetti della sua guarigione si dimezzano, ma tutte le creature colpite dalla sua guarigione beneficiano istantaneamente come se da un incantesimo di comando liberatorio a livello dell’incantatore della lama della libertà. Quando incanala al male, la lama della libertà danneggia i diavoli come se usasse il canale di allineamento invece di danneggiare i non morti, e lei infligge il doppio della normale quantità di danni.",
+            "sourceDescription": "When a liberty's blade channels energy to heal, the effects of his healing is halved, but all creatures affected by his healing instantly benefit as if from a liberating command spell at the liberty's blade's caster level. When channeling to harm, the liberty's blade harms devils as if using Alignment Channel instead of harming undead, and she deals double the normal amount of damage.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Channel energy",
+                "name": "Incanalare energia",
+                "featureId": "channel-energy-su"
+              }
+            ]
+          },
+          {
+            "name": "Scudo contro l'inferno (Sop)",
+            "sourceName": "Shield Against Hellspawn (Su)",
+            "description": "La lama di una libertà aggiunge il diavolo sfidante alla lista dei miglioramenti che può aggiungere alla sua armatura sacra.",
+            "sourceDescription": "A liberty's blade adds devil defiant to the list of enhancements that he can add to his sacred armor.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Sacred armor",
+                "name": "Armatura sacra",
+                "featureId": "sacred-armor-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Leader di culto",
+        "sourceName": "Cult Leader",
+        "description": "Denominati fanatici, pazzi o ossessivi, i cultisti si considerano veri devoti della loro divinità. E i gerarchi di quei devoti, i leader del culto, sono i più fanatici di tutti. I leader del culto sono noti per aver rivolto cuori ragionevoli verso insegnamenti corrotti e colpire coloro che ostacolano la loro agenda.",
+        "sourceDescription": "Referred to as fanatics, lunatics, or obsessives, cultists see themselves as genuine devotees of their deity. And the hierarchs of those devotees, the cult leaders, are the most fanatical of them all. Cult leaders are known for turning reasonable hearts toward corrupted teachings and striking at those that get in the way of their agenda.",
+        "id": "cult_leader",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Acrobatica, Raggirare, dis, Artista della Fuga, Conoscenza (locale), Percezione, Rapidità di Mano, Furtività\n\nAbilità della classe rimosse: Maneggiare animali, Conoscenza (ingegneria), Ride, Sopravvivenza, Nuoto",
+            "sourceDescription": "Additional class skills: Acrobatics, bluff, dis, Escape Artist, Knowledge (local), Perception, Sleight of Hand, Stealth\n\nRemoved class skills: Handle Animal, Knowledge (engineering), Ride, Survival, Swim",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Classifica delle abilità per livello",
+            "sourceName": "Skill Ranks per Level",
+            "description": "4 + modificatore di int.",
+            "sourceDescription": "4 + Int modifier.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Competenze in armi e armature",
+            "sourceName": "Weapon and Armor Proficiency",
+            "description": "I capi di culto sono abili con tutte le armi semplici, oltre alla balestra a mano, allo stupro, alla linfa, alla balestra e alla spada corta, nonché all'arma preferita della loro divinità. Sono abili con armature leggere e scudi leggeri. Il leader di culto non ottiene il fuoco dell'arma come un'impresa bonus come farebbe normalmente un sacerdote di guerra.",
+            "sourceDescription": "Cult leaders are proficient with all simple weapons, plus the hand crossbow, rapier, sap, shortbow, and short sword, as well as the favored weapon of their deity. They are proficient with light armor and light shields. The cult leader does not gain Weapon Focus as a bonus feat as a warpriest normally would.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Weapon and armor proficiencies",
+                "name": "Competenze in armi e armature",
+                "featureId": "weapon-and-armor-proficiency"
+              }
+            ]
+          },
+          {
+            "name": "Ben nascosto (Str)",
+            "sourceName": "Well-Hidden (Ex)",
+            "description": "Un leader di culto ottiene un bonus di +2 sulle prove di Camuffare e Furtività.",
+            "sourceDescription": "A cult leader gains a +2 bonus on Disguise and Stealth checks.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Focus weapon",
+                "name": "Arma focalizzata",
+                "featureId": "focus-weapon"
+              }
+            ]
+          },
+          {
+            "name": "Attacco furtivo (Str)",
+            "sourceName": "Sneak Attack (Ex)",
+            "description": "Un leader di culto ottiene l'abilità di attacco di furtività, come caratteristica della classe canaglia. Se ha già un attacco di furtività da un'altra classe, il danno extra delle classi che concedono lo stack di attacco di furtività allo scopo di determinare i dadi di danno extra dell'attacco di furtività. Questo danno extra è 1d6.\n\nLivello 6: Il danno diventa 2d6.\n\nLivello 9: il danno aumenta a 3d6.\n\nLivello 12: Il danno diventa 4d6.\n\nLivello 15: il danno aumenta a 5d6.\n\nLivello 18: il danno diventa 6d6.",
+            "sourceDescription": "A cult leader gains the sneak attack ability, as the rogue class feature. If he already has sneak attack from another class, the extra damage from the classes that grant sneak attack stack for the purpose of determining the sneak attack's extra damage dice. This extra damage is 1d6.\n\nLevel 6: The damage becomes 2d6.\n\nLevel 9: The damage increases to 3d6.\n\nLevel 12: The damage becomes 4d6.\n\nLevel 15: The damage increases to 5d6.\n\nLevel 18: The damage becomes 6d6.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feats gained at 3rd, 9th, and 15th levels",
+                "name": "Talenti bonus 3rd, 9th, e 15th levels (3°, 9°, 15° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Entrall (Mag)",
+            "sourceName": "Enthrall (Sp)",
+            "description": "Un leader di culto può lanciare enthrall. Utilizzando questa capacità consuma due usi della sua abilità di fervore.",
+            "sourceDescription": "A cult leader can cast enthrall. Using this ability consumes two uses of his fervor ability.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Channel energy",
+                "name": "Incanalare energia",
+                "featureId": "channel-energy-su"
+              }
+            ]
+          },
+          {
+            "name": "Nascondersi in piena vista (Sop)",
+            "sourceName": "Hide in Plain Sight (Su)",
+            "description": "Un leader di culto può usare l'abilità Furtività anche se osservato. Finché è a meno di 10 piedi da un'area di scarsa luminosità, un leader di culto può nascondersi alla vista allo scoperto senza nulla che possa nascondersi dietro di sé. Tuttavia, non può nascondersi nella sua ombra.",
+            "sourceDescription": "A cult leader can use the Stealth skill even while being observed. As long as he is within 10 feet of an area of dim light, a cult leader can hide himself from view in the open without anything to actually hide behind. He cannot, however, hide in his own shadow.",
+            "level": 12,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 12th level",
+                "name": "Talenti bonus 12th level (12° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Magistrato di Jistkan",
+        "sourceName": "Jistkan Magistrate",
+        "description": "Alcuni preti di guerra studiano l'antica magia che i magistrati di Jistkan usavano per legare gli elementali e fare patti con i geni. Attingendo alla magia primordiale degli elementali, questi preti di guerra acquisiscono poteri che li aiutano in combattimento.",
+        "sourceDescription": "Some warpriests study the ancient magic that the Jistkan magistrates used to bind elementals and make pacts with genies. By tapping into the elementals' primal magic, these warpriests gain powers that help them in combat.",
+        "id": "jistkan_magistrate",
+        "sources": [
+          "Blood of the Ancients"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Conoscenza (piani)\n\nAbilità di classe rimosse: Sopravvivenza",
+            "sourceDescription": "Additional class skills: Knowledge (planes)\n\nRemoved class skills: Survival",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Binder Elementale (Sop)",
+            "sourceName": "Elemental Binder (Su)",
+            "description": "Un magistrato Jistkan deve selezionare la benedizione Aria, Terra, Fuoco o Acqua. Non ottiene una seconda benedizione.",
+            "sourceDescription": "A Jistkan magistrate must select the Air, Earth, Fire, or Water blessing. He does not gain a second blessing.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessings",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              }
+            ]
+          },
+          {
+            "name": "Evocazioni spontanee",
+            "sourceName": "Spontaneous Summons",
+            "description": "Un magistrato di Jistkan è estremamente flessibile nel canalizzare la sua energia magica immagazzinata.\n\nOltre a perdere incantesimi preparati per lanciare incantesimi \"cura\" o \"inflitti\", può anche perdere un incantesimo preparato per lanciare qualsiasi incantesimo mostro di richiamo dello stesso livello o inferiore. Può usare questa abilità solo per evocare un elementale il cui sottotipo corrisponde alla sua benedizione. Può spendere un uso della sua abilità di fervore per ridurre il tempo di lancio dell'incantesimo a 1 azione standard e aumentare la durata dell'incantesimo a 1 minuto per livello.",
+            "sourceDescription": "A Jistkan magistrate is extremely flexible in channeling his stored spell energy.\n\nIn addition to losing prepared spells to cast \"cure\" or \"inflict\" spells, he can also lose a prepared spell in order to cast any summon monster spell of the same level or lower. He can use this ability only to summon an elemental whose subtype matches his blessing. He can expend one use of his fervor ability to decrease the spell's casting time to 1 standard action and to increase the spell's duration to 1 minute per level.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spontaneous casting",
+                "name": "Lancio spontaneo",
+                "featureId": "spontaneous-casting"
+              }
+            ]
+          },
+          {
+            "name": "Linguaggi bonus",
+            "sourceName": "Bonus Languages",
+            "description": "Le opzioni linguistiche bonus di un magistrato Jistkan includono Aquan, Auran, Ignan e Terran invece di Abissal, Celestial e Infernal. Queste scelte sono in aggiunta alle lingue bonus disponibili per il personaggio a causa della sua razza.",
+            "sourceDescription": "A Jistkan magistrate's bonus language options include Aquan, Auran, Ignan, and Terran instead of Abyssal, Celestial, and Infernal. These choices are in addition to the bonus languages available to the character because of his race.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Bonus languages",
+                "name": "Linguaggi bonus",
+                "featureId": "bonus-languages"
+              }
+            ]
+          },
+          {
+            "name": "Elemento canale (Sop)",
+            "sourceName": "Channel Element (Su)",
+            "description": "Un magistrato di Jistkan ottiene il Canale Elementale come un'impresa bonus, scegliendo il sottotipo elementare che corrisponde alla sua benedizione. Non guadagna la capacità di danneggiare i non morti con energia canalizzata (se canalizza energia positiva) o guarire i non morti (se canalizza energia negativa). Invece, può canalizzare un'esplosione di materia elementare ed energia che ammassa i suoi obiettivi. La benedizione dell'artificio di Jistkan determina il tipo di danno di questo attacco, come indicato dalla tabella di successo di Ahalve.\n\n| Benedizione | Tipo di danno |\n\n| --- | --- |\n\n| Aria | Elettricità |\n\n| Terra | Acido |\n\n| Fuoco | Fuoco |\n\n| Acqua | Freddo |",
+            "sourceDescription": "A Jistkan magistrate gains Elemental Channel as a bonus feat, choosing the elemental subtype that matches his blessing. He doesn't gain the ability to harm undead with channeled energy (if he channels positive energy) or heal undead (if he channels negative energy). Instead, he can channel a blast of elemental matter and energy that buffets his targets. The Jistkan artificer's blessing determines the damage type of this attack, as indicated by the table below. A successful Reflex save halves the damage.\n\n| Blessing | Damage type |\n\n| --- | --- |\n\n| Air | Electricity |\n\n| Earth | Acid |\n\n| Fire | Fire |\n\n| Water | Cold |",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Channel",
+                "name": "Canale"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Zelota della mantide",
+        "sourceName": "Mantis Zealot",
+        "description": "Tra i fedeli Red Mantis di Achaek, alcuni hanno una fede così forte nel loro dio assassino da guadagnare potere divino. Si forgiano in assassini perfetti in onore di Colui che cammina nel sangue. Questi preti da guerra sono un'aggiunta relativamente recente all'arsenale Red Mantis, ma nei pochi decenni hanno servito gli assassini, hanno rapidamente costruito una reputazione per se stessi come devoti particolarmente fanatici del Dio Mantis. di fanatici mantis accusando compagni adoratori di Achaekek di eresia e blasfemia, con conseguente accuse interne, esiliati, e anche assassini in piena regola, li rende sempre più oggetti di paura e sfiducia anche tra la propria specie. Se l'ascesa del zelot mantis presages un drammatico imminente cambiamento nella gerarchia e nei metodi della religione, o se la fazione può essere troppo brillante per il proprio bene e sta precipitando verso l'annichilazione.",
+        "sourceDescription": "Among the Red Mantis worshipers of Achaekek, some hold such strong faith in their assassin god that they gain divine power. They forge themselves into perfect killers in honor of He Who Walks in Blood. These warpriests are a relatively recent addition to the Red Mantis arsenal, but in the few short decades they have served the assassins, they have quickly built a reputation for themselves as particularly fanatical devotees of the Mantis God. Their penchant for taking the faith's writings verbatim and for overwhelming and often destructive pedantry serves them well in matters of loyalty to Achaekek (and particularly when it comes to drafting contracts for assassinations that favor the organization in financial and tactical ways), but it offers little room for complex cases that would benefit from bending the rules, making them unsuitable for missions that require diplomatic finesse. In addition, the rising incidence of mantis zealots accusing fellow worshipers of Achaekek of heresy and blasphemy, resulting in internal accusations, exiles, and even fullblown assassinations, increasingly makes them objects of fear and distrust among even their own kind. Whether the rise of the mantis zealot presages a dramatic upcoming shift in the religion's hierarchy and methods, or whether the faction may be burning too bright for its own good and is hurtling toward self-annihilation, remains to be seen.",
+        "id": "mantis_zealot",
+        "sources": [
+          "Adventurer's Guide",
+          "Advanced Class Origins"
+        ],
+        "features": [
+          {
+            "name": "Mantis giurata (Str)",
+            "sourceName": "Mantis Sworn (Ex)",
+            "description": "Un mantide zelota deve scegliere Achaekek come sua divinità, e deve essere il male legittimo in allineamento. Se mai cambia la sua divinità, perde questo archetipo e diventa un normale sacerdote di guerra.",
+            "sourceDescription": "A mantis zealot must choose Achaekek as his deity, and he must be lawful evil in alignment. If he ever changes his deity, he loses this archetype and becomes a normal warpriest.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Competenze in armi e armature",
+            "sourceName": "Weapon and Armor Proficiency",
+            "description": "I fanatici del mantis sono abili con armi semplici e marziali, così come con la sciabola del segaglio. Sono abili con armature leggere ma non con scudi.",
+            "sourceDescription": "Mantis zealots are proficient with simple and martial weapons, as well as with the sawtooth sabre. They are proficient with light armor but not with shields.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Weapon and armor proficiencies",
+                "name": "Competenze in armi e armature",
+                "featureId": "weapon-and-armor-proficiency"
+              }
+            ]
+          },
+          {
+            "name": "Attacco furtivo (Str)",
+            "sourceName": "Sneak Attack (Ex)",
+            "description": "Un fanatico mantide può effettuare un attacco di nascosto. Questa abilità funziona come la privilegio di classe canaglia con lo stesso nome, e il suo danno di attacco di nascosto è +1d6.\n\nSe lo zelota ottiene un bonus di attacco di nascosto da un'altra fonte, i bonus si accumulano.\n\nLivello 8: Questo danno diventa +2d6.\n\nLivello 12: Questo danno aumenta a +3d6.\n\nLivello 16: Questo danno diventa +4d6.\n\nLivello 20: Questo danno aumenta a +5d6.",
+            "sourceDescription": "A mantis zealot can make a sneak attack. This ability functions as the rogue class feature of the same name, and his sneak attack damage is +1d6.\n\nIf the zealot gets a sneak attack bonus from another source, the bonuses stack.\n\nLevel 8: This damage becomes +2d6.\n\nLevel 12: This damage increases to +3d6.\n\nLevel 16: This damage becomes +4d6.\n\nLevel 20: This damage increases to +5d6.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              }
+            ]
+          },
+          {
+            "name": "Riflessi sacri (Sop)",
+            "sourceName": "Sacred Reflexes (Su)",
+            "description": "Un fanatico mantide può emulare la grazia di Achaekek e muoversi con una fluidità soprannaturale.\n\nAzione veloce: Finché indossa luce o nessuna armatura, può ottenere schivare uncanny secondo la privilegio di classe canaglia. Se ha già l'abilità schivare uncanny da un'altra fonte, invece guadagna schivare uncanny migliorato mentre questa abilità è attiva.\n\nLivello 10: Quando usa questa abilità, ottiene anche l'evasione secondo la caratteristica della classe monaca (o l'evasione migliorata se ha già l'evasione da un'altra fonte).\n\nLivello 13: guadagna una schivata migliore invece di schivare.\n\nLivello 16: può attivare questa capacità come parte di una prova di iniziativa, prima di lanciare il dado.\n\nLivello 19: guadagna l'evasione migliore invece di evasione.\n\nUso: 1 minuto al giorno per livello di warpriest; questi minuti non devono essere consecutivi, ma devono essere spesi in incrementi di 1 minuto",
+            "sourceDescription": "A mantis zealot can emulate Achaekek's grace and move with a supernatural fluidity.\n\nSwift action: As long as he is wearing light or no armor, he can gain uncanny dodge as per the rogue class feature. If he already has the uncanny dodge ability from another source, he instead gains improved uncanny dodge while this ability is active.\n\nLevel 10: When he uses this ability, he also gains evasion as per the monk class feature (or improved evasion if he already has evasion from another source).\n\nLevel 13: He gains improved uncanny dodge instead of uncanny dodge.\n\nLevel 16: He can activate this ability as part of making an initiative check, before rolling the die.\n\nLevel 19: He gains improved evasion instead of evasion.\n\nUsage: 1 minute/day per warpriest level; these minutes need not be consecutive, but they must be spent in 1-minute increments",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Sacred armor",
+                "name": "Armatura sacra",
+                "featureId": "sacred-armor-su"
+              }
+            ]
+          },
+          {
+            "name": "Aspetti della Mantide (Sop)",
+            "sourceName": "Aspect of the Mantis (Su)",
+            "description": "Quando si utilizza l'aspetto della guerra, invece di muoversi a tutta velocità indipendentemente dalla sua armatura o ingombro, un fanatico mantide infligge un numero di punti di danno emorragica pari al suo modificatore di Destrezza ad ogni attacco.",
+            "sourceDescription": "When using aspect of war, instead of moving at full speed regardless of his armor or encumbrance, a mantis zealot deals a number of points of bleed damage equal to his Dexterity modifier with each attack.",
+            "level": 20,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Aspect of war",
+                "name": "Aspetto della guerra",
+                "featureId": "aspect-of-war-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Portabandiera",
+        "sourceName": "Shieldbearer",
+        "description": "I portatori di scudi sono guerrieri divini che si trovano in prima linea nella battaglia, spalla a spalla con i soldati del loro popolo. La tradizione dei portatori di scudi è stata a lungo una forte eredità tra i nani delle Cinque Montagne dei Re, mentre molte giovani donne in tutte le Terre dei Re Linnorm e del Regno dei Signori Mammut diventano portabandiera conosciute come fanciulle di scudi. I portatori di scudi tra gli Shoanti sono spesso consiglieri e combattenti dei villaggi di difesa dei Mmmut.",
+        "sourceDescription": "Shieldbearers are divine warriors who stand on the front lines of battle, shoulder to shoulder with the soldiers of their people. The shieldbearer tradition has long been a strong legacy among the dwarves of the Five Kings Mountains, while many young women throughout the Lands of the Linnorm Kings and Realm of the Mammoth Lords become shieldbearers known as shield maidens. Shieldbearers among the Shoanti are often advisors as well as combatants, while in the Mwangi Expanse shieldbearers are known for defending entire villages from the Gorilla King's minions.",
+        "id": "shieldbearer",
+        "sources": [
+          "Armor Master's Handbook"
+        ],
+        "features": [
+          {
+            "name": "Arma sacra (Sop)",
+            "sourceName": "Sacred Weapon (Su)",
+            "description": "Uno scudiere tratta gli scudi come armi sacre (invece dell'arma preferita del suo dio), sebbene lo scudiere possa ancora designare armi aggiuntive come armi sacre selezionandole con l'impresa di messa a fuoco delle armi.\n\nLivello 7: Il portatore di scudi non acquisisce la capacità di potenziare le armi sacre fino al 7° livello.\n\nLivello 10: Il bonus dell'arma sacra diventa +2.\n\nLivello 13: Il bonus dell'arma sacra aumenta a +3.\n\nLivello 16: Il bonus dell'arma sacra diventa +4.\n\nLivello 19: Il bonus dell'arma sacra aumenta a +5.",
+            "sourceDescription": "A shieldbearer treats shields as sacred weapons (instead of his god's favored weapon), though the shieldbearer can still designate additional weapons as sacred weapons by selecting them with the Weapon Focus feat. The shieldbearer's sacred weapon damage applies only to attacks made with shields.\n\nLevel 7: The shieldbearer does not gain the ability to enhance sacred weapons until 7th level.\n\nLevel 10: The sacred weapon bonus becomes +2.\n\nLevel 13: The sacred weapon bonus increases to +3.\n\nLevel 16: The sacred weapon bonus becomes +4.\n\nLevel 19: The sacred weapon bonus increases to +5.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              },
+              {
+                "kind": "alter",
+                "sourceName": "sacred armor",
+                "name": "Armatura sacra",
+                "featureId": "sacred-armor-su"
+              }
+            ]
+          },
+          {
+            "name": "Incanalare energia (Sop)",
+            "sourceName": "Channel Energy (Su)",
+            "description": "Lo scudiere può incanalare l'energia solo quando trasporta uno scudo, e l'abilità si manifesta come un'esplosione di 30 piedi di cono, piuttosto che come un raggio.",
+            "sourceDescription": "The shieldbearer can channel energy only when carrying a shield, and the ability manifests as a 30-foot-cone burst, rather than as a radius.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Adepto dello scudo (Str)",
+            "sourceName": "Shield Adept (Ex)",
+            "description": "Uno scudiere riceve un miglioramento di Shield Bash come un'impresa bonus. Quando si trasporta uno scudo, lo scudiere aggiunge il suo bonus scudo sulle prove di concentrazione per lanciare in modo difensivo.",
+            "sourceDescription": "A shieldbearer receives Improved Shield Bash as a bonus feat. When carrying a shield, the shieldbearer adds his shield bonus on concentration checks to cast defensively.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Focus weapon",
+                "name": "Arma focalizzata",
+                "featureId": "focus-weapon"
+              }
+            ]
+          },
+          {
+            "name": "Scudo Sacro (Sop)",
+            "sourceName": "Sacred Shield (Su)",
+            "description": "Azione veloce: Un portatore di scudi ottiene la capacità di migliorare il suo scudo con il potere divino. Questa abilità funziona come l'abilità armatura sacra, tranne che come segue. Questo potere concede allo scudo un bonus di potenziamento pari a un quarto del suo livello di sacerdote di guerra (questo bonus non agisce come un bonus di attacco o danno quando lo scudo viene utilizzato in una bash scudo).\n\nLo scudiere può migliorare uno scudo con una delle seguenti abilità speciali di armatura (invece di quelle elencate per l'armatura sacra): deviazione della freccia, accecamento, fortificazione (pesante, leggera o moderata), riflessione e resistenza agli incantesimi (13, 15, 17 e 19).",
+            "sourceDescription": "Swift action: A shieldbearer gains the ability to enhance his shield with divine power. This ability functions as the sacred armor ability, except as follows. This power grants the shield an enhancement bonus equal to one-fourth of his warpriest level (this bonus does not act as an attack or damage bonus when the shield is used in a shield bash).\n\nThe shieldbearer can enhance a shield with any of the following armor special abilities (instead of those listed for sacred armor): arrow deflection, blinding, fortification (heavy, light, or moderate), reflecting, and spell resistance (13, 15, 17, and 19).",
+            "level": 4,
+            "relations": []
+          }
+        ]
+      },
+      {
+        "name": "Proclamatore",
+        "sourceName": "Proclaimer",
+        "description": "Un proclamatore è l'opposto polare di un fedele vagabondo (paladino), che si precipita in rifiuti arrugginiti con nient'altro che la sua arma in mano e la sua fede nel suo cuore, gridando il nome della sua divinità ai cieli. La maggior parte dei proclamatori non sopravvive al loro primo giorno in un ambiente ostile, ma quelli che diventano la roba della leggenda, rafforzando gli spiriti dei crociati vicini e lontani.",
+        "sourceDescription": "A proclaimer is the polar opposite of a faithful wanderer (paladin), rushing into Abyss-twisted wastes with nothing but his weapon in his hand and his faith in his heart, shouting his deity's name to the skies. Most proclaimers don't survive their first day in a hostile environment, but those who do become the stuff of legend, bolstering the spirits of crusaders near and far.",
+        "id": "proclaimer",
+        "sources": [
+          "People of the Wastes"
+        ],
+        "features": [
+          {
+            "name": "Giuramento giusto",
+            "sourceName": "Righteous Oath",
+            "description": "Un proclamatore non può essere malvagio o adorare una divinità malvagia, e deve scegliere incantesimi di cura per il suo casting spontaneo.",
+            "sourceDescription": "A proclaimer cannot be evil or worship an evil deity, and he must choose cure spells for his spontaneous casting.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Spellcasting",
+                "name": "Incantesimi",
+                "featureId": "spellcasting"
+              }
+            ]
+          },
+          {
+            "name": "Il Purificatore del Male (Sop)",
+            "sourceName": "Cleanser of Evil (Su)",
+            "description": "Azione veloce: un proclamatore può tenere la sua arma in alto e gridare il nome della sua divinità, spendendo un uso di fervore per infliggere 1d6 danni a tutti gli estranei malvagi entro 5 piedi. Questo danno ha lo stesso allineamento della divinità del proclamatore (per esempio, conta come buono e lecito per un adoratore di Ragathiel che usa questa abilità).\n\nLivello 7: L'effetto si espande fino ad includere un'area entro 10 piedi dal proclamatore.\n\nLivello 13: L'effetto si espande a 15 piedi.\n\nLivello 19: L'effetto si espande a 20 piedi.\n\nUn proclamatore non può usare il fervore per danneggiare i non morti o per guarire.\n\nLivello 5: Questo danno diventa 2d6.\n\nLivello 8: Questo danno aumenta a 3d6.\n\nLivello 11: Questo danno diventa 4d6.\n\nLivello 14: Questo danno aumenta a 5d6.\n\nLivello 17: Questo danno diventa 6d6.\n\nLivello 20: Questo danno aumenta a 7d6.",
+            "sourceDescription": "Swift action: A proclaimer can hold his weapon aloft and shout his deity's name, spending one use of fervor to deal 1d6 points of damage to all evil outsiders within 5 feet. This damage has the same alignment as the proclaimer's deity (for example, it counts as good and lawful for a worshiper of Ragathiel who uses this ability).\n\nLevel 7: The effect expands to include an area within 10 feet of the proclaimer.\n\nLevel 13: The effect expands to 15 feet.\n\nLevel 19: The effect expands to 20 feet.\n\nA proclaimer can't use fervor to damage undead or to heal.\n\nLevel 5: This damage becomes 2d6.\n\nLevel 8: This damage increases to 3d6.\n\nLevel 11: This damage becomes 4d6.\n\nLevel 14: This damage increases to 5d6.\n\nLevel 17: This damage becomes 6d6.\n\nLevel 20: This damage increases to 7d6.",
+            "level": 2,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Fervor",
+                "name": "Fervore",
+                "featureId": "fervor-su"
+              },
+              {
+                "kind": "replace",
+                "sourceName": "Sacred armor",
+                "name": "Armatura sacra",
+                "featureId": "sacred-armor-su"
+              }
+            ]
+          },
+          {
+            "name": "Zona di santificazione (Sop)",
+            "sourceName": "Zone of Sanctification (Su)",
+            "description": "Quando un proclamatore usa il fervore per danneggiare gli estranei malvagi con il suo purificatore della capacità malvagia, può spendere un ulteriore uso del fervore come azione di movimento per creare una zona di santificazione nella stessa area per 1 round. Tutti gli estranei malvagi nella zona quando diventa attiva devono riuscire a un tiro salvezza sulla Volontà (livello di CD 10 + metà del proclamatore + il suo modificatore di Saggezza) o essere respinti fino a quando non sono fuori dalla zona. Male all'esterno di quella zona colpita da un danno.",
+            "sourceDescription": "When a proclaimer uses fervor to damage evil outsiders with his cleanser of evil ability, he can spend one additional use of fervor as a move action to create a zone of sanctification in the same area for 1 round. All evil outsiders in the zone when it becomes active must succeed at a Will saving throw (DC 10 + half the proclaimer's level + his Wisdom modifier) or be pushed back until they are out of the area. Evil outsiders that end their turns in the area take damage as if affected by cleanser of evil.",
+            "level": 4,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Channel energy",
+                "name": "Incanalare energia",
+                "featureId": "channel-energy-su"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Proselitizzatore",
+        "sourceName": "Proselytizer",
+        "description": "Il proselitizzatore è il perfetto missionario militante, cerca di conquistare i cuori e rivendicare le anime di coloro che incontra e – in mancanza di ciò – diffonde la parola della sua divinità ai margini della spada.",
+        "sourceDescription": "The proselytizer is the perfect militant missionary. He seeks to win the hearts and lay claim to the souls of those he meets, and - failing that - spreads the word of his deity at the edge of the sword.",
+        "id": "proselytizer",
+        "sources": [
+          "Cohorts and Companions"
+        ],
+        "features": [
+          {
+            "name": "Competenze in armi e armature",
+            "sourceName": "Weapon and Armor Proficiencies",
+            "description": "Un proselitizzatore non acquisisce competenza con armature pesanti o con tutte le armi marziali, anche se guadagna competenza nell'arma preferita della sua divinità. Se l'arma preferita della sua divinità è un attacco disarmato, ottiene un attacco migliorato come un'impresa bonus.",
+            "sourceDescription": "A proselytizer does not gain proficiency with heavy armor or with all martial weapons, though he does gain proficiency in his deity's favored weapon. If his deity's favored weapon is unarmed strike, he gains Improved Unarmed Strike as a bonus feat.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Weapon and armor proficiencies",
+                "name": "Competenze in armi e armature",
+                "featureId": "weapon-and-armor-proficiency"
+              }
+            ]
+          },
+          {
+            "name": "Appello emotivo",
+            "sourceName": "Emotional Appeal",
+            "description": "Un proselitizzatore ha un grande potere sulle emozioni degli altri, brandendo la sua voce come un'arma per trafiggere il cuore degli ascoltatori e avvicinarli alla comunione con il potere della sua divinità.\n\nIl warpriest aggiunge i seguenti incantesimi alla sua lista di incantesimi ai livelli di magia indicati. Egli li lancia come incantesimi divini warpriest.\n\nLivello 1: persona di fascino, punto di raduno, ira\n\nLivello 2: Castigate, eroismo, suggestione\n\nLivello 3: mostro di fascino, geas minori\n\nLivello 4: pentimento forzato, serenità\n\nLivello 5: Castigate di massa, suggerimento di massa\n\nLivello 6: Antipatia, simpatia",
+            "sourceDescription": "A proselytizer has great power over the emotions of others, wielding his voice like a weapon to pierce the heart of listeners and bring them closer to communion with his deity's power.\n\nThe warpriest adds the following spells to his warpriest spell list at the indicated spell levels. He casts these as divine warpriest spells.\n\nLevel 1: Charm person, rally point, wrath\n\nLevel 2: Castigate, heroism, suggestion\n\nLevel 3: Charm monster, lesser geas\n\nLevel 4: Forced repentance, serenity\n\nLevel 5: Mass castigate, mass suggestion\n\nLevel 6: Antipathy, sympathy",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Sacred armor, 3rd-level bonus feat",
+                "name": "Armatura sacra, 3° livello bonus feat"
+              }
+            ]
+          },
+          {
+            "name": "Sacro Subduale (Sop)",
+            "sourceName": "Sacred Subdual (Su)",
+            "description": "Quando un proselitizzatore usa il suo danno da arma sacra al posto del suo normale danno da arma, tutti i danni che infligge a quell'arma sono danni non letali.",
+            "sourceDescription": "When a proselytizer uses his sacred weapon damage in place of his normal weapon damage, all damage he deals with that weapon is nonlethal damage.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              }
+            ]
+          },
+          {
+            "name": "Benedizione della conversione",
+            "sourceName": "Blessing of Conversion",
+            "description": "Il proselitizzatore ottiene sempre il bonus di conversione (vedi sotto) dopo la conversione di un NPC, piuttosto che solo la prima volta che lo fa ogni livello. I bonus si sovrappongono alle loro durate e non si accumulano.\n\nLivello 3: Il proselitizzatore non ottiene l'accesso alle benedizioni minori concesse dalla sua classe di benedizione fino al 3° livello.",
+            "sourceDescription": "The proselytizer always gains the conversion bonus (see below) upon converting an NPC, rather than only the first time he does so each level. The bonuses overlap their durations, and do not stack.\n\nLevel 3: The proselytizer does not gain access to the minor blessings granted by his blessing class feature until 3rd level.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessings",
+                "name": "Benedizioni",
+                "featureId": "blessings-su"
+              }
+            ]
+          },
+          {
+            "name": "La voce dei fedeli (Str)",
+            "sourceName": "Voice of the Faithful (Ex)",
+            "description": "Livello 10: Un proselitizzatore può usare la sua benedizione principale per essere in grado di parlare e comprendere qualsiasi creatura con una lingua per 1 ora.\n\nLe coorte e i loro padroni spesso condividono l'allineamento, ma una religione comune può essere altrettanto importante. Una coorte può condividere la fede di un leader quando viene reclutata per la prima volta, o un PC può cercare di convertire una coorte mentre si sviluppa la loro relazione.\n\nMentre i PC possono scegliere di cambiare l'allineamento, tali cambiamenti per gli NPC possono richiedere assistenza magica (vedi l'incantesimo di espiazione). In alternativa, puoi fare proselitismo per la tua divinità patronale, usando i tuoi poteri di persuasione e influenza sociale per indottrinare un NPC nel dogma della fede mentre ispira la loro fedeltà.\n\nConvertire un NPC nella tua fede è simile a modificare la loro reazione con la diplomazia. Puoi solo tentare di convertire gli NPC che sono almeno indifferenti verso di te, anche se puoi prendere tempo per rendere indifferente un NPC ostile o ostile e quindi iniziare il processo di conversione. La CD di una conversione dipende da quanti servitori di conversione si allontanano dalla tua fede un NPC è, a partire da un passo di conversione per un NPC normalmente senza fede significativa che corrisponda al tuo allineamento di fede. NPC si convertirà mai alle tue convinzioni.\n\nSe il GM regola che un NPC può essere convertito, la CD per convertire che NPC è 10 + NPC's Hit Dice + NPC's Wisdom o Charisma modificatore (qualunque sia superiore) + 5 per passo di conversione. Ad esempio, un guerriero di livello 5 con una saggezza di 12 e nessuna fede significativa esistente e che è lo stesso allineamento come la tua divinità ha una conversione CD di 21. Ogni tentativo di conversione richiede almeno un'ora di numero di conversione, sia la conversione. Se non si riesce a tre controlli nel corso di uno sforzo di conversione, l'NPC rifiuta la vostra fede e non si può tentare un'altra conversione per un anno. Tuttavia, se il numero di passaggi di conversione raggiunge mai 0, si convince l'NPC ad adottare la vostra religione. Nota che questo non necessariamente cambiare l'allineamento del NPC, in modo da poter convincere un caotico arpie del male di adorare la sua forma molto strana di Shelyn.\n\nMentre il proselitismo è un'attività ragionevole per un avventuriero religioso, dovrebbe essere gestito con sensibilità, sia nel personaggio che al tavolo da gioco. Avere un PC ripetutamente tentare di convertire NPC che non sono interessati è probabile che si traduca in un peggioramento del loro atteggiamento verso il personaggio, e potrebbe essere richiesto uno sforzo significativo per ripristinare quelle relazioni. Alcuni giocatori potrebbero essere a disagio con troppo tempo trascorso in discorsi religiosi, nel qual caso un GM è libero di trattare semplicemente il ruolo di conversione come una prova di abilità.\n\nI personaggi che convertono con successo gli altri alla loro fede possono ottenere benedizioni divine per l'aggiunta di nuovi membri alla loro religione. La prima volta a ogni livello del personaggio un PC converte un NPC, ottengono un bonus di conversione per un numero di giorni pari al livello del NPC convertito. I bonus di conversione tipici per varie fedi, ed esempi di classi che potrebbero essere interessate alla conversione, sono elencati nella pagina seguente. Nel caso di divinità neutrali, il bonus può essere un bonus sacro o profano.\n\n| Deità | Allineamento | Classi | Bonus |\n\n| --- | --- | --- | --- |\n\n| Abadar | LN | Alchimista, chierico, investigatore | Il leader guadagna +2 bonus sacro/profano sulle prove di Valutare |\n\n| Asmodeus | LE | Inquisitore, investigatore, uccisore | Il leader guadagna +2 bonus profano sulle prove di Intimidire |\n\n| Calistria | CN | Bard, assassino, strega | Il leader guadagna +2 bonus sacro/profano sulle prove di Raggirare per fingere |\n\n| Cayden Cailean | CG | Brawler, skald, swashbuckler | Leader guadagna +2 bonus sacro su salvataggi vs. paura e veleno ingerito |\n\n| Desna | CG | Bard, oracolo, strega | Il leader ottiene un bonus sacro di +2 su salvataggi contro maledizioni, divinazioni ed effetti del sonno |\n\n| Erastil | LG | Cacciatore, ranger, sciamano | Leader ottiene un bonus sacro +1 sui tiri per i danni con un baleno lungo |\n\n| Gorum | CN | Bloodrager, combattente, warpriest | Leader ottiene un bonus sacro +1 sui tiri dei danni con una grande spada |\n\n| Gozreh | N | Druid, ranger, sciamano | Il leader guadagna +2 bonus sacro/profano sulle prove di Professione e Sopravvivenza |\n\n| Iomedae | LG | Cavalier, paladin, warpriest | Leader guadagna +2 bonus sacro sulle prove di Diplomazia |\n\n| Irori | LN | Alchimista, rissa, monaco | Leader ottiene un bonus sacro +1 sui tiri dei danni con colpi disarmati |\n\n| Lamashtu | CE | Antipaladin, sanguinoso, convocatore | Leader ottiene un bonus di +1 sui tiri dei danni con armi naturali |\n\n| Nethys | N | Arcanista, stregone, mago | Il leader ottiene un bonus di +2 per i sacri/profani sulle prove di Sapienza Magica |\n\n| Norgorber | NE | Alchimista, canaglia, uccisore | Il leader ottiene un bonus sacro di +2 sulle prove di Furtività |\n\n| Pharasma | N | Arcanista, chierico, oracolo | Leader ottiene un bonus di +2 per le prove di Conoscenze (religione) |\n\n| Rovagug | CE | Barbaro, rissa, combattente | Leader ottiene un bonus profano +1 sulle manovre di combattimento e sui tiri per colpire e danno e sulle prove di Forza contro gli oggetti |\n\n| Sarenrae | NG | Bard, chierico, swashbuckler | Leader ottiene un bonus sacro +1 al livello dell’incantatore per incantesimi e incantesimi di conjuration (guarigione) con il descrittore di luce |\n\n| Shelyn | NG | Bard, skald, stregone | Leader ottiene un bonus sacro +1 al livello dell’incantatore per gli effetti con il descrittore di emozioni (eccetto gli effetti di paura) |\n\n| Torrag | LG | Cavalier, fighter, paladin | Leader ottiene un bonus sacro +2 sulle prove di Artigianato che si occupano di metallo e sulle prove di Professione (soldato) |\n\n| Urgathoa | NE | Clerico, strega, mago | Il leader ottiene un bonus profano +1 al livello dell’incantatore per gli effetti di malattia e morte |\n\n| Zon-Kuthon | LE | Alchimista, inquisitore, mago | Leader ottiene un bonus profano +1 al livello dell’incantatore per gli effetti con il descrittore del dolore o dell'oscurità |",
+            "sourceDescription": "Level 10: A proselytizer of can expend a use of his major blessing to be able to speak to and understand any creature with a language for 1 hour.\n\nCohorts and their masters often share alignment, but a common religion can be just as important. A cohort may share a leader's faith when first recruited, or a PC may seek to convert a cohort as their relationship develops.\n\nWhile PCs may choose to change alignment, such changes for NPCs may require magical assistance (see the atonement spell). Alternatively, you can proselytize for your patron deity, using your powers of persuasion and social influence to indoctrinate an NPC in the dogma of the faith while inspiring their fealty.\n\nConverting an NPC to your faith is similar to modifying their reaction with Diplomacy. You can only attempt to convert NPCs who are at least indifferent toward you, though you can take time to make a hostile or unfriendly NPC indifferent, and then begin the process of conversion. The DC of a conversion depends on how many conversion steps away from your faith an NPC is, starting at one conversion step for an NPC with no significant faith who matches your faith's alignment. For each step the NPC's alignment differs from the alignment of your faith, add one conversion step. If the NPC already holds a significant religious belief, add an additional conversion step. Note that servants of other faiths - including divine spellcasters who worship a deity and agents in the employ of a formal religion - normally can never be converted to a new faith. The GM has final discretion over whether an NPC will ever convert to your beliefs.\n\nIf the GM rules that an NPC can be converted, the DC to convert that NPC is 10 + the NPC's Hit Dice + the NPC's Wisdom or Charisma modifier (whichever is higher) + 5 per conversion step. For example, a 5th level warrior with a Wisdom of 12 and no existing significant faith and who is the same alignment as your deity has a conversion DC of 21. Each conversion attempt requires at least an hour of proselytizing, and you can attempt no more than one conversion check per week. For your conversion attempt, roll a Diplomacy check and a Knowledge (religion) check at the DC determined above. If you succeed at both checks, decrease the number of conversion steps for that NPC by one. If you fail either check, you reinforce the NPC's existing faith and add one to the number of conversion steps for that NPC. If you fail three checks over the course of a conversion effort, the NPC rejects your faith and you cannot attempt another conversion for a year. However, if the number of conversion steps ever reaches 0, you convince the NPC to adopt your religion. Note that this does not necessarily change the NPC's alignment, so you could manage to convince a chaotic evil harpy to worship her own very odd form of Shelyn.\n\nWhile proselytizing is a reasonable activity for a religious adventurer, it should be handled with sensitivity, both in character and at the gaming table. Having a PC repeatedly attempt to convert NPCs who aren't interested is likely to result in worsening their attitude toward the character, and significant effort may be required to restore those relationships. Some players may be uncomfortable with too much time being spent on religious talk, in which case a GM is free to simply treat the conversion as a skill check, without actually roleplaying the talks that allow the conversion check to take place.\n\nCharacters that successfully convert others to their faith can gain divine blessings for adding new members to their religion. The first time at each character level a PC converts an NPC, they gain a conversion bonus for a number of days equal to the level of the NPC converted. Typical conversion bonuses for various faiths, and examples of classes likely to be interested in converting, are listed on the following page. In the case of Neutral deities, the bonus may be a sacred or profane bonus as most appropriate for the PC who gains it.\n\n| Deity | Alignment | Classes | Bonus |\n\n| --- | --- | --- | --- |\n\n| Abadar | LN | Alchemist, cleric, investigator | Leader gains +2 sacred/profane bonus on Appraise checks |\n\n| Asmodeus | LE | Inquisitor, investigator, slayer | Leader gains +2 profane bonus on Intimidate checks |\n\n| Calistria | CN | Bard, slayer, witch | Leader gains +2 sacred/profane bonus on Bluff checks to feint |\n\n| Cayden Cailean | CG | Brawler, skald, swashbuckler | Leader gains +2 sacred bonus on saves vs. fear and ingested poison |\n\n| Desna | CG | Bard, oracle, witch | Leader gains a +2 sacred bonus on saves vs. curses, divinations, and sleep effects |\n\n| Erastil | LG | Hunter, ranger, shaman | Leader gains a +1 sacred bonus on damage rolls with a longbow |\n\n| Gorum | CN | Bloodrager, fighter, warpriest | Leader gains a +1 sacred bonus on damage rolls with a greatsword |\n\n| Gozreh | N | Druid, ranger, shaman | Leader gains +2 sacred/profane bonus on Profession and Survival checks |\n\n| Iomedae | LG | Cavalier, paladin, warpriest | Leader gains +2 sacred bonus on Diplomacy checks |\n\n| Irori | LN | Alchemist, brawler, monk | Leader gains a +1 sacred bonus on damage rolls with unarmed strikes |\n\n| Lamashtu | CE | Antipaladin, bloodrager, summoner | Leader gains a +1 bonus on damage rolls with natural weapons |\n\n| Nethys | N | Arcanist, sorcerer, wizard | Leader gains a +2 sacred/profane bonus on Spellcraft checks |\n\n| Norgorber | NE | Alchemist, rogue, slayer | Leader gains a +2 sacred bonus on Stealth checks |\n\n| Pharasma | N | Arcanist, cleric, oracle | Leader gains a +2 sacred/profane bonus on Knowledge (religion) checks |\n\n| Rovagug | CE | Barbarian, brawler, fighter | Leader gains a +1 profane bonus on sunder combat maneuvers and attack and damage rolls and Strength checks against objects |\n\n| Sarenrae | NG | Bard, cleric, swashbuckler | Leader gains a +1 sacred bonus to caster level for conjuration (healing) spells and spells with the light descriptor |\n\n| Shelyn | NG | Bard, skald, sorcerer | Leader gains a +1 sacred bonus to caster level for effects with the emotion descriptor (except fear effects) |\n\n| Torag | LG | Cavalier, fighter, paladin | Leader gains a +2 sacred bonus on Craft checks dealing with metal and on Profession (soldier) checks |\n\n| Urgathoa | NE | Cleric, witch, wizard | Leader gains a +1 profane bonus to caster level for disease and death effects |\n\n| Zon-Kuthon | LE | Alchemist, inquisitor, magus | Leader gains a +1 profane bonus to caster level for effects with the darkness or pain descriptor |",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "alter",
+                "sourceName": "Blessings (major)",
+                "name": "Benedizione (maggiori)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sacro Pugno",
+        "sourceName": "Sacred Fist",
+        "description": "A differenza di molti preti di guerra, i pugni sacri lasciano dietro di sé armature e scudi e si affidano invece ai loro pugni e a qualsiasi protezione la loro divinità li elargisca.",
+        "sourceDescription": "Unlike many warpriests, sacred fists leave behind armor and shield and instead rely on their fists and whatever protection their deity bestows on them.",
+        "id": "sacred_fist",
+        "sources": [
+          "Advanced Class Guide"
+        ],
+        "features": [
+          {
+            "name": "Abilità di classe",
+            "sourceName": "Class Skills",
+            "description": "Ulteriori abilità di classe: Acrobatica, Artista di fuga, Conoscenza (storia), Percezione, Furtività\n\nAbilità di classe rimosse: Maneggiare animali, Conoscenza (ingegneria), Sopravvivenza",
+            "sourceDescription": "Additional class skills: Acrobatics, Escape Artist, Knowledge (history), Perception, Stealth\n\nRemoved class skills: Handle Animal, Knowledge (engineering), Survival",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Competenze in armi e armature",
+            "sourceName": "Weapon and Armor Proficiency",
+            "description": "I pugni sacri sono abili con il bastone, la balestra leggera, la balestra pesante, il pugnale, l'ascia, il giavellotto, il kama, il nunchaku, il quartistaff, il sai, la stenografia, la spada corta, lo shuriken, il siangham, la fionda e la lancia.\n\nQuando indossa un'armatura, usa uno scudo o trasporta un carico medio o pesante, un pugno sacro perde il suo bonus CA e la raffica di colpi.",
+            "sourceDescription": "Sacred fists are proficient with the club, light crossbow, heavy crossbow, dagger, handaxe, javelin, kama, nunchaku, quarterstaff, sai, shortspear, short sword, shuriken, siangham, sling, and spear. Sacred fists are not proficient with any armor or shields.\n\nWhen wearing armor, using a shield, or carrying a medium or heavy load, a sacred fist loses his AC bonus and flurry of blows.",
+            "level": 0,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Weapon and armor proficiency",
+                "name": "Competenze in armi e armature",
+                "featureId": "weapon-and-armor-proficiency"
+              }
+            ]
+          },
+          {
+            "name": "Bonus alla CA (Sop)",
+            "sourceName": "AC Bonus (Su)",
+            "description": "Una divinità protegge il suo sacro pugno finché è disarmato e senza ingombro.\n\nUn pugno sacro aggiunge il suo modificatore di Saggezza (minimo 0) alla sua CA e alla sua DMC.\n\nLivello 4: Un pugno sacro ottiene un bonus schivata di CA e DMC. Il bonus è pari a 1/4 del livello warpriest.\n\nQuesti bonus per CA si applicano anche contro gli attacchi touch o quando il pugno sacro è a piedi piatti. Perde questi bonus quando è immobilizzato o indifeso, quando indossa qualsiasi armatura, quando porta uno scudo o quando trasporta un carico medio o pesante. Questo conta come l'abilità monaca con lo stesso nome, e i livelli di guerriera del pugno sacro si impilano con i livelli di monaco per determinare i benefici.",
+            "sourceDescription": "A deity protects her sacred fist as long as he is unarmored and unencumbered.\n\nA sacred fist adds his Wisdom modifier (minimum 0) to his AC and his CMD.\n\nLevel 4: A sacred fist gains a dodge bonus to AC and CMD. The bonus equals 1/4 of the warpriest level.\n\nThese bonuses to AC apply even against touch attacks or when the sacred fist is flat-footed. He loses these bonuses when he is immobilized or helpless, when he wears any armor, when he carries a shield, or when he carries a medium or heavy load. This counts as the monk ability of the same name, and the sacred fist's warpriest levels stack with monk levels for determining the benefits.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Raffica di colpi (Str)",
+            "sourceName": "Flurry of Blows (Ex)",
+            "description": "Testo della classe monaca.\n\nLivello 8: puoi effettuare due attacchi aggiuntivi quando usi una raffica di colpi, come se usassi Combattimento a due punte migliorato (anche se non soddisfi i prerequisiti per l'impresa).\n\nLivello 15: puoi fare tre attacchi aggiuntivi quando usi una raffica di colpi, come se usassi Combattimento a Due Parti Maggiori (anche se non soddisfi i prerequisiti per l'impresa).\n\nPuoi fare una raffica di colpi come un'azione di attacco completo. Quando lo fai puoi fare un attacco aggiuntivo usando qualsiasi combinazione di attacchi disarmati o attacchi con un'arma speciale monaca (kama, nunchaku, quarti, sai, shuriken e siangham) come se usassi un'impresa di combattimento a due zampe (anche se non soddisfi i prerequisiti per l'impresa). Ai fini di questi attacchi, il tuo livello di base è pari livello.\n\nSi applica il bonus di Forza pieno ai tiri dei danni per tutti gli attacchi riusciti effettuati con raffica di colpi, sia che gli attacchi siano fatti con una mano a terra o con un'arma impugnata in entrambe le mani. È possibile sostituire disarmare, affondare e manovre di combattimento di viaggio per attacchi disarmati come parte di una raffica di colpi. Non è possibile utilizzare qualsiasi arma diversa da un attacco disarmato o un'arma speciale monaca come parte di una raffica di colpi. Non è possibile utilizzare qualsiasi arma naturale (come parte di un'arma naturale)",
+            "sourceDescription": "Text from the monk class ability.\n\nLevel 8: You can make two additional attacks when you use flurry of blows, as if using Improved Two-Weapon Fighting (even if you do not meet the prerequisites for the feat).\n\nLevel 15: You can make three additional attacks when you use flurry of blows, as if using Greater Two-Weapon Fighting (even if you do not meet the prerequisites for the feat).\n\nYou can make a flurry of blows as a full-attack action. When doing so you may make one additional attack using any combination of unarmed strikes or attacks with a special monk weapon (kama, nunchaku, quarterstaff, sai, shuriken, and siangham) as if using the Two-Weapon Fighting feat (even if you do not meet the prerequisites for the feat). For the purpose of these attacks, your base attack bonus from your monk class levels is equal to your monk level. For all other purposes, such as qualifying for a feat or a prestige class, you use your normal base attack bonus.\n\nYou apply your full Strength bonus to your damage rolls for all successful attacks made with flurry of blows, whether the attacks are made with an off-hand or with a weapon wielded in both hands. You may substitute disarm, sunder, and trip combat maneuvers for unarmed attacks as part of a flurry of blows. You cannot use any weapon other than an unarmed strike or a special monk weapon as part of a flurry of blows. You cannot use natural weapons (if you have any) as part of a flurry of blows, nor can you make natural attacks in addition to your flurry of blows attacks.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Colpo senz’armi",
+            "sourceName": "Unarmed Strike",
+            "description": "Testo rilevante della classe monaca.\n\nLa quantità di danni che si infligge dipende dalla vostra dimensione.\n\nLivello 1: Il tuo attacco disarmato infligge danni 1d4 (piccolo), 1d6 (medio) o 1d8 (grande).\n\nLivello 4: Il tuo attacco disarmato infligge ora 1d6 (piccolo), 1d8 (medio) o 2d6 (grande).\n\nLivello 8: Il tuo attacco disarmato infligge ora 1d8 (piccolo), 1d10 (medio) o 2d8 (grande).\n\nLivello 12: Il tuo attacco disarmato infligge ora 1d10 (piccolo), 2d6 (medio) o 3d6 (grande).\n\nLivello 16: Il tuo attacco disarmato infligge ora 2d6 (piccolo), 2d8 (medio) o 3d8 (grande).\n\nLivello 20: Il tuo attacco disarmato infligge ora 2d8 (piccolo), 2d10 (medio) o 4d8 (grande).",
+            "sourceDescription": "Relevant text from the monk class.\n\nThe amount of damage you deal depends on your size.\n\nLevel 1: Your unarmed strike deals 1d4 (Small), 1d6 (Medium), or 1d8 (Large) damage.\n\nLevel 4: Your unarmed strike now deals 1d6 (Small), 1d8 (Medium), or 2d6 (Large) damage.\n\nLevel 8: Your unarmed strike now deals 1d8 (Small), 1d10 (Medium), or 2d8 (Large) damage.\n\nLevel 12: Your unarmed strike now deals 1d10 (Small), 2d6 (Medium), or 3d6 (Large) damage.\n\nLevel 16: Your unarmed strike now deals 2d6 (Small), 2d8 (Medium), or 3d8 (Large) damage.\n\nLevel 20: Your unarmed strike now deals 2d8 (Small), 2d10 (Medium), or 4d8 (Large) damage.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Riserva ki (Sop)",
+            "sourceName": "Ki Pool (Su)",
+            "description": "Testo della classe monaca.\n\nIl numero di punti nella tua piscina ki è pari a 1/2 del tuo livello monaco + il tuo modificatore di Saggezza.\n\nFinché hai almeno 1 punto nella tua piscina ki, puoi fare uno sciopero ki, che consente ai tuoi attacchi disarmati di essere trattati come armi magiche allo scopo di superare la riduzione del danno.\n\nLivello 7: I tuoi colpi di ki sono anche trattati come ferro freddo e argento allo scopo di superare la riduzione del danno.\n\nLivello 10: I tuoi attacchi ki sono anche trattati come armi legali allo scopo di superare la riduzione del danno.\n\nLivello 16: I tuoi attacchi ki sono trattati come armi adamantine allo scopo di superare la riduzione del danno e bypassare la durezza.\n\nAzione veloce: spendendo 1 punto dalla tua piscina ki, puoi fare un ulteriore attacco disarmato al tuo bonus di attacco più alto quando fai una raffica di colpi. Inoltre, puoi spendere 1 punto per aumentare la tua velocità di 20 piedi per 1 round. Infine, il tuo può spendere 1 punto dalla tua piscina ki per darti un bonus di schivare +4 a CA per 1 round.\n\nLa piscina ki viene rifornita ogni mattina dopo 8 ore di riposo o meditazione; queste ore non devono essere consecutive.",
+            "sourceDescription": "Text from the monk class ability.\n\nYou gain a pool of ki points. The number of points in your ki pool is equal to 1/2 your monk level + your Wisdom modifier.\n\nAs long as you have at least 1 point in your ki pool, you can make a ki strike, which allows your unarmed attacks to be treated as magic weapons for the purpose of overcoming damage reduction.\n\nLevel 7: Your ki strikes are also treated as cold iron and silver for the purpose of overcoming damage reduction.\n\nLevel 10: Your ki strikes are also treated as lawful weapons for the purpose of overcoming damage reduction.\n\nLevel 16: Your ki strikes are treated as adamantine weapons for the purpose of overcoming damage reduction and bypassing hardness.\n\nSwift action: By spending 1 point from your ki pool, you can make one additional unarmed strike at your highest attack bonus when making a flurry of blows attack. In addition, you can spend 1 point to increase your speed by 20 feet for 1 round. Finally, your can spend 1 point from your ki pool to give yourself a +4 dodge bonus to AC for 1 round.\n\nThe ki pool is replenished each morning after 8 hours of rest or meditation; these hours do not need to be consecutive.",
+            "level": 0,
+            "relations": []
+          },
+          {
+            "name": "Raffica di colpi (Str)",
+            "sourceName": "Flurry of Blows (Ex)",
+            "description": "Un pugno sacro può fare una raffica di colpi di attacco come un'azione di attacco completo. Questa abilità funziona come l'abilità monaca con lo stesso nome, tranne il bonus di attacco del pugno sacro dai livelli di warpriest non conta come suo livello di warpriest.\n\nPuoi fare una raffica di colpi come azione di attacco completo. In questo modo puoi fare un attacco aggiuntivo usando qualsiasi combinazione di attacchi disarmati o attacchi con un'arma speciale monaca (kama, nunchaku, quarti, sai, shuriken e siangham) come se usassi un'arma monaca di livello equivalente per combattere entrambi (anche se non soddisfi i prerequisiti per l'impresa). Ai fini di questi attacchi, la tua classe è usata per il tuo livello di attacco. manovra di combattimento di viaggio per attacchi disarmati come parte di una raffica di colpi. Non è possibile utilizzare qualsiasi arma diversa da un attacco disarmato o un'arma speciale monaco come parte di una raffica di colpi. Non è possibile utilizzare armi naturali (se ne avete) come parte di una raffica di colpi, né è possibile effettuare attacchi naturali in aggiunta alla vostra raffica di attacchi di colpi.\n\nLivello 8: puoi effettuare due attacchi aggiuntivi quando usi una raffica di colpi, come se usassi Combattimento a due punte migliorato (anche se non soddisfi i prerequisiti per l'impresa).\n\nLivello 15: puoi fare tre attacchi aggiuntivi quando usi una raffica di colpi, come se usassi Combattimento a Due Parti Maggiori (anche se non soddisfi i prerequisiti per l'impresa).",
+            "sourceDescription": "A sacred fist can make a flurry of blows attack as a full-attack action. This ability works like the monk ability of the same name, except the sacred fist's attack bonus from warpriest levels does not count as his warpriest level.\n\nYou can make a flurry of blows as a full-attack action. When doing so you may make one additional attack using any combination of unarmed strikes or attacks with a special monk weapon (kama, nunchaku, quarterstaff, sai, shuriken, and siangham) as if using the Two-Weapon Fighting feat (even if you do not meet the prerequisites for the feat). For the purpose of these attacks, your base attack bonus from your monk class levels is equal to your monk level. For all other purposes, such as qualifying for a feat or a prestige class, you use your normal base attack bonus. You apply your full Strength bonus to your damage rolls for all successful attacks made with flurry of blows, whether the attacks are made with an off-hand or with a weapon wielded in both hands. You may substitute disarm, sunder, and trip combat maneuvers for unarmed attacks as part of a flurry of blows. You cannot use any weapon other than an unarmed strike or a special monk weapon as part of a flurry of blows. You cannot use natural weapons (if you have any) as part of a flurry of blows, nor can you make natural attacks in addition to your flurry of blows attacks.\n\nLevel 8: You can make two additional attacks when you use flurry of blows, as if using Improved Two-Weapon Fighting (even if you do not meet the prerequisites for the feat).\n\nLevel 15: You can make three additional attacks when you use flurry of blows, as if using Greater Two-Weapon Fighting (even if you do not meet the prerequisites for the feat).",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Sacred weapon",
+                "name": "Arma sacra",
+                "featureId": "sacred-weapon-su"
+              }
+            ]
+          },
+          {
+            "name": "Colpo senz’armi",
+            "sourceName": "Unarmed Strike",
+            "description": "Un pugno sacro ottiene un attacco senza armi migliorato come un'impresa bonus. Usa i suoi livelli di sacerdote di guerra come livelli di monaco per determinare l'ammontare dei danni inflitti con un attacco disarmato.\n\nLa quantità di danni che si infligge dipende dalla vostra dimensione.\n\nLivello 1: Il tuo attacco disarmato infligge danni 1d4 (piccolo), 1d6 (medio) o 1d8 (grande).\n\nLivello 4: Il tuo attacco disarmato infligge ora 1d6 (piccolo), 1d8 (medio) o 2d6 (grande).\n\nLivello 8: Il tuo attacco disarmato infligge ora 1d8 (piccolo), 1d10 (medio) o 2d8 (grande).\n\nLivello 12: Il tuo attacco disarmato infligge ora 1d10 (piccolo), 2d6 (medio) o 3d6 (grande).\n\nLivello 16: Il tuo attacco disarmato infligge ora 2d6 (piccolo), 2d8 (medio) o 3d8 (grande).\n\nLivello 20: Il tuo attacco disarmato infligge ora 2d8 (piccolo), 2d10 (medio) o 4d8 (grande).",
+            "sourceDescription": "A sacred fist gains Improved Unarmed Strike as a bonus feat. He uses his warpriest levels as monk levels for determining the amount of damage dealt with an unarmed strike.\n\nThe amount of damage you deal depends on your size.\n\nLevel 1: Your unarmed strike deals 1d4 (Small), 1d6 (Medium), or 1d8 (Large) damage.\n\nLevel 4: Your unarmed strike now deals 1d6 (Small), 1d8 (Medium), or 2d6 (Large) damage.\n\nLevel 8: Your unarmed strike now deals 1d8 (Small), 1d10 (Medium), or 2d8 (Large) damage.\n\nLevel 12: Your unarmed strike now deals 1d10 (Small), 2d6 (Medium), or 3d6 (Large) damage.\n\nLevel 16: Your unarmed strike now deals 2d6 (Small), 2d8 (Medium), or 3d8 (Large) damage.\n\nLevel 20: Your unarmed strike now deals 2d8 (Small), 2d10 (Medium), or 4d8 (Large) damage.",
+            "level": 1,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Focus weapon",
+                "name": "Arma focalizzata",
+                "featureId": "focus-weapon"
+              }
+            ]
+          },
+          {
+            "name": "Benedetta Fortezza (Sop)",
+            "sourceName": "Blessed Fortitude (Su)",
+            "description": "Un pugno sacro può evitare attacchi anche magici e insoliti con l'aiuto della sua divinità.\n\nSe riesce a un tiro salvezza sulla Tempra contro un attacco che ha un effetto ridotto su un salvataggio riuscito, evita invece l'effetto del tutto.\n\nUn pugno sacro indifeso non ottiene il beneficio della benedetta capacità di fortezza.",
+            "sourceDescription": "A sacred fist can avoid even magical and unusual attacks with help from his deity.\n\nIf he succeeds at a Fortitude saving throw against an attack that has a reduced effect on a successful save, he instead avoids the effect entirely.\n\nA helpless sacred fist does not gain the benefit of the blessed fortitude ability.",
+            "level": 3,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 3rd level",
+                "name": "Talenti bonus 3rd level (3° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Bonus stile piuma",
+            "sourceName": "Bonus Style Feat",
+            "description": "Il pugno sacro ottiene un'impresa di stile come un'impresa bonus. Il pugno sacro deve soddisfare i prerequisiti dell'impresa di stile. Utilizza i suoi livelli di sacerdote di guerra come livelli monaci allo scopo di soddisfare i prerequisiti dell'impresa.\n\nLivello 12: Un pugno sacro guadagna un'altra prodezza di stile o un'impresa che richiede un'impresa di stile come prerequisito.",
+            "sourceDescription": "The sacred fist gains a style feat as a bonus feat. The sacred fist must meet the style feat's prerequisites. He uses his warpriest levels as monk levels for the purposes of meeting the feat's prerequisites.\n\nLevel 12: A sacred fist gains either another style feat or a feat that requires a style feat as a prerequisite.",
+            "level": 6,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feats gained at 6th, 12th, and 18th levels",
+                "name": "Talenti bonus 6th, 12th, e 18th levels (6°, 12°, 18° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          },
+          {
+            "name": "Riserva ki (Sop)",
+            "sourceName": "Ki Pool (Su)",
+            "description": "Il pugno sacro guadagna una piscina ki. Questa funzione come la caratteristica classe monaco, utilizzando il livello del pugno sacro - 3 come il suo livello monaco nel determinare il numero di punti nella sua piscina e bonus concessi al suo sciopero disarmato.\n\nAzione veloce: Inoltre, il pugno sacro può spendere 1 punto dalla sua piscina ki per concedersi un bonus di intuizione +1 alla sua CA per 1 minuto. (Questa è anche la normale capacità ki di ottenere un bonus schivata per CA.) Questo bonus di intuizione aumenta di 1 per ogni 3 livelli sopra il 7° (per un massimo di +5 al 19° livello).\n\nIl numero di punti nella tua piscina ki è pari a 1/2 del tuo livello monaco + il tuo modificatore di Saggezza.\n\nFinché hai almeno 1 punto nella tua piscina ki, puoi fare uno sciopero ki, che consente ai tuoi attacchi disarmati di essere trattati come armi magiche allo scopo di superare la riduzione del danno.\n\nLivello 7: I tuoi colpi di ki sono anche trattati come ferro freddo e argento allo scopo di superare la riduzione del danno.\n\nLivello 10: I tuoi attacchi ki sono anche trattati come armi legali allo scopo di superare la riduzione del danno.\n\nLivello 16: I tuoi attacchi ki sono trattati come armi adamantine allo scopo di superare la riduzione del danno e bypassare la durezza.\n\nLa piscina ki viene rifornita ogni mattina dopo 8 ore di riposo o meditazione; queste ore non devono essere consecutive.",
+            "sourceDescription": "The sacred fist gains a ki pool. This functions as the monk class feature, using the sacred fist's level - 3 as his monk level when determining the number of points in his pool and bonuses granted to his unarmed strike.\n\nSwift action: Additionally, the sacred fist can spend 1 point from his ki pool to grant himself a +1 insight bonus to his AC for 1 minute. (This is in addition the normal ki ability to gain a dodge bonus to AC.) This insight bonus increases by 1 for every 3 levels above 7th (to a maximum of +5 at 19th level).\n\nYou gain a pool of ki points. The number of points in your ki pool is equal to 1/2 your monk level + your Wisdom modifier.\n\nAs long as you have at least 1 point in your ki pool, you can make a ki strike, which allows your unarmed attacks to be treated as magic weapons for the purpose of overcoming damage reduction.\n\nLevel 7: Your ki strikes are also treated as cold iron and silver for the purpose of overcoming damage reduction.\n\nLevel 10: Your ki strikes are also treated as lawful weapons for the purpose of overcoming damage reduction.\n\nLevel 16: Your ki strikes are treated as adamantine weapons for the purpose of overcoming damage reduction and bypassing hardness.\n\nThe ki pool is replenished each morning after 8 hours of rest or meditation; these hours do not need to be consecutive.",
+            "level": 7,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Sacred armor",
+                "name": "Armatura sacra",
+                "featureId": "sacred-armor-su"
+              }
+            ]
+          },
+          {
+            "name": "Miracolosa fortezza (Sop)",
+            "sourceName": "Miraculous Fortitude (Su)",
+            "description": "Il pugno sacro ha una capacità di forzatura che migliora, ma non subisce danni o effetti negativi quando riesce a risparmiare a Fortitude, ma ora quando fallisce un tiro salvezza a Fortitude contro un incantesimo o un effetto che infligge danni (inclusi danni e drenaggi di abilità), subisce solo la metà del danno.\n\nUn pugno sacro indifeso non ottiene il beneficio della forza miracolosa.",
+            "sourceDescription": "The sacred fist's blessed fortitude ability improves. He still takes no damage or negative effect when he succeeds at a Fortitude save, but now when he fails a Fortitude saving throw against a spell or effect that deals damage (including ability damage and drain), he takes only half the amount of damage.\n\nA helpless sacred fist does not gain the benefit of miraculous fortitude.",
+            "level": 9,
+            "relations": [
+              {
+                "kind": "replace",
+                "sourceName": "Bonus feat gained at 9th level",
+                "name": "Talenti bonus 9th level (9° livello)",
+                "featureId": "bonus-feats"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

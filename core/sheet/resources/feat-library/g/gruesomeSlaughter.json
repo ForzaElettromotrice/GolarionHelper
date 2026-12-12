@@ -38,5 +38,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Intimidire 11 gradi; Prerequisito da verificare manualmente: Predatore di 11° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Gruesome Slaughter",
+    "summary": "Puoi ispirare una repulsione estrema quando macella i tuoi nemici.",
+    "sourceSummary": "You can inspire extreme revulsion when you slaughter your enemies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Prodezza Intimidatrice",
+            "sourceText": "Intimidating Prowess",
+            "featId": "intimidatingProwess"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Uccisione Plateale",
+            "sourceText": "Killing Flourish",
+            "featId": "killingFlourish"
+          },
+          {
+            "text": ", 11 gradi, livello di sgombero 11.",
+            "sourceText": ", Intimidate 11 ranks, slayer level 11th."
+          }
+        ]
+      }
+    ],
+    "description": "Creature che demoralizza utilizzando l'impresa Killing Flourish deve avere successo a un risparmio di fortezza (CD = 10 +1/2 il livello del tuo personaggio + il più alto del tuo modifier di Forza o di Dexterity) o diventare sommerso per 1 minuto.",
+    "sourceDescription": "Creatures you demoralize by using the Killing Flourish feat must succeed at a Fortitude save (DC = 10 + 1/2 your character level + the higher of your Strength or Dexterity modifier) or become sickened for 1 minute."
+  }
 }

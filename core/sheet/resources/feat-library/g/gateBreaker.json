@@ -1,0 +1,76 @@
+{
+  "id": "gateBreaker",
+  "name": "Sfondare cancelli",
+  "description": "I tuoi attacchi contro gli oggetti sono particolarmente feroci.\n\nOgni volta che si vuole infliggere danni a un oggetto, si infliggere danni normali più un importo aggiuntivo pari al modificatore di forza. Questo vale sia per gli oggetti non presidiati che per quelli che si danneggiano come parte di un controllo di manovra di combattimento sunder di successo.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 13",
+      "expression": "@str >= 13"
+    },
+    {
+      "description": "Spezzare Migliorato",
+      "feat": {
+        "id": "improvedSunder"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Gate Breaker",
+    "summary": "I tuoi attacchi contro gli oggetti sono particolarmente feroci.",
+    "sourceSummary": "Your strikes against objects are especially vicious.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, ",
+            "sourceText": "Str 13, "
+          },
+          {
+            "text": "Spezzare Migliorato",
+            "sourceText": "Improved Sunder",
+            "featId": "improvedSunder"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si vuole infliggere danni a un oggetto, si infliggere danni normali più un importo aggiuntivo pari al modificatore di forza. Questo vale sia per gli oggetti non presidiati che per quelli che si danneggiano come parte di una prova di manovra in combattimento sunder di successo.",
+    "sourceDescription": "Whenever you would deal damage to an object, you deal normal damage plus an additional amount equal to your Strength modifier. This applies to both unattended objects and those you damage as part of a successful sunder combat maneuver check."
+  }
+}

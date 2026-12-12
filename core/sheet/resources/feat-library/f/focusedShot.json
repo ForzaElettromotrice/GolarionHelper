@@ -31,5 +31,48 @@
       "message": "Applicare manualmente le regole di Tiro Concentrato: https://golarion.altervista.org/wiki/Talenti/Tiro_Concentrato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Focused Shot",
+    "summary": "La tua intuizione anatomica aggiunge scadenze ai tuoi scatti.",
+    "sourceSummary": "Your anatomical insight adds deadliness to your shots.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi effettuare un attacco con un arco o una balestra e aggiungere il modificatore di intelligenza sul tiro dei danni. Devi essere entro 30 piedi dal tuo obiettivo per infliggere questo danno extra. Le creature immuni ai colpi critici e agli attacchi di nascosto sono immuni a questo danno extra.\n\nSpeciale:\n\nA partire dal 2° livello, un ranger con lo stile di combattimento a tiro con l'arco può selezionare Focused Shot come un'impresa in stile combattimento.",
+    "sourceDescription": "As a standard action, you may make an attack with a bow or crossbow and add your Intelligence modifier on the damage roll. You must be within 30 feet of your target to deal this extra damage. Creatures immune to critical hits and sneak attacks are immune to this extra damage.\n\nSpecial:\n\nStarting at 2nd level, a ranger with the archery combat style may select Focused Shot as a combat style feat."
+  }
 }

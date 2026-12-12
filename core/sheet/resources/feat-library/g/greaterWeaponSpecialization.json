@@ -40,5 +40,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (arma scelta); Prerequisito da verificare manualmente: Arma Focalizzata Superiore (arma scelta); Prerequisito da verificare manualmente: Arma Specializzata (arma scelta); Prerequisito da verificare manualmente: Competenza nelle Armi (arma scelta); Prerequisito da verificare manualmente: Guerriero di 12° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Weapon Specialization",
+    "summary": "Scegli un tipo di arma (incluso un attacco disarmato o una lotta) per il quale possiedi l'impresa di Specializzazione dell'Arma. I tuoi attacchi con l'arma scelta sono più devastanti del normale.",
+    "sourceSummary": "Choose one type of weapon (including unarmed strike or grapple) for which you possess the Weapon Specialization feat. Your attacks with the chosen weapon are more devastating than normal.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza con l'arma selezionata, ",
+            "sourceText": "Proficiency with selected weapon, "
+          },
+          {
+            "text": "Arma Focalizzata Superiore",
+            "sourceText": "Greater Weapon Focus",
+            "featId": "greaterWeaponFocus"
+          },
+          {
+            "text": " con armi selezionate, ",
+            "sourceText": " with selected weapon, "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": " con armi selezionate, ",
+            "sourceText": " with selected weapon, "
+          },
+          {
+            "text": "Arma Specializzata",
+            "sourceText": "Weapon Specialization",
+            "featId": "weaponSpecialization"
+          },
+          {
+            "text": " con arma selezionata, caccia di 12° livello.",
+            "sourceText": " with selected weapon, 12th-level fighter."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un bonus di +2 su tutti i tiri per i danni che si fanno utilizzando l'arma selezionata. Questo bonus per danneggiare pile con altri bonus di tiro danni, tra cui qualsiasi si guadagna da specializzazione arma.\n\nSpeciale:\n\nPuoi ottenere una maggiore specializzazione in armi più volte. I suoi effetti non si accumulano. Ogni volta che si prende l'impresa, si applica a un nuovo tipo di arma.",
+    "sourceDescription": "You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization.\n\nSpecial:\n\nYou can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon."
+  }
 }

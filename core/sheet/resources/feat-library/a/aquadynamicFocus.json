@@ -1,0 +1,53 @@
+{
+  "id": "aquadynamicFocus",
+  "name": "Focus Aquadinamico",
+  "description": "La tua abilità con le armi scelte è così grande che puoi usarle sott'acqua senza impedimenti.\n\nNon si prendono ulteriori sanzioni per attacchi e danni per i tiri per combattere sott'acqua con armi da mischia e taglio per le quali si è preso l'impresa di messa a fuoco delle armi.\n\nNormale:\n\nQuando si utilizza il bludgeoning e tagliando le armi da mischia sott'acqua, si prende una penalità di -2 ai tiri per colpire e infliggere metà danni.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Arma Focalizzata",
+      "feat": {
+        "id": "weaponFocus"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Aquadynamic Focus",
+    "summary": "La tua abilità con le armi scelte è così grande che puoi usarle sott'acqua senza impedimenti.",
+    "sourceSummary": "Your skill with your chosen weapons is so great that you can use them underwater without impediment.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Non si prendono ulteriori sanzioni per attacchi e danni per i tiri per combattere sott'acqua con armi da mischia e taglio per le quali si è preso l'impresa di messa a fuoco delle armi.\n\nNormale:\n\nQuando si utilizza il bludgeoning e tagliando le armi da mischia sott'acqua, si prende una penalità di -2 ai tiri per colpire e infliggere metà danni.",
+    "sourceDescription": "You don't take additional penalties on attack and damage rolls for fighting underwater with bludgeoning and slashing melee weapons for which you have taken the Weapon Focus feat.\n\nNormal:\n\nWhen using bludgeoning and slashing melee weapons underwater, you take a -2 penalty on attack rolls and deal half damage."
+  }
+}

@@ -35,5 +35,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: incantatore di 7° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Arcane Armor Mastery",
+    "summary": "Hai imparato la capacità di lanciare incantesimi mentre indossa un'armatura.",
+    "sourceSummary": "You have mastered the ability to cast spells while wearing armor.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Addestramento Arcano nelle Armature",
+            "sourceText": "Arcane Armor Training",
+            "featId": "arcaneArmorTraining"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Competenza nelle Armature Medie",
+            "sourceText": "Medium Armor Proficiency",
+            "featId": "armorProficiencyMedium"
+          },
+          {
+            "text": ", livello spellcaster 7.",
+            "sourceText": ", caster level 7th."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione veloce, ridurre la possibilità di insuccesso dell'incantesimo arcano a causa dell'armatura che si indossa del 20% per qualsiasi incantesimo si lancia questo round. Questo bonus sostituisce, e non si accumula, il bonus concesso da Armor Training Arcana.",
+    "sourceDescription": "As a swift action, reduce the arcane spell failure chance due to the armor you are wearing by 20% for any spells you cast this round. This bonus replaces, and does not stack with, the bonus granted by Arcane Armor Training."
+  }
 }

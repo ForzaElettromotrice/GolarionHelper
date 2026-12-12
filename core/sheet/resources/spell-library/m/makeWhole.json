@@ -52,5 +52,66 @@
       "message": "Il numero e l'idoneità dei bersagli vanno verificati manualmente: 1 oggetto fino a 270 dm3/livello o 1 creatura costrutto di qualunque taglia. Il limite -1 non elimina i vincoli della fonte. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Make Whole",
+    "description": "Funziona come Riparare. Se lanciato su un costrutto ripara 1d6 danni per livello dell’incantatore, fino a 5d6. Quando viene usato in questo modo supera l’immunità alla magia del costrutto come se non ammettesse resistenza agli incantesimi.\n\nPuò riparare anche un oggetto magico distrutto, ridotto a 0 punti ferita o meno. Ne ripristina le proprietà magiche se il livello dell’incantatore è almeno doppio rispetto a quello dell’oggetto. Non può riparare in questo modo oggetti a cariche o monouso come bacchette, pozioni e pergamene.",
+    "sourceDescription": "This spell functions as mending, except that it repairs 1d6 points of damage per level when cast on a construct creature (maximum 5d6).\n\nMake whole can fix destroyed magic items (at 0 hit points or less), and restores the magic properties of the item if your caster level is at least twice that of the item. Items with charges (such as wands) and single-use items (such as potions and scrolls) cannot be repaired in this way. When make whole is used on a construct creature, the spell bypasses any immunity to magic as if the spell did not allow spell resistance.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Trasmutazione",
+        "sourceDescription": "Transmutation"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 2, Assassino della Mantide Rossa 2, Chierico 2, Mago 2, Occultista 2, Oracolo 2, Parapsichico 2, Sacerdote Guerriero 2, Stregone 2",
+        "sourceDescription": "Arcanist 2, Cleric 2, Occultist 2, Oracle 2, Psychic 2, Red mantis assassin 2, Sorcerer 2, Warpriest 2, Wizard 2"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "10 minuti",
+        "sourceDescription": "10 minutes"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S",
+        "sourceDescription": "V, S"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "1 oggetto fino a 270 dm3/livello o 1 creatura costrutto di qualunque taglia",
+        "sourceDescription": "one object up to 10 cu. ft./level or one construct creature of any size"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà nega (innocuo, oggetto)",
+        "sourceDescription": "Will negates (harmless) (object)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì (innocuo, oggetto)",
+        "sourceDescription": "yes (harmless) (object)"
+      }
+    ]
+  }
 }

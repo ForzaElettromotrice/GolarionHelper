@@ -1,0 +1,49 @@
+{
+  "id": "detectExpertiseMythic",
+  "name": "Maestria nell'Individuazione (mitico)",
+  "description": "Puoi percepire le abilità magiche di una creatura con un semplice sguardo.\n\nOttieni il beneficio di Rileva Competenza immediatamente (senza dover osservare una creatura per 3 round) quando usi le divinazioni elencate in Rileva Competenza. Le creature non mitiche non possono tentare un salvataggio di Volontà per resistere a questo effetto.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Maestria nell'Individuazione",
+      "feat": {
+        "id": "detectExpertise"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Detect Expertise, Mythic",
+    "summary": "Puoi percepire le abilità magiche di una creatura con un semplice sguardo.",
+    "sourceSummary": "You can sense a creature's magical abilities with just a mere glance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria nell'Individuazione",
+            "sourceText": "Detect Expertise",
+            "featId": "detectExpertise"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni il beneficio di Rileva Competenza immediatamente (senza dover osservare una creatura per 3 round) quando usi le divinazioni elencate in Rileva Competenza. Le creature non mitiche non possono tentare un tiro salvezza sulla Volontà per resistere a questo effetto.",
+    "sourceDescription": "You gain the benefit of Detect Expertise immediately (without needing to observe a creature for 3 rounds) when using the divinations listed in Detect Expertise. Non-mythic creatures cannot attempt a Will save to resist this effect."
+  }
+}

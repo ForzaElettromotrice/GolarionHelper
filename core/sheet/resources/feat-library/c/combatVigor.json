@@ -1,0 +1,42 @@
+{
+  "id": "combatVigor",
+  "name": "Vigore di combattimento",
+  "description": "Puoi rapidamente riprenderti dagli attacchi devastanti senza l'assistenza divina.\n\nSi guadagna un pool di vigore con un numero massimo di punti pari al bonus Costituzione. Come azione standard, puoi spendere fino a 1 punto di vigore per 3 Dadi Vita (minimo 1) per recuperare 1d6 punti ferita per punto di vigore speso (massimo 7d6). Ogni volta che passi punti di vigore, ti stanchi per 1 minuto. Non puoi spendere punti di vigore mentre sei affaticato o esausto. Spendere punti di vigore non provoca attacchi di opportunità. I punti nel tuo pool di vigore vengono reintegrati al massimo dopo aver riposato per 8 ore.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Costituzione 13",
+      "expression": "@con >= 13"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Combat Vigor",
+    "summary": "Puoi rapidamente riprenderti dagli attacchi devastanti senza l'assistenza divina.",
+    "sourceSummary": "You can quickly recuperate from devastating attacks without divine assistance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13.",
+            "sourceText": "Con 13."
+          }
+        ]
+      }
+    ],
+    "description": "Si guadagna un pool di vigore con un numero massimo di punti pari al bonus Costituzione. Come azione standard, puoi spendere fino a 1 punto di vigore per 3 Dadi Vita (minimo 1) per recuperare 1d6 punti ferita per punto di vigore speso (massimo 7d6). Ogni volta che passi punti di vigore, ti stanchi per 1 minuto. Non puoi spendere punti di vigore mentre sei affaticato o esausto. Spendere punti di vigore non provoca attacchi di opportunità. I punti nel tuo pool di vigore vengono reintegrati al massimo dopo aver riposato per 8 ore.",
+    "sourceDescription": "You gain a vigor pool with a maximum number of points equal to your Constitution bonus. As a standard action, you can spend up to 1 vigor point per 3 Hit Dice you have (minimum 1) to regain 1d6 hit points per vigor point spent (maximum 7d6). Each time you spend vigor points, you become fatigued for 1 minute. You cannot spend vigor points while fatigued or exhausted. Spending vigor points doesn't provoke attacks of opportunity. The points in your vigor pool are replenished to their maximum after you rest for 8 hours."
+  }
+}

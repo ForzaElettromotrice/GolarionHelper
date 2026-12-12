@@ -23,5 +23,57 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Forza 25, Attacco Poderoso, Colpo Terrificante, Spingere Migliorato, taglia Grande o superiore. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Greater Awesome Blow",
+    "summary": "Quando si esegue un colpo impressionante, si lancia gli avversari indietro più lontano.",
+    "sourceSummary": "When you perform an awesome blow, you fling opponents back farther.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 25, ",
+            "sourceText": "Str 25, "
+          },
+          {
+            "text": "Colpo Terrificante",
+            "sourceText": "Awesome Blow",
+            "featId": "awesomeBlow"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", Dimensioni grandi o grandi.",
+            "sourceText": ", size Large or larger."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si effettua una manovra di combattimento colpo impressionante, per ogni 5 con cui la vostra prova di manovra in combattimento supera DMC del bersaglio, si invia il bersaglio volando 5 piedi aggiuntivi. Inoltre, questo movimento provoca attacchi di opportunità da parte dei vostri alleati.",
+    "sourceDescription": "When you make an awesome blow combat maneuver, for every 5 by which your combat maneuver check exceeds the target's CMD, you send the target flying 5 additional feet. Furthermore, this movement provokes attacks of opportunity from your allies."
+  }
 }

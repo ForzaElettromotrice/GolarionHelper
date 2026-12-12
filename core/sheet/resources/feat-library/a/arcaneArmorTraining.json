@@ -29,5 +29,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: incantatore di 3° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Arcane Armor Training",
+    "summary": "Hai imparato a lanciare incantesimi mentre indossavi un'armatura.",
+    "sourceSummary": "You have learned how to cast spells while wearing armor.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza nelle Armature Leggere",
+            "sourceText": "Light Armor Proficiency",
+            "featId": "armorProficiencyLight"
+          },
+          {
+            "text": ", livello spellcaster 3.",
+            "sourceText": ", caster level 3rd."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione veloce, ridurre la possibilità di insuccesso dell'incantesimo arcano a causa dell'armatura che si indossa del 10% per qualsiasi incantesimo si lancia questo round.",
+    "sourceDescription": "As a swift action, reduce the arcane spell failure chance due to the armor you are wearing by 10% for any spells you cast this round."
+  }
 }

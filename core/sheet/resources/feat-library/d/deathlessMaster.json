@@ -23,5 +23,82 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Forza 13, Costituzione 15, Orco o Mezzorco, Duro a Morire, Iniziato dell'Immortalità, Pelle di Ferro, Resistenza Fisica, Bonus di Attacco Base +9. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Deathless Master",
+    "summary": "Anche se soffri di una ferita dolorosa, puoi scrollarti i danni e continuare il tuo assalto implacabile.",
+    "sourceSummary": "Even if you suffer a grievous wound, you can shrug off the damage and continue your relentless assault.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 13, Cos 15, ",
+            "sourceText": "Str 13, Con 15, "
+          },
+          {
+            "text": "orc",
+            "sourceText": "orc"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "mezzo orc",
+            "sourceText": "half-orc"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Iniziato dell'Immortalità",
+            "sourceText": "Deathless Initiate",
+            "featId": "deathlessInitiate"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Duro a Morire",
+            "sourceText": "Diehard",
+            "featId": "diehard"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Resistenza Fisica",
+            "sourceText": "Endurance",
+            "featId": "endurance"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Pelle di Ferro",
+            "sourceText": "Ironhide",
+            "featId": "ironhide"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si è a 0 o meno punti ferita, non si perde 1 punto di successo quando si prende un'azione.",
+    "sourceDescription": "When you are at 0 or fewer hit points, you do not lose 1 hit point when you take an action."
+  }
 }

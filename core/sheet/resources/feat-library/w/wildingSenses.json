@@ -1,0 +1,57 @@
+{
+  "id": "wildingSenses",
+  "name": "Sensazione selvaggia",
+  "description": "Il deserto ti parla, dandoti un senso soprannaturale di avvicinamento al pericolo.\n\nSi ottiene un bonus +2 sulle verifiche di Percezione; questo bonus aumenta a +4 quando si determina se si può agire durante un round a sorpresa. Se hai 10 o più gradi in Percezione, questo bonus aumenta a +4 (o +8 quando si determina se si può agire durante un round a sorpresa). Questo bonus non si somma a quello concesso dall'impresa Alertness, sebbene Wilding Senses conti come l'impresa Alertness allo scopo di soddisfare i prerequisiti dell'impresa e i requisiti di classe di prestigio.",
+  "types": [
+    "general"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Saggezza 13",
+      "expression": "@wis >= 13"
+    },
+    {
+      "description": "Wilding",
+      "feat": {
+        "id": "wilding"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Wilding Senses",
+    "summary": "Il deserto ti parla, dandoti un senso soprannaturale di avvicinamento al pericolo.",
+    "sourceSummary": "The wilderness speaks to you, giving you a preternatural sense of approaching danger.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 13, ",
+            "sourceText": "Wis 13, "
+          },
+          {
+            "text": "Ritorno allo stato selvatico",
+            "sourceText": "Wilding",
+            "featId": "wilding"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un bonus +2 sulle verifiche di Percezione; questo bonus aumenta a +4 quando si determina se si può agire durante un round a sorpresa. Se hai 10 o più gradi in Percezione, questo bonus aumenta a +4 (o +8 quando si determina se si può agire durante un round a sorpresa). Questo bonus non si somma a quello concesso dall'impresa Alertness, sebbene Wilding Senses conti come l'impresa Alertness allo scopo di soddisfare i prerequisiti dell'impresa e i requisiti di classe di prestigio.",
+    "sourceDescription": "You gain a +2 bonus on Perception checks; this bonus increases to +4 when determining if you can act during a surprise round. If you have 10 or more ranks in Perception, this bonus increases to +4 (or +8 when determining whether you can act during a surprise round). This bonus does not stack with that granted by the Alertness feat, though Wilding Senses counts as the Alertness feat for the purpose of fulfilling feat prerequisites and prestige class requirements."
+  }
+}

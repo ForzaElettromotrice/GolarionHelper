@@ -1,0 +1,49 @@
+{
+  "id": "toxicSpell",
+  "name": "Spell tossico",
+  "description": "Puoi infondere un incantesimo con il potere di un veleno.\n\nÈ possibile utilizzare 1 dose di contatto, ingerito, inalato o veleno da ferita come componente materiale aggiuntivo per un incantesimo che si lancia. Questo incantesimo guadagna il descrittore veleno. Seleziona una singola creatura colpita dall'incantesimo. Se quella creatura fallisce il suo tiro salvezza contro l'incantesimo, deve anche tentare un tiro salvezza contro il veleno usato come componente materiale. Se il bersaglio fallisce il salvataggio contro il veleno, il veleno ha effetto immediatamente, ignorando qualsiasi tempo di insorgenza. Il veleno usa la sua CD salva (piuttosto che la CD salva dell'incantesimo), ma è modificato da qualsiasi effetto che aumenta la CD dell'incantesimo (come la Focus Magia). Questa impresa funziona solo con incantesimi i cui effetti possono essere negati da un successo di Fortitude save. Un incantesimo tossico utilizza uno slot per incantesimi di 1 livello superiore al livello effettivo dell'incantesimo.",
+  "types": [
+    "metamagic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Artigianato (veleno) 5 ranghi, capacità di lanciare incantesimi di secondo livello, uso di veleno caratteristica di classe. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Toxic Spell",
+    "summary": "Puoi infondere un incantesimo con il potere di un veleno.",
+    "sourceSummary": "You can infuse a spell with the power of a poison.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Metamagia",
+        "sourceDescription": "Metamagic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Artigianato (veleno) 5 ranghi, capacità di lanciare incantesimi di secondo livello, ",
+            "sourceText": "Craft (poison) 5 ranks, ability to cast 2nd-level spells, "
+          },
+          {
+            "text": "uso di veleno",
+            "sourceText": "poison use"
+          },
+          {
+            "text": " privilegio di classe.",
+            "sourceText": " class feature."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile utilizzare 1 dose di contatto, ingerito, inalato o veleno da ferita come componente materiale aggiuntivo per un incantesimo che si lancia. Questo incantesimo guadagna il descrittore veleno. Seleziona una singola creatura colpita dall'incantesimo. Se quella creatura fallisce il suo tiro salvezza contro l'incantesimo, deve anche tentare un tiro salvezza contro il veleno usato come componente materiale. Se il bersaglio fallisce il salvataggio contro il veleno, il veleno ha effetto immediatamente, ignorando qualsiasi tempo di insorgenza. Il veleno usa la sua CD salva (piuttosto che la CD salva dell'incantesimo), ma è modificato da qualsiasi effetto che aumenta la CD dell'incantesimo (come la Focus Magia). Questo talento funziona solo con incantesimi i cui effetti possono essere negati da un successo di Fortitude save. Un incantesimo tossico utilizza uno slot per incantesimi di 1 livello superiore al livello effettivo dell'incantesimo.",
+    "sourceDescription": "You can use 1 dose of contact, ingested, inhaled, or injury poison as an additional material component for a spell you cast. This spell gains the poison descriptor. Select a single creature affected by the spell. If that creature fails its saving throw against the spell, it must also attempt a saving throw against the poison used as a material component. If the target fails the save against the poison, the poison takes effect immediately, ignoring any onset time. The poison uses its save DC (rather than the save DC of the spell), but is modified by any effects that increase the spell's DC (such as Spell Focus). This feat works only with spells whose effects can be negated by a successful Fortitude save. A toxic spell uses up a spell slot 1 level higher than the spell's actual level."
+  }
+}

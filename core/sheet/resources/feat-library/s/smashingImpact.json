@@ -1,0 +1,102 @@
+{
+  "id": "smashingImpact",
+  "name": "Smashing Impatto",
+  "description": "La forza del tuo assalto spinge i tuoi avversari contro, e possibilmente attraverso, solide barriere.\n\nOgni volta che si preme con successo un nemico e il suo movimento viene fermato da un oggetto solido o barriera, è possibile infliggere il danno da attacco disarmato sia al nemico che all'oggetto o barriera, purché il nemico sia all'interno della zona minacciata. Se hai eseguito la corsa al toro come parte di una carica, ottieni un bonus di +2 sul tuo tiro danni. Se il danno è sufficiente per distruggere l'oggetto o la barriera, puoi continuare a spingere il bersaglio per la distanza rimanente consentita dalla tua manovra di combattimento bull rush.\n\nNormale:\n\nNon puoi spingere una creatura in un oggetto solido o in una barriera.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 15",
+      "expression": "@str >= 15"
+    },
+    {
+      "description": "Impatto di schiacciamento",
+      "feat": {
+        "id": "crushingImpact"
+      }
+    },
+    {
+      "description": "Spingere Migliorato",
+      "feat": {
+        "id": "improvedBullRush"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Smashing Impact",
+    "summary": "La forza del tuo assalto spinge i tuoi avversari contro, e possibilmente attraverso, solide barriere.",
+    "sourceSummary": "The force of your assault drives your opponents against, and possibly through, solid barriers.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15, ",
+            "sourceText": "Str 15, "
+          },
+          {
+            "text": "Impatto di schiacciamento",
+            "sourceText": "Crushing Impact",
+            "featId": "crushingImpact"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si preme con successo un nemico e il suo movimento viene fermato da un oggetto solido o barriera, è possibile infliggere il danno da attacco disarmato sia al nemico che all'oggetto o barriera, purché il nemico sia all'interno della zona minacciata. Se hai eseguito la corsa al toro come parte di una carica, ottieni un bonus di +2 sul tuo tiro danni. Se il danno è sufficiente per distruggere l'oggetto o la barriera, puoi continuare a spingere il bersaglio per la distanza rimanente consentita dalla tua manovra di combattimento bull rush.\n\nNormale:\n\nNon puoi spingere una creatura in un oggetto solido o in una barriera.",
+    "sourceDescription": "Whenever you successfully bull rush an enemy and its movement is stopped by a solid object or barrier, you can deal your unarmed strike damage to both the foe and the object or barrier, as long as the enemy is within your threatened area. If you performed your bull rush as part of a charge, you gain a +2 bonus on your damage roll. If the damage is enough to destroy the object or barrier, you can continue to push your target the remaining distance allowed by your bull rush combat maneuver.\n\nNormal:\n\nYou can't bull rush a creature into a solid object or barrier."
+  }
+}

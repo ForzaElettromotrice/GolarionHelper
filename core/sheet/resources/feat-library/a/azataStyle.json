@@ -1,0 +1,69 @@
+{
+  "id": "azataStyle",
+  "name": "Stile dell’azata",
+  "description": "La tua rapidità e la tua grazia ti tengono in vita.\n\nDurante l'utilizzo di questo stile, durante qualsiasi round in cui si sposta almeno 15 piedi, si ottiene un bonus di schivata +1 per la tua CA. Questo bonus dura fino all'inizio del tuo prossimo turno.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +2",
+      "expression": "@bab >= 2"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Azata Style",
+    "summary": "La tua rapidità e la tua grazia ti tengono in vita.",
+    "sourceSummary": "Your quickness and grace keep you alive.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", bonus di attacco base +2.",
+            "sourceText": ", base attack bonus +2."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di questo stile, durante qualsiasi round in cui si sposta almeno 15 piedi, si ottiene un bonus di schivare +1 per la tua CA. Questo bonus dura fino all'inizio del tuo prossimo turno.",
+    "sourceDescription": "While using this style, during any round in which you move at least 15 feet, you gain a +1 dodge bonus to your AC. This bonus lasts until the beginning of your next turn."
+  }
+}

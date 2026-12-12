@@ -1,0 +1,65 @@
+{
+  "id": "diversionShot",
+  "name": "Diversione Shot",
+  "description": "Puoi usare i tuoi colpi per distrarre gli avversari.\n\nQuando colpisci un bersaglio usando Target of Opportunity, l'alleato che ha innescato il tuo attacco a distanza può tentare un controllo Stealth per nascondersi dal tuo bersaglio come azione immediata, anche se il tuo bersaglio è consapevole della presenza del tuo alleato. Il tuo alleato deve anche avere questo talento per beneficiare di questo effetto. Questo controllo Stealth si applica solo al bersaglio che hai colpito, e la stealth termina se l'alleato intraprende azioni diverse da quella di muoversi in copertura o occultamento.",
+  "types": [
+    "combat",
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Furtivo",
+      "feat": {
+        "id": "stealthy"
+      }
+    },
+    {
+      "description": "Bersaglio di Opportunità",
+      "feat": {
+        "id": "targetOfOpportunity"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Diversion Shot",
+    "summary": "Puoi usare i tuoi colpi per distrarre gli avversari.",
+    "sourceSummary": "You can use your shots to distract opponents.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Furtivo",
+            "sourceText": "Stealthy",
+            "featId": "stealthy"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Bersaglio di Opportunità",
+            "sourceText": "Target of Opportunity",
+            "featId": "targetOfOpportunity"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando colpisci un bersaglio usando Target of Opportunity, l'alleato che ha innescato il tuo attacco a distanza può tentare una prova di Furtività per nascondersi dal tuo bersaglio come azione immediata, anche se il tuo bersaglio è consapevole della presenza del tuo alleato. Il tuo alleato deve anche avere questo talento per beneficiare di questo effetto. Questa prova di Furtività si applica solo al bersaglio che hai colpito, e la Furtività termina se l'alleato intraprende azioni diverse da quella di muoversi in copertura o occultamento.",
+    "sourceDescription": "When you hit a target using Target of Opportunity, the ally who triggered your ranged attack can attempt a Stealth check to hide from your target as an immediate action, even if your target is aware of your ally's presence. Your ally must also have this feat to benefit from this effect. This Stealth check applies only to the target you hit, and the stealth ends if the ally takes any action other than to move into cover or concealment."
+  }
+}

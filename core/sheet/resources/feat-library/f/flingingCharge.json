@@ -1,0 +1,53 @@
+{
+  "id": "flingingCharge",
+  "name": "Carica di flinging",
+  "description": "Si lancia un'arma durante la carica prima di disegnarne una nuova da colpire, consentendo di effettuare un altro attacco a scapito della precisione di quest'ultimo attacco.\n\nSe hai un'arma lanciata in mano quando inizi a caricare, puoi effettuare un attacco a distanza con quell'arma contro il bersaglio della tua carica in qualsiasi momento durante la carica. Si ottiene il bonus +2 per la ricarica sul tiro per colpire per questo attacco a distanza. Puoi quindi disegnare immediatamente un'arma da mischia durante la carica. Si prende una penalità -5 sull'attacco in mischia effettuato alla fine della carica. Quando si carica in questo modo, non è possibile utilizzare alcun effetto che ti concederebbe più di un attacco alla fine della carica (come il rimbalzo), né è possibile utilizzare abilità che ti concedono altri attacchi a distanza su una carica, come il potere di rabbia di carica.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Estrazione Rapida",
+      "feat": {
+        "id": "quickDraw"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Flinging Charge",
+    "summary": "Si lancia un'arma durante la carica prima di disegnarne una nuova da colpire, consentendo di effettuare un altro attacco a scapito della precisione di quest'ultimo attacco.",
+    "sourceSummary": "You hurl a weapon during your charge before drawing a new one to strike, enabling you to make another attack at the expense of the latter attack's accuracy.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Estrazione Rapida",
+            "sourceText": "Quick Draw",
+            "featId": "quickDraw"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Se hai un'arma lanciata in mano quando inizi a caricare, puoi effettuare un attacco a distanza con quell'arma contro il bersaglio della tua carica in qualsiasi momento durante la carica. Si ottiene il bonus +2 per la ricarica sul tiro per colpire per questo attacco a distanza. Puoi quindi disegnare immediatamente un'arma da mischia durante la carica. Si prende una penalità -5 sull'attacco in mischia effettuato alla fine della carica. Quando si carica in questo modo, non è possibile utilizzare alcun effetto che ti concederebbe più di un attacco alla fine della carica (come il rimbalzo), né è possibile utilizzare abilità che ti concedono altri attacchi a distanza su una carica, come il potere di rabbia di carica.",
+    "sourceDescription": "If you have a thrown weapon in hand when you begin charging, you can make a ranged attack with that weapon against the target of your charge at any point during your charge. You gain the +2 bonus for charging on the attack roll for this ranged attack. You can then immediately draw a melee weapon during your charge. You take a -5 penalty on the melee attack made at the end of the charge. When charging this way, you cannot use any effect that would grant you more than one attack at the end of your charge (such as pounce), nor can you use abilities that grant you other ranged attacks on a charge, such as the hurling charge rage power."
+  }
+}

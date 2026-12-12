@@ -1,0 +1,64 @@
+{
+  "id": "smitingReversal",
+  "name": "Rovesciare la punizione",
+  "description": "Il vostro può resistere all'assalto di forze sante o diaboliche.\n\nTre volte al giorno dopo essere stati presi di mira dall'attacco di un nemico, puoi immediatamente fare un attacco di opportunità contro il bersaglio. Si ottiene un bonus su questo tiro attacco pari al tuo bonus Carisma. Se questo attacco di opportunità colpisce, si ottiene un bonus sul tiro danno pari al livello del personaggio. Questo attacco di opportunità ignora ogni riduzione del danno che la creatura possiede.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Robustezza",
+      "feat": {
+        "id": "toughness"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Smiting Reversal",
+    "summary": "Il vostro può resistere all'assalto di forze sante o diaboliche.",
+    "sourceSummary": "Your can withstand the onslaught of holy or unholy forces.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Robustezza",
+            "sourceText": "Toughness",
+            "featId": "toughness"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Tre volte al giorno dopo essere stati presi di mira dall'attacco di un nemico, puoi immediatamente fare un attacco di opportunità contro il bersaglio. Si ottiene un bonus su questo tiro attacco pari al tuo bonus Carisma. Se questo attacco di opportunità colpisce, si ottiene un bonus sul tiro danno pari al livello del personaggio. Questo attacco di opportunità ignora ogni riduzione del danno che la creatura possiede.",
+    "sourceDescription": "Three times per day after being targeted by the smite attack of an enemy, you can immediately make an attack of opportunity against the target. You gain a bonus on this attack roll equal to your Charisma bonus. If this attack of opportunity hits, you gain a bonus on the damage roll equal to your character level. This attack of opportunity ignores all damage reduction the creature possesses."
+  }
+}

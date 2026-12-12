@@ -45,5 +45,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Grapple",
+    "summary": "Sei abile nella lotta.",
+    "sourceSummary": "You are skilled at grappling opponents.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando esegui una manovra di lotta non provochi attacchi di opportunità. Ottieni bonus +2 alle prove per entrare in lotta con un avversario e bonus +2 alla tua Difesa da Manovra in Combattimento quando un avversario tenta di entrare in lotta con te.\n\nNormale: effettuare una manovra di lotta provoca un attacco di opportunità.",
+    "sourceDescription": "You do not provoke an attack of opportunity when performing a grapple combat maneuver. In addition, you receive a +2 bonus on checks made to grapple a foe. You also receive a +2 bonus to your Combat Maneuver Defense whenever an opponent tries to grapple you.\n\nNormal:\n\nYou provoke an attack of opportunity when performing a grapple combat maneuver."
+  }
 }

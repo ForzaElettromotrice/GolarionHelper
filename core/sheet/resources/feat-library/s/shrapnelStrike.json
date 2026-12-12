@@ -1,0 +1,72 @@
+{
+  "id": "shrapnelStrike",
+  "name": "Colpo di scheggia",
+  "description": "Puoi colpire le cose per danneggiare gli avversari vicini.\n\nQuando si tenta un controllo di forza per rompere un oggetto che può frantumare (niente di carta, stoffa, pelle o altro materiale morbido e flessibile), si ottiene un bonus sul controllo di forza pari al bonus di attacco base. Se superi la CD di rottura dell'oggetto, puoi inviare frammenti del suo materiale che volano in tutte le direzioni, infliggendo una quantità di danni piercing, taglio e bledgeoning pari a 1d4 più 1 punto per punto della durezza dell'oggetto a tutte le creature entro 10 piedi dall'oggetto, incluso te stesso. Un successo Reflex save (CD = 10 +1/2 il tuo Dadi Vita + il tuo modifier di resistenza) ha il danno.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 15",
+      "expression": "@str >= 15"
+    },
+    {
+      "description": "Spezzare Migliorato",
+      "feat": {
+        "id": "improvedSunder"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shrapnel Strike",
+    "summary": "Puoi colpire le cose per danneggiare gli avversari vicini.",
+    "sourceSummary": "You can bash things to damage nearby opponents.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15, ",
+            "sourceText": "Str 15, "
+          },
+          {
+            "text": "Spezzare Migliorato",
+            "sourceText": "Improved Sunder",
+            "featId": "improvedSunder"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si tenta una prova di Forza per rompere un oggetto che può frantumare (niente di carta, stoffa, pelle o altro materiale morbido e flessibile), si ottiene un bonus sulla prova di Forza pari al bonus di attacco base. Se superi la CD di rottura dell'oggetto, puoi inviare frammenti del suo materiale che volano in tutte le direzioni, infliggendo una quantità di danni piercing, taglio e bledgeoning pari a 1d4 più 1 punto per punto della durezza dell'oggetto a tutte le creature entro 10 piedi dall'oggetto, incluso te stesso. Un successo Reflex save (CD = 10 +1/2 il tuo Dadi Vita + il tuo modifier di resistenza) ha il danno.",
+    "sourceDescription": "When you attempt a Strength check to break an object that can shatter (nothing made of paper, cloth, leather, or other soft, pliable material), you gain a bonus on the Strength check equal to your base attack bonus. If you surpass the object's break DC, you can send shards of its material flying out in all directions, dealing an amount of piercing, slashing, and bludgeoning damage equal to 1d4 plus 1 point per point of the object's hardness to all creatures within 10 feet of the object, including yourself. A successful Reflex save (DC = 10 + 1/2 your Hit Dice + your Strength modifier) halves the damage."
+  }
+}

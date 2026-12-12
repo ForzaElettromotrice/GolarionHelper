@@ -23,5 +23,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Magia della Natura­ o la capacità di lan­ciare incantesimi da Druido o da Ranger; Colpo Vitale, Conoscenze (natura) 5 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Faerie's Strike",
+    "summary": "Gli spiriti della natura danzano su quelli che colpisci.",
+    "sourceSummary": "Ephemeral wisps of nature spirits dance about those you strike.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Magia della Natura",
+            "sourceText": "Nature Magic",
+            "featId": "natureMagic"
+          },
+          {
+            "text": " o la capacità di lanciare incantesimi druidi o ranger; ",
+            "sourceText": " or the ability to cast druid or ranger spells; "
+          },
+          {
+            "text": "Colpo Vitale",
+            "sourceText": "Vital Strike",
+            "featId": "vitalStrike"
+          },
+          {
+            "text": ", Conoscenza (natura) 5 ranghi.",
+            "sourceText": ", Knowledge (nature) 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Vital Strike (o Migliorato Vital Strike o Greater Vital Strike), la creatura che si colpisce con l'attacco deve avere successo a Will save (CD = 10 +1/2 il livello del personaggio + il tuo modifier di Saggezza) o essere illuminata come se da faerie fuoco per 1 minuto. Puoi usare questo beneficio un numero di volte al giorno pari al tuo modificatore di Saggezza (minimo 1).",
+    "sourceDescription": "When you use Vital Strike (or Improved Vital Strike or Greater Vital Strike), the creature you hit with the attack must succeed at a Will save (DC = 10 + 1/2 your character level + your Wisdom modifier) or be illuminated as if by faerie fire for 1 minute. You can use this benefit a number of times per day equal to your Wisdom modifier (minimum 1)."
+  }
 }

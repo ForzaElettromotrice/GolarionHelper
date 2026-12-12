@@ -1,0 +1,62 @@
+{
+  "id": "rangedDisarm",
+  "name": "Disarmato a distanza",
+  "description": "Un colpo ben piazzato disarma il tuo nemico.\n\nCome azione a tutto tondo, puoi tentare di eseguire una manovra di combattimento disarmante con qualsiasi arma a distanza con una penalità di -2. Aggiungi il modificatore di Destrezza al tuo CMB al posto del modificatore di Forza e applica le penalità di intervallo al controllo delle manovre di combattimento, raddoppiando le penalità dagli incrementi di portata. Se il tuo obiettivo è più di 30 piedi di distanza, si prende una penalità aggiuntiva -2. Se il tentativo di disarmo ha successo, il bersaglio subisce anche danni come se avessi fatto un attacco riuscito con quell'arma. Non si può essere disarmati in mancanza di questo tentativo di disarmare.",
+  "types": [
+    "combat",
+    "targeting"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Mira Letale",
+      "feat": {
+        "id": "deadlyAim"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +1",
+      "expression": "@bab >= 1"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Ranged Disarm",
+    "summary": "Un colpo ben piazzato disarma il tuo nemico.",
+    "sourceSummary": "A well-placed shot disarms your foe.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Mira",
+        "sourceDescription": "Combat, Targeting"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Mira Letale",
+            "sourceText": "Deadly Aim",
+            "featId": "deadlyAim"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione a tutto tondo, puoi tentare di eseguire una manovra di combattimento disarmante con qualsiasi arma a distanza con una penalità di -2. Aggiungi il modificatore di Destrezza al tuo BMC al posto del modificatore di Forza e applica le penalità di intervallo al controllo delle manovre di combattimento, raddoppiando le penalità dagli incrementi di portata. Se il tuo obiettivo è più di 30 piedi di distanza, si prende una penalità aggiuntiva -2. Se il tentativo di disarmo ha successo, il bersaglio subisce anche danni come se avessi fatto un attacco riuscito con quell'arma. Non si può essere disarmati in mancanza di questo tentativo di disarmare.",
+    "sourceDescription": "As a full-round action, you can attempt to perform a disarm combat maneuver with any ranged weapon at a -2 penalty. Add your Dexterity modifier to your CMB in place of your Strength modifier and apply range penalties to your combat maneuver check, doubling the penalties from range increments. If your target is more than 30 feet away, you take an additional -2 penalty. If the disarm attempt is successful, the target also takes damage as if you had made a successful attack with that weapon. You cannot be disarmed by failing this disarm attempt."
+  }
+}

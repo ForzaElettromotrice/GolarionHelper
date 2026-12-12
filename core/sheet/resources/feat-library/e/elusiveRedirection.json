@@ -32,5 +32,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Privilegio di classe Bersaglio Sfuggente; Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Maestria in Combattimento; Prerequisito da verificare manualmente: Monaco del Fluire di 12° livello Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Elusive Redirection",
+    "summary": "Puoi reindirizzare un attacco al tuo aggressore o in un nemico adiacente.",
+    "sourceSummary": "You can redirect an attack back at your assailant or into an adjacent enemy.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Elevata privilegio di classe target, ",
+            "sourceText": "Elusive target class feature, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Livello monaco fluente 12.",
+            "sourceText": ", flowing monk level 12th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando usi con successo la tua sfuggente funzione di classe bersaglio per evitare di subire danni, puoi spendere un'azione immediata e un punto aggiuntivo dal tuo pool di ki per reindirizzare quell'attacco contro il tuo attaccante o verso qualsiasi altro avversario adiacente a te e al tuo attaccante. Questo attacco utilizza lo stesso tiro per colpire dell'attacco originale, ma prende di mira l'avversario che scegli.",
+    "sourceDescription": "When you successfully use your elusive target class feature to avoid taking damage, you can spend an immediate action and an additional point from your ki pool to redirect that attack back at your attacker or toward any other opponent adjacent to you and your attacker. This attack uses the same attack roll as the original attack, but it targets the opponent you choose."
+  }
 }

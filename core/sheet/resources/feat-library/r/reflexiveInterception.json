@@ -1,0 +1,62 @@
+{
+  "id": "reflexiveInterception",
+  "name": "Intercezione riflessiva",
+  "description": "L'animale può difendere il suo padrone con la velocità della luce.\n\nOgni volta che il compagno animale è adiacente al suo padrone e il suo padrone è tenta un salvataggio Riflesso, il compagno animale può spendere un attacco di opportunità come azione libera, anche se non è il suo turno, per tentare un Riflessione salvo per intervenire. Quando si utilizza questa capacità, il compagno animale perde i benefici dell'evasione (e l'evasione migliorata se ce l'ha), ma se il compagno animale riesce al suo tiro salvezza, il suo padrone ottiene il beneficio dell'evasione del compagno animale (o dell'evasione migliorata se ce l'ha).",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intercetta il colpo, bonus di attacco base +3, animale compagno, evasione. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Reflexive Interception",
+    "summary": "L'animale può difendere il suo padrone con la velocità della luce.",
+    "sourceSummary": "The animal can defend its master with lightning speed.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Intercetta il colpo",
+            "sourceText": "Intercept Blow",
+            "featId": "interceptBlow"
+          },
+          {
+            "text": ", bonus di attacco base +3, ",
+            "sourceText": ", base attack bonus +3, "
+          },
+          {
+            "text": "animale compagno",
+            "sourceText": "animal companion"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "evasione",
+            "sourceText": "evasion"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che il compagno animale è adiacente al suo padrone e il suo padrone è tenta un tiro salvezza sui Riflessi, il compagno animale può spendere un attacco di opportunità come azione gratuita, anche se non è il suo turno, per tentare un Riflessione salvo per intervenire. Quando si utilizza questa capacità, il compagno animale perde i benefici dell'evasione (e l'evasione migliorata se ce l'ha), ma se il compagno animale riesce al suo tiro salvezza, il suo padrone ottiene il beneficio dell'evasione del compagno animale (o dell'evasione migliorata se ce l'ha).",
+    "sourceDescription": "Whenever the animal companion is adjacent to its master and its master is attempts a Reflex save, the animal companion can expend an attack of opportunity as a free action, even if it isn't its turn, to attempt a Reflex save to intervene. When using this ability, the animal companion loses the benefits of evasion (and improved evasion if it has it), but if the animal companion succeeds at its saving throw, its master gains the benefit of the animal companion's evasion (or improved evasion if it has it)."
+  }
+}

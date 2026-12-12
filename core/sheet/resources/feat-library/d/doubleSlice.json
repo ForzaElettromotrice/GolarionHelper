@@ -25,5 +25,39 @@
       "message": "Applicare manualmente le regole di Doppio Taglio: https://golarion.altervista.org/wiki/Talenti/Doppio_Taglio. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Double Slice",
+    "summary": "La tua arma a mano libera mentre colpi a doppio filo con maggiore potenza.",
+    "sourceSummary": "Your off-hand weapon while dual-wielding strikes with greater power.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Aggiungi il tuo bonus Forza ai rotoli danni realizzati con la tua arma a mano libera.\n\nNormale:\n\nNormalmente aggiungi solo la metà del tuo modificatore di Forza per danneggiare i rotoli fatti con un'arma impugnata nella tua mano.",
+    "sourceDescription": "Add your Strength bonus to damage rolls made with your off-hand weapon.\n\nNormal:\n\nYou normally add only half of your Strength modifier to damage rolls made with a weapon wielded in your off-hand."
+  }
 }

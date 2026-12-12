@@ -33,5 +33,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata (Frusta); Prerequisito da verificare manualmente: Maestria con la Frusta; Prerequisito da verificare manualmente: Frustata del Balor Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Balor Whip",
+    "summary": "Puoi tirare dentro i nemici con la tua frusta e attaccarli con la tua spada.",
+    "sourceSummary": "You can pull in foes with your whip and attack them with your sword.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Frustata del Balor",
+            "sourceText": "Balor Whip",
+            "featId": "balorWhip"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestria con la Frusta",
+            "sourceText": "Whip Mastery",
+            "featId": "whipMastery"
+          },
+          {
+            "text": ", bonus di attacco base +12.",
+            "sourceText": ", base attack bonus +12."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si riesce a un tentativo di resistenza con la frusta contro un bersaglio non adiacente e il bersaglio termina il tiro adiacente a voi, come azione gratuita è possibile effettuare un singolo attacco contro il bersaglio al tuo bonus di attacco più alto utilizzando l'arma in mischia tenuto in mano. Si ottiene un bonus aggiuntivo di +2 sulle prove di manovra in combattimento di trascinamento quando si utilizza una frusta per trascinare, ma questo bonus non si accumula con il bonus di Drag Maggiore.",
+    "sourceDescription": "When you succeed at a drag attempt with your whip against a non-adjacent target and the target ends the drag adjacent to you, as a free action you can make a single attack against the target at your highest attack bonus using the melee weapon held in your other hand. You gain an additional +2 bonus on drag combat maneuver checks when using a whip to drag, but this bonus does not stack with the bonus from Greater Drag."
+  }
 }

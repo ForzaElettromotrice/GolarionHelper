@@ -1,0 +1,56 @@
+{
+  "id": "sculptingTheRiver",
+  "name": "Scolpire il fiume",
+  "description": "I tuoi colpi abili e il posizionamento astuto controllano il flusso del combattimento.\n\nQuando infliggi danni con un attacco disarmato a un avversario che hai già danneggiato in questo round, puoi imporre una penalità di -1 agli attacchi di quel bersaglio contro creature diverse da te. Le penalità si accumulano e rimangono fino a quando il bersaglio non perde un attacco o l'inizio del tuo prossimo turno, a seconda di quale viene prima.",
+  "types": [
+    "combat",
+    "combination"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Schivare, Colpo Senz'Armi Migliorato, Bonus attacco base +6 o livello monaco 6°. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Sculpting the River",
+    "summary": "I tuoi colpi abili e il posizionamento astuto controllano il flusso del combattimento.",
+    "sourceSummary": "Your deft strikes and canny positioning control the flow of combat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Combinazione",
+        "sourceDescription": "Combat, Combination"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +6 o livello monaco 6°.",
+            "sourceText": ", base attack bonus +6 or monk level 6th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando infliggi danni con un attacco disarmato a un avversario che hai già danneggiato in questo round, puoi imporre una penalità di -1 agli attacchi di quel bersaglio contro creature diverse da te. Le penalità si accumulano e rimangono fino a quando il bersaglio non perde un attacco o l'inizio del tuo prossimo turno, a seconda di quale viene prima.",
+    "sourceDescription": "When you deal damage with an unarmed attack to an opponent you have already damaged this round, you can impose a -1 penalty on that target's attacks against creatures other than you. The penalties stack and remain until the target misses an attack or the start of your next turn, whichever comes first."
+  }
+}

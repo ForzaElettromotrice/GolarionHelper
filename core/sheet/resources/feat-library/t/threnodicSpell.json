@@ -26,5 +26,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Conoscenze (religioni) 6 gradi; Prerequisito da verificare manualmente: Incantesimi Focalizzati (Necromanzia) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Threnodic Spell",
+    "summary": "Puoi convertire la magia che colpisce la mente in un potere necromantico in grado di controllare i non morti.",
+    "sourceSummary": "You can convert mind-affecting magic to necromantic power capable of controlling undead.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Metamagia",
+        "sourceDescription": "Metamagic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Conoscenza (religione) 6 gradi, ",
+            "sourceText": "Knowledge (religion) 6 ranks, "
+          },
+          {
+            "text": "Incantesimi Focalizzati",
+            "sourceText": "Spell Focus",
+            "featId": "spellFocus"
+          },
+          {
+            "text": " (necromanzia).",
+            "sourceText": " (necromancy)."
+          }
+        ]
+      }
+    ],
+    "description": "Questo talento funziona solo su incantesimi che influenzano la mente. Un incantesimo trenodico colpisce le creature non morte (anche non morte senza cervello) come se non fossero immuni agli effetti che influenzano la mente, ma non ha alcun effetto sulle creature viventi. Un incantesimo trenodico usa uno slot per incantesimi due livelli più alto del livello effettivo dell'incantesimo.\n\nNormale:\n\nI non morti sono immuni agli effetti che colpiscono la mente.",
+    "sourceDescription": "This feat only works on mind-affecting spells. A threnodic spell affects undead creatures (even mindless undead) as if they weren't immune to mind-affecting effects, but has no effect on living creatures. A threnodic spell uses up a spell slot two level higher than the spell's actual level.\n\nNormal:\n\nUndead are immune to mind-affecting effects."
+  }
 }

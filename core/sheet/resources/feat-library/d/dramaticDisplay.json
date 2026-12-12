@@ -1,0 +1,50 @@
+{
+  "id": "dramaticDisplay",
+  "name": "Esposizione drammatica",
+  "description": "La tua abilità con la tua arma è evidente sia ai nemici che agli spettatori.\n\nQuando si spende una rapida azione per fare un controllo delle prestazioni, si trasuda un'aura di abilità impressionante. Ottieni un bonus di +2 sul tuo controllo delle prestazioni e ottieni un bonus di +2 su tutti i tiri per colpire e i controlli di manovra di combattimento fino alla fine del tuo turno successivo.",
+  "types": [
+    "combat",
+    "performance"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Maestria Intimorente",
+      "feat": {
+        "id": "dazzlingDisplay"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Dramatic Display",
+    "summary": "La tua abilità con la tua arma è evidente sia ai nemici che agli spettatori.",
+    "sourceSummary": "Your skill with your weapon is obvious to enemies and onlookers alike.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Esibizione",
+        "sourceDescription": "Combat, Performance"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria Intimorente",
+            "sourceText": "Dazzling Display",
+            "featId": "dazzlingDisplay"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si spende una rapida azione per fare un controllo delle prestazioni, si trasuda un'aura di abilità impressionante. Ottieni un bonus di +2 sul tuo controllo delle prestazioni e ottieni un bonus di +2 su tutti i tiri per colpire e le prove di manovra in combattimento fino alla fine del tuo turno successivo.",
+    "sourceDescription": "When you spend a swift action to make a performance check, you exude an aura of awe-inspiring skill. You gain a +2 bonus on your performance check, and gain a +2 bonus on all attack rolls and combat maneuver checks until the end of your next turn."
+  }
+}

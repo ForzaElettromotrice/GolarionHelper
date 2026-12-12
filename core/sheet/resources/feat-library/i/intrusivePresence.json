@@ -23,5 +23,64 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Intelligenza o Carisma 21, Presenza Manipolatrice, Presenza Occultata, capacità di lanciare Possessione o Possessione Superiore Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Intrusive Presence",
+    "summary": "Puoi sparare attraverso i pensieri e i ricordi del tuo ospite.",
+    "sourceSummary": "You can rifle through the thoughts and memories of your host.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int o Car 21, ",
+            "sourceText": "Int or Cha 21, "
+          },
+          {
+            "text": "Presenza Occultata",
+            "sourceText": "Hidden Presence",
+            "featId": "hiddenPresence"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Presenza Manipolatrice",
+            "sourceText": "Manipulative Presence",
+            "featId": "manipulativePresence"
+          },
+          {
+            "text": ", Capacità di lanciare ",
+            "sourceText": ", ability to cast "
+          },
+          {
+            "text": "possesso",
+            "sourceText": "possession"
+          },
+          {
+            "text": " oppure ",
+            "sourceText": " or "
+          },
+          {
+            "text": "maggiore possesso",
+            "sourceText": "greater possession"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "È possibile utilizzare rilevare i pensieri a volontà come un incantesimo-come abilità contro una creatura ospite che si possiede. L'host non riceve alcun tiro salvezza, e l'effetto funziona come se si fosse concentrato per 3 round. Puoi anche usare i pensieri di ricerca sul tuo ospite come abilità magica una volta durante il possesso. L'host può tentare un tiro salvezza sulla Volontà con una CD uguale alla CD dell'effetto di possesso originale. Se l'host ha successo, l'effetto non riesce e l'host viene a conoscenza del possesso se non lo era già.",
+    "sourceDescription": "You can use detect thoughts at will as a spell-like ability against a host creature you possess. The host receives no saving throw, and the effect functions as if you had concentrated for 3 rounds. You can also use seek thoughts on your host as a spell-like ability once during the possession. The host can attempt a Will save with a DC equal to the DC of the original possession effect. If the host succeeds, the effect fails and the host become aware of the possession if it wasn't already."
+  }
 }

@@ -24,5 +24,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Costituzione 13, Saggezza 15, Colpo Senz'Armi Migliorato, Pugno Elementale, Bonus di Attacco Base +9 o Monaco di 5° livello. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Marid Style",
+    "summary": "Si evocano viticci di acqua ghiacciata per colpire i nemici da lontano.",
+    "sourceSummary": "You conjure tendrils of icy water to strike your enemies from a distance.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Cos 13, Sag 15, ",
+            "sourceText": "Con 13, Wis 15, "
+          },
+          {
+            "text": "Pugno Elementale",
+            "sourceText": "Elemental Fist",
+            "featId": "elementalFist"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", Bonus attacco base +9 o livello monaco 5°.",
+            "sourceText": ", base attack bonus +9 or monk level 5th."
+          }
+        ]
+      }
+    ],
+    "description": "Si ottiene un ulteriore tentativo di pugno elementare al giorno. Mentre usi questo stile e il pugno elementare per infliggere danni freddi, ottieni un bonus sui tiri per i danni freddo pari al modificatore di Saggezza e la tua portata con il tuo colpo disarmato aumenta di 5 piedi.",
+    "sourceDescription": "You gain one additional Elemental Fist attempt per day. While using this style and Elemental Fist to deal cold damage, you gain a bonus on cold damage rolls equal to your Wisdom modifier, and your reach with your unarmed strike increases by 5 feet."
+  }
 }

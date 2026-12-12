@@ -23,5 +23,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Intelligenza 13, Combattere alla Cieca, Maestria in Combattimento, Raggirare 3 gradi, tratto razziale Scurovisione o Visione Crepuscolare. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Moonlight Stalker",
+    "summary": "Sei abile a usare le ombre per nascondere i tuoi attacchi.",
+    "sourceSummary": "You are adept at using shadows to conceal your attacks.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Combattere alla Cieca",
+            "sourceText": "Blind-Fight",
+            "featId": "blindFight"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", Bluff 3 ranghi, visione oscura o visione in condizioni di scarsa illuminazione tratto razziale.",
+            "sourceText": ", Bluff 3 ranks, darkvision or low-light vision racial trait."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre hai occultamento da un avversario, ottieni un bonus +2 all'attacco e tiri danni contro quell'avversario.",
+    "sourceDescription": "While you have concealment from an opponent, you gain a +2 bonus on attack and damage rolls against that opponent."
+  }
 }

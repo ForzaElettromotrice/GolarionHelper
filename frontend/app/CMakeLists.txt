@@ -6,6 +6,13 @@ set(app_qml_files
     pages/SessionPage.qml
     pages/SavedSheetsPage.qml
     pages/CatalogPage.qml
+    components/WikiExpandableText.qml
+    components/WikiOptionText.qml
+    components/WikiOptionLink.qml
+    pages/WikiOptionSetPage.qml
+    pages/WikiClassPage.qml
+    pages/WikiArchetypePage.qml
+    pages/WikiRulesArticlePage.qml
     pages/WikiRacePage.qml
     catalog/CatalogForm.qml
     catalog/CatalogPicker.qml

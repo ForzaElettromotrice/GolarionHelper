@@ -1,0 +1,102 @@
+{
+  "id": "stagHorns",
+  "name": "Cerniera",
+  "description": "Hai imparato a guadagnare il sopravvento contro i tuoi nemici caricandoli con abbandono finto, ma guadagnando una forte presa su di loro dopo aver attaccato.\n\nDurante l'utilizzo di Charging Stag Style, se si effettua un attacco disarmato di successo alla fine di una carica, è possibile tentare un controllo grappa libera contro il bersaglio della carica senza provocare un attacco di opportunità.\n\nNormale:\n\nTentare una lotta richiede un'azione standard, che provoca un attacco di opportunità dal tuo bersaglio a meno che tu non abbia l'impresa Migliorata.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Stile di ricarica",
+      "feat": {
+        "id": "chargingStagStyle"
+      }
+    },
+    {
+      "description": "Schivare",
+      "feat": {
+        "id": "dodge"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    },
+    {
+      "description": "Mobilità",
+      "feat": {
+        "id": "mobility"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stag Horns",
+    "summary": "Hai imparato a guadagnare il sopravvento contro i tuoi nemici caricandoli con abbandono finto, ma guadagnando una forte presa su di loro dopo aver attaccato.",
+    "sourceSummary": "You've learned to gain the upper hand against your enemies by charging at them with feigned abandon, yet gaining a strong grip on them after attacking.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Stile di ricarica",
+            "sourceText": "Charging Stag Style",
+            "featId": "chargingStagStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Durante l'utilizzo di Charging Stag Style, se si effettua un attacco disarmato di successo alla fine di una carica, è possibile tentare un controllo grappa libera contro il bersaglio della carica senza provocare un attacco di opportunità.\n\nNormale:\n\nTentare una lotta richiede un'azione standard, che provoca un attacco di opportunità dal tuo bersaglio a meno che tu non abbia l'impresa Migliorata.",
+    "sourceDescription": "While using Charging Stag Style, if you make a successful unarmed attack at the end of a charge, you can attempt a free grapple check against the target of your charge without provoking an attack of opportunity.\n\nNormal:\n\nAttempting a grapple requires a standard action, which provokes an attack of opportunity from your target unless you have the Improved Grapple feat."
+  }
+}

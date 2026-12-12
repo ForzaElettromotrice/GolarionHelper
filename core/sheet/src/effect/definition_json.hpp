@@ -632,29 +632,7 @@ namespace golarion::definition_json
 
     inline std::string_view enumName(FeatType value)
     {
-        switch (value)
-        {
-            case FeatType::General: return "general";
-            case FeatType::Combat: return "combat";
-            case FeatType::Critical: return "critical";
-            case FeatType::ItemCreation: return "itemCreation";
-            case FeatType::Metamagic: return "metamagic";
-            case FeatType::Teamwork: return "teamwork";
-            case FeatType::Style: return "style";
-            case FeatType::Achievement: return "achievement";
-            case FeatType::Channeling: return "channeling";
-            case FeatType::Grit: return "grit";
-            case FeatType::Panache: return "panache";
-            case FeatType::Performance: return "performance";
-            case FeatType::Racial: return "racial";
-            case FeatType::Story: return "story";
-            case FeatType::Mythic: return "mythic";
-            case FeatType::Monster: return "monster";
-            case FeatType::Stare: return "stare";
-            case FeatType::HeroPoint: return "heroPoint";
-            case FeatType::Alignment: return "alignment";
-        }
-        throw std::invalid_argument("unknown FeatType value");
+        return featTypeName(value);
     }
     inline std::string_view enumName(CharacterClassType value) { return characterClassId(value); }
 

@@ -51,5 +51,66 @@
       "message": "Verificare e applicare manualmente le regole di Balsamo Velenoso: https://golarion.altervista.org/wiki/Incantesimi/Balsamo_Velenoso Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "1"
+  "maxTargetsExpression": "1",
+  "wikiArticle": {
+    "sourceName": "Poisonous Balm",
+    "description": "Si riparano le ferite del bersaglio, curando 3d8 punti ferita + 1 punto per livello dell’incantatore (massimo +15) come curare ferite gravi, ma lasciando il suo corpo lacerato con una tossina sottile che rimane inerte fino ad attivarlo. Un bersaglio che decide di tentare il tiro salvezza sulla Volontà e riesce è guarito per metà (come curare ferite gravi) e nega la tossina. In caso contrario, è possibile attivare la tossina concentrandosi sull'incantesimo come azione standard, a quel punto la vittima prende 1d3 danni di Forza per round per 6 round. Una volta che il veleno è attivo, il bersaglio può tentare un tiro salvezza sulla Tempra ogni round per negare il danno di quel round e porre fine all'afflizione. Se non si innesca il veleno per 1 ora, l'incantesimo termina e lascia il bersaglio illeso.\n\nRileva il veleno rivela un balsamo velenoso inerte solo se l'incantatore riesce a un controllo di livello dell’incantatore contro una CD pari a 15 + il tuo livello dell’incantatore. I tentativi di identificare il balsamo velenoso con un controllo delle abilità lo identificano erroneamente come cura di ferite gravi. Uno spettatore ingannato scambia l'aura di balsamo velenoso come l'aura persistente di un effetto istantaneo.",
+    "sourceDescription": "You mend the target's injuries, curing 3d8 hit points + 1 point per caster level (maximum +15) as cure serious wounds, but leaving its body laced with a subtle toxin that remains inert until you activate it. A target that decides to attempt the Will save and succeeds is healed for half (as cure serious wounds) and negates the toxin. Otherwise, you can activate the toxin by concentrating on the spell as a standard action, at which point the victim takes 1d3 points of Strength damage per round for 6 rounds. Once the poison is active, the target can attempt a Fortitude save each round to negate that round's damage and end the affliction. If you don't trigger the poison for 1 hour, the spell ends and leaves the target unharmed.\n\nDetect poison reveals an inert poisonous balm only if the caster succeeds at a caster level check against a DC equal to 15 + your caster level. Attempts to identify poisonous balm with a skill check incorrectly identify it as cure serious wounds. A fooled viewer mistakes poisonous balm's aura as the lingering aura of an instantaneous effect.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Evocazione (guarigione) [veleno, inganno]",
+        "sourceDescription": "Conjuration (healing) [poison, ruse]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Cacciatore 5, Chierico 4, Druido 5, Fattucchiere 5, Occultista 4, Oracolo 4, Sciamano 4",
+        "sourceDescription": "Cleric 4, Druid 5, Hunter 5, Occultist 4, Oracle 4, Shaman 4, Witch 5"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 Azione Standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S",
+        "sourceDescription": "V, S"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "vicino (7,5 m + 1,5 m ogni 2 livelli)",
+        "sourceDescription": "close (25 ft. + 5 ft./2 levels)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "una creatura",
+        "sourceDescription": "one creature"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo, poi 1 ora o fino all'attivazione più 6 round; vedi testo",
+        "sourceDescription": "instantaneous, then 1 hour or until triggered plus 6 rounds; see text"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà parziale (innocuo), poi Tempra nega (vedi testo)",
+        "sourceDescription": "Will partial (harmless), then Fortitude negates (see text)"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "si (innocuo)",
+        "sourceDescription": "yes"
+      }
+    ]
+  }
 }

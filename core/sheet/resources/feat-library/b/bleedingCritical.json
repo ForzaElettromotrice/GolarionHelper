@@ -26,5 +26,35 @@
       "message": "Applicare manualmente le regole di Critico Sanguinante: https://golarion.altervista.org/wiki/Talenti/Critico_Sanguinante. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bleeding Critical",
+    "summary": "I tuoi colpi critici causano gli avversari a sanguinare abbondantemente.",
+    "sourceSummary": "Your critical hits cause opponents to bleed profusely.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Critico",
+        "sourceDescription": "Combat, Critical"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Critico Focalizzato",
+            "sourceText": "Critical Focus",
+            "featId": "criticalFocus"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si segna un colpo critico con un'arma tagliente o penetrante, il tuo avversario subisce 2d6 danni da sanguinamento ogni round al suo turno, oltre al danno inflitto dal colpo critico. I danni del sangue possono essere fermati da un controllo delle abilità di guarigione CD 15 o attraverso qualsiasi guarigione magica. Gli effetti di questo stack di prodezza.\n\nSpeciale:\n\nPuoi applicare gli effetti di un'impresa critica a un determinato colpo critico solo a meno che tu non possieda la Maestria Critica.",
+    "sourceDescription": "Whenever you score a critical hit with a slashing or piercing weapon, your opponent takes 2d6 points of bleed damage each round on his turn, in addition to the damage dealt by the critical hit. Bleed damage can be stopped by a DC 15 Heal skill check or through any magical healing. The effects of this feat stack.\n\nSpecial:\n\nYou can only apply the effects of one critical feat to a given critical hit unless you possess Critical Mastery."
+  }
 }

@@ -31,5 +31,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Intuizione 3 gradi; Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "My Blade is Yours",
+    "summary": "Combatti con grazia senza soluzione di continuità insieme ai tuoi alleati, completando i punti di forza intrinseci delle tue armi.",
+    "sourceSummary": "You fight with seamless grace alongside your allies, complementing the inherent strengths of your weaponry.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", Sense Motive 3 gradi.",
+            "sourceText": ", Sense Motive 3 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Quando adiacente a un alleato con questo talento che sta brandendo un'arma con la caratteristica speciale di blocco, disarmo, distrazione o arma da viaggio, puoi trattare la tua arma come se avesse anche quella caratteristica. Se l'arma del tuo alleato ha più di una di queste caratteristiche, scegli una funzione da emulare all'inizio del tuo turno.",
+    "sourceDescription": "When adjacent to an ally with this feat who is wielding a weapon with the blocking, disarm, distracting, or trip weapon special feature, you can treat your own weapon as if it also had that feature. If your ally's weapon has more than one of those features, you choose one feature to emulate at the start of your turn."
+  }
 }

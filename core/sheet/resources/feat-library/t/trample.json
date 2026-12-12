@@ -29,5 +29,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Cavalcare 1 grado Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Trample",
+    "summary": "Mentre sei in sella, puoi cavalcare gli avversari e calpestarli sotto la tua cavalcatura.",
+    "sourceSummary": "While mounted, you can ride down opponents and trample them under your mount.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Ride 1 rango, ",
+            "sourceText": "Ride 1 rank, "
+          },
+          {
+            "text": "Combattere in Sella",
+            "sourceText": "Mounted Combat",
+            "featId": "mountedCombat"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si tenta di superare un avversario mentre montato, il bersaglio non può scegliere di evitare di voi. La tua cavalcatura può effettuare un attacco a zoccolo contro qualsiasi bersaglio tu abbatti, guadagnando il bonus standard +4 sui tiri per colpire contro bersagli inclini.",
+    "sourceDescription": "When you attempt to overrun an opponent while mounted, your target may not choose to avoid you. Your mount may make one hoof attack against any target you knock down, gaining the standard +4 bonus on attack rolls against prone targets."
+  }
 }

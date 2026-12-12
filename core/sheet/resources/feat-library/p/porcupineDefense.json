@@ -1,0 +1,68 @@
+{
+  "id": "porcupineDefense",
+  "name": "Difesa porcupina",
+  "description": "Sei una minaccia per gli avversari che cercano di sopraffarti.\n\nOgni volta che un avversario di almeno una categoria di dimensioni più grande di te tenta un attacco di manovra di combattimento contro di te, ottieni un bonus di +2 su qualsiasi attacco di opportunità consentito. Se il tuo avversario può effettuare tali attacchi senza provocare attacchi di opportunità, invece ottieni un bonus di +2 alla CMD contro tali manovre.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Riflessi in Combattimento",
+      "feat": {
+        "id": "combatReflexes"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Porcupine Defense",
+    "summary": "Sei una minaccia per gli avversari che cercano di sopraffarti.",
+    "sourceSummary": "You are a threat to opponents that try to overwhelm you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Riflessi in Combattimento",
+            "sourceText": "Combat Reflexes",
+            "featId": "combatReflexes"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un avversario di almeno una categoria di dimensioni più grande di te tenta un attacco di manovra di combattimento contro di te, ottieni un bonus di +2 su qualsiasi attacco di opportunità consentito. Se il tuo avversario può effettuare tali attacchi senza provocare attacchi di opportunità, invece ottieni un bonus di +2 alla DMC contro tali manovre.",
+    "sourceDescription": "Whenever an opponent of at least one size category larger than yourself attempts a combat maneuver attack against you, you gain a +2 bonus on any allowed attacks of opportunity. If your opponent may make such attacks without provoking attacks of opportunity, you instead gain a +2 bonus to CMD against such maneuvers."
+  }
+}

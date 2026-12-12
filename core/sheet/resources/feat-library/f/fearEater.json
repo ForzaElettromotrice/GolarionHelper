@@ -33,5 +33,39 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: non avere immunità agli effetti di paura Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Fear Eater",
+    "summary": "Mangiate la paura degli altri, liberandoli dai suoi effetti.",
+    "sourceSummary": "You eat the fear of others, freeing them from its effects.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Car 13, ",
+            "sourceText": "Cha 13, "
+          },
+          {
+            "text": "Volontà di Ferro",
+            "sourceText": "Iron Will",
+            "featId": "ironWill"
+          },
+          {
+            "text": ", Non hanno immunità per paura degli effetti.",
+            "sourceText": ", have no immunity to fear effects."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi rimuovere un effetto di paura da un'altra creatura toccandolo. L’effetto paura viene trasferito da quella creatura a te, con la stessa durata rimanente. Se l'effetto paura ha effetti variabili a seconda del bersaglio (come gli effetti di paura causa a seconda del bersaglio Dadi Vita), ha l'effetto che ha avuto sulla creatura originale o l'effetto che avrebbe su di voi, a seconda di quale sia più grave. Quando scegli di accettare la paura di un'altra creatura, non ricevi alcun tiro salvezza, resistenza agli incantesimi o altre difese che normalmente avresti contro l'effetto paura.",
+    "sourceDescription": "As a standard action, you can remove a fear effect from another creature by touching it. The fear effect is transferred from that creature to you, with the same remaining duration. If the fear effect has varying effects depending on the target (such as the effects of cause fear depending on the target's Hit Dice), it has the effect it had on the original creature or the effect it would have on you, whichever is more severe. When you choose to accept another creature's fear, you don't receive any saving throw, spell resistance, or other defenses you would normally have against the fear effect."
+  }
 }

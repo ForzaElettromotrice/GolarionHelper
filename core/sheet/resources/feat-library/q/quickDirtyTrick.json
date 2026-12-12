@@ -37,5 +37,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Maestria in Combattimento Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Quick Dirty Trick",
+    "summary": "Puoi perpetrare un trucco sporco e consegnare un attacco prima che il tuo avversario sia il più saggio.",
+    "sourceSummary": "You can perpetrate a dirty trick and deliver an attack before your opponent is the wiser.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Sporco Trucco Migliorato",
+            "sourceText": "Improved Dirty Trick",
+            "featId": "improvedDirtyTrick"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "A tuo turno, puoi eseguire una singola manovra di combattimento a trucco sporco al posto di uno dei tuoi attacchi di combattimento ravvicinato. Devi scegliere l'attacco in mischia con il bonus di attacco base più alto per effettuare la manovra di combattimento sporco trucco.\n\nNormale:\n\nUna manovra di combattimento sporco trucco è un'azione standard.",
+    "sourceDescription": "On your turn, you can perform a single dirty trick combat maneuver in place of one of your melee attacks. You must choose the melee attack with the highest base attack bonus to make the dirty trick combat maneuver.\n\nNormal:\n\nA dirty trick combat maneuver is a standard action."
+  }
 }

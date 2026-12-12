@@ -1,0 +1,61 @@
+{
+  "id": "stunningIrruption",
+  "name": "Irruzione mozzafiato",
+  "description": "Quando ti rompi la strada in una stanza, guadagni più di un semplice elemento di sorpresa.\n\nPrima di iniziare il combattimento, puoi tentare di sfondare una porta, una finestra o un muro per entrare in una stanza. Se ci riuscite, la violenza del vostro arrivo è così grande che tutti i personaggi entro 20 piedi del vostro punto di ingresso devono avere successo a un tiro di risparmio di fortezza (CD = 10 + il vostro bonus di attacco base) o essere storditi invece di agire nel giro di sorpresa (se c'è uno) più 1 giro dopo. I personaggi che riescono a questo salvataggio vengono invece scossi per 1d4 round.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 15",
+      "expression": "@str >= 15"
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +5",
+      "expression": "@bab >= 5"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Stunning Irruption",
+    "summary": "Quando ti rompi la strada in una stanza, guadagni più di un semplice elemento di sorpresa.",
+    "sourceSummary": "When you smash your way into a room, you gain more than just the element of surprise.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15, ",
+            "sourceText": "Str 15, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +5.",
+            "sourceText": ", base attack bonus +5."
+          }
+        ]
+      }
+    ],
+    "description": "Prima di iniziare il combattimento, puoi tentare di sfondare una porta, una finestra o un muro per entrare in una stanza. Se ci riuscite, la violenza del vostro arrivo è così grande che tutti i personaggi entro 20 piedi del vostro punto di ingresso devono avere successo a un tiro salvezza sulla Tempra (CD = 10 + il vostro bonus di attacco base) o essere storditi invece di agire nel giro di sorpresa (se c'è uno) più 1 giro dopo. I personaggi che riescono a questo salvataggio vengono invece scossi per 1d4 round.",
+    "sourceDescription": "Before starting combat, you can attempt to break through a door, window, or wall to enter a room. If you succeed, the violence of your arrival is so great that all characters within 20 feet of your entry point must succeed at a Fortitude saving throw (DC = 10 + your base attack bonus) or be stunned instead of acting in the surprise round (if there is one) plus 1 round thereafter. Characters who succeed at this save are instead shaken for 1d4 rounds."
+  }
+}

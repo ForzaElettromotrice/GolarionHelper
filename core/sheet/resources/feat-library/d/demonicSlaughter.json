@@ -1,0 +1,128 @@
+{
+  "id": "demonicSlaughter",
+  "name": "Slaughter demoniaco",
+  "description": "Pugni nei ranghi dei tuoi nemici e li tagli.\n\nMentre usi Demoniac Style, quando corri con successo un avversario come parte di una carica, puoi immediatamente usare Great Cleave come se avessi usato un'azione standard per farlo. Questo si verifica dopo che l'effetto della corsa al toro è completamente risolto. Il bersaglio della tua corsa al toro deve essere il bersaglio del primo attacco che fai come parte di Great Cleave.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Incalzare",
+      "feat": {
+        "id": "cleave"
+      }
+    },
+    {
+      "description": "Momentum demoniaco",
+      "feat": {
+        "id": "demonicMomentum"
+      }
+    },
+    {
+      "description": "Stile demoniaco",
+      "feat": {
+        "id": "demonicStyle"
+      }
+    },
+    {
+      "description": "Incalzare Potenziato",
+      "feat": {
+        "id": "greatCleave"
+      }
+    },
+    {
+      "description": "Spingere Migliorato",
+      "feat": {
+        "id": "improvedBullRush"
+      }
+    },
+    {
+      "description": "Attacco Poderoso",
+      "feat": {
+        "id": "powerAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +9",
+      "expression": "@bab >= 9"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Demonic Slaughter",
+    "summary": "Pugni nei ranghi dei tuoi nemici e li tagli.",
+    "sourceSummary": "You punch into your foes' ranks and cut them down.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incalzare",
+            "sourceText": "Cleave",
+            "featId": "cleave"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Momentum demoniaco",
+            "sourceText": "Demonic Momentum",
+            "featId": "demonicMomentum"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile demoniaco",
+            "sourceText": "Demonic Style",
+            "featId": "demonicStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Incalzare Potenziato",
+            "sourceText": "Great Cleave",
+            "featId": "greatCleave"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre usi Demoniac Style, quando corri con successo un avversario come parte di una carica, puoi immediatamente usare Great Cleave come se avessi usato un'azione standard per farlo. Questo si verifica dopo che l'effetto della corsa al toro è completamente risolto. Il bersaglio della tua corsa al toro deve essere il bersaglio del primo attacco che fai come parte di Great Cleave.",
+    "sourceDescription": "While using Demonic Style, when you successfully bull rush an opponent as part of a charge, you can immediately use Great Cleave as though you had used a standard action to do so. This occurs after the effect of your bull rush is fully resolved. The target of your bull rush must be the target of the first attack you make as part of Great Cleave."
+  }
+}

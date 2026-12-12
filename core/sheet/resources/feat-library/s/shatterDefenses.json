@@ -36,5 +36,44 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata; Prerequisito da verificare manualmente: Competenza nelle Armi (arma scelta) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shatter Defenses",
+    "summary": "La tua abilità con l'arma scelta lascia gli avversari incapaci di difendersi se li colpisci quando le loro difese sono già compromesse.",
+    "sourceSummary": "Your skill with your chosen weapon leaves opponents unable to defend themselves if you strike them when their defenses are already compromised.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestria Intimorente",
+            "sourceText": "Dazzling Display",
+            "featId": "dazzlingDisplay"
+          },
+          {
+            "text": ", bonus di attacco base +6, competenza con arma.",
+            "sourceText": ", base attack bonus +6, proficiency with weapon."
+          }
+        ]
+      }
+    ],
+    "description": "Qualsiasi avversario scosso, spaventato o preso dal panico colpito da te in questo round è impantanato fino alla fine del tuo prossimo turno. Questo include eventuali attacchi aggiuntivi che fai questo round.",
+    "sourceDescription": "Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round."
+  }
 }

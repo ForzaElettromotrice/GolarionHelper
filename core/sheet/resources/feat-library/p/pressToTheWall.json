@@ -1,0 +1,53 @@
+{
+  "id": "pressToTheWall",
+  "name": "Vai al contenuto principale",
+  "description": "Si ottiene un vantaggio quando il tuo avversario non può facilmente ritirarsi.\n\nSe sei l'unico personaggio che minaccia un avversario, puoi trattare oggetti solidi e immobili che occupano un quadrato (come colonne, tronchi d'albero e pareti) e sono adiacenti a quell'avversario come alleati che minacciano l'avversario quando si determina se si affianca il nemico.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Inseguire",
+      "feat": {
+        "id": "stepUp"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +3",
+      "expression": "@bab >= 3"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Press to the Wall",
+    "summary": "Si ottiene un vantaggio quando il tuo avversario non può facilmente ritirarsi.",
+    "sourceSummary": "You gain an advantage when your opponent can't easily retreat.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Inseguire",
+            "sourceText": "Step Up",
+            "featId": "stepUp"
+          },
+          {
+            "text": ", bonus di attacco base +3.",
+            "sourceText": ", base attack bonus +3."
+          }
+        ]
+      }
+    ],
+    "description": "Se sei l'unico personaggio che minaccia un avversario, puoi trattare oggetti solidi e immobili che occupano un quadrato (come colonne, tronchi d'albero e pareti) e sono adiacenti a quell'avversario come alleati che minacciano l'avversario quando si determina se si affianca il nemico.",
+    "sourceDescription": "If you are the only character threatening an opponent, you can treat solid, immovable objects that occupy a square (such as columns, tree trunks, and walls) and are adjacent to that opponent as allies threatening the opponent when determining whether you flank the foe."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "bullCatcherStyle",
+  "name": "Stile Bull-Catcher",
+  "description": "Ti prepari a catturare i nemici in arrivo.\n\nCome azione standard, puoi prepararti contro i nemici in arrivo. Fino all'inizio del tuo prossimo turno, se una creatura si muove per almeno 10 piedi nella tua direzione ed entra in un quadrato che minacci, puoi tentare una manovra di combattimento contro quella creatura. Se la creatura si sta caricando, si ottiene un bonus +2 sul controllo. Una creatura che si affronta con questo stile può fare solo un singolo attacco naturale dopo il suo movimento o carica, anche se ha l'abilità di balzare. Puoi fare un solo tentativo di lotta in questo modo per round.",
+  "types": [
+    "combat",
+    "style"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Destrezza 13",
+      "expression": "@dex >= 13"
+    },
+    {
+      "description": "Lottare Migliorato",
+      "feat": {
+        "id": "improvedGrapple"
+      }
+    },
+    {
+      "description": "Colpo Senz'Armi Migliorato",
+      "feat": {
+        "id": "improvedUnarmedStrike"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Bull-Catcher Style",
+    "summary": "Ti prepari a catturare i nemici in arrivo.",
+    "sourceSummary": "You brace yourself to catch oncoming foes.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Stile",
+        "sourceDescription": "Combat, Style"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Lottare Migliorato",
+            "sourceText": "Improved Grapple",
+            "featId": "improvedGrapple"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, puoi prepararti contro i nemici in arrivo. Fino all'inizio del tuo prossimo turno, se una creatura si muove per almeno 10 piedi nella tua direzione ed entra in un quadrato che minacci, puoi tentare una manovra di combattimento contro quella creatura. Se la creatura si sta caricando, si ottiene un bonus +2 sul controllo. Una creatura che si affronta con questo stile può fare solo un singolo attacco naturale dopo il suo movimento o carica, anche se ha l'abilità di balzare. Puoi fare un solo tentativo di lotta in questo modo per round.",
+    "sourceDescription": "As a standard action, you can ready yourself against oncoming foes. Until the start of your next turn, if a creature moves at least 10 feet in your direction and enters a square you threaten, you can attempt a grapple combat maneuver against that creature. If the creature is charging, you gain a +2 bonus on the check. A creature you grapple with this style can make only a single natural attack after its movement or charge, even if it has the pounce ability. You can make only one grapple attempt in this manner per round."
+  }
+}

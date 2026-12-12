@@ -1,0 +1,47 @@
+{
+  "id": "shieldMaterialExpertise",
+  "name": "Materiale Scudo Competenza",
+  "description": "Sottolineate e sfruttate il potenziale del materiale speciale con cui è realizzato il vostro scudo.\n\nQuando si impugna uno scudo fatto di uno dei materiali elencati di seguito, è possibile utilizzare l'abilità elencata due volte al giorno.\n\neq-material/Darkwood: Come azione gratuita come parte di un attacco con il tuo scudo, puoi guidare schegge del tuo scudo nel tuo avversario, infliggendo una quantità di danni da sanguinamento pari a 1 + il bonus di potenziamento dello scudo.\n\neq-material/Dragonhide: Come azione immediata quando si subiscono danni energetici del tipo a cui lo scudo di dragonhide è immune, è possibile ridurre la quantità di danni che si subiscono di 10 punti ferita.\n\neq-material/Living Steel: Come azione gratuita come parte di un attacco con il tuo scudo, puoi tentare un controllo di manovra di combattimento contro un'arma metallica brandita dal tuo bersaglio. Se si riesce al tentativo, l'arma ottiene la condizione rotta; se l'arma ha già la condizione rotta, viene distrutta.",
+  "types": [
+    "combat",
+    "shieldMastery"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Scudo Focalizzato, Bonus attacco base +6 o livello combattente 4°. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shield Material Expertise",
+    "summary": "Sottolineate e sfruttate il potenziale del materiale speciale con cui è realizzato il vostro scudo.",
+    "sourceSummary": "You emphasize and exploit the potential of the special material from which your shield is made.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Padronanza degli scudi",
+        "sourceDescription": "Combat, Shield Mastery"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Scudo Focalizzato",
+            "sourceText": "Shield Focus",
+            "featId": "shieldFocus"
+          },
+          {
+            "text": ", Bonus attacco base +6 o livello combattente 4°.",
+            "sourceText": ", base attack bonus +6 or fighter level 4th."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si impugna uno scudo fatto di uno dei materiali elencati di seguito, è possibile utilizzare l'abilità elencata due volte al giorno.\n\neq-material/Darkwood: Come azione gratuita come parte di un attacco con il tuo scudo, puoi guidare schegge del tuo scudo nel tuo avversario, infliggendo una quantità di danni da sanguinamento pari a 1 + il bonus di potenziamento dello scudo.\n\neq-material/Dragonhide: Come azione immediata quando si subiscono danni energetici del tipo a cui lo scudo di dragonhide è immune, è possibile ridurre la quantità di danni che si subiscono di 10 punti ferita.\n\neq-material/Living Steel: Come azione gratuita come parte di un attacco con il tuo scudo, puoi tentare una prova di manovra in combattimento contro un'arma metallica brandita dal tuo bersaglio. Se si riesce al tentativo, l'arma ottiene la condizione rotta; se l'arma ha già la condizione rotta, viene distrutta.",
+    "sourceDescription": "When wielding a shield made of one of the materials listed below, you can use the listed ability twice per day.\n\neq-material/Darkwood: As a free action as part of an attack with your shield, you can drive splinters of your shield into your opponent, dealing an amount of bleed damage equal to 1 + the shield's enhancement bonus.\n\neq-material/Dragonhide: As an immediate action when you take energy damage of the type to which the dragonhide shield is immune, you can reduce the amount of damage you take by 10 hit points.\n\neq-material/Living Steel: As a free action as part of an attack with your shield, you can attempt a sunder combat maneuver check against a metal weapon wielded by your target. If you succeed at the attempt, the weapon gains the broken condition; if the weapon already has the broken condition, it is destroyed."
+  }
+}

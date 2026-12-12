@@ -48,5 +48,66 @@
       "message": "Tiro salvezza non strutturabile senza un tipo esplicito nella fonte: vedi testo Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Wall of Lava",
+    "description": "Questo incantesimo crea una parete verticale di lava che è di 1 pollice di spessore per ogni 4 livelli dell’incantatore e composto da fino a un quadrato di 1,5 m per livello. Un muro di altezza massima di lava non può superare la metà della sua larghezza (con un'altezza minima di 1,5 m). Il muro non può essere evocato in modo che occupi lo stesso spazio di una creatura o di un oggetto. Una sezione di un muro di lava può essere distrutta da danni (durezza 4, pf 90), ma se una sezione viene distrutta, la lava rimanente nel muro si riempie immediatamente in qualsiasi foro creato, riducendo le dimensioni complessive del muro di un quadrato di 1,5 m ma rimanendo una barriera contigua. Ogni volta che un'arma colpisce un muro di lava, ci vogliono 2d6 danni da fuoco (o la creatura che colpisce il muro subisce 2d6 danni da fuoco se l'attacco è stato tramite un attacco disarmato o naturale).\n\nUna creatura può muoversi attraverso un muro di lava come un'azione di round completo facendo una CD 25 Forza check-failure indica che la creatura viene spinta indietro dal muro al punto che ha appena tentato di lasciare. Una creatura con una velocità di tana può muoversi attraverso il muro usando la sua velocità di tana. Un tentativo di muoversi attraverso un muro di lava infligge 20d6 danni da fuoco. Un muro di lava irradia anche calore come se fosse un muro di fuoco, anche se il calore di un muro di lava irradia da entrambi i lati.\n\nUna volta per round come azione di movimento, è possibile dirigere la parete di lava per eruttare. Ciò provoca un pennacchio di lava a fuoco a qualsiasi bersaglio entro 18 m da entrambi i lati del muro, ma riduce la dimensione complessiva del muro di 1d4 sezioni quadrate di 1,5 m. È necessario effettuare un attacco di contatto a distanza per colpire il bersaglio, che prende 10d6 danni da fuoco su un colpo. Fori creati in un muro di lava da questo effetto si richiudono istantaneamente, riducendo le dimensioni complessive del muro.\n\nTutti i danni inflitti dal contatto fisico con una parete di lava continuano per 1d3 round dopo l'esposizione cessa, ma questo danno aggiuntivo è solo la metà di quello inflitto durante il contatto effettivo (cioè, 1d6 o 5d6 o 10d6 punti per round).",
+    "sourceDescription": "This spell creates a vertical wall of lava that is 1 inch thick for every 4 caster levels and composed of up to one 5-foot square per level. A wall of lava's maximum height cannot exceed half of its width (with a minimum height of 5 feet). The wall cannot be conjured so that it occupies the same space as a creature or object. A section of a wall of lava can be destroyed by damage (hardness 4, hp 90), but if a section is destroyed, the remaining lava in the wall immediately fills in any such hole created, reducing the wall's overall size by one 5-foot square but remaining a contiguous barrier. Each time a weapon strikes a wall of lava, it takes 2d6 points of fire damage (or the creature who strikes the wall takes 2d6 fire damage if the attack was via an unarmed strike or natural attack).\n\nA creature can move through a wall of lava as a full-round action by making a DC 25 Strength check-failure indicates that the creature is pushed back out of the wall to the point he just attempted to leave. A creature with a burrow speed can move through the wall using its burrow speed. An attempt to move through a wall of lava inflicts 20d6 fire damage. A wall of lava also radiates heat as if it were a wall of fire, although the heat from a wall of lava radiates from both sides.\n\nOnce per round as a move action, you can direct the wall of lava to erupt. This causes a plume of lava to fire at any target within 60 feet of either side of the wall, but reduces the wall's overall size by 1d4 5-foot square sections. You must make a ranged touch attack to hit the target, which takes 10d6 points of fire damage on a hit. Holes created in a wall of lava from this effect instantly reseal, reducing the overall size of the wall.\n\nAll damage inflicted by physical contact with a wall of lava continues for 1d3 rounds after exposure ceases, but this additional damage is only half that dealt during actual contact (that is, 1d6 or 5d6 or 10d6 points per round).",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Evocazione (creazione) [terra, fuoco]",
+        "sourceDescription": "Conjuration (creation) [earth, fire]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Arcanista 8, Druido 8, Mago 8, Stregone 8",
+        "sourceDescription": "Arcanist 8, Druid 8, Sorcerer 8, Wizard 8"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V, S, M/FD (un pezzo di roccia lavica)",
+        "sourceDescription": "V, S, M/DF (a chunk of dried lava)"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "medio (30 m + 3 m/livello)",
+        "sourceDescription": "medium (100 ft. + 10 ft./level)"
+      },
+      {
+        "name": "Bersaglio",
+        "sourceName": "Target",
+        "description": "muro di lava la cui area è un quadrato con lato fino a 1,5 m/livello (F)",
+        "sourceDescription": "lava wall whose area is up to one 5-ft. square/level (S)"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "1 round/livello (I)",
+        "sourceDescription": "1 round/level (D)"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "nessuno",
+        "sourceDescription": "see text"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "no",
+        "sourceDescription": "no"
+      }
+    ]
+  }
 }

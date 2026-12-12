@@ -24,5 +24,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Forza 25, Attacco Poderoso, Spingere Migliorato, Taglia Grande o superiore. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Awesome Blow",
+    "summary": "Questa creatura può mandare gli avversari in volo.",
+    "sourceSummary": "This creature can send opponents flying.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Mostro",
+        "sourceDescription": "Combat, Monster"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 25, ",
+            "sourceText": "Str 25, "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", Dimensioni grandi o grandi.",
+            "sourceText": ", size Large or larger."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione standard, la creatura può eseguire una manovra di combattimento colpo impressionante. Se la manovra della creatura riesce contro un avversario corporeo più piccolo di se stesso, il suo avversario subisce danni (tipicamente slam danno più bonus di forza) e viene colpito volando 10 piedi in una direzione della scelta della creatura attaccante e cade incline. La creatura attaccante può spingere l'avversario solo in linea retta, e l'avversario non può avvicinarsi alla creatura attaccante rispetto al quadrato in cui è iniziato. Se un ostacolo impedisce il completamento della mossa dell'avversario, l'avversario e l'ostacolo ciascuno prendono 1d6 punti di danno, e l'avversario viene colpito prona nello spazio adiacente all'ostacolo.",
+    "sourceDescription": "As a standard action, the creature may perform an awesome blow combat maneuver. If the creature's maneuver succeeds against a corporeal opponent smaller than itself, its opponent takes damage (typically slam damage plus Strength bonus) and is knocked flying 10 feet in a direction of the attacking creature's choice and falls prone. The attacking creature can only push the opponent in a straight line, and the opponent can't move closer to the attacking creature than the square it started in. If an obstacle prevents the completion of the opponent's move, the opponent and the obstacle each take 1d6 points of damage, and the opponent is knocked prone in the space adjacent to the obstacle."
+  }
 }

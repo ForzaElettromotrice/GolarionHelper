@@ -39,5 +39,67 @@
       "message": "Verificare e applicare manualmente le regole di Parola Sacra: https://golarion.altervista.org/wiki/Incantesimi/Parola_Sacra Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "maxTargetsExpression": "-1"
+  "maxTargetsExpression": "-1",
+  "wikiArticle": {
+    "sourceName": "Holy Word",
+    "description": "Qualsiasi creatura non buona nell'area di un incantesimo di parola santa subisce i seguenti effetti negativi.\n\n| DV | Effetto |\n| --- | --- |\n| Uguale al livello dell’incantatore | Assordato |\n| Fino al livello dell’incantatore - 1 | Accecato, assordato |\n| Fino al livello dell’incantatore - 5 | Paralizzato, accecato, assordato |\n| Fino al livello dell’incantatore - 10 | Ucciso, paralizzato, accecato, assordato |\n\nGli effetti sono cumulativi e simultanei. Un tiro salvezza sulla Volontà riduce o elimina questi effetti. Le creature colpite da più effetti fanno solo un tiri salvezzao e applicano il risultato a tutti gli effetti.\n\nSorpreso: la creatura è assordante per 1d4 round. Salva negazioni.\n\nAccecato: la creatura è accecata per 2d4 round. Save riduce l'effetto accecato a 1d4 round.\n\nParalizzato: la creatura è paralizzata e indifesa per 1d10 minuti. Save riduce l'effetto paralizzato a 1 round.\n\nUcciso: le creature viventi muoiono. Le creature non morte vengono distrutte. Salva negazioni. Se il tiri salvezzao ha esito positivo, la creatura subisce invece 3d6 danni + 1 punto per livello dell’incantatore (massimo +25).\n\nInoltre, se siete sul vostro piano di casa quando lanciate questo incantesimo, le creature extraplanari non buone all'interno dell'area vengono immediatamente bandite ai loro piani di casa. Le creature così bandite non possono tornare per almeno 24 ore. Questo effetto avviene indipendentemente dal fatto che le creature ascoltino la parola santa o meno. L'effetto bandimento consente a un tiro salvezza sulla Volontà (a una penalità di -4) di negare.\n\nLe creature la cui MH supera il tuo livello dell’incantatore non sono influenzate dalla parola santa.",
+    "sourceDescription": "Any nongood creature within the area of a holy word spell suffers the following ill effects.\n\n| HD | Effect |\n| --- | --- |\n| Equal to caster level | Deafened |\n| Up to caster level - 1 | Blinded, deafened |\n| Up to caster level - 5 | Paralyzed, blinded, deafened |\n| Up to caster level - 10 | Killed, paralyzed, blinded, deafened |\n\nThe effects are cumulative and concurrent. A successful Will save reduces or eliminates these effects. Creatures affected by multiple effects make only one save and apply the result to all the effects.\n\nDeafened: The creature is deafened for 1d4 rounds. Save negates.\n\nBlinded: The creature is blinded for 2d4 rounds. Save reduces the blinded effect to 1d4 rounds.\n\nParalyzed: The creature is paralyzed and helpless for 1d10 minutes. Save reduces the paralyzed effect to 1 round.\n\nKilled: Living creatures die. Undead creatures are destroyed. Save negates. If the save is successful, the creature instead takes 3d6 points of damage + 1 point per caster level (maximum +25).\n\nFurthermore, if you are on your home plane when you cast this spell, nongood extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the holy word or not. The banishment effect allows a Will save (at a -4 penalty) to negate.\n\nCreatures whose HD exceed your caster level are unaffected by holy word.",
+    "facts": [
+      {
+        "name": "Scuola",
+        "sourceName": "School",
+        "description": "Invocazione [bene, sonoro]",
+        "sourceDescription": "Evocation [good, sonic]"
+      },
+      {
+        "name": "Livello",
+        "sourceName": "Level",
+        "description": "Chierico 7, Inquisitore 6, Oracolo 7",
+        "sourceDescription": "Cleric 7, Inquisitor 6, Oracle 7"
+      },
+      {
+        "name": "Tempo di lancio",
+        "sourceName": "Casting time",
+        "description": "1 azione standard",
+        "sourceDescription": "1 standard action"
+      },
+      {
+        "name": "Componenti",
+        "sourceName": "Components",
+        "description": "V",
+        "sourceDescription": "V"
+      },
+      {
+        "name": "Raggio di azione",
+        "sourceName": "Range",
+        "description": "12 m",
+        "sourceDescription": "40 ft."
+      },
+      {
+        "name": "Area",
+        "sourceName": "Area",
+        "description": "creature non buone entro una propagazione del raggio di 12 m centrata su di sé",
+        "sourceDescription": "nongood creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "name": "Durata",
+        "sourceName": "Duration",
+        "description": "istantaneo",
+        "sourceDescription": "instantaneous"
+      },
+      {
+        "name": "Tiro salvezza",
+        "sourceName": "Saving throw",
+        "description": "Volontà parziale",
+        "sourceDescription": "Will partial"
+      },
+      {
+        "name": "Resistenza agli incantesimi",
+        "sourceName": "Spell resistance",
+        "description": "sì",
+        "sourceDescription": "yes"
+      }
+    ],
+    "descriptionFormat": "markdown"
+  }
 }

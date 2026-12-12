@@ -1,0 +1,53 @@
+{
+  "id": "springAttackMythic",
+  "name": "Attacco Rapido (mitico)",
+  "description": "Si sposta attraverso il campo di battaglia in una sfocatura di lame roteanti.\n\nQuando si utilizza Spring Attack, non è necessario muoversi almeno 10 piedi prima di effettuare il primo attacco. Se si spende un uso di potere mitico quando si avvia un attacco di primavera, il movimento che si fa durante l'attacco di primavera non provoca attacchi di opportunità.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Attacco Rapido",
+      "feat": {
+        "id": "springAttack"
+      }
+    },
+    {
+      "description": "Bonus di attacco base +6",
+      "expression": "@bab >= 6"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spring Attack, Mythic",
+    "summary": "Si sposta attraverso il campo di battaglia in una sfocatura di lame roteanti.",
+    "sourceSummary": "You move across the battlefield in a blur of whirling blades.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Attacco Rapido",
+            "sourceText": "Spring Attack",
+            "featId": "springAttack"
+          },
+          {
+            "text": ", bonus di attacco base +6.",
+            "sourceText": ", base attack bonus +6."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si utilizza Spring Attack, non è necessario muoversi almeno 10 piedi prima di effettuare il primo attacco. Se si spende un uso di potere mitico quando si avvia un attacco di primavera, il movimento che si fa durante l'attacco di primavera non provoca attacchi di opportunità.",
+    "sourceDescription": "When you use Spring Attack, you don't need to move at least 10 feet before making the first attack. If you expend one use of mythic power when you start a Spring Attack, the movement you make during the Spring Attack doesn't provoke attacks of opportunity."
+  }
+}

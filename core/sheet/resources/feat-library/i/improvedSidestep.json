@@ -37,5 +37,57 @@
       "message": "Applicare manualmente le regole di Passo Laterale Migliorato: https://golarion.altervista.org/wiki/Talenti/Passo_Laterale_Migliorato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Sidestep",
+    "summary": "Sei abile a mettere da parte gli attacchi di combattimento ravvicinati del tuo avversario senza compromettere la tua mobilità.",
+    "sourceSummary": "You are adept at sidestepping your opponent's melee attacks without compromising your mobility.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Passo Laterale",
+            "sourceText": "Sidestep",
+            "featId": "sidestep"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Dopo aver superato l'attacco perso di un avversario usando l'impresa Sidestep, puoi comunque fare un passo di 5 piedi durante il tuo turno successivo, oppure puoi muoverti fino alla tua piena velocità se intraprendi un'azione per muoverti durante il tuo turno successivo.\n\nNormale:\n\nSe usi l'impresa Sidestep, non puoi fare un passo di 5 piedi durante il tuo prossimo turno.",
+    "sourceDescription": "After sidestepping an opponent's missed attack using the Sidestep feat, you may still take a 5-foot step during your next turn, or you may move up to your full speed if you take an action to move during your next turn.\n\nNormal:\n\nIf you use the Sidestep feat, you cannot take a 5-foot step during your next turn."
+  }
 }

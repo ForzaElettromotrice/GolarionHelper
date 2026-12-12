@@ -49,5 +49,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Snap Shot",
+    "summary": "Puoi sfruttare le vulnerabilità del tuo avversario da una distanza maggiore e senza esporti.",
+    "sourceSummary": "You can take advantage of your opponent's vulnerabilities from a greater distance, and without exposing yourself.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15, ",
+            "sourceText": "Dex 15, "
+          },
+          {
+            "text": "Tiro Ravvicinato",
+            "sourceText": "Point-Blank Shot",
+            "featId": "pointBlankShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Rapido",
+            "sourceText": "Rapid Shot",
+            "featId": "rapidShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Tiro Scattante",
+            "sourceText": "Snap Shot",
+            "featId": "snapShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +9.",
+            "sourceText": ", base attack bonus +9."
+          }
+        ]
+      }
+    ],
+    "description": "Minaccia altri 5 piedi con Snap Shot.\n\nNormale:\n\nFare un attacco a distanza provoca attacchi di opportunità.",
+    "sourceDescription": "You threaten an additional 5 feet with Snap Shot.\n\nNormal:\n\nMaking a ranged attack provokes attacks of opportunity."
+  }
 }

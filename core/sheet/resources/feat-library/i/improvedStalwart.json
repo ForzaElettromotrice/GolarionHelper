@@ -37,5 +37,53 @@
       "message": "Applicare manualmente le regole di Prestante Migliorato: https://golarion.altervista.org/wiki/Talenti/Prestante_Migliorato. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Improved Stalwart",
+    "summary": "Puoi rotolare con i pugni mentre colpisci contemporaneamente i tuoi aggressori.",
+    "sourceSummary": "You can roll with the punches while simultaneously striking back at your attackers.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Duro a Morire",
+            "sourceText": "Diehard",
+            "featId": "diehard"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Resistenza Fisica",
+            "sourceText": "Endurance",
+            "featId": "endurance"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Prestante",
+            "sourceText": "Stalwart",
+            "featId": "stalwart"
+          },
+          {
+            "text": ", bonus di attacco base +11.",
+            "sourceText": ", base attack bonus +11."
+          }
+        ]
+      }
+    ],
+    "description": "Raddoppia la RD che guadagni da Stalwart, ad un massimo di RD 10/-.",
+    "sourceDescription": "Double the DR you gain from Stalwart, to a maximum of DR 10/-."
+  }
 }

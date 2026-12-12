@@ -1,0 +1,64 @@
+{
+  "id": "signatureStrikeTaunt",
+  "name": "Firma sciopero Taunt",
+  "description": "I tuoi colpi di beffa lasciano il tuo nemico profondamente imbarazzato e infuriato.\n\nLe creature che ottengono la condizione scossa a seguito di Signature Strike Style anche prendere una penalità -2 in CA per la durata della condizione scossa che provoca prodezza. Mentre la condizione scossa persiste, non si provocano attacchi di opportunità quando si eseguono manovre di combattimento contro quel bersaglio.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Tiro Preciso, Stile di sciopero della firma, Arma Focalizzata, bonus di attacco base +9, Intimidato 9 gradi. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Signature Strike Taunt",
+    "summary": "I tuoi colpi di beffa lasciano il tuo nemico profondamente imbarazzato e infuriato.",
+    "sourceSummary": "Your mocking strikes leave your foe deeply embarrassed and infuriated.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Tiro Preciso",
+            "sourceText": "Precise Shot",
+            "featId": "preciseShot"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile di sciopero della firma",
+            "sourceText": "Signature Strike Style",
+            "featId": "signatureStrikeStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +9, Intimidato 9 gradi.",
+            "sourceText": ", base attack bonus +9, Intimidate 9 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Le creature che ottengono la condizione scossa a seguito di Signature Strike Style anche prendere una penalità -2 in CA per la durata della condizione scossa che provoca prodezza. Mentre la condizione scossa persiste, non si provocano attacchi di opportunità quando si eseguono manovre di combattimento contro quel bersaglio.",
+    "sourceDescription": "Creatures that gain the shaken condition as a result of Signature Strike Style also take a -2 penalty to AC for the duration of the shaken condition that feat causes. While the shaken condition persists, you do not provoke attacks of opportunity when performing combat maneuvers against that target."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "augmentSummoningMythic",
+  "name": "Aumentare Evocazione (mitico)",
+  "description": "I tuoi incantesimi di citazione non portano semplici bestie ordinarie, ma invece creature mitiche.\n\nQualsiasi creatura che evocate usando un incantesimo di citazione è considerata mitica allo scopo di interagire con altre creature mitiche. Non acquisisce alcuna abilità o potere mitico, ma è influenzato da incantesimi e abilità mitiche come se fosse una creatura mitica di primo livello. Inoltre, se la creatura convocata ha una riduzione del danno, la sua riduzione del danno diventa DR / epic.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Aumentare Evocazione",
+      "feat": {
+        "id": "augmentSummoning"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Augment Summoning, Mythic",
+    "summary": "I tuoi incantesimi di citazione non portano semplici bestie ordinarie, ma invece creature mitiche.",
+    "sourceSummary": "Your summoning spells bring not mere ordinary beasts, but instead mythic creatures.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Aumentare Evocazione",
+            "sourceText": "Augment Summoning",
+            "featId": "augmentSummoning"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Qualsiasi creatura che evocate usando un incantesimo di citazione è considerata mitica allo scopo di interagire con altre creature mitiche. Non acquisisce alcuna abilità o potere mitico, ma è influenzato da incantesimi e abilità mitiche come se fosse una creatura mitica di primo livello. Inoltre, se la creatura convocata ha una riduzione del danno, la sua riduzione del danno diventa RD / epic.",
+    "sourceDescription": "Any creature you summon using a summon spell is considered mythic for the purpose of interacting with other mythic creatures. It doesn't gain any mythic abilities or power, but is affected by mythic spells and abilities as if it were a 1st-tier mythic creature. Additionally, if the creature summoned has damage reduction, its damage reduction becomes DR/epic."
+  }
+}

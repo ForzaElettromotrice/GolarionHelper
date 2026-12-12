@@ -35,5 +35,48 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Livello dell'Incantatore 5 Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Craft Construct",
+    "summary": "Puoi creare creature da costruzione come i golem.",
+    "sourceSummary": "You can create construct creatures like golems.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Creazione oggetto",
+        "sourceDescription": "Item Creation"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "livello spellcaster 5°, ",
+            "sourceText": "Caster level 5th, "
+          },
+          {
+            "text": "Creare Armi e Armature Magiche",
+            "sourceText": "Craft Magic Arms and Armor",
+            "featId": "craftMagicArmsAndArmor"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Creare Oggetti Meravigliosi",
+            "sourceText": "Craft Wondrous Item",
+            "featId": "craftWondrousItem"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi creare qualsiasi costrutto di cui incontri i prerequisiti. L’atto di animare un costrutto richiede un giorno per ogni 1.000 gp nel suo prezzo di mercato. Per creare un costrutto, è necessario utilizzare materie prime che costano la metà del suo prezzo base, oltre al costo completo del corpo di base creato per il costrutto. Ogni costrutto ha una sezione speciale che riassume i suoi costi e altri prerequisiti. Un costrutto di nuova creazione ha punti ferita medi per i suoi Dadi Vita.",
+    "sourceDescription": "You can create any construct whose prerequisites you meet. The act of animating a construct takes one day for each 1,000 gp in its market price. To create a construct, you must use up raw materials costing half of its base price, plus the full cost of the basic body created for the construct. Each construct has a special section that summarizes its costs and other prerequisites. A newly created construct has average hit points for its Hit Dice."
+  }
 }

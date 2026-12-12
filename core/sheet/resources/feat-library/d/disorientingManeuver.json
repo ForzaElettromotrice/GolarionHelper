@@ -29,5 +29,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Acrobazia 5 gradi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Disorienting Maneuver",
+    "summary": "I tuoi movimenti errati disorientano il tuo avversario.",
+    "sourceSummary": "Your erratic movements disorient your opponent.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Generale",
+        "sourceDescription": "General"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", Acrobatics 5 gradi.",
+            "sourceText": ", Acrobatics 5 ranks."
+          }
+        ]
+      }
+    ],
+    "description": "Se usi con successo Acrobazia per attraversare lo spazio di un avversario, ottieni un bonus di circostanza +2 sui tiri per colpire contro quell'avversario fino all'inizio del tuo prossimo turno. Se si sceglie di fare un tentativo di viaggio contro quell'avversario, si ottiene un bonus di circostanza +4 sulla vostra prova di manovra in combattimento. Questo bonus sul viaggio dura anche fino all'inizio del tuo prossimo turno.",
+    "sourceDescription": "If you successfully use Acrobatics to tumble through an opponent's space, you gain a +2 circumstance bonus on attack rolls against that opponent until the start of your next turn. If you choose to make a trip attempt against that opponent, you gain a +4 circumstance bonus on your combat maneuver check. This bonus on trip also lasts until the start of your next turn."
+  }
 }

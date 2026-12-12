@@ -21,5 +21,35 @@
       "message": "Applicare manualmente le regole di Incantesimi a Catena: https://golarion.altervista.org/wiki/Talenti/Incantesimi_a_Catena. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spell Chain",
+    "summary": "Aiuta i tuoi alleati a bypassare le difese magiche dei tuoi nemici.",
+    "sourceSummary": "You help your allies bypass your foes' magical defenses.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Squadra",
+        "sourceDescription": "Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Incantesimi Inarrestabili",
+            "sourceText": "Spell Penetration",
+            "featId": "spellPenetration"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si effettua un controllo di livello di un incantatore per superare la resistenza all'incantesimo di un bersaglio, il prossimo alleato che ha anche questo talento che tenta di superare la resistenza all'incantesimo dello stesso bersaglio può rotolare due volte quando si tenta il proprio controllo di livello di un incantatore, ottenendo il risultato migliore. Questo beneficio deve essere utilizzato entro 1 round altrimenti è perso.",
+    "sourceDescription": "Whenever you make a successful caster level check to overcome a target's spell resistance, the next ally who also has this feat that attempts to overcome the same target's spell resistance can roll twice when attempting his own caster level check, taking the better result. This benefit must be used within 1 round or else it is lost."
+  }
 }

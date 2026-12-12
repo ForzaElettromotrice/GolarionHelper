@@ -23,5 +23,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Forza 15, BAB +6 o Monaco 5° livello, Attacco Poderoso, Colpo Senz'Armi Migliorato, Spingere Migliorato, Stile da Strada Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Street Sweep",
+    "summary": "Dopo aver guidato indietro il tuo nemico, puoi rapidamente farlo cadere a terra e rallentarlo.",
+    "sourceSummary": "After driving your foe back, you can quickly knock it to the ground and slow it down.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 15, ",
+            "sourceText": "Str 15, "
+          },
+          {
+            "text": "Spingere Migliorato",
+            "sourceText": "Improved Bull Rush",
+            "featId": "improvedBullRush"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Attacco Poderoso",
+            "sourceText": "Power Attack",
+            "featId": "powerAttack"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile da Strada",
+            "sourceText": "Street Style",
+            "featId": "streetStyle"
+          },
+          {
+            "text": ", Bonus attacco base +6 o livello monaco 5°.",
+            "sourceText": ", base attack bonus +6 or monk level 5th."
+          }
+        ]
+      }
+    ],
+    "description": "Mentre si utilizza Street Style, la prima volta ogni giro che si tratta di danni con uno colpo senz’armi a un nemico che si bull ha fretta con Street Style dall'inizio del vostro ultimo turno, che il nemico deve avere successo a un Fortitude save (CD = 10 + il tuo bonus base attacco) o essere messo in pericolo e pugnalato per 1 round.",
+    "sourceDescription": "While using Street Style, the first time each round that you deal damage with an unarmed strike to a foe that you bull rushed with Street Style since the beginning of your last turn, that foe must succeed at a Fortitude save (DC = 10 + your base attack bonus) or be knocked prone and staggered for 1 round."
+  }
 }

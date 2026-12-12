@@ -55,5 +55,66 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Colpo Senz'Armi Migliorato; Prerequisito da verificare manualmente: Pugno Stordente; Prerequisito da verificare manualmente: Conoscenze (arcane) 10 gradi; Prerequisito da verificare manualmente: privilegio di classe riserva ki; Prerequisito da verificare manualmente: allineamento non buono Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Maddening Obliteration",
+    "summary": "Con un potente colpo mortale, il tuo pugno inquietante vaporizza il tuo nemico.",
+    "sourceSummary": "With a mighty killing blow, your unsettling punch vaporizes your foe.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Sag 19, Car 15, ",
+            "sourceText": "Wis 19, Cha 15, "
+          },
+          {
+            "text": "Colpo Senz'Armi Migliorato",
+            "sourceText": "Improved Unarmed Strike",
+            "featId": "improvedUnarmedStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Colpo della Follia",
+            "sourceText": "Maddening Strike",
+            "featId": "maddeningStrike"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Stile della Follia",
+            "sourceText": "Maddening Style",
+            "featId": "maddeningStyle"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Pugno Stordente",
+            "sourceText": "Stunning Fist",
+            "featId": "stunningFist"
+          },
+          {
+            "text": ", Conoscenza (arcana) 10 gradi, funzione ki pool class, allineamento non buono.",
+            "sourceText": ", Knowledge (arcana) 10 ranks, ki pool class feature, nongood alignment."
+          }
+        ]
+      }
+    ],
+    "description": "Quando si danneggia una creatura vivente con un attacco disarmato mentre si utilizza Maddening Style, e si dispone di almeno 1 punto nella vostra piscina ki, quella creatura subisce una penalità di -2 per i tiri salvezza contro qualsiasi confusione, follia ed effetti di follia (incluso il tuo Maddening Strike) per 1 round. Inoltre, se riduci una creatura a meno di 0 punti ferita con un attacco Stunning Fist, puoi spendere 2 punti dal tuo ki pool come azione gratuita per cancellare il tuo avversario, riducendo il loro corpo a polvere fine come per disintegrarsi. Una creatura vivente può tentare un risparmio di fortezza (CD = 10 +1/2 il livello del tuo personaggio + il tuo modifier di Saggezza) per negare questo effetto.",
+    "sourceDescription": "When you damage a living creature with an unarmed strike while using Maddening Style, and you have at least 1 point in your ki pool, that creature suffers a -2 penalty on saving throws against any confusion, madness, and insanity effects (including your Maddening Strike) for 1 round. Additionally, if you reduce a creature to fewer than 0 hit points with a Stunning Fist attack, you can spend 2 points from your ki pool as a free action to obliterate your opponent, reducing their body to fine dust as per disintegrate. A living creature can attempt a Fortitude save (DC = 10 + 1/2 your character level + your Wisdom modifier) to negate this effect."
+  }
 }

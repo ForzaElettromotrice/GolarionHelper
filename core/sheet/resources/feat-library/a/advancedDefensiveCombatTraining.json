@@ -1,0 +1,47 @@
+{
+  "id": "advancedDefensiveCombatTraining",
+  "name": "Allenamento di combattimento difensivo avanzato",
+  "description": "Sei un maestro nel difenderti da ogni tipo di manovra di combattimento.\n\nOttieni un bonus di +4 al tuo CMD.",
+  "types": [
+    "combat",
+    "faction"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Addestramento nel Combattimento Difensivo, [Rete di fiori di campo](regola/f_antischiavitù) 10 TPA. Ehi, appena hai tempo vedi di correggermi se necessario!"
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Advanced Defensive Combat Training",
+    "summary": "Sei un maestro nel difenderti da ogni tipo di manovra di combattimento.",
+    "sourceSummary": "You are a master at defending yourself from all manner of combat maneuvers.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Fazione",
+        "sourceDescription": "Combat, Faction"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Addestramento nel Combattimento Difensivo",
+            "sourceText": "Defensive Combat Training",
+            "featId": "defensiveCombatTraining"
+          },
+          {
+            "text": ", [Rete di fiori di campo](regola/f_antischiavitù) 10 TPA.",
+            "sourceText": ", [Bellflower Network](rule/f_antislavery) 10 TPA."
+          }
+        ]
+      }
+    ],
+    "description": "Ottieni un bonus di +4 al tuo DMC.",
+    "sourceDescription": "You gain a +4 bonus to your CMD."
+  }
+}

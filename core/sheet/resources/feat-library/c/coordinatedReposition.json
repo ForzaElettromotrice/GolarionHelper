@@ -1,0 +1,49 @@
+{
+  "id": "coordinatedReposition",
+  "name": "Riposizionamento coordinato",
+  "description": "Sei abile nel coordinare il posizionamento del combattimento con i tuoi alleati.\n\nOgni volta che un alleato con questo talento che sta minacciando una creatura che stai minacciando fa un passo di 5 piedi, puoi muoverti di 5 piedi come azione immediata. Questo movimento non provoca attacchi di opportunità.",
+  "types": [
+    "teamwork"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Inseguire",
+      "feat": {
+        "id": "stepUp"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Coordinated Reposition",
+    "summary": "Sei abile nel coordinare il posizionamento del combattimento con i tuoi alleati.",
+    "sourceSummary": "You are skilled in coordinating combat positioning with your allies.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Squadra",
+        "sourceDescription": "Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Inseguire",
+            "sourceText": "Step-Up",
+            "featId": "stepUp"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che un alleato con questo talento che sta minacciando una creatura che stai minacciando fa un passo di 5 piedi, puoi muoverti di 5 piedi come azione immediata. Questo movimento non provoca attacchi di opportunità.",
+    "sourceDescription": "Whenever an ally with this feat who is threatening a creature you are threatening takes a 5-foot step, you can move 5 feet as an immediate action. This movement does not provoke attacks of opportunity."
+  }
+}

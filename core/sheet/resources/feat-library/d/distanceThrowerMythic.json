@@ -1,0 +1,57 @@
+{
+  "id": "distanceThrowerMythic",
+  "name": "Tiro a Distanza (mitico)",
+  "description": "Non c'è praticamente alcun limite al tuo potente braccio di lancio.\n\nLe armi lanciate da voi hanno il doppio del loro range normale.",
+  "types": [
+    "mythic"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Forza 17",
+      "expression": "@str >= 17"
+    },
+    {
+      "description": "Tiro a Distanza",
+      "feat": {
+        "id": "distanceThrower"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Distance Thrower, Mythic",
+    "summary": "Non c'è praticamente alcun limite al tuo potente braccio di lancio.",
+    "sourceSummary": "There's virtually no limit to your powerful throwing arm.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Mitico",
+        "sourceDescription": "Mythic"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "For 17, ",
+            "sourceText": "Str 17, "
+          },
+          {
+            "text": "Tiro a Distanza",
+            "sourceText": "Distance Thrower",
+            "featId": "distanceThrower"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Le armi lanciate da voi hanno il doppio del loro range normale.",
+    "sourceDescription": "Thrown weapons wielded by you have twice their normal range."
+  }
+}

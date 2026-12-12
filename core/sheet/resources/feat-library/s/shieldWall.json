@@ -24,5 +24,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Competenza negli Scudi Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Shield Wall",
+    "summary": "Tu crei una difesa unificata con quelli che ti circondano.",
+    "sourceSummary": "You form a unified defense with those around you.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento, Squadra",
+        "sourceDescription": "Combat, Teamwork"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Competenza negli Scudi",
+            "sourceText": "Shield Proficiency",
+            "featId": "shieldProficiency"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Ogni volta che si sta brandendo uno scudo e sono adiacenti ad un alleato brandendo uno scudo che ha anche questo talento, il bonus CA dal tuo scudo aumenta, a seconda dello scudo brandito dal vostro alleato. Se il tuo alleato sta brandendo un fibbierino o uno scudo leggero, il bonus dello scudo aumenta di +1. Se il tuo alleato sta brandendo uno scudo pesante o uno scudo a torre, il bonus dello scudo aumenta di +2. Mantieni questi bonus anche se il tuo alleato perde il suo bonus scudo a causa di un attacco di bash scudo. Se un alleato adiacente con questo talento utilizza uno scudo a torre per garantire una copertura totale, ne trarrai beneficio anche se un attacco che ti colpisce passa attraverso il bordo dello scudo.",
+    "sourceDescription": "Whenever you are wielding a shield and are adjacent to an ally wielding a shield who also has this feat, the AC bonus from your shield increases, depending on the shield wielded by your ally. If your ally is wielding a buckler or a light shield, your shield bonus increases by +1. If your ally is wielding a heavy shield or a tower shield, your shield bonus increases by +2. You keep these bonuses even if your ally loses his shield bonus due to making a shield bash attack. If an adjacent ally with this feat uses a tower shield to grant total cover, you also benefit if an attack targeting you passes through the edge of the shield."
+  }
 }

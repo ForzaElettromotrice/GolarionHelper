@@ -35,5 +35,48 @@
       "message": "Applicare manualmente le regole di Attacco Rapido: https://golarion.altervista.org/wiki/Talenti/Attacco_Rapido. Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Spring Attack",
+    "summary": "Puoi abilmente passare a un nemico, colpire e ritirarsi prima che possa reagire.",
+    "sourceSummary": "You can deftly move up to a foe, strike, and withdraw before he can react.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 13, ",
+            "sourceText": "Dex 13, "
+          },
+          {
+            "text": "Schivare",
+            "sourceText": "Dodge",
+            "featId": "dodge"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Mobilità",
+            "sourceText": "Mobility",
+            "featId": "mobility"
+          },
+          {
+            "text": ", bonus di attacco base +4.",
+            "sourceText": ", base attack bonus +4."
+          }
+        ]
+      }
+    ],
+    "description": "Come azione a tutto tondo, puoi passare alla tua velocità e fare un singolo attacco in mischia senza provocare attacchi di opportunità dal bersaglio del tuo attacco. Puoi muoverti sia prima che dopo l'attacco, ma devi muoverti almeno 10 piedi prima dell'attacco e la distanza totale che ti muovi non può essere maggiore della tua velocità. Non puoi usare questa capacità per attaccare un nemico che ti è adiacente all'inizio del tuo turno.\n\nNormale:\n\nNon puoi muoverti prima e dopo un attacco.",
+    "sourceDescription": "As a full-round action, you can move up to your speed and make a single melee attack without provoking any attacks of opportunity from the target of your attack. You can move both before and after the attack, but you must move at least 10 feet before the attack and the total distance that you move cannot be greater than your speed. You cannot use this ability to attack a foe that is adjacent to you at the start of your turn.\n\nNormal:\n\nYou cannot move before and after an attack."
+  }
 }

@@ -1,0 +1,87 @@
+{
+  "id": "armingGrab",
+  "name": "Armatura Grab",
+  "description": "Gli oppositori sarebbero stolti a sottovalutarti, anche se appari disarmato e indifeso. Siete praticati a girare le tabelle sui nemici armati e usando le proprie armi contro di loro.\n\nNon si prende alcuna penalità sul tiro d'attacco quando si tenta di disarmare un avversario mentre si è disarmati. Se riesci a disarmare senza usare un'arma e scegli di prendere l'arma disarmata, puoi attaccare con quell'arma come se fossi abile con essa fino alla fine del tuo prossimo turno. Se sei già abile con quel tipo di arma, ottieni un bonus morale +2 al tuo attacco che rotola con quell'arma fino alla fine del tuo prossimo turno.\n\nNormale:\n\nIl tentativo di disarmare un nemico mentre è disarmato impone una penalità di -4 all'attacco.",
+  "types": [
+    "combat"
+  ],
+  "repeatability": "once",
+  "requirements": [
+    {
+      "description": "Intelligenza 13",
+      "expression": "@int >= 13"
+    },
+    {
+      "description": "Cogliere di Sorpresa",
+      "feat": {
+        "id": "catchOffGuard"
+      }
+    },
+    {
+      "description": "Maestria in Combattimento",
+      "feat": {
+        "id": "combatExpertise"
+      }
+    },
+    {
+      "description": "Disarmare Migliorato",
+      "feat": {
+        "id": "improvedDisarm"
+      }
+    }
+  ],
+  "effects": [],
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Arming Grab",
+    "summary": "Gli oppositori sarebbero stolti a sottovalutarti, anche se appari disarmato e indifeso. Siete praticati a girare le tabelle sui nemici armati e usando le proprie armi contro di loro.",
+    "sourceSummary": "Opponents would be foolish to underestimate you, even if you appear unarmed and helpless. You are practiced at turning the tables on armed foes and using their own weapons against them.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Int 13, ",
+            "sourceText": "Int 13, "
+          },
+          {
+            "text": "Cogliere di Sorpresa",
+            "sourceText": "Catch Off-Guard",
+            "featId": "catchOffGuard"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Maestria in Combattimento",
+            "sourceText": "Combat Expertise",
+            "featId": "combatExpertise"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Disarmare Migliorato",
+            "sourceText": "Improved Disarm",
+            "featId": "improvedDisarm"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Non si prende alcuna penalità sul tiro per colpire quando si tenta di disarmare un avversario mentre si è disarmati. Se riesci a disarmare senza usare un'arma e scegli di prendere l'arma disarmata, puoi attaccare con quell'arma come se fossi abile con essa fino alla fine del tuo prossimo turno. Se sei già abile con quel tipo di arma, ottieni un bonus morale +2 al tuo attacco che rotola con quell'arma fino alla fine del tuo prossimo turno.\n\nNormale:\n\nIl tentativo di disarmare un nemico mentre è disarmato impone una penalità di -4 all'attacco.",
+    "sourceDescription": "You take no penalty on your attack roll when attempting to disarm an opponent while you are unarmed. If you succeed at a disarm attempt without using a weapon and choose to pick up the disarmed weapon, you can attack with that weapon as though you were proficient with it until the end of your next turn. If you are already proficient with that type of weapon, you gain a +2 morale bonus to your attack rolls with that weapon until the end of your next turn.\n\nNormal:\n\nAttempting to disarm a foe while unarmed imposes a -4 penalty on the attack."
+  }
+}

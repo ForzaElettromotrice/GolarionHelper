@@ -23,5 +23,75 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Destrezza 15, Arma Accurata, Combattere con Due Armi, Grazia Tagliente (o Grazia Stellare o Grazia della Scherma) Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Two-Weapon Grace",
+    "summary": "Puoi combattere usando l'agilità invece della forza bruta, anche mentre combatti con due armi.",
+    "sourceSummary": "You can fight using agility instead of brute strength, even while fighting with two weapons.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Des 15; ",
+            "sourceText": "Dex 15; "
+          },
+          {
+            "text": "Grazia della Scherma",
+            "sourceText": "Fencing Grace",
+            "featId": "fencingGrace"
+          },
+          {
+            "text": ", ",
+            "sourceText": ", "
+          },
+          {
+            "text": "Grazia Tagliente",
+            "sourceText": "Slashing Grace",
+            "featId": "slashingGrace"
+          },
+          {
+            "text": ", oppure ",
+            "sourceText": ", or "
+          },
+          {
+            "text": "Grazia Stellare",
+            "sourceText": "Starry Grace",
+            "featId": "starryGrace"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Combattere con Due Armi",
+            "sourceText": "Two-Weapon Fighting",
+            "featId": "twoWeaponFighting"
+          },
+          {
+            "text": "; ",
+            "sourceText": "; "
+          },
+          {
+            "text": "Arma Accurata",
+            "sourceText": "Weapon Finesse",
+            "featId": "weaponFinesse"
+          },
+          {
+            "text": ".",
+            "sourceText": "."
+          }
+        ]
+      }
+    ],
+    "description": "Puoi ottenere il vantaggio dei talenti di Fencing Grace, Slashing Grace o Starry Grace mentre combatti con due armi. Le penalità per i combattimenti a due armi aumentano di 2 su tutti i tiri per colpire che fai quando lo fai, e non puoi ridurre le penalità a meno di -2 anche se altre abilità ridurrebbero ulteriormente le penalità. Aggiungi 1/2 del tuo bonus Destrezza ai danni con l'arma fuori mano invece di 1/2 del tuo modificatore di Forza. Se attacchi senza usare l'arma a mano libera, puoi usare i talenti sopra menzionate nonostante l'altra mano sia occupata.\n\nInoltre, Two-Weapon Grace conta come Double Slice ai fini della qualificazione per l'impresa Two-Weapon Rend.\n\nNormale:\n\nNon si ottiene alcun beneficio dalle imprese elencate se non si dispone di una mano libera.",
+    "sourceDescription": "You can gain the benefit of the Fencing Grace, Slashing Grace, or Starry Grace feats while fighting with two weapons. Your penalties from two-weapon fighting increase by 2 on all attack rolls you make when doing so, and you can't decrease the penalties to less than -2 even if other abilities would reduce the penalties further. Add 1/2 your Dexterity bonus to damage with your off-hand weapon instead of 1/2 your Strength modifier. If you attack without using your off-hand weapon, you can use the aforementioned feats despite your other hand being occupied.\n\nIn addition, Two-Weapon Grace counts as Double Slice for the purposes of qualifying for the Two-Weapon Rend feat.\n\nNormal:\n\nYou gain no benefit from the listed feats if you don't have a free hand."
+  }
 }

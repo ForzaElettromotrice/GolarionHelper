@@ -27,5 +27,35 @@
       "message": "Prerequisiti non verificati automaticamente: Prerequisito da verificare manualmente: Arma Focalizzata Ehi, appena hai tempo vedi di correggermi se necessario!"
     }
   ],
-  "choices": []
+  "choices": [],
+  "wikiArticle": {
+    "sourceName": "Weapon Versatility",
+    "summary": "Puoi usare le tue armi preferite in modi non convenzionali.",
+    "sourceSummary": "You can use your favored weapons in unconventional ways.",
+    "facts": [
+      {
+        "name": "Tipo",
+        "sourceName": "Type",
+        "description": "Combattimento",
+        "sourceDescription": "Combat"
+      },
+      {
+        "name": "Prerequisiti",
+        "sourceName": "Prerequisites",
+        "parts": [
+          {
+            "text": "Arma Focalizzata",
+            "sourceText": "Weapon Focus",
+            "featId": "weaponFocus"
+          },
+          {
+            "text": ", bonus di attacco base +1.",
+            "sourceText": ", base attack bonus +1."
+          }
+        ]
+      }
+    ],
+    "description": "Quando impugnate un'arma con cui avete l'Arma Focalizzata, potete spostare la presa come azione veloce in modo che la vostra arma faccia dei danni di scosse, piercing o taglio invece del tipo di danno normalmente inflitto da quell'arma. È possibile tornare al tipo di danno normale dell'arma o ad un altro tipo di danno come azione veloce. Se il bonus di attacco base è +5 o superiore, utilizzare questo talento è invece un'azione gratuita.",
+    "sourceDescription": "When wielding a weapon with which you have Weapon Focus, you can shift your grip as a swift action so that your weapon deals bludgeoning, piercing, or slashing damage instead of the damage type normally dealt by that weapon. You may switch back to the weapon's normal damage type or another damage type as a swift action. If your base attack bonus is +5 or higher, using this feat is a free action instead."
+  }
 }
