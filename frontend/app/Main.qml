@@ -495,6 +495,7 @@ ApplicationWindow {
         id: activeSessionPage
 
         SessionPage {
+            paletteProfile: window.profileController
             controller: window.sessionController
             localName: window.localPlayerName
             onPermissionsRequested: (userId, displayName) => permissionsDialog.openFor(userId, displayName)

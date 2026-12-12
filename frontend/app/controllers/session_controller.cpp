@@ -114,6 +114,7 @@ SessionController::SessionController(QString campaignDirectory, std::function<bo
       moveToTrash_(moveToTrash ? std::move(moveToTrash) : [](const QString &path) { return QFile::moveToTrash(path); })
 {
     loadCampaigns();
+    connect(this, &SessionController::currentRoomChanged, this, &SessionController::refreshTokenSubscriptions);
     subscription_ = session_.subscribe([this](SessionEvent event) {
         QMetaObject::invokeMethod(this, [this, event] {
             switch (event)
@@ -167,6 +168,7 @@ QVariantMap SessionController::capabilities() const
     return {{"browse", p.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::ManageRooms | Permission::MoveParticipants)},
             {"navigate", p.hasAll(Permission::NavigateRooms)}, {"moveUsers", p.hasAll(Permission::MoveParticipants)},
             {"editLayers", QVariantList{p.hasAll(Permission::EditMapLayer), p.hasAll(Permission::EditMasterLayer), p.hasAll(Permission::EditPlayerLayer)}},
+            {"draw", p.hasAll(Permission::DrawRoom)}, {"addText", p.hasAll(Permission::AddRoomText)},
             {"movePieces", p.hasAll(Permission::MovePlayerPieces)}, {"importAudio", p.hasAll(Permission::ImportAudio)}};
 }
 
@@ -197,17 +199,61 @@ void SessionController::updateManagementPermissions(PermissionSet permissions)
 void SessionController::openSessionSheet(const QString &id)
 {
     pollSheetRequests();
-    if (std::any_of(sheetRequests_.begin(), sheetRequests_.end(), [&](const auto &r) { return r.id == id && r.operation != SheetOperation::Edit; })) return;
-    if (auto it = sheetPresenters_.find(id); it != sheetPresenters_.end()) { emit sessionSheetReady(id, it->second); return; }
-    try { sheetRequests_.push_back({id, SheetOperation::Open, session_.openSheet(id.toStdString())}); }
-    catch (const std::exception &) { setErrorMessage(tr("Impossibile aprire la scheda di partita.")); }
+    windowIds_.insert(id);
+    if (auto it = sheetPresenters_.find(id); it != sheetPresenters_.end() &&
+        std::none_of(sheetRequests_.begin(), sheetRequests_.end(), [&](const auto &r) { return r.id == id && r.operation == SheetOperation::Close; })) {
+        emit sessionSheetReady(id, it->second);
+        return;
+    }
+    requestSheet(id, true);
 }
 
 void SessionController::closeSessionSheet(const QString &id)
 {
-    if (std::any_of(sheetRequests_.begin(), sheetRequests_.end(), [&](const auto &r) { return r.id == id && r.operation == SheetOperation::Close; })) return;
-    try { sheetRequests_.push_back({id, SheetOperation::Close, session_.closeSheet(id.toStdString())}); }
-    catch (const std::exception &) { setErrorMessage(tr("Impossibile chiudere la scheda di partita.")); }
+    windowIds_.remove(id);
+    if (tokenIds_.contains(id)) emit sessionSheetRemoved(id);
+    else requestSheet(id, false);
+}
+
+void SessionController::requestSheet(const QString &id, bool open)
+{
+    const auto op = open ? SheetOperation::Open : SheetOperation::Close;
+    for (auto it = sheetRequests_.rbegin(); it != sheetRequests_.rend(); ++it)
+        if (it->id == id && it->operation != SheetOperation::Edit) {
+            if (it->operation == op) return;
+            break;
+        }
+    try { sheetRequests_.push_back({id, op, open ? session_.openSheet(id.toStdString()) : session_.closeSheet(id.toStdString())}); }
+    catch (const std::exception &) { setErrorMessage(tr("Richiesta sulla scheda non riuscita.")); }
+}
+
+void SessionController::refreshTokenSubscriptions()
+{
+    QSet<QString> next;
+    const auto room = currentRoom();
+    if (room.isEmpty()) {
+        windowIds_.clear();
+        if (!tokenIds_.isEmpty()) { tokenIds_.clear(); emit tokenSheetsChanged(); }
+        return;
+    }
+    for (const auto &item : room.value("images").toList()) {
+        const auto id = item.toMap().value("sheetId").toString();
+        if (!id.isEmpty()) next.insert(id);
+    }
+    if (next == tokenIds_) return;
+    const auto previous = std::exchange(tokenIds_, next);
+    for (const auto &id : next - previous) if (!windowIds_.contains(id)) requestSheet(id, true);
+    for (const auto &id : previous - next) if (!windowIds_.contains(id)) requestSheet(id, false);
+    emit tokenSheetsChanged();
+}
+
+QVariantMap SessionController::tokenSheets() const
+{
+    QVariantMap result;
+    for (const auto &id : tokenIds_)
+        if (const auto it = sheetPresenters_.find(id); it != sheetPresenters_.end() && it->second->sessionWritable())
+            result.insert(id, QVariant::fromValue(it->second));
+    return result;
 }
 
 void SessionController::refreshOpenSheets()
@@ -217,6 +263,8 @@ void SessionController::refreshOpenSheets()
     {
         if (views.contains(it->first.toStdString())) { ++it; continue; }
         emit sessionSheetRemoved(it->first);
+        if (std::none_of(sheetRequests_.begin(), sheetRequests_.end(), [&](const auto &r) { return r.id == it->first && r.operation == SheetOperation::Open; }))
+            windowIds_.remove(it->first);
         it->second->deleteLater();
         it = sheetPresenters_.erase(it);
     }
@@ -237,8 +285,9 @@ void SessionController::refreshOpenSheets()
             });
         }
         it->second->presentSessionSheet(entry.replica, entry.access == LibraryAccess::Write);
-        if (created) emit sessionSheetReady(id, it->second);
+        if (created && windowIds_.contains(id)) emit sessionSheetReady(id, it->second);
     }
+    emit tokenSheetsChanged();
 }
 
 void SessionController::pollSheetRequests()
@@ -274,8 +323,9 @@ void SessionController::pollSheetRequests()
         }
         catch (const std::exception &)
         {
+            if (r.operation == SheetOperation::Open) windowIds_.remove(r.id);
             const auto message = tr("Richiesta sulla scheda non riuscita. Verifica la connessione e i permessi.");
-            if (const auto it = sheetPresenters_.find(r.id); it != sheetPresenters_.end()) it->second->reportSessionError(message);
+            if (const auto it = sheetPresenters_.find(r.id); it != sheetPresenters_.end() && windowIds_.contains(r.id)) it->second->reportSessionError(message);
             else setErrorMessage(message);
         }
     }
@@ -325,6 +375,11 @@ void SessionController::requestSheetCreation(const QString &name, const QString 
     const auto parent = parentId.isEmpty() ? std::nullopt : std::optional(parentId.toStdString());
     const auto kind = folder ? LibraryCreateKind::Folder : LibraryCreateKind::Sheet;
     submitSheetTreeCommand([&] { return session_.createLibraryEntry(kind, name.trimmed().toStdString(), parent); });
+}
+
+void SessionController::duplicateSessionSheet(const QString &id)
+{
+    if (!id.isEmpty()) submitSheetTreeCommand([&] { return session_.duplicateLibrarySheet(id.toStdString()); });
 }
 
 void SessionController::deleteSessionEntry(const QString &id)
@@ -554,9 +609,25 @@ QVariantMap SessionController::currentRoom() const
     QVariantList images;
     for (const auto &image : room.images) {
         const auto file = list->imageFiles.find(image.imageId);
-        images.append(QVariantMap{{"layer", static_cast<int>(image.layer)}, {"placementId", QString::fromStdString(image.placementId)}, {"width", image.width}, {"height", image.height}, {"angle", image.angle}, {"flipped", image.flipped}, {"x", image.x}, {"y", image.y}, {"source", file == list->imageFiles.end() ? QUrl{} : QUrl::fromLocalFile(QString::fromStdU16String(file->second->u16string()))}});
+        images.append(QVariantMap{{"sheetId", QString::fromStdString(image.writableSheetId.value_or(""))}, {"layer", static_cast<int>(image.layer)}, {"placementId", QString::fromStdString(image.placementId)}, {"width", image.width}, {"height", image.height}, {"angle", image.angle}, {"flipped", image.flipped}, {"x", image.x}, {"y", image.y}, {"source", file == list->imageFiles.end() ? QUrl{} : QUrl::fromLocalFile(QString::fromStdU16String(file->second->u16string()))}});
+        if (image.token) {
+            const auto &t = *image.token;
+            QVariantMap token{{"name", QString::fromStdString(t.name)}, {"showName", t.showName}, {"showHealth", t.showHealth}, {"linked", t.linked}};
+            if (const auto &h = t.health)
+                token.insert("health", QVariantMap{{"max",h->maximum},{"current",h->current},{"temporary",QVariantMap{{"total",h->temporary}}},{"nonLethal",h->nonLethal}});
+            auto row = images.last().toMap();
+            row.insert("token", token);
+            images.last() = row;
+        }
     }
-    return {{"name", QString::fromStdString(room.name)}, {"assigned", room.name == list->currentRoom().name}, {"left", room.left}, {"right", room.right},
+    QVariantList annotations;
+    for (const auto &a : room.annotations) {
+        QVariantList points;
+        for (auto pt : a.points) points.append(QPointF(pt.x, pt.y));
+        annotations.append(QVariantMap{{"id",QString::fromStdString(a.id)}, {"layer",static_cast<int>(a.layer)}, {"isText",a.kind == AnnotationKind::Text},
+                                      {"color",QString::fromStdString(a.color)}, {"text",QString::fromStdString(a.text)}, {"size",a.kind == AnnotationKind::Text ? a.textSize : a.strokeWidth}, {"aspect",a.textAspect}, {"points",points}});
+    }
+    return {{"annotations", annotations}, {"name", QString::fromStdString(room.name)}, {"assigned", room.name == list->currentRoom().name}, {"left", room.left}, {"right", room.right},
             {"top", room.top}, {"bottom", room.bottom},
             {"images", images}, {"imageLoadFailed", !list->unavailableImages.empty()}};
 }
@@ -938,7 +1009,7 @@ void SessionController::stopHosting()
     emit currentRoomChanged();
     updateManagementPermissions({});
     roomEditReplies_.clear();
-    roomImageEditReplies_.clear();
+    roomGeometryEditReplies_.clear();
     playerMoves_.clear();
     playerPins_.clear();
     emit playerPinsChanged();
@@ -1027,7 +1098,7 @@ void SessionController::disconnectSession()
     emit currentRoomChanged();
     updateManagementPermissions({});
     roomEditReplies_.clear();
-    roomImageEditReplies_.clear();
+    roomGeometryEditReplies_.clear();
     playerMoves_.clear();
     playerPins_.clear();
     emit playerPinsChanged();
@@ -1081,18 +1152,26 @@ void SessionController::handleReplies()
         if (pinsChanged) {
             emit playerPinsChanged();
         }
-        std::erase_if(roomImageEditReplies_, [this](auto &move) {
+        std::erase_if(roomGeometryEditReplies_, [this](auto &move) {
             if (move.reply.wait_for(0ms) != std::future_status::ready) return false;
             try { move.reply.get(); }
             catch (const std::exception &) {
-                emit roomImageEditRejected(move.placementId);
-                setErrorMessage(tr("Il server non ha confermato la modifica all’immagine."));
+                if (move.annotation) {
+                    emit roomAnnotationEditRejected(move.placementId);
+                    setErrorMessage(tr("Il server non ha confermato la modifica all’annotazione."));
+                } else {
+                    emit roomImageEditRejected(move.placementId);
+                    setErrorMessage(tr("Il server non ha confermato la modifica all’immagine."));
+                }
             }
             return true;
         });
         std::erase_if(roomEditReplies_, [this](auto &reply) {
             if (reply.wait_for(0ms) != std::future_status::ready) return false;
             try { reply.get(); }
+            catch (const ProtocolError &error) {
+                setErrorMessage(error.code() == ProtocolErrorCode::SheetTokenMissing ? tr("La scheda non ha un’immagine token.") : tr("Il server non ha confermato la modifica alle stanze."));
+            }
             catch (const std::exception &) { setErrorMessage(tr("Il server non ha confermato la modifica alle stanze.")); }
             return true;
         });

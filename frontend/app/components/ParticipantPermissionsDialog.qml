@@ -131,7 +131,9 @@ Dialog {
                         { flag: 65536, label: qsTr("Spostare le pedine dei giocatori") },
                         { flag: 131072, label: qsTr("Leggere tutta la libreria") },
                         { flag: 262144, label: qsTr("Modificare schede con accesso in scrittura") },
-                        { flag: 524288, label: qsTr("Importare audio") }
+                        { flag: 524288, label: qsTr("Importare audio") },
+                        { flag: 1048576, label: qsTr("Disegnare nella stanza") },
+                        { flag: 2097152, label: qsTr("Aggiungere testo nella stanza") }
                     ]
                     delegate: CheckBox {
                         required property var modelData

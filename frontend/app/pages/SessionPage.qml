@@ -4,12 +4,14 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Golarion.App
+import Golarion.Sheet
 
 ScrollView {
     id: page
 
     required property SessionController controller
     required property string localName
+    property var paletteProfile: null
     readonly property bool preparingHost: controller.hostedCampaignOpen && controller.hostingPort === 0
     readonly property bool live: !preparingHost && controller.activeName.length > 0
     readonly property bool portValid: portField.acceptableInput
@@ -38,8 +40,17 @@ ScrollView {
             spacing: 12
 
             RoomGrid {
+                paletteProfile: page.paletteProfile
                 id: roomGrid
+                WindowImagePreview { id: preview }
+                onPreviewRequested: source => { preview.picture = source; preview.open() }
                 objectName: "sessionRoomGrid"
+                tokenSheets: page.controller.tokenSheets
+                canDraw: !!page.controller.capabilities.draw
+                canAddText: !!page.controller.capabilities.addText
+                onAnnotationRequested: (isText, layer, color, points, text) => page.controller.addRoomAnnotation(isText, layer, color, points, text)
+                onAnnotationTransformed: (isText, id, x, y, size) => page.controller.transformRoomAnnotation(isText, id, x, y, size)
+                onTokenEditRequested: (id, action, value) => page.controller.updateToken(id, action, value)
                 onImagePlacementRequested: (id, x, y, w, h) => page.controller.placeRoomImage(id, x, y, w, h, roomGrid.activeLayer)
                 onImageLayerRequested: (id, layer) => page.controller.setRoomImageLayer(id, layer)
                 onImageMoveRequested: (id, x, y) => page.controller.moveRoomImage(id, x, y)
@@ -50,6 +61,7 @@ ScrollView {
                 Connections {
                     target: page.controller
                     function onRoomImageEditRejected(id) { roomGrid.finishEdit(id) }
+                    function onRoomAnnotationEditRejected(id) { roomGrid.rejectAnnotationEdit(id) }
                 }
                 onImageDeleteRequested: id => page.controller.deleteRoomImage(id)
                 Layout.fillWidth: true

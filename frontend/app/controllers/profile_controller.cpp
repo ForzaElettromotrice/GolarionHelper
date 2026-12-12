@@ -1,6 +1,7 @@
 #include "profile_controller.hpp"
 
 #include <QCoreApplication>
+#include <QColor>
 #include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
@@ -47,6 +48,20 @@ QString ProfileController::defaultId() const
 }
 
 QString ProfileController::name() const { return label(id_); }
+QStringList ProfileController::recentInkColors() const
+{
+    return profileSettings(settingsFile()).value("Room/recentInkColors").toStringList();
+}
+void ProfileController::rememberInkColor(const QString &value)
+{
+    const QColor color(value);
+    if (!color.isValid()) return;
+    auto colors = recentInkColors();
+    colors.removeAll(color.name());
+    colors.prepend(color.name());
+    profileSettings(settingsFile()).setValue("Room/recentInkColors", colors.mid(0,5));
+    Q_EMIT recentInkColorsChanged();
+}
 QString ProfileController::directory() const { return QDir(root_).filePath("profiles/" + id_); }
 QString ProfileController::settingsFile() const { return id_ == personal ? QString{} : QDir(directory()).filePath("settings.ini"); }
 QString ProfileController::displayName() const
@@ -165,6 +180,7 @@ ProfileController::OpenResult ProfileController::select(const QString &id)
     instance_ = std::move(next);
     id_ = id;
     Q_EMIT profileChanged();
+    Q_EMIT recentInkColorsChanged();
     Q_EMIT displayNameChanged();
     return OpenResult::Opened;
 }

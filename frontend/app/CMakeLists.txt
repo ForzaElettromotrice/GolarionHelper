@@ -15,6 +15,8 @@ set(app_qml_files
     components/ParticipantsPanel.qml
     components/SessionSheetsPanel.qml
     components/RoomGrid.qml
+    components/RoomAnnotationLayer.qml
+    components/RoomAnnotationEditor.qml
     components/RoomGallery.qml
     components/RoomAudioPlayer.qml
     components/SessionAudioPanel.qml
@@ -30,6 +32,7 @@ set(session_controller_sources
     controllers/session_controller.hpp
     controllers/session_controller.cpp
     controllers/session_room_images.cpp
+    controllers/room_tools.hpp
     controllers/room_audio_output.cpp controllers/room_audio_output.hpp
 )
 set(sheet_controller_sources

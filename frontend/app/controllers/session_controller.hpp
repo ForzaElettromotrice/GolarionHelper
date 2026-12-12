@@ -13,6 +13,7 @@
 #include <QFutureWatcher>
 #include <QString>
 #include <QStringList>
+#include <QSet>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -40,6 +41,7 @@ class SessionController : public QObject
     Q_PROPERTY(QVariantList participants READ participants NOTIFY participantsChanged FINAL)
     Q_PROPERTY(QVariantMap sheetList READ sheetList NOTIFY sheetListChanged FINAL)
     Q_PROPERTY(QVariantMap currentRoom READ currentRoom NOTIFY currentRoomChanged FINAL)
+    Q_PROPERTY(QVariantMap tokenSheets READ tokenSheets NOTIFY tokenSheetsChanged FINAL)
     Q_PROPERTY(QStringList audioTrackIds READ audioTrackIds NOTIFY audioTrackIdsChanged FINAL)
     Q_PROPERTY(QVariantMap audioStates READ audioStates NOTIFY audioChanged FINAL)
     Q_PROPERTY(QVariantMap capabilities READ capabilities NOTIFY capabilitiesChanged FINAL)
@@ -86,6 +88,11 @@ public:
     Q_INVOKABLE void expandRoom(const QString &room, const QString &side, int count);
     Q_INVOKABLE void placeRoomImage(const QString &id, double x, double y, double width, double height, int layer = 0);
     Q_INVOKABLE void setRoomImageLayer(const QString &placementId, int layer);
+    Q_INVOKABLE void addRoomAnnotation(bool isText, int layer, const QString &color, const QVariantList &points, const QString &text);
+    Q_INVOKABLE void transformRoomAnnotation(bool isText, const QString &id, double x, double y, double size);
+    enum class TokenEdit { Name, ShowName, ShowHealth, Linked, Heal, Damage, NonLethal };
+    Q_ENUM(TokenEdit)
+    Q_INVOKABLE void updateToken(const QString &placementId, TokenEdit action, const QVariant &value);
     Q_INVOKABLE void moveRoomImage(const QString &placementId, double x, double y);
     Q_INVOKABLE void resizeRoomImage(const QString &placementId, double width, double height);
     Q_INVOKABLE void rotateRoomImage(const QString &placementId, double angle);
@@ -105,7 +112,9 @@ public:
     Q_INVOKABLE void importSessionImage(const QUrl &file, const QString &folderId);
     Q_INVOKABLE void importSessionAudio(const QUrl &file, const QString &folderId);
     Q_INVOKABLE void createSessionSheet(const QString &name, const QString &folderId);
+    Q_INVOKABLE void duplicateSessionSheet(const QString &id);
     Q_INVOKABLE void openSessionSheet(const QString &id);
+    QVariantMap tokenSheets() const;
     Q_INVOKABLE void closeSessionSheet(const QString &id);
     Q_INVOKABLE void createSessionFolder(const QString &name, const QString &parentId);
     Q_INVOKABLE void moveSessionEntry(const QString &id, const QString &folderId);
@@ -140,11 +149,13 @@ signals:
     void playerPinsChanged();
     void sheetListChanged();
     void currentRoomChanged();
+    void tokenSheetsChanged();
     void audioTrackIdsChanged();
     void audioChanged();
     void capabilitiesChanged();
     void canManageAudioChanged();
     void roomImageEditRejected(const QString &placementId);
+    void roomAnnotationEditRejected(const QString &id);
     void canManageRoomsChanged();
     void canImportImagesChanged();
     void canManageSheetsChanged();
@@ -184,6 +195,9 @@ private:
     void refreshParticipants();
     void refreshSheetList();
     void refreshOpenSheets();
+    void refreshTokenSubscriptions();
+    void requestSheet(const QString &id, bool open);
+    QSet<QString> tokenIds_, windowIds_;
     void pollSheetRequests();
     void updateManagementPermissions(golarion::play::PermissionSet permissions);
     void requestSheetCreation(const QString &name, const QString &parentId, bool folder);
@@ -223,8 +237,8 @@ private:
     bool canManageSheets_ = false;
     bool canManageRooms_ = false;
     std::vector<std::future<nlohmann::json>> roomEditReplies_;
-    struct RoomImageEditReply { QString placementId; std::future<nlohmann::json> reply; };
-    std::vector<RoomImageEditReply> roomImageEditReplies_;
+    struct RoomGeometryEditReply { QString placementId; std::future<nlohmann::json> reply; bool annotation = false; };
+    std::vector<RoomGeometryEditReply> roomGeometryEditReplies_;
     QStringList playerPins_;
     struct PlayerMove { QString id; bool rejoin; std::future<nlohmann::json> reply; };
     std::vector<PlayerMove> playerMoves_;

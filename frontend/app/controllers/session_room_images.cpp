@@ -1,6 +1,41 @@
 #include "session_controller.hpp"
+#include <QPointF>
+#include <QFontMetricsF>
 
 using namespace golarion::play;
+
+void SessionController::transformRoomAnnotation(bool isText, const QString &id, double x, double y, double size)
+{
+    const auto room = currentRoom().value("name").toString().toStdString();
+    try { roomGeometryEditReplies_.push_back({id, isText ? session_.transformRoomText(room, id.toStdString(), {x,y}, size) : session_.transformRoomStroke(room, id.toStdString(), {x,y}, size), true}); }
+    catch (const std::exception &) { emit roomAnnotationEditRejected(id); setErrorMessage(tr("Impossibile modificare l’annotazione.")); }
+}
+
+void SessionController::addRoomAnnotation(bool isText, int layer, const QString &color, const QVariantList &points, const QString &text)
+{
+    RoomAnnotation a{isText ? AnnotationKind::Text : AnnotationKind::Stroke, static_cast<RoomLayer>(layer), color.toStdString(), {}, text.toStdString(), {}};
+    if (isText) {
+        QFont font(QStringLiteral("sans-serif"));
+        font.setPixelSize(100);
+        a.textAspect = std::max(0.01, QFontMetricsF(font).horizontalAdvance(text)/100);
+    }
+    for (const auto &v : points) { const auto p = v.toPointF(); a.points.push_back({p.x(), p.y()}); }
+    try { roomEditReplies_.push_back(session_.addRoomAnnotation(currentRoom().value("name").toString().toStdString(), std::move(a))); }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile aggiungere l’annotazione.")); }
+}
+
+void SessionController::updateToken(const QString &placementId, TokenEdit action, const QVariant &value)
+{
+    nlohmann::json v;
+    switch (action) {
+        case TokenEdit::Name: v = value.toString().trimmed().toStdString(); break;
+        case TokenEdit::ShowName: case TokenEdit::ShowHealth: case TokenEdit::Linked: v = value.toBool(); break;
+        case TokenEdit::Heal: case TokenEdit::Damage: case TokenEdit::NonLethal: v = value.toInt(); break;
+        default: return;
+    }
+    try { roomEditReplies_.push_back(session_.updateToken(currentRoom().value("name").toString().toStdString(), placementId.toStdString(), static_cast<TokenAction>(action), std::move(v))); }
+    catch (const std::exception &) { setErrorMessage(tr("Impossibile modificare il token.")); }
+}
 
 void SessionController::placeRoomImage(const QString &id, double x, double y, double width, double height, int layer)
 {
@@ -22,7 +57,7 @@ void SessionController::moveRoomImage(const QString &placementId, double x, doub
 {
     const auto list = session_.toView<SessionSection::Rooms>();
     if (!list || placementId.isEmpty()) { emit roomImageEditRejected(placementId); return; }
-    try { roomImageEditReplies_.push_back({placementId, session_.moveRoomImage(currentRoom().value("name").toString().toStdString(), placementId.toStdString(), x, y)}); }
+    try { roomGeometryEditReplies_.push_back({placementId, session_.moveRoomImage(currentRoom().value("name").toString().toStdString(), placementId.toStdString(), x, y)}); }
     catch (const std::exception &) {
         emit roomImageEditRejected(placementId);
         setErrorMessage(tr("Impossibile spostare l’immagine."));
@@ -33,7 +68,7 @@ void SessionController::rotateRoomImage(const QString &placementId, double angle
 {
     const auto list = session_.toView<SessionSection::Rooms>();
     if (!list || placementId.isEmpty()) { emit roomImageEditRejected(placementId); return; }
-    try { roomImageEditReplies_.push_back({placementId, session_.rotateRoomImage(currentRoom().value("name").toString().toStdString(), placementId.toStdString(), angle)}); }
+    try { roomGeometryEditReplies_.push_back({placementId, session_.rotateRoomImage(currentRoom().value("name").toString().toStdString(), placementId.toStdString(), angle)}); }
     catch (const std::exception &) {
         emit roomImageEditRejected(placementId);
         setErrorMessage(tr("Impossibile ruotare l’immagine."));
@@ -52,7 +87,7 @@ void SessionController::flipRoomImage(const QString &placementId)
 {
     const auto list = session_.toView<SessionSection::Rooms>();
     if (!list || placementId.isEmpty()) { emit roomImageEditRejected(placementId); return; }
-    try { roomImageEditReplies_.push_back({placementId, session_.flipRoomImage(currentRoom().value("name").toString().toStdString(), placementId.toStdString())}); }
+    try { roomGeometryEditReplies_.push_back({placementId, session_.flipRoomImage(currentRoom().value("name").toString().toStdString(), placementId.toStdString())}); }
     catch (const std::exception &) {
         emit roomImageEditRejected(placementId);
         setErrorMessage(tr("Impossibile specchiare l’immagine."));
@@ -63,7 +98,7 @@ void SessionController::resizeRoomImage(const QString &placementId, double width
 {
     const auto list = session_.toView<SessionSection::Rooms>();
     if (!list || placementId.isEmpty()) { emit roomImageEditRejected(placementId); return; }
-    try { roomImageEditReplies_.push_back({placementId, session_.resizeRoomImage(currentRoom().value("name").toString().toStdString(), placementId.toStdString(), width, height)}); }
+    try { roomGeometryEditReplies_.push_back({placementId, session_.resizeRoomImage(currentRoom().value("name").toString().toStdString(), placementId.toStdString(), width, height)}); }
     catch (const std::exception &) {
         emit roomImageEditRejected(placementId);
         setErrorMessage(tr("Impossibile ridimensionare l’immagine."));

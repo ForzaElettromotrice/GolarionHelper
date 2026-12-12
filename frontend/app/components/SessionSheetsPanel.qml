@@ -133,7 +133,7 @@ Frame {
                     DropHighlight {}
                     DragHandler {
                         id: drag
-                        enabled: panel.controller.canManageSheets || (row.modelData.audio && panel.controller.canManageAudio) || (row.modelData.image && panel.controller.capabilities.editLayers.some(Boolean))
+                        enabled: panel.controller.canManageSheets || (row.modelData.audio && panel.controller.canManageAudio) || (!row.modelData.audio && !row.modelData.folder && panel.controller.capabilities.editLayers.some(Boolean))
                         target: null
                         acceptedButtons: Qt.LeftButton
                         onGrabChanged: (transition, point) => {
@@ -144,6 +144,7 @@ Frame {
                                 if (target) panel.controller.moveSessionEntry(row.modelData.id, target === rootHeading ? "" : target.modelData.id)
                                 else if (row.modelData.audio && panel.controller.canManageAudio) panel.audioDropped(row.modelData.id, point.scenePosition)
                                 else if (row.modelData.image && panel.controller.capabilities.editLayers.some(Boolean)) panel.imageDropped(row.modelData.id, point.scenePosition, row.modelData.pixelWidth / 100, row.modelData.pixelHeight / 100, panel.controller.keyboardModifiers())
+                                else if (!row.modelData.folder && !row.modelData.audio && !row.modelData.image && panel.controller.capabilities.editLayers.some(Boolean)) panel.imageDropped(row.modelData.id, point.scenePosition, 1, 1, panel.controller.keyboardModifiers())
                                 panel.draggedRow = null
                             } else if (panel.draggedRow === row && transition === PointerDevice.CancelGrabExclusive) {
                                 panel.draggedRow = null
@@ -219,6 +220,14 @@ Frame {
     Menu {
         id: sheetMenu
         objectName: "sheetActionsMenu"
+        MenuItem {
+            objectName: "duplicateSheetAction"
+            text: qsTr("Duplica")
+            visible: panel.controller.canManageSheets && (panel.tree.sheets ?? []).some(s => s.id === panel.contextFileId)
+            enabled: visible
+            height: visible ? implicitHeight : 0
+            onTriggered: panel.controller.duplicateSessionSheet(panel.contextFileId)
+        }
         MenuItem {
             objectName: "editSheetAccessAction"
             text: qsTr("Modifica accesso")

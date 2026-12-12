@@ -3,9 +3,11 @@
 #include "../controllers/sheet_controller.hpp"
 #include "../controllers/catalog_editor.hpp"
 #include "../controllers/profile_controller.hpp"
+#include "../controllers/room_tools.hpp"
 
 #include <QClipboard>
 #include <QDir>
+#include <QDirIterator>
 #include <QFile>
 #include <QGuiApplication>
 #include <QJsonDocument>
@@ -53,6 +55,7 @@ private slots:
     void editsLibraryAccess();
     void dragsSessionSheetEntries();
     void opensLiveSheetWindow();
+    void smartTokenHealth();
     void guestSeesAssignedRoom();
     void synchronizedRoomAudio();
     void hostingWindowSize_data();
@@ -66,6 +69,7 @@ void SessionControllerTest::initTestCase()
 {
     golarion::test::loadRaceFixtures();
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+    qmlRegisterType<RoomTools>("Golarion.App", 1, 0, "RoomTools");
     qmlRegisterUncreatableType<SessionController>("Golarion.App", 1, 0, "SessionController", "Provided by the test");
     qmlRegisterUncreatableType<SheetController>("Golarion.App", 1, 0, "SheetController", "Provided by the test");
 }
@@ -88,6 +92,9 @@ void SessionControllerTest::deletesOnlyClosedProfiles()
         QCOMPARE(other.select(id), ProfileController::OpenResult::Opened);
         folder = other.directory();
         other.setDisplayName("Prova");
+        for (auto color : {"#111111","#222222","#333333","#444444","#555555","#666666","#333333"})
+            other.rememberInkColor(color);
+        QCOMPARE(other.recentInkColors(), (QStringList{"#333333","#666666","#555555","#444444","#222222"}));
         current.setDefault(id);
         QVERIFY(!other.deleteProfile(id));
         QVERIFY(!current.deleteProfile(id));
@@ -1440,6 +1447,103 @@ void SessionControllerTest::guestSeesAssignedRoom()
     QVERIFY(guest.playerPins().contains(hostId));
 }
 
+void SessionControllerTest::smartTokenHealth()
+{
+    QTemporaryDir data;
+    SessionController host(data.filePath("host")), guest(data.filePath("guest"));
+    QVERIFY(host.createHostedCampaign("Campagna"));
+    host.openHostedCampaign(0);
+    host.startHosting(0, "Marta");
+    QTRY_VERIFY(host.hostingPort() && host.canManageSheets());
+    host.createSessionSheet("Merisiel", {});
+    QTRY_COMPARE(host.sheetList().value("sheets").toList().size(), 1);
+    const auto id = host.sheetList().value("sheets").toList().first().toMap().value("id").toString();
+    QDirIterator files(data.path(), {"sheet-" + id + ".json"}, QDir::Files, QDirIterator::Subdirectories);
+    QVERIFY(files.hasNext());
+    QFile file(files.next());
+    QVERIFY(file.open(QIODevice::ReadWrite));
+    auto doc = QJsonDocument::fromJson(file.readAll()).object();
+    auto health = doc["hitPoints"].toObject();
+    health["baseMax"] = 10;
+    doc["hitPoints"] = health;
+    QVERIFY(file.resize(0) && file.seek(0));
+    QVERIFY(file.write(QJsonDocument(doc).toJson()) > 0);
+    file.close();
+    guest.enter(QStringLiteral("127.0.0.1:%1").arg(host.hostingPort()), host.inviteCode(), -1, "Alice");
+    QTRY_COMPARE(host.participants().size(), 2);
+    const auto user = host.participants().last().toMap().value("userId").toString();
+    QSignalSpy opened(&guest, &SessionController::sessionSheetReady);
+    host.placeRoomImage(id, 1, 1, 1, 1);
+    QTRY_COMPARE(host.errorMessage(), QStringLiteral("La scheda non ha un’immagine token."));
+    QVERIFY(host.currentRoom().value("images").toList().isEmpty());
+    QSignalSpy hostOpened(&host, &SessionController::sessionSheetReady);
+    host.openSessionSheet(id);
+    QTRY_COMPARE(hostOpened.count(), 1);
+    auto *editor = hostOpened.first().at(1).value<SheetController *>();
+    QVERIFY(editor);
+    QImage picture(32, 32, QImage::Format_ARGB32);
+    picture.fill(Qt::darkBlue);
+    const auto path = data.filePath("hero.png");
+    QVERIFY(picture.save(path));
+    editor->setIdentityImage(false, QUrl::fromLocalFile(path));
+    QTRY_VERIFY(editor->portraitSource().startsWith("data:image/png;base64,"));
+    QVERIFY(editor->tokenSource().isEmpty());
+    editor->setIdentityImage(true, QUrl::fromLocalFile(path));
+    QTRY_COMPARE(editor->tokenSource(), editor->portraitSource());
+    editor->clearIdentityImage(false);
+    QTRY_VERIFY(editor->portraitSource().isEmpty());
+    host.placeRoomImage(id, 1, 1, 1, 1);
+    QTRY_COMPARE(guest.currentRoom().value("images").toList().size(), 1);
+    QVERIFY(guest.currentRoom().value("images").toList().first().toMap().value("sheetId").toString().isEmpty());
+    host.setSessionLibraryAccess(id, user, SessionController::LibraryAccessChoice::ReadWrite);
+    QTRY_VERIFY(guest.tokenSheets().contains(id) && host.tokenSheets().contains(id));
+    QCOMPARE(opened.count(), 0);
+    auto *presenter = guest.tokenSheets().value(id).value<SheetController *>();
+    QVERIFY(presenter);
+    const auto hostHealth = [&] { return host.tokenSheets().value(id).value<SheetController *>()->hitPoints().value("hitPoints").toMap(); };
+    QCOMPARE(hostHealth().value("max").toInt(), 10);
+    presenter->damage(3, true);
+    QTRY_COMPARE(hostHealth().value("nonLethal").toInt(), 3);
+    presenter->heal(2);
+    QTRY_COMPARE(hostHealth().value("nonLethal").toInt(), 1);
+    guest.openSessionSheet(id);
+    QCOMPARE(opened.count(), 1);
+    guest.closeSessionSheet(id);
+    QCOMPARE(guest.tokenSheets().value(id).value<SheetController *>(), presenter);
+    host.setSessionLibraryAccess(id, user, SessionController::LibraryAccessChoice::ReadOnly);
+    QTRY_VERIFY(!guest.tokenSheets().contains(id));
+    QTRY_VERIFY(guest.currentRoom().value("images").toList().first().toMap().value("sheetId").toString().isEmpty());
+    const auto token = [](SessionController &controller, int index = 0) {
+        return controller.currentRoom().value("images").toList().value(index).toMap().value("token").toMap();
+    };
+    const auto placement = host.currentRoom().value("images").toList().first().toMap().value("placementId").toString();
+    using Edit = SessionController::TokenEdit;
+    QTRY_COMPARE(token(guest).value("health").toMap().value("max").toInt(), 10);
+    guest.updateToken(placement, Edit::Name, "Forbidden");
+    QTRY_VERIFY(!guest.errorMessage().isEmpty());
+    QVERIFY(token(host).value("name").toString() != "Forbidden");
+    host.placeRoomImage(id, 2, 1, 1, 1);
+    host.placeRoomImage(id, 3, 1, 1, 1);
+    QTRY_COMPARE(guest.currentRoom().value("images").toList().size(), 3);
+    host.updateToken(placement, Edit::Name, "Guardia del ponte");
+    host.updateToken(placement, Edit::Linked, false);
+    QTRY_VERIFY(!token(guest).value("linked").toBool());
+    const int initial = token(guest).value("health").toMap().value("current").toInt();
+    host.updateToken(placement, Edit::Damage, 3);
+    QTRY_COMPARE(token(guest).value("health").toMap().value("current").toInt(), initial - 3);
+    for (int i : {1, 2}) {
+        QCOMPARE(token(guest, i).value("health").toMap().value("current").toInt(), initial);
+        QCOMPARE(token(guest, i).value("name").toString(), QStringLiteral("Merisiel"));
+    }
+    host.setSessionLibraryAccess(id, user, SessionController::LibraryAccessChoice::Revoke);
+    QTRY_VERIFY(!token(guest).contains("health"));
+    QCOMPARE(token(guest).value("name").toString(), QStringLiteral("Guardia del ponte"));
+    host.updateToken(placement, Edit::ShowName, false);
+    QTRY_VERIFY(token(guest).value("name").toString().isEmpty());
+    host.updateToken(placement, Edit::Linked, true);
+    QTRY_COMPARE(token(host).value("health").toMap().value("current").toInt(), initial);
+}
+
 void SessionControllerTest::opensLiveSheetWindow()
 {
     QTemporaryDir data;
@@ -1713,16 +1817,174 @@ void SessionControllerTest::hostsAndRestoresPlayer()
         QTest::mouseClick(&page, Qt::LeftButton, {}, closePoint);
         QTRY_VERIFY(!popup->property("visible").toBool());
         page.rootObject()->setY(0);
-        const QPoint pos = board->mapToScene({100, 100}).toPoint();
+        auto *rulerButton = grid->findChild<QQuickItem *>("roomRulerButton");
+        auto *ruler = grid->findChild<QQuickItem *>("roomRuler");
+        QVERIFY(rulerButton && ruler);
+        const auto toggleRuler = [&] { QTest::mouseClick(&page, Qt::LeftButton, {}, rulerButton->mapToScene(rulerButton->boundingRect().center()).toPoint()); };
+        toggleRuler();
+        QTRY_VERIFY(ruler->isVisible());
+        const auto measure = [&](int dx, int dy, bool turn = false) {
+            const double cell = board->property("cell").toDouble();
+            const QPointF start(board->property("originX").toDouble() + 2.5 * cell, board->property("originY").toDouble() + 2.5 * cell);
+            const QPoint from = board->mapToScene(start).toPoint(), to = board->mapToScene(start + QPointF(dx * cell, dy * cell)).toPoint();
+            QTest::mousePress(&page, Qt::LeftButton, {}, from);
+            QTest::mouseMove(&page, to);
+            QPoint end = to;
+            if (turn) {
+                QTest::mousePress(&page, Qt::RightButton, {}, to);
+                QTest::mouseRelease(&page, Qt::RightButton, {}, to);
+                end = board->mapToScene(start + QPointF((dx + 1) * cell, (dy - 1) * cell)).toPoint();
+                QTest::mouseMove(&page, end);
+            }
+            const auto meters = ruler->property("meters").toDouble();
+            QTest::mouseRelease(&page, Qt::LeftButton, {}, end);
+            return meters;
+        };
+        QCOMPARE(measure(0, 0), 0.);
+        QCOMPARE(measure(0, 2), 3.);
+        QCOMPARE(measure(1, -1), 1.5);
+        QCOMPARE(measure(-2, 2), 4.5);
+        QCOMPARE(measure(4, 3), 7.5);
+        QCOMPARE(measure(1, 1, true), 4.5);
+        QVERIFY(!ruler->property("measured").toBool());
+        QCOMPARE(board->property("pan").toPoint(), QPoint());
+        const auto middleDrag = [&](QPoint offset) {
+            const auto start = board->mapToScene({100, 100}).toPoint();
+            QTest::mousePress(&page, Qt::MiddleButton, {}, start);
+            QTest::mouseMove(&page, start + offset);
+            QTest::mouseRelease(&page, Qt::MiddleButton, {}, start + offset);
+        };
+        const double rulerCell = board->property("cell").toDouble();
+        const auto rulerStart = board->mapToScene({board->property("originX").toDouble() + 2.5 * rulerCell,
+                                                  board->property("originY").toDouble() + 2.5 * rulerCell}).toPoint();
+        const auto checkpoint = rulerStart + QPoint(qRound(rulerCell), qRound(rulerCell));
+        const auto endpoint = checkpoint + QPoint(qRound(rulerCell), -qRound(rulerCell));
+        const QPoint shift(18, 12);
+        QTest::mousePress(&page, Qt::LeftButton, {}, rulerStart);
+        QTest::mouseMove(&page, checkpoint);
+        QTest::mouseClick(&page, Qt::RightButton, {}, checkpoint);
+        QTest::mouseMove(&page, endpoint);
+        QCOMPARE(ruler->property("meters").toDouble(), 4.5);
+        QTest::mousePress(&page, Qt::MiddleButton, {}, endpoint);
+        QTest::mouseMove(&page, endpoint + shift);
+        QTest::mouseRelease(&page, Qt::MiddleButton, {}, endpoint + shift);
+        QVERIFY(ruler->property("measured").toBool());
+        QCOMPARE(ruler->property("meters").toDouble(), 4.5);
+        const auto nextCell = endpoint + shift + QPoint(qRound(rulerCell), 0);
+        QTest::mouseMove(&page, nextCell);
+        QCOMPARE(ruler->property("meters").toDouble(), 6.);
+        QTest::mouseRelease(&page, Qt::LeftButton, {}, nextCell);
+        QVERIFY(!ruler->property("measured").toBool());
+        QCOMPARE(board->property("pan").toPoint(), QPoint(18, 12));
+        QVERIFY(ruler->isVisible());
+        QTest::keyClick(&page, Qt::Key_R);
+        QTRY_VERIFY(!ruler->isVisible());
+        middleDrag({-18, -12});
+        QCOMPARE(board->property("pan").toPoint(), QPoint());
+        QTest::keyClick(&page, Qt::Key_R);
+        QTRY_VERIFY(ruler->isVisible());
+        auto *cone = grid->findChild<QQuickItem *>("roomConeButton");
+        QVERIFY(cone);
+        QTest::keyClick(&page, Qt::Key_C);
+        QTRY_COMPARE(cone->property("angle").toInt(), 45);
+        QVERIFY(!rulerButton->property("checked").toBool());
+        QCOMPARE(measure(3, 0), 4.5);
+        QVERIFY(!ruler->property("measured").toBool());
+        QTest::mouseClick(&page, Qt::LeftButton, {}, cone->mapToScene(cone->boundingRect().center()).toPoint());
+        QCOMPARE(cone->property("angle").toInt(), 90);
+        QTest::keyClick(&page, Qt::Key_C);
+        QTRY_COMPARE(cone->property("angle").toInt(), 360);
+        QCOMPARE(cone->property("text").toString(), QStringLiteral("Cerchio"));
+        QCOMPARE(measure(0, 2), 3.);
+        QTest::mouseClick(&page, Qt::LeftButton, {}, cone->mapToScene(cone->boundingRect().center()).toPoint());
+        QTRY_COMPARE(cone->property("angle").toInt(), 0);
+        QVERIFY(!ruler->isVisible());
+        auto *pencil = grid->findChild<QQuickItem *>("roomPencil");
+        auto *textInput = grid->findChild<QQuickItem *>("roomTextInput");
+        QVERIFY(pencil && pencil->isVisible() && textInput);
+        const auto mark = board->mapToScene({board->width()/2, board->height()/2}).toPoint();
+        auto *swatch = grid->findChild<QQuickItem *>("roomInkColor");
+        auto *pick = grid->findChild<QQuickItem *>("roomPickColor");
+        QVERIFY(swatch && pick);
+        QTest::mouseClick(&page, Qt::LeftButton, {}, swatch->mapToScene(swatch->boundingRect().center()).toPoint());
+        QTRY_VERIFY(pick->isVisible());
+        QTest::mouseClick(&page, Qt::LeftButton, {}, pick->mapToScene(pick->boundingRect().center()).toPoint());
+        const auto blank = board->mapToScene({board->property("originX").toDouble()+4.4*rulerCell,
+                                              board->property("originY").toDouble()+3.4*rulerCell}).toPoint();
+        QTest::mouseClick(&page, Qt::LeftButton, {}, blank);
+        QTRY_COMPARE(swatch->property("background").value<QQuickItem *>()->property("color").value<QColor>(), QColor("#f8f8f5"));
+        QTest::mouseClick(&page, Qt::LeftButton, {}, pencil->mapToScene(pencil->boundingRect().center()).toPoint());
+        QTest::mousePress(&page, Qt::LeftButton, {}, mark);
+        QTest::mouseMove(&page, mark + QPoint(10,12));
+        QTest::mouseRelease(&page, Qt::LeftButton, {}, mark + QPoint(16,12));
+        const auto annotations = [&] { return controller.currentRoom().value("annotations").toList(); };
+        QTRY_COMPARE(annotations().size(), 1);
+        QVERIFY(annotations().first().toMap().value("points").toList().first().toPointF().x() > 0);
+        QTest::keyClick(&page, Qt::Key_T);
+        QTest::mouseClick(&page, Qt::LeftButton, {}, mark);
+        QTRY_VERIFY(textInput->hasActiveFocus());
+        QTest::keyClick(&page, Qt::Key_T);
+        QTest::keyClick(&page, Qt::Key_Return);
+        QTRY_COMPARE(annotations().size(), 2);
+        QCOMPARE(annotations().last().toMap().value("text").toString(), "t");
+        auto *handle = grid->findChild<QQuickItem *>("roomTextResizeHandle");
+        QVERIFY(handle);
+        const auto anchor = [&] { return annotations().last().toMap().value("points").toList().first().toPointF(); };
+        const auto before = anchor();
+        const auto inside = mark + QPoint(1,2);
+        QTest::mouseClick(&page, Qt::LeftButton, {}, inside);
+        QTRY_VERIFY(handle->isVisible());
+        QVERIFY(!textInput->isVisible());
+        QTest::mousePress(&page, Qt::LeftButton, {}, inside);
+        QTest::mouseMove(&page, inside + QPoint(24,16));
+        const auto dragCorner = handle->mapToScene({});
+        QTest::mouseRelease(&page, Qt::LeftButton, {}, inside + QPoint(24,16));
+        QCOMPARE(handle->mapToScene({}), dragCorner);
+        QTRY_VERIFY(anchor().x() > before.x() && anchor().y() > before.y());
+        const auto corner = handle->mapToScene(handle->boundingRect().center()).toPoint();
+        QTest::mousePress(&page, Qt::LeftButton, {}, corner);
+        QTest::mouseMove(&page, corner + QPoint(18,18));
+        QTest::mouseRelease(&page, Qt::LeftButton, {}, corner + QPoint(18,18));
+        QTRY_VERIFY(annotations().last().toMap().value("size").toDouble() > 0.45);
+        QCOMPARE(annotations().size(), 2);
+        QTest::keyClick(&page, Qt::Key_T);
+        QTRY_VERIFY(!grid->findChild<QQuickItem *>("roomTextTool")->property("checked").toBool());
+        QTest::mouseClick(&page, Qt::LeftButton, {}, inside + QPoint(24,16));
+        QTRY_VERIFY(handle->isVisible());
+        QTest::mousePress(&page, Qt::LeftButton, {}, mark);
+        QTest::mouseMove(&page, mark + QPoint(-30,20));
+        QTest::mouseRelease(&page, Qt::LeftButton, {}, mark + QPoint(-30,20));
+        const auto strokeAnchor = [&] { return annotations().first().toMap().value("points").toList().first().toPointF(); };
+        QTRY_VERIFY(strokeAnchor().x() < before.x());
+        const auto grip = handle->mapToScene(handle->boundingRect().center()).toPoint();
+        QTest::mousePress(&page, Qt::LeftButton, {}, grip);
+        QTest::mouseMove(&page, grip + QPoint(14,14));
+        QTest::mouseRelease(&page, Qt::LeftButton, {}, grip + QPoint(14,14));
+        QTRY_VERIFY(annotations().first().toMap().value("size").toDouble() > 0.065);
+        const QPoint pos = board->mapToScene({200, 100}).toPoint();
         const QPoint delta(35, 18);
         QTest::mousePress(&page, Qt::LeftButton, {}, pos);
         QTest::mouseMove(&page, pos + delta);
         QTest::mouseRelease(&page, Qt::LeftButton, {}, pos + delta);
         QCOMPARE(board->property("pan").toPoint(), delta);
         const auto columnAtPointer = [&] {
-            return (100.0 - board->property("originX").toDouble()) / board->property("cell").toDouble();
+            return (200.0 - board->property("originX").toDouble()) / board->property("cell").toDouble();
         };
         const double column = columnAtPointer();
+        const auto initialZoom = board->property("zoom").toDouble();
+        const auto scrollLayer = [&](int direction) {
+            QWheelEvent event(pos, page.mapToGlobal(pos), {}, QPoint(0, 120 * direction), Qt::NoButton, Qt::ControlModifier, Qt::NoScrollPhase, false);
+            QCoreApplication::sendEvent(&page, &event);
+            return grid->property("activeLayer").toInt();
+        };
+        grid->setProperty("activeLayer", 0);
+        QCOMPARE(scrollLayer(1), 1);
+        QCOMPARE(scrollLayer(1), 2);
+        QCOMPARE(scrollLayer(1), 2);
+        QCOMPARE(scrollLayer(-1), 1);
+        QCOMPARE(scrollLayer(-1), 0);
+        QCOMPARE(scrollLayer(-1), 0);
+        QCOMPARE(board->property("zoom").toDouble(), initialZoom);
         QWheelEvent wheel(pos, page.mapToGlobal(pos), {}, QPoint(0, 120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
         QCoreApplication::sendEvent(&page, &wheel);
         QTRY_VERIFY(board->property("zoom").toDouble() > 1);

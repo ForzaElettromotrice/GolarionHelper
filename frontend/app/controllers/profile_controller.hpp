@@ -9,6 +9,7 @@ class ProfileController final : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString name READ name NOTIFY profileChanged)
+    Q_PROPERTY(QStringList recentInkColors READ recentInkColors NOTIFY recentInkColorsChanged)
     Q_PROPERTY(QString displayName READ displayName WRITE setDisplayName NOTIFY displayNameChanged)
 public:
     explicit ProfileController(QString root, std::function<bool(const QString &)> moveToTrash = {});
@@ -17,6 +18,8 @@ public:
     QString directory() const;
     QString settingsFile() const;
     QString name() const;
+    QStringList recentInkColors() const;
+    Q_INVOKABLE void rememberInkColor(const QString &value);
     QString displayName() const;
     void setDisplayName(const QString &name);
     Q_INVOKABLE QVariantList profiles() const;
@@ -30,6 +33,7 @@ public:
 Q_SIGNALS:
     void switching();
     void profileChanged();
+    void recentInkColorsChanged();
     void displayNameChanged();
     void activationRequested();
     void error(const QString &message);
