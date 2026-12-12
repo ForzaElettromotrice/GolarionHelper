@@ -31,7 +31,9 @@ namespace golarion::play
         MovePlayerPieces = 1ULL << 16,
         ReadAllLibrary = 1ULL << 17,
         WriteSharedSheets = 1ULL << 18,
-        ImportAudio = 1ULL << 19
+        ImportAudio = 1ULL << 19,
+        DrawRoom = 1ULL << 20,
+        AddRoomText = 1ULL << 21
     };
 
     enum class PermissionPreset
@@ -53,7 +55,7 @@ namespace golarion::play
 
         static constexpr PermissionSet all() noexcept
         {
-            return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageLibrary, Permission::RoomManager, Permission::ChangePermissions, Permission::ImportImages, Permission::ManageAudio, Permission::ObserveRooms, Permission::NavigateRooms, Permission::MoveParticipants, Permission::ViewMasterLayer, Permission::EditMapLayer, Permission::EditMasterLayer, Permission::EditPlayerLayer, Permission::MovePlayerPieces, Permission::ReadAllLibrary, Permission::WriteSharedSheets, Permission::ImportAudio};
+            return {Permission::Permission1, Permission::Permission2, Permission::Permission3, Permission::ManageLibrary, Permission::RoomManager, Permission::ChangePermissions, Permission::ImportImages, Permission::ManageAudio, Permission::ObserveRooms, Permission::NavigateRooms, Permission::MoveParticipants, Permission::ViewMasterLayer, Permission::EditMapLayer, Permission::EditMasterLayer, Permission::EditPlayerLayer, Permission::MovePlayerPieces, Permission::ReadAllLibrary, Permission::WriteSharedSheets, Permission::ImportAudio, Permission::DrawRoom, Permission::AddRoomText};
         }
 
         static constexpr PermissionSet fromMask(std::uint64_t mask)
@@ -96,6 +98,8 @@ namespace golarion::play
                 case Permission::ReadAllLibrary:
                 case Permission::WriteSharedSheets:
                 case Permission::ImportAudio:
+                case Permission::DrawRoom:
+                case Permission::AddRoomText:
                 case Permission::ImportImages:
                 case Permission::ChangePermissions:
                     return static_cast<std::uint64_t>(permission);
@@ -122,7 +126,7 @@ namespace golarion::play
         switch (preset)
         {
             case PermissionPreset::Master: { auto flags = PermissionSet::all(); flags.remove(Permission::ChangePermissions); return flags; }
-            case PermissionPreset::Player: return {Permission::WriteSharedSheets, Permission::MovePlayerPieces};
+            case PermissionPreset::Player: return {Permission::WriteSharedSheets, Permission::MovePlayerPieces, Permission::DrawRoom, Permission::AddRoomText};
             case PermissionPreset::Spectator: return {Permission::ObserveRooms, Permission::ViewMasterLayer, Permission::ReadAllLibrary};
         }
         throw std::invalid_argument("unknown permission preset");

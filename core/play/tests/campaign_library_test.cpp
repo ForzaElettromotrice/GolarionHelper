@@ -106,7 +106,7 @@ namespace
         CampaignLibrary library(resources);
         SheetManager sheets(library);
         ServerProtocol protocol(resources);
-        library.registerCommands(protocol, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
+        library.registerCommands(protocol, sheets, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
         sheets.registerCommands(protocol, permissions);
         const auto host = [&](const char *name, const Json &p) { return protocol.dispatch(name, CommandContext{"host"}, p); };
         const auto list = [&] { return resources.invoke<CampaignLibrary::ListSignature>("library.list", "alice"); };
@@ -140,6 +140,19 @@ namespace
         protocol.dispatch("sheets.update", CommandContext{"alice"}, {{"id", sheet}, {"changes", changes}});
         check(host("sheets.open", {{"id", sheet}}).at("sheet").at("notes") == "In memory"
             && !std::filesystem::exists("sheet-" + sheet + ".json"), "In-memory campaigns must not write sheet files");
+        const auto duplicate = [&](const std::string &id) { return host("library.duplicateSheet", {{"id", id}}); };
+        check(rejects([&] { duplicate(folder); }) && rejects([&] { duplicate(mapId); }), "Only sheets can be duplicated");
+        check(rejects([&] { protocol.dispatch("library.duplicateSheet", CommandContext{"alice"}, {{"id", sheet}}); }), "Sheet writer duplicated a library entry");
+        const auto firstCopy = duplicate(sheet);
+        check(firstCopy.at("name") == "Scout(1)" && firstCopy.at("id") != sheet, "Expected first numbered copy");
+        host("library.create", {{"kind","sheet"},{"name","Scout(3)"},{"parentId",folder}});
+        host("library.create", {{"kind","sheet"},{"name","Scout(20)"}});
+        const auto secondCopy = duplicate(firstCopy.at("id"));
+        check(secondCopy.at("name") == "Scout(4)", "Duplicate did not use the highest sibling suffix");
+        auto expected = host("sheets.open", {{"id",sheet}}).at("sheet");
+        expected["identity"]["name"] = "Scout(4)";
+        check(host("sheets.open", {{"id",secondCopy.at("id")}}).at("sheet") == expected, "Copied document differs");
+        check(!access(secondCopy.at("id")), "Duplicate unexpectedly inherited explicit file access");
         check(rejects([&] { host("sheets.open", {{"id", mapId}}); })
             && rejects([&] { host("library.setAccess", {{"id", folder}, {"userId", "alice"}, {"access", "write"}}); })
             && rejects([&] { host("sheets.move", {{"id", mapId}, {"folderId", folder}}); })

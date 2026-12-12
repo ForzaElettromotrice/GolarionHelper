@@ -13,6 +13,7 @@ namespace golarion::play
     class ServerProtocol;
     class PermissionManager;
     class CampaignLibrary;
+    class SheetManager;
 
     class RoomManager final
     {
@@ -21,7 +22,7 @@ namespace golarion::play
         RoomManager(const std::filesystem::path &campaignDirectory, const CampaignLibrary &library);
         const std::vector<Room> &rooms() const noexcept { return rooms_; }
         void expand(RoomSide side, int count, std::string_view room);
-        void registerCommands(ServerProtocol &protocol, const PermissionManager &permissions, const CampaignLibrary &library);
+        void registerCommands(ServerProtocol &protocol, const PermissionManager &permissions, const CampaignLibrary &library, SheetManager *sheets = nullptr);
         bool forgetLibraryEntries(const std::vector<std::string> &ids);
 
     private:

@@ -6,6 +6,7 @@
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/persistence/json.hpp"
 #include "golarion/play/server_protocol.hpp"
+#include "golarion/play/user_token.hpp"
 
 #include <filesystem>
 #include <nlohmann/json.hpp>
@@ -29,6 +30,15 @@ namespace golarion::play
 
     SheetManager::SheetManager(CampaignLibrary &library) : library_(library) {}
     SheetManager::~SheetManager() = default;
+
+    std::pair<std::string, std::string> SheetManager::duplicateSheet(const std::string &id)
+    {
+        if (library_.kindOf(id) != LibraryEntryKind::Sheet) throw std::invalid_argument("Expected a sheet");
+        auto copy = std::make_unique<CharacterSheet>(loadSheet(id).toSaveData(), ClassDefinitionManager::instance());
+        auto entry = library_.duplicateSheet(id, *copy);
+        if (library_.sheetPath(entry.first).empty()) loaded_.emplace(entry.first, std::move(copy));
+        return entry;
+    }
 
     Json SheetManager::visibleTree(const UserId &user) const
     {
@@ -96,11 +106,31 @@ namespace golarion::play
         return *loaded_.emplace(id, std::make_unique<CharacterSheet>(persistence::loadFromFile(path), ClassDefinitionManager::instance())).first->second;
     }
 
+    const std::optional<CharacterImage> &SheetManager::token(const std::string &sheetId) { return loadSheet(sheetId).token(); }
+
+    std::string SheetManager::tokenMediaId(const std::string &sheetId)
+    {
+        auto &key = tokenMediaIds_[sheetId];
+        if (key.empty()) key = "token:" + UserToken::generate().value();
+        return key;
+    }
+
+    const std::pair<std::string, TokenHealth> &SheetManager::tokenSummary(const std::string &sheetId)
+    {
+        if (const auto it = tokenSummaries_.find(sheetId); it != tokenSummaries_.end()) return it->second;
+        const auto view = loadSheet(sheetId).toView();
+        const auto &h = view.hitPoints;
+        return tokenSummaries_.emplace(sheetId, std::make_pair(view.identity.name.empty() ? library_.entryName(sheetId) : view.identity.name,
+            TokenHealth{h.max, h.current, h.temporary.total, h.nonLethal})).first->second;
+    }
+
     void SheetManager::forgetEntries(const std::vector<std::string> &ids)
     {
         for (const auto &id : ids)
         {
             loaded_.erase(id);
+            tokenSummaries_.erase(id);
+            tokenMediaIds_.erase(id);
             viewers_.erase(id);
             changedSheets_.erase(id);
         }
@@ -125,7 +155,7 @@ namespace golarion::play
             }
             changedSheets_.clear();
         });
-        protocol.add_command("sheets.update", Permission::Any, [this, &permissions](const CommandContext &context, const Json &p) {
+        protocol.add_command("sheets.update", Permission::Any, [this, &permissions, &protocol](const CommandContext &context, const Json &p) {
             if (p.size() != 2 || !p.contains("changes")) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected id and changes");
             const auto id = field(p, "id");
             requireAccess(context.userId.value(), id, LibraryAccess::Write, permissions);
@@ -144,6 +174,11 @@ namespace golarion::play
                 if (!path.empty()) detail::writeAtomicFile(path, document);
                 loaded_.at(id).swap(next);
                 changedSheets_.insert(id);
+                const bool tokenChanged = before.token != loaded_.at(id)->token();
+                if (tokenChanged) tokenMediaIds_.erase(id);
+                if (tokenSummaries_.erase(id) || tokenChanged) {
+                    protocol.publishRoomLists();
+                }
             }
             return reply;
         });

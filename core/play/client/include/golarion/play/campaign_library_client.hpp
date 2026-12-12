@@ -21,6 +21,7 @@ namespace golarion::play
         static std::future<nlohmann::json> move(ClientProtocol &protocol, std::string id, std::optional<std::string> folder);
         static std::future<nlohmann::json> setAccess(ClientProtocol &protocol, std::string id, UserId user, std::optional<LibraryAccess> access);
         static std::future<nlohmann::json> remove(ClientProtocol &protocol, std::string id);
+        static std::future<nlohmann::json> duplicateSheet(ClientProtocol &protocol, std::string id);
         void applyList(const nlohmann::json &payload);
         std::shared_ptr<const SessionLibraryList> toView() const { return view_; }
 

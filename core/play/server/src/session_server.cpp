@@ -44,13 +44,13 @@ namespace golarion::play
     SessionServer::SessionServer(UserId hostId, std::optional<SessionCode> hostCode, const std::filesystem::path &campaignDirectory) : permissionManager_(resourceManager_, hostId, preparePermissionsPath(campaignDirectory, hostId)), protocolManager_(resourceManager_, std::move(hostCode), campaignDirectory.empty() ? campaignDirectory : campaignDirectory / "identity" / "tokens.json"), campaignLibrary_(resourceManager_, campaignDirectory), sheetManager_(campaignLibrary_), roomManager_(campaignDirectory, campaignLibrary_), audioManager_(campaignDirectory, campaignLibrary_)
     {
         permissionManager_.registerCommands([this] { protocolManager_.publishSheetLists(); protocolManager_.publishRoomLists(); });
-        campaignLibrary_.registerCommands(protocolManager_, [this](const auto &ids) {
+        campaignLibrary_.registerCommands(protocolManager_, sheetManager_, [this](const auto &ids) {
             sheetManager_.forgetEntries(ids);
             if (audioManager_.forget(ids)) protocolManager_.publishAudio();
             if (roomManager_.forgetLibraryEntries(ids)) protocolManager_.publishRoomLists();
         });
         audioManager_.registerCommands(protocolManager_, campaignLibrary_);
-        roomManager_.registerCommands(protocolManager_, permissionManager_, campaignLibrary_);
+        roomManager_.registerCommands(protocolManager_, permissionManager_, campaignLibrary_, &sheetManager_);
         sheetManager_.registerCommands(protocolManager_, permissionManager_);
     }
 

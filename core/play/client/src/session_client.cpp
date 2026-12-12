@@ -94,6 +94,11 @@ namespace golarion::play
         return CampaignLibraryClient::create(protocolManager_, kind, std::move(name), std::move(parent));
     }
 
+    std::future<nlohmann::json> SessionClient::duplicateLibrarySheet(std::string id)
+    {
+        return CampaignLibraryClient::duplicateSheet(protocolManager_, std::move(id));
+    }
+
     std::future<nlohmann::json> SessionClient::deleteLibraryEntry(std::string id)
     {
         return CampaignLibraryClient::remove(protocolManager_, std::move(id));
@@ -135,9 +140,28 @@ namespace golarion::play
         return ClientRoomManager::moveUserToRoom(protocolManager_, std::move(user), std::move(room));
     }
 
+    std::future<nlohmann::json> SessionClient::transformRoomText(std::string room, std::string id, RoomPoint anchor, double size)
+    {
+        return ClientRoomManager::transformRoomText(protocolManager_, std::move(room), std::move(id), anchor, size);
+    }
+    std::future<nlohmann::json> SessionClient::transformRoomStroke(std::string room, std::string id, RoomPoint anchor, double width)
+    {
+        return ClientRoomManager::transformRoomStroke(protocolManager_, std::move(room), std::move(id), anchor, width);
+    }
+
+    std::future<nlohmann::json> SessionClient::addRoomAnnotation(std::string room, RoomAnnotation annotation)
+    {
+        return ClientRoomManager::addRoomAnnotation(protocolManager_, std::move(room), std::move(annotation));
+    }
+
     std::future<nlohmann::json> SessionClient::placeRoomImage(std::string room, std::string id, double x, double y, double width, double height, RoomLayer layer)
     {
         return ClientRoomManager::placeRoomImage(protocolManager_, std::move(room), std::move(id), x, y, width, height, layer);
+    }
+
+    std::future<nlohmann::json> SessionClient::updateToken(std::string room, std::string placementId, TokenAction action, nlohmann::json value)
+    {
+        return ClientRoomManager::updateToken(protocolManager_, std::move(room), std::move(placementId), action, std::move(value));
     }
 
     std::future<nlohmann::json> SessionClient::setRoomImageLayer(std::string room, std::string placementId, RoomLayer layer)

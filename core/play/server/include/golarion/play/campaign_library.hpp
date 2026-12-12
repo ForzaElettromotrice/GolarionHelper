@@ -20,10 +20,13 @@
 #include <string_view>
 #include <vector>
 
+namespace golarion { class CharacterSheet; }
+
 namespace golarion::play
 {
     class ResourceManager;
     class ServerProtocol;
+    class SheetManager;
 
     enum class LibraryEntryKind { Folder, Sheet, Image, Audio };
 
@@ -57,7 +60,8 @@ namespace golarion::play
         CampaignLibrary(const CampaignLibrary &) = delete;
         CampaignLibrary &operator=(const CampaignLibrary &) = delete;
 
-        void registerCommands(ServerProtocol &protocol, std::function<void(const std::vector<std::string> &)> onRemoved);
+        void registerCommands(ServerProtocol &protocol, SheetManager &sheets, std::function<void(const std::vector<std::string> &)> onRemoved);
+        std::pair<std::string, std::string> duplicateSheet(const std::string &source, CharacterSheet &copy);
         struct ImageChunk { std::string bytes; std::size_t total; };
         ImageChunk readMediaChunk(const std::string &id, std::size_t offset, LibraryEntryKind kind) const;
         std::string entryName(const std::string &id) const;
@@ -85,6 +89,7 @@ namespace golarion::play
         std::filesystem::path audioPath(const std::string &id, AudioFormat format) const;
         struct AudioContent { AudioFormat format; std::shared_ptr<const std::vector<std::uint8_t>> memoryBytes; };
         std::string create(LibraryCreateKind kind, const std::string &name, std::optional<std::string> parent);
+        std::string createLocked(LibraryCreateKind kind, const std::string &name, std::optional<std::string> parent, CharacterSheet *copy = nullptr);
         enum class ImageFormat { Png, Jpeg, WebP, Gif };
         struct ImageContent
         {

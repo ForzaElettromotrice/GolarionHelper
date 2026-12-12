@@ -32,6 +32,7 @@ namespace
     ProtocolErrorCode parseError(std::string_view value)
     {
         if (value == "INVALID_REQUEST") return ProtocolErrorCode::InvalidRequest;
+        if (value == "SHEET_TOKEN_MISSING") return ProtocolErrorCode::SheetTokenMissing;
         if (value == "INVALID_SESSION_CODE") return ProtocolErrorCode::InvalidSessionCode;
         if (value == "INVALID_USER_TOKEN") return ProtocolErrorCode::InvalidUserToken;
         if (value == "NOT_ADMITTED") return ProtocolErrorCode::NotAdmitted;

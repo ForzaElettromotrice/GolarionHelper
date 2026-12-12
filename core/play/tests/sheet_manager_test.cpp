@@ -393,6 +393,12 @@ int main()
         local.deleteLibraryEntry(unrelated).get();
         const auto file = folder / ("sheet-" + sheet + ".json");
         const auto before = Json::parse(std::ifstream(file));
+        const auto copy = local.duplicateLibrarySheet(sheet).get();
+        const auto copyId = copy.at("id").get<std::string>();
+        auto expectedCopy = before;
+        expectedCopy["identity"]["name"] = copy.at("name");
+        if (copyId == sheet || Json::parse(std::ifstream(folder / ("sheet-" + copyId + ".json"))) != expectedCopy) return 1;
+        local.deleteLibraryEntry(copyId).get();
         auto rejects = [](std::future<Json> reply) {
             try { reply.get(); }
             catch (const ProtocolError &e) { return e.code() == ProtocolErrorCode::InvalidRequest; }
@@ -423,6 +429,7 @@ int main()
             return result;
         };
         const auto beforeFailure = files();
+        try { local.duplicateLibrarySheet(keep).get(); return 1; } catch (const std::exception &) {}
         try { local.createLibraryEntry(LibraryCreateKind::Sheet, "Not committed", child).get(); return 1; } catch (const std::exception &) {}
         try { local.moveLibraryEntry(keep, child).get(); return 1; } catch (const std::exception &) {}
         try { local.deleteLibraryEntry(child).get(); return 1; } catch (const std::exception &) {}
@@ -442,7 +449,7 @@ int main()
         PermissionManager permissions(resources, "host");
         CampaignLibrary library(resources);
         SheetManager sheets(library);
-        library.registerCommands(protocol, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
+        library.registerCommands(protocol, sheets, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
         sheets.registerCommands(protocol, permissions);
         const auto connection = protocol.registerConnection();
         for (const auto command : {"sheets.open", "sheets.close", "sheets.update", "library.setAccess", "library.create", "library.delete", "library.move"})
@@ -532,7 +539,7 @@ int main()
             PermissionManager permissions(resources, "host");
             CampaignLibrary library(resources, campaign);
             SheetManager sheets(library);
-            library.registerCommands(protocol, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
+            library.registerCommands(protocol, sheets, [&sheets](const auto &ids) { sheets.forgetEntries(ids); });
             sheets.registerCommands(protocol, permissions);
             permissions.registerUser("alice");
             permissions.registerUser("bob");

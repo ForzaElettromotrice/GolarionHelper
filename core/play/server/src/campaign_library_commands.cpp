@@ -1,5 +1,6 @@
 #include "golarion/play/campaign_library.hpp"
 #include "golarion/play/server_protocol.hpp"
+#include "golarion/play/sheet_manager.hpp"
 #include "golarion/play/user_token.hpp"
 #include "golarion/character/character_sheet.hpp"
 #include "golarion/persistence/json.hpp"
@@ -21,6 +22,11 @@ namespace golarion::play
     std::string CampaignLibrary::create(LibraryCreateKind kind, const std::string &name, std::optional<std::string> parent)
     {
         const std::lock_guard lock(mutex_);
+        return createLocked(kind, name, std::move(parent));
+    }
+
+    std::string CampaignLibrary::createLocked(LibraryCreateKind kind, const std::string &name, std::optional<std::string> parent, CharacterSheet *copy)
+    {
         requireFolder(entries_, parent);
         std::string id;
         fs::path path;
@@ -36,20 +42,58 @@ namespace golarion::play
         const bool writeSheet = sheet && !path.empty();
         if (writeSheet)
         {
-            CharacterSheet document;
-            document.setName(name);
             fs::create_directories(path.parent_path());
-            detail::writeAtomicFile(path, persistence::toJson(document.toSaveData()));
+            if (copy) detail::writeAtomicFile(path, persistence::toJson(copy->toSaveData()));
+            else {
+                CharacterSheet document;
+                document.setName(name);
+                detail::writeAtomicFile(path, persistence::toJson(document.toSaveData()));
+            }
         }
         try { commit(std::move(next)); }
         catch (...) { if (writeSheet) fs::remove(path); throw; }
         return id;
     }
 
-    void CampaignLibrary::registerCommands(ServerProtocol &protocol, std::function<void(const std::vector<std::string> &)> onRemoved)
+    std::pair<std::string, std::string> CampaignLibrary::duplicateSheet(const std::string &source, CharacterSheet &copy)
+    {
+        const std::lock_guard lock(mutex_);
+        const auto &original = entries_.at(source);
+        const auto split = [](std::string_view name) -> std::pair<std::string_view, std::string_view> {
+            const auto open = name.rfind('(');
+            if (open != name.npos && name.ends_with(')')) {
+                const auto digits = name.substr(open + 1, name.size() - open - 2);
+                if (!digits.empty() && digits.find_first_not_of("0123456789") == digits.npos)
+                    return {name.substr(0, open), digits.substr(std::min(digits.find_first_not_of('0'), digits.size() - 1))};
+            }
+            return {name, {}};
+        };
+        const auto base = split(original.name).first;
+        std::string highest = "0";
+        for (const auto &[id, entry] : entries_) {
+            if (entry.parentId != original.parentId || entry.kind != LibraryEntryKind::Sheet) continue;
+            const auto [stem, suffix] = split(entry.name);
+            if (stem == base && (suffix.size() > highest.size() || (suffix.size() == highest.size() && suffix > highest))) highest = suffix;
+        }
+        const auto i = highest.find_last_not_of('9');
+        if (i == highest.npos) highest = "1" + std::string(highest.size(), '0');
+        else { ++highest[i]; highest.replace(i + 1, highest.npos, highest.size() - i - 1, '0'); }
+        auto name = std::string(base) + "(" + highest + ")";
+        copy.setName(name);
+        return {createLocked(LibraryCreateKind::Sheet, name, original.parentId, &copy), name};
+    }
+
+    void CampaignLibrary::registerCommands(ServerProtocol &protocol, SheetManager &sheets, std::function<void(const std::vector<std::string> &)> onRemoved)
     {
         registerImportCommand(protocol, LibraryEntryKind::Image);
         registerImportCommand(protocol, LibraryEntryKind::Audio);
+        protocol.add_command("library.duplicateSheet", Permission::ManageLibrary, [this, &protocol, &sheets](const CommandContext &, const Json &p) {
+            if (p.size() != 1 || !p.contains("id") || !p.at("id").is_string() || kindOf(p.at("id").get<std::string>()) != LibraryEntryKind::Sheet)
+                throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a sheet ID");
+            auto [id, name] = sheets.duplicateSheet(p.at("id").get<std::string>());
+            protocol.publishSheetLists();
+            return Json{{"id", std::move(id)}, {"name", std::move(name)}};
+        });
         protocol.add_command("library.delete", Permission::ManageLibrary, [this, &protocol, onRemoved = std::move(onRemoved)](const CommandContext &, const Json &p) {
             if (p.size() != 1 || !p.contains("id") || !p.at("id").is_string())
                 throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a library entry ID");
@@ -66,6 +110,7 @@ namespace golarion::play
                 setAccess(p.at("id").get_ref<const std::string &>(), p.at("userId").get_ref<const std::string &>(),
                     level.is_null() ? std::nullopt : std::optional{detail::readLibraryAccess(level)});
                 protocol.publishSheetLists();
+                protocol.publishRoomLists();
                 return p;
             }
             catch (const Json::exception &) { throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Invalid library access fields"); }

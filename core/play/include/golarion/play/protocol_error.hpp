@@ -16,7 +16,8 @@ namespace golarion::play
         AdmissionFailed,
         UnknownCommand,
         Forbidden,
-        CommandFailed
+        CommandFailed,
+        SheetTokenMissing
     };
 
     class ProtocolError final : public std::invalid_argument
@@ -35,6 +36,7 @@ namespace golarion::play
                 case ProtocolErrorCode::UnknownCommand:
                 case ProtocolErrorCode::Forbidden:
                 case ProtocolErrorCode::CommandFailed:
+                case ProtocolErrorCode::SheetTokenMissing:
                     return;
             }
             throw std::invalid_argument("unknown protocol error code");

@@ -72,6 +72,40 @@ int main()
     const nlohmann::json crypt{{"room", "Crypt"}}, move{{"room", "Crypt"}, {"targetUserId", joined.userId}};
     client.createRoom("Crypt").get();
     if (!sees(client, 2, "home", bothHome) || !sees(player, 1, "home")) return 1;
+    RoomAnnotation stroke{AnnotationKind::Stroke,RoomLayer::Players,"#10aa33",{{0.25,1.0},{1.5,2.0}}, {}, {}};
+    RoomAnnotation text{AnnotationKind::Text,RoomLayer::Master,"#222222",{{2,2}}, "Segreto", {}};
+    const auto hiddenText = client.addRoomAnnotation("home",text).get().at("id").get<std::string>();
+    try { player.transformRoomText("home",hiddenText,{1,2},1).get(); return 1; } catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::Forbidden) return 1; }
+    const auto strokeId = player.addRoomAnnotation("home",stroke).get().at("id").get<std::string>();
+    player.transformRoomStroke("home",strokeId,{2,1},0.13).get();
+    const auto waitAnnotations = [](SessionClient &peer, std::size_t count) {
+        const auto limit = std::chrono::steady_clock::now() + 3s;
+        do {
+            const auto rooms = peer.toView<SessionSection::Rooms>();
+            if (rooms && rooms->currentRoom().annotations.size() == count) return true;
+            std::this_thread::sleep_for(5ms);
+        } while (std::chrono::steady_clock::now() < limit);
+        return false;
+    };
+    if (!waitAnnotations(client,2) || !waitAnnotations(player,1) || player.toView<SessionSection::Rooms>()->currentRoom().annotations.front().color != "#10aa33") return 1;
+    try { player.addRoomAnnotation("home",text).get(); return 1; } catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::Forbidden) return 1; }
+    text.layer = RoomLayer::Players;
+    client.updatePermissions(joined.userId, {}, Permission::DrawRoom).get();
+    try { player.transformRoomStroke("home",strokeId,{1,1},0.065).get(); return 1; } catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::Forbidden) return 1; }
+    try { player.addRoomAnnotation("home",stroke).get(); return 1; } catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::Forbidden) return 1; }
+    const auto label = player.addRoomAnnotation("home",text).get().at("id").get<std::string>();
+    player.transformRoomText("home",label,{3.25,2},1.5).get();
+    const auto limit = std::chrono::steady_clock::now() + 3s;
+    for (;;) {
+        const auto view = client.toView<SessionSection::Rooms>();
+        const auto &last = view->currentRoom().annotations.back();
+        if (last.id == label && last.points.front().x == 3.25 && last.textSize == 1.5) break;
+        if (std::chrono::steady_clock::now() >= limit) return 1;
+        std::this_thread::sleep_for(5ms);
+    }
+    client.updatePermissions(joined.userId, Permission::DrawRoom, Permission::AddRoomText).get();
+    try { player.addRoomAnnotation("home",text).get(); return 1; } catch (const ProtocolError &e) { if (e.code() != ProtocolErrorCode::Forbidden) return 1; }
+    player.addRoomAnnotation("home",stroke).get();
     const auto imageFile = archive.path / "private.png";
     { std::ofstream file(imageFile, std::ios::binary); file.write(reinterpret_cast<const char *>(test::pixelPng), sizeof(test::pixelPng)); file << std::string(200000, 'x'); }
     const auto image = client.importImage(imageFile).get().at("id").get<std::string>();

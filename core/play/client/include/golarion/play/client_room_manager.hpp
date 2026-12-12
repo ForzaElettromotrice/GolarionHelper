@@ -33,8 +33,12 @@ namespace golarion::play
         static std::future<nlohmann::json> deleteRoom(ClientProtocol &protocol, std::string room);
         static std::future<nlohmann::json> moveUserToRoom(ClientProtocol &protocol, UserId user, std::string room);
         static std::future<nlohmann::json> expandRoom(ClientProtocol &protocol, std::string room, RoomSide side, int count);
+        static std::future<nlohmann::json> addRoomAnnotation(ClientProtocol &protocol, std::string room, RoomAnnotation annotation);
+        static std::future<nlohmann::json> transformRoomText(ClientProtocol &protocol, std::string room, std::string id, RoomPoint anchor, double size);
+        static std::future<nlohmann::json> transformRoomStroke(ClientProtocol &protocol, std::string room, std::string id, RoomPoint anchor, double width);
         static std::future<nlohmann::json> placeRoomImage(ClientProtocol &protocol, std::string room, std::string id, double x, double y, double width, double height, RoomLayer layer = RoomLayer::Map);
         static std::future<nlohmann::json> setRoomImageLayer(ClientProtocol &protocol, std::string room, std::string placementId, RoomLayer layer);
+        static std::future<nlohmann::json> updateToken(ClientProtocol &protocol, std::string room, std::string placementId, TokenAction action, nlohmann::json value);
         static std::future<nlohmann::json> moveRoomImage(ClientProtocol &protocol, std::string room, std::string placementId, double x, double y);
         static std::future<nlohmann::json> resizeRoomImage(ClientProtocol &protocol, std::string room, std::string placementId, double width, double height);
         static std::future<nlohmann::json> rotateRoomImage(ClientProtocol &protocol, std::string room, std::string placementId, double angle);

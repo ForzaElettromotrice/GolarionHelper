@@ -26,7 +26,10 @@ namespace golarion::play
         for (const auto &row : document.at("rooms").get_ref<const nlohmann::json::array_t &>()) {
             auto room = detail::readRoom(row);
             if (!names.insert(room.name).second) throw std::invalid_argument("Duplicate saved room");
-            std::erase_if(room.images, [&](const RoomImage &image) { return library.kindOf(image.imageId) != LibraryEntryKind::Image; });
+            std::erase_if(room.images, [&](const RoomImage &image) {
+                const auto kind = library.kindOf(image.imageId);
+                return kind != LibraryEntryKind::Image && kind != LibraryEntryKind::Sheet;
+            });
             count += room.images.size();
             if (count > 4096) throw std::invalid_argument("Too many saved room images");
             loaded.push_back(std::move(room));

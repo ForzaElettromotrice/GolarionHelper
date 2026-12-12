@@ -20,6 +20,9 @@ namespace golarion::play
             for (const auto &row : rows)
             {
                 Room room = detail::readRoom(row);
+                for (std::size_t i = 0; i < room.images.size(); ++i)
+                    if (const auto &image = row.at("images").at(i); image.contains("sheetId"))
+                        room.images[i].writableSheetId = image.at("sheetId").get<std::string>();
                 if (!names.insert(room.name).second) throw invalid();
                 if (room.name == current) next->currentIndex = next->rooms.size();
                 next->rooms.push_back(std::move(room));
@@ -67,9 +70,28 @@ namespace golarion::play
         return ClientWire::request(protocol, "rooms.moveUser", {{"targetUserId", user}, {"room", room}});
     }
 
+    std::future<nlohmann::json> ClientRoomManager::transformRoomText(ClientProtocol &protocol, std::string room, std::string id, RoomPoint anchor, double size)
+    {
+        return ClientWire::request(protocol, "rooms.transformText", {{"room", room}, {"id", id}, {"x", anchor.x}, {"y", anchor.y}, {"size", size}});
+    }
+    std::future<nlohmann::json> ClientRoomManager::transformRoomStroke(ClientProtocol &protocol, std::string room, std::string id, RoomPoint anchor, double width)
+    {
+        return ClientWire::request(protocol, "rooms.transformStroke", {{"room", room}, {"id", id}, {"x", anchor.x}, {"y", anchor.y}, {"width", width}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::addRoomAnnotation(ClientProtocol &protocol, std::string room, RoomAnnotation annotation)
+    {
+        return ClientWire::request(protocol, annotation.kind == AnnotationKind::Stroke ? "rooms.draw" : "rooms.addText", {{"room",room},{"annotation",detail::annotationJson(annotation)}});
+    }
+
     std::future<nlohmann::json> ClientRoomManager::placeRoomImage(ClientProtocol &protocol, std::string room, std::string id, double x, double y, double width, double height, RoomLayer layer)
     {
         return ClientWire::request(protocol, "rooms.placeImage", {{"room", room}, {"layer", static_cast<int>(layer)}, {"id", id}, {"x", x}, {"y", y}, {"width", width}, {"height", height}});
+    }
+
+    std::future<nlohmann::json> ClientRoomManager::updateToken(ClientProtocol &protocol, std::string room, std::string placementId, TokenAction action, nlohmann::json value)
+    {
+        return ClientWire::request(protocol, "rooms.updateToken", {{"room", room}, {"placementId", placementId}, {"action", detail::tokenActionName(action)}, {"value", std::move(value)}});
     }
 
     std::future<nlohmann::json> ClientRoomManager::setRoomImageLayer(ClientProtocol &protocol, std::string room, std::string placementId, RoomLayer layer)

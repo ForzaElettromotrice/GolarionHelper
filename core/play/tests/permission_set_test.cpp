@@ -95,7 +95,7 @@ namespace
             check(rejects([&] { set.hasAll(permission); }), "invalid required flag accepted");
         }
         check(permissionsForPreset(PermissionPreset::Spectator) == PermissionSet{Permission::ObserveRooms, Permission::ViewMasterLayer, Permission::ReadAllLibrary}, "wrong Spectator preset");
-        check(permissionsForPreset(PermissionPreset::Player) == PermissionSet{Permission::MovePlayerPieces, Permission::WriteSharedSheets}, "wrong Player preset");
+        check(permissionsForPreset(PermissionPreset::Player) == PermissionSet{Permission::MovePlayerPieces, Permission::WriteSharedSheets, Permission::DrawRoom, Permission::AddRoomText}, "wrong Player preset");
         check((permissionsForPreset(PermissionPreset::Master) | Permission::ChangePermissions) == PermissionSet::all(), "wrong Master preset");
         for (const auto preset : {PermissionPreset::Spectator, PermissionPreset::Player, PermissionPreset::Master})
         {

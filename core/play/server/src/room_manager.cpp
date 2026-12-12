@@ -4,6 +4,8 @@
 #include "golarion/play/campaign_library.hpp"
 #include "golarion/play/user_token.hpp"
 #include "room_json.hpp"
+#include "image_transfer.hpp"
+#include "golarion/play/sheet_manager.hpp"
 #include <algorithm>
 #include <limits>
 #include <stdexcept>
@@ -49,7 +51,7 @@ namespace golarion::play
         return removed != 0;
     }
 
-    void RoomManager::registerCommands(ServerProtocol &protocol, const PermissionManager &permissions, const CampaignLibrary &library)
+    void RoomManager::registerCommands(ServerProtocol &protocol, const PermissionManager &permissions, const CampaignLibrary &library, SheetManager *sheets)
     {
         using Json = nlohmann::json;
         const auto roomName = [](const Json &p, std::size_t fields) -> const std::string & {
@@ -60,11 +62,14 @@ namespace golarion::play
                 throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Room name cannot be blank");
             return name;
         };
-        protocol.setRoomListProvider([this, &permissions](const ParticipantsSnapshot &connected) {
+        const auto mediaId = [&library, sheets](const std::string &id) {
+            return sheets && library.kindOf(id) == LibraryEntryKind::Sheet ? sheets->tokenMediaId(id) : id;
+        };
+        protocol.setRoomListProvider([this, &permissions, &library, mediaId, sheets](const ParticipantsSnapshot &connected) {
             auto positions = Json::object();
             for (const auto &player : connected.participants)
                 positions[player.userId] = currentRooms_.try_emplace(player.userId, "home").first->second;
-            return [this, &permissions, positions = std::move(positions)](const UserId &user) {
+            return [this, &permissions, &library, mediaId, sheets, positions = std::move(positions)](const UserId &user) {
                 const auto &current = currentRooms_.try_emplace(user, "home").first->second;
                 const auto flags = permissions.getPermissions(user);
                 const bool all = flags.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::MoveParticipants | Permission::ManageRooms);
@@ -73,6 +78,23 @@ namespace golarion::play
                 for (const auto &room : rooms_)
                     if (all || room.name == current) {
                         auto row = detail::roomJson(room, masterLayer);
+                        if (row.contains("images")) for (auto &image : row["images"]) {
+                            const auto id = image.at("id").get<std::string>();
+                            const auto media = mediaId(id);
+                            if (media != id) {
+                                const auto access = library.access(user, id);
+                                if (access == LibraryAccess::Write) image["sheetId"] = id;
+                                auto &t = image["token"];
+                                if (t.is_null()) t = {{"name",""}, {"linked",true}, {"showName",true}, {"showHealth",true}};
+                                const auto &[name, hp] = sheets->tokenSummary(id);
+                                if (!t.at("showName").get<bool>() && access != LibraryAccess::Write) t["name"] = "";
+                                else if (t["name"] == "") t["name"] = name;
+                                if (!access || !t.at("showHealth").get<bool>()) t.erase("health");
+                                else if (t.at("linked").get<bool>())
+                                    t["health"] = {{"max",hp.maximum},{"current",hp.current},{"temporary",hp.temporary},{"nonLethal",hp.nonLethal}};
+                            } else image.erase("token");
+                            image["id"] = media;
+                        }
                         rows.push_back(std::move(row));
                     }
                 Json result{{"currentRoom", current}, {"rooms", std::move(rows)}};
@@ -122,7 +144,56 @@ namespace golarion::play
             try { return detail::readLayer(p.at("layer")); }
             catch (const std::invalid_argument &) { throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected layer 0, 1 or 2"); }
         };
-        protocol.add_command("rooms.placeImage", Permission::Any, [this, &protocol, &library, roomName, number, requestedLayer, requireLayer](const CommandContext &ctx, const Json &p) {
+        const auto requireAnnotationLayer = [this, requireLayer](const UserId &user, const Room &room, RoomLayer layer) {
+            const auto current = currentRooms_.find(user);
+            if (layer != RoomLayer::Players || room.name != (current == currentRooms_.end() ? "home" : current->second))
+                requireLayer(user, room, layer);
+        };
+        const auto addAnnotation = [this, &protocol, requireAnnotationLayer, roomName](const CommandContext &ctx, const Json &p, AnnotationKind kind) {
+            auto room = std::ranges::find(rooms_, roomName(p, 2), &Room::name);
+            if (room == rooms_.end()) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown room");
+            auto a = detail::readAnnotation(p.at("annotation"), *room);
+            if (a.kind != kind) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Annotation kind mismatch");
+            requireAnnotationLayer(*ctx.userId, *room, a.layer);
+            std::size_t points = a.points.size(), bytes = a.text.size(), count = 1;
+            for (const auto &r : rooms_) for (const auto &existing : r.annotations) {
+                points += existing.points.size(); bytes += existing.text.size(); ++count;
+            }
+            if (points > 16384 || bytes > 65536 || count > 1024) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Campaign annotation limit reached");
+            a.id = UserToken::generate().value();
+            editRooms([&] { room->annotations.push_back(a); });
+            protocol.publishRoomLists();
+            return Json{{"id", a.id}};
+        };
+        protocol.add_command("rooms.draw", Permission::DrawRoom, [addAnnotation](const CommandContext &ctx, const Json &p) { return addAnnotation(ctx, p, AnnotationKind::Stroke); });
+        protocol.add_command("rooms.addText", Permission::AddRoomText, [addAnnotation](const CommandContext &ctx, const Json &p) { return addAnnotation(ctx, p, AnnotationKind::Text); });
+        const auto transformAnnotation = [this, &protocol, roomName, requireAnnotationLayer](const CommandContext &ctx, const Json &p, AnnotationKind kind) {
+            auto room = std::ranges::find(rooms_, roomName(p, 5), &Room::name);
+            if (room == rooms_.end()) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown room");
+            auto it = std::ranges::find(room->annotations, p.at("id").get<std::string>(), &RoomAnnotation::id);
+            if (it == room->annotations.end() || it->kind != kind) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown room annotation");
+            requireAnnotationLayer(*ctx.userId, *room, it->layer);
+            auto data = detail::annotationJson(*it);
+            if (kind == AnnotationKind::Text) {
+                data["points"] = Json::array({Json::array({p.at("x"), p.at("y")})});
+                data["size"] = p.at("size");
+            } else {
+                const double x = p.at("x"), y = p.at("y"), width = p.at("width");
+                const double scale = width / it->strokeWidth;
+                const auto anchor = it->points.front();
+                data["points"] = Json::array();
+                for (auto point : it->points)
+                    data["points"].push_back({x + (point.x-anchor.x)*scale, y + (point.y-anchor.y)*scale});
+                data["width"] = width;
+            }
+            auto updated = detail::readAnnotation(data, *room);
+            editRooms([&] { *it = std::move(updated); });
+            protocol.publishRoomLists();
+            return Json{{"id", p.at("id")}};
+        };
+        protocol.add_command("rooms.transformText", Permission::AddRoomText, [transformAnnotation](const CommandContext &ctx, const Json &p) { return transformAnnotation(ctx, p, AnnotationKind::Text); });
+        protocol.add_command("rooms.transformStroke", Permission::DrawRoom, [transformAnnotation](const CommandContext &ctx, const Json &p) { return transformAnnotation(ctx, p, AnnotationKind::Stroke); });
+        protocol.add_command("rooms.placeImage", Permission::Any, [this, &protocol, &library, sheets, roomName, number, requestedLayer, requireLayer](const CommandContext &ctx, const Json &p) {
             const auto &name = roomName(p, p.contains("layer") ? 7 : 6);
             const auto layer = requestedLayer(p);
             auto room = std::ranges::find(rooms_, name, &Room::name);
@@ -131,7 +202,10 @@ namespace golarion::play
             const auto id = p["id"].get<std::string>();
             requireLayer(*ctx.userId, *room, layer);
             if (!library.access(*ctx.userId, id)) throw ProtocolError(ProtocolErrorCode::Forbidden, "Image is not readable");
-            if (library.kindOf(id) != LibraryEntryKind::Image) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a library image");
+            if (sheets && library.kindOf(id) == LibraryEntryKind::Sheet) {
+                if (!sheets->token(id)) throw ProtocolError(ProtocolErrorCode::SheetTokenMissing, "Sheet has no token");
+                if (sheets->token(id)->bytes.size() > detail::ImageLimitBytes) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Token is too large");
+            } else if (library.kindOf(id) != LibraryEntryKind::Image) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Expected a library image");
             const auto x = number(p, "x"), y = number(p, "y"), width = number(p, "width"), height = number(p, "height");
             if (!room->overlapsImage(x, y, width, height)) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Image must overlap the room");
             std::size_t count = 0;
@@ -150,6 +224,48 @@ namespace golarion::play
             if (image == room->images.end()) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Unknown image placement");
             return std::pair{room, image};
         };
+        protocol.add_command("rooms.updateToken", Permission::Any, [this, &protocol, &permissions, &library, sheets, placement](const CommandContext &ctx, const Json &p) {
+            const auto [room, image] = placement(p, 4);
+            const auto user = *ctx.userId;
+            const auto flags = permissions.getPermissions(user);
+            const auto current = currentRooms_.find(user);
+            if (!sheets || library.kindOf(image->imageId) != LibraryEntryKind::Sheet || library.access(user, image->imageId) != LibraryAccess::Write ||
+                (room->name != (current == currentRooms_.end() ? "home" : current->second) && !flags.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::MoveParticipants | Permission::ManageRooms)) ||
+                (image->layer == RoomLayer::Master && !flags.hasAny(Permission::ViewMasterLayer | Permission::EditMasterLayer)))
+                throw ProtocolError(ProtocolErrorCode::Forbidden, "Token is not editable");
+            auto t = image->token.value_or(TokenDisplay{});
+            const auto invalid = [] { return ProtocolError(ProtocolErrorCode::InvalidRequest, "Invalid token change"); };
+            const auto &action = p.at("action"), &value = p.at("value");
+            if (action == "name" && value.is_string() && value.get_ref<const std::string &>().size() <= 256) value.get_to(t.name);
+            else if (action == "showName" && value.is_boolean()) value.get_to(t.showName);
+            else if (action == "showHealth" && value.is_boolean()) value.get_to(t.showHealth);
+            else if (action == "linked" && value.is_boolean()) {
+                if (t.linked && !value.get<bool>()) t.health = sheets->tokenSummary(image->imageId).second;
+                value.get_to(t.linked);
+                if (t.linked) t.health.reset();
+            } else if ((action == "heal" || action == "damage" || action == "nonLethal") && !t.linked && t.health && value.is_number_integer() && value > 0 && value <= std::numeric_limits<int>::max()) {
+                int amount = value.get<int>();
+                auto &h = *t.health;
+                if (action == "heal") {
+                    h.current = static_cast<int>(std::min<long long>(h.maximum, static_cast<long long>(h.current) + amount));
+                    h.nonLethal -= std::min(amount, h.nonLethal);
+                } else {
+                    const int absorbed = std::min(h.temporary, amount);
+                    h.temporary -= absorbed;
+                    amount -= absorbed;
+                    if (action == "nonLethal") {
+                        const int applied = std::min(amount, std::max(0, h.maximum - std::min(h.nonLethal, h.maximum)));
+                        h.nonLethal += applied;
+                        amount -= applied;
+                    }
+                    if (h.current < std::numeric_limits<int>::min() + amount) throw invalid();
+                    h.current -= amount;
+                }
+            } else throw invalid();
+            editRooms([&] { image->token = std::move(t); });
+            protocol.publishRoomLists();
+            return Json::object();
+        });
         protocol.add_command("rooms.moveImage", Permission::Any, [this, &protocol, placement, number, requireLayer](const CommandContext &ctx, const Json &p) {
             const auto [room, image] = placement(p, 4);
             requireLayer(*ctx.userId, *room, image->layer, true);
@@ -232,7 +348,7 @@ namespace golarion::play
             protocol.publishRoomLists();
             return p;
         });
-        protocol.add_command("rooms.imageChunk", Permission::Any, [this, &library, &permissions, roomName](const CommandContext &ctx, const Json &p) {
+        protocol.add_command("rooms.imageChunk", Permission::Any, [this, &library, &permissions, mediaId, sheets, roomName](const CommandContext &ctx, const Json &p) {
             const auto &name = roomName(p, 3);
             const auto room = std::ranges::find(rooms_, name, &Room::name);
             if (!p.contains("id") || !p["id"].is_string() || !p.contains("offset") || !p["offset"].is_number_unsigned() ||
@@ -241,12 +357,20 @@ namespace golarion::play
             const auto current = currentRooms_.find(*ctx.userId);
             const auto flags = permissions.getPermissions(*ctx.userId);
             if (room == rooms_.end() || (name != (current == currentRooms_.end() ? "home" : current->second) &&
-                !flags.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::MoveParticipants | Permission::ManageRooms)) ||
-                !std::ranges::any_of(room->images, [&](const RoomImage &image) {
-                    return image.imageId == id && (image.layer != RoomLayer::Master || flags.hasAny(Permission::ViewMasterLayer | Permission::EditMasterLayer));
-                }))
+                !flags.hasAny(Permission::ObserveRooms | Permission::NavigateRooms | Permission::MoveParticipants | Permission::ManageRooms)))
                 throw ProtocolError(ProtocolErrorCode::Forbidden, "Media is not assigned to your room");
-            const auto chunk = library.readMediaChunk(id, p["offset"].get<std::size_t>(), LibraryEntryKind::Image);
+            const auto placement = std::ranges::find_if(room->images, [&](const RoomImage &image) {
+                return (image.layer != RoomLayer::Master || flags.hasAny(Permission::ViewMasterLayer | Permission::EditMasterLayer)) && mediaId(image.imageId) == id;
+            });
+            if (placement == room->images.end()) throw ProtocolError(ProtocolErrorCode::Forbidden, "Media is not assigned to your room");
+            const auto offset = p["offset"].get<std::size_t>();
+            CampaignLibrary::ImageChunk chunk;
+            if (sheets && library.kindOf(placement->imageId) == LibraryEntryKind::Sheet) {
+                const auto &token = sheets->token(placement->imageId);
+                if (!token || offset >= token->bytes.size()) throw ProtocolError(ProtocolErrorCode::InvalidRequest, "Invalid token range");
+                chunk.total = token->bytes.size();
+                chunk.bytes.assign(reinterpret_cast<const char *>(token->bytes.data() + offset), std::min(detail::ImageChunkBytes, chunk.total-offset));
+            } else chunk = library.readMediaChunk(id, offset, LibraryEntryKind::Image);
             constexpr char digits[] = "0123456789abcdef";
             std::string hex;
             hex.reserve(chunk.bytes.size()*2);

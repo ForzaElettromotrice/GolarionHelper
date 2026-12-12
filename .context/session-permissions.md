@@ -15,10 +15,12 @@ Status: integrated 2026-11-17; targeted live refresh added 2026-11-18. Host Sess
 | Preset | Ordinary permissions |
 | --- | --- |
 | Spectator | ObserveRooms, ViewMasterLayer, ReadAllLibrary. Browsing rooms locally does not move the participant. |
-| Player | MovePlayerPieces (current room, layer 2, position only), WriteSharedSheets (requires per-file write access). |
+| Player | MovePlayerPieces (current room, layer 2, position only), WriteSharedSheets (requires per-file write access), DrawRoom and AddRoomText. |
 | Master | All ordinary permissions, excluding ChangePermissions. |
 
 ReadAllLibrary exposes every folder and file, without write privileges. Per-file write access requires WriteSharedSheets to edit a sheet, or ManageLibrary overrides it. Image transfers between layers require edit access to both. EditMasterLayer includes visibility; ViewMasterLayer alone does not permit editing.
+
+DrawRoom (bit 20) and AddRoomText (bit 21) can be granted independently. Each authorizes its own annotation on the Players layer of the assigned room; elsewhere the tool also requires the usual room access and edit permission on its target layer.
 
 New registered users receive Player permissions, with no administrative flag. UserId is shared in `golarion/play/user_id.hpp`; IDs remain case sensitive and reject empty values and ASCII whitespace/control characters. PermissionManager has no dependency on RoleManager or the network/frontend.
 

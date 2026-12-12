@@ -38,6 +38,7 @@ namespace golarion::play
         switch (error)
         {
             case ProtocolErrorCode::InvalidRequest: code = "INVALID_REQUEST"; message = "Messaggio non valido."; break;
+            case ProtocolErrorCode::SheetTokenMissing: code = "SHEET_TOKEN_MISSING"; message = "La scheda non ha un’immagine token."; break;
             case ProtocolErrorCode::InvalidSessionCode: code = "INVALID_SESSION_CODE"; message = "Codice della sessione non valido."; break;
             case ProtocolErrorCode::InvalidUserToken: code = "INVALID_USER_TOKEN"; message = "Token utente non valido."; break;
             case ProtocolErrorCode::NotAdmitted: code = "NOT_ADMITTED"; message = "Devi prima entrare nella sessione."; break;

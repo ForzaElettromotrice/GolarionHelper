@@ -11,6 +11,11 @@
 
 namespace golarion::play
 {
+    std::future<nlohmann::json> CampaignLibraryClient::duplicateSheet(ClientProtocol &protocol, std::string id)
+    {
+        return ClientWire::request(protocol, "library.duplicateSheet", {{"id", std::move(id)}});
+    }
+
     std::future<nlohmann::json> CampaignLibraryClient::create(ClientProtocol &protocol, LibraryCreateKind kind, std::string name, std::optional<std::string> parent)
     {
         nlohmann::json payload{{"kind", detail::createKindName(kind)}, {"name", std::move(name)}};
